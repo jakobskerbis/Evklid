@@ -34,12 +34,15 @@
   }
 }
 
+@media print { :root:not([data-style="igriv"], [data-era]) { --kartica-rob: var(--border); --kartica-senca: none; } } /* natisnjena kartica brez senc ima črto */
+
 /* ---------- okvir ---------- */
 :where(:root:not([data-style="igriv"], [data-era])) .topbar { border-bottom-color: transparent; box-shadow: 0 6px 20px -12px rgb(30 52 110 / 0.35); }
 :where(:root:not([data-style="igriv"], [data-era])) .tabbar { border-top-color: transparent; box-shadow: 0 -8px 22px -12px rgb(30 52 110 / 0.3); }
 :where(:root:not([data-style="igriv"], [data-era])).dark .topbar { border-bottom-color: var(--border); box-shadow: none; }
 :where(:root:not([data-style="igriv"], [data-era])).dark .tabbar { border-top-color: var(--border); box-shadow: none; }
-:where(:root:not([data-style="igriv"], [data-era])) .topbar .stat { background: var(--surface); box-shadow: var(--glob-s); }
+/* rob iz barve menija: pri lastnem temnem meniju bel rob ne sme svetiti */
+:where(:root:not([data-style="igriv"], [data-era])) .topbar .stat { background: var(--surface); box-shadow: 0 1px 0 color-mix(in srgb, var(--surface) 90%, #fff) inset, 0 3px 8px -2px rgb(30 52 110 / 0.22); }
 :where(:root:not([data-style="igriv"], [data-era])).dark .topbar .stat { background: var(--surface-2); }
 :where(:root:not([data-style="igriv"], [data-era])) :is(h1, h2) { letter-spacing: -0.018em; }
 :where(:root:not([data-style="igriv"], [data-era])) .eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.82rem; font-weight: 700; }
@@ -55,10 +58,16 @@
 
 :where(:root:not([data-style="igriv"], [data-era])) :is(input, select, textarea, .dd-btn) { --bg: var(--polje); }
 
+/* Levi stolpec Učne poti ima svoj drsnik in bi mehke sence ob strani odrezal (ui.css: rob 6 px). */
+@media (min-width: 1200px), (min-width: 1000px) and (hover: none) and (pointer: coarse) {
+  :where(:root:not([data-style="igriv"], [data-era])) #view-path > .path-side { margin-inline: -18px; padding-inline: 18px; }
+}
+
 /* ---------- Današnji trening ---------- */
+:where(:root:not([data-style="igriv"], [data-era])) .card:is(.hero, .xp-card) { border: 0; } /* skozi prozoren rob bi se videla bela podlaga */
 :where(:root:not([data-style="igriv"], [data-era])) .hero h2 { font-size: 1.4rem; line-height: 1.2; }
 :where(:root:not([data-style="igriv"], [data-era])) .hero button.primary {
-  background: linear-gradient(180deg, #fff, #e4ebff); color: color-mix(in srgb, var(--hero-a) 58%, #0b1230);
+  background: linear-gradient(180deg, #fff, #e4ebff) #fff; color: color-mix(in srgb, var(--hero-a) 58%, #0b1230);
   box-shadow: 0 1px 0 #fff inset, 0 10px 20px -8px rgb(0 0 0 / 0.55);
 }
 
@@ -72,12 +81,12 @@
 
 /* ---------- 3D ikone ----------
    Slika je ozadje iste <svg> ikone (icons.js), črte so skrite. Tako ostanejo napisi, značke in postavitev enaki, brez
-   nove slike v HTML in brez JS. Vsaka ikona na ploščici mora imeti sliko (test/vmesnik/ikone-3d.test.js).
+   nove slike v HTML in brez JS. Ime brez slike pokaže črtno ikono (--i3v ni nastavljen). Vsaka ikona na ploščici mora imeti sliko (test/vmesnik/ikone-3d.test.js).
    Tu brez :where: datoteka je pred slogi zaslonov (urnik, laboratorij), ikone pa morajo veljati povsod.
    V lahkem načinu (varčevanje s podatki) ostanejo črtne ikone. Opravljen korak (.qs-done) obdrži kljukico. */
-:root:not([data-style="igriv"], [data-era], .lite) :is(.modes, .list-row, .set-grp-head, .sch-remind-row, .lab-card-head, .subj-sw-btn, .qs-row:not(.qs-done)) .ic,
-:root:not([data-style="igriv"], [data-era], .lite) :is(.land-ic, .me-stats .stat-ic, .fb-card-ic, .pn-notice-ic) { background: none; }
-:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic) > svg.i[data-i]:not([data-i="check"]) { width: 48px; height: 48px; margin: -3px; background: var(--i3d) center / contain no-repeat; fill: none; }
+:root:not([data-style="igriv"], [data-era], .lite) :is(.modes, .list-row:not(.qs-done), .set-grp-head, .sch-remind-row, .lab-card-head, .subj-sw-btn) .ic,
+:root:not([data-style="igriv"], [data-era], .lite) :is(.land-ic, .me-stats .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon) { background: none; }
+:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon) > svg.i[data-i]:not([data-i="check"]) { width: 48px; height: 48px; margin: -3px; background: var(--i3d) center / contain no-repeat; fill: none; print-color-adjust: exact; }
 :root:not([data-style="igriv"], [data-era], .lite) .modes .ic > svg.i[data-i] { width: 54px; height: 54px; margin: -7px; }
 @media (max-width: 520px) {
   :root:not([data-style="igriv"], [data-era], .lite) .modes button { gap: 9px; padding-inline: 8px 6px; }
@@ -85,58 +94,61 @@
   :root:not([data-style="igriv"], [data-era], .lite) .modes .ic > svg.i[data-i] { width: 52px; height: 52px; margin: -8px -5px; }
 }
 :root:not([data-style="igriv"], [data-era], .lite) .modes .ic .badge { top: -9px; right: -9px; }
+:root:not([data-style="igriv"], [data-era], .lite) .session-icon > svg.i[data-i] { width: 60px; height: 60px; margin: -4px; }
 :root:not([data-style="igriv"], [data-era], .lite) .subj-sw-btn .ic > svg.i[data-i] { width: 38px; height: 38px; margin: -2px; }
-:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .hero-icon) > svg.i[data-i]:not([data-i="check"]) > * { visibility: hidden; }
+:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon, .hero-icon) > svg.i[data-i]:not([data-i="check"]) > * { visibility: var(--i3v, visible); }
 :root:not([data-style="igriv"], [data-era], .lite) .hero-icon { background: none; width: 64px; height: 64px; }
-:root:not([data-style="igriv"], [data-era], .lite) .hero-icon > svg.i[data-i] { width: 88px; height: 88px; margin: -12px; background: var(--i3d) center / contain no-repeat; fill: none; }
-svg[data-i="bell"] { --i3d: url("ikone-3d/bell.webp"); }
-svg[data-i="book-open"] { --i3d: url("ikone-3d/book-open.webp"); }
-svg[data-i="calculator"] { --i3d: url("ikone-3d/calculator.webp"); }
-svg[data-i="calendar"] { --i3d: url("ikone-3d/calendar.webp"); }
-svg[data-i="calendar-days"] { --i3d: url("ikone-3d/calendar-days.webp"); }
-svg[data-i="camera"] { --i3d: url("ikone-3d/camera.webp"); }
-svg[data-i="chart-column"] { --i3d: url("ikone-3d/chart-column.webp"); }
-svg[data-i="circle-help"] { --i3d: url("ikone-3d/circle-help.webp"); }
-svg[data-i="clipboard-check"] { --i3d: url("ikone-3d/clipboard-check.webp"); }
-svg[data-i="compass"] { --i3d: url("ikone-3d/compass.webp"); }
-svg[data-i="download"] { --i3d: url("ikone-3d/download.webp"); }
-svg[data-i="file-text"] { --i3d: url("ikone-3d/file-text.webp"); }
-svg[data-i="flame"] { --i3d: url("ikone-3d/flame.webp"); }
-svg[data-i="flask-conical"] { --i3d: url("ikone-3d/flask-conical.webp"); }
-svg[data-i="gamepad-2"] { --i3d: url("ikone-3d/gamepad-2.webp"); }
-svg[data-i="graduation-cap"] { --i3d: url("ikone-3d/graduation-cap.webp"); }
-svg[data-i="image"] { --i3d: url("ikone-3d/image.webp"); }
-svg[data-i="keyboard"] { --i3d: url("ikone-3d/keyboard.webp"); }
-svg[data-i="layers"] { --i3d: url("ikone-3d/layers.webp"); }
-svg[data-i="lightbulb"] { --i3d: url("ikone-3d/lightbulb.webp"); }
-svg[data-i="list-checks"] { --i3d: url("ikone-3d/list-checks.webp"); }
-svg[data-i="map"] { --i3d: url("ikone-3d/map.webp"); }
-svg[data-i="medal"] { --i3d: url("ikone-3d/medal.webp"); }
-svg[data-i="message-circle"] { --i3d: url("ikone-3d/message-circle.webp"); }
-svg[data-i="message-square-heart"] { --i3d: url("ikone-3d/message-square-heart.webp"); }
-svg[data-i="monitor-play"] { --i3d: url("ikone-3d/monitor-play.webp"); }
-svg[data-i="newspaper"] { --i3d: url("ikone-3d/newspaper.webp"); }
-svg[data-i="notebook-pen"] { --i3d: url("ikone-3d/notebook-pen.webp"); }
-svg[data-i="palette"] { --i3d: url("ikone-3d/palette.webp"); }
-svg[data-i="repeat"] { --i3d: url("ikone-3d/repeat.webp"); }
-svg[data-i="scan-line"] { --i3d: url("ikone-3d/scan-line.webp"); }
-svg[data-i="settings"] { --i3d: url("ikone-3d/settings.webp"); }
-svg[data-i="smartphone"] { --i3d: url("ikone-3d/smartphone.webp"); }
-svg[data-i="sparkles"] { --i3d: url("ikone-3d/sparkles.webp"); }
-svg[data-i="star"] { --i3d: url("ikone-3d/star.webp"); }
-svg[data-i="target"] { --i3d: url("ikone-3d/target.webp"); }
-svg[data-i="timer"] { --i3d: url("ikone-3d/timer.webp"); }
-svg[data-i="trophy"] { --i3d: url("ikone-3d/trophy.webp"); }
-svg[data-i="user"] { --i3d: url("ikone-3d/user.webp"); }
-svg[data-i="users"] { --i3d: url("ikone-3d/users.webp"); }
-svg[data-i="zap"] { --i3d: url("ikone-3d/zap.webp"); }
-svg[data-i="badge-check"] { --i3d: url("ikone-3d/badge-check.webp"); }
-svg[data-i="box"] { --i3d: url("ikone-3d/box.webp"); }
-svg[data-i="chart-spline"] { --i3d: url("ikone-3d/chart-spline.webp"); }
-svg[data-i="heart"] { --i3d: url("ikone-3d/heart.webp"); }
-svg[data-i="infinity"] { --i3d: url("ikone-3d/infinity.webp"); }
-svg[data-i="lock"] { --i3d: url("ikone-3d/lock.webp"); }
-svg[data-i="pencil"] { --i3d: url("ikone-3d/pencil.webp"); }
+:root:not([data-style="igriv"], [data-era], .lite) .hero-icon > svg.i[data-i] { width: 88px; height: 88px; margin: -12px; background: var(--i3d) center / contain no-repeat; fill: none; print-color-adjust: exact; }
+svg[data-i="bell"] { --i3d: url("ikone-3d/bell.webp"); --i3v: hidden; }
+svg[data-i="book-open"] { --i3d: url("ikone-3d/book-open.webp"); --i3v: hidden; }
+svg[data-i="calculator"] { --i3d: url("ikone-3d/calculator.webp"); --i3v: hidden; }
+svg[data-i="calendar"] { --i3d: url("ikone-3d/calendar.webp"); --i3v: hidden; }
+svg[data-i="calendar-days"] { --i3d: url("ikone-3d/calendar-days.webp"); --i3v: hidden; }
+svg[data-i="camera"] { --i3d: url("ikone-3d/camera.webp"); --i3v: hidden; }
+svg[data-i="chart-column"] { --i3d: url("ikone-3d/chart-column.webp"); --i3v: hidden; }
+svg[data-i="circle-help"] { --i3d: url("ikone-3d/circle-help.webp"); --i3v: hidden; }
+svg[data-i="clipboard-check"] { --i3d: url("ikone-3d/clipboard-check.webp"); --i3v: hidden; }
+svg[data-i="compass"] { --i3d: url("ikone-3d/compass.webp"); --i3v: hidden; }
+svg[data-i="download"] { --i3d: url("ikone-3d/download.webp"); --i3v: hidden; }
+svg[data-i="file-text"] { --i3d: url("ikone-3d/file-text.webp"); --i3v: hidden; }
+svg[data-i="flame"] { --i3d: url("ikone-3d/flame.webp"); --i3v: hidden; }
+svg[data-i="flask-conical"] { --i3d: url("ikone-3d/flask-conical.webp"); --i3v: hidden; }
+svg[data-i="gamepad-2"] { --i3d: url("ikone-3d/gamepad-2.webp"); --i3v: hidden; }
+svg[data-i="graduation-cap"] { --i3d: url("ikone-3d/graduation-cap.webp"); --i3v: hidden; }
+svg[data-i="image"] { --i3d: url("ikone-3d/image.webp"); --i3v: hidden; }
+svg[data-i="keyboard"] { --i3d: url("ikone-3d/keyboard.webp"); --i3v: hidden; }
+svg[data-i="layers"] { --i3d: url("ikone-3d/layers.webp"); --i3v: hidden; }
+svg[data-i="lightbulb"] { --i3d: url("ikone-3d/lightbulb.webp"); --i3v: hidden; }
+svg[data-i="list-checks"] { --i3d: url("ikone-3d/list-checks.webp"); --i3v: hidden; }
+svg[data-i="map"] { --i3d: url("ikone-3d/map.webp"); --i3v: hidden; }
+svg[data-i="medal"] { --i3d: url("ikone-3d/medal.webp"); --i3v: hidden; }
+svg[data-i="message-circle"] { --i3d: url("ikone-3d/message-circle.webp"); --i3v: hidden; }
+svg[data-i="message-square-heart"] { --i3d: url("ikone-3d/message-square-heart.webp"); --i3v: hidden; }
+svg[data-i="monitor-play"] { --i3d: url("ikone-3d/monitor-play.webp"); --i3v: hidden; }
+svg[data-i="newspaper"] { --i3d: url("ikone-3d/newspaper.webp"); --i3v: hidden; }
+svg[data-i="notebook-pen"] { --i3d: url("ikone-3d/notebook-pen.webp"); --i3v: hidden; }
+svg[data-i="palette"] { --i3d: url("ikone-3d/palette.webp"); --i3v: hidden; }
+svg[data-i="repeat"] { --i3d: url("ikone-3d/repeat.webp"); --i3v: hidden; }
+svg[data-i="scan-line"] { --i3d: url("ikone-3d/scan-line.webp"); --i3v: hidden; }
+svg[data-i="settings"] { --i3d: url("ikone-3d/settings.webp"); --i3v: hidden; }
+svg[data-i="smartphone"] { --i3d: url("ikone-3d/smartphone.webp"); --i3v: hidden; }
+svg[data-i="sparkles"] { --i3d: url("ikone-3d/sparkles.webp"); --i3v: hidden; }
+svg[data-i="star"] { --i3d: url("ikone-3d/star.webp"); --i3v: hidden; }
+svg[data-i="target"] { --i3d: url("ikone-3d/target.webp"); --i3v: hidden; }
+svg[data-i="timer"] { --i3d: url("ikone-3d/timer.webp"); --i3v: hidden; }
+svg[data-i="trophy"] { --i3d: url("ikone-3d/trophy.webp"); --i3v: hidden; }
+svg[data-i="user"] { --i3d: url("ikone-3d/user.webp"); --i3v: hidden; }
+svg[data-i="users"] { --i3d: url("ikone-3d/users.webp"); --i3v: hidden; }
+svg[data-i="zap"] { --i3d: url("ikone-3d/zap.webp"); --i3v: hidden; }
+svg[data-i="badge-check"] { --i3d: url("ikone-3d/badge-check.webp"); --i3v: hidden; }
+svg[data-i="box"] { --i3d: url("ikone-3d/box.webp"); --i3v: hidden; }
+svg[data-i="chart-spline"] { --i3d: url("ikone-3d/chart-spline.webp"); --i3v: hidden; }
+svg[data-i="heart"] { --i3d: url("ikone-3d/heart.webp"); --i3v: hidden; }
+svg[data-i="infinity"] { --i3d: url("ikone-3d/infinity.webp"); --i3v: hidden; }
+svg[data-i="lock"] { --i3d: url("ikone-3d/lock.webp"); --i3v: hidden; }
+svg[data-i="pencil"] { --i3d: url("ikone-3d/pencil.webp"); --i3v: hidden; }
+svg[data-i="puzzle"] { --i3d: url("ikone-3d/puzzle.webp"); --i3v: hidden; }
+svg[data-i="calendar-clock"] { --i3d: url("ikone-3d/calendar-clock.webp"); --i3v: hidden; }
 .hero-icon > [data-i="zap"] { --i3d: url("ikone-3d/zap-2.webp"); }
 .hero-icon > [data-i="target"] { --i3d: url("ikone-3d/target-2.webp"); }
 .hero-icon > [data-i="medal"] { --i3d: url("ikone-3d/medal-2.webp"); }

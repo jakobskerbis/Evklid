@@ -15,7 +15,7 @@ const okolje = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).te
 
 const M = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.38, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3, ...o });
 const mo = M("#2353d1"), be = M("#f4f7ff"), zl = M("#f5a524"), te = M("#16307d"), ze = M("#1fa36a"), rd = M("#ef5b4c"), sv = M("#7ea2ff"), si = M("#cfd9f3");
-const steklo = M("#cfe0ff", { transparent: true, opacity: 0.42, roughness: 0.08, clearcoat: 1 });
+const steklo = M("#9dbaff", { transparent: true, opacity: 0.5, roughness: 0.08, clearcoat: 1 });
 
 const me = (g, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
   const o = new T.Mesh(g, m);
@@ -80,7 +80,7 @@ const koledar = (g, dodatek) => {
   dodatek(g);
 };
 const mapa = (g) => {
-  [-0.74, 0, 0.74].forEach((x, i) => g.add(me(ex(rr(0.72, 1.75, 0.06), 0.06, 0.03), i % 2 ? sv : be, x, 0, 0, 0, i % 2 ? -0.45 : 0.45, 0)));
+  [-0.74, 0, 0.74].forEach((x, i) => g.add(me(ex(rr(0.72, 1.75, 0.06), 0.06, 0.03), i % 2 ? sv : i ? mo : ze, x, 0, 0, 0, i % 2 ? -0.45 : 0.45, 0)));
   g.add(me(vrt([[0, -0.75], [0.1, -0.55], [0.4, 0], [0.44, 0.2], [0.36, 0.42], [0.18, 0.54], [0, 0.57]]), rd, 0.28, 0.42, 0.5), me(kg(0.15), be, 0.28, 0.6, 0.86));
 };
 const oseba = (x, z, v, m) => {
@@ -139,7 +139,7 @@ export const IKONE = {
     g.add(me(ex(srce(1), 0.12, 0.08), rd, 0, 0.06, 0.4));
   },
   "book-open"(g) {
-    for (const k of [-1, 1]) g.add(me(box(1.25, 1.75, 0.16, 0.07), mo, k * 0.6, 0, -0.1, 0, -k * 0.32, 0), me(box(1.12, 1.58, 0.2, 0.05), be, k * 0.56, 0.02, 0.08, 0, -k * 0.32, 0));
+    for (const k of [-1, 1]) g.add(me(box(1.4, 2.0, 0.2, 0.09), mo, k * 0.66, 0, -0.1, 0, -k * 0.32, 0), me(box(1.12, 1.58, 0.2, 0.05), be, k * 0.56, 0.02, 0.08, 0, -k * 0.32, 0));
     for (const y of [0.42, 0.12, -0.18]) g.add(me(box(0.72, 0.09, 0.05, 0.02), sv, -0.56, y, 0.21, 0, 0.32, 0));
     g.add(me(box(0.2, 0.9, 0.05, 0.02), rd, 0.45, 0.4, 0.26, 0, -0.32, 0));
   },
@@ -262,7 +262,7 @@ export const IKONE = {
     g.add(me(ex(zvezda(1.12, 4, 0.36), 0.24, 0.1), zl, -0.15, -0.1), me(ex(zvezda(0.42, 4, 0.36), 0.14, 0.05), sv, 0.9, 0.85, 0.1), me(ex(zvezda(0.32, 4, 0.36), 0.12, 0.05), mo, 0.88, -0.88, 0.1));
   },
   "flask-conical"(g) {
-    g.add(me(vrt([[0, -1.02], [0.86, -1.02], [0.96, -0.9], [0.62, -0.22], [0, -0.22]]), mo), me(vrt([[0.0, -1.1], [0.94, -1.1], [1.06, -0.92], [0.3, 0.42], [0.3, 1.0]]), steklo), me(new T.TorusGeometry(0.33, 0.09, 16, 48), be, 0, 1.02, 0, Math.PI / 2), me(kg(0.13), zl, -0.12, 0.05, 0.1), me(kg(0.09), rd, 0.12, 0.36, 0.1), me(kg(0.13), sv, 0.3, -0.62, 0.62));
+    g.add(me(vrt([[0, -1.02], [0.86, -1.02], [0.96, -0.9], [0.62, -0.22], [0, -0.22]]), mo), me(vrt([[0.0, -1.1], [0.94, -1.1], [1.06, -0.92], [0.3, 0.42], [0.3, 1.0]]), steklo), me(new T.TorusGeometry(0.33, 0.1, 16, 48), sv, 0, 1.02, 0, Math.PI / 2), me(kg(0.13), zl, -0.12, 0.05, 0.1), me(kg(0.09), rd, 0.12, 0.36, 0.1), me(kg(0.13), sv, 0.3, -0.62, 0.62));
   },
   "file-text"(g) {
     g.add(me(ex([[-0.85, 1.1], [0.35, 1.1], [0.85, 0.6], [0.85, -1.1], [-0.85, -1.1]], 0.14, 0.07), be), me(ex([[0.35, 1.08], [0.35, 0.6], [0.83, 0.6]], 0.08, 0.04), mo, 0, 0, 0.12));
@@ -317,6 +317,28 @@ export const IKONE = {
   },
   lock(g) {
     g.add(me(cev([[-0.5, 0], [-0.5, 0.62], [-0.36, 1.0], [0, 1.16], [0.36, 1.0], [0.5, 0.62], [0.5, 0]], 0.15), sv), me(box(1.7, 1.4, 0.6, 0.2), mo, 0, -0.42), me(kg(0.2), zl, 0, -0.32, 0.28), me(box(0.16, 0.5, 0.16, 0.06), zl, 0, -0.56, 0.3));
+  },
+  puzzle(g) {
+    const kos = (s) => {
+      s.moveTo(-0.95, -0.95);
+      s.lineTo(0.6, -0.95);
+      s.lineTo(0.6, -0.42);
+      s.absarc(0.86, -0.17, 0.33, -2.45, 2.45, false);
+      s.lineTo(0.6, 0.6);
+      s.lineTo(0.08, 0.6);
+      s.absarc(-0.17, 0.86, 0.33, -0.88, 4.02, false);
+      s.lineTo(-0.95, 0.6);
+      s.lineTo(-0.95, 0.1);
+      s.absarc(-0.8, -0.17, 0.28, 1.9, -1.9, true);
+      s.closePath();
+    };
+    g.add(me(ex(kos, 0.34, 0.1), mo, 0, 0));
+  },
+  "calendar-clock"(g) {
+    koledar(g, (h) => {
+      for (const [i, y] of [0.02, -0.38, -0.78].entries()) for (const x of [-0.66, -0.22, 0.22].slice(0, 3 - i)) h.add(me(box(0.26, 0.24, 0.08, 0.05), sv, x, y, 0.18));
+      h.add(me(cyl(0.52, 0.16), be, 0.6, -0.62, 0.34), me(new T.TorusGeometry(0.52, 0.1, 20, 56), zl, 0.6, -0.62, 0.36), me(box(0.09, 0.36, 0.06, 0.03), te, 0.6, -0.48, 0.46), me(box(0.3, 0.09, 0.06, 0.03), rd, 0.71, -0.62, 0.46));
+    });
   },
   pencil(g) {
     svincnik(g, 0, 0, 0, -0.75, 1.7);

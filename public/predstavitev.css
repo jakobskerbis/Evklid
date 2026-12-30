@@ -3,7 +3,7 @@
 .mkt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; }
 .mkt-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-weight: 800; font-size: 1.2rem; text-decoration: none; }
 .mkt-brand img { width: 28px; height: 28px; border-radius: 8px; }
-.mkt-cta { margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 12px; background: var(--accent); color: var(--accent-text) !important; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.mkt-cta { margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 12px; background: var(--gumb-preliv, none) var(--accent); box-shadow: var(--gumb-senca, none); color: var(--accent-text) !important; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .mkt-nav { order: 3; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 2px; margin-inline-start: -8px; }
 .mkt-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 10px; color: var(--text); font-weight: 600; text-decoration: none; }
 .mkt-nav a:hover { background: var(--surface-2); }

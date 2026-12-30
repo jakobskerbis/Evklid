@@ -325,18 +325,20 @@ html.lite .tabs { box-shadow: none !important; backdrop-filter: none !important;
   --radius-sm: 14px;
   --press: 3px;
   --shadow: 0 4px 0 rgba(31, 26, 46, 0.07);
+  --shadow-lg: 0 10px 30px rgba(20, 24, 33, 0.14);
 }
-:root.dark[data-style="igriv"] { --shadow: 0 4px 0 rgba(0, 0, 0, 0.3); }
+:root.dark[data-style="igriv"] { --shadow: 0 4px 0 rgba(0, 0, 0, 0.3); --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.45); }
 /* Zgodovinski slogi (data-era; docs/oblikovanje.md → »Zgodovinski slogi«). Nevsiljivo (j, 2026-10-30): enobarvno
    ozadje, besedilo ostane v --font, pisava sloga (--era-font iz theme.js) samo za h1, naslove sklopov na Učni poti in
    ime ob logotipu; en pas vzorca samo na kartici dejstev; risbe obdobja le kot zelo bleda tapeta ozadja (»Tapeta« spodaj). */
 :root[data-era] {
+  --shadow-lg: 0 10px 30px rgba(20, 24, 33, 0.14);
   --font-head: var(--era-font), Georgia, "Times New Roman", serif;
   --radius: 16px;
   --radius-sm: 11px;
   --shadow: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent);
 }
-:root.dark[data-era] { --shadow: none; }
+:root.dark[data-era] { --shadow: none; --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.45); }
 :where(:root[data-era]) :is(h1, .unit-title h2),
 :root[data-era] .brand-name { font-family: var(--font-head); font-weight: 650; letter-spacing: 0; font-size-adjust: ex-height 0.46; }
 :root[data-era] .brand-name { font-size: 1.32rem; font-weight: 700; }

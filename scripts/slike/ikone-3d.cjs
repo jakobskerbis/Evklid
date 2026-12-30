@@ -29,6 +29,8 @@ const STRAN = `<!doctype html><script type="importmap">{"imports":{"three":"/nod
     const vse = await p.evaluate(() => window.imena);
     fs.mkdirSync(CILJ, { recursive: true });
     const imena = process.argv.length > 2 ? process.argv.slice(2) : vse;
+    const neznane = imena.filter((i) => !vse.includes(i));
+    if (neznane.length) throw new Error(`Ni modela za: ${neznane.join(", ")}. Na voljo: ${vse.join(", ")}`);
     let skupaj = 0;
     for (const [ime, mera, pripona] of imena.flatMap((i) => [[i, 144, ""], ...(VELIKE.includes(i) ? [[i, 288, "-2"]] : [])])) {
       const webp = Buffer.from((await p.evaluate((a) => window.slika(...a), [ime, mera])).split(",")[1], "base64");
