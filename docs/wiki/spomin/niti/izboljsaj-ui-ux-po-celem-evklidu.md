@@ -1,12 +1,12 @@
 ---
 nit: Izboljšaj UI/UX po celem Evklidu
-stanje: ČAKA NA J
+stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-7p57za-12
-commit: e40ccb743149
+commit: b6a31212e0b3
 pr: ["1706"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:40Z
+posodobljeno: 2026-12-30T08:31Z
 prebral: 2026-12-30T08:31Z
 ---
 # Izboljšaj UI/UX po celem Evklidu
@@ -17,11 +17,11 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 ## Zdaj
 
-PR #1706 (UX-197) usklajen z main, testi na zadnjem commitu tečejo; kartica za združitev poslana 30. 12.
+#1706 usklajen z main, čaka zelen CI
 
 ## Naslednji korak
 
-Po odgovoru »Združi« na kartici in zelenem CI združi #1706, sporoči SHA koordinatorju; #1633 zapri po prvem zelenem nočnem zagonu v WebKitu
+Ko je CI zelen, združi #1706, SHA koordinatorju; #1633 zapri po zelenem nočnem zagonu
 
 ## Čaka j
 
@@ -30,6 +30,10 @@ Po odgovoru »Združi« na kartici in zelenem CI združi #1706, sporoči SHA koo
 ## Neizvedeno in znane napake
 
 - 2026-12-30 07:40Z: UX-198: lekcije z več povezavami, nemščina na 360 × 640, povečano besedilo
+
+## Odobritve
+
+- 2026-12-30 08:31Z: j 30. 12. 08:31Z, kartica »Združim PR 1706: gumb Začni test na telefonu višje, ne pod krogi?«: »Združi« (samo ta PR)
 
 ## Opravljeno
 
