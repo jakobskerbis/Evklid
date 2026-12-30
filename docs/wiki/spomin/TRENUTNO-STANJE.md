@@ -19,7 +19,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1705 odprt, teče CI in zadnji potrditveni pregled | Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po zapori: #1703, #1702, #1696, #1701); po združitvi objavi spletni wiki, uredi živo ploščo, končno … | 2026-12-30 05:47Z |
+| [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1705 (9d64d32bb): zadnje najdbe pregleda popravljene, čaka na CI in potrditev razlike | kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #1701 združeni; nato čiščenje žive table, objava wikija, končno poročilo | 2026-12-30 06:02Z |
 | [Naredi wiki za razvoj Evklida](niti/naredi-wiki-za-razvoj-evklida.md) | PREMOR | Do združitve PR projektnega spomina ne spreminja docs/wiki in scripts/wiki* | Ponedeljkov pregled izboljšav; po združitvi prevzame objavo spletnega wikija ob spremembah | 2026-12-30 05:20Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | Odprtega dela ni; s spremembo skenerja v evklid-racun.js (#1695) se strinja | Po združitvi #1695 preveri Zvezek; sicer čaka novo naročilo j | 2026-12-30 05:20Z |
 | [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md) | PREMOR | Pet odprtih PR (#1422, #1423, #1426, #1427, #1471) miruje; ali so še združljivi z main: NEPREVERJENO | Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti | 2026-12-30 05:09Z |

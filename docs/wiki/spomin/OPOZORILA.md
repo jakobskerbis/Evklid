@@ -12,7 +12,6 @@
 - Kritično oceni prenovo v Evklid 2.0 (profil A, docs/koordinacija.md §2): ni delovnega zapisa
 - Dvigni celoten Evklid na 9,5 (profil A, docs/koordinacija.md §2): ni delovnega zapisa
 - Preveri pripravljenost za zaprt pilot (profil A, docs/koordinacija.md §2): ni delovnega zapisa
-- PR [#1705](https://github.com/jakobskerbis/Evklid/pull/1705): CI rdeč (1)
 - PR [#1703](https://github.com/jakobskerbis/Evklid/pull/1703): **spor z main**, CI zelen
 - PR [#1702](https://github.com/jakobskerbis/Evklid/pull/1702): **spor z main**, CI zelen
 - PR [#1699](https://github.com/jakobskerbis/Evklid/pull/1699): **spor z main**, CI ni tekel
