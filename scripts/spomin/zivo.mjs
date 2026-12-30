@@ -121,7 +121,7 @@ export function strani({ koordinacija = "", niti, main, cakajo, register, github
   for (const { profil, nit: ime } of nitiIzKoordinacije(koordinacija)) if (!niti.some((z) => z.meta.nit === ime)) op.push(`${ime} (profil ${profil}, docs/koordinacija.md §2): ni delovnega zapisa`);
   for (const [n, st] of github.stanjePr || []) if (/spor|rdeč|ni tekel/.test(st)) op.push(`PR [#${n}](${GH}/pull/${n}): ${st}`);
   for (const z of vse) {
-    for (const n of z.meta.pr || []) { const st = github.zdruzeni.get(String(n).replace("#", "")); if (st && ["PR ODPRT", "V IZVEDBI"].includes(z.meta.izvedba)) op.push(`${adr(z.id)}: PR #${String(n).replace("#", "")} je ${st}, izvedba pa »${z.meta.izvedba}«`); }
+    for (const n of z.meta.pr || []) { const st = github.zdruzeni.get(String(n).replace("#", "")); if (st && z.meta.izvedba === "PR ODPRT") op.push(`${adr(z.id)}: PR #${String(n).replace("#", "")} je ${st}, izvedba pa »${z.meta.izvedba}«`); }
     if (z.meta.stanje === "ODOBRENO" && z.meta.izvedba === "NI ZAČETO" && zdaj - Date.parse(z.meta.velja_od) > 14 * 864e5) op.push(`${adr(z.id)}: odobreno pred več kot 14 dnevi, izvedba ni začeta`);
   }
   for (const z of cakajo) { const m = main.find((x) => x.id === z.id); if (m && String(m.meta.spremenjeno) > String(z.meta.spremenjeno) && !pokriva(m, z)) op.push(`${z.id}: na main manjkajo podatki iz čakajočega zapisa; v naslednjem PR poženi \`node scripts/spomin.mjs prevzemi ${z.id}\``); }
