@@ -8,6 +8,8 @@
 // bližnjice prenesejo same (koda za prenos bere legacy). Menja samo cele besede: če je ime tudi
 // običajna beseda (Evklid → Evklidov algoritem, id simulacije »evklid«), preglej seznam na koncu. Sklonov (»v Komprenu«, »Komprenóban«) ne zna:
 // na koncu izpiše vse vrstice, kjer je ostal koren starega imena, te popravi ročno v vseh jezikih.
+// Skript v legacy zapiše match = koren imena. Če je staro ime tudi običajna beseda (Evklid), match v brand.json
+// popravi ročno, da test matematične vsebine ne označi kot staro ime.
 // Nato: npm test (test/accounts/ime.test.js pade, dokler kje ostane staro ime).
 import fs from "node:fs";
 import path from "node:path";

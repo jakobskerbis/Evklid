@@ -26,6 +26,8 @@ Odločitve, ki so iz tega nastale, so v [Odločitvah](Odlocitve.md).
 | popravki iz neodvisne revizije (naslov `AUDIT-…`) | 178 |
 | PR o lekcijah | 159 |
 
+Številke so posnetek 20. 12. 2026; današnje odprte in združene PR kaže [GitHub](https://github.com/jakobskerbis/Evklid/pulls).
+
 ## Mejniki
 
 | Datum | Kaj | PR |
@@ -45,6 +47,7 @@ Odločitve, ki so iz tega nastale, so v [Odločitvah](Odlocitve.md).
 | 16. 12. 2026 | Ležeč iPad dobi postavitev kot računalnik | #1483 |
 | 17. 12. 2026 | Enotna matematična semantika: skupna pravila in preizkus, ki primerja vse dele aplikacije (131 primerov) | #1532 |
 | 20. 12. 2026 | Wiki za razvoj (Obsidian in iPad), orodje za stanje CI, nočni preizkus z navideznimi datumi | #1573, #1576 |
+| 30. 12. 2026 | Trajni projektni spomin: register odločitev, delovni zapisi niti, samodejni pregledi | [Začni tukaj](spomin/ZACNI-TUKAJ.md) |
 
 ## Kaj se je ponavljalo
 

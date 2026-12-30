@@ -1,15 +1,15 @@
 # Testi po področjih
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 2ef7b9b22e). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **909**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **921**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
 | (vrh mape test/) | 41 | 122 | [test/](https://github.com/jakobskerbis/Evklid/tree/main/test/) |
 | 3d | 82 | 210 | [test/3d/](https://github.com/jakobskerbis/Evklid/tree/main/test/3d/) |
 | accounts | 51 | 189 | [test/accounts/](https://github.com/jakobskerbis/Evklid/tree/main/test/accounts/) |
-| igre | 15 | 29 | [test/igre/](https://github.com/jakobskerbis/Evklid/tree/main/test/igre/) |
+| igre | 18 | 29 | [test/igre/](https://github.com/jakobskerbis/Evklid/tree/main/test/igre/) |
 | instruktor | 49 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
 | izpiti | 24 | 83 | [test/izpiti/](https://github.com/jakobskerbis/Evklid/tree/main/test/izpiti/) |
 | jedro | 46 | 239 | [test/jedro/](https://github.com/jakobskerbis/Evklid/tree/main/test/jedro/) |
@@ -17,16 +17,16 @@ Testnih datotek: **909**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | laboratorij | 24 | 357 | [test/laboratorij/](https://github.com/jakobskerbis/Evklid/tree/main/test/laboratorij/) |
 | mobile | 8 | 12 | [test/mobile/](https://github.com/jakobskerbis/Evklid/tree/main/test/mobile/) |
 | napredek | 29 | 42 | [test/napredek/](https://github.com/jakobskerbis/Evklid/tree/main/test/napredek/) |
-| orodja | 14 | 36 | [test/orodja/](https://github.com/jakobskerbis/Evklid/tree/main/test/orodja/) |
+| orodja | 16 | 36 | [test/orodja/](https://github.com/jakobskerbis/Evklid/tree/main/test/orodja/) |
 | pilot | 45 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
 | placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
 | poraba | 18 | 55 | [test/poraba/](https://github.com/jakobskerbis/Evklid/tree/main/test/poraba/) |
-| practice | 58 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
+| practice | 59 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
 | preverjanje | 55 | 113 | [test/preverjanje/](https://github.com/jakobskerbis/Evklid/tree/main/test/preverjanje/) |
 | priprava | 12 | 47 | [test/priprava/](https://github.com/jakobskerbis/Evklid/tree/main/test/priprava/) |
-| simulacije | 7 | 9 | [test/simulacije/](https://github.com/jakobskerbis/Evklid/tree/main/test/simulacije/) |
+| simulacije | 8 | 9 | [test/simulacije/](https://github.com/jakobskerbis/Evklid/tree/main/test/simulacije/) |
 | skener | 28 | 80 | [test/skener/](https://github.com/jakobskerbis/Evklid/tree/main/test/skener/) |
-| skripte | 51 | 257 | [test/skripte/](https://github.com/jakobskerbis/Evklid/tree/main/test/skripte/) |
+| skripte | 54 | 257 | [test/skripte/](https://github.com/jakobskerbis/Evklid/tree/main/test/skripte/) |
 | varnost | 29 | 90 | [test/varnost/](https://github.com/jakobskerbis/Evklid/tree/main/test/varnost/) |
 | vmesnik | 57 | 467 | [test/vmesnik/](https://github.com/jakobskerbis/Evklid/tree/main/test/vmesnik/) |
-| vsebina | 50 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |
+| vsebina | 52 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |
