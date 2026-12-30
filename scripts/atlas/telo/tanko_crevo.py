@@ -3,7 +3,7 @@ tu zrase nova: vrv med koncem dvanajstnika in slepim črevesom se daljša v pros
 seboj, od sosednjih organov in od trebušne stene ter se upirajo ostrim zavojem. Cev se ob stiku zank splošči.
 Globina vrvi se spreminja počasi, zato ležijo zanke druga ob drugi in ne tonejo strmo v globino (tam bi bile videti
 odrezane). Od zank do korena ob hrbtenici gre oporek (Mesentery), list potrebušnice z maščevjem in žilami.
-Prvih 42 % dolžine je tešče črevo (Jejunum), preostanek vito (Ileum). Dolžina je krajša kot v telesu (približno 3,0 m
+Prvih 42 % dolžine je tešče črevo (Jejunum), preostanek vito (Ileum). Dolžina je krajša kot v telesu (približno 2,9 m
 namesto 5–7 m), ker je v trebuhu vira le 1,1 L prostora in bi bile tanjše zanke videti kot vrvi.
 
 Zagon: node scripts/atlas/telo/tanko_crevo.mjs izvoz <mapa> [organi.glb z virom oblike]
@@ -50,14 +50,16 @@ def v_mrezo(p):
 
 
 def ovire(mapa):
-    """Zasedene celice sosednjih organov, oblika prejšnjega črevesa in organi, ki ležijo za opornjakom."""
-    blok, crevo, zadnji = np.zeros(S, bool), None, np.zeros(S, bool)
+    """Zasedene celice sosednjih organov, oblika prejšnjega črevesa, organi, ki ležijo za opornjakom, in obris oporka slepiča."""
+    blok, crevo, zadnji, mezo = np.zeros(S, bool), None, np.zeros(S, bool), np.zeros(S[:2], bool)
     for s in ("organi", "okostje", "misice", "zile", "sklepi", "zenski"):
         a, j = np.fromfile(f"{mapa}/{s}.bin", "f4").reshape(-1, 3, 3) * 1000, json.load(open(f"{mapa}/{s}.json"))
         for ime, (od, n) in j.items():
             t = a[od : od + n]
             if s == "organi" and ime == "Jejunum":
                 crevo = v_mrezo(vzorci(t))
+            if s == "organi" and "Meso-app" in ime:
+                mezo |= v_mrezo(vzorci(t)).any(2)
             if (s == "organi" and NE_OVIRA.search(ime)) or (s == "zile" and not OVIRA_ZILE.search(ime)):
                 continue
             if (t.reshape(-1, 3).max(0) >= LO).all() and (t.reshape(-1, 3).min(0) <= HI).all():
@@ -69,7 +71,7 @@ def ovire(mapa):
                     spredaj = np.where(g.any(2), S[2] - 1 - g[:, :, ::-1].argmax(2), 0)
                     d, (a1, a2) = nd.distance_transform_edt(~g.any(2), return_indices=True)
                     blok |= (np.arange(S[2]) >= spredaj[a1, a2][:, :, None]) & (d * H < 15)[:, :, None]
-    return blok, crevo, zadnji
+    return blok, crevo, zadnji, mezo
 
 
 def prostor(blok, crevo):
@@ -226,7 +228,7 @@ def cev(C, blok, ds, m):
     tt = np.maximum(-b * np.log(np.exp(-t0 / b) + np.exp(-np.minimum(meja, 60) / b)), 0.35 * t0)
     Q = P[:, None] + smer * nd.gaussian_filter(tt, (2.6 / ds, m / 26), mode=("nearest", "wrap"))[:, :, None]
     # na notranji strani zavoja se obroči zgostijo in stena zaščipne: tam se mreža zgladi v zaobljeno sedlo
-    for _ in range(int(60 / ds)):
+    for _ in range(int(290 / ds**2)):  # doseg glajenja raste s korenom števila korakov, zato je v obeh naborih enak
         korak_o = np.linalg.norm(np.roll(Q, -1, 0) - np.roll(Q, 1, 0), axis=2) / 2
         g_ = np.clip((0.75 - korak_o / np.median(korak_o)) / 0.4, 0, 1)
         g_ = nd.gaussian_filter(g_, (1.5, m / 20), mode=("nearest", "wrap"))[:, :, None]
@@ -240,7 +242,7 @@ KOREN = np.array([(24, 1080), (4, 1040), (-26, 1000), (-52, 976)], float)  # od 
 DEBLO = np.array([(-8.5, 1072), (-8, 1048), (-15, 1022), (-34, 1003), (-52, 990)], float)  # zgornja oporkova arterija, kot v plasti žil
 
 
-def oporek(C, cevka, blok, zadnji, obm, ds):
+def oporek(C, cevka, blok, zadnji, mezo, obm, ds):
     """List za zankami: pahljača od črevesa do korena na zadnji steni. Je višinsko polje nad čelno ravnino, zato zank ne reže in se
     ne prepogiba sam vase. Vrne (V, N, I, debelina maščobe 0 … 1), površina je sklenjena."""
     q = np.floor((cevka - LO) / H).astype(int)
@@ -271,9 +273,9 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
     st = np.where(zadnji | blok & (zc < f[:, :, None] + 4), zc, LO[2]).max(2)
     ob_dvanajstniku = np.hypot(*(ravnina - (6, 1063)).transpose(2, 0, 1)) < 16  # tu koren prečka vodoravni del dvanajstnika
     organ = nd.gaussian_filter(np.where(zadnji, zc, LO[2]).max(2), 0.7 / H)  # sprednja površina organov, ki je žile v listu ne prebodejo
-    # nad vodoravnim delom dvanajstnika, kjer leži zanka za njegovo sprednjo steno, list ne more pred njim: tam je njegov zgornji rob
+    # nad vodoravnim delom dvanajstnika, kjer leži zanka za njegovo sprednjo steno, list ne more pred njim: tam je njegov zgornji rob; ob slepiču se konča pri oporku slepiča
     ovit = nd.binary_dilation((organ > nd.grey_erosion(zadaj, size=(3, 3)) + 2) & (ravnina[:, :, 1] > 1066), krog(4))
-    obris = nd.gaussian_filter(nd.binary_opening(obris & ~ovit, krog(5)).astype("f4"), 2 / H) > 0.5
+    obris = nd.gaussian_filter(nd.binary_opening(obris & ~ovit & ~nd.binary_closing(mezo, krog(4)), krog(5)).astype("f4"), 2 / H) > 0.5
     ozn, _ = nd.label(obris)
     obris = ozn == np.bincount(ozn[obris]).argmax()
     st = np.minimum(nd.grey_dilation(st, size=(9, 9)), nd.grey_erosion(zadaj, size=(3, 3)) - np.where(ob_dvanajstniku, 0.5, 0.7))  # kjer se zanka organa dotika, je pomembnejša zanka
@@ -307,12 +309,19 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
     tri = Delaunay(X)
     t = tri.find_simplex(cevka[:, :2])
     q, t = cevka[t >= 0], t[t >= 0]
+    smejo = None
     for _ in range(3):
         b = np.einsum("nij,nj->ni", tri.transform[t, :2], q[:, :2] - tri.transform[t, 2])
         manjka = (np.c_[b, 1 - b.sum(1)] * (z - 2 * deb)[tri.simplices[t]]).sum(1) - (q[:, 2] - 0.9)
-        ok, premik = (manjka > 0) & (manjka < 6), np.zeros(len(z))
+        smejo = manjka < 9 if smejo is None else smejo  # globlje je zanka za listom namenoma (prehod iz dvanajstnika, slepo črevo)
+        ok, premik = (manjka > 0) & smejo, np.zeros(len(z))
         for k in range(3):
             np.maximum.at(premik, tri.simplices[t[ok], k], manjka[ok])
+        for _ in range(2):  # sosednje točke gredo do polovice zraven, da ne nastane jamica, a ne v organ za listom
+            sosed = np.zeros(len(z))
+            for a_, b_ in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2)):
+                np.maximum.at(sosed, T[:, a_], premik[T[:, b_]])
+            premik = np.maximum(premik, np.minimum(0.5 * sosed, np.maximum(0, z - 2 * deb - po(organ))))
         z = z - premik
     V = np.vstack([np.c_[X, z], np.c_[X, z - 2 * deb]])
     v = p[T[:, 1]] - p[T[:, 0]], p[T[:, 2]] - p[T[:, 0]]
@@ -342,6 +351,12 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
     ovira = lambda q: nd.map_coordinates(organ, ((q - LO[:2]) / H - 0.5).T, order=1, mode="nearest")
     deblo = CubicSpline(np.linspace(0, 1, len(DEBLO)), DEBLO)(u)
     return V, N, I, np.tile(0.5 + 0.18 * mast - 0.12 * guba, 2), zile_oporka(rob * H + LO[:2] + 0.5 * H, deblo, (zadnja, sprednja, ovira), 7.0 if ds > 5 else 4.0, 4 if ds > 5 else 6)
+
+
+def blago(P, strmina):
+    """Globina žile z omejeno strmino: kotanje lista premosti, na grebenih ostane na površini."""
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, :2], axis=0), axis=1))]
+    return (P[:, 2] + strmina * np.abs(d[:, None] - d[None])).min(1)
 
 
 def zile_oporka(rob, koren, ploskve, ds, m):
@@ -410,13 +425,14 @@ def zile_oporka(rob, koren, ploskve, ds, m):
         P[:, 2] -= np.maximum(np.r_[0, ras], np.r_[ras, 0])
         rob_ = np.minimum(np.arange(len(P)), np.arange(len(P))[::-1]) * L / (len(P) - 1) / (9 if r0 > 2 else 4)
         P[:, 2] += (1.9 * (1 - np.clip(rob_, 0, 1)) * (r0 > 0.9) - 0.35) * r[:, 0]  # konca debel in vej potoneta v maščevje
+        P[:, 2] = np.maximum(blago(P, 0.7), P[:, 2] - 1.1)  # kotanjo med gubama lista žila premosti v blagem loku, ne v stopnici
         meja, spredaj = ovira(P[:, :2]) - 1.4, sprednja(P[:, :2])
         spredaj = np.where(np.isnan(spredaj), P[:, 2], spredaj)
         blizu = P[:, 2] - r[:, 0] < meja
-        r[blizu, 0] = np.clip((spredaj - meja)[blizu] / 2, 0.5 * r[blizu, 0], r[blizu, 0])
+        r[blizu, 0] = np.clip((spredaj - meja)[blizu] / 2, 0.35 * r[blizu, 0], r[blizu, 0])
         P[:, 2] = np.where(blizu, np.maximum(P[:, 2], np.minimum(meja + r[:, 0], spredaj)), P[:, 2])
-        P[:, 2] = np.minimum(P[:, 2], np.maximum(spredaj - 1.15 * r[:, 0], zp - r[:, 0]))  # spredaj, med zankami, ne pogleda ven
-        if r0 < 0.9 and (P[:, 2] - r[:, 0] < zp - 0.15).mean() < 0.8:  # lok ali vejica, ki je večinoma v maščevju, bi bila videti kot rdeče pike
+        P[:, 2] = np.minimum(P[:, 2], np.maximum(spredaj - np.where(blizu, 0.8, 1.15) * r[:, 0], zp - r[:, 0]))  # spredaj, med zankami, ne pogleda ven
+        if r0 < 0.9 and (P[:, 2] - r[:, 0] < zp - 0.15).mean() < 0.8:  # lok ali vejica, ki je večinoma v maščevju, bi bila videti kot rdeče pike (varovalo za drugačno rast)
             continue
         t = np.gradient(P, axis=0)
         t /= np.linalg.norm(t, axis=1, keepdims=True)
@@ -457,7 +473,7 @@ def mreza(Q):
 
 
 def main(mapa):
-    blok, crevo, zadnji = ovire(mapa)
+    blok, crevo, zadnji, mezo = ovire(mapa)
     obm = prostor(blok, crevo)
     vrv = f"{mapa}/vrv.npy"  # rast traja približno 3 min; za nov poskus oblike cevi se bere shranjena (za novo rast jo izbriši)
     if not os.path.exists(vrv):
@@ -488,7 +504,7 @@ def main(mapa):
             u, inv = np.unique(tr, return_inverse=True)
             izhod[ime][del_] = dict(P=(V[u] / 1000).round(6).ravel().tolist(), N=N[u].round(4).ravel().tolist(), A=ao[u].round(3).tolist(), I=inv.ravel().tolist())
         # oporek je svoja struktura, senči se enako
-        V, N, I, mast, (Vz, Nz, Iz, vrsta) = oporek(C, obris_cevi, blok, zadnji, obm, 6.0 if ime == "telo" else 4.0)
+        V, N, I, mast, (Vz, Nz, Iz, vrsta) = oporek(C, obris_cevi, blok, zadnji, mezo, obm, 6.0 if ime == "telo" else 4.0)
         ao = np.clip(0.85 + 0.5 * mast - 0.5 * vzorec(o1, V + N * 2.5) - 0.45 * vzorec(o2, V + N * 6), 0.35, 1)
         V, N, I, ao = np.vstack([V, Vz]), np.vstack([N, Nz]), np.vstack([I, Iz + len(V)]), np.r_[ao, np.clip(1.1 - 0.45 * vzorec(o2, Vz + Nz * 6), 0.6, 1)]
         vrsta = np.r_[np.zeros(len(V) - len(Vz), int), vrsta]

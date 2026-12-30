@@ -138,7 +138,7 @@ export function merilecOkvirja(n = 5) {
   };
 }
 
-// Mapa modelov telesa: podrobni modeli (telo-hd, ~3,9 M trikotnikov, 33,3 MB) samo na računalniku, sicer telo (telefonski
+// Mapa modelov telesa: podrobni modeli (telo-hd, ~3,9 M trikotnikov, 33,5 MB) samo na računalniku, sicer telo (telefonski
 // nabor, ~2,1 M, 21 MB). Pravilo: kakovost »visoka« (samodejno ali ročna izbira) in naprava brez zaslona na dotik
 // (naDotik), vsaj 4 GB pomnilnika (ali neznano) in zaslon vsaj 1024 px po daljši strani. Telefon in tablica vedno telo.
 export function mapaTelesa({ kakovost, grobKazalec = false, pomnilnik = null, zaslon = 0, varcno = false } = {}) {

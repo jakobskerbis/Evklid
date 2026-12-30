@@ -45,6 +45,15 @@ function oglatih({ t, n, I }, prag) {
   }
   return slabi / vsi;
 }
+// Vogali trikotnikov, pri katerih gleda normala točke v nasprotno smer kot ploskev: tam se cev na notranji strani zavoja prepogne skozi sebe.
+function prepognjenih({ t, n, I }) {
+  let k = 0;
+  for (let i = 0; i < I.length; i += 3) {
+    const [a, b, c] = I.slice(i, i + 3), u = minus(t[b], t[a]), v = minus(t[c], t[a]), f = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    for (const e of [a, b, c]) if (skalar(f, n[e]) < 0) k++;
+  }
+  return k;
+}
 // Robovi, ki jih ne delita natanko dva trikotnika (0 = zaprta površina).
 function odprtih({ m, I }) {
   const r = new Map();
@@ -100,6 +109,8 @@ test("tanko črevo: tešče in vito črevo se stikata, sta gladki in vodita od d
   for (const d of ["telo", "telo-hd"]) {
     const [J, L] = [await del(`${d}/organi.glb`, "Jejunum"), await del(`${d}/organi.glb`, "Ileum")];
     assert.ok(oglatih(J, 0.0011) < 0.02 && oglatih(L, 0.0011) < 0.02, `${d}: cev je oglata`);
+    const x = prepognjenih(J) + prepognjenih(L);
+    assert.ok(x < 120, `${d}: zaščipnjeni zavoji (${x} vogalov; črevo pred blagimi zavoji 318 in 404)`);
     assert.ok(J.I.length + L.I.length > 3 * (d === "telo" ? 10000 : 30000), `${d}: premalo trikotnikov`);
     assert.deepEqual([odprtih(J), odprtih(L)], [0, 0], `${d}: oba dela sta zaprta`);
     if (d === "telo-hd") {
@@ -161,7 +172,7 @@ test("tanko črevo leži za veliko pečico in ne sili skoznjo; oporek je zaprt l
     const jeZila = (i) => Math.min(M.barva[i][1], M.barva[i][2]) < 0.5, tz = M.t.filter((_, i) => jeZila(i)), list = { t: M.t, I: [] };
     for (let i = 0; i < M.I.length; i += 3) if (!jeZila(M.I[i]) && !jeZila(M.I[i + 1]) && !jeZila(M.I[i + 2])) list.I.push(M.I[i], M.I[i + 1], M.I[i + 2]);
     const obListu = obPloskvi(tz, list), nadPragom = (f) => obListu.filter(f).length / obListu.length;
-    assert.ok(nadPragom(([z, a]) => z < a - 0.004) < 0.04, `${d}: žile visijo za oporkom`);
+    assert.ok(nadPragom(([z, a]) => z < a - 0.004) < 0.04, `${d}: žile visijo za oporkom (${nadPragom(([z, a]) => z < a - 0.004)})`);
     assert.ok(nadPragom(([z, , b]) => z > b + 0.001) < 0.005, `${d}: žile gledajo skozi oporek med zanke`);
     for (const [ime, o] of [["dvanajstnik", D], ["leva skupna črevnična arterija", Z[0]], ["desna skupna črevnična arterija", Z[1]]]) {
       const globina = Math.max(...obPloskvi(tz, o).map(([z, a, b]) => Math.min(z - a, b - z)));
