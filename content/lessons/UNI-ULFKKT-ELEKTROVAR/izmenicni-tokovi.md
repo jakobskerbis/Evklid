@@ -71,7 +71,7 @@ Moči tvorijo **trikotnik moči**: $P$ vodoravno, $Q$ navpično, $S$ hipotenuza,
 
 *Preveri:* koliko je $P$ pri čisti tuljavi? (Nič, ker je $\varphi = 90^\circ$ in $\cos 90^\circ = 0$.)
 
-**Kompenzacija.** Kondenzator, vezan vzporedno k induktivnemu bremenu, ima jalovo moč nasprotnega predznaka, $Q_C = U^2/X_C = \omega C U^2$. Napetost na bremenu ostane ista, zato se $P$ ne spremeni; skupna jalova moč $Q - Q_C$ pa pade, z njo $S$ in tok v dovodu. Za dvig faktorja moči s $\cos\varphi_1$ na $\cos\varphi_2$ potrebujemo $Q_C = P(\tan\varphi_1 - \tan\varphi_2)$, ker je $Q = P\tan\varphi$.
+**Kompenzacija.** Kondenzator, vezan vzporedno k induktivnemu bremenu, ima jalovo moč nasprotnega predznaka, $Q_C = U^2/X_C = \omega C U^2$. Napetost na bremenu ostane ista, zato se $P$ ne spremeni; skupna jalova moč $Q - Q_C$ pa pade, z njo $S$ in tok v dovodu, dokler $Q_C$ ne preseže $Q$. Za dvig faktorja moči s $\cos\varphi_1$ na $\cos\varphi_2$ potrebujemo $Q_C = P(\tan\varphi_1 - \tan\varphi_2)$, ker je $Q = P\tan\varphi$.
 
 Sošolec je izračunal $S$, ne $P$. To je jedro napake iz uvoda.
 
@@ -164,7 +164,7 @@ $C = \dfrac{Q_C}{2\pi f U^2} = \dfrac{1312}{2\pi \cdot 50 \cdot 230^2}\,\mathrm{
 - Reaktanci: $X_L = \omega L$ (tok zaostaja $90^\circ$), $X_C = 1/(\omega C)$ (tok prehiteva $90^\circ$).
 - Impedanca: $Z = \sqrt{R^2 + (X_L - X_C)^2}$, $I = U/Z$, $\cos\varphi = R/Z$.
 - Moči: $P = UI\cos\varphi$ (W), $Q = UI\sin\varphi$ (var), $S = UI$ (VA), $S^2 = P^2 + Q^2$.
-- Kompenzacija: vzporedni kondenzator zmanjša $Q$ in tok, $P$ ostane enaka.
+- Kompenzacija: vzporedni kondenzator zmanjša $Q$ in tok, dokler $Q_C$ ne preseže $Q$; $P$ ostane enaka.
 
 ## Za izpit
 

@@ -192,7 +192,7 @@ $t_2 = 0{,}2 - \dfrac{-0{,}19033}{8{,}14354} \approx 0{,}2 + 0{,}02337 \approx 0
 
 - Nelinearne enačbe zapišemo kot $f(x) = 0$ in iščemo ničlo numerično, ko formule ni.
 - Bisekcija: začni z $[a, b]$, kjer $f(a)$ in $f(b)$ nimata istega predznaka; razpolavljaj in obdrži polovico s spremembo predznaka. Po $n$ korakih je širina $\frac{b-a}{2^n}$. Zanesljiva, linearna konvergenca.
-- Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Potrebuje odvod in dober začetni približek; blizu ničle kvadratična konvergenca (decimalke se podvajajo). Odpove pri $f'(x_n) \approx 0$ ali lahko skoči k drugi ničli.
+- Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Potrebuje odvod in dober začetni približek; blizu ničle z $f'(r) \neq 0$ kvadratična konvergenca (decimalke se podvajajo). Odpove pri $f'(x_n) \approx 0$ ali lahko skoči k drugi ničli.
 - Ustavitveni pogoj: popravek oziroma širina intervala pod toleranco in največje število korakov.
 - Primer: zdravilo s $c(t) = 10\,t\,e^{-t/2}$ deluje od približno $0{,}22\,\mathrm{h}$ do $7{,}15\,\mathrm{h}$ po zaužitju.
 
@@ -238,7 +238,7 @@ Izpelji Newtonovo iteracijsko formulo iz enačbe tangente. Nato natančno navedi
 3. Če je $f'(x_n) \ne 0$, delimo: $x_{n+1} - x_n = -\frac{f(x_n)}{f'(x_n)}$, torej $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.
 4. Bisekcija: če je $f$ zvezna na $[a, b]$ in je $f(a)\,f(b) < 0$, po Bolzanovem izreku obstaja ničla $r \in (a, b)$. V vsakem koraku obdržimo polovico, na kateri se predznak še menja, zato pogoja veljata tudi na novem intervalu in ničla ostane ujeta.
 5. Ocena napake: po $n$ korakih je širina intervala $\frac{b-a}{2^n}$, njegova sredina pa je od ničle oddaljena največ $\frac{b-a}{2^{n+1}}$. Ta meja gre proti $0$, zato bisekcija konvergira za vsako tako funkcijo, in sicer linearno.
-6. Newton nima ujetega intervala: približek je odvisen le od tangente v eni točki. Če je $f'(x_n) = 0$, tangenta osi ne seka in formula deli z nič; če je $f'(x_n)$ majhen, približek odleti daleč in lahko konvergira k drugi ničli ali sploh ne.
+6. Newton nima ujetega intervala: približek je odvisen le od tangente v eni točki. Če je $f'(x_n) = 0$ in $f(x_n) \neq 0$, tangenta osi ne seka in formula deli z nič; če je $f'(x_n)$ majhen, približek odleti daleč in lahko konvergira k drugi ničli ali sploh ne.
 7. Sklep: kvadratična konvergenca Newtonove metode je zagotovljena le v dovolj majhni okolici enostavne ničle ($f'(r) \ne 0$, $f$ dvakrat zvezno odvedljiva). Zato program potrebuje največje število korakov, začetni približek pa pogosto poiščemo z bisekcijo.
 
 ### Naloga 3

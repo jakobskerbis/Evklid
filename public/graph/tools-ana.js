@@ -7,6 +7,7 @@ import { integralOf, integralErrorKey } from "./scisolve.js";
 import { fn, derivative, toTex, roots, limit, taylor, V, odeSolve, measurement, propagate, roundMeasurement } from "./anacore.js";
 import { createPlot3d } from "./plot3d.js";
 import { compile, integrateInfo, withIntegralBudget } from "./math.js";
+import { odvodVTocki } from "./odvod-tocka.js";
 
 /** ctx: { t, icon, num(v), card(html), err(msg), insertBtn(v), comma() } */
 export function anaTools(ctx) {
@@ -96,8 +97,8 @@ export function anaTools(ctx) {
           let html = row(`f'(x) = ${toTex(d1)}`) + row(`f''(x) = ${toTex(d2)}`);
           if (Number.isFinite(x0)) {
             const fx = f(x0);
-            const k = fnFromNode(d1)({ x: x0 });
-            html += row(`f'(${tnum(x0)}) = ${exact(k)}`, k);
+            const k = odvodVTocki(f, x0, fnFromNode(d1)({ x: x0 })); // |x| pri 0: odvoda ni, ne 0 (AUDIT-323)
+            html += Number.isNaN(k) ? `<p class="muted tl-note">${esc(t(Number.isFinite(fx) ? "sc.errNoDeriv" : "sc.errNoDerivDomain"))}</p>` : row(`f'(${tnum(x0)}) = ${exact(k)}`, k);
             if (Number.isFinite(fx) && Number.isFinite(k)) html += `<p class="muted tl-note">${esc(t("sc.ana.tangent"))}: ${texHtml(`y = ${lineTex(k, fx - k * x0)}`)}</p>`;
           }
           out.innerHTML = card(html);

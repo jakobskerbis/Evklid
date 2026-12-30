@@ -159,7 +159,7 @@ $0{,}12 \cdot 300\,\mathrm{mm} = 36\,\mathrm{mm}$, kar je $36\,\mathrm{L/m^2}$. 
 
 - **»Več vode v tleh, več vode za rastlino.«** Glina ima pri TV še $28\,\%$ vode, ki je rastlina ne doseže. Za rastlino šteje razlika PK − TV, ne skupna vsebnost.
 - **PK je največja vsebnost vode.** Največ vode je v nasičenih tleh. Gravitacijska voda pri PK že odteče; dokler stoji v porah, rastlinam manjka zraka.
-- **Masni delež kot volumski.** Če vstaviš $w = 25\,\%$ neposredno v formulo za RDV, dobiš premalo vode. Najprej pomnoži z volumsko gostoto tal.
+- **Masni delež kot volumski.** Če vstaviš $w = 25\,\%$ neposredno v formulo za RDV, dobiš pri tleh z volumsko gostoto nad $1\,\mathrm{g/cm^3}$ premalo vode. Najprej pomnoži z volumsko gostoto tal.
 - **Napačna smer potenciala.** Bolj negativen potencial ni »manj sesanja«, ampak več. Voda teče od $-33\,\mathrm{kPa}$ proti $-1500\,\mathrm{kPa}$, iz vlažnega v suho.
 - **Vsa voda pri PK je dostopna.** Kdor zalogo računa kot $\theta_{PK} \cdot z$, pozabi odšteti vodo pod točko venenja in precenjuje, koliko časa bo rastlina zdržala.
 

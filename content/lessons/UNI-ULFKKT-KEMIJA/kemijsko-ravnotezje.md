@@ -305,7 +305,7 @@ Ravnotežno zmes iz Primera 1 ($[\mathrm{N_2O_4}] = 0{,}0400\,\mathrm{mol/L}$, $
 2. **Kvocient:** $Q = 0{,}0240^2/0{,}0800 = 7{,}2 \cdot 10^{-3} = 2K_c$. Ker je $Q > K_c$, teče reakcija v levo (k manj molekulam plina), kot napove Le Chatelier.
 3. **Preglednica:** $[\mathrm{NO_2}] = 0{,}0240 - 2z$, $[\mathrm{N_2O_4}] = 0{,}0800 + z$.
 4. **Enačba:** $(0{,}0240 - 2z)^2 = 3{,}6 \cdot 10^{-3}\,(0{,}0800 + z)$ oziroma $4z^2 - 0{,}0996\,z + 2{,}88 \cdot 10^{-4} = 0$.
-5. **Rešitev:** $z = 0{,}003\,34\,\mathrm{mol/L}$ (druga rešitev, $z \approx 0{,}0215$, bi dala negativno $[\mathrm{NO_2}]$).
+5. **Rešitev:** $z = 0{,}003\,34\,\mathrm{mol/L}$ (druga rešitev, $z \approx 0{,}0216$, bi dala negativno $[\mathrm{NO_2}]$).
 6. **Novo ravnotežje:** $[\mathrm{NO_2}] = 0{,}0173\,\mathrm{mol/L}$, $[\mathrm{N_2O_4}] = 0{,}0833\,\mathrm{mol/L}$. Preizkus: $0{,}0173^2/0{,}0833 \approx 3{,}6 \cdot 10^{-3}$.
 7. **Stopnja disociacije** $\mathrm{N_2O_4}$: pred stiskanjem je razpadlo $0{,}0120/2 = 0{,}006\,\mathrm{mol/L}$ od skupaj $0{,}0400 + 0{,}006 = 0{,}046\,\mathrm{mol/L}$, po stiskanju sta obe vrednosti dvakratni ($0{,}0120$ od $0{,}092\,\mathrm{mol/L}$), v novem ravnotežju pa je razpadlo le še $0{,}0120 - 0{,}003\,34 = 0{,}008\,66\,\mathrm{mol/L}$. Stopnja pade s $0{,}006/0{,}046 = 13{,}0\,\%$ na približno $9{,}4\,\%$. Koncentracija $\mathrm{NO_2}$ je sicer večja kot pred stiskanjem ($0{,}0173 > 0{,}0120$), a manjša kot takoj po njem ($0{,}0240$): motnja je le delno izničena.
 
