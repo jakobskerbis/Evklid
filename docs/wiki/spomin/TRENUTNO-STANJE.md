@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:54 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 06:02 UTC.
 
 - **Niti z zapisom:** 11, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 6. **Blokade:** 4. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
@@ -33,6 +33,7 @@
 
 ## Zadnje odločitve
 
+- 30. 12. 2026 [ADR-000161](cakajo/ADR-000161.md) Najdbo P0 ali P1 zapre neodvisen pregledovalec, ne ChatGPT
 - 26. 11. 2026 [ADR-000160](cakajo/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine
 - 26. 11. 2026 [ADR-000159](cakajo/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev
 - 26. 11. 2026 [ADR-000158](cakajo/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo

@@ -1,7 +1,7 @@
 # Opozorila
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:54 UTC.
+> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 06:02 UTC.
 
 - UI in UX izboljšave (profil B, docs/koordinacija.md §2): ni delovnega zapisa
 - Prevzemi delo profila B (koordinator A) (profil A, docs/koordinacija.md §2): ni delovnega zapisa
@@ -25,3 +25,4 @@
 - register: ADR-000155: izjema_od kaže na neobstoječ ADR-000083 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000083)
 - register: ADR-000156: povezane kaže na neobstoječ ADR-000072 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000072)
 - register: ADR-000157: povezane kaže na neobstoječ ADR-000065 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000065)
+- register: ADR-000161: povezane kaže na neobstoječ ADR-000105 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000105)
