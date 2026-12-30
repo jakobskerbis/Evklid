@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1fa0f7a0f7`. Vsebina nazadnje spremenjena: 2026-12-30 07:25 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `070dd09908`. Vsebina nazadnje spremenjena: 2026-12-30 07:39 UTC.
 
 - **Niti z zapisom:** 11, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 8. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 28.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 27.
 
 ## Združeno, a še ne objavljeno
 
+- Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)
 - Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)
 - Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) (#1701)
 - Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366) (#1696)
@@ -24,8 +25,8 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | Vse odobrene srednje napake 30. 12. združene (#1704, #1709) | Ostanek AUDIT-323 v znanstvenem kalkulatorju (hitra pot za reševalnik); nato AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 07:39Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | 31 najdb iz kartice j »Popravi resni in srednje« (30. 12.): moji popravki in obe resni napaki (337, 338) so v main; #1708 (ostanek AUDIT-360) čaka zelen CI | Združi #1708 ob zelenem CI; 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 07:25Z |
-| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | PR #1709 (AUDIT-340–349, 351) usklajen z main 1fa0f7a0f, CI teče; združim, ko je zelen (pravilo j 30. 12.: preverjen popravek kode brez kartice) | Ostanek AUDIT-323 (znanstveni kalkulator: odvod v točki kot graf) s hitro potjo v reševalniku; nato AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 07:24Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1705 združen (1fa0f7a0f), tok spomin.yml deluje na main (zagon 52702315402), wiki objavljen, #1689 zaprt, živa tabla skrčena | končno poročilo j; nato tedensko vzdrževanje ob četrtkih | 2026-12-30 07:24Z |
 | [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md) | DEJAVNA | #1695 je združen (dc4b874ee); odprt #1710 (ostanek AUDIT-326) | Združi #1710 ob zelenem CI po vrsti s table; lastnik zapis preveri in dopolni | 2026-12-30 07:23Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | DEJAVNA | #1702 je združen (89c5e873c) | Okrog 6. 1. 2027 ponovi meritev ponovitev testov (cilj pod 10 % PR-jev, manjše je boljše); #1705 in prejšnji zagoni kažejo ponovitve pri anketa-teden-splet, povabi-brskalnik, … | 2026-12-30 07:23Z |
