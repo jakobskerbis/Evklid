@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 20:08 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 20:18 UTC.
+
+## Izboljšaj 3D modele laboratorija in atlasa
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
+- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
+- **Naslednji korak:** združi ob zelenem CI in pošlji SHA niti ChatGPT-revizije; 31. 12. 5:20 preveri #1677 in #1669 v živo
+- **Veja:** `lab-388` na `97f4e78dfd4f`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Prevedi cel Evklid v angleščino
 
@@ -32,14 +40,6 @@
 - **Naslednji korak:** 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
 - **Veja:** `(ločen HEAD)` na `a6a8306dadde`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
-
-## Izboljšaj 3D modele laboratorija in atlasa
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
-- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
-- **Naslednji korak:** 31. 12. po 5. uri preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho
-- **Veja:** `lab-fototri` na `e9b046ecb821`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Izboljšaj UI/UX po celem Evklidu
 
@@ -113,6 +113,10 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1720](https://github.com/jakobskerbis/Evklid/pull/1720) Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388) · veja `claude/project-thread-fsvpsk`
+- [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) Zvezek: število v e-zapisu pred enoto (AUDIT-381) · veja `claude/project-thread-oq9k7t-a381`
+- [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto · veja `claude/project-thread-onj59l-n539-osem`
+- [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) 3D ikone brez povezave tudi po menjavi sloga (AUDIT-387) · veja `claude/project-thread-fkdbjx`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
 - [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`

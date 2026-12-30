@@ -1,6 +1,38 @@
 {
  "pri": [
   {
+   "number": 1720,
+   "title": "Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-fsvpsk"
+   }
+  },
+  {
+   "number": 1719,
+   "title": "Zvezek: število v e-zapisu pred enoto (AUDIT-381)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-oq9k7t-a381"
+   }
+  },
+  {
+   "number": 1718,
+   "title": "AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-osem"
+   }
+  },
+  {
+   "number": 1717,
+   "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-fkdbjx"
+   }
+  },
+  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
