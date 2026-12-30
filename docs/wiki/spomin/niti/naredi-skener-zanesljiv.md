@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: skener
 veja: claude/project-thread-0kda1p
-commit: "1ab2d1291c65"
-pr: ["1695"]
+commit: "1ae61e71d922"
+pr: ["1695", "1710"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T05:09Z
+posodobljeno: 2026-12-30T07:23Z
 prebral: 2026-12-30T05:09Z
 ---
 # Naredi skener zanesljiv
@@ -18,19 +18,19 @@ Skener naj bere in računa zanesljivo; j, 30. 12. 2026: popravi AUDIT-326, 328, 
 
 ## Zdaj
 
-#1695 je pregledan (tudi nit kalkulatorja: PASS) in čaka na #1697
+#1695 je združen (dc4b874ee); odprt #1710 (ostanek AUDIT-326)
 
 ## Naslednji korak
 
-Ko je #1697 združen, uskladi #1695 z main, združi ob zelenem CI in SHA pošlji niti revizije in niti kalkulatorja
-
-## Blokade
-
-- 2026-12-30 05:09Z: čaka združitev #1697
+Združi #1710 ob zelenem CI po vrsti s table; lastnik zapis preveri in dopolni
 
 ## Neizvedeno in znane napake
 
 - 2026-12-30 05:09Z: znan robni primer 2^3^2/2 m
+
+## Opravljeno
+
+- 2026-12-30 07:23Z: rešeno (blokade): 2026-12-30 05:09Z: čaka združitev #1697
 
 ## Testi
 
