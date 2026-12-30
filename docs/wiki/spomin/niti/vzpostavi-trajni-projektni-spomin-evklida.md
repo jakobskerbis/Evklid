@@ -6,8 +6,8 @@ podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
 commit: "33fe8f82dc7b"
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T04:55Z
-prebral: 2026-12-30T04:55Z
+posodobljeno: 2026-12-30T05:03Z
+prebral: 2026-12-30T05:03Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
 
@@ -54,4 +54,4 @@ Napiši selitveni skript (podatki o ~100 odločitvah iz Navodila.md, Odlocitve.m
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+5 datotek ni v commitu in jih izguba vsebnika izbriše: `docs/wiki/Navodila.md`, `docs/wiki/Odlocitve.md`, `docs/wiki/odlocitve/`, `docs/wiki/samodejno/register-odlocitev.md`, `docs/wiki/spomin/`
