@@ -16,11 +16,16 @@ Komentarji v [#539](https://github.com/jakobskerbis/Evklid/issues/539) so dnevni
 
 ## 1. Pred delom (vsaka nit, vsakič)
 
-1. Preberi to ploščo, živi del in zadnjih 5 komentarjev #539.
+1. Preberi to ploščo, živi del (najprej razdelek »Stalna navodila j za vse profile«) in zadnjih 5 komentarjev #539.
 2. Preveri lastništvo datotek, ki jih boš spremenil (razdelek 3).
 3. Preveri odprte PR za isto področje (ukaz v živem delu).
 4. Če je možen spor, najavi prevzem v živem delu, v razdelku svojega profila (datoteke, veja, PR).
 5. Delaj na svoji veji in v svojem worktree. Ena veja naenkrat na pisca.
+
+**Vsak ukaz j dobijo vsi profili** (j, 30. 12. 2026: »Naj vsak moj ukaz dobijo vsi profili«; da gre za trajna navodila in odločitve, ne posamezna opravila, je razlaga koordinatorja). Nit, ki dobi trajno navodilo ali odločitev j, jo isti
+dan vpiše v živi del, razdelek »Stalna navodila j za vse profile« (datum, besedilo ali kartica, vir). Posamezna
+opravila se tja ne prepisujejo, da jih dva profila ne delata dvakrat. Ko navodilo pride sem, v `CLAUDE.md` ali wiki,
+vrstica v živem delu dobi povezavo na PR.
 
 Brez uskladitve nobena nit ne spreminja datotek druge aktivne niti. Najdbo pošlji lastniku:
 za kalkulator in preverjanje v register (`docs/revizija/register.md`, naslednji prosti AUDIT ID), za UI v
@@ -77,6 +82,17 @@ na koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
 
 ## 4. Kaj nit sme sama in kaj potrebuje j
 
+**Manj kartic (j, 30. 12. 2026, kartica »Limit in manj kartic«; velja pred starejšimi pravili v tem razdelku).**
+Preverjen popravek kode nit združi sama, brez kartice. Preverjen pomeni: neodvisni pregledi po `docs/pregled.md`,
+vse najdbe popravljene, CI popolnoma zelen, regresijski test (razdelek 8). Kartica j ostane za videz, vsebino, cene,
+plačila in vse, kar gre k ljudem ali v javnost. Razlaga koordinatorja, ne beseda j: na kartici ostanejo tudi nove
+funkcije, poziv inštruktorja, osebni podatki, računi in varnost; tudi popravki kalkulatorja in preverjanja sledijo temu
+pravilu (lastništvo ene niti ostane). PR z oznako NE ZDRUŽI v naslovu (med njimi #646 in #934) se kot doslej ne
+združi brez izrecne odločitve j. Ob dvomu kartica. Skill `kako-odloca-j` B1b, dokaz D215.
+Ista kartica uvaja dnevno mejo porabe z rezervo za nujne napake; številke so v navodilih projekta, ne tu (javni repozitorij).
+
+Spodnje pravilo B1a ostane za čiste pospešitve (meritev prej in potem).
+
 **Pravilo j (B1a).** j, 1. 12. 2026, naročilo koordinacije v seji koordinatorja B, dobesedno:
 »Izboljšave učinkovitosti in hitrosti ne potrebujejo dodatne odobritve j, če ne spreminjajo funkcionalnosti.
 Še vedno so obvezni: ustrezni neodvisni pregledi, popolnoma zelen CI, dokazljiva meritev pred spremembo in po njej,
@@ -96,10 +112,10 @@ Primeri: hitrejši testi in CI, zagon, nalaganje, manj računanja ali prenosa, m
   naborih (`test/fixtures/preverjanje/` in obstoječi testi), zapis za zapisom;
 - lastništvo datotek velja tudi za B1a (to sicer zahteva CLAUDE.md).
 
-**Kalkulator:** CLAUDE.md zanj zahteva kartico j za vsako združitev. Ta ostane, dokler j ne potrdi, da je čista
-pospešitev z enakimi izidi na referenčnih naborih ne potrebuje (živi del, »Čaka j«).
+**Kalkulator:** od 30. 12. 2026 se preverjen popravek kalkulatorja združi brez kartice (pravilo »Manj kartic« zgoraj,
+razlaga koordinatorja; prej kartica j, 25. 11.); nova funkcija kalkulatorja ostane na kartici.
 
-**Kartica j** ostane obvezna tudi za vsako združitev, ki ni B1a, in za vsako objavo (razdelek 1).
+**Kartica j** ostane obvezna za vsako združitev, ki ni preverjen popravek kode ali B1a, in za vsako objavo (razdelek 1).
 Podrobnosti in dokazi: skill `.claude/skills/kako-odloca-j/SKILL.md`.
 
 ## 5. Kartice za j
@@ -169,6 +185,7 @@ drugega profila, če tudi ta ne odgovori) pripravi predajo v živem delu ali v `
 
 | Pravilo | Kje |
 |---|---|
+| Manj kartic: preverjen popravek kode brez kartice; vsak trajni ukaz j dobijo vsi profili | j, 30. 12. 2026, kartica »Limit in manj kartic« in klepet projekta; razdelka 1 in 4 |
 | Trije pregledi, majhen popravek 1 + 1 | `docs/pregled.md` |
 | Kakovost pred žetoni, model, predaja niti | `docs/token-rules.md` |
 | Kalkulator: ena seja; prevodi: 6 živih jezikov | `CLAUDE.md` |

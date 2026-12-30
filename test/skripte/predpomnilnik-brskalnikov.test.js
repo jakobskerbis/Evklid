@@ -21,4 +21,8 @@ test("predpomnilnik brskalnikov: ista različica in isti ključ v testi.yml in v
   assert.deepEqual(kombinacije.map((b) => predloga.replace("${{ matrix.brskalniki }}", b)).sort(), kljuci.sort());
   for (const b of kombinacije) assert.ok(testi.includes(`namesti-brskalnike.sh ${b.replace("-", " ")}\n`), b);
   assert.doesNotMatch(testi, /run:.*--with-deps/, "--with-deps nadgradi tudi pakete, ki jih slika že ima");
+  // ročna meritev zmogljivosti bere isti predpomnilnik
+  const meritev = beri(".github/workflows/meritev-zmogljivosti.yml");
+  assert.equal(razlicica(meritev), razlicica(testi));
+  assert.ok(kljuci.includes(enotno(/ key: (apt2-.*)$/m.exec(meritev)[1])));
 });
