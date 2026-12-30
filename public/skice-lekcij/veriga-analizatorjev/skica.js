@@ -9,7 +9,7 @@ const SEME = 5;
 const st = (v, d = 0) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false }).replace("-", "−");
 const r1 = (v) => +v.toFixed(1);
 const T = (x, y, s, k = "") => `<text x="${r1(x)}" y="${r1(y)}" class="${k}">${s}</text>`;
-const odst = (d) => `${st(100 * d, 1)} %`;
+const odst = (d) => `${st(100 * d + 1e-9, 1)} %`;
 const verjetnosti = (koti) => koti.map((a, i) => (1 + cos(((a - (i ? koti[i - 1] : 0)) * PI) / 180)) / 2);
 const izracunaj = (koti) => verjetnosti(koti).reduce((p, q) => p * q, 1);
 const enaki = (n) => Array.from({ length: n }, (_, i) => (180 * (i + 1)) / n);
@@ -100,7 +100,7 @@ SKICE.veriga = (root) => {
     if (!W) return;
     const P = postavitev(W);
     const prazno = faza === "napoved" && krog === 1;
-    let a = `<path class="smerk" d="M8 9v9H4l7 8 7-8h-4V9z"/>` + T(24, 18, "vstopajo atomi v stanju +z", "mu");
+    let a = `<path class="smerk" d="M8 26v-9H4l7-8 7 8h-4v9z"/>` + T(24, 18, "vstopajo atomi v stanju +z", "mu");
     for (let v = 0; v < P.vrst; v++) {
       const y = mesto(W, v * P.vVrsti).y;
       const zadnji = min(koti.length, (v + 1) * P.vVrsti) - 1;
@@ -310,6 +310,8 @@ SKICE.veriga = (root) => {
     veriga([...koti.slice(0, izbran), round((pred + koti[izbran]) / 10) * 5, ...koti.slice(izbran)], izbran);
   });
   gumb("odstrani").addEventListener("click", () => veriga(koti.filter((_, i) => i !== izbran), izbran));
+  // Gumb, ki se ob kliku onemogoči, bi izgubil fokus: s tipkovnico nadaljujemo na drsniku.
+  for (const b of el.querySelectorAll('[data-p], [data-a="vstavi"], [data-a="odstrani"]')) b.addEventListener("click", () => b.disabled && drs.focus({ preventScroll: true }));
   svg.addEventListener("click", (e) => {
     if (krog !== 4 || faza === "tece") return;
     const r = svg.getBoundingClientRect();
@@ -332,6 +334,7 @@ SKICE.veriga = (root) => {
     nastavi("napoved");
     vse();
     el.querySelector("[data-q]").focus({ preventScroll: true });
+    pokazi();
   });
 
   vse();

@@ -245,6 +245,7 @@ SKICE.rep = (root) => {
     izberi(4);
     izberi(2);
     drs.focus({ preventScroll: true });
+    pokazi();
   });
   gumb("nova").addEventListener("click", () => {
     krog = 1;
@@ -256,6 +257,7 @@ SKICE.rep = (root) => {
     slika();
     povej();
     el.querySelector("[data-q]").focus({ preventScroll: true });
+    pokazi();
   });
 
   povej();
