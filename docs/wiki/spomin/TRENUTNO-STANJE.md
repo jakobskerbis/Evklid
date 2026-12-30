@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d40017a4e1`. Vsebina nazadnje spremenjena: 2026-12-30 07:57 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b18fa9d3f`. Vsebina nazadnje spremenjena: 2026-12-30 08:11 UTC.
 
 - **Niti z zapisom:** 12, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 9. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
@@ -9,6 +9,7 @@
 
 ## Združeno, a še ne objavljeno
 
+- Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)
 - AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)
 - Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)
 - Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)

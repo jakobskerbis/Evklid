@@ -1,11 +1,11 @@
 {
  "pri": [
   {
-   "number": 1710,
-   "title": "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326)",
+   "number": 1711,
+   "title": "Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327)",
    "draft": false,
    "head": {
-    "ref": "claude/project-thread-0kda1p"
+    "ref": "claude/project-thread-nlvj2s-c327b"
    }
   },
   {
@@ -226,7 +226,8 @@
   "1703": "zaprt brez združitve",
   "1705": "združen 30. 12. 2026",
   "1708": "združen 30. 12. 2026",
-  "1709": "združen 30. 12. 2026"
+  "1709": "združen 30. 12. 2026",
+  "1710": "združen 30. 12. 2026"
  },
  "stanjePr": {
   "1422": "CI rdeč (1)",
@@ -236,8 +237,7 @@
   "1471": "CI zelen",
   "1669": "CI zelen",
   "1677": "CI zelen",
-  "1706": "CI zelen",
-  "1710": "CI zelen"
+  "1706": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -252,6 +252,7 @@
   "Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) (#1701)",
   "Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)",
   "Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)",
-  "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)"
+  "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)",
+  "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)"
  ]
 }
