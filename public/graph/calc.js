@@ -1449,7 +1449,7 @@ export function createCalculator(root, opts) {
     const body = o.ast2 || o.body;
     const v = o.varName || "x";
     if (!body || [...freeVars(body)].some((w) => w !== v)) return null;
-    const m = /=(?!=)\s*(.*)$/s.exec(String(it.text || ""));
+    const m = /^[^{]*?(?<![<>!=])=(?!=)\s*(.*)$/s.exec(String(it.text || "")); // ne »<=« v {x <= 0: …} (AUDIT-344)
     const f = m ? m[1].trim() : String(it.text || "").trim();
     let ufn = false;
     walk(body, (n) => n.k === "ufn" && (ufn = true)); // klic funkcije grafa (f(x) + 1): kalkulator je ne pozna
@@ -1510,21 +1510,21 @@ export function createCalculator(root, opts) {
     openPop(`${head}<div class="gc-saved"><p class="muted">${esc(t("common.loading"))}</p></div>`, anchor, onClick, "gc-pop-wide");
     pop.querySelector("form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const s = state; // odziv zapišemo v ta graf, tudi če je medtem odprt »Nov graf« (AUDIT-351: prej ga je prepisal)
       const title = e.target.title.value.trim() || defaultTitle();
-      state.title = title;
+      s.title = title;
       // shranjen graf je učenčev: vrstice iz izračuna ali naloge (auto) ostanejo tudi ob odhodu
-      for (const it of state.items) delete it.auto;
+      for (const it of s.items) delete it.auto;
       try {
-        const body = { title, data: { ...state }, thumb: await thumb() };
+        const body = { title, data: { ...s }, thumb: await thumb() };
         // že shranjen graf posodobimo; če ga medtem ni več, ga shranimo znova
-        const put = state.savedId ? await opts.api(`/api/students/${sid}/graphs/${state.savedId}`, { method: "PUT", body }).catch(() => null) : null;
+        const put = s.savedId ? await opts.api(`/api/students/${sid}/graphs/${s.savedId}`, { method: "PUT", body }).catch(() => null) : null;
         if (!put) {
           const r = await opts.api(`/api/students/${sid}/graphs`, { method: "POST", body });
-          state.savedId = r.id;
+          s.savedId = r.id;
         }
-        scheduleSave();
         opts.toast?.(t("gc.saved"));
-        closePop();
+        if (s === state) scheduleSave(), closePop();
       } catch (err) {
         opts.toast?.(err.message);
       }

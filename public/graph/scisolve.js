@@ -2,6 +2,7 @@ import { exactPiecewiseEquation, exactCompound, minDecOf, ulomekTex } from "./in
 import { blizjaNicla, blizjiKandidat, jeNicla, sredinaDotika, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
+import { solveLinear } from "./linearni-sistem.js"; // sistem linearnih enačb (AUDIT-341: koeficienti pri velikih številih)
 import { istovetnaNeenacba, nicleObTocnemPolu, poliImenovalcev, razlocniKrajisca } from "./domena-polov.js"; // poli racionalnih izrazov iz domene (AUDIT-271)
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
@@ -1099,55 +1100,6 @@ export function intervalsTex(r, comma = true, mode = "auto") {
 }
 
 // ---------- sistem linearnih enačb ----------
-
-function solveLinear(Gs, unknowns) {
-  const n = unknowns.length;
-  const at = (vec) => Gs.map((G) => G(vec));
-  const zero = new Array(n).fill(0);
-  const c0 = at(zero);
-  if (c0.some((x) => !Number.isFinite(x))) return null;
-  // šum je relativen na velikost členov |L| + |R|: 96,8(x − 88,6) = 96,8x − 8576,48 je 0 = 0 (AUDIT-301)
-  const mera = Gs.map((G) => G.mera?.(zero) ?? 1);
-  const A = Gs.map(() => new Array(n).fill(0));
-  for (let j = 0; j < n; j++) {
-    const e = zero.slice();
-    e[j] = 1;
-    const cj = at(e);
-    for (let i = 0; i < Gs.length; i++) { const d = cj[i] - c0[i]; A[i][j] = Math.abs(d) < 1e-13 * Math.max(mera[i], Gs[i].mera?.(e) ?? 1) ? 0 : Math.round(d) === 0 ? d : clean(d); } // 10⁻⁹ ni 0
-  }
-  // linearnost: preverimo v naključni točki
-  const probe = unknowns.map((_, j) => 0.73 + 1.37 * j);
-  const want = at(probe);
-  for (let i = 0; i < Gs.length; i++) {
-    const lin = c0[i] + A[i].reduce((s, a, j) => s + a * probe[j], 0);
-    if (!near(lin, want[i], 1e-8)) return null;
-  }
-  // Gaussova eliminacija z delnim pivotiranjem
-  const k2 = (m) => (m > 0 && Number.isFinite(m) ? 2 ** -Math.round(Math.log2(m)) : 1); // merilo vrstice: potenca 2 (točno)
-  const M = A.map((row, i) => [...row, Math.abs(c0[i]) < 1e-13 * mera[i] ? 0 : -c0[i]].map((v) => v * k2(Math.max(...row.map(Math.abs))))); // vrstice ~1: 10⁻⁶ ob 10⁶ (AUDIT-301)
-  const stolpec = A[0].map((_, j) => Math.max(...M.map((r) => Math.abs(r[j]))));
-  let rank = 0;
-  const pivCol = [];
-  for (let col = 0; col < n && rank < M.length; col++) {
-    let best = rank;
-    for (let i = rank + 1; i < M.length; i++) if (Math.abs(M[i][col]) > Math.abs(M[best][col])) best = i;
-    if (!(Math.abs(M[best][col]) > Math.max(1e-13 * stolpec[col], 1e-14))) continue; // relativno na stolpec (AUDIT-301)
-    [M[rank], M[best]] = [M[best], M[rank]];
-    for (let i = 0; i < M.length; i++) {
-      if (i === rank) continue;
-      const f = M[i][col] / M[rank][col];
-      for (let k = col; k <= n; k++) M[i][k] -= f * M[rank][k];
-    }
-    pivCol.push(col);
-    rank++;
-  }
-  const inconsistent = M.slice(rank).some((row) => Math.abs(row[n]) > 1e-9 * Math.max(1, ...row.map(Math.abs)));
-  if (inconsistent) return { kind: "system", unknowns, none: true };
-  if (rank < n) return { kind: "system", unknowns, many: true };
-  const values = new Array(n);
-  pivCol.forEach((col, r) => (values[col] = clean(M[r][n] / M[r][col])));
-  return { kind: "system", unknowns, values };
-}
 
 // ---------- besedilo za grafični kalkulator ----------
 
