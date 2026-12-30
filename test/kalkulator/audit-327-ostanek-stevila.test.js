@@ -98,3 +98,16 @@ test("AUDIT-327 ostanek: primerjava za številom (»3=4«, »3<4«) ni odgovor 3
   assert.equal(`${z.kind}:${z.code}`, "unit:chk.unit");
   for (const v of ["3", "3,0", "3 cm"]) assert.equal(sodba({ value: 3 }, v), "correct", v);
 });
+
+test("AUDIT-378: izraz s spremenljivko in besedo za njim (»3x^2 a«, »3x! a«) ni odgovor 3", () => {
+  for (const opts of [{}, { math: MATH }])
+    for (const dot of [false, true])
+      for (const v of ["3x^2 a", "3x! a", "3x² a", "3xy a", "3x^2 m", "3x+1", "3x-2 a", "3x ^2"]) {
+        const r = checkAnswer({ type: "number", value: 3, dot }, v, opts);
+        assert.equal(`${r.kind}:${r.mistake?.code}`, "wrong:chk.expression", `${v} ${JSON.stringify({ dot, math: !!opts.math })}`);
+      }
+  // »3x« (3-krat) in naloga z enoto ostaneta kot prej
+  assert.equal(checkAnswer({ type: "number", value: 3 }, "3x", {}).kind, "correct");
+  assert.equal(checkAnswer({ type: "number", value: 3 }, "3x a", {}).kind, "correct");
+  assert.equal(checkAnswer({ type: "number", value: 3, unit: "cm" }, "3 cm", {}).kind, "correct");
+});
