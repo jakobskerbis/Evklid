@@ -5,7 +5,7 @@
 import { t } from "./i18n.js";
 import { zadrziFokus, escZaOkno } from "./fokus-okna.js";
 import { icon } from "./icons.js";
-import { splitTasks, textInBox } from "./paper-tasks.js";
+import { splitTasks, textInBox, naPrikaz } from "./paper-tasks.js";
 
 const LIB = "/vendor/pdfjs/";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -143,7 +143,7 @@ export async function openPaperViewer(file, { title, onHelp, onClose, page: star
       const vp = page.getViewport({ scale: 1 });
       const tc = await page.getTextContent();
       if (state.closed) return loading.destroy();
-      pages.push({ page, width: vp.width, height: vp.height, items: tc.items });
+      pages.push({ page, width: vp.width, height: vp.height, items: naPrikaz(tc.items, vp) });
     }
   } catch (err) {
     if (state.closed) return;
