@@ -112,6 +112,7 @@ test("AUDIT-352: okvir vrne samo besedilo v njem, ne sosednjega stolpca (podatek
   const del = textInBox(eno, { x0: 40, x1: 340, ...y });
   assert.match(del, /^Izračunaj 2x = 6 in/);
   assert.doesNotMatch(del, /Testni|Učenec/);
+  assert.equal(textInBox(page([it("abcd efgh ijkl", 100, 500, 10, 140)]), { x0: 90, x1: 185, ...y }), "abcd", "beseda, ki sega čez rob, ne gre ven");
   assert.equal(textInBox(eno, { x0: 560, x1: 590, ...y }), "");
 });
 
