@@ -8,7 +8,7 @@ commit: "2ef7b9b22ed8"
 pr: ["1705"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-30T06:15Z
-prebral: 2026-12-30T06:15Z
+prebral: 2026-12-30T06:55Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
 
