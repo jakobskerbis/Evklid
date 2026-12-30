@@ -6,7 +6,7 @@ veja: claude/project-thread-7p57za-12
 commit: b6a31212e0b3
 pr: ["1706"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T08:31Z
+posodobljeno: 2026-12-30T08:41Z
 prebral: 2026-12-30T08:40Z
 ---
 # Izboljšaj UI/UX po celem Evklidu
@@ -17,11 +17,11 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 ## Zdaj
 
-#1706 usklajen z main, čaka zelen CI
+Čaka na nočni zagon v WebKitu (matrika-nocna) in nočno objavo
 
 ## Naslednji korak
 
-Ko je CI zelen, združi #1706, SHA koordinatorju; #1633 zapri po zelenem nočnem zagonu
+31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA
 
 ## Čaka j
 
@@ -37,6 +37,7 @@ Ko je CI zelen, združi #1706, SHA koordinatorju; #1633 zapri po zelenem nočnem
 
 ## Opravljeno
 
+- 2026-12-30 08:41Z: #1706 združen 30. 12. (f36c5c6e4), CI 21/21
 - 2026-12-30 07:40Z: Popravek, regresijski test, neodvisen pregled brez ovir
 
 ## Testi
