@@ -5,7 +5,6 @@
 
 ## Iz delovnih zapisov
 
-- [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 - [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
 - [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
 - [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md): 2026-12-30 07:40Z: kartica: združitev #1706

@@ -8,7 +8,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
-- **Veja:** `atlas-tkiva` na `3d1cdd0abc92`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI ni tekel), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
+- **Veja:** `atlas-tkiva` na `3d1cdd0abc92`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI teče), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Prenovi vizualne elemente Evklida
