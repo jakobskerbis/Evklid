@@ -2449,7 +2449,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
     const izrisBlokov = createIzrisBlokov(chatRich);
     const narisi = (shown, koncno) => {
       shownText = shown || "";
-      const html = koncno ? chatRich(shown) : izrisBlokov(streamSafe(shown));
+      const html = !shown ? "" : koncno ? chatRich(shown) : izrisBlokov(streamSafe(shown)); // prazno: brez nadomestka .rich-caka (rich.js še prihaja), ki bi skril napis
       // Napis med čakanjem: dokler odgovora ni, in med preverjanjem računa pod že izpisanim besedilom.
       // Zadnji odstavek nosi piko »piše« (style.css).
       bubble.innerHTML = (html ? html + (bubble.classList.contains("checking") ? noteHtml() : "") : noteHtml()) || "<p></p>";

@@ -26,14 +26,28 @@ test("scena: po izgubi konteksta WebGL kartica »Znova naloži«, po obnovi spet
   const app = createApp(openDb(":memory:"), { accounts: true, scheduler: false, log: { error() {}, info() {}, warn() {} } });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
-  // Majhen oder: swiftshader na počasnem CI riše vsako sličico na procesorju.
-  const ctx = await browser.newContext({ viewport: { width: 640, height: 520 }, reducedMotion: "reduce", locale: "sl-SI", serviceWorkers: "block" });
+  // Majhen oder in lahek model: swiftshader na CI riše na procesorju. Živalska celica na odru 640 × 520 je tam potrebovala
+  // 7,6 s na sliko (ob drugih testih ~50 s), zato je posnetek padel na meji 20 s (18 od 95 PR-jev, 22.–29. 12. 2026).
+  // Kristali mirujejo in so osvetljeni z okoljem, zato test opazi manjkajoč izris ali okolje (atom in telesa ne).
+  const ctx = await browser.newContext({ viewport: { width: 400, height: 360 }, reducedMotion: "reduce", locale: "sl-SI", serviceWorkers: "block" });
   try {
     const p = await ctx.newPage();
     const napake = [];
     p.on("pageerror", (e) => napake.push(String(e)));
     p.on("console", (m) => /sprostitev/.test(m.text()) && napake.push(m.text())); // sprostitev starih virov po obnovi
-    await p.goto(`${base}/3d#celica-zivalska`, { waitUntil: "load" });
+    // Čas zadnjega risanja na katerem koli platnu WebGL.
+    await p.addInitScript(() => {
+      window.__risanje = 0;
+      const gl = WebGL2RenderingContext.prototype;
+      for (const ime of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"]) {
+        const izvirna = gl[ime];
+        gl[ime] = function (...a) {
+          window.__risanje = performance.now();
+          return izvirna.apply(this, a);
+        };
+      }
+    });
+    await p.goto(`${base}/3d#kristali`, { waitUntil: "load" });
     await p.waitForSelector("canvas.k3-platno", { timeout: 60000 });
     // Namig na odru izgine po 9 s (sprememba slike, ki ni del prizora): skrijemo ga.
     await p.addStyleTag({ content: ".k3-namig { display: none !important; }" });
@@ -67,7 +81,16 @@ test("scena: po izgubi konteksta WebGL kartica »Znova naloži«, po obnovi spet
       }
       return a;
     };
-    const prej = await ustaljen();
+    await ustaljen();
+    // Deli ob odprtju še zažarijo (pregledovalnik.js, na počasnem procesorju dlje kot 3 s) in oder zato riše sam. Izgubo
+    // sprožimo šele, ko se nič več ne riše; sicer bi prizor po obnovi narisal sij namesto obnoviKontekst in test ne bi
+    // opazil, da ta ne riše.
+    await p.waitForFunction(() => {
+      const mirno = performance.now() - window.__risanje > 500;
+      window.__mirnih = mirno ? (window.__mirnih || 0) + 1 : 0; // zaporedne sličice brez risanja, ne le zamujena sličica
+      return window.__mirnih >= 5;
+    }, null, { polling: "raf", timeout: 60000 });
+    const prej = await posnetek();
     await p.evaluate(() => {
       const gl = document.querySelector("canvas.k3-platno").getContext("webgl2");
       window.__izguba = gl.getExtension("WEBGL_lose_context");
