@@ -143,6 +143,7 @@ function penaPovecave(o, w, sloj, { cx, yD, h0, h1, k, kx, polmer, sin }) {
 const KREDA = [232, 231, 226];
 export const motnostPrahu = (kos, mehurcki, masa) => (kos?.oblika === "prah" ? 3 * (mehurcki / 4) * Math.min(1, kos.m / masa) ** 0.5 : 0);
 
+const PRELITO_OD = 12; // levi rob prelite pene ob gladini, v enotah risbe desno od osi bučke: mehurčkov za peno ni videti
 // st (vsi načini): { nacin, V (mL v bučki), kopel (°C) | null, ocala, hitrost, mehurcki 0–4 }
 // marmor: { tekocina, pena (mL), prelito, vata, kos { oblika, m0, m } | null, masa (niz) | null, cas (s) | null }
 export function risiMarmor(o, meta, st, P) {
@@ -166,7 +167,7 @@ export function risiMarmor(o, meta, st, P) {
   if (st.prelito) o.slika("m-prelito", s("g", { class: "lab-foto-hit-prelito" }, g));
   if (kos && st.mehurcki) {
     const w = 2 * polKupcka(kos, pk, meta) * kx;
-    mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x: cx, w, y0: yD - 2, y1: yL + 1, n: [0, 12, 36, 80, 150][st.mehurcki], r: [0.3, 0.85], v: 150 * k, key: 3, razprseno: kos.oblika === "prah" });
+    mehurcki(okvirMehurckov(P, 0.55, 0, 0, st.prelito ? cx + PRELITO_OD : 400, 300), { x: cx, w, y0: yD - 2, y1: yL + 1, n: [0, 12, 36, 80, 150][st.mehurcki], r: [0.3, 0.85], v: 150 * k, key: 3, razprseno: kos.oblika === "prah" });
   }
   napis(o, S.tehtnica[0], 292, "tehtnica 0,01 g");
   napis(o, S.stoparica[0], 292, "štoparica");
