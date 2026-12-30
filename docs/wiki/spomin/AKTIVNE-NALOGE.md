@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `8e3db9e5df`. Vsebina nazadnje spremenjena: 2026-12-30 11:33 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `8e3db9e5df`. Vsebina nazadnje spremenjena: 2026-12-30 16:54 UTC.
+
+## Prenovi vizualne elemente Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
+- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
+- **Naslednji korak:** Zelen CI, združi (squash), po nočni objavi 3–5 h preveri evklid.app
+- **Veja:** `claude/project-thread-fkdbjx` na `4db67979ac48`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (odprt, **spor z main**, CI zelen)
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -26,13 +33,6 @@
 - **Naslednji korak:** 31. 12. po 5. uri preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho
 - **Veja:** `lab-fototri` na `e9b046ecb821`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
-
-## Prenovi vizualne elemente Evklida
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
-- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** Po j-jevem »Združi«: uskladi z main, zelen CI, združi, po nočni objavi preveri evklid.app
-- **Veja:** `claude/project-thread-fkdbjx` na `697762816fa7`
 
 ## Izboljšaj UI/UX po celem Evklidu
 
