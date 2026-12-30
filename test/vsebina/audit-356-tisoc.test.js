@@ -26,6 +26,7 @@ test("AUDIT-356: »v tisočih«, okrajšave, beseda drugje v vprašanju in enota
   // UNI-ULFMF-OPTIM/optimizacija-na-grafih: »… Oceni to število v tisočih.«
   assert.equal(checkNumber({ ...check(446, "", "Oceni to število v tisočih."), tol: 6 }, "446 tisoč").ok, true);
   assert.equal(checkNumber(check(446, "", "Oceni to število v tisočih."), "446").ok, true);
+  assert.equal(checkNumber(check(2, "", "Koliko je to milijonov evrov?"), "2 milijona").ok, true);
   assert.equal(checkNumber(check(3, "", "Zapiši v milijonih."), "3 milijone").ok, true);
   for (const input of ["4 tisoč", "4 tisoče", "4 tis.", "4 mio", "4 mrd"]) assert.equal(checkNumber(check(4, "", "Mesto ima 10 tisoč prebivalcev. Koliko okrožij ima?"), input).ok, false, input);
   for (const input of ["2 mio", "2 milijona", "2000 tisoč"]) assert.equal(checkNumber(check(2e6), input).ok, true, input);
