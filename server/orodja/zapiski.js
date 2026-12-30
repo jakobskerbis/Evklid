@@ -313,7 +313,8 @@ export function quizFor(topicIds, rand = () => crypto.randomInt(2 ** 31)) {
     const level = 1 + (Math.floor(i / ids.length) % 2);
     const seed = rand();
     const task = sestavi(topicId, level, seed);
-    if (!task || out.some((q) => q.text === task.text)) continue;
+    // AUDIT-354: kviz slike ne nariše, zato naloge s sliko (task.figure) izpustimo.
+    if (!task || task.figure || out.some((q) => q.text === task.text)) continue;
     out.push({ id: [topicId, level, seed, task.generator, odtisVprasanja(task)].join("|"), topic: topicView(topicId)?.name || "", text: task.text, options: task.answer.options.map(String), optionsTex: !!task.options_tex, checked: true });
   }
   return out;

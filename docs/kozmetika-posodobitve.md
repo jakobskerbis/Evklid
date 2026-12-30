@@ -48,7 +48,7 @@ v poročilu povej, da podatkov ni bilo.
   povzetek v glavi public/zbirke.js).
 - Kozmični in večni predmeti samo za znanje in igre. Mitični v trgovini nad 1000 kovancev.
 - Izvirne risbe, brez znamk in likov iz drugih iger. Risba v viewBox 0 0 100 100, unikatni `id` s `${u}`.
-- Vsako novo besedilo vmesnika gre v public/i18n/sl.js in vseh 32 public/i18n/ui/*.json (imena predmetov
+- Vsako novo besedilo vmesnika gre v 6 živih jezikov (`LIVE_UI_LANGUAGES`) (imena predmetov
   imajo `sl` in `en` kar v vrstici).
 - Trikratni pregled (docs/pregled.md): `npm test` + `node scripts/preveri-aplikacijo.cjs`, nato pregledovalec.
   Za pogled pokaži slike novih predmetov (Playwright) v svetli in temni temi.

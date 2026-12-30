@@ -32,7 +32,7 @@ Samostojna stran (Artifact), ki jo odpreš na iPadu ali računalniku in klikaš.
 
 ### Testna veja · 0 $
 
-Sprememba kode na ločeni veji z osnutkom PR (CI teče ob PR) in posnetki zaslonov; nikoli se ne združi brez kartice.
+Sprememba kode na ločeni veji z osnutkom PR (CI teče ob PR) in posnetki zaslonov; preizkus se nikoli ne združi brez kartice.
 **Kdaj:** delovanje, hitrost, nova funkcija v pravi kodi.
 
 ### Preizkusni način · 0 $
@@ -67,7 +67,7 @@ Simulirani učenci se pogovarjajo z inštruktorjem, ocenjevalec oceni pogovor
   šteje za uspeh (večje ali manjše je boljše, cilj).
 - **Rezultat z dokazom.** Številke z n, posnetki zaslonov ali izpis ukaza. »Izgleda bolje« ni rezultat.
 - **Zapiši tudi neuspeh.** Kar ni delovalo, se ne poskusi znova brez novega razloga.
-- **Lastnik področja ostane.** Preizkus na kalkulatorju, Zvezku ali UI teče v dogovoru z lastniško nitjo ([Pravila](Pravila.md)).
+- **Lastnik področja ostane.** Preizkus na kalkulatorju, Zvezku ali UI teče v dogovoru z lastniško nitjo ([Koordinacija](../koordinacija.md) §3).
 
 ## Seznam preizkusov
 
