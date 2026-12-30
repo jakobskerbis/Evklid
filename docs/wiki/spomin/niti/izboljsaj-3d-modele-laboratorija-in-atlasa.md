@@ -1,13 +1,13 @@
 ---
 nit: Izboljšaj 3D modele laboratorija in atlasa
-stanje: DEJAVNA
+stanje: ČAKA NA J
 profil: A
 podrocje: "3D"
 veja: atlas-tkiva
-commit: c88624e9d860
+commit: "3b2c7a06f850"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T08:32Z
+posodobljeno: 2026-12-30T09:48Z
 prebral: 2026-12-30T09:15Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T09:15Z
 
 ## Zdaj
 
-6. krog #1677: j je 30. 12. 08:32 UTC na kartici izbral »Najprej še en krog« (ne združi); tanko črevo raste na novo z blažjimi zavoji. #1669 čaka na odgovor j.
+6. krog objavljen na vejah: #1677 (tanko črevo na novo z blažjimi zavoji: zavoji 7,0 proti 5,0) in #1669 (pena iz posameznih mehurčkov: 6,3 in 5,8 proti 5,5 in 5,0). CI teče, nato kartici.
 
 ## Naslednji korak
 
-nova rast črevesa, slepa primerjava, pregled, kartica
+odgovor j na kartici; združi šele na njegovo izbiro »Združi«
 
 ## Čaka j
 
