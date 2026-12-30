@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: "3D"
 veja: lab-388
-commit: "97f4e78dfd4f"
+commit: "6df93f1d9bed"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T20:18Z
+posodobljeno: 2026-12-30T20:41Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-AUDIT-388 popravljen, PR odprt, CI teče
+#1677, #1669 in #1720 združeni, čakajo na nočno objavo
 
 ## Naslednji korak
 
-združi ob zelenem CI in pošlji SHA niti ChatGPT-revizije; 31. 12. 5:20 preveri #1677 in #1669 v živo
+31. 12. 5:20 preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho
 
 ## Neizvedeno in znane napake
 
@@ -36,6 +36,7 @@ združi ob zelenem CI in pošlji SHA niti ChatGPT-revizije; 31. 12. 5:20 preveri
 
 ## Opravljeno
 
+- 2026-12-30 20:41Z: #1720 (AUDIT-388) združen v main 30. 12. 20:42 UTC, CI zelen
 - 2026-12-30 11:00Z: #1669 združen v main 30. 12. 11:00 UTC, CI zelen
 - 2026-12-30 10:49Z: #1677 združen v main (3ed02d931), CI zelen
 - 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
