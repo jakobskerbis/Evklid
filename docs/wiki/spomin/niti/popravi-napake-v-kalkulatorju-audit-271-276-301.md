@@ -3,11 +3,11 @@ nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
-veja: claude/project-thread-nlvj2s-a378
-commit: e2c21d8c29fc
-pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče"]
+veja: claude/project-thread-nlvj2s-a384
+commit: c3b63d6ddd07
+pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče", "#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T11:32Z
+posodobljeno: 2026-12-30T21:20Z
 prebral: 2026-12-30T20:05Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,7 +18,7 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
+#1721 čaka CI, nato združitev
 
 ## Naslednji korak
 
@@ -35,6 +35,7 @@ AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Opravljeno
 
+- 2026-12-30 21:20Z: 30. 12.: #1716 (AUDIT-378) združen 8e3db9e5
 - 2026-12-30 11:32Z: 30. 12. 11.32 UTC: #1716 (AUDIT-378, j »Popravi vse« 10.36) združen 8e3db9e5
 - 2026-12-30 08:52Z: 30. 12. 08.52 UTC: #1712 (ostanek AUDIT-323, odvod-preverba.js) združen
 - 2026-12-30 08:22Z: 30. 12. 08.23 UTC: #1711 (ostanek AUDIT-327, primerjava za številom v Vadnici) združen e9b8ef06; pregled Opus PASS, A/B 536.942 odgovorov 0 razlik, CI zelen
