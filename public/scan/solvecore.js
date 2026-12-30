@@ -55,7 +55,7 @@ export function prep(text) {
   s = klici(s);
   // a/b z dvema celima številoma je ulomek: 3/4·2/5 = (3/4)·(2/5). Ne pri 2/1e8 (AUDIT-042), ne pri decimalnem imenovalcu
   // (12/3.5 ni (12/3).5, AUDIT-337) in ne za potenco s predznakom (10^-2/2 ni 10^(-2/2), AUDIT-339).
-  s = s.replace(/(?<![\^/\d.,])(?<!\^\s*[-+−]?\s*)(\d+)\s*\/\s*(\d+)(?![\d.,]*\s*[\^!]|[\d.,]*[eE][+\-−]?\d|[.,]\d)/g, "($1/$2)");
+  s = s.replace(/(?<![\^/\d.,])(?<!\^\s*[-+−]?\s*)(\d+)\s*\/\s*(\d+)(?![\d.,]*\s*[\^!]|[\d.,]*[eE][+\-−]?\d|\d*[.,]\d)/g, "($1/$2)");
   return s;
 }
 

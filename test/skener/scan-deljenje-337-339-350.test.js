@@ -24,6 +24,11 @@ test("AUDIT-337/339: prep bere decimalni imenovalec in potenco s predznakom", ()
     ["1/2.5", 0.4],
     ["6/2.0", 3],
     ["100/2.5", 40],
+    // večmestni decimalni imenovalec (pregled: brez \d* je regex skrajšal imenovalec na 3 in dal (12/3)5.5)
+    ["100/12.5", 8],
+    ["12/35.5", 12 / 35.5],
+    ["45/22.5", 2],
+    ["1/23.5", 1 / 23.5],
     ["10^-2/2", 0.005],
     ["10^ -2/2", 0.005],
     ["10^−2/2", 0.005],
@@ -44,6 +49,8 @@ test("AUDIT-337/339: skener", async () => {
       ["12/3.5", { kind: "arith", value: "2" }, "wrong"],
       ["12/3.5", { kind: "arith", value: "24/7" }, "verified"],
       ["100/2.5", { kind: "arith", value: "40" }, "verified"],
+      ["100/12.5", { kind: "arith", value: "8" }, "verified"],
+      ["100/12.5", { kind: "arith", value: "250" }, "wrong"],
       ["10^-2/2", { kind: "arith", value: "0.1" }, "wrong"],
       ["10^-2/2", { kind: "arith", value: "1/200" }, "potrjeno"],
       ["10^-2/2", { kind: "arith", value: "0.005" }, "potrjeno"], // decimalka: »Numerično« ali »Preverjeno«
@@ -60,9 +67,10 @@ test("AUDIT-337/339: skener", async () => {
 
 test("AUDIT-337/339: Inštruktor (stepVerdict, presolve)", () => {
   // pravilen učenčev račun ni več »napačno«, napačen pa je
-  for (const t of ["100/2.5 = 40", "10^-2/2 = 0.005", "6/2.0 = 3"]) assert.notEqual(stepVerdict(t)?.wrong, true, t);
+  for (const t of ["100/2.5 = 40", "10^-2/2 = 0.005", "6/2.0 = 3", "100/12,5 = 8", "1/12,5 = 0,08"]) assert.notEqual(stepVerdict(t)?.wrong, true, t);
   for (const t of ["100/2.5 = 25", "12/3.5 = 2"]) assert.equal(stepVerdict(t)?.wrong, true, t);
   assert.equal(presolve("Izračunaj 100/2.5").problems[0].answer, "40");
+  assert.notEqual(presolve("Izračunaj 100/12,5")?.problems?.[0]?.answer, "250");
   assert.match(presolve("Izračunaj 12/3.5").problems[0].answer, /\\frac\{24\}\{7\}/);
   assert.match(presolve("Izračunaj 10^-2/2").problems[0].answer, /\\frac\{1\}\{200\}/);
 });
