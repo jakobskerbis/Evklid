@@ -39,6 +39,7 @@ test("atlas: oči, globina kože, razredi tkiv in senčilniki", { skip: playwrig
       const serije = () => A.kit.scene.getObjectsByProperty("isBatchedMesh", true);
       const koza = () => serije().find((b) => b.material.userData.razred === "koza");
       window.__k = {
+        ociMisic: () => serije().filter((b) => b.userData.sloj === "misice").flatMap((b) => b.children).map((o) => [o.visible, o.material.transparent]),
         oci: () => koza().children.map((o) => ({ v: o.visible, y: +o.position.y.toFixed(4) })),
         globina: () => [koza().material.depthWrite, koza().material.transparent],
         // razredi z vzorcem iz barve oglišč smejo biti samo v plasteh s tem podatkom
@@ -85,6 +86,8 @@ test("atlas: oči, globina kože, razredi tkiv in senčilniki", { skip: playwrig
     assert.deepEqual(await k("oci"), oci);
     await p.evaluate(() => window.__atlas.preklopiSloj("koza", false));
     assert.deepEqual((await k("oci")).map((o) => o.v), [false, false], "brez kože ni oči");
+    // mišice brez kože: obraz ima svoji zrkli; neprosojni, ker se prosojni deli rišejo, ko so mišice skrite (scena.js)
+    assert.deepEqual(await k("ociMisic"), [[true, false], [true, false]], "obraz iz mišic ima oči");
     await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     assert.deepEqual(napake, []);
   } finally {

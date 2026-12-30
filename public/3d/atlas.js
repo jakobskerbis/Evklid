@@ -638,7 +638,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       }
       sloj.skupine.push(bm);
       telo.add(bm);
-      urediKozo(bm, sloj.id === "koza" ? vrstice : null, material);
+      urediKozo(bm, sloj.id === "koza" || sloj.id === "misice" ? vrstice : null, material);
     }
     // Vse je zdaj v BatchedMesh: geometrije iz GLB (in ves prebrani GLB) niso več potrebne.
     for (const k of kandidati) k.g = null;

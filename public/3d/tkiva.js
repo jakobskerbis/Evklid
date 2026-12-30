@@ -27,9 +27,12 @@ const RAZREDI = {
   zila: { roughness: 0.3, clearcoat: 0.45, clearcoatRoughness: 0.2, sheen: 0.15, sheenColor: "#ffd6d6", sheenRoughness: 0.4, d: { f: [120, 120, 120], b: 0.05, r: 0.12, s: 0.16 } },
   zivec: { roughness: 0.34, sheen: 0.9, sheenColor: "#fff2b8", sheenRoughness: 0.3, clearcoat: 0.35, clearcoatRoughness: 0.25, d: { f: [800, 80, 800], b: 0.06, r: 0.35 } },
   steklo: { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.32 },
+  // Pečica in oporek: tanka mrena; bleščeč lak bi črevo za njo prekril z mlečnim odsevom.
+  mrena: { roughness: 0.38, sheen: 0.2, sheenColor: "#fff0d8", sheenRoughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.3, prosojno: 0.4, robna: true, d: { f: [60, 60, 60], f2: 210, b: 0.16, r: 0.2 } },
   koza: { roughness: 0.55, sheen: 0.35, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.08, clearcoatRoughness: 0.5, prosojno: 0.67, globina: true, d: { f: [420, 420, 420], f2: 1500, b: 0.04, r: 0.2, s: 0.1 } },
   lasje: { roughness: 0.6, sheen: 0.35, sheenColor: "#8a6a4c", sheenRoughness: 0.4, prosojno: 0.999, globina: true, d: { f: [900, 140, 900], b: 0.55, r: 0.8 } },
   oko: { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.999, globina: true, d: { f: [300, 300, 300], b: 0, r: 0 } },
+  zrklo: { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, d: { f: [300, 300, 300], b: 0, r: 0 } }, // oko v plasti mišic (neprosojno)
 };
 
 const MISICE = {
@@ -54,8 +57,8 @@ const TOCNO = {
   Bursa: ["hrustanec", "#c9d6dc"],
   Fat: ["vlazno", "#e6c463"],
   Fascia: ["ovojnica", "#e6d6c6"],
-  Artery: ["zila", "#c3262c"],
-  Vein: ["zila", "#2f5ba8"],
+  Artery: ["zila", "#ad2a2b"],
+  Vein: ["zila", "#3c5f9e"],
   // Pljučna arterija nosi kri brez kisika (modro), pljučne vene kri s kisikom (rdeče).
   "Pulmonary artery": ["zila", "#3a64b8"],
   "Pulmonary vein": ["zila", "#c9343a"],
@@ -86,7 +89,7 @@ const TOCNO = {
   Intestine: ["sluznica", "#d99a83"],
   Gallbladder: ["vlazno", "#5f9040"],
   Ductus: ["vlazno", "#a3bf5c"],
-  Peritoneum: ["steklo", "#e8c8b8"],
+  Peritoneum: ["mrena", "#e9c98f"],
   Skin: ["koza", "#f6ad84"],
   "Skin-in": ["koza", "#f6ad84"],
   Black: ["lasje", "#3a2a1f"],
@@ -96,10 +99,11 @@ const TOCNO = {
 const ORGANI = [
   [/liver|hepat/i, "#8f3c30"],
   [/spleen|splen/i, "#7d2e3b"],
+  [/suprarenal/i, "#d3a052"], // skorja nadledvičnice je zlato rumena (maščobne kapljice)
   [/kidney|renal|ren\b/i, "#8b3a34"],
   [/heart|ventric|atri(um|al)|myocard/i, "#a8302e"],
   [/tongue/i, "#c8676a"],
-  [/pancrea/i, "#e0b07a"],
+  [/pancrea/i, "#dcae84"],
   [/thyroid|parathyroid/i, "#b8564e"],
   [/bladder/i, "#d9a08a"],
   [/esophag|oesophag|stomach|gastr/i, "#d4867a"],

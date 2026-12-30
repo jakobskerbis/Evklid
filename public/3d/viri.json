@@ -5,7 +5,7 @@
       "id": "z-anatomy",
       "ime": "Z-Anatomy",
       "avtor": "Gauthier Kervyn in sodelavci",
-      "opis": "Odprti 3D atlas človeške anatomije. Iz njega so plasti telesa: koža, mišice, okostje, sklepi in vezi, organi, žile, živčevje in limfni sistem. Barve tkiv, zaobljenost kosti, sklepov in organov ter tanko črevo so dodelani v Evklidu.",
+      "opis": "Odprti 3D atlas človeške anatomije. Iz njega so plasti telesa: koža, mišice, okostje, sklepi in vezi, organi, žile, živčevje in limfni sistem. Barve tkiv, zaobljenost kosti, sklepov in organov, gladke žile in živci ter tanko črevo so dodelani v Evklidu.",
       "url": "https://www.z-anatomy.com",
       "licenca": "CC BY-SA 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
