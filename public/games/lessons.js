@@ -176,7 +176,7 @@ export const LESSONS = {
   quad_zero: ["MAT-SS-2/kvadratna-funkcija"],
   log_val: ["MAT-SS-2/logaritem"],
   log_rules: ["MAT-SS-2/logaritem"],
-  domain: ["MAT-SS-2/logaritemska-funkcija-in-enacbe", "MAT-SS-3/racionalne-funkcije"],
+  domain: ["MAT-SS-2/potencna-in-korenska-funkcija", "MAT-SS-2/logaritemska-funkcija-in-enacbe", "MAT-SS-3/racionalne-funkcije"],
   angles_tri: ["MAT-OS-7/vrste-trikotnikov-in-notranji-koti"],
   angles_lines: ["MAT-OS-7/vrste-kotov-in-pari-kotov"],
   polygon_angle: ["MAT-OS-8/veckotniki"],

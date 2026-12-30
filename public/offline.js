@@ -211,7 +211,7 @@ async function poskusiPrve(api, id, odprt, kdo, n) {
 
 // Pred odjavo (public/account.js) pošlje čakajoče odgovore vseh profilov na tej napravi, ker jih clearPrivate izbriše. Traja
 // največ 6 s, da ob počasni povezavi ne obvisi. preskoceni(n): koliko odgovorov strežnik ni mogel preveriti. Vrne, koliko
-// prvih odgovorov iz učbenika še čaka: te odjava izbriše le s potrditvijo (AUDIT-330).
+// odgovorov (prvi iz učbenika in vaje brez povezave) še čaka: te odjava izbriše le s potrditvijo (AUDIT-330, AUDIT-380).
 export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
   const vsi = new Set();
   try {
@@ -228,7 +228,7 @@ export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
   })();
   if (ids.length) await Promise.race([send, new Promise((r) => setTimeout(r, rok))]);
   if (n) preskoceni(n);
-  return ids.reduce((v, id) => v + prvi(id).filter((x) => x.dan >= danes(PRVI_DNI)).length, 0);
+  return ids.reduce((v, id) => v + pendingCount(id) + prvi(id).filter((x) => x.dan >= danes(PRVI_DNI)).length, 0);
 }
 
 // Odgovor API iz paketa za klice, ki jih vadnica potrebuje. Vrne undefined, če klica ne zna.

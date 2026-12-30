@@ -2533,8 +2533,8 @@
     "other": "{n} notebook pages are not saved to Evklid yet. Logging out deletes them from this device. Log out anyway?"
   },
   "logout.answersUnsaved": {
-    "one": "{n} textbook answer is not saved to Evklid yet. Logging out deletes it from this device. Log out anyway?",
-    "other": "{n} textbook answers are not saved to Evklid yet. Logging out deletes them from this device. Log out anyway?"
+    "one": "{n} answer is not saved to Evklid yet. Logging out deletes it from this device. Log out anyway?",
+    "other": "{n} answers are not saved to Evklid yet. Logging out deletes them from this device. Log out anyway?"
   },
   "guest.off": "Using Evklid without an account is no longer possible. Create an account to keep your progress.",
   "games.e.diner": "Diner",

@@ -1446,9 +1446,9 @@ async function zvezekPredOdjavo(javi) {
 // obvestilce ob preusmeritvi takoj izgubilo.
 const poslji = () => odgovoriPredOdjavo(api, (n) => alert(t("off.skipped", { n })));
 
-// Vse, kar še čaka na napravi, gre pred odjavo na strežnik. true = odjava sme naprej; prve odgovore iz učbenika
-// (AUDIT-330) in strani zvezka, ki jih strežnik ni sprejel, izbriše le s potrditvijo. javi: obvestilo brez povezave (tudi
-// ko naprava misli, da jo ima): takrat odjava ne uspe, zato vprašanja ni.
+// Vse, kar še čaka na napravi, gre pred odjavo na strežnik. true = odjava sme naprej; odgovore iz učbenika in vaj
+// (AUDIT-330, AUDIT-380) in strani zvezka, ki jih strežnik ni sprejel, izbriše le s potrditvijo. javi: obvestilo brez
+// povezave (tudi ko naprava misli, da jo ima): takrat odjava ne uspe, zato vprašanja ni.
 const dosegljiv = () => Promise.race([fetch("/healthz", { cache: "no-store" }).then(async (r) => (await r.text(), r.status < 500)), new Promise((r) => setTimeout(r, 6000))]).catch(() => false);
 async function smeOdjava(javi = toast) {
   const n = await poslji();

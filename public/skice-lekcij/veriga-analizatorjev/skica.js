@@ -13,6 +13,12 @@ const odst = (d) => `${st(100 * d + 1e-9, 1)} %`;
 const verjetnosti = (koti) => koti.map((a, i) => (1 + cos(((a - (i ? koti[i - 1] : 0)) * PI) / 180)) / 2);
 const izracunaj = (koti) => verjetnosti(koti).reduce((p, q) => p * q, 1);
 const enaki = (n) => Array.from({ length: n }, (_, i) => (180 * (i + 1)) / n);
+/** Kot na sredini krajšega loka od a do b, na 5°: −180° in 180° sta ista smer, zato morata dati isti kot (AUDIT-379). */
+export const vmesniKot = (a, b) => {
+  const lok = 180 - ((((180 - b + a) % 360) + 360) % 360); // v (−180, 180]
+  const k = Math.round((a + lok / 2) / 5) * 5;
+  return k > 180 ? k - 360 : k < -180 ? k + 360 : k;
+};
 const nakljucno = (a) => () => {
   a = (a + 0x6d2b79f5) | 0;
   let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -307,7 +313,7 @@ SKICE.veriga = (root) => {
     });
   gumb("vstavi").addEventListener("click", () => {
     const pred = izbran ? koti[izbran - 1] : 0;
-    veriga([...koti.slice(0, izbran), round((pred + koti[izbran]) / 10) * 5, ...koti.slice(izbran)], izbran);
+    veriga([...koti.slice(0, izbran), vmesniKot(pred, koti[izbran]), ...koti.slice(izbran)], izbran);
   });
   gumb("odstrani").addEventListener("click", () => veriga(koti.filter((_, i) => i !== izbran), izbran));
   // Gumb, ki se ob kliku onemogoči, bi izgubil fokus: s tipkovnico nadaljujemo na drsniku.

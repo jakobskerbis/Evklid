@@ -121,6 +121,19 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
       assert.equal(zapisi(), 3, "izgubljenih odgovorov: 0");
     });
 
+    // AUDIT-380: vaja, rešena brez povezave, ki je strežnik ne sprejme.
+    jar = {};
+    assert.equal((await c("/api/auth/login", { email: A, password: GESLO })).status, 200);
+    await naprava(sid, async (o) => {
+      await o.p.route("**/offline-sync", (r) => r.fulfill({ status: 503, contentType: "text/html", body: "ni na voljo" }));
+      await racun(o.p);
+      const k = `evklid.offline.queue.${sid}`;
+      await o.p.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ topic_id: "MAT-OS-8/kvadratni-koren", level: 1, seed: 1, answer: "3", at: new Date().toISOString() }])), k);
+      await vprasa(o, "#logout-btn", SL["logout.answersUnsaved"].one.replace("{n}", "1"));
+      assert.equal(await o.p.evaluate((k) => JSON.parse(localStorage.getItem(k)).length, k), 1, "vaja ostane na napravi");
+      assert.equal(o.p.url().includes("odjava=1"), false);
+    });
+
     // Potrditev: učenec se odjavi, odgovor gre z naprave.
     jar = {};
     assert.equal((await c("/api/auth/login", { email: A, password: GESLO })).status, 200);
