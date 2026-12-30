@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: "05121f289ab3"
+commit: "9d64d32bb503"
 pr: ["1705"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T05:47Z
+posodobljeno: 2026-12-30T06:02Z
 prebral: 2026-12-30T05:03Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,11 +26,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-PR #1705 odprt, teče CI in zadnji potrditveni pregled
+PR #1705 (9d64d32bb): zadnje najdbe pregleda popravljene, čaka na CI in potrditev razlike
 
 ## Naslednji korak
 
-Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po zapori: #1703, #1702, #1696, #1701); po združitvi objavi spletni wiki, uredi živo ploščo, končno poročilo
+kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #1701 združeni; nato čiščenje žive table, objava wikija, končno poročilo
 
 ## Odobritve
 
@@ -38,6 +38,7 @@ Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po
 
 ## Opravljeno
 
+- 2026-12-30 06:02Z: pečat odločitev, primerjava z main v CI, popolne verige nadomestitev, najdbi CodeQL
 - 2026-12-30 05:47Z: drugi krog preizkusa izgube pogovorov: 17/20 v celoti, 4/4 prekinitve
 - 2026-12-30 05:35Z: dva neodvisna pregleda (koda: 5 P1, vsebina: 2 P1), vse najdbe P1 in P2 popravljene; ADR-000154 do 160 dodani
 - 2026-12-30 05:07Z: rešeno (neizvedeno in znane napake): 2026-12-30 04:55Z: Neodvisna pregleda, PR, preizkus izgube konteksta, objava spletnega wikija, popravek spomina projekta o številu pomočnikov
@@ -48,6 +49,7 @@ Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po
 
 ## Testi
 
+- 2026-12-30 06:02Z: spomin 15/15, varovalke 11/11, odobritve 11/11, wiki+velikost+ime 28/28 na 9d64d32bb
 - 2026-12-30 05:47Z: spomin 15/15, varovalke 11/11, odobritve 7/7, wiki+ime+velikost 29/29 na 05121f28
 - 2026-12-30 05:35Z: spomin.test 15/15, spomin-varovalke.test 14/14, wiki in ime 29/29 (30. 12., commit popravkov)
 - 2026-12-30 05:07Z: test/skripte/spomin.test.js: 15/15 zelenih
@@ -55,6 +57,7 @@ Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po
 
 ## Ugotovitve
 
+- 2026-12-30 06:02Z: nit revizije je popravila register.md in revizija/README.md (d4714fa0f)
 - 2026-12-30 04:55Z: Kljuke repozitorija se v nitih projekta ne naložijo (uradna dokumentacija); delujejo v lokalnem CLI in samostojni seji. Zato CLAUDE.md + ukaz zacni.
 
 ## Neshranjene spremembe
