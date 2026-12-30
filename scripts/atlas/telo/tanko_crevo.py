@@ -224,6 +224,7 @@ def cev(C, blok, ds, m):
 
 
 KOREN = np.array([(24, 1080), (4, 1040), (-26, 1000), (-52, 976)], float)  # od dvanajstnika do slepega črevesa (x, y)
+DEBLO = np.array([(-8.5, 1072), (-8, 1048), (-15, 1022), (-34, 1003), (-52, 990)], float)  # zgornja oporkova arterija, kot v plasti žil
 
 
 def oporek(C, cevka, blok, zadnji, obm, ds):
@@ -256,6 +257,7 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
     zc = LO[2] + (np.arange(S[2]) + 0.2) * H
     st = np.where(zadnji | blok & (zc < f[:, :, None] + 4), zc, LO[2]).max(2)
     ob_dvanajstniku = np.hypot(*(ravnina - (6, 1063)).transpose(2, 0, 1)) < 16  # tu koren prečka vodoravni del dvanajstnika
+    organ = nd.gaussian_filter(np.where(zadnji, zc, LO[2]).max(2), 0.7 / H)  # sprednja površina organov, ki je žile v listu ne prebodejo
     st = np.minimum(nd.grey_dilation(st, size=(9, 9)), nd.grey_erosion(zadaj, size=(3, 3)) - np.where(ob_dvanajstniku, 0, 0.6))  # kjer se zanka organa dotika, je pomembnejša zanka
     st = nd.gaussian_filter(st, 1 / H)
     globina = nd.distance_transform_edt(obris) * H
@@ -307,13 +309,17 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
         np.add.at(N, I[:, k], fn)
     N /= np.linalg.norm(N, axis=1, keepdims=True)
     # žile na hrbtni strani lista: ploskev zadaj kot funkcija lege
-    zadnja = LinearNDInterpolator(X, z - 2 * deb)
-    return V, N, I, np.tile(0.5 + 0.18 * mast - 0.12 * guba, 2), zile_oporka(rob * H + LO[:2] + 0.5 * H, xy, zadnja, 7.0 if ds > 5 else 4.0, 4 if ds > 5 else 6)
+    zadnja, sprednja = LinearNDInterpolator(X, z - 2 * deb), LinearNDInterpolator(X, z)
+    ovira = lambda q: nd.map_coordinates(organ, ((q - LO[:2]) / H - 0.5).T, order=1, mode="nearest")
+    deblo = CubicSpline(np.linspace(0, 1, len(DEBLO)), DEBLO)(u)
+    return V, N, I, np.tile(0.5 + 0.18 * mast - 0.12 * guba, 2), zile_oporka(rob * H + LO[:2] + 0.5 * H, deblo, (zadnja, sprednja, ovira), 7.0 if ds > 5 else 4.0, 4 if ds > 5 else 6)
 
 
-def zile_oporka(rob, koren, ploskev, ds, m):
-    """Veje zgornjih oporkovih žil v opornjaku: debla od korena, dve vrsti lokov (arkade) in ravne vejice do črevesa; vena ob vsakem deblu.
-    Vrne (V, N, I, vrsta: 1 arterija, 2 vena); cevke so zaprte in napol potopljene v list."""
+def zile_oporka(rob, koren, ploskve, ds, m):
+    """Veje zgornjih oporkovih žil v opornjaku: debla od zgornje oporkove arterije, dve vrsti lokov (arkade) in ravne vejice do črevesa; vena ob vsakem deblu.
+    Vrne (V, N, I, vrsta: 1 arterija, 2 vena); cevke so zaprte in napol potopljene v hrbtno stran lista,
+    ob organih pa tanjše in v listu, da organa ne prebodejo."""
+    ploskev, sprednja, ovira = ploskve
     g = np.random.default_rng(11)
     lom = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([rob, rob[:1]]), axis=0), axis=1))]
     na_robu = lambda s: np.stack([np.interp(s % lom[-1], lom, np.r_[rob[:, k], rob[0, k]]) for k in (0, 1)], -1)
@@ -322,7 +328,7 @@ def zile_oporka(rob, koren, ploskev, ds, m):
     debla, pot = [], np.linspace(0, 1, 40)[:, None]
     for c in cilji:
         d = np.linalg.norm(koren - c, axis=1)
-        if d.min() < 26:  # vstop v slepo črevo oskrbuje vitokolična arterija (plast žil)
+        if d.min() < 26 or c[1] > koren[0, 1]:  # nad deblom je prehod iz dvanajstnika; vstop v slepo črevo oskrbuje vitokolična arterija (plast žil)
             continue
         k = np.clip(d.argmin() - 10, 2, len(koren) - 16)              # veja izstopi iz debla više in teče poševno navzdol
         a, smer = koren[k], koren[min(k + 6, len(koren) - 1)] - koren[max(k - 6, 0)]
@@ -330,7 +336,7 @@ def zile_oporka(rob, koren, ploskev, ds, m):
         p = (1 - pot) ** 2 * a + 2 * pot * (1 - pot) * b + pot**2 * c
         if np.linalg.norm(p - KONEC[0, :2], axis=1).min() > 20:
             debla.append(p)
-    cevke = [(koren[3:-3], 2.1, 1.2, 1), (koren[3:-3] - [3.6, 0], 2.5, 1.4, 2)]  # zgornja oporkova arterija v korenu, vena na njeni desni
+    cevke = [(koren[3:-3], 2.1, 1.2, 1), (koren[3:-3] - [4.6, 0], 2.5, 1.4, 2)]  # deblo arterije, vena na njeni desni
     for p in debla:
         p = p[: int(0.86 * len(p))]
         nor = np.gradient(p, axis=0)[:, ::-1] * [1, -1]
@@ -347,7 +353,7 @@ def zile_oporka(rob, koren, ploskev, ds, m):
         c = na_robu(s)
         loki = np.vstack([x[0] for x in cevke if x[1] == 0.65])
         a = loki[np.linalg.norm(loki - c, axis=1).argmin()]
-        if 4 < np.linalg.norm(a - c) < 26:
+        if 4 < np.linalg.norm(a - c) < 26 and c[1] < koren[0, 1]:
             cevke.append((a + (c - a) * pot * 0.93, 0.45, 0.35, 1))
     V, I, vrsta = [], [], []
     for p, r0, r1, v in cevke:
@@ -365,8 +371,15 @@ def zile_oporka(rob, koren, ploskev, ds, m):
         r = np.linspace(r0, r1, len(P))[:, None]
         if r0 > 0.9:                                                 # debla in veje se proti koncu stanjšajo
             r *= 0.4 + 0.6 * np.clip(np.arange(len(P))[::-1] * L / (len(P) - 1) / (40 if r0 > 2 else 14), 0, 1)[:, None]
+        zp = ploskev(P[:, :2])
+        P[:, 2] = np.fmin(P[:, 2], zp + 0.2 * r[:, 0])                # tudi čez grebene lista ostane vidna
         rob_ = np.minimum(np.arange(len(P)), np.arange(len(P))[::-1]) * L / (len(P) - 1) / (9 if r0 > 2 else 4)
         P[:, 2] += (1.9 * (1 - np.clip(rob_, 0, 1)) * (r0 > 0.9) - 0.35) * r[:, 0]  # konca debel in vej potoneta v maščevje
+        meja, spredaj = ovira(P[:, :2]) - 1.4, sprednja(P[:, :2])
+        spredaj = np.where(np.isnan(spredaj), P[:, 2], spredaj)
+        blizu = P[:, 2] - r[:, 0] < meja
+        r[blizu, 0] = np.clip((spredaj - meja)[blizu] / 2, 0.5 * r[blizu, 0], r[blizu, 0])
+        P[:, 2] = np.where(blizu, np.maximum(P[:, 2], np.minimum(meja + r[:, 0], spredaj)), P[:, 2])
         t = np.gradient(P, axis=0)
         t /= np.linalg.norm(t, axis=1, keepdims=True)
         u = np.cross(t, [0, 0, 1.0])

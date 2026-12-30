@@ -135,7 +135,7 @@ export function tkivo(row) {
   else if (/^Skin/.test(mat)) [razred, barva] = TOCNO.Skin;
   else if (row.sistem === "okostje" || /^Bone/.test(mat) || !mat) [razred, barva] = TOCNO.Bone;
   else if (row.sistem === "misice") [razred, barva] = ["misica", "#a8362f"];
-  // Podatek o tkivu v barvi oglišč imata samo plasti mišic in kosti (drugo_tkivo.mjs); drugod je tam siva okluzija.
+  // Podatek o tkivu v barvi oglišč imajo plasti mišic in kosti (drugo_tkivo.mjs) ter opornjak tankega črevesa (žile, tanko_crevo.mjs); drugod je tam siva okluzija.
   if (razred === "misica" && row.sistem === "zivcevje") [razred, barva] = TOCNO.Ligament; // vlakna, ki nosijo lečo
   if (razred === "misica" && row.sistem !== "misice") razred = "srcnica";
   if (razred === "kost" && row.sistem === "zivcevje") [razred, barva] = TOCNO.Nerve; // podjezični živec ima v viru material kosti
