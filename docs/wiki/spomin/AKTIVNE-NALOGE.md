@@ -1,7 +1,7 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `f36c5c6e41`. Vsebina nazadnje spremenjena: 2026-12-30 08:43 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 08:52 UTC.
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -24,7 +24,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** nova rast črevesa, slepa primerjava, pregled, kartica
-- **Veja:** `atlas-tkiva` na `c88624e9d860`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, **spor z main**, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, **spor z main**, CI zelen)
+- **Veja:** `atlas-tkiva` na `c88624e9d860`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Vzpostavi revizijski PR za ChatGPT
@@ -77,7 +77,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 
@@ -99,7 +99,6 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1712](https://github.com/jakobskerbis/Evklid/pull/1712) Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) · veja `claude/project-thread-nlvj2s-a323c`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
 - [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`

@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1712,
-   "title": "Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-nlvj2s-a323c"
-   }
-  },
-  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
@@ -223,13 +215,13 @@
   "1710": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1669": "**spor z main**, CI zelen",
-  "1677": "**spor z main**, CI zelen"
+  "1669": "CI zelen",
+  "1677": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -247,6 +239,7 @@
   "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)",
   "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)",
   "Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)",
-  "Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)"
+  "Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)",
+  "Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) (#1712)"
  ]
 }
