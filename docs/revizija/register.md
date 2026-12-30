@@ -3,8 +3,16 @@
 Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravila in statusi:
 [README.md](README.md).
 
-**Zadnji pregledani `main`:** `3e2a78dbc742b3c2b0f174ed42ac57be4591d212` (25. 11. 2026)
-**Naslednji prosti ID:** AUDIT-269
+**Pregledani `main`:** pri vsaki najdbi v stolpcu »Pregledani commit«.
+**Naslednji prosti ID:** največji ID v tabeli + 1 (30. 12. 2026: AUDIT-378). Pred vpisom preveri z
+`git show origin/review/chatgpt-audit:docs/revizija/register.md | grep -oE '^\| AUDIT-[0-9]+' | sort -t- -k2 -n | tail -1`.
+
+**Kdaj je najdba ZAKLJUČENO** (za vse prednosti): popravek je v `main`, na `main` je test z ID najdbe in popravek je
+preverjen na evklid.app (ali na enaki objavljeni kodi). Pri P0 in P1 je potreben še neodvisen pregledovalec, ki je
+napako in popravek ponovil sam. Status vpiše nit revizije z dokazom v stolpcu »Komentar«. Potrditev ChatGPT je dobrodošla,
+ni pa pogoj (j, 8. 12. 2026: »Chat gpt recenzija naj ne bo nujna«; da to velja tudi za zapiranje P1, je razlaga niti).
+Starejši zapisi »P1: ZAKLJUČENO šele po potrditvi ChatGPT« v vrsticah spodaj zato ne veljajo več. Če ChatGPT popravek
+zavrne, se najdba znova odpre.
 
 | ID | Prioriteta | Področje | Kratek opis | Status | Pregledani commit | Komentar | PR popravka |
 |---|---|---|---|---|---|---|---|
@@ -667,3 +675,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 30. 12. 2026: AUDIT-377 (P3) vpisan, popravek ni naročen.
 - 30. 12. 2026: AUDIT-357 (#1697 c03f8830), AUDIT-359 (#1697 c03f8830), AUDIT-360 (#1697 c03f8830), AUDIT-362 (#1697 c03f8830), AUDIT-363 (#1697 c03f8830), AUDIT-373 (#1697 c03f8830) → PRIPRAVLJENO ZA PONOVNI PREGLED.
 - 30. 12. 2026: AUDIT-326 (#1695 dc4b874e), AUDIT-328 (#1695 dc4b874e), AUDIT-337 (#1695 dc4b874e), AUDIT-339 (#1695 dc4b874e), AUDIT-350 (#1695 dc4b874e) → PRIPRAVLJENO ZA PONOVNI PREGLED.
+- 30. 12. 2026: glava registra in README usklajena s pravili j z 8. 12. in 30. 12. (prosti ID, pogoji za ZAKLJUČENO, manj kartic); statusi najdb se s tem niso spremenili.

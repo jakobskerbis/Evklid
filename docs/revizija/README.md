@@ -10,15 +10,19 @@ Postavljeno 23. 11. 2026 po j-jevi odobritvi.
 | Kdo | Kaj |
 |---|---|
 | **ChatGPT** | neodvisni revizor: bere kodo, dokumentacijo, commite, PR-je in teste; objavlja ugotovitve in preverja popravke |
-| **Claude** | razvijalec: neodvisno preveri vsako ugotovitev, pripravi načrt, po j-jevi odobritvi popravek izvede in testira |
-| **j** | edini odločevalec: odobri vsak popravek, vsako združitev in vsako objavo |
+| **Claude** | razvijalec: neodvisno preveri vsako ugotovitev, pripravi načrt, popravek izvede in testira; preverjen popravek kode združi sam (§2, pravilo 2) |
+| **j** | odloča o videzu, vsebini, cenah, plačilih in o vsem, kar gre k ljudem ali v javnost |
 
 ## 2. Absolutna pravila
 
 1. ChatGPT nikoli ne spreminja kode, datotek, konfiguracije ali produkcije.
-2. Claude izvede spremembo samo po j-jevi izrecni odobritvi.
-3. Noben popravek iz te revizije se ne združi v `main` ali objavi na evklid.app samodejno. (Za druge
-   spremembe veljajo običajna pravila iz `docs/pregled.md`.)
+2. Od 30. 12. 2026 (j, kartica »Limit in manj kartic«) Claude preverjen popravek kode združi brez kartice: neodvisni
+   pregledi, vse najdbe popravljene, CI popolnoma zelen, test z ID. Kartica j ostane za videz, vsebino, cene, plačila in
+   vse, kar gre k ljudem; po razlagi koordinatorja tudi za nove funkcije, poziv inštruktorja, osebne podatke, račune in
+   varnost. Najdb, ki jih je j izrecno pustil za pozneje, Claude ne popravlja brez nove odločitve. Ob dvomu kartica.
+   Celotno pravilo: `docs/koordinacija.md` §4 na `main`. (Do 30. 12.: vsaka sprememba po j-jevi odobritvi.)
+3. Popravek, ki ne izpolni pogojev iz pravila 2, se ne združi brez j. Objava na evklid.app teče ponoči med 3. in 5. uro
+   (`[nujno]` takoj).
 4. Ta PR nikoli ne vsebuje popravkov. Vsak odobren popravek dobi svojo vejo (`claude/…`) in svoj PR, ki v
    naslovu nosi ID, npr. `AUDIT-007: …`.
 5. Uspešni testi sami po sebi niso dokaz pravilnosti. Samodejna preverjanja nikoli ne pomenijo odobritve
@@ -96,10 +100,10 @@ Prioritete:
 | POTRJENO | Claude | dokaz drži; Claude pripravi načrt popravka |
 | ZAVRNJENO Z DOKAZI | Claude | ne drži ali je že odpravljeno; razlog in dokaz (test, koda, PR) v odgovoru |
 | ČAKA NA MOJO ODOBRITEV | Claude | načrt je j-ju predstavljen kot odločitvena kartica |
-| ODOBRENO | j | j je odobril izvedbo |
+| ODOBRENO | j | j je odobril izvedbo (kjer je kartica potrebna, §2) |
 | V IZVEDBI | Claude | popravek nastaja v ločeni veji in PR |
-| PRIPRAVLJENO ZA PONOVNI PREGLED | Claude | PR popravka je pripravljen, testi so tekli; ChatGPT ga pregleda |
-| ZAKLJUČENO | j | j je popravek združil oziroma objavil ali zadevo zaprl |
+| PRIPRAVLJENO ZA PONOVNI PREGLED | Claude | PR popravka je pripravljen, testi so tekli; čaka na preverjanje na evklid.app (ChatGPT ga lahko pregleda) |
+| ZAKLJUČENO | Claude (nit revizije) ali j | izpolnjeni so pogoji iz glave registra ali je j zadevo zaprl |
 
 ## 7. Postopek
 
@@ -111,11 +115,10 @@ Prioritete:
 4. Claude predlog sprejme, dopolni ali strokovno zavrne z dokazi. Odgovori s komentarjem
    `[Claude] AUDIT-001: <STATUS>` in posodobi register.
 5. Ob nesoglasju se pripravijo dodatni neodvisni testi.
-6. j dobi končni načrt kot odločitveno kartico.
-7. Po j-jevi odobritvi Claude izvede popravek v ločeni veji in PR ter zažene vse relevantne teste
-   (`docs/pregled.md`).
-8. ChatGPT ponovno pregleda PR popravka.
-9. j sprejme končno odločitev o združitvi oziroma objavi.
+6. Kadar je kartica potrebna (§2, pravilo 2), jo j dobi pred združitvijo; sicer Claude nadaljuje sam.
+7. Claude izvede popravek v ločeni veji in PR ter zažene vse relevantne teste (`docs/pregled.md`).
+8. Popravek pregledajo neodvisni pregledovalci. ChatGPT ga lahko pregleda, ni pa to pogoj.
+9. Claude preverjen popravek združi ali počaka na kartico j, nato ga preveri na evklid.app in v registru zapre.
 
 Če dva ID-ja opisujeta isto težavo, Claude mlajšega označi kot ZAVRNJENO Z DOKAZI (»podvojeno z AUDIT-0NN«).
 
