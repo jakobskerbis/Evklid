@@ -21,6 +21,8 @@ $$\hat L_z = \hat x\hat p_y - \hat y\hat p_x$$
 
 $\hat L_x$ in $\hat L_y$ dobimo s krožno zamenjavo $x \to y \to z \to x$.
 
+Pri operatorjih je vrstni red pomemben. Razliko $[\hat A, \hat B] = \hat A\hat B - \hat B\hat A$ imenujemo **komutator**; za lego in gibalno količino vzdolž iste osi je $[\hat x, \hat p_x] = \mathrm i\hbar$, za različni osi pa nič. Če je komutator dveh operatorjev nič, pravimo, da **komutirata**.
+
 **Izrek.** Veljajo komutatorji
 
 $$[\hat L_x, \hat L_y] = \mathrm i\hbar\hat L_z$$
@@ -43,7 +45,7 @@ Pri oscilatorju smo energije dobili z operatorjema, ki stanje premakneta za eno 
 
 $$\hat L_\pm = \hat L_x \pm \mathrm i\hat L_y$$
 
-Iz komutatorjev sledi $[\hat L_z, \hat L_\pm] = \pm\hbar\hat L_\pm$ in $[\hat L^2, \hat L_\pm] = 0$. Operatorja sta drug drugemu adjungirana, njuna zmnožka pa sta
+Iz komutatorjev sledi $[\hat L_z, \hat L_\pm] = \pm\hbar\hat L_\pm$ in $[\hat L^2, \hat L_\pm] = 0$. Operatorja sta drug drugemu **adjungirana**: v integralu smemo enega z desne funkcije prenesti na levo, če ga zamenjamo z drugim, $\int\varphi^*\hat L_+\psi\,\mathrm dV = \int(\hat L_-\varphi)^*\psi\,\mathrm dV$. Njuna zmnožka sta
 
 $$\hat L_\mp\hat L_\pm = \hat L^2 - \hat L_z^2 \mp \hbar\hat L_z$$
 
@@ -55,7 +57,7 @@ $$\hat L_\mp\hat L_\pm = \hat L^2 - \hat L_z^2 \mp \hbar\hat L_z$$
 **Dokaz.** Zapišimo $\hat L^2Y = \hbar^2\lambda Y$ in $\hat L_zY = \hbar mY$.
 
 1. *Korak.* Ker je $\hat L_z\hat L_\pm Y = \hat L_\pm(\hat L_z \pm \hbar)Y$, ima $\hat L_\pm Y$ vrednost $\hbar(m \pm 1)$ in isti $\lambda$, če ni nič.
-2. *Meja.* Kvadrat norme funkcije $\hat L_\pm Y$ je $\hbar^2(\lambda - m^2 \mp m) \ge 0$. Pri danem $\lambda$ zato $m$ ne more rasti ali padati brez konca.
+2. *Meja.* Kvadrat norme funkcije $\hat L_\pm Y$, torej integral kvadrata njene absolutne vrednosti, je zaradi adjungiranosti povprečje operatorja $\hat L_\mp\hat L_\pm$ v stanju $Y$. To je $\hbar^2(\lambda - m^2 \mp m) \ge 0$. Pri danem $\lambda$ zato $m$ ne more rasti ali padati brez konca.
 3. *Vrh.* Pri največjem $m$, označimo ga $l$, je $\hat L_+Y = 0$ in $\lambda = l(l + 1)$.
 4. *Dno.* Z vrha stopamo z $\hat L_-$ navzdol do najmanjše vrednosti $m'$, kjer je $\lambda = m'(m' - 1)$. Enačba $m'(m' - 1) = l(l + 1)$ ima rešitvi $m' = -l$ in $m' = l + 1$; druga je nad vrhom.
 5. *Število stopnic.* Od $l$ do $-l$ pridemo s celimi koraki, zato je $2l$ nenegativno celo število. $\blacksquare$
@@ -137,7 +139,7 @@ $$V_{\mathrm{ef}}(r) = V(r) + \frac{\hbar^2l(l + 1)}{2\mu r^2}$$
 
 To je enodimenzionalna Schrödingerjeva enačba za $r > 0$ s pogojema $u(0) = 0$ in $\int_0^\infty\lvert u\rvert^2\,\mathrm dr = 1$. Drugi člen efektivnega potenciala, **centrifugalna pregrada**, je kinetična energija kotnega gibanja. Število $m$ v enačbi ne nastopa, zato ima vsak nivo z danim $l$ v poljubnem centralnem potencialu vsaj $2l + 1$ stanj.
 
-Za vodik je $V = -\frac{e_0^2}{4\pi\varepsilon_0r}$. Napovej, kje bo imela krivulja minimum pri $l = 1$ in kaj bo z njim pri $l = 0$, nato premakni drsnik.
+Za vodik je $V = -\frac{e_0^2}{4\pi\varepsilon_0r}$. Razdaljo na sliki merimo v enotah $a \approx 53\,\mathrm{pm}$; dolžino $a$ vpelje naslednji razdelek. Napovej, kje bo imela krivulja minimum pri $l = 1$ in kaj bo z njim pri $l = 0$, nato premakni drsnik.
 
 :::risba graf
 opis: Efektivni potencial vodikovega atoma v atomskih enotah pri l = {l}. Pri začetni vrednosti 1 je pri majhnih razdaljah visoka pregrada, minimum je pri razdalji 2 z vrednostjo minus 0,25. Pri l = 0 pregrade ni. Pri l = 2 je minimum plitvejši in pri razdalji 6. Črtkana krivulja je sam Coulombov potencial.
@@ -177,7 +179,7 @@ Pri vezanem stanju je $E < 0$. Vpeljimo $\kappa = \frac{\sqrt{-2\mu E}}{\hbar}$,
 
 $$\frac{\mathrm d^2u}{\mathrm d\rho^2} = \left[1 - \frac{\rho_0}{\rho} + \frac{l(l + 1)}{\rho^2}\right]u$$
 
-Kaj pa energije med vrednostmi iz tabele? V skici enačbo rešujemo za $l = 0$ od jedra navzven. Pri $\rho_0 = 6$ se rep umiri pri nič. Najprej napovej, kaj naredi, če energijo zgrešimo le malo, v eno in v drugo smer. Nato poišči še drugi dve vrednosti $\rho_0$ med $1{,}5$ in $7$, pri katerih se rep umiri. Primerjaj krivulji tik pod vsako od njih in tik nad njo: kam gre rep in koliko ničel ima krivulja?
+Večji $\rho_0$ pomeni manjši $\kappa$ in s tem višjo energijo, bližjo nič. Kaj pa energije med vrednostmi iz tabele? V skici enačbo rešujemo za $l = 0$ od jedra navzven. Pri $\rho_0 = 6$ se rep umiri pri nič. Najprej napovej, kaj naredi, če energijo zgrešimo le malo, v eno in v drugo smer. Nato poišči še drugi dve vrednosti $\rho_0$ med $1{,}5$ in $7$, pri katerih se rep umiri. Primerjaj krivulji tik pod vsako od njih in tik nad njo: kam gre rep in koliko ničel ima krivulja?
 
 :::skica rep-krivulje/rep
 opis: Interaktivna skica. Funkcija u za l = 0 v odvisnosti od brezrazsežne razdalje, od 0 do 15, pri izbranem parametru energije. Pri vrednosti 6, ki ustreza energiji −1,51 eV, se rep umiri pri nič. Učenec napove, kaj se zgodi pri 5,9 in 6,1. Pri 5,9 je krivulja do razdalje 5 podobna, nato pobegne navzgor; pri 6,1 pobegne navzdol. Učenec nato z drsnikom išče druge vrednosti. Med 1,5 in 7 se rep umiri le pri 2, 4 in 6, z 0, 1 in 2 ničlama, pri energijah −13,6; −3,40 in −1,51 eV. Ob prehodu čez vsako od njih rep zamenja smer.
@@ -240,10 +242,10 @@ podnapis: Kako daleč od jedra je elektron
 
 $$\langle r\rangle = \frac{a}{2Z}\left[3n^2 - l(l + 1)\right]$$
 
-Za $1\mathrm s$ je to $\frac{3}{2}\,\frac{a}{Z}$. Za vsa stanja velja še $\left\langle\frac{1}{r}\right\rangle = \frac{Z}{n^2a}$, zato je $\langle V\rangle = 2E_n$ in $\langle T\rangle = -E_n$. Elektron v osnovnem stanju nima vrtilne količine, ima pa $13{,}6\,\mathrm{eV}$ povprečne kinetične energije. Torej niti ne kroži niti ne miruje.
+Za $1\mathrm s$ je to $\frac{3}{2}\,\frac{a}{Z}$. Za vsa stanja velja še $\left\langle\frac{1}{r}\right\rangle = \frac{Z}{n^2a}$, zato je povprečna potencialna energija $\langle V\rangle = 2E_n$, povprečna kinetična pa $\langle T\rangle = -E_n$. Elektron v osnovnem stanju nima vrtilne količine, ima pa $13{,}6\,\mathrm{eV}$ povprečne kinetične energije. Torej niti ne kroži niti ne miruje.
 
 :::premisli
-V osnovnem stanju vodika je $\lvert\psi\rvert^2$ največja prav v jedru, radialna gostota $P(r)$ pa je tam nič. Kako gre to dvoje skupaj?
+V osnovnem stanju vodika je verjetnostna gostota $\lvert\psi\rvert^2$ največja prav v jedru. Radialna gostota $P(r)$, ki pove, na kateri razdalji od jedra je elektron, pa je tam nič. Kako gre to dvoje skupaj?
 ---
 Vprašanji sta različni. $\lvert\psi\rvert^2$ pove, kolikšna je verjetnost v *enako velikih* majhnih prostorninah; tik ob jedru je največja. $P(r)$ pove, kolikšna je verjetnost v *celi* krogelni lupini. Prostornina lupine $4\pi r^2\,\mathrm dr$ gre pri majhnih $r$ proti nič. Pri $r = a$ se rast lupine in padanje $\lvert\psi\rvert^2$ ravno izravnata.
 :::

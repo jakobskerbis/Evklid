@@ -287,7 +287,7 @@ $\tilde\nu_{0\to v} = G(v) - G(0) = \tilde\nu_ev - \tilde\nu_ex_e\,v(v + 1)$
 4. Izmerjena vrednost je $4{,}43\,\mathrm{eV}$, ocena je za $16\,\%$ previsoka. Iz treh najnižjih nivojev sklepamo daleč navzgor, prava krivulja pa pri velikih razdaljah ni Morsejeva.
 5. (d) Ker je $\tilde\nu_e \propto \mu^{-1/2}$ in $\tilde\nu_ex_e \propto \mu^{-1}$, sta novi konstanti $2990 \cdot 0{,}71720 \approx 2144{,}4$ in $52 \cdot 0{,}51438 \approx 26{,}75$.
 6. Prehod je pri $2144{,}4 - 53{,}5 = 2090{,}9$ (v $\mathrm{cm^{-1}}$).
-7. Odgovor: $\tilde\nu_e = 2990\,\mathrm{cm^{-1}}$, $\tilde\nu_ex_e = 52\,\mathrm{cm^{-1}}$, ocena $D_0 \approx 5{,}15\,\mathrm{eV}$ je za $16\,\%$ previsoka, $\mathrm{DCl}$ absorbira pri približno $2091\,\mathrm{cm^{-1}}$. Iz objavljenih konstant $2145{,}13$ in $27{,}16\,\mathrm{cm^{-1}}$ za $\mathrm{DCl}$ dobimo $2090{,}8\,\mathrm{cm^{-1}}$.
+7. Odgovor: $\tilde\nu_e = 2990\,\mathrm{cm^{-1}}$, $\tilde\nu_ex_e = 52\,\mathrm{cm^{-1}}$, ocena $D_0 \approx 5{,}15\,\mathrm{eV}$ je za $16\,\%$ previsoka, $\mathrm{DCl}$ absorbira pri približno $2091\,\mathrm{cm^{-1}}$. Iz objavljenih konstant $2145{,}16$ in $27{,}18\,\mathrm{cm^{-1}}$ za $\mathrm{DCl}$ dobimo $2090{,}8\,\mathrm{cm^{-1}}$.
 
 ### Primer 4 – zdaj ti: koliko je vreden devterij
 
@@ -584,7 +584,7 @@ vrednost: 41499/8065.54 | 5.145
 vrednost: 35748/8065.54 | 4.432
 vrednost: 41499/35748 | 1.161
 vrednost: 2990*sqrt(0.51438)-2*52*0.51438 | 2090.9
-vrednost: 2145.13-2*27.16 | 2090.8
+vrednost: 2145.16-2*27.18 | 2090.8
 vrednost: 2900*sqrt(0.9297/1.7246) | 2129
 vrednost: (2900-2129.3)/2*0.0119627 | 4.61
 vrednost: exp(4.61/2.579) | 5.97

@@ -82,9 +82,9 @@ $$\sigma_z = \begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix}$$
 
 Z množenjem preveriš njihove lastnosti:
 
-- so hermitske, vsota diagonalnih členov je nič, lastni vrednosti sta $\pm1$;
+- so hermitske, vsota diagonalnih členov (**sled**) je nič, lastni vrednosti sta $\pm1$;
 - $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = 1$ (enotska matrika);
-- $\sigma_x\sigma_y = \mathrm i\sigma_z = -\sigma_y\sigma_x$ in krožno naprej.
+- $\sigma_x\sigma_y = \mathrm i\sigma_z = -\sigma_y\sigma_x$ in krožno naprej: različni matriki ob zamenjavi vrstnega reda spremenita predznak, pravimo, da **antikomutirata**.
 
 **Spin ni vrtenje kroglice.** Polcelih projekcij gibanje v prostoru ne more dati, ker mora biti tam valovna funkcija po polnem krogu ista. Tudi številke ne gredo skupaj: enakomerna krogla z maso elektrona in polmerom $2{,}8\,\mathrm{fm}$ bi za vrtilno količino $\frac{\hbar}{2}$ na ekvatorju potrebovala približno $170$-kratno hitrost svetlobe. Kljub temu je spin prava vrtilna količina. Če v prosto obešeni železni palici obrnemo spine, se palica zavrti, ker se *skupna* vrtilna količina ohrani.
 
@@ -102,7 +102,7 @@ in v tem stanju je $\langle\vec S\rangle = \frac{\hbar}{2}\vec n$.
 
 **Dokaz.** V $\sigma_n^2$ se mešani členi uničijo, ker matrike antikomutirajo, ostane $n_x^2 + n_y^2 + n_z^2 = 1$. Lastni vrednosti sta zato lahko le $\pm1$, in ker je njuna vsota (vsota diagonale) nič, nastopita obe. Zgornja komponenta $\sigma_n\chi_{\vec n}$ je $\cos\vartheta\cos\frac{\vartheta}{2} + \sin\vartheta\sin\frac{\vartheta}{2} = \cos\frac{\vartheta}{2}$, spodnja podobno. Za povprečja izračunamo $\langle\sigma_z\rangle = \cos^2\frac{\vartheta}{2} - \sin^2\frac{\vartheta}{2} = \cos\vartheta$ ter $\langle\sigma_x\rangle + \mathrm i\langle\sigma_y\rangle = 2a^*b = \mathrm e^{\mathrm i\varphi}\sin\vartheta$. $\blacksquare$
 
-Vsak spinor lahko do skupne faze zapišemo v tej obliki. Za *vsako* čisto stanje spina $\frac{1}{2}$ torej obstaja smer, v kateri je izid zanesljivo $+\frac{\hbar}{2}$. Če je delec pripravljen v smeri $z$ in merimo pod kotom $\vartheta$, je
+Vsak spinor lahko do skupne faze zapišemo v tej obliki. Za *vsako* stanje spina $\frac{1}{2}$, ki ga opiše en sam spinor, torej obstaja smer, v kateri je izid zanesljivo $+\frac{\hbar}{2}$. Če je delec pripravljen v smeri $z$ in merimo pod kotom $\vartheta$, je
 
 $$P_+ = \cos^2\frac{\vartheta}{2}$$
 
@@ -119,7 +119,7 @@ podnapis: Pri kotu {t}° je verjetnost {(1+cos(t*pi/180))/2:.3}
 :::
 
 :::premisli
-Spin je pripravljen v smeri $+z$. Pri meritvi pod kotom $60^\circ$ je povprečje izidov $\frac{\hbar}{2}\cos60^\circ = \frac{\hbar}{4}$. Kaj pokaže posamezna meritev in s kolikšno verjetnostjo?
+Spin $\frac{1}{2}$ je pripravljen v smeri $+z$. Pri meritvi projekcije na os pod kotom $60^\circ$ glede na $z$ je povprečje izidov $\frac{\hbar}{2}\cos60^\circ = \frac{\hbar}{4}$. Kaj pokaže posamezna meritev in s kolikšno verjetnostjo?
 ---
 Posamezna meritev da $+\frac{\hbar}{2}$ ali $-\frac{\hbar}{2}$, nikoli $\frac{\hbar}{4}$. Verjetnosti sta $\cos^230^\circ = \frac{3}{4}$ in $\frac{1}{4}$. Povprečje je $\frac{3}{4}\cdot\frac{\hbar}{2} - \frac{1}{4}\cdot\frac{\hbar}{2} = \frac{\hbar}{4}$, prav toliko kot klasična projekcija. S klasičnim magnetom se torej ujema povprečje, ne pa posamezni izid.
 :::
@@ -219,7 +219,7 @@ torej $+\frac{\hbar^2}{4}$ v tripletu in $-\frac{3\hbar^2}{4}$ v singletu.
 **Splošno pravilo.** Vrtilni količini $j_1$ in $j_2$ se sestavita v $J = \lvert j_1 - j_2\rvert, \dots, j_1 + j_2$ s korakom $1$, vsaka vrednost nastopi enkrat. Število stanj se ujema: $\sum_J(2J + 1) = (2j_1 + 1)(2j_2 + 1)$. Elektron z $l = 1$ in spinom $\frac{1}{2}$ ima tako $J = \frac{3}{2}$ ali $J = \frac{1}{2}$, skupaj $4 + 2 = 6$ stanj.
 
 :::premisli
-Dva spina sta v stanju $\frac{1}{\sqrt 2}(\uparrow\downarrow + \downarrow\uparrow)$. Ker je pri vsaki meritvi vzdolž $z$ en spin gor in drugi dol, se zdi, da je skupni spin nič. Zakaj ni?
+Dva spina $\frac{1}{2}$ sta v stanju $\frac{1}{\sqrt 2}(\uparrow\downarrow + \downarrow\uparrow)$; puščici kažeta projekciji prvega in drugega na os $z$. Ker je pri vsaki meritvi vzdolž $z$ en spin gor in drugi dol, se zdi, da je skupni spin nič. Zakaj ni?
 ---
 Nič je le projekcija na os $z$. Skupni spin je $S = 1$ z velikostjo $\sqrt 2\,\hbar$, tako kot pri vrtilni količini z $l = 1$ in $m = 0$. Če oba spina izmerimo vzdolž $x$, sta vedno enaka: stanje je v tej bazi, do faze, $\frac{1}{\sqrt 2}(\rightarrow\rightarrow - \leftarrow\leftarrow)$. Pri singletu bi bila nasprotna tudi vzdolž $x$.
 :::
