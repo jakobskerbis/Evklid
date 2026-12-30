@@ -725,7 +725,7 @@ export function derivativeOf(o, model, { comma = true } = {}) {
     return { fn, at: zapomni((x) => odvodVTocki((t) => toNum(o.fn(t)), x, toNum(fn(x)))), tex: toTex(body, { comma }), ast: body };
   } catch {
     const fn = o.fn;
-    return { fn: (x) => numDeriv(fn, x), at: zapomni((x) => odvodVTocki((t) => toNum(fn(t)), x, numDeriv(fn, x))), tex: null };
+    return { fn: (x) => numDeriv(fn, x), at: zapomni((x) => odvodVTocki((t) => toNum(fn(t)), x, numDeriv(fn, x), true)), tex: null };
   }
 }
 

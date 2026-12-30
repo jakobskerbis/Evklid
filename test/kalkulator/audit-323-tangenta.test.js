@@ -42,6 +42,12 @@ test("AUDIT-323: brez tangente, kjer odvoda ni", () => {
     ["y = abs(x)^0.9", 0],
     ["y = x+abs(x)", 0],
     ["y = x^5+2x^3-3+10^(-4)*max(x,0)", 0],
+    // pregled 4 (#1680): skok brez simbolnega odvoda (številski odvod čez skok je nesmiseln)
+    ["y = mod(x,3)", 3],
+    ["y = frac(x)", 1],
+    ["y = mod(x+5,10)", 5],
+    ["y = mod(2x,3)", 1.5],
+    ["y = x+mod(x,2)", 2],
   ]) {
     const d = vrstica(f);
     assert.ok(d?.at, f);
@@ -71,6 +77,11 @@ test("AUDIT-323: gladke funkcije ohranijo odvod v točki", () => {
     ["y = sin(x)", 4e8, Math.cos(4e8)],
     ["y = -3x+x+2", 1, -2],
     ["y = 2*10^(-6)/(x^2+1)+2", 0, 0],
+    // pregled 4 (#1680): zaokrožitev x pri velikem |x| ni vogal; bližnji pol ni konica
+    ["y = sin(20x)", -126.7695, 20 * Math.cos(20 * -126.7695)],
+    ["y = sin(5x)", -131.16, 5 * Math.cos(5 * -131.16)],
+    ["y = mod(x,3)", 1, 1],
+    ["y = ln(x-5)", 5 + 2e-8, 1 / (5 + 2e-8 - 5)],
   ]) {
     const d = vrstica(f);
     assert.ok(

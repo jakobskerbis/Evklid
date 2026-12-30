@@ -12,12 +12,31 @@
 const EPS = Number.EPSILON;
 const fin = Number.isFinite;
 
-/** f′(x) (d je simbolna ali številska vrednost odvoda v x) ali NaN, kjer odvoda ni. */
-export function odvodVTocki(f, x, d) {
-  const znane = new Map(); // vsako vrednost f izračunamo enkrat (integral v vrstici je drag)
-  const rok = Date.now() + 40; // pri dragi f (integral) največ ~40 ms na točko: manjši koraki odpadejo
+const PREKINJENO = Symbol("prekinjeno");
+let prekinjen = false; // zadnji klic je presegel čas: izida si ne zapomnimo
+
+/**
+ * f′(x) (d je simbolna ali, s stevilski = true, številska vrednost odvoda v x) ali NaN, kjer odvoda ni. Pri dragi f (integral, vsota v
+ * vrstici) preverjanje traja največ ~40 ms; če ne konča, velja d, kot pred AUDIT-323 (izid ni odvisen od dela pregleda).
+ */
+export function odvodVTocki(f, x, d, stevilski = false) {
+  prekinjen = false;
+  try {
+    return preveri(f, x, d, Date.now() + 40, stevilski);
+  } catch (e) {
+    if (e !== PREKINJENO) throw e;
+    prekinjen = true;
+    return fin(d) ? d : NaN;
+  }
+}
+
+function preveri(f, x, d, rok, stevilski) {
+  const znane = new Map(); // vsako vrednost f izračunamo enkrat
+  let prva = true;
   const val = (t) => {
     if (znane.has(t)) return znane.get(t);
+    if (!prva && Date.now() > rok) throw PREKINJENO;
+    prva = false;
     let y;
     try {
       y = f(t);
@@ -35,8 +54,10 @@ export function odvodVTocki(f, x, d) {
   const ocena = (s, k) => {
     const h = 1e-2 * m * 10 ** (-k / 2);
     const [a, b] = [val(x + s * h), val(x + 2 * s * h)];
+    // šum: zaokrožitev vrednosti f in koraka (x + h ni točno x + h: relativno EPS·|x|/h, sin(20x) pri −126,77)
     const sum =
-      (8 * EPS * Math.max(Math.abs(f0), Math.abs(a), Math.abs(b))) / h;
+      (8 * EPS * Math.max(Math.abs(f0), Math.abs(a), Math.abs(b))) / h +
+      (4 * EPS * Math.abs(x) * Math.abs((-3 * f0 + 4 * a - b) / (2 * h))) / h;
     return fin(a) && fin(b)
       ? { D: (s * (-3 * f0 + 4 * a - b)) / (2 * h), sum }
       : null;
@@ -70,26 +91,27 @@ export function odvodVTocki(f, x, d) {
         return d;
     }
   }
-  // skok: ostanek po odštetem naklonu se z manjšim korakom ne zmanjša ({x < 0: x, x + 10⁻⁵}, floor x pri 0)
+  // skok: ostanek po odštetem naklonu se z manjšim korakom ne zmanjša ({x < 0: x, x + 10⁻⁵}, floor x pri 0); tudi
+  // brez odštetega naklona, kadar je d številski (brez simbolnega odvoda): čez skok je nesmiseln (mod(x; 3) pri 3: −49999)
   for (const s of [-1, 1]) {
-    const j = [1e-4, 1e-8, 1e-12].map((h) =>
-      Math.abs(val(x + s * h * m) - f0 - s * h * m * k0),
-    );
     // šum: tudi vmesni računi (−3x + x + 2 pri 1: f0 = 0, a zaokrožitev 4·10⁻¹⁶), zato vsaj 10⁻⁹ spremembe f na 0,01
     const sum = Math.max(
       16 * EPS * Math.abs(f0),
       1e-9 * Math.abs(val(x + s * 1e-2 * m) - f0),
       1e-300,
     );
-    if (j.every(fin) && j[2] > sum && j[1] > 0.5 * j[0] && j[2] > 0.5 * j[1])
-      return NaN;
+    for (const k of stevilski ? [k0, 0] : [k0]) {
+      const j = [1e-4, 1e-8, 1e-12].map((h) =>
+        Math.abs(val(x + s * h * m) - f0 - s * h * m * k),
+      );
+      if (j.every(fin) && j[2] > sum && j[1] > 0.5 * j[0] && j[2] > 0.5 * j[1])
+        return NaN;
+    }
   }
   // enostranska odvoda drugega reda pri vedno manjšem h; meja napake ocene je večja razlika do sosednjih ocen
   // (korak ×√10 in ÷√10, ena sama lahko slučajno sovpade) in šum zaokrožitve
   const vse = [-1, 1].map((s) => {
-    const ocene = Array.from({ length: 25 }, (_, k) =>
-      k < 7 || Date.now() < rok ? ocena(s, k) : null,
-    );
+    const ocene = Array.from({ length: 25 }, (_, k) => ocena(s, k));
     return ocene.map((o, k) => {
       const [p, n] = [ocene[k - 1], ocene[k + 1]];
       if (!o || !p || !n) return null;
@@ -136,12 +158,14 @@ export function odvodVTocki(f, x, d) {
       .filter((o) => o && o.sum <= 1e-6 * Math.abs(o.D))
       .slice(-4)
       .map((o) => Math.abs(o.D));
+    // enakomerna rast (konica); rast, ki pojema, je približevanje pravi vrednosti ob bližnjem polu (ln(x − 5) pri
+    // 5 + 2·10⁻⁸)
+    const q = z.slice(1).map((v, i) => Math.log(v / z[i]));
     if (naj)
       naj.raste =
-        z.length === 4 &&
-        z.every(
-          (v, i) => i === 0 || (v > 1.03 * z[i - 1] && v < 2.5 * z[i - 1]),
-        );
+        q.length === 3 &&
+        q.every((v) => v > Math.log(1.03) && v < Math.log(2.5)) &&
+        Math.min(...q) >= 0.6 * Math.max(...q);
     return naj;
   });
   const [L, R] = strani;
@@ -168,6 +192,10 @@ export function odvodVTocki(f, x, d) {
 /** Zadnji izid za isti x (tangenta se riše ob vsakem osvežitvi grafa; integral v vrstici je drag). */
 export function zapomni(fn) {
   let zadnji = null;
-  return (x) =>
-    zadnji && Object.is(zadnji.x, x) ? zadnji.y : (zadnji = { x, y: fn(x) }).y;
+  return (x) => {
+    if (zadnji && Object.is(zadnji.x, x)) return zadnji.y;
+    const y = fn(x);
+    zadnji = prekinjen ? null : { x, y }; // prekinjenega izida (čas) ne zapomnimo
+    return y;
+  };
 }
