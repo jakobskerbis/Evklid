@@ -61,6 +61,7 @@ if (nacin === "izvoz") {
           N[nova[i] * 3 + k] = Math.round(g.N[i * 3 + k] * 32767);
           B[nova[i] * 4 + k] = Math.round(g.A[i] * 255);
         }
+        if (g.T) for (const v of [1, 2]) B[nova[i] * 4 + v] = g.T[i] === v ? 0 : 255; // žile oporka: G = 0 arterija, B = 0 vena (tkiva-vzorci.js)
       }
       for (const [ime, a] of [["POSITION", P], ["NORMAL", N], ["COLOR_0", B]]) p.setAttribute(ime, p.getAttribute(ime).clone().setArray(a));
       p.setIndices(p.getIndices().clone().setArray(Uint16Array.from(I)));

@@ -88,7 +88,11 @@ const oko = () => `
     vec3 belo = mix(vec3(0.80, 0.77, 0.73), vec3(0.72, 0.52, 0.47), smoothstep(0.6, 1.0, r));
     diffuseColor.rgb = mix(mix(vec3(0.008), sarenica, smoothstep(0.17 - w, 0.17 + w, r)), belo, smoothstep(0.49 - w, 0.49 + w, r)); }`;
 
-const VZORCI = { misica, kost, zob, sluznica, pljuca, koza, oko, zrklo: oko };
+// Oporek tankega črevesa: maščevje, v njem arterije (G = 0) in vene (B = 0).
+const oporek = () => `
+  diffuseColor.rgb = mix(mix(diffuseColor.rgb, vec3(0.40, 0.05, 0.035), 1.0 - vEvkT.x), vec3(0.09, 0.10, 0.22), 1.0 - vEvkT.y);`;
+
+const VZORCI = { oporek, misica, kost, zob, sluznica, pljuca, koza, oko, zrklo: oko };
 // Na telefonu ostanejo dražji vzorci organov izklopljeni.
 const SAMO_POLNO = new Set(["sluznica", "pljuca"]);
 

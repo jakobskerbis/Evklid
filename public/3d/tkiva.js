@@ -21,6 +21,7 @@ const RAZREDI = {
   // Srce (material mišice v plasti žil) nima podatka o vlaknih: progasti šum po položaju.
   srcnica: { roughness: 0.48, sheen: 0.4, sheenColor: "#e8a598", sheenRoughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.35, d: { f: [380, 60, 380], b: 0.18, r: 0.8, s: 0.08 } },
   vlazno: { roughness: 0.34, clearcoat: 0.75, clearcoatRoughness: 0.16, sheen: 0.3, sheenColor: "#ffd0c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.09, r: 0.28, t: 0.04, s: 0.14 } },
+  oporek: { roughness: 0.42, clearcoat: 0.45, clearcoatRoughness: 0.28, sheen: 0.3, sheenColor: "#ffe6c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.09, r: 0.22, t: 0.04, s: 0.14 } },
   sluznica: { roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.2, sheen: 0.3, sheenColor: "#ffd0c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.06, r: 0.28, t: 0.04, s: 0.14 } },
   pljuca: { roughness: 0.46, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: "#ffd8d0", sheenRoughness: 0.5, d: { f: [95, 95, 95], f2: 420, b: 0.1, r: 0.4, t: 0.05, s: 0.14 } },
   // Žile: vlažen sijaj, a zmeren lak (tanke cevke bi sicer odbijale samo okolje in bile sive namesto modre/rdeče).
@@ -90,7 +91,7 @@ const TOCNO = {
   Gallbladder: ["vlazno", "#5f9040"],
   Ductus: ["vlazno", "#a3bf5c"],
   Peritoneum: ["mrena", "#f0ddd2"],
-  Mesentery: ["vlazno", "#e2b886"], // oporek tankega črevesa: list maščevja, prekrit s potrebušnico
+  Mesentery: ["oporek", "#e2b886"], // oporek tankega črevesa: list maščevja, prekrit s potrebušnico
   Skin: ["koza", "#f6ad84"],
   "Skin-in": ["koza", "#f6ad84"],
   Black: ["lasje", "#3a2a1f"],

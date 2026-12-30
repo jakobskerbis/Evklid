@@ -28,7 +28,8 @@ async function del(rel, id) {
     t.push(e.map((x, j) => x * s + T[j]));
     n.push(N.getElement(i, []));
   }
-  return { t, n, m, I: p.getIndices().getArray() };
+  const B = p.getAttribute("COLOR_0");
+  return { t, n, m, I: p.getIndices().getArray(), barva: B ? t.map((_, i) => B.getElement(i, [])) : [] };
 }
 const minus = (a, b) => a.map((x, k) => x - b[k]);
 const skalar = (a, b) => a.reduce((v, x, k) => v + x * b[k], 0);
@@ -141,6 +142,8 @@ test("tanko črevo leži za veliko pečico in ne sili skoznjo; oporek je zaprt l
     const pred = delez(obPloskvi(zanke, P), ([z, , naj]) => z > naj + 0.001);
     assert.ok(pred < 0.002, `${d}: ${(pred * 100).toFixed(2)} % točk črevesa je pred veliko pečico`);
     assert.equal(odprtih(M), 0, `${d}: oporek je zaprt`);
+    const zila = [1, 2].map((k) => M.barva.filter((b) => b[k] < 0.5 && b[3 - k] > 0.5).length);
+    assert.ok(zila[0] > 500 && zila[1] > 300, `${d}: oporek ima arterije in vene (${zila})`);
     const skozi = delez(obPloskvi(zanke, M), ([z, naj]) => z < naj - 0.001), predOporekom = (deli) => delez(obPloskvi(deli.flatMap((u) => u.t), M), ([z, , naj]) => z > naj + 0.001);
     assert.ok(skozi < 0.02, `${d}: ${(skozi * 100).toFixed(2)} % točk črevesa gleda skozi oporek`);
 for (const [ime, deli] of [["sečevodov", U], ["dvanajstnika", [D]], ["medeničnih arterij", Z]]) {

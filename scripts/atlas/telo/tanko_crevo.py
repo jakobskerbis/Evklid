@@ -2,7 +2,7 @@
 tu zrase nova: vrv med koncem dvanajstnika in slepim črevesom se daljša v prostem prostoru trebuha, zanke se odrivajo med
 seboj, od sosednjih organov in od trebušne stene ter se upirajo ostrim zavojem. Cev se ob stiku zank splošči.
 Globina vrvi se spreminja počasi, zato ležijo zanke druga ob drugi in ne tonejo strmo v globino (tam bi bile videti
-odrezane). Od zank do korena ob hrbtenici gre oporek (Mesentery), list potrebušnice z maščevjem.
+odrezane). Od zank do korena ob hrbtenici gre oporek (Mesentery), list potrebušnice z maščevjem in žilami.
 Prvih 42 % dolžine je tešče črevo (Jejunum), preostanek vito (Ileum). Dolžina je krajša kot v telesu (približno 3,2 m
 namesto 5–7 m), ker je v trebuhu vira le 1,1 L prostora in bi bile tanjše zanke videti kot vrvi.
 
@@ -13,7 +13,7 @@ import json, os, re, sys
 import numba as nb
 import numpy as np
 from scipy import ndimage as nd
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import CubicSpline, LinearNDInterpolator
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import Delaunay
 from skimage.measure import find_contours
@@ -201,7 +201,7 @@ def cev(C, blok, ds, m):
     r = polmer(i) * np.where(i < 24, 0.55 + 0.45 * i / 24, 1) * np.where(i > L - 26, 0.62 + 0.38 * (L - i) / 26, 1)
     t0 = np.repeat(r[:, None], m, 1)
     ku = np.einsum("nmk,nk->nm", smer, kk)
-    meja = np.where(ku > 1e-4, 0.86 / np.maximum(ku, 1e-4), 99.0)  # znotraj zavoja se cev ne prekriva
+    meja = np.where(ku > 1e-4, 0.74 / np.maximum(ku, 1e-4), 99.0)  # znotraj zavoja se cev ne prekriva
     J = np.arange(0, L + 1, 3)
     CJ, RJ = C[J], polmer(J.astype(float))
     for n in range(len(P)):  # stik z drugo zanko: ploskev med njima
@@ -255,7 +255,8 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
     # organi ob zadnji steni (dvanajstnik, arterije, sečevoda, mišice): list ostane pred njimi, v ozkem prostoru je tanjši
     zc = LO[2] + (np.arange(S[2]) + 0.2) * H
     st = np.where(zadnji | blok & (zc < f[:, :, None] + 4), zc, LO[2]).max(2)
-    st = np.minimum(nd.grey_dilation(st, size=(7, 7)), nd.grey_erosion(zadaj, size=(3, 3)) - 0.5)  # kjer se zanka organa dotika, je pomembnejša zanka
+    ob_dvanajstniku = np.hypot(*(ravnina - (6, 1063)).transpose(2, 0, 1)) < 16  # tu koren prečka vodoravni del dvanajstnika
+    st = np.minimum(nd.grey_dilation(st, size=(9, 9)), nd.grey_erosion(zadaj, size=(3, 3)) - np.where(ob_dvanajstniku, 0, 0.6))  # kjer se zanka organa dotika, je pomembnejša zanka
     st = nd.gaussian_filter(st, 1 / H)
     globina = nd.distance_transform_edt(obris) * H
     # točke: rob obrisa in šestkotna mreža v njem
@@ -304,7 +305,78 @@ def oporek(C, cevka, blok, zadnji, obm, ds):
     fn = np.cross(V[I[:, 1]] - V[I[:, 0]], V[I[:, 2]] - V[I[:, 0]])
     for k in range(3):
         np.add.at(N, I[:, k], fn)
-    return V, N / np.linalg.norm(N, axis=1, keepdims=True), I, np.tile(0.5 + 0.18 * mast - 0.12 * guba, 2)
+    N /= np.linalg.norm(N, axis=1, keepdims=True)
+    # žile na hrbtni strani lista: ploskev zadaj kot funkcija lege
+    zadnja = LinearNDInterpolator(X, z - 2 * deb)
+    return V, N, I, np.tile(0.5 + 0.18 * mast - 0.12 * guba, 2), zile_oporka(rob * H + LO[:2] + 0.5 * H, xy, zadnja, 7.0 if ds > 5 else 4.0, 4 if ds > 5 else 6)
+
+
+def zile_oporka(rob, koren, ploskev, ds, m):
+    """Veje zgornjih oporkovih žil v opornjaku: debla od korena, dve vrsti lokov (arkade) in ravne vejice do črevesa; vena ob vsakem deblu.
+    Vrne (V, N, I, vrsta: 1 arterija, 2 vena); cevke so zaprte in napol potopljene v list."""
+    g = np.random.default_rng(11)
+    lom = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([rob, rob[:1]]), axis=0), axis=1))]
+    na_robu = lambda s: np.stack([np.interp(s % lom[-1], lom, np.r_[rob[:, k], rob[0, k]]) for k in (0, 1)], -1)
+    n = int(round(lom[-1] / 34))
+    cilji = na_robu((np.arange(n) + 0.25 * g.uniform(-1, 1, n)) * lom[-1] / n)
+    debla, pot = [], np.linspace(0, 1, 40)[:, None]
+    for c in cilji:
+        d = np.linalg.norm(koren - c, axis=1)
+        if d.min() < 26:  # vstop v slepo črevo oskrbuje vitokolična arterija (plast žil)
+            continue
+        k = np.clip(d.argmin() - 10, 2, len(koren) - 16)              # veja izstopi iz debla više in teče poševno navzdol
+        a, smer = koren[k], koren[min(k + 6, len(koren) - 1)] - koren[max(k - 6, 0)]
+        b = a + smer / np.linalg.norm(smer) * 0.25 * np.linalg.norm(c - a) + 0.12 * (c - a)
+        debla.append((1 - pot) ** 2 * a + 2 * pot * (1 - pot) * b + pot**2 * c)
+    cevke = [(koren[3:-3], 2.1, 1.2, 1), (koren[3:-3] + [3.6, 0], 2.5, 1.4, 2)]  # zgornja oporkova arterija in vena v korenu
+    for p in debla:
+        p = p[: int(0.86 * len(p))]
+        nor = np.gradient(p, axis=0)[:, ::-1] * [1, -1]
+        nor /= np.linalg.norm(nor, axis=1, keepdims=True)
+        cevke += [(p, 1.05, 0.7, 1), (p[1:] + nor[1:] * 2.1, 1.2, 0.8, 2)]
+    for delez, r in ((0.62, 0.8), (0.84, 0.65)):                    # loka med sosednjima vejama, izbočena proti črevesu
+        for p, q in zip(debla, debla[1:] + debla[:1]):
+            a, b = p[int(delez * 39)], q[int(delez * 39)]
+            if np.linalg.norm(a - b) > 60:
+                continue
+            ven = (p[-1] + q[-1]) / 2 - (a + b) / 2
+            cevke.append((a + (b - a) * pot + 4 * pot * (1 - pot) * ven * 0.3, r, r, 1))
+    for s in np.arange(0, lom[-1], 11.0) + g.uniform(-2, 2, int(np.ceil(lom[-1] / 11.0))):
+        c = na_robu(s)
+        loki = np.vstack([x[0] for x in cevke if x[1] == 0.65])
+        a = loki[np.linalg.norm(loki - c, axis=1).argmin()]
+        if 4 < np.linalg.norm(a - c) < 26:
+            cevke.append((a + (c - a) * pot * 0.93, 0.45, 0.35, 1))
+    V, I, vrsta = [], [], []
+    for p, r0, r1, v in cevke:
+        z = ploskev(p)
+        kos, _ = nd.label(~np.isnan(z))                              # najdaljši del, ki leži na listu
+        if not kos.any():
+            continue
+        del_ = kos == np.bincount(kos[kos > 0]).argmax()
+        p, z = p[del_], nd.minimum_filter1d(z[del_], 5)
+        L = np.linalg.norm(np.diff(p, axis=0), axis=1).sum() if len(p) > 3 else 0
+        if L < 4:
+            continue
+        k = np.linspace(0, len(p) - 1, max(2, int(round(L / (ds if m < 6 or r0 > 0.9 else 0.6 * ds))) + 1))
+        P = np.stack([np.interp(k, np.arange(len(p)), x) for x in (p[:, 0], p[:, 1], nd.gaussian_filter1d(z, 1.5))], 1)
+        r = np.linspace(r0, r1, len(P))[:, None]
+        P[:, 2] -= 0.35 * r[:, 0]
+        t = np.gradient(P, axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        u = np.cross(t, [0, 0, 1.0])
+        u /= np.linalg.norm(u, axis=1, keepdims=True)
+        fi = np.arange(m) / m * 2 * np.pi
+        Q = P[:, None] + r[:, None] * (u[:, None] * np.cos(fi)[None, :, None] + np.cross(u, t)[:, None] * np.sin(fi)[None, :, None])
+        v0, _, i0, _ = mreza(Q)
+        I.append(i0 + sum(map(len, V)))
+        V.append(v0)
+        vrsta.append(np.full(len(v0), v))
+    V, I = np.vstack(V), np.vstack(I)
+    N, f = np.zeros_like(V), np.cross(V[I[:, 1]] - V[I[:, 0]], V[I[:, 2]] - V[I[:, 0]])
+    for k in range(3):
+        np.add.at(N, I[:, k], f)
+    return V, N / np.linalg.norm(N, axis=1, keepdims=True), I, np.concatenate(vrsta)
 
 
 def vzorec(F, p):
@@ -336,7 +408,7 @@ def main(mapa):
         np.save(vrv, zrasti(obm))
     C = enakomerno(np.load(vrv), 1.0)
     a, b = C[0].copy(), C[-1].copy()
-    C = nd.gaussian_filter1d(C, 5.0, axis=0, mode="nearest")
+    C = nd.gaussian_filter1d(C, 6.0, axis=0, mode="nearest")
     C[0], C[-1] = a, b
     C = enakomerno(C, 1.0)
     # zasedenost (organi in cev) za okluzijo: v stiku zank je temneje
@@ -360,9 +432,11 @@ def main(mapa):
             u, inv = np.unique(tr, return_inverse=True)
             izhod[ime][del_] = dict(P=(V[u] / 1000).round(6).ravel().tolist(), N=N[u].round(4).ravel().tolist(), A=ao[u].round(3).tolist(), I=inv.ravel().tolist())
         # oporek je svoja struktura, senči se enako
-        V, N, I, mast = oporek(C, obris_cevi, blok, zadnji, obm, 6.0 if ime == "telo" else 4.0)
+        V, N, I, mast, (Vz, Nz, Iz, vrsta) = oporek(C, obris_cevi, blok, zadnji, obm, 6.0 if ime == "telo" else 4.0)
         ao = np.clip(0.85 + 0.5 * mast - 0.5 * vzorec(o1, V + N * 2.5) - 0.45 * vzorec(o2, V + N * 6), 0.35, 1)
-        izhod[ime]["Mesentery"] = dict(P=(V / 1000).round(6).ravel().tolist(), N=N.round(4).ravel().tolist(), A=ao.round(3).tolist(), I=I.ravel().tolist())
+        V, N, I, ao = np.vstack([V, Vz]), np.vstack([N, Nz]), np.vstack([I, Iz + len(V)]), np.r_[ao, np.clip(1.1 - 0.45 * vzorec(o2, Vz + Nz * 6), 0.6, 1)]
+        vrsta = np.r_[np.zeros(len(V) - len(Vz), int), vrsta]
+        izhod[ime]["Mesentery"] = dict(T=vrsta.tolist(), P=(V / 1000).round(6).ravel().tolist(), N=N.round(4).ravel().tolist(), A=ao.round(3).tolist(), I=I.ravel().tolist())
         print(ime, {k: len(v["I"]) // 3 for k, v in izhod[ime].items()}, f"dolžina {len(C) - 1} mm, prostor {obm.sum() * H**3 / 1e6:.2f} L")
     json.dump(izhod, open(f"{mapa}/crevo.json", "w"))
 
