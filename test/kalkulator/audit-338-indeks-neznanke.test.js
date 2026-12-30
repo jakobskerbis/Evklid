@@ -13,13 +13,24 @@ test("AUDIT-338: enačbe z neznanko z indeksom", () => {
     ["x_1+3=5", [2]],
     ["t_1/2=4", [8]],
     ["x_1^2-4=0", [-2, 2]],
+    ["φ₀+1=3", [2]],
+    ["x_{12}+1=3", [2]],
+    ["a_n+1=3", [2]],
   ]) {
     const r = analyze(t, {});
     assert.equal(r.kind, "solve", t);
     assert.deepEqual(r.roots, prav, t);
   }
   // konstantna razlika ostane »ni rešitve«, istovetnost ostane istovetnost
-  for (const t of ["x_1+1=x_1", "10^x+1=10^x", "x+1=x+2"])
+  assert.equal(analyze("x_1/x_1=1", {}).all, true);
+  // pregled #1703: odštevanje velikih števil na eni strani ni »ni konstanta«
+  for (const t of [
+    "x_1+1=x_1",
+    "10^x+1=10^x",
+    "x+1=x+2",
+    "(10^x+5)-10^x=4",
+    "(10^x_1+5)-10^x_1=4",
+  ])
     assert.equal(analyze(t, {}).none, true, t);
 });
 

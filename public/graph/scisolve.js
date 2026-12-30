@@ -1683,11 +1683,12 @@ function identityOf([l, , rr], env, v, L, R) {
   }
   if (r?.kind !== "cas" || typeof r.resTex !== "string") return null;
   if (r.resTex === "0") return { c: 0, cond: r.cond || "" };
-  // rezultat brez neznanke (tudi z indeksom: v TeX-u je »x_{1}«, AUDIT-338, zato še številsko: razlika je povsod enaka)
-  if (new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z])`).test(r.resTex.replace(/\\[A-Za-z]+/g, " "))) return null;
+  // rezultat brez neznanke (z indeksom je v TeX-u »x_{1}«, AUDIT-338; za grško ime (\\varphi) še številsko: razlika je
+  // povsod enaka)
+  if (new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z0-9])`).test(r.resTex.replace(/_\{([^{}]*)\}/g, "_$1").replace(/\\[A-Za-z]+/g, " "))) return null;
   const t = [0.37, 1.3, -0.7, 2.9, 5.1, -3.3, 17.3, 0.013].map((x) => [L(x), R(x)]).filter(([a, b]) => typeof a === "number" && typeof b === "number" && Number.isFinite(a - b));
   const ds = t.map(([a, b]) => a - b); // šum zaokrožitve glede na velikost strani (10^x + 1 = 10^x pri 17,3)
-  if (t.some(([a, b], i) => Math.abs(ds[i] - ds[0]) > 1e-9 * Math.max(1, Math.abs(ds[0]), Math.abs(a), Math.abs(b)))) return null;
+  if (/[^\w]/.test(v) && t.some(([a, b], i) => Math.abs(ds[i] - ds[0]) > 1e-6 * Math.max(1, Math.abs(ds[0]), Math.abs(a), Math.abs(b)))) return null;
   return ds.some((d) => d !== 0) ? { c: ds.find((d) => d !== 0), cond: r.cond || "" } : null; // predznak konstante
 }
 
