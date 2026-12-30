@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `13c08a0933`. Vsebina nazadnje spremenjena: 2026-12-30 20:48 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1040173836`. Vsebina nazadnje spremenjena: 2026-12-30 20:56 UTC.
 
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 - **Naslednji korak:** Zelen CI, združi #1717 (j kartica »Popravi vseh osem«), SHA niti pregledov; 31. 12. po 5. uri preveri evklid.app
-- **Veja:** `claude/project-thread-fkdbjx` na `28e3ab670f89`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (odprt, CI teče)
+- **Veja:** `claude/project-thread-fkdbjx` na `28e3ab670f89`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (odprt, CI zelen)
 
 ## Izboljšaj 3D modele laboratorija in atlasa
 
@@ -91,7 +91,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 
@@ -113,7 +113,6 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto · veja `claude/project-thread-onj59l-n539-osem`
 - [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) 3D ikone brez povezave tudi po menjavi sloga (AUDIT-387) · veja `claude/project-thread-fkdbjx`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`

@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1718,
-   "title": "AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-onj59l-n539-osem"
-   }
-  },
-  {
    "number": 1717,
    "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
    "draft": false,
@@ -219,12 +211,12 @@
   "1715": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "CI teče"
+  "1717": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -251,6 +243,7 @@
   "Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) (#1716)",
   "Videz »Globina«: mehke sence in 3D ikone (#1714)",
   "Zvezek: število v e-zapisu pred enoto (AUDIT-381) (#1719)",
-  "Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388) (#1720)"
+  "Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388) (#1720)",
+  "AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto (#1718)"
  ]
 }
