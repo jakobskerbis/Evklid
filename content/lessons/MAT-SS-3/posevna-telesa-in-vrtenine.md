@@ -69,7 +69,7 @@ Površina se pri nagibanju spremeni. Stranske ploskve poševne prizme so paralel
 | pravokotni trikotnik okoli hipotenuze | dvojni stožec |
 | polkrog okoli premera | krogla |
 
-V vseh primerih velja isto. Točke na osi ostanejo na mestu. Vsaka druga točka opiše krožnico s središčem na osi. Stranica, vzporedna z osjo, opiše plašč valja. Stranica, ki se osi dotika v eni točki in je poševna, opiše plašč stožca. Stranica, pravokotna na os, opiše krog.
+V vseh primerih velja isto. Točke na osi ostanejo na mestu. Vsaka druga točka opiše krožnico s središčem na osi. Stranica, vzporedna z osjo, opiše plašč valja. Stranica, ki se osi dotika v eni točki in je poševna, opiše plašč stožca. Stranica, ki je pravokotna na os in se je dotika, opiše krog.
 
 Od tod pravilo za računanje: dolžina na osi je **višina**, razdalja oglišča od osi je **polmer**. Vrtenino razstavimo na valje in stožce ter seštejemo (ali odštejemo) njihove prostornine. **Osni prerez** (prerez z ravnino skozi os) je lik skupaj s svojo zrcalno sliko čez os.
 
@@ -205,7 +205,7 @@ $$V = \frac{O\,v}{3}$$
 
 - Stranica, vzporedna z osjo, da **plašč valja**.
 - Poševna stranica, ki se osi dotika, da **plašč stožca**.
-- Stranica, pravokotna na os, da **krog**.
+- Stranica, ki je pravokotna na os in se je dotika, da **krog**.
 
 **Vrtenine:**
 

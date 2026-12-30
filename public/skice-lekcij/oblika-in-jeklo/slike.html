@@ -1,0 +1,16 @@
+<template id="odklon">
+<section class="skica" data-faza="napoved" aria-label="Skica: Oblika ali jeklo">
+<div class="glava"><b class="ime">Oblika ali jeklo</b><p>Jekleno telo je na dnu jezera, magnetometer pelje 2,00 m nad njegovim središčem. Krogla s polmerom 15 cm in <i>μ<sub>r</sub></i> = 300 da nad seboj odklon 40,3 nT. Isto jeklo preoblikujemo. <b>Napovej:</b> kolikšen je zdaj odklon na isti višini? <span class="navod pred">Izberi obliko in snov, oranžni krog na grafu povleci do svoje napovedi in zapelji čoln.</span></p></div>
+<i class="zivo navod"></i>
+<div class="dvoje oder">
+<div><p class="graf"><b>Od blizu:</b> silnice <i>B</i> skozi telo</p><svg class="il" viewBox="0 0 328 290" height="290" role="img"><g data-g="telo"></g></svg></div>
+<div><p class="graf"><b>Na jezeru:</b> odklon <i>ΔB</i> ob vožnji</p><svg class="il vleci" viewBox="0 0 328 326" height="326" role="img"><g data-g="pot"></g><g class="rocaj navod pred"><circle class="prst" r="24"/><circle class="telo" r="11"/></g></svg></div>
+</div>
+<div class="upr med"><button type="button" class="tece" data-a="pavza">Ustavi</button><button type="button" class="po" data-a="nova">Nova napoved</button></div>
+<div class="upr"><label>Oblika: <b data-m="obl"></b><input type="range" min="0" max="10" step="1" value="10" data-d="q"></label><label>Snov, <i>μ<sub>r</sub></i>: <b data-m="mu"></b><input type="range" min="0" max="4" step="1" value="2" data-d="mu"></label><label class="pred">Tvoja napoved: <b data-m="ug"></b><input type="range" min="0" max="280" step="5" value="100" data-d="ug"></label></div>
+<div class="upr"><button type="button" class="glavni pred" data-a="meri">Zapelji čoln čez telo</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Razmagnetilni faktor <i>N</i></span><b data-m="N"></b></div><div><span>Magnetizacija <i>M</i>/<i>H</i><sub>0</sub></span><b class="navod skrito">?</b><b class="odg" data-m="M"></b></div><div><span><i>H</i> v telesu, <i>H</i>/<i>H</i><sub>0</sub></span><b class="navod skrito">?</b><b class="odg" data-m="H"></b></div><div><span>Odklon nad telesom</span><b class="navod skrito">?</b><b class="odg" data-m="dB"></b></div></div>
+<p class="opazi odg"><b>Opazi:</b> desetkrat večji <i>μ<sub>r</sub></i> (3000 namesto 300) poveča odklon krogle s 40,3 na 40,7 nT, odklon palice 5 : 1 z 243 na 256 nT. Preoblikovanje krogle v palico pa ga poveča šestkrat, v ploščo 1 : 5 zmanjša na manj kot polovico.<small>Približek <i>M</i> ≈ <i>H</i><sub>0</sub>/<i>N</i> velja, dokler je <i>N</i>(<i>μ<sub>r</sub></i> − 1) veliko več od 1. Pri podolgovatem telesu je <i>N</i> majhen, zato se tam snov najprej pozna. Telesa so elipsoidi z enako prostornino, linearni in brez trajne magnetizacije. Zemljino polje 48,3 μT je na sliki zaradi preglednosti navpično, vzdolž osi telesa. Silnice so izračunane, njihova gostota v prerezu pa jakosti polja ne meri natančno.</small></p>
+</section>
+</template>

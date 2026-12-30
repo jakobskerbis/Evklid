@@ -1,0 +1,46 @@
+{
+  "topicItems": {
+    "UNI-ULFS-NMEHATR/delovanje-laserja": [
+      {
+        "title": "Lasers (BSc Optics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Optics/BSc_Optics_(Konijnenberg_Adam_and_Urbach)/07%3A_Lasers",
+        "source": "LibreTexts",
+        "author": "Sander Konijnenberg, Aurèle J.L. Adam, H. Paul Urbach",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Lastnosti laserske svetlobe, optični resonator, ojačenje po Einsteinovi teoriji in vrste laserjev.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Lasers (Electromagnetics and Applications)",
+        "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_and_Applications_(Staelin)/12%3A_Optical_Communications/12.03%3A_Lasers",
+        "source": "LibreTexts",
+        "author": "David H. Staelin",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Absorpcija, spontana in stimulirana emisija, črpanje in ojačenje ter resonančne frekvence laserja z računskimi zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Lasers (6.007, 50. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/resources/mit6_007s11_lec50/",
+        "source": "MIT OpenCourseWare",
+        "author": "Vladimir Bulović, Rajeev Ram, Steven Leeb, Jeffrey H. Lang, Yu Gu",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o stimulirani emisiji in ujetju fotonov v laserju; veliko slik in malo računov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 12 (6.013)",
+        "url": "https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/resources/mit6_013s09_pset12/",
+        "source": "MIT OpenCourseWare",
+        "author": "David Staelin",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Nalogi 12.2 in 12.3 obravnavata štirinivojski laser in resonance laserske diode, druge pa optično vlakno in akustiko; rešitve so na strani z nalogami.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

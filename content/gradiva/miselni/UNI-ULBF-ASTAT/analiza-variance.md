@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Družinska napaka
+  - verjetnost vsaj enega lažnega odkritja
+  - 21 $t$-testov: okoli 0,44, ne 0,05
+- Model in domnevi
+  - $Y_{ij} = \mu_i + \varepsilon_{ij}$
+  - $H_0$: vsa povprečja so enaka
+  - $H_1$: vsaj dve se razlikujeta
+- Razcep razpršenosti
+  - $\mathrm{SS}_T = \mathrm{SS}_B + \mathrm{SS}_W$
+  - med skupinami in znotraj njih
+  - prostostne stopnje $k - 1$ in $N - k$
+- Statistika F
+  - $F = \mathrm{MS}_B / \mathrm{MS}_W$
+  - $\mathrm{MS}_W$ vedno ocenjuje $\sigma^2$
+  - test je desnostranski
+- Predpostavke
+  - neodvisnost, normalnost, enake variance
+  - preverjamo na rezidualih
+  - napaka: več vzorcev iz istega jezera
+- Post-hoc primerjave
+  - Bonferroni: meja $\alpha / m$
+  - Tukey: $\mathrm{HSD} = q\sqrt{\mathrm{MS}_W / n}$
+  - neznačilno ne pomeni enako
+- Velikost učinka
+  - $\eta^2 = \mathrm{SS}_B / \mathrm{SS}_T$

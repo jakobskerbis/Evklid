@@ -1,0 +1,110 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZPRAK4/detektorji-sevanja": [
+      {
+        "title": "Detektorji rentgenskih žarkov (Valovanje 2, str. 14)",
+        "url": "https://users.fmf.uni-lj.si/seliger/valovanje2.pdf#page=14",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Kratek slovenski opis delovanja Geiger-Müllerjevega števca in scintilacijskega detektorja pri merjenju rentgenskih žarkov.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Detection of Nuclear Radiation: Pulse Height Spectra (22.101, 21. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec21/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Pregled detektorjev (Geigerjev števec, scintilator, polprevodniški detektor) in razlaga spektra višin sunkov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Poisson Statistics (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17expii/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo s scintilacijskim števcem: porazdelitev števila sunkov ter primerjava s Poissonovo in Gaussovo porazdelitvijo.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 4: Successive Decays and Statistics (22.01)",
+        "url": "https://ocw.mit.edu/courses/22-01-introduction-to-nuclear-engineering-and-ionizing-radiation-fall-2016/resources/mit22_01f16_problemset4/",
+        "source": "MIT OpenCourseWare",
+        "author": "Michael Short",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o zaporednih razpadih, štetju ob ozadju in merilni negotovosti; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK4/franck-hertzov-poskus": [
+      {
+        "title": "The Franck-Hertz Experiment (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17exp7/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo z živim srebrom: neelastični trki elektronov, vzbuditvena in ionizacijska energija ter pripravljalna vprašanja; dodan je Ramsauerjev pojav.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Electron Shell Model & Quantum Numbers (3.091SC, 5. srečanje)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/structure-of-the-atom/5-electron-shell-model-quantum-numbers/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom o Bohrovem in Sommerfeldovem modelu; vmes je razložen Franck-Hertzov poskus in prag za vzbujanje živega srebra.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK4/hallov-pojav": [
+      {
+        "title": "Hallov pojav (Elektrika in magnetizem, od str. 46)",
+        "url": "https://users.fmf.uni-lj.si/seliger/elektrika.pdf#page=46",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: izpeljava Hallove napetosti, predznak nosilcev naboja in uporaba pri merjenju magnetnega polja.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "The Hall Effect (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/11-6-the-hall-effect",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Izpeljava Hallove napetosti ter izbiralnik hitrosti z rešenima zgledoma, tudi o gostoti nosilcev v srebru.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Semiconductors and Doping (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Hallov pojav v polprevodniku tipa n in p ter račun gostote in hitrosti nosilcev naboja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 7 (8.231)",
+        "url": "https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/resources/problem_set_7/",
+        "source": "MIT OpenCourseWare",
+        "author": "Xiao-Gang Wen",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Zahtevnejše naloge o prevodnosti kovin in Hallovem koeficientu pri dveh vrstah nosilcev z različno gibljivostjo; zadnja je o energijskih pasovih.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

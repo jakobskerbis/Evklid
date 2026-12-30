@@ -1,7 +1,7 @@
 // Tekmovalne naloge iz fizike (Stefanovo priznanje, fizikalna olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi.
 import { NAMES, g, nOf, verbOf } from "../rng.js";
-import { dodatnaMesta, mestaIzpisa, mestaZa } from "../mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaZa, vRacun } from "../mesta.js";
 import { tx, qty, dat, res, korak, num, roundHalfUp, withMistakes, zaokrozi } from "./tek-util.js";
 
 const OS = (slug) => `FIZ-TEK-OS/${slug}`;
@@ -112,14 +112,15 @@ export const TEK_FIZ = [
       if (level === 1) {
         const s1 = r.int(5, 60), v1 = r.int(30, 90), s2 = r.int(5, 60), v2 = r.int(30, 130);
         const t = s1 / v1 + s2 / v2, vp = (s1 + s2) / t;
-        const k = mestaZa(t, 4, (x) => (s1 + s2) / x, 1);
+        const izT = (x) => (s1 + s2) / x, k = mestaZa(t, 4, izT, 1);
+        const tTex = vRacun(t, k, izT, 1, tx(t, k), `\\frac{${s1}}{${v1}} + \\frac{${s2}}{${v2}}`);
         return {
           text: `Avto prevozi ${s1} km s hitrostjo ${v1} km/h, nato ${s2} km s hitrostjo ${v2} km/h. Kolikšna je povprečna hitrost na celi poti? Zaokroži na eno decimalko.`,
           answer: num(vp, "km/h", 1),
           hint: "Izračunaj čas za vsak odsek posebej. Povprečna hitrost = celotna pot / celotni čas.",
           data: { given: [dat("s_1", s1, "km"), dat("v_1", v1, "km/h"), dat("s_2", s2, "km"), dat("v_2", v2, "km/h")], find: ["\\bar{v}"] },
           formula: ["t = \\dfrac{s}{v}", "\\bar{v} = \\dfrac{s_1 + s_2}{t_1 + t_2}"],
-          solution: `$t_1 = \\dfrac{${s1}}{${v1}} = ${tx(s1 / v1, k)}$ h, $t_2 = \\dfrac{${s2}}{${v2}} = ${tx(s2 / v2, k)}$ h.\n$\\bar{v} = \\dfrac{${s1 + s2}}{${tx(t, k)}} ${res(vp, 1, "km/h")}$.`,
+          solution: `$t_1 = \\dfrac{${s1}}{${v1}} = ${tx(s1 / v1, k)}$ h, $t_2 = \\dfrac{${s2}}{${v2}} = ${tx(s2 / v2, k)}$ h.\n$\\bar{v} = \\dfrac{${s1 + s2}}{${tTex}} ${res(vp, 1, "km/h")}$.`,
         };
       }
       if (level === 2) {
@@ -1039,14 +1040,15 @@ export const TEK_FIZ = [
       if (level === 1) {
         const e = r.dec(1.5, 24, 1), ri = r.dec(0.1, 3, 1), R = r.int(1, 50);
         const I = e / (R + ri), U = e - I * ri;
-        const k = mestaZa(I, 4, (x) => e - x * ri, 2);
+        const izI = (x) => e - x * ri, k = mestaZa(I, 4, izI, 2);
+        const iTex = vRacun(I, k, izI, 2, tx(I, k), `\\dfrac{${tx(e)}}{${R} + ${tx(ri)}}`);
         return {
           text: `Baterija z gonilno napetostjo ${Q(e, "V")} in notranjim uporom ${Q(ri, "\\Omega")} je priključena na upornik ${Q(R, "\\Omega")}. Kolikšna je napetost med poloma baterije? Zaokroži na dve decimalki.`,
           answer: num(U, "V", 2),
           hint: "Tok je $I = \\dfrac{U_g}{R + R_n}$. Napetost na polih je manjša od gonilne za padec na notranjem uporu.",
           data: { given: [dat("U_g", tx(e), "V"), dat("R_n", tx(ri), "\\Omega"), dat("R", R, "\\Omega")], find: ["U"] },
           formula: ["I = \\dfrac{U_g}{R + R_n}", "U = U_g - I R_n"],
-          solution: `$I = \\dfrac{${tx(e)}}{${R} + ${tx(ri)}} = ${tx(I, k)}$ A.\n$U = ${tx(e)} - ${tx(I, k)} \\cdot ${tx(ri)} ${res(U, 2, "V")}$.`,
+          solution: `$I = \\dfrac{${tx(e)}}{${R} + ${tx(ri)}} = ${tx(I, k)}$ A.\n$U = ${tx(e)} - ${iTex} \\cdot ${tx(ri)} ${res(U, 2, "V")}$.`,
         };
       }
       if (level === 2) {

@@ -15,7 +15,7 @@
 import "./env.js";
 import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { joinThousands, digitGap, parse, compile, calcText } from "../public/graph/math.js";
-import { zaokrozitev, zaokrozitevResitve } from "./preverjanje/zaokrozitev.js";
+import { sodbaResitve, zaokrozitev } from "./preverjanje/zaokrozitev.js";
 import { verifyAi } from "../public/scan/verify.js";
 import { checkArithmetic } from "./lesson-math.js";
 import { diagnose } from "./practice/check.js";
@@ -360,7 +360,7 @@ function valueIssue(answer, p) {
   const sols = solverValues(p.answerTex);
   for (const s of stated.values()) {
     const r = verifyAi(p.problem, { kind: "equation", variable: s.v, solutions: [s.val] });
-    if (r.reason === "wrong" && !(sols.length && !r.zunajObmocja && nearSolver(s, sols))) return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
+    if (r.reason === "wrong" ? !(sols.length && !r.zunajObmocja && nearSolver(s, sols)) : sodbaResitve(r, s.v, num(s.val), s.val, sols, /\\approx/.test(p.answerTex)) === "ne") return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
   }
   return { checked: 1 };
 }
@@ -1418,19 +1418,19 @@ function claimValues(text, vars) {
   // rezultat »x = 10« (AUDIT-113): tik pred črko ni zaklepaja, ne števila ali zaklepaja z znakom za množenje.
   // »a) x = 4«, »\text{torej } x = 4« in »(drži)\nx = 4« ostanejo rezultat (presledek, pregled).
   // »x = ±2«, »x = \pm 2«: obe vrednosti (AUDIT-092); sodi se, kot da bi učenec napisal obe.
-  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=(?:±|\\pm|\+-|\+\/-)\s*(\d+(?:[.,]\d+)?(?:\/\d+)?)(?![\d\/\p{L}!]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
     if (!vars.includes(m[1]) || rejectedAfter(t, m.index + m[0].length)) continue;
     byKey.set(`${m[1]}${m[2] || ""}+`, { v: m[1], val: m[3], shown: `±${m[3]}` });
     byKey.set(`${m[1]}${m[2] || ""}-`, { v: m[1], val: `-${m[3]}`, shown: `±${m[3]}` });
   }
-  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
+  for (const m of t.matchAll(/(?<![\p{L}\d}\])])(?<![\d}\])][ \t]*(?:[*·×]|\\cdot)[ \t]*)([a-zA-Z])(?:_?\{?(\d)\}?)?=([-+]?\s*(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?(?:\/\d+)?|[.,]\d+))(?![\d\/\p{L}!]|[.,]\d)(?![ \t]*(?:[-+*/:·×÷^=(\\±]|i(?!\p{L})))/gu)) {
     if (vars.includes(m[1]) && !rejectedAfter(t, m.index + m[0].length)) byKey.set(m[1] + (m[2] || ""), { v: m[1], val: m[3].replace(/\s+/g, "") });
   }
   const out = [...byKey.values()];
   if (out.length) return out;
   // Golo število kot celotno sporočilo (»mislim da 58«): samo pri računu brez neznank. Pri enačbi je
   // lahko vmesni korak (»8« za 2x = 8), zato tam brez sodbe kode.
-  const bare = /^(?:[\p{L}\s,]{0,30}?)([-+]?(?:\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?(?:\/\d+)?))\s*[.!]?$/u.exec(t);
+  const bare = /^(?:[\p{L}\s,]{0,30}?)([-+]?(?:\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?(?:\/\d+)?))(?:\s*\.|\s+!)?$/u.exec(t); // »4!« je fakulteta (AUDIT-309)
   if (bare && vars.length === 1 && vars[0] === "r") return [{ v: "r", val: bare[1] }];
   return out;
 }
@@ -1518,7 +1518,7 @@ export function claimNote(text, pre) {
       for (const val of vals) {
         const r = verifyAi(p.problem, { kind: "equation", variable: c.v, solutions: [val] });
         if (r.reason === "parse") return null;
-        const k = r.reason !== "wrong" ? "da" : sols.length && !r.zunajObmocja ? zaokrozitevResitve(c.v, num(val), val, sols) : "ne"; // AUDIT-240: pol ni zaokrožitev
+        const k = sodbaResitve(r, c.v, num(val), val, sols, /\\approx/.test(p.answerTex)); // AUDIT-240, 289, 308: le preverjeno je potrditev
         [right, unsure] = [right || k === "da", unsure || k === "nejasno"]; // AUDIT-237: »2,4« za 2,5 ni zaokrožitev; »1,42« za √2 brez sodbe kode
       }
       if (!right) {

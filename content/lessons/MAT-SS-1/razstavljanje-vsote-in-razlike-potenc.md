@@ -60,7 +60,7 @@ $$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
 
 Prvi oklepaj postane $a + b$, v drugem pa se spremeni le srednji člen: $a \cdot (-b) = -ab$. Za znake si zapomni: v prvem oklepaju **isti** znak kot v nalogi, srednji člen **nasprotni**, zadnji člen **vedno plus**.
 
-Drugega oklepaja $a^2 \pm ab + b^2$ z realnimi števili ne razstavimo naprej. To ni kvadrat dvočlenika: srednji člen je $ab$, pri kvadratu pa bi bil $2ab$.
+Drugega oklepaja $a^2 \pm ab + b^2$ z realnimi števili ne razstavimo naprej, če sta $a$ in $b$ največ prve stopnje in nimata skupnega faktorja (npr. $2x$ in $3$). To ni kvadrat dvočlenika: srednji člen je $ab$, pri kvadratu pa bi bil $2ab$. Pri višjih stopnjah preveri posebej: za $a = x^2$ in $b = 1$ je $x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$.
 
 **3. Kje se zmotimo.** Razlika kubov ni isto kot kub razlike: $a^3 - b^3 \neq (a - b)^3$, saj ima $(a - b)^3$ štiri člene. Pri $a = 2$, $b = 1$ dobiš $8 - 1 = 7$, a $(2 - 1)^3 = 1$. Prav tako drugi oklepaj ni $(a - b)^2$ ali $(a + b)^2$.
 
@@ -209,7 +209,7 @@ $$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$$
 $$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
 
 - **Znaki**: v prvem oklepaju isti kot v nalogi, srednji člen nasprotni, zadnji vedno plus.
-- Drugi oklepaj se z realnimi števili ne razstavi naprej.
+- Drugi oklepaj se z realnimi števili ne razstavi naprej, če sta $a$ in $b$ največ prve stopnje.
 - $a^3 \pm b^3 \neq (a \pm b)^3$, drugi oklepaj pa ni $(a \pm b)^2$.
 - **Postopek**: izpostavi skupni faktor, prepoznaj kube ($8x^3 = (2x)^3$), na koncu preizkus z množenjem.
 - Pri razliki sodih potenc najprej razlika kvadratov ($x^6 - 1$).
@@ -240,7 +240,7 @@ $$a^{n-1} - a^{n-2}b + \ldots + b^{n-1}$$
 2. Prepoznaj kube in zapiši $a$ in $b$, npr. $8x^3 = (2x)^3$, $27 = 3^3$.
 3. Pri sodem eksponentu začni z razliko kvadratov.
 4. Vstavi v obrazec: v prvem oklepaju znak naloge, srednji člen nasproten, zadnji vedno plus.
-5. Drugi oklepaj $a^2 \pm ab + b^2$ pusti, z realnimi števili se ne razstavi naprej.
+5. Drugi oklepaj $a^2 \pm ab + b^2$ pusti, če sta $a$ in $b$ največ prve stopnje; pri $a = x^2$ preveri, ali se da še razstaviti.
 6. Preveri z množenjem.
 
 **Pazi na**
@@ -313,7 +313,7 @@ e) Utemeljite, da $x - 2$ in $x + 2$ nista faktorja izraza $x^4 + 16$. (2 točki
 :::premisli
 Izpelji obrazec za razstavljanje razlike kubov $a^3 - b^3$ in iz njega še obrazec za vsoto kubov.
 ---
-Velja $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, kar potrdimo z množenjem: $a^3 + a^2b + ab^2 - a^2b - ab^2 - b^3 = a^3 - b^3$. Ker je $(-b)^3 = -b^3$, lahko vsoto zapišemo kot razliko $a^3 + b^3 = a^3 - (-b)^3$. V obrazec za razliko kubov vstavimo $-b$ namesto $b$ in dobimo $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. Drugega faktorja $a^2 \pm ab + b^2$ z realnimi števili ne razstavimo naprej.
+Velja $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, kar potrdimo z množenjem: $a^3 + a^2b + ab^2 - a^2b - ab^2 - b^3 = a^3 - b^3$. Ker je $(-b)^3 = -b^3$, lahko vsoto zapišemo kot razliko $a^3 + b^3 = a^3 - (-b)^3$. V obrazec za razliko kubov vstavimo $-b$ namesto $b$ in dobimo $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. Drugega faktorja $a^2 \pm ab + b^2$ z realnimi števili ne razstavimo naprej, če sta $a$ in $b$ največ prve stopnje (npr. $2x$ in $3$).
 :::
 
 ### Ustno vprašanje 2

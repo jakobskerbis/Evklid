@@ -1,0 +1,12 @@
+<template id="kvadratek">
+<section class="skica" aria-label="Skica: Kam gre kvadratek">
+<div class="glava"><b class="ime">Kam gre kvadratek</b><p>Funkcija prestavi vsako točko kvadratka iz ravnine <i>z</i> v ravnino <i>w</i>. <b>Napovej:</b> kaj se zgodi s črko F pri <span class="crta">z</span> in kaj pri |<i>z</i>|²? <span class="navod">Izberi funkcijo in povleci kvadratek.</span></p></div>
+<div class="upr"><button type="button" data-f="kvadrat"><i>z</i>²</button><button type="button" data-f="konj" aria-label="z konjugirano"><span class="crta">z</span></button><button type="button" data-f="abs2">|<i>z</i>|²</button></div>
+<div class="oder"><div><p class="graf"><b>Ravnina <i>z</i>:</b> <i>z</i>₀ = <span data-m="z"></span></p><svg class="il izvirnik" viewBox="0 0 328 320"><g class="ozadje"></g><g class="rocaj" tabindex="0" role="slider" aria-label="Kvadratek: puščici levo in desno spreminjata realni del, gor in dol imaginarni del" aria-valuemin="-2" aria-valuemax="2" aria-valuenow="2"><circle class="prst" r="23"/><g class="lik"></g></g></svg></div>
+<div><p class="graf"><b>Ravnina <i>w</i>, funkcija <span data-m="ime"></span>:</b> <i>w</i>₀ = <span data-m="w"></span></p><svg class="il preslikan" viewBox="0 0 328 320" role="img"></svg></div></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="upr"><button type="button" data-z="2;1"><i>z</i>₀ = 2 + <i>i</i></button><button type="button" data-z="0;1"><i>z</i>₀ = <i>i</i></button><button type="button" data-z="0;0"><i>z</i>₀ = 0</button></div>
+<div class="meri"><div><span><i class="zn mod"></i>Korak v desno: raztezek in smer</span><b data-m="fx"></b></div><div><span><i class="zn ora"></i>Korak navzgor: raztezek in smer</span><b data-m="fy"></b></div><div><span>Cauchy-Riemannovi enačbi v <i>z</i>₀</span><b data-m="cr"></b></div><div><span>Funkcija je holomorfna</span><b data-m="hol"></b></div></div>
+<p class="opazi"><b>Opazi:</b> pri <i>z</i>² sta zunaj točke 0 raztezka enaka, smer oranžnega koraka pa je za 90° naprej od modre. Prav to povesta Cauchy-Riemannovi enačbi. Pri <span class="crta">z</span> je oranžna smer za 90° nazaj, pri |<i>z</i>|² obe ležita na isti premici.<small>Desno je izsek ravnine <i>w</i> okoli <i>w</i>₀ v istem merilu kot levo. Raztezek in smer veljata za zelo majhen korak iz <i>z</i>₀, smer merimo od pozitivne realne osi, od −180° do 180° (−90° je ista smer kot 270°). Kvadratek ima stranico 0,5, zato so robovi njegove slike pri <i>z</i>² malo ukrivljeni.</small></p>
+</section>
+</template>

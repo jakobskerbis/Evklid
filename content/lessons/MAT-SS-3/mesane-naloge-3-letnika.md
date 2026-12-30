@@ -66,7 +66,7 @@ Pri vsaki mešani nalogi se postopek ponovi: poišči, kaj je neznanka, in zapi�
 - »kje je pozitivna« → ničle, poli, tabela predznakov
 - »koliko gre noter« → prostornina, $V = S v$ ali $\frac{S v}{3}$
 
-V simulaciji spodaj (Zbirka simulacij za maturo) odpri Kotne funkcije in povleci kot čez $90^\circ$. Opazi, da kosinus postane negativen: zato negativen skalarni produkt dveh vektorjev pomeni top kot med njima.
+V simulaciji spodaj (Zbirka simulacij za maturo) odpri Kotne funkcije in povleci kot čez $90^\circ$. Opazi, da kosinus postane negativen: zato negativen skalarni produkt dveh vektorjev pomeni, da je kot med njima večji od $90^\circ$.
 
 ## Rešeni primeri
 
@@ -256,7 +256,7 @@ c) Izračunajte prostornino piramide. Rezultat zaokrožite na dve decimalki. (2 
 2. a) Stranski rob, višina in polovica diagonale tvorijo pravokotni trikotnik: $v = \sqrt{64 - 18} = \sqrt{46} \approx 6{,}78\,\mathrm{cm}$.
 3. b) Kot $\varphi$ med robom in osnovno ploskvijo je kot med robom in njegovo projekcijo: $\cos\varphi = \frac{3\sqrt{2}}{8}$, zato $\varphi \approx 57{,}97^\circ$.
 4. c) $V = \frac{a^2 v}{3} = \frac{36\sqrt{46}}{3} = 12\sqrt{46} \approx 81{,}39\,\mathrm{cm^3}$.
-5. Odgovor: višina je $6{,}78\,\mathrm{cm}$, kot meri $57{,}97^\circ$, prostornina je $81{,}39\,\mathrm{cm^3}$.
+5. Odgovor: višina je približno $6{,}78\,\mathrm{cm}$, kot meri približno $57{,}97^\circ$, prostornina je približno $81{,}39\,\mathrm{cm^3}$.
 
 **Točkovanje:** a) 1 točka za polovico diagonale in 1 točka za višino $6{,}78\,\mathrm{cm}$; b) 1 točka za pravilno kotno funkcijo v trikotniku z robom in projekcijo in 1 točka za $57{,}97^\circ$; c) 1 točka za formulo z $\frac{1}{3}$ in 1 točka za $81{,}39\,\mathrm{cm^3}$.
 
@@ -292,7 +292,7 @@ e) Izračunajte ploščino trikotnika $ASB$. (2 točki)
 :::premisli
 Definiraj skalarni produkt dveh vektorjev. Kako z njim ugotoviš, ali sta vektorja pravokotna, in kako izračunaš kot med njima?
 ---
-Skalarni produkt je $\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\varphi$, kjer je $\varphi$ kot med vektorjema. V pravokotnem koordinatnem sistemu je $\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 (+ a_3 b_3)$. Neničelna vektorja sta pravokotna natanko tedaj, ko je skalarni produkt $0$. Kot dobiš iz $\cos\varphi = \frac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$; negativen skalarni produkt pomeni top kot.
+Skalarni produkt je $\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\varphi$, kjer je $\varphi$ kot med vektorjema. V pravokotnem koordinatnem sistemu je $\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 (+ a_3 b_3)$. Neničelna vektorja sta pravokotna natanko tedaj, ko je skalarni produkt $0$. Kot dobiš iz $\cos\varphi = \frac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$; negativen skalarni produkt pomeni kot, večji od $90^\circ$.
 :::
 
 ### Ustno vprašanje 2

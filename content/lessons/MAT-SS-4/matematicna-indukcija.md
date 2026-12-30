@@ -156,7 +156,7 @@ $H_{n + 1} = 2(2^n - 1) + 1 = 2^{n + 1} - 2 + 1 = 2^{n + 1} - 1$, kar je $P(n + 
 - **Vsote:** prvih $n$ členov zamenjamo po predpostavki, prištejemo $(n + 1)$-ti člen.
 - **Deljivost:** izraz za $n + 1$ zapišemo kot izraz za $n$ plus očiten večkratnik delitelja.
 - **Neenakosti:** uporabimo predpostavko, nato pokažemo še pomožno neenakost.
-- Pri neenakostih je baza tam, kjer korak začne veljati.
+- Baza je pri najmanjšem $n_0$, pri katerem trditev drži in od katerega naprej velja korak.
 - Nekaj preverjenih primerov ni dokaz.
 
 ## Ponovitev

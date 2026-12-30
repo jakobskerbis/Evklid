@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Red enačbe
+  - vsak shranjevalnik energije doda en red
+  - red $n$ potrebuje $n$ začetnih pogojev
+- Prostor rešitev
+  - superpozicija: $y_h = C_1y_1 + \cdots + C_ny_n$
+  - neodvisnost preveri $W \neq 0$
+- Karakteristični polinom
+  - nastavek $e^{\lambda t}$ da $P(\lambda) = 0$
+  - par $\alpha \pm i\beta$: $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$
+- Večkratna ničla
+  - dodaj faktorje $1, t, \ldots, t^{m-1}$
+  - trije enaki RC-členi: $(\lambda+1)^3 = 0$
+- Stabilnost
+  - vse ničle levo od imaginarne osi
+  - tretji red: $a > 0$, $c > 0$, $ab > c$
+  - trije členi v zanki: meja $K = 8$
+- Nastavek
+  - $y_p = t^sQ(t)e^{\mu t}$
+  - $s$ je večkratnost ničle $\mu$
+  - konstante določi šele iz $y_h + y_p$
+- Variacija konstant
+  - deluje za vsako zvezno desno stran
+  - vodilni koeficient mora biti $1$

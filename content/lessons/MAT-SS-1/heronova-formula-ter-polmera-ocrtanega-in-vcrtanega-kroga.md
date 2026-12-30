@@ -65,7 +65,7 @@ $$R = \frac{abc}{4S}$$
 
 Dokaz potrebuje sinusni izrek, ki ga spoznaš v 3. letniku. Formulo zdaj uporabljamo in jo preverimo na znanem primeru.
 
-Zdaj lahko odgovorimo še na drugo vprašanje reševalcev. Oddajnik, enako oddaljen od vseh treh točk, stoji v središču očrtane krožnice: $R = \dfrac{5 \cdot 5 \cdot 6}{4 \cdot 12} = \dfrac{150}{48} = 3{,}125$. Seči mora vsaj $3{,}125\,\text{km}$ (približno $3{,}1\,\text{km}$).
+Zdaj lahko odgovorimo še na drugo vprašanje reševalcev. Oddajnik, enako oddaljen od vseh treh točk, stoji v središču očrtane krožnice: $R = \dfrac{5 \cdot 5 \cdot 6}{4 \cdot 12} = \dfrac{150}{48} = 3{,}125$. Seči mora vsaj $3{,}125\,\text{km}$.
 
 V simulaciji spodaj (»Središči očrtanega in včrtanega kroga«) vklopi simetrale stranic in simetrale kotov, nato povleci oglišče $C$ tako, da je trikotnik topokoten. Opazuj, da središče očrtane krožnice pride iz trikotnika, središče včrtane krožnice (v simulaciji S) pa ostane vedno v njem.
 
@@ -114,7 +114,7 @@ $S = \sqrt{s(s - a)(s - b)(s - c)}$, $\;r = \dfrac{S}{s}$, $\;R = \dfrac{abc}{4S
 2. $S = \sqrt{24 \cdot 14 \cdot 7 \cdot 3} = \sqrt{7056} = 84$, torej $84\,\text{km}^2$.
 3. Točka, enako oddaljena od vseh oglišč, je središče očrtane krožnice: $R = \dfrac{10 \cdot 17 \cdot 21}{4 \cdot 84} = \dfrac{3570}{336} = 10{,}625$. Ker je $21^2 = 441 > 10^2 + 17^2 = 389$, je trikotnik topokoten in oddajnik stoji zunaj trikotnika koč.
 4. Največji krog v trikotniku je včrtani: $r = \dfrac{84}{24} = 3{,}5$.
-5. Odgovor: oddajnik mora seči vsaj $10{,}625\,\text{km}$ (približno $10{,}6\,\text{km}$); največje krožno območje ima polmer $3{,}5\,\text{km}$.
+5. Odgovor: oddajnik mora seči vsaj $10{,}625\,\text{km}$; največje krožno območje ima polmer $3{,}5\,\text{km}$.
 
 ### Primer 3 (težji): parcela z načrta
 
@@ -243,7 +243,7 @@ d) Utemeljite, ali središče očrtane krožnice leži znotraj jadra. (1 točka)
 2. a) Razlike: $s - a = 3{,}2\,\text{m}$; $s - b = 1{,}9\,\text{m}$; $s - c = 1{,}3\,\text{m}$.
 3. a) $S = \sqrt{6{,}4 \cdot 3{,}2 \cdot 1{,}9 \cdot 1{,}3}\,\text{m}^2 = \sqrt{50{,}5856}\,\text{m}^2 \approx 7{,}1124\,\text{m}^2 \approx 7{,}11\,\text{m}^2$.
 4. b) Največji krog v trikotniku je včrtani krog: $r = \dfrac{S}{s} \approx \dfrac{7{,}1124}{6{,}4}\,\text{m} \approx 1{,}1113\,\text{m} \approx 1{,}11\,\text{m}$.
-5. c) $R = \dfrac{abc}{4S} \approx \dfrac{3{,}2 \cdot 4{,}5 \cdot 5{,}1}{4 \cdot 7{,}1124}\,\text{m} \approx \dfrac{73{,}44}{28{,}4494}\,\text{m} \approx 2{,}5814\,\text{m} \approx 2{,}58\,\text{m}$.
+5. c) $R = \dfrac{abc}{4S} \approx \dfrac{3{,}2 \cdot 4{,}5 \cdot 5{,}1}{4 \cdot 7{,}1124}\,\text{m} = \dfrac{73{,}44}{28{,}4496}\,\text{m} \approx 2{,}5814\,\text{m} \approx 2{,}58\,\text{m}$.
 6. d) Najdaljša stranica je $c$: $c^2 = 26{,}01 < a^2 + b^2 = 10{,}24 + 20{,}25 = 30{,}49$. Kot $\gamma$ nasproti najdaljše stranice je zato oster, druga dva kota sta manjša od njega. Jadro je ostrokoten trikotnik, zato središče očrtane krožnice leži znotraj jadra.
 7. Odgovor: a) jadro meri približno $7{,}11\,\text{m}^2$; b) znak ima lahko polmer približno $1{,}11\,\text{m}$; c) polmer očrtane krožnice je približno $2{,}58\,\text{m}$; d) središče očrtane krožnice leži znotraj jadra, ker je jadro ostrokotno.
 

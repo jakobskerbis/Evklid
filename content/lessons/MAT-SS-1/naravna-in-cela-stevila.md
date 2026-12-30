@@ -115,7 +115,7 @@ Denimo, da se plenilec škržatov množično pojavi vsaka $4$ leta. Napovej: kak
 Ujemanje se ponovi po $v$ obeh ciklov. Ker $4 \mid 16$, je $v(4, 16) = 16$: plenilec bi bil tam ob vsakem pojavu škržatov. Ker sta $4$ in $17$ tuji, je $v(4, 17) = 68$: plenilec bi ujel šele vsak četrti pojav. Praštevilski cikel se torej redko ujame s krajšimi cikli. To je ena od razlag biologov, ni pa dokončno potrjena.
 :::
 
-**8. Evklidov algoritem (višja raven).** Če je $a = q \cdot b + r$, je $D(a, b) = D(b, r)$: vsak skupni delitelj števil $a$ in $b$ deli tudi $r = a - q \cdot b$ (dokaz je v razdelku »Bolj natančno«). Deljenje z ostankom zato ponavljamo, dokler ne dobimo ostanka $0$. Zadnji ostanek, ki ni $0$, je $D(a, b)$. Na primer: $48 = 2 \cdot 18 + 12$, $18 = 1 \cdot 12 + 6$, $12 = 2 \cdot 6 + 0$, zato je $D(48, 18) = 6$.
+**8. Evklidov algoritem (višja raven).** Če je $a = q \cdot b + r$, je $D(a, b) = D(b, r)$: vsak skupni delitelj števil $a$ in $b$ deli tudi $r = a - q \cdot b$ (dokaz je v razdelku »Bolj natančno«). Deljenje z ostankom zato ponavljamo, dokler ne dobimo ostanka $0$. Zadnji ostanek, ki ni $0$, je $D(a, b)$. Na primer: $48 = 2 \cdot 18 + 12$, $18 = 1 \cdot 12 + 6$, $12 = 2 \cdot 6 + 0$, zato je $D(48, 18) = 6$. Če je ostanek $0$ že pri prvem deljenju, je $D(a, b) = b$.
 
 V simulaciji spodaj (»Evklidov algoritem s kvadrati«) nastavi $a = 48$ in $b = 18$. Iz pravokotnika $48 \times 18$ se odrežeta dva kvadrata s stranico $18$, nato en s stranico $12$ in na koncu dva s stranico $6$. Opazi: stranica zadnjega kvadrata je $D(48, 18) = 6$.
 
@@ -360,7 +360,7 @@ Dokazujemo s protislovjem: denimo, da je praštevil le končno mnogo, $p_1, p_2,
 :::premisli
 (višja raven) Opiši Evklidov algoritem za iskanje največjega skupnega delitelja in utemelji, zakaj deluje.
 ---
-Število $a$ delimo z ostankom s $b$, tako da je $a = q \cdot b + r$ in $0 \le r < b$, nato na enak način delimo $b$ z $r$ in postopek ponavljamo z zadnjima številoma. Zadnji ostanek, ki ni enak $0$, je $D(a, b)$. Algoritem deluje, ker je $D(a, b) = D(b, r)$: vsak skupni delitelj števil $a$ in $b$ deli $r = a - q \cdot b$, vsak skupni delitelj števil $b$ in $r$ pa deli $a = q \cdot b + r$. Ostanki so nenegativni in se strogo manjšajo, zato po končno mnogo korakih dobimo ostanek $0$.
+Število $a$ delimo z ostankom s $b$, tako da je $a = q \cdot b + r$ in $0 \le r < b$, nato na enak način delimo $b$ z $r$ in postopek ponavljamo z zadnjima številoma. Zadnji ostanek, ki ni enak $0$, je $D(a, b)$ (če je ostanek $0$ že pri prvem deljenju, je to kar $b$). Algoritem deluje, ker je $D(a, b) = D(b, r)$: vsak skupni delitelj števil $a$ in $b$ deli $r = a - q \cdot b$, vsak skupni delitelj števil $b$ in $r$ pa deli $a = q \cdot b + r$. Ostanki so nenegativni in se strogo manjšajo, zato po končno mnogo korakih dobimo ostanek $0$.
 :::
 
 ## Drugače: Na sliki

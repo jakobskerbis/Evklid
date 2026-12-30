@@ -185,7 +185,7 @@ $\sin 2\alpha = 2\sin\alpha\cos\alpha$, $\quad \cos 2\alpha = 2\cos^2\alpha - 1$
 :::premisli
 Kaj ostane od $\dfrac{2\sin\alpha\cos\alpha}{2\cos^2\alpha}$?
 ---
-Krajšamo $2\cos\alpha$ in ostane $\dfrac{\sin\alpha}{\cos\alpha} = \tan\alpha$. Preizkus z $\alpha = 30^\circ$: $\dfrac{\sin 60^\circ}{1 + \cos 60^\circ} = \dfrac{0{,}866}{1{,}5} \approx 0{,}577 = \tan 30^\circ$.
+Krajšamo $2\cos\alpha$ in ostane $\dfrac{\sin\alpha}{\cos\alpha} = \tan\alpha$. Preizkus z $\alpha = 30^\circ$: $\dfrac{\sin 60^\circ}{1 + \cos 60^\circ} \approx \dfrac{0{,}866}{1{,}5} \approx 0{,}577 \approx \tan 30^\circ$.
 :::
 
 ### Primer 5 (višja raven): polovični kot
@@ -385,7 +385,7 @@ Tina razloži drugače. Premik jagode razdeli na dva dela: »desni del« $\cos\a
 
 višina $= \sin\alpha\cos\beta + \cos\alpha\sin\beta$.
 
-Luka preveri z $\alpha = \beta = 60^\circ$: $2 \cdot \frac{\sqrt{3}}{2} \cdot \frac{1}{2} \approx 0{,}866 = \sin 120^\circ$. Jagoda ostane na torti.
+Luka preveri z $\alpha = \beta = 60^\circ$: $2 \cdot \frac{\sqrt{3}}{2} \cdot \frac{1}{2} = \frac{\sqrt{3}}{2} = \sin 120^\circ \approx 0{,}866$. Jagoda ostane na torti.
 
 ## Preveri se
 

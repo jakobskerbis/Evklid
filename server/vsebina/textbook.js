@@ -17,6 +17,7 @@ import { SUBJECT_EN } from "./region-curricula.js";
 import { hasEngine } from "../../public/sim/index.js";
 import { expandDrawings } from "./risbe.js";
 import { brezSkic } from "./skice.js";
+import { topicReferences } from "./references.js";
 import { SYMBOLS_BLOCK_RE, parseSymbolsBlock } from "../../public/formula-data.js";
 import { parseAnswerLine, shuffled } from "../../public/preveri-se.js";
 
@@ -454,6 +455,7 @@ export function lessonView(topicId) {
     demo: demos[0] || null,
     links: lessonLinks(demos),
     practice: hasGenerator(topicId),
+    references: topicReferences(topicId), // { topic, course } ali null (samo fakulteta)
     prev: nav(order[i - 1]),
     next: nav(order[i + 1]),
   };

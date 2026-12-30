@@ -139,6 +139,9 @@ function vstavi(izraz, znane, koti) {
   return x.replace(/(^|[({+\-=/]|\\(?:log|ln|sin|cos|tan)|\\cdot|\\times)(\s*)\\cdot/g, "$1$2");
 }
 
+// Veriga, ki se nadaljuje v novi vrstici (»$3 \cdot 0{,}02083$« in nato »$\approx 6{,}3\ \%$«), je en sam račun.
+const zdruzi = (resitev) => [].concat(resitev || []).join("\n").replace(/\$[ \t]*\n[ \t]*\$(?=\s*(?:=|\\approx|\\doteq|≈))/g, " ").split("\n");
+
 // { verige: število preverjenih računov, napake: ["račun → izračunano, sprejeto …"], neznano: [razmerja enot ne poznamo] }
 export function zadnjiKorak(t) {
   const a = t.answer, out = { verige: 0, napake: [], neznano: [] };
@@ -156,7 +159,7 @@ export function zadnjiKorak(t) {
     const [ime, izraz, ...vec] = String(f).split("=");
     if (izraz && !vec.length && !izraz.includes("\\text") && OZNAKA.test(goli(ime))) zadnjiIzraz.set(goli(ime), [izraz]);
   }
-  const zapisi = [...(t.data?.given || []).map((x) => [`$${x}$`, false]), ...[].concat(t.solution || []).map((x) => [x, true])];
+  const zapisi = [...(t.data?.given || []).map((x) => [`$${x}$`, false]), ...zdruzi(t.solution).map((x) => [x, true])];
   for (const [besedilo, resitev] of zapisi) for (const m of String(besedilo).matchAll(/\$\$?([^$]+)\$/g)) {
     const deli = m[1].split(VEZAJ);
     for (let j = 0, zacetek = 0; j < deli.length; j += 2) {
