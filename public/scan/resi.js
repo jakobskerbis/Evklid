@@ -15,6 +15,7 @@ import { compile } from "../graph/math.js";
 import { Q, Surd, tryPoly, polyOf, surdOf, exactRoots, evalCs, approxTex, squareFree, polyGcd, P } from "./algebra.js";
 import { statusOf, statusShows } from "./status.js";
 import { preimenujIndeks } from "./neznanka.js";
+import { dvoumenOklepaj } from "./periodicna.js";
 import { parseIntegral } from "./verify.js";
 
 const T = (k, v = {}) => ({ k, v });
@@ -118,6 +119,9 @@ export function solve(text, opts = {}) {
   const t0 = String(text ?? "")
     .trim()
     .replace(/^(reši|izračunaj|calculate|solve)\s*[:.]?\s*(?=∫|\\int(?![a-z])|\\?lim(?![a-z]))/i, "");
+  // »0.(6)« je perioda ali zmnožek 0·6 (»2.(3)« = 2·3): osnovni reševalnik bi ga prebral kot zmnožek in rezultat označil
+  // kot preverjen (3x=0.(6) → x = 0). Odloči strežnik, ki preveri obe branji (server/scan.js, AUDIT-326).
+  if (dvoumenOklepaj(t0)) return nicNe(t0, "periodic");
   if (INTEGRAL.test(t0) || LIMITA.test(t0)) {
     let x = null;
     try {
