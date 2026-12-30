@@ -1,6 +1,7 @@
 // Poskusi (kot Casio fx-991CW): met kocke in kovanca, številska premica, preverjanje enakosti in neenakosti.
 // Računanje brez DOM (testi v test/tools.test.js); reševanje neenačb in računanje izrazov: scisolve.analyze.
 import { analyze } from "./scisolve.js";
+import { fromTex } from "./math.js";
 
 const choose = (n, k) => {
   let r = 1;
@@ -62,14 +63,33 @@ export function solutionSet(text, { comma = true } = {}) {
   if (!src) return null;
   const r = analyze(src, { comma });
   if (!r) return null;
+  // »x = 2« je za premico enačba, ne prireditev (AUDIT-345: prej se je pogoj izpustil iz preseka)
+  if (r.kind === "value" && r.assign && Number.isFinite(r.value)) return { v: r.assign, intervals: [{ lo: r.value, hi: r.value, loIn: true, hiIn: true }], tex: r.tex };
+  // istovetnost velja le v definicijskem območju (ln x = ln x: x > 0), ki ga solver da kot pogoj (AUDIT-345)
+  let D = [{ ...ALL }];
+  if (r.cond && (r.kind === "ineq" || r.all)) {
+    D = condIntervals(r.cond, r.v);
+    if (!D) return { error: "line" };
+  }
   // periodične (sin x > 0): ena perioda in TeX periode (period), da se vidi, da se ponavlja
-  if (r.kind === "ineq") return { v: r.v, intervals: r.intervals.map((i) => ({ ...i })), tex: r.tex, period: r.periodic ? r.interval : null };
+  if (r.kind === "ineq") return { v: r.v, intervals: intersect(r.intervals, D), tex: r.tex, period: r.periodic ? r.interval : null };
   if (r.kind === "solve" && !r.all) {
     const pts = (r.roots || []).filter(Number.isFinite);
     return { v: r.v, intervals: r.none ? [] : pts.map((x) => ({ lo: x, hi: x, loIn: true, hiIn: true })), tex: r.tex, period: r.interval || null };
   }
-  if (r.kind === "solve" && r.all) return { v: r.v, intervals: [{ ...ALL }], tex: r.tex };
+  if (r.kind === "solve" && r.all) return { v: r.v, intervals: D, tex: r.tex };
   return { error: "line" };
+}
+
+// pogoj (TeX »x > 0,\; x \ne 1«) kot intervali; null, kadar ga ne znamo prebrati (cos x ≠ 0)
+function condIntervals(cond, v) {
+  let I = [{ ...ALL }];
+  for (const part of String(cond).split(",\\;")) {
+    const r = analyze(fromTex(part.trim()).replace(/\bne\b/g, "!="), { comma: false });
+    if (r?.kind !== "ineq" || r.v !== v || r.periodic || r.cond) return null;
+    I = intersect(I, r.intervals);
+  }
+  return I;
 }
 
 /** Presek dveh množic intervalov. */

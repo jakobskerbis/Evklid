@@ -258,10 +258,17 @@ export function anaTools(ctx) {
       if (![x0, y0, x1].every(Number.isFinite) || x1 === x0 || (st.order === 2 && !Number.isFinite(yd0)) || !(N >= 1 && N <= 100000)) return (out.innerHTML = err(t("sc.ode.bad")));
       const sol = odeSolve(F.f, { order: st.order, x0, y0, yd0, x1, N: Math.round(N), method: st.method });
       const end = sol[sol.length - 1];
-      if (sol.length < Math.round(N) + 1) return (out.innerHTML = err(t("sc.ode.blowup", { x: num(end.x).text })));
+      // pol na poti (AUDIT-349): x zaokrožen na milijoninko intervala
+      const q = 10 ** Math.floor(Math.log10(Math.abs(x1 - x0) * 1e-6));
+      if (sol.ref?.pol != null) return (out.innerHTML = err(t("sc.ode.pol", { x: num(Math.round(sol.ref.pol / q) * q + 0).text })));
+      // fiksni korak preveč odstopa od prilagodljivega računa (ali uide, čeprav rešitev obstaja): natančnejša vrednost
+      const r = sol.ref?.s;
+      if (sol.length < Math.round(N) + 1) return (out.innerHTML = err(r ? t("sc.ode.inexact", { x: num(x1).text, v: num(r[0]).text }) : t("sc.ode.blowup", { x: num(end.x).text })));
+      const odmik = r ? Math.abs(end.y - r[0]) / Math.max(Math.abs(r[0]), ...sol.map((p) => Math.abs(p.y)), 1e-300) : 0;
+      const opoz = odmik > (st.method === "euler" ? 0.05 : 1e-3) ? err(t("sc.ode.inexact", { x: num(x1).text, v: num(r[0]).text })) : "";
       const step = Math.max(1, Math.round(sol.length / 10));
       const table = sol.filter((_, i) => i % step === 0 || i === sol.length - 1);
-      out.innerHTML = card(
+      out.innerHTML = opoz + card(
         row(`y(${tnum(x1)}) \\approx ${tnum(end.y)}`, end.y) +
           (st.order === 2 ? row(`y'(${tnum(x1)}) \\approx ${tnum(end.yd)}`, end.yd) : "") +
           chart(sol) +
