@@ -18,4 +18,7 @@ await zaženi({ env: process.env });
 const s = preberiStanje(stateFile()) || { zgodovina: [] };
 const besedilo = povzetekBesedilo(s, { knjiga: porabaKnjige(knjigaFile(), isoTeden()) });
 console.log(besedilo);
+// Uspešen zagon ni nujno meritev: opozorilo na strani zagona, kadar kakšna lekcija nima ocenjenega odgovora (AUDIT-382).
+const zadnji = s.zgodovina?.[0];
+if (["ni izmerjeno", "delno izmerjeno"].includes(zadnji?.stanje)) console.log(`::warning title=Meritev natančnosti – ${zadnji.stanje}::${(zadnji.razlog || "ni ocenjenih odgovorov").replace(/\s+/g, " ")}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "```\n" + besedilo + "```\n");

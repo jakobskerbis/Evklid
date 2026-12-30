@@ -19,13 +19,36 @@ const clean = (s, max) =>
     .replace(/<<|>>/g, "")
     .trim()
     .slice(0, max);
-// Ključ za podvojene kartice: male črke, brez ločil na koncu in odvečnih presledkov.
-export const normCard = (front) =>
-  clean(front, FRONT_MAX)
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .replace(/[\s.?!:;…]+$/, "")
-    .trim();
+// Klicaj na koncu je fakulteta (4!, (2+3)!, n!), če stoji za številko, zaklepajem ali eno samo črko; sicer ločilo.
+const FAKULTETA = /([\d)\]}]|(?<!\p{L})\p{L}) ?(!+)$/u;
+// Ključ za podvojene kartice: male črke, brez ločil na koncu in odvečnih presledkov. Fakulteta ostane, ker sta »4!« in »4«
+// različni vprašanji (AUDIT-383).
+export const normCard = (front) => {
+  let s = clean(front, FRONT_MAX).toLowerCase().replace(/\s+/g, " ").trim();
+  for (;;) {
+    s = s.replace(/[\s.?:;…]+$/, "");
+    if (FAKULTETA.test(s)) return s.replace(FAKULTETA, "$1$2");
+    if (!s.endsWith("!")) return s;
+    s = s.replace(/!+$/, "");
+  }
+};
+
+// Enkratni preračun ključev kartic, shranjenih pred AUDIT-383 (»4!« je imela ključ »4«): teče ob odprtju baze, pred prvim
+// novim vpisom, zato se ključa ne moreta srečati. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo. Neberljive
+// kartice (ključ šifriranja manjka) pusti in poskusi ob naslednjem zagonu.
+export function preracunajKljuceKartic(db) {
+  if (db.prepare("SELECT 1 FROM kv WHERE key = 'kartice_norm_fakulteta'").get()) return 0;
+  const upd = db.prepare("UPDATE OR IGNORE flashcards SET norm = ? WHERE id = ?");
+  let n = 0;
+  let neberljivih = 0;
+  for (const { id, front } of db.prepare("SELECT id, front FROM flashcards").all()) {
+    const f = unseal(front, null);
+    if (f === null) neberljivih++;
+    else if (normCard(f).endsWith("!")) n += Number(upd.run(blindIndex(normCard(f)), id).changes);
+  }
+  if (!neberljivih) db.prepare("INSERT OR IGNORE INTO kv (key, value) VALUES ('kartice_norm_fakulteta', datetime('now'))").run();
+  return n;
+}
 
 const view = (r) =>
   r && {

@@ -19,6 +19,9 @@
 //   4. le v GitHub Actions z EVKLID_MERITEV_PO_OBJAVI=1 in ključem (delovni tok), nikoli na strežniku (Render),
 //      lokalno, v testih ali v preizkusnem načinu;
 //   5. brez spremenjenih lekcij ali prompta ni zagona (in ni stroška).
+// Izmerjena je lekcija šele z vsaj enim ocenjenim odgovorom (AUDIT-382): spremenjena lekcija, ki ga nima (ponudnik AI
+// nedosegljiv, tedenska meja, sesut zagon, več kot MAX_PRIMEROV sprememb hkrati), ostane na seznamu stanje.cakajo in v
+// povzetku. Seznam sam ne sproži ničesar; čakajoče izmeri le ročni zagon delovnega toka z izbiro »cakajoce« (iste meje stroška).
 // Stanje: <mapa baze>/meritev-po-objavi.json, dnevniki zagonov v <mapa baze>/meritve-po-objavi/ (v GitHubu mapa .meritev
 // v predpomnilniku Actions; dnevniki tudi kot artefakt zagona).
 // Učenčevih podatkov tu ni: meritev uporablja rešene primere iz lekcij in izmišljenega učenca v pomnilniški bazi.
@@ -121,6 +124,7 @@ export function idjiKroga(md) {
 }
 
 // Kaj meriti: spremenjene lekcije + (ob spremembi prompta) id-ji zadnjega kroga; le merljive, največ MAX_PRIMEROV.
+// Seznam vseh (tudi čez mejo) da max: Infinity.
 export function izberiIdje(poti, { krog = [], merljiv = () => true, max = MAX_PRIMEROV } = {}) {
   const lekcije = poti.map((p) => p.match(/^content\/lessons\/([^/]+\/[^/]+)\.md$/)?.[1]).filter(Boolean);
   const prompt = poti.some((p) => PROMPT_DATOTEKE.includes(p));
@@ -193,6 +197,38 @@ export function zaženiSkripto({ idji, maxUsd, izidFile, logFile, root, skripta 
   });
 }
 
+// Kaj zagon res pokrije: izmerjeni id-ji (vsaj en ocenjen odgovor), neizmerjeni in stanje za človeka.
+export function pokritost(primeri, idji = [], ponovi = PONOVI) {
+  const od = new Map(idji.map((id) => [id, 0]));
+  for (const p of primeri || []) od.set(p.id, (od.get(p.id) || 0) + (Number(p.od) || 0));
+  const izmerjeni = [...od].filter(([, n]) => n > 0).map(([id]) => id);
+  const neizmerjeni = [...od].filter(([, n]) => !n).map(([id]) => id);
+  return { izmerjeni, neizmerjeni, stanje: !izmerjeni.length ? "ni izmerjeno" : [...od.values()].some((n) => n < ponovi) ? "delno izmerjeno" : "končano" };
+}
+
+// Zakaj odgovori niso ocenjeni, v enem stavku (najpogostejši razlog). razlogi: besedila napak iz runChecked.
+export function razlogNeocenjenih(razlogi) {
+  const stej = new Map();
+  for (const x of razlogi || []) {
+    const t = String(x || "").trim();
+    const r = /dobroimetj|credit balance/i.test(t) ? "ponudnik AI je klice zavrnil: na računu ni dobroimetja" : /\b429\b/.test(t) ? "klici so bili zavrnjeni (429, omejitev)" : /\b(5\d\d|529)\b|fetch failed|povezave/i.test(t) ? "ponudnik AI ali strežnik ni bil dosegljiv" : t.slice(0, 120);
+    if (r) stej.set(r, (stej.get(r) || 0) + 1);
+  }
+  return [...stej].sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+}
+
+// Seznam čakajočih iz zgodovine stanja, zapisanega pred AUDIT-382 (od najstarejšega zagona k najnovejšemu).
+export function cakajoIzZgodovine(zgodovina) {
+  const c = {};
+  for (const z of [...(zgodovina || [])].reverse()) {
+    if (z.stanje === "preskočeno" && !/tedenska meja/.test(z.razlog || "")) continue;
+    const { izmerjeni, neizmerjeni } = pokritost(z.primeri, z.idji);
+    for (const id of izmerjeni) delete c[id];
+    for (const id of neizmerjeni) c[id] = { objava: z.objava, razlog: z.stanje === "končano" ? "noben odgovor ni bil ocenjen" : z.razlog || z.stanje };
+  }
+  return c;
+}
+
 // En poskus za to objavo. Vse odločitve so zapisane v stanje (zgodovina), da jih skrbnik vidi brez lupine.
 export async function zaženi({
   env = process.env,
@@ -217,24 +253,35 @@ export async function zaženi({
   for (const z of stanje.zgodovina || []) if (z.stanje === "teče") Object.assign(z, { stanje: "prekinjeno", strosek_usd: z.rezervirano_usd });
 
   const zdaj = odtisi(root);
-  const objava = env.GITHUB_SHA || env.RENDER_GIT_COMMIT || `odtis-${crypto.createHash("sha1").update(JSON.stringify(zdaj)).digest("hex").slice(0, 12)}`;
+  // Spremenjene, a še neizmerjene lekcije (AUDIT-382); izbrisanih ni več treba meriti.
+  stanje.cakajo ||= cakajoIzZgodovine(stanje.zgodovina);
+  for (const id of Object.keys(stanje.cakajo)) if (!zdaj[`content/lessons/${id}.md`]) delete stanje.cakajo[id];
+  // Ročni zagon delovnega toka z izbiro »cakajoce«: izmeri čakajoče lekcije; nove spremembe pusti naslednji objavi.
+  const rocno = env.EVKLID_MERITEV_CAKAJOCE === "1" && !!stanje.odtisi;
+  const commit = env.GITHUB_SHA || env.RENDER_GIT_COMMIT || `odtis-${crypto.createHash("sha1").update(JSON.stringify(zdaj)).digest("hex").slice(0, 12)}`;
+  const objava = rocno ? `${commit.slice(0, 12)} ročno ${env.GITHUB_RUN_ID || now().toISOString()}` : commit;
   if ((stanje.objave || []).includes(objava)) {
     zapisiStanje(file, stanje);
     return { ok: false, razlog: "ta objava je že obdelana (največ en zagon na objavo)" };
   }
   const prvic = !stanje.odtisi;
-  const poti = prvic ? [] : spremenjene(stanje.odtisi, zdaj);
+  const poti = prvic || rocno ? [] : spremenjene(stanje.odtisi, zdaj);
   let krog = [];
   try {
     krog = idjiKroga(fs.readFileSync(path.join(root, "docs/spremembe-prompta.md"), "utf8"));
   } catch {}
-  const idji = izberiIdje(poti, { krog, merljiv: jeMerljiv });
+  const vsi = rocno ? Object.keys(stanje.cakajo).filter((id) => jeMerljiv(id)) : izberiIdje(poti, { krog, merljiv: jeMerljiv, max: Infinity });
+  const idji = vsi.slice(0, MAX_PRIMEROV);
   const odl = prvic ? { ok: false, razlog: "prvi zagon: shranjeno izhodišče za primerjavo naslednjih objav" } : odlociZagon(stanje, { objava, teden, idji, knjiga: porabaKnjige(knjiga, teden) });
 
   // Commit je obdelan že zdaj (pred zagonom): ponovni zagon istega commita ne meri znova.
   stanje.objave = [...(stanje.objave || []), objava].slice(-50);
-  stanje.odtisi = zdaj;
-  const vnos = { cas: now().toISOString(), objava: objava.slice(0, 12), teden, spremenjenih: poti.length, idji, stanje: odl.ok ? "teče" : "preskočeno", razlog: odl.razlog };
+  if (!rocno) stanje.odtisi = zdaj;
+  // Odtisi so že premaknjeni, zato vsaka izbrana lekcija čaka, dokler ni ocenjen vsaj en njen odgovor (tudi če se zagon sesuje).
+  const kratko = rocno ? objava : objava.slice(0, 12);
+  for (const [i, id] of vsi.entries())
+    if (!rocno || i < MAX_PRIMEROV) stanje.cakajo[id] = { objava: kratko, razlog: !odl.ok ? odl.razlog : i < MAX_PRIMEROV ? "zagon se ni končal" : `v enem zagonu največ ${MAX_PRIMEROV} lekcije` };
+  const vnos = { cas: now().toISOString(), objava: kratko, teden, spremenjenih: poti.length, idji, stanje: odl.ok ? "teče" : !prvic && !vsi.length ? "brez sprememb" : "preskočeno", razlog: rocno && !vsi.length ? "nobena lekcija ne čaka na meritev" : odl.razlog };
   stanje.zgodovina = [vnos, ...(stanje.zgodovina || [])].slice(0, ZGODOVINA);
   if (!odl.ok) {
     zapisiStanje(file, stanje);
@@ -248,7 +295,7 @@ export async function zaženi({
   zapisiStanje(file, stanje);
   const mapa = path.join(path.dirname(file), "meritve-po-objavi");
   fs.mkdirSync(mapa, { recursive: true });
-  const ime = `${vnos.cas.replace(/[:.]/g, "-")}-${vnos.objava}`;
+  const ime = `${vnos.cas.replace(/[:.]/g, "-")}-${vnos.objava.replace("ročno", "rocno").replace(/[^\w-]+/g, "-")}`;
   const izidFile = path.join(mapa, `${ime}.json`);
   vnos.dnevnik = `${ime}.log`;
   log(`[evklid] meritev po objavi: ${idji.join(", ")} (${PONOVI}×, največ ${MAX_ZAGON_USD} $; ta teden že ${dec(stanje.porabljeno_usd - MAX_ZAGON_USD + porabaKnjige(knjiga, teden))} $)`);
@@ -264,7 +311,15 @@ export async function zaženi({
   const dejansko = Number(izid?.strosek_usd);
   if (izid && Number.isFinite(dejansko) && dejansko >= 0) {
     if (s2.teden === teden) s2.porabljeno_usd = Math.max(0, (Number(s2.porabljeno_usd) || 0) - MAX_ZAGON_USD);
-    Object.assign(v2, { stanje: r.code === 0 ? "končano" : "napaka", strosek_usd: Number(dejansko.toFixed(4)), ustavljeno_ob_meji: !!izid.ustavljeno_ob_meji, primeri: izid.primeri });
+    const p = pokritost(izid.primeri, idji, Number(izid.ponovi) || PONOVI);
+    const razlog = p.stanje === "končano" ? "" : izid.razlog_neocenjenih || (izid.ustavljeno_ob_meji ? `ustavljeno ob meji ${MAX_ZAGON_USD} $` : "noben odgovor ni bil ocenjen");
+    s2.cakajo ||= {};
+    for (const id of p.izmerjeni) delete s2.cakajo[id];
+    for (const id of p.neizmerjeni) {
+      delete s2.cakajo[id]; // na konec seznama: naslednji ročni zagon začne pri drugih
+      s2.cakajo[id] = { objava: vnos.objava, razlog };
+    }
+    Object.assign(v2, { stanje: r.code === 0 ? p.stanje : "napaka", razlog, strosek_usd: Number(dejansko.toFixed(4)), ustavljeno_ob_meji: !!izid.ustavljeno_ob_meji, primeri: izid.primeri });
   } else Object.assign(v2, { stanje: "napaka", strosek_usd: MAX_ZAGON_USD, razlog: `skripta ni zapisala izida (izhod ${r.code}${r.napaka ? `, ${r.napaka}` : ""}); šteje cel ${MAX_ZAGON_USD} $` });
   zapisiStanje(file, s2);
   fs.rmSync(`${izidFile}.napredek.json`, { force: true }); // odgovori modela; povzetek je v izidu
@@ -308,14 +363,23 @@ export function povzetekBesedilo(s, { knjiga = 0 } = {}) {
     `Ta teden (${teden}, UTC): ${usd(porabaTedna(s, teden) + knjiga)} od ${MAX_TEDEN_USD} $ (vse meritve v tej knjigi stroška); en zagon največ ${MAX_ZAGON_USD} $.`,
     "",
   ];
+  const cakajo = Object.entries(s.cakajo || {});
+  if (cakajo.length) {
+    vrstice.push(`Čaka na meritev: ${cakajo.length} (spremenjene lekcije brez ocenjenega odgovora; izmeri jih le ročni zagon z izbiro »cakajoce«, do ${MAX_PRIMEROV} naenkrat):`);
+    for (const [id, c] of cakajo.slice(0, 40)) vrstice.push(`  - ${id} (objava ${c.objava}: ${c.razlog})`);
+    if (cakajo.length > 40) vrstice.push(`  … in še ${cakajo.length - 40}`);
+    vrstice.push("");
+  }
   const zg = s.zgodovina || [];
   if (!zg.length) vrstice.push("Še ni bilo nobenega zagona.");
   for (const z of zg) {
-    vrstice.push(`${z.cas.slice(0, 16).replace("T", " ")} UTC · objava ${z.objava} · ${z.stanje}${z.strosek_usd != null ? ` · ${usd(z.strosek_usd)}` : ""}`);
+    // Zapisi pred AUDIT-382 imajo »končano« tudi brez ocenjenih odgovorov.
+    const stanjeZ = z.stanje === "končano" ? pokritost(z.primeri, z.idji).stanje : z.stanje;
+    vrstice.push(`${z.cas.slice(0, 16).replace("T", " ")} UTC · objava ${z.objava} · ${stanjeZ}${z.strosek_usd != null ? ` · ${usd(z.strosek_usd)}` : ""}`);
     if (z.razlog) vrstice.push(`  ${z.razlog}`);
     if (z.idji?.length && z.stanje !== "preskočeno") vrstice.push(`  primeri: ${z.idji.join(", ")}`);
     for (const p of z.primeri || []) {
-      vrstice.push(`  - ${p.id}: napaka ${p.napaka}, manjša ${p.manjsa_napaka}, pravilno ${p.pravilno} od ${p.od}`);
+      vrstice.push(Number(p.od) > 0 ? `  - ${p.id}: napaka ${p.napaka}, manjša ${p.manjsa_napaka}, pravilno ${p.pravilno} od ${p.od}${p.od < PONOVI ? ` (načrtovano ${PONOVI})` : ""}` : `  - ${p.id}: ni izmerjeno (ocenjenih odgovorov 0 od ${PONOVI})`);
       for (const r of p.razlogi || []) vrstice.push(`      ${r}`);
     }
     if (z.ustavljeno_ob_meji) vrstice.push(`  ustavljeno ob meji ${MAX_ZAGON_USD} $ (niso vsi odgovori ocenjeni)`);
