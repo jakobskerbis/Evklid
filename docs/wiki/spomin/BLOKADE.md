@@ -1,13 +1,10 @@
 # Blokade
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kaj ustavlja delo in napake P0/P1, ki ustavijo pilot. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1fa0f7a0f7`. Vsebina nazadnje spremenjena: 2026-12-30 07:22 UTC.
+> Kaj ustavlja delo in napake P0/P1, ki ustavijo pilot. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1fa0f7a0f7`. Vsebina nazadnje spremenjena: 2026-12-30 07:24 UTC.
 
 ## Niti
 
-- [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
-- [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md): 2026-12-30 05:09Z: čaka združitev #1697
-- [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697, #1695, #1703
 - [Priklopi ChatGPT-jevo jedro k sodbi SymPy](niti/priklopi-chatgpt-jevo-jedro-k-sodbi-sympy.md): 2026-12-30 05:09Z: dnevna meja porabe
 
 ## Odprte napake P0 in P1
