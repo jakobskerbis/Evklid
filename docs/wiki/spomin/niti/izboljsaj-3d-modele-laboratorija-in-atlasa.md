@@ -7,7 +7,7 @@ veja: lab-fototri
 commit: e9b046ecb821
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T10:49Z
+posodobljeno: 2026-12-30T11:00Z
 prebral: 2026-12-30T10:48Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T10:48Z
 
 ## Zdaj
 
-#1669 usklajen z main, CI teče
+oba PR združena, čakata na nočno objavo 3–5 h
 
 ## Naslednji korak
 
-združi #1669 ob zelenem CI (j odobril 10:36 UTC); po nočni objavi preveri v živo
+31. 12. po 5. uri preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho
 
 ## Neizvedeno in znane napake
 
@@ -35,6 +35,7 @@ združi #1669 ob zelenem CI (j odobril 10:36 UTC); po nočni objavi preveri v ž
 
 ## Opravljeno
 
+- 2026-12-30 11:00Z: #1669 združen v main 30. 12. 11:00 UTC, CI zelen
 - 2026-12-30 10:49Z: #1677 združen v main (3ed02d931), CI zelen
 - 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 - 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
