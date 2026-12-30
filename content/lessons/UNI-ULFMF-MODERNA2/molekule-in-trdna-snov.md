@@ -24,7 +24,7 @@ Približek je dober, če so elektronski nivoji pri tisti razdalji dovolj narazen
 | gibanje | razmerje do elektronskega | red velikosti |
 |---|---|---|
 | elektroni | $1$ | $1$ do $10\,\mathrm{eV}$ |
-| nihanje jeder | $\sqrt{m_e/M}$ | $0{,}05$ do $0{,}5\,\mathrm{eV}$ |
+| nihanje jeder | $\sqrt{m_e/M}$ | $0{,}02$ do $0{,}5\,\mathrm{eV}$ |
 | vrtenje molekule | $m_e/M$ | $10^{-5}$ do $10^{-2}\,\mathrm{eV}$ |
 
 ### Prvi primer: dva protona in en elektron
@@ -84,7 +84,7 @@ V **kovinski vezi** si zunanje elektrone delijo vsi atomi kristala. Med nevtraln
 | vez | zgled | energija (eV) |
 |---|---|---|
 | kovalentna | $\mathrm{N_2}$ | $9{,}80$ |
-| kovalentna | diamant | $7{,}43$ |
+| kovalentna | diamant | $7{,}41$ |
 | ionska | $\mathrm{NaCl}$, molekula | $4{,}25$ |
 | kovinska | baker | $3{,}50$ |
 | vodikova | led | $0{,}53$ |
@@ -235,9 +235,8 @@ Električno polje elektronu lahko poveča hitrost le, če je tik nad njim prazno
 | $\mathrm{Si}$ | $1{,}12$ | $1{,}1\,\mathrm{\mu m}$ |
 | $\mathrm{GaAs}$ | $1{,}42$ | $0{,}87\,\mathrm{\mu m}$ |
 | diamant | $5{,}5$ | $0{,}23\,\mathrm{\mu m}$ |
-| safir | $9{,}9$ | $0{,}13\,\mathrm{\mu m}$ |
 
-Vrednosti so za sobno temperaturo. Foton lahko elektron dvigne čez režo le, če je $hc/\lambda \ge E_g$. Tretji stolpec je največja taka valovna dolžina. Okence iz safirja zato vidno svetlobo prepusti, silicij pa jo absorbira. (Daljše valove lahko snov absorbira še z nihanjem atomov v kristalu; safir je zaradi tega neprozoren nad približno $5$ do $6\,\mathrm{\mu m}$.)
+Vrednosti so za sobno temperaturo. Foton lahko elektron dvigne čez režo le, če je $hc/\lambda \ge E_g$. Tretji stolpec je največja taka valovna dolžina. Safir ima režo, večjo od $4\,\mathrm{eV}$, fotoni vidne svetlobe pa imajo največ približno $3{,}2\,\mathrm{eV}$. Čist kristal jo zato prepusti, silicij pa jo absorbira. Fotoni pri $4{,}67\,\mathrm{\mu m}$ so za režo safirja še mnogo prešibki. (Dovolj dolge valove lahko snov absorbira tudi z nihanjem atomov v kristalu, zato okenca niso prozorna pri poljubno veliki valovni dolžini.)
 
 Razlika med polprevodnikom in izolatorjem je v velikosti reže in ni ostra. Pri podobni zgradbi diamant velja za izolator, silicij za polprevodnik.
 
@@ -453,7 +452,7 @@ V sežigalnici odpadkov spremljajo vodikov klorid. Štiri črte ob središču in
 
 ### Naloga 3
 
-a) V približku LCAO izpelji energiji $E_\pm$ za dve enaki jedri. b) Naj bo $H_{AB} < S H_{AA}$ in $0 < S < 1$. Dokaži, da štirje elektroni v obeh stanjih (brez upoštevanja sprememb zaradi njihovega odboja) nimajo nižje energije kot v ločenih atomih. c) Utemelji, ali drži: »Snov s sodim številom elektronov na atom je izolator, ker so vsi pasovi polni.« d) Utemelji, ali drži: »Dopiran silicij tipa n ima manj vrzeli kot čist silicij pri isti temperaturi.«
+a) V približku LCAO izpelji energiji $E_\pm$ za dve enaki jedri. b) Naj bo $H_{AB} < S H_{AA}$ in $0 < S < 1$, energija elektrona v ločenem atomu pa naj ne presega $H_{AA}$. Dokaži, da štirje elektroni v obeh stanjih (brez upoštevanja sprememb zaradi njihovega odboja) nimajo nižje energije kot v ločenih atomih. c) Utemelji, ali drži: »Snov s sodim številom elektronov na atom je izolator, ker so vsi pasovi polni.« d) Utemelji, ali drži: »Dopiran silicij tipa n ima manj vrzeli kot čist silicij pri isti temperaturi.«
 
 **Rešitev:**
 
@@ -462,7 +461,7 @@ a) V približku LCAO izpelji energiji $E_\pm$ za dve enaki jedri. b) Naj bo $H_{
    $$2E_+ + 2E_- = \frac{4(H_{AA} - SH_{AB})}{1 - S^2}$$
 3. Razlika do štirih elektronov z energijo $H_{AA}$ je
    $$\frac{4(H_{AA} - SH_{AB})}{1 - S^2} - 4H_{AA} = \frac{4S(SH_{AA} - H_{AB})}{1 - S^2} > 0$$
-   Skupni učinek je odboj.
+   V ločenih atomih je energija kvečjemu $4H_{AA}$, zato je razlika do njih vsaj tolikšna. Skupni učinek je odboj.
 4. c) Ne drži. Sodo število elektronov v osnovni celici kristala je pri modelu neodvisnih elektronov potreben pogoj za same polne pasove, ni pa zadosten: pasova se lahko prekrivata. Magnezij in cink sta kovini.
 5. d) Drži v ravnovesju, dokler velja $np = n_i^2$. Ker je $n > n_i$, je $p = n_i^2/n < n_i$. Dodatni elektroni zapolnijo del vrzeli. Skupno število nosilcev se kljub temu poveča.
 
@@ -482,7 +481,7 @@ Kje primerjava odpove: avti ostanejo na svojem mestu, elektroni pa imajo valovne
 
 **Merjenje temperature in raztezkov.** Platinski uporovni termometer izkorišča rast upora kovine. Silicijev merilni listič meri deformacijo: ta spremeni pasove in gibljivost, zato se upor spremeni več desetkrat bolj kot pri kovinskem lističu z enakim raztezkom, a je tudi občutljivejši na temperaturo.
 
-**Močnostna elektronika.** Pretvorniki v električnih vozilih uporabljajo silicijev karbid. Zaradi reže okoli $3{,}3\,\mathrm{eV}$ prenese višjo temperaturo in večje električno polje kot silicij; Primer 3 pokaže, zakaj je reža pri vročini odločilna.
+**Močnostna elektronika.** Pretvorniki v električnih vozilih uporabljajo silicijev karbid. Zaradi skoraj trikrat večje reže prenese višjo temperaturo in večje električno polje kot silicij; Primer 3 pokaže, zakaj je reža pri vročini odločilna.
 
 **Izbira gradiva.** Trdnost vezi se kaže v lastnostih: diamant reže kamen in steklo, trak iz svinca z mnogo šibkejšo vezjo pa upogneš z roko. Pri kovinah o trdnosti odločajo tudi napake v kristalu, zato sama energija vezi zanjo ne zadošča.
 
@@ -514,9 +513,9 @@ Ob dnu pasu je $E \approx E_a + 2\beta + \lvert\beta\rvert d^2k^2$, kot pri pros
 + germanij
 - natrij
 ~ En zunanji elektron na atom zapolni polovico pasu 3s. Natrij je kovina.
-> Germanij ima poln valenčni in prazen prevodni pas z režo $0{,}66\,\mathrm{eV}$, zato je polprevodnik.
+> Germanij ima poln valenčni in prazen prevodni pas z režo (pri sobni temperaturi $0{,}66\,\mathrm{eV}$), zato je polprevodnik.
 
-? Graf kaže del čisto rotacijskega spektra dvoatomne molekule. Kolikšna je njena rotacijska konstanta $B$ v $\mathrm{cm^{-1}}$?
+? Graf (izmišljeni podatki) kaže del čisto rotacijskega spektra dvoatomne molekule. Kolikšna je njena rotacijska konstanta $B$ v $\mathrm{cm^{-1}}$?
 :::risba graf
 opis: Rotacijski spekter s petimi enako razmaknjenimi črtami pri 12, 16, 20, 24 in 28 recipročnih centimetrih. Črte so različno visoke.
 x: 8 .. 32 | 4 | 1/cm
@@ -536,7 +535,7 @@ y: 0 .. 1,1 | 0,2 | jakost
 ? Čist silicij segrejemo z $20$ na $120\,\mathrm{^\circ C}$ in njegov upor močno pade. Kaj je glavni vzrok?
 - Elektroni se pri višji temperaturi gibljejo hitreje, zato je tok večji.
 ~ Gibljivost se s segrevanjem zmanjša, ker so trki pogostejši. To bi upor povečalo.
-+ Čez režo preide mnogo več elektronov, zato se število nosilcev poveča za več velikostnih redov.
++ Čez režo preide mnogo več elektronov, zato se število nosilcev poveča nekaj stokrat.
 - Reža izgine in silicij postane kovina.
 ~ Reža se le malo zoži, z 1,12 eV na malo manj. Silicij ostane polprevodnik.
 - Kristal se raztegne in elektroni imajo več prostora.
@@ -627,7 +626,7 @@ e | osnova naravnih logaritmov | | –
 <<RACUN
 vrednost: 27.2114*(1/2.4928-((1-3.4928*exp(-4.9856))/2.4928+exp(-2.4928)*3.4928)/(1+exp(-2.4928)*(3.4928+2.4928^2/3))) | -1.764
 vrednost: 2.4928*52.9177 | 131.9
-vrednost: 2/(1+0.458) | 1.372
+vrednost: 2/(1+0.460) | 1.370
 vrednost: 2.65073+(2321.7/2-66.2/4)/8065.54 | 2.793
 vrednost: 36118/8065.54 | 4.478
 vrednost: 5.14-3.61 | 1.53
@@ -635,7 +634,7 @@ vrednost: 1.44/0.236 | 6.10
 vrednost: 1.43996/0.23608-1.53 | 4.57
 vrednost: (181.42+107.30+121.30)/96.4853 | 4.250
 vrednost: 2*472.68/96.4853 | 9.798
-vrednost: 716.68/96.4853 | 7.428
+vrednost: (716.68-1.89)/96.4853 | 7.408
 vrednost: 337.4/96.4853 | 3.497
 vrednost: 51.06/96.4853 | 0.529
 vrednost: 99.5/8065.54 | 0.01234
@@ -643,7 +642,6 @@ vrednost: 1.23984/0.17 | 7.293
 vrednost: 1.23984/0.66 | 1.879
 vrednost: 1.23984/1.12 | 1.107
 vrednost: 1.23984/1.42 | 0.873
-vrednost: 1.23984/9.9 | 0.125
 vrednost: 1.23984/5.5 | 0.2254
 vrednost: 4*cos(pi/9) | 3.76
 vrednost: 6.62607*10^(-34)/(4*pi^2*1.15271*10^11)*10^46 | 1.4560

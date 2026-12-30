@@ -7,7 +7,7 @@ avtor: AI
 
 V vakuumski komori na ploščico iz kremena nanašajo tanko kovinsko plast. Ploščica med tem niha in njena frekvenca počasi pada. Iz padca določijo maso plasti, tudi če je debela le nekaj atomov. Frekvenca pove več, če kovina pade na sredino ploščice, kjer je nihanje močno, in skoraj nič, če pade ob rob, kjer ploščica miruje.
 
-V drugem laboratoriju atomi stroncija merijo čas. Stene okrog njih imajo sobno temperaturo in sevajo. Šibko električno polje tega sevanja malenkost premakne nivoje atoma, zato je treba uro popraviti.
+V drugem laboratoriju z atomi merijo čas. Stene okrog njih imajo sobno temperaturo in sevajo. Šibko električno polje tega sevanja malenkost premakne nivoje atoma, zato je treba uro popraviti.
 
 Na videz imata poskusa malo skupnega. V obeh pa poznamo rešitev *brez* motnje: nihanje čiste ploščice, stanja osamljenega atoma. Zanima nas, za koliko majhna motnja premakne lastno vrednost. Odgovor ima v obeh primerih enako zgradbo: motnjo povprečimo s **kvadratom nemotene funkcije**.
 
@@ -142,7 +142,7 @@ z $i, j = 1, \dots, g$. Njeni lastni vektorji povedo, v katere kombinacije preid
 
 **Bližnjica.** Če hermitski operator $\hat A$ komutira s $\hat H_0$ in $\hat W$ in imajo $\varphi_i$ različne njegove lastne vrednosti, so vsi elementi $W_{ij}$ z $i \ne j$ nič. Baza je že prava. Zgled je atom v magnetnem polju. V šibkem polju največ šteje sklopitev spina s tirom, zato začnemo s stanji z določenima $J$ in $M_J$. V zelo močnem polju prevlada polje in prava baza so stanja z določenima $m$ in $m_s$ (Paschen-Backov pojav). Vmes diagonaliziramo oba prispevka skupaj.
 
-**Zgled: helij v $1\mathrm s\,2\mathrm s$.** Prvi elektron je v $1\mathrm s$ in drugi v $2\mathrm s$ ali obratno. Brez odboja med elektronoma imata razporeditvi enako energijo. Odboj da matriko
+**Zgled: helij v $1\mathrm s\,2\mathrm s$.** Prvi elektron je v $1\mathrm s$ in drugi v $2\mathrm s$ ali obratno. Brez odboja med elektronoma imata razporeditvi enako energijo. Stanja $1\mathrm s\,2\mathrm p$ so v tem približku pri isti energiji, vendar imajo drugačno vrtilno količino in jih odboj s tema dvema ne poveže. Odboj da matriko
 
 $$W = \begin{pmatrix}J_c & K\\ K & J_c\end{pmatrix}$$
 
@@ -345,7 +345,7 @@ $\Delta E_{n=2} = 0,\ \pm3e_0\mathcal Ea$, $\quad \Delta E_{1\mathrm s} = -\frac
 1. (a) V elektronvoltih naboj odpade: $3 \cdot 10^7 \cdot 5{,}2918 \cdot 10^{-11} \approx 1{,}588 \cdot 10^{-3}$, torej $\pm1{,}59\,\mathrm{meV}$ ali $\pm12{,}8\,\mathrm{cm^{-1}}$.
 2. (b) $\frac{1}{2} \cdot 7{,}42 \cdot 10^{-41} \cdot 10^{14} = 3{,}71 \cdot 10^{-27}$ (v joulih), kar je $2{,}3 \cdot 10^{-8}\,\mathrm{eV}$.
 3. (c) Linearni premik je $35$-krat večji od fine strukture in približno tisočkrat manjši od razmika do $n = 3$, ki je $1{,}89\,\mathrm{eV}$. Oba pogoja sta izpolnjena.
-4. Odgovor: nivo $n = 2$ se razcepi na tri, razmaknjene po $12{,}8\,\mathrm{cm^{-1}}$; osnovno stanje se zniža za $2{,}3 \cdot 10^{-8}\,\mathrm{eV}$, približno $70\,000$-krat manj. Degeneracija omogoči linearni odziv. Pri polju pod približno $10^5\,\mathrm{V/m}$ bi morali $2\mathrm s_{1/2}$, $2\mathrm p_{1/2}$ in $2\mathrm p_{3/2}$ obravnavati skupaj s fino strukturo.
+4. Odgovor: nivo $n = 2$ se razcepi na tri, razmaknjene po $12{,}8\,\mathrm{cm^{-1}}$; osnovno stanje se zniža za $2{,}3 \cdot 10^{-8}\,\mathrm{eV}$, približno $70\,000$-krat manj. Degeneracija omogoči linearni odziv. Pri približno $3 \cdot 10^5\,\mathrm{V/m}$ je linearni premik enako velik kot fina struktura; pri takem in šibkejšem polju bi morali $2\mathrm s_{1/2}$, $2\mathrm p_{1/2}$ in $2\mathrm p_{3/2}$ obravnavati skupaj s fino strukturo.
 
 ### Primer 3 (izpitna raven): dva elektrona, trije približki
 
@@ -440,7 +440,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Morsejeva krivulja je $V = D_e(1 - \mathrm e^{-ux})^2$ z $u > 0$. (a) Razvij jo do $x^4$ in določi $k$, $\gamma$ in $\beta$. (b) V najnižjem neničelnem redu izračunaj popravke nivojev in pokaži, da je njihova vsota $-\frac{(\hbar\omega)^2}{4D_e}(n + \frac{1}{2})^2$. (c) Za vodikov klorid z $\hbar\omega/(hc) = 2990\,\mathrm{cm^{-1}}$ in $D_e/(hc) = 42\,981\,\mathrm{cm^{-1}}$ izračunaj osnovni prehod. (d) Kakšen bi bil popravek nivoja $n = 0$, če bi pozabil na člen $x^3$?
+Morsejeva krivulja je $V = D_e(1 - \mathrm e^{-ux})^2$ z $u > 0$. (a) Razvij jo do $x^4$ in določi $k$, $\gamma$ in $\beta$. (b) V najnižjem neničelnem redu izračunaj popravke nivojev in pokaži, da je njihova vsota $-\frac{(\hbar\omega)^2}{4D_e}(n + \frac{1}{2})^2$. (c) Za vodikov klorid z $\hbar\omega/(hc) = 2990\,\mathrm{cm^{-1}}$ in $D_e/(hc) = 42\,981\,\mathrm{cm^{-1}}$ (vrednost je prilagojena razmikom najnižjih nihajnih nivojev, prava globina krivulje je manjša) izračunaj osnovni prehod. (d) Kakšen bi bil popravek nivoja $n = 0$, če bi pozabil na člen $x^3$?
 
 **Rešitev:**
 
@@ -500,13 +500,13 @@ Primerjava ima mejo. Vzmet pri pravih nihalih malo spremeni tudi vsako frekvenco
 
 ## Drugače: Uporaba v stroki
 
-**Optične ure.** Sevanje sten pri $300\,\mathrm K$ ima povprečno polje približno $830\,\mathrm{V/m}$. Starkov premik urinega prehoda je sorazmeren z razliko polarizabilnosti obeh stanj. Pri stronciju je to med največjimi popravki, zato natančno merijo temperaturo komore ali jo hladijo.
+**Optične ure.** Sevanje sten pri $300\,\mathrm K$ ima povprečno polje približno $830\,\mathrm{V/m}$. Starkov premik urinega prehoda je sorazmeren z razliko polarizabilnosti obeh stanj. Povprečni kvadrat polja raste s četrto potenco temperature. Za popravek ure je zato treba poznati temperaturo sten; če absolutno temperaturo prepolovimo, se premik zmanjša približno $16$-krat.
 
-**Računska kemija.** Izhodišče številnih programov je variacijski izračun z enim samim razporedom elektronov po orbitalah (metoda Hartree-Fock). Korelacijo nato dodajo s perturbacijsko teorijo drugega reda; metoda se imenuje MP2. Njena napoved ni več zgornja meja. Kadar imajo zasedene in prazne orbitale skoraj enako energijo, denimo pri trganju vezi, odpove iz razloga, ki ga poznaš: imenovalci so premajhni.
+**Računska kemija.** Izhodišče številnih programov je variacijski izračun z enim samim razporedom elektronov po orbitalah (metoda Hartree-Fock). Korelacijo nato dodajo s perturbacijsko teorijo drugega reda; metoda se imenuje MP2. Njena napoved ni povprečje $\hat H$ v poskusnem stanju, zato ni nujno zgornja meja. Kadar imajo zasedene in prazne orbitale skoraj enako energijo, denimo pri trganju vezi, lahko odpove iz razloga, ki ga poznaš: imenovalci so premajhni.
 
 **Bližnja infrardeča spektroskopija.** Vlago v žitu, tabletah in zemlji merijo z višjimi toni in kombinacijskimi trakovi nihanj $\mathrm{O{-}H}$. V harmonskem približku in pri linearnem dipolnem momentu bi bili prepovedani; vidimo jih zaradi anharmoničnosti in nelinearnega dipola.
 
-**Privlak med molekulami.** Dva nevtralna atoma na razdalji $R$ povezuje drugi red: trenutni dipol enega inducira dipol v drugem. Energija je sorazmerna z $-1/R^6$ in s produktom polarizabilnosti. Od tod vrelišča žlahtnih plinov, ki od helija do ksenona naraščajo.
+**Privlak med molekulami.** Dva nevtralna atoma na razdalji $R$ povezuje drugi red: trenutni dipol enega inducira dipol v drugem. Energija je sorazmerna z $-1/R^6$ in približno s produktom polarizabilnosti. Od tod vrelišča žlahtnih plinov, ki od helija do ksenona naraščajo.
 
 **Polprevodniški laserji in detektorji.** Absorpcijo svetlobe v plasteh izračunajo z zlatim pravilom. Debelina plasti določi nivoje in gostoto stanj, majhne napake pri rasti pa obravnavajo kot v Primeru 1.
 
@@ -552,7 +552,7 @@ Enota tu je $2hcR_\infty$, zato v enotah $hcR_\infty$ stoji $\frac{5}{4}\zeta$.
 ~ Uniči se lahko vsota premikov, ne pa vsak od njiju.
 > Motnja sama izbere pravi kombinaciji stanj. V *tej* bazi je prvi red spet povprečje motnje.
 
-? Graf kaže energiji dveh nivojev, ki ju spreminjamo z zunanjim poljem. Brez medsebojne povezave bi se premici sekali. Kolikšna je absolutna vrednost matričnega elementa med stanjema, v $\mathrm{meV}$?
+? Graf (izmišljeni podatki) kaže energiji dveh nivojev, ki ju spreminjamo z zunanjim poljem. Brez medsebojne povezave bi se premici sekali. Kolikšna je absolutna vrednost matričnega elementa med stanjema, v $\mathrm{meV}$?
 :::risba graf
 opis: Dva nivoja v odvisnosti od polja. Krivulji se približata in spet razideta. Pri polju 5 sta najbližje: spodnja je pri 7, zgornja pri 13 milielektronvoltov. Črtkani premici se tam sekata pri 10.
 x: 0 .. 10 | 1 | polje
@@ -676,6 +676,8 @@ vrednost: 4.5*4*pi*8.8541878*10^(-12)*(5.29177*10^(-11))^3*10^41 | 7.42
 vrednost: 0.5*7.42*10^(-41)*10^14/(1.602177*10^(-19))*10^8 | 2.316
 vrednost: 1.5875*10^(-3)/(2.3154*10^(-8)) | 68563
 vrednost: 5/36*13.6057 | 1.890
+vrednost: 0.3652/8065.544/(3*5.29177*10^(-11))/10^5 | 2.85
+vrednost: sqrt(4*5.67037*10^(-8)*300^4/(2.99792*10^8*8.8541878*10^(-12))) | 832
 vrednost: 13.605693/(16*137.035999^2)*10^5 | 4.528
 vrednost: 13.605693/(16*137.035999^2)*8065.544 | 0.3652
 vrednost: 82259.2850-82258.9191 | 0.3659
