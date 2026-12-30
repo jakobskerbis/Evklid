@@ -7,6 +7,7 @@ commit: e40ccb743149
 pr: ["1706"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-30T07:40Z
+prebral: 2026-12-30T08:31Z
 ---
 # Izboljšaj UI/UX po celem Evklidu
 
