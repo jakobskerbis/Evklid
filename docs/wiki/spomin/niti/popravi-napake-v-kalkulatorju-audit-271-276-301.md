@@ -7,7 +7,7 @@ veja: claude/project-thread-nlvj2s-a323c
 commit: e17cef484b9e
 pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T08:43Z
+posodobljeno: 2026-12-30T08:52Z
 prebral: 2026-12-30T08:51Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,7 +18,7 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-#1712 čaka CI, nato združitev (vrsta prosta po #1706)
+naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Naslednji korak
 
@@ -35,6 +35,7 @@ AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Opravljeno
 
+- 2026-12-30 08:52Z: 30. 12. 08.52 UTC: #1712 (ostanek AUDIT-323, odvod-preverba.js) združen
 - 2026-12-30 08:22Z: 30. 12. 08.23 UTC: #1711 (ostanek AUDIT-327, primerjava za številom v Vadnici) združen e9b8ef06; pregled Opus PASS, A/B 536.942 odgovorov 0 razlik, CI zelen
 - 2026-12-30 07:39Z: #1709 združen 30. 12. ~07:40 UTC (070dd099): AUDIT-340–349, 351
 - 2026-12-30 07:24Z: rešeno (blokade): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
