@@ -119,6 +119,14 @@ test("telefon 360 px: napis takoj ob pošiljanju, izgine ob odgovoru; »Razloži
       const p = await ctx.newPage();
       const napake = [];
       p.on("pageerror", (e) => napake.push(e.message));
+      // Prvo sporočilo, preden pridejo knjižnice za formule (rich.js, počasen telefon): svetla tema jih dobi šele po napisu.
+      // Prej je nadomestek izrisa praznega besedila skril napis in oblaček je bil do odgovora prazen (najdeno 30. 12. 2026
+      // iz padcev tega testa v CI).
+      let spustiKnjiznice = () => {};
+      if (mode === "light") {
+        const pridejo = new Promise((ok) => (spustiKnjiznice = ok));
+        await p.route("**/vendor/katex/katex.min.js", async (r) => (await pridejo, r.continue()));
+      }
       await p.goto(base + "/healthz");
       const id = await p.evaluate(() =>
         fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Čaka", settings: { school: "SREDNJA_SOLA", grade: "1. letnik", interests: [] } }) })
@@ -153,6 +161,7 @@ test("telefon 360 px: napis takoj ob pošiljanju, izgine ob odgovoru; »Razloži
       assert.equal(await p.evaluate(() => !!document.querySelector(".wait-note").closest('[aria-live="polite"]')), true, "bralnik zaslona ga prebere");
       const lh0 = await note.evaluate((e) => getComputedStyle(e).lineHeight + getComputedStyle(e).fontSize);
       if (process.env.CAKANJE_POSNETEK) await p.screenshot({ path: `${process.env.CAKANJE_POSNETEK}/a-cakanje-${mode}.png` });
+      spustiKnjiznice();
       await odgovori(prej);
       await p.waitForSelector(".msg.assistant:not(.typing) .deep-btn", { timeout: 20000 });
       assert.equal(await p.locator(".wait-note").count(), 0, "napis ni del odgovora");
