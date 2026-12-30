@@ -37,7 +37,8 @@ export function razdeliBloke(text) {
   return bloki;
 }
 
-// render(text) → HTML. Vrne izris(text): dokončani bloki iz predpomnilnika, zadnji na novo.
+// render(text) → HTML. Vrne izris(text): dokončani bloki iz predpomnilnika, zadnji na novo. Nadomestek, ki še čaka na
+// knjižnice za formule (public/rich.js), se ne shrani: sicer bi do konca odgovora kazal surov zapis (AUDIT-377).
 export function createIzrisBlokov(render) {
   const gotovi = new Map();
   return (text) => {
@@ -46,7 +47,7 @@ export function createIzrisBlokov(render) {
     let html = "";
     for (const b of bloki) {
       let h = gotovi.get(b);
-      if (h === undefined) gotovi.set(b, (h = render(b)));
+      if (h === undefined && !(h = render(b)).includes('data-rich-caka="')) gotovi.set(b, h);
       html += h;
     }
     return html + (zadnji ? render(zadnji) : "");

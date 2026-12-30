@@ -2533,8 +2533,8 @@
     "other": "{n} füzetoldal még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
   },
   "logout.answersUnsaved": {
-    "one": "{n} tankönyvi válasz még nincs mentve az Evklidbe. A kijelentkezés törli erről az eszközről. Mégis kijelentkezel?",
-    "other": "{n} tankönyvi válasz még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
+    "one": "{n} válasz még nincs mentve az Evklidbe. A kijelentkezés törli erről az eszközről. Mégis kijelentkezel?",
+    "other": "{n} válasz még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
   },
   "guest.off": "Fiók nélkül már nem lehet használni az Evklid alkalmazást. Hozz létre fiókot, hogy megtartsd a haladásodat.",
   "games.e.diner": "Büfé",

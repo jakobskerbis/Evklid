@@ -71,6 +71,21 @@ test("D5 izris med tokom: dokončani bloki enkrat; končni izris enak celemu izr
   assert.ok(klici > 0);
 });
 
+test("AUDIT-377: knjižnice pridejo med pisanjem; dokončan odstavek dobi formulo ob naslednjem izrisu", async () => {
+  let ok = false;
+  const { renderRich } = createRenderer({ marked, katex, sanitize: (h) => h, pripravljen: () => ok, pripravi: () => new Promise(() => {}) });
+  let klici = 0;
+  const izris = createIzrisBlokov((t) => (klici++, renderRich(t)));
+  assert.match(izris("Kvadrat je $x^2$.\n\nNaprej"), /rich-caka/);
+  ok = true;
+  const html = izris("Kvadrat je $x^2$.\n\nNaprej pišem");
+  assert.doesNotMatch(html, /rich-caka|\$x\^2\$/);
+  assert.match(html, /katex/);
+  klici = 0;
+  izris("Kvadrat je $x^2$.\n\nNaprej pišem še");
+  assert.equal(klici, 1, "pravi izris ostane shranjen");
+});
+
 test("D5 KaTeX: ista formula se izriše enkrat (predpomnilnik), napaka se ne shrani", () => {
   let n = 0;
   const stevec = { renderToString: (tex, o) => (n++, katex.renderToString(tex, o)) };
