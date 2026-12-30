@@ -2545,6 +2545,11 @@
     "few": "{n} stranice bilježnice još nisu spremljene u Evklidu. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?",
     "other": "{n} stranica bilježnice još nije spremljeno u Evklidu. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?"
   },
+  "logout.answersUnsaved": {
+    "one": "{n} odgovor iz Udžbenika još nije spremljen u Evklidu. Odjava ga briše s ovog uređaja. Svejedno se odjaviti?",
+    "few": "{n} odgovora iz Udžbenika još nisu spremljena u Evklidu. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?",
+    "other": "{n} odgovora iz Udžbenika još nije spremljeno u Evklidu. Odjava ih briše s ovog uređaja. Svejedno se odjaviti?"
+  },
   "guest.off": "Korištenje bez računa više nije moguće. Izradi račun da zadržiš svoj napredak.",
   "games.e.diner": "Zalogajnica",
   "games.e.diner.how": "Gost naruči zadatak. Dodirni sastojak s točnim odgovorom prije nego što gostu ponestane strpljenja. Tipke 1–4.",
