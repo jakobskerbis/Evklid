@@ -18,10 +18,10 @@ function pOf(stat, dist, alt) {
 }
 const res = (o) => ({ ...o, reject: o.p < o.alpha });
 
-/** Povzetek vzorca iz seznama: { mean, s, n } ali null. */
+/** Povzetek vzorca iz seznama: { mean, s, n, bad } ali null; bad = število neveljavnih vnosov (»abc«), ki jih orodje pokaže (AUDIT-346). */
 export function sample(values) {
   const s = stats(values);
-  return s && s.n > 1 ? { mean: s.mean, s: s.sdS, n: s.n } : null;
+  return s && s.n > 1 ? { mean: s.mean, s: s.sdS, n: s.n, bad: s.bad } : null;
 }
 
 // ---------- preizkusi ----------

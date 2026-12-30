@@ -358,6 +358,30 @@ test("AUDIT-357: priprava na test ostane, ko je pred testom osem ali več drugih
   });
 });
 
+test("AUDIT-360: ko učenec odkljuka vse sklope testa, se priprava vrne na privzete, prej in pozneje pa se ne spreminja sama", async () => {
+  await withApp({}, async ({ req }) => {
+    const s = await prijaviUcenca(req);
+    const pot = `/api/students/${s.id}/schedule`;
+    const dogodek = (id, units) => ({ ...(id ? { id } : {}), date: inDays(5), kind: "test", name: "Test – Matematika", subject_name: "Matematika", units });
+    const brez = (await req("PUT", pot, { events: [dogodek(null, [])] })).body.schedule;
+    const privzeti = brez.testPlan.units;
+    const id = brez.events[0].id;
+    const izbran = [0, 1, 2, 3].find((i) => !privzeti.includes(i));
+    assert.deepEqual((await req("PUT", pot, { events: [dogodek(id, [izbran])] })).body.schedule.testPlan.units, [izbran]);
+    const po = (await req("PUT", pot, { events: [dogodek(id, [])] })).body.schedule;
+    assert.deepEqual(po.events[0].units, []);
+    assert.deepEqual(po.testPlan.units, privzeti, "ne prejšnja ročna izbira");
+    assert.deepEqual((await req("GET", pot)).body.schedule.testPlan.units, privzeti, "branje je ne spremeni");
+    // Odkljukani sklopi, ki so enaki privzetim: načrt je isti, zato začeta seja priprave ostane odprta.
+    await req("PUT", pot, { events: [dogodek(id, privzeti)] });
+    const seja = (await req("POST", `/api/students/${s.id}/test-prep`)).body;
+    assert.ok(seja.sessionId);
+    await req("PUT", pot, { events: [dogodek(id, [])] });
+    assert.equal((await req("POST", `/api/students/${s.id}/test-prep`)).body.sessionId, seja.sessionId);
+    assert.deepEqual((await req("PUT", pot, { events: [dogodek(id, [izbran])] })).body.schedule.testPlan.units, [izbran], "nova izbira velja");
+  });
+});
+
 test("AUDIT-359: sklopi, ki jih pot novega predmeta nima, ne obdržijo priprave starega predmeta", async () => {
   await withApp({}, async ({ req }) => {
     const s = await prijaviUcenca(req);

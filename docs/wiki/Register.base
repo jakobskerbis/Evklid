@@ -1,0 +1,41 @@
+filters:
+  and:
+    - file.inFolder("wiki/odlocitve")
+properties:
+  note.naslov:
+    displayName: Odločitev
+  note.stanje:
+    displayName: Stanje
+  note.izvedba:
+    displayName: Izvedba
+  note.tema:
+    displayName: Tema
+  note.velja_od:
+    displayName: Velja od
+  note.lastnik:
+    displayName: Lastnik
+  note.potrdil:
+    displayName: Potrdil
+views:
+  - type: table
+    name: Velja zdaj
+    filters:
+      or:
+        - stanje == "VELJAVNO"
+        - stanje == "ODOBRENO"
+        - stanje == "POSKUSNO"
+    order: [file.name, naslov, tema, velja_od, lastnik, izvedba]
+  - type: table
+    name: Vse po temah
+    groupBy:
+      property: note.tema
+      direction: ASC
+    order: [file.name, naslov, stanje, izvedba, velja_od, potrdil]
+  - type: table
+    name: Ne velja več
+    filters:
+      or:
+        - stanje == "NADOMEŠČENO"
+        - stanje == "PREKLICANO"
+        - stanje == "ZAVRNJENO"
+    order: [file.name, naslov, velja_od, nadomescena_z]

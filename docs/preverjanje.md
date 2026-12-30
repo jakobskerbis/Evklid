@@ -147,8 +147,20 @@ brez sodbe 0/250, simbolni dokaz pri 234/250 sodbah. Neodvisni slepi nabor `kora
 (87,1 %–99,6 %), potrjenih napačnih 0/40 (0 %–8,8 %), lažni alarmi 0/80 (0 %–4,6 %), brez sodbe en napačni
 (a·x = a → x = 1) in en pravilni (s parametrom). Pred popravki po pregledu je slepi nabor našel en potrjen napačen
 korak (parameter) in štiri lažne alarme zunaj nabora (`log(·, osnova)`); ti in ugotovitve pregleda kode so zdaj
-testi. Test `test/preverjanje/cas-korak.test.js` zahteva oboje. Ukaz še ni
-priključen nikamor v aplikacijo; uporaba (skener, rešitve generatorjev) je naslednji korak načrta.
+testi. Test `test/preverjanje/cas-korak.test.js` zahteva oboje. Ukaz od decembra 2026
+kliče sodba v klepetu (`server/preverjanje/sodba-cas.js`).
+
+## Jedro: druga kontrola ob SymPy
+
+Jedro je Evklidov lastni preverjevalnik končnih odgovorov brez SymPy in brez AI (točna racionalna aritmetika, območje, popolnost
+množice rešitev, periodične družine): `server/preverjanje/jedro/`, `lean/jedro-matura-vr-*.mjs`.
+
+- `jedro-vr.js` primerja jedro s SymPy v klepetu. Strinjata se: sodba ostane. **Ne strinjata se: sodbe ni.** SymPy ne odloči: odloči
+  jedro, pri algebri samo, če se strinjata obe njegovi poti. Stikalo `EVKLID_JEDRO_VR` (privzeto vklopljeno).
+- `jedro-klepet.js` dopolni sodbo pri besedilnih nalogah, ki jih SymPy ne bere. Stikalo `EVKLID_JEDRO_BESEDILO`.
+- **Kaj je dokazano:** splošna pravila (izreki v `lean/Evklid/Jedro/MaturaVR.lean`, seznam `LEAN_PODLAGA`). Uporaba pravila na
+  konkretnem odgovoru, torej koda jedra, **ni** formalno dokazana; preverjena je s testi in meritvijo.
+- Odločitev j: [ADR-000127](wiki/odlocitve/ADR-000127.md).
 
 ## Status generatorjev (PV-10)
 
