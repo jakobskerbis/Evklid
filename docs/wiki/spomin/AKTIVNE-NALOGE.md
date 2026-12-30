@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 09:56 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:02 UTC.
+
+## Prenovi vizualne elemente Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
+- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
+- **Naslednji korak:** Zelen CI, nato posnetki prej/potem in kartica j za združitev #1714
+- **Veja:** `claude/project-thread-fkdbjx` na `24c34c0f76d7`
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -16,15 +23,8 @@
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** odgovor j na kartici; združi šele na njegovo izbiro »Združi«
-- **Veja:** `atlas-tkiva` na `3b2c7a06f850`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI teče), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI teče)
+- **Veja:** `atlas-tkiva` na `3b2c7a06f850`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI teče), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
-
-## Prenovi vizualne elemente Evklida
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
-- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** Osnutek PR, dva pregleda, kartica za združitev
-- **Veja:** `claude/project-thread-fkdbjx` na `a6314bc12a99`
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
