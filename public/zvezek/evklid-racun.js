@@ -67,8 +67,21 @@ const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
 // kos enote: l → L (ml, dl, cl, hl, kl), u → μ (um, ug)
 const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");
 const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").split("/").map(kosEnote).join("/");
+// 2,5 in -3 → »0,0025«: decimalna vejica premaknjena v nizu (brez zaokroževanja), ločilo kot v zapisu (brez ločila pika,
+// ki jo kalkulator sprejme v obeh načinih); pri |eksponent| > 20 null (zapis ostane, kot je)
+function izEZapisa(st, e) {
+  if (!Number.isInteger(e) || Math.abs(e) > 20) return null;
+  const sep = st.match(/[.,]/)?.[0] || ".";
+  const [cel, dec = ""] = st.split(/[.,]/);
+  const stevke = cel + dec, k = cel.length + e;
+  const out = k <= 0 ? `0${sep}${"0".repeat(-k)}${stevke}` : k >= stevke.length ? stevke + "0".repeat(k - stevke.length) : `${stevke.slice(0, k)}${sep}${stevke.slice(k)}`;
+  return out.replace(/^0+(?=\d)/, "");
+}
 export function vEnote(besedilo, znana, spremenljivke = []) {
-  const s = String(besedilo ?? "").replace(/\s*\^\s*/g, "^");
+  // e-zapis števila (2,5e-3, 3E2) kot navadno število (AUDIT-381): sicer črka e ni del števila in enota ni prepoznana
+  const s = String(besedilo ?? "")
+    .replace(/\s*\^\s*/g, "^")
+    .replace(/(?<![\w.,^])(\d+(?:[.,]\d+)?)[eE]([-+−]?\d+)(?![\w.,])/gu, (m, st, e) => izEZapisa(st, Number(e.replace("−", "-"))) ?? m);
   if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
   const deli = s.split(/\s*(?:→|->|=>|\s+v\s+)\s*/);
   if (deli.length > 2) return null;
