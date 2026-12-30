@@ -20,8 +20,48 @@ const OSTRO = Math.cos((60 * Math.PI) / 180);
 const KONICE = { "Femur.l": [[0.038, 0.4765, -0.0335], 0.0085], "Femur.r": [[-0.038, 0.4765, -0.0335], 0.0085] };
 const PREGIB = Math.cos((25 * Math.PI) / 180); // oglišče z različnima normalama je pravi rob: tam se točka ne premakne
 
-/** Zaobli eno mrežo. P, N: Float32Array (3 na oglišče), I: indeksi, B: barve (4 na oglišče) ali null, prag v enotah P. */
-export function zaobliMrezo({ P, N, B, I }, prag, krogi = KROGI) {
+/** Trikotniki sosednjih delov v mreži celic: kako daleč sme točka od p v smeri d (dolžina 1), da jih ne prebode. */
+export class Sosedje {
+  constructor(celica = 0.004) {
+    this.c = celica;
+    this.t = [];
+    this.m = new Map();
+  }
+  kljuc(x, y, z) { return ((x + 512) * 2048 + (y + 512)) * 2048 + (z + 512); }
+  dodaj(id, a, b, c) {
+    const n = this.t.push([id, a, b, c]) - 1, lo = [0, 1, 2].map((e) => Math.floor(Math.min(a[e], b[e], c[e]) / this.c)), hi = [0, 1, 2].map((e) => Math.floor(Math.max(a[e], b[e], c[e]) / this.c));
+    for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) {
+      const k = this.kljuc(x, y, z), l = this.m.get(k);
+      if (l) l.push(n);
+      else this.m.set(k, [n]);
+    }
+  }
+  // Möller–Trumbore za trikotnike v celicah ob daljici p … p + d · naj; vrne razdaljo do prvega ali Infinity
+  razdalja(id, p, d, naj) {
+    let prvi = Infinity;
+    const q = [0, 1, 2].map((e) => p[e] + d[e] * naj), lo = [0, 1, 2].map((e) => Math.floor(Math.min(p[e], q[e]) / this.c)), hi = [0, 1, 2].map((e) => Math.floor(Math.max(p[e], q[e]) / this.c));
+    for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++)
+      for (const n of this.m.get(this.kljuc(x, y, z)) || []) {
+        const [i, a, b, c] = this.t[n];
+        if (i === id) continue;
+        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        const h = [d[1] * v[2] - d[2] * v[1], d[2] * v[0] - d[0] * v[2], d[0] * v[1] - d[1] * v[0]], det = u[0] * h[0] + u[1] * h[1] + u[2] * h[2];
+        if (Math.abs(det) < 1e-14) continue;
+        const s = [p[0] - a[0], p[1] - a[1], p[2] - a[2]], f = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / det;
+        if (f < 0 || f > 1) continue;
+        const g = [s[1] * u[2] - s[2] * u[1], s[2] * u[0] - s[0] * u[2], s[0] * u[1] - s[1] * u[0]], w = (d[0] * g[0] + d[1] * g[1] + d[2] * g[2]) / det;
+        if (w < 0 || f + w > 1) continue;
+        const r = (v[0] * g[0] + v[1] * g[1] + v[2] * g[2]) / det;
+        if (r >= 0 && r <= naj && r < prvi) prvi = r;
+      }
+    return prvi;
+  }
+}
+const REZA = 0.0004; // toliko (m) zaobljena površina ostane pred sosednjo, da se kost in vez ne prebodeta
+
+/** Zaobli eno mrežo. P, N: Float32Array (3 na oglišče), I: indeksi, B: barve (4 na oglišče) ali null, prag v enotah P,
+ *  omeji(sredina, odmik) → delež odmika, ki ne prebode sosednjega dela (privzeto cel). */
+export function zaobliMrezo({ P, N, B, I }, prag, krogi = KROGI, omeji = () => 1) {
   for (let krog = 0; krog < krogi; krog++) {
     const n = P.length / 3;
     // oglišča na istem mestu (šiv normal ali barve) dobijo skupno normalo, da se šiv ne razpre
@@ -69,7 +109,10 @@ export function zaobliMrezo({ P, N, B, I }, prag, krogi = KROGI) {
         const u = oster[a] ? 0 : d[0] * S[x] + d[1] * S[x + 1] + d[2] * S[x + 2];
         const v = oster[b] ? 0 : -(d[0] * S[y] + d[1] * S[y + 1] + d[2] * S[y + 2]);
         const q = [0, 1, 2].map((e) => -(u * S[x + e] + v * S[y + e]) / 8);
-        if (Math.hypot(...q) > prag) o = q;
+        if (Math.hypot(...q) > prag) {
+          const f = omeji([0, 1, 2].map((e) => (P[i * 3 + e] + P[j * 3 + e]) / 2), q);
+          o = q.map((x) => x * f);
+        }
       }
       robovi.set(k, o);
       return o;
@@ -145,6 +188,18 @@ async function datoteka(rel, prag) {
   const pot = path.join(MODELI, rel);
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder, "meshopt.encoder": MeshoptEncoder });
   const doc = await io.read(pot);
+  // sosedje: kosti in vezi skupaj, organi med seboj
+  const sosedje = new Sosedje(), pri = path.basename(rel) === "organi.glb" ? ["organi"] : ["okostje", "sklepi"];
+  for (const d of pri) {
+    const dd = await io.read(path.join(MODELI, path.dirname(rel), `${d}.glb`));
+    for (const n of dd.getRoot().listNodes()) {
+      const p = n.getMesh()?.listPrimitives()[0];
+      if (!p) continue;
+      const a = p.getAttribute("POSITION"), s = n.getScale()[0], T = n.getTranslation(), t = [], I = p.getIndices().getArray();
+      for (let i = 0; i < a.getCount(); i++) t.push(a.getElement(i, []).map((x, e) => x * s + T[e]));
+      for (let i = 0; i < I.length; i += 3) sosedje.dodaj(n.getExtras().zid, t[I[i]], t[I[i + 1]], t[I[i + 2]]);
+    }
+  }
   const prej = fs.statSync(pot).size;
   let t0 = 0, t1 = 0;
   for (const node of doc.getRoot().listNodes()) {
@@ -158,7 +213,12 @@ async function datoteka(rel, prag) {
     const m = { P: beri(aP, 3), N: beri(aN, 3), B: aB && beri(aB, 4), I: aI.getArray() };
     const konica = KONICE[node.getExtras().zid];
     if (konica) zgladiKonico(m, konica[0].map((x, e) => (x - node.getTranslation()[e]) / s), konica[1] / s);
-    const r = zaobliMrezo(m, prag / s);
+    const id = node.getExtras().zid, T = node.getTranslation();
+    const r = zaobliMrezo(m, prag / s, KROGI, (p, o) => {
+      const l = Math.hypot(...o), pot = l * s;
+      const d = sosedje.razdalja(id, p.map((x, e) => x * s + T[e]), o.map((x) => x / l), pot + REZA);
+      return d === Infinity ? 1 : Math.max(0, Math.min(1, (d - REZA) / pot));
+    });
     t0 += aI.getCount() / 3;
     t1 += r.I.length / 3;
     if (r.I.length === aI.getCount()) continue;

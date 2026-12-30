@@ -1,7 +1,7 @@
 """Tanko črevo atlasa telesa. Vir (Z-Anatomy) ima za tešče in vito črevo eno samo oglato cev z režami (990 trikotnikov);
 tu zrase nova: vrv med koncem dvanajstnika in slepim črevesom se daljša v prostem prostoru trebuha, zanke se odrivajo med
 seboj, od sosednjih organov in od trebušne stene ter se upirajo ostrim zavojem. Cev se ob stiku zank splošči.
-Prvih 42 % dolžine je tešče črevo (Jejunum), preostanek vito (Ileum). Dolžina je krajša kot v telesu (približno 2,3 m
+Prvih 42 % dolžine je tešče črevo (Jejunum), preostanek vito (Ileum). Dolžina je krajša kot v telesu (približno 3,2 m
 namesto 5–7 m), ker je v trebuhu vira le 1,1 L prostora in bi bile tanjše zanke videti kot vrvi.
 
 Zagon: node scripts/atlas/telo/tanko_crevo.mjs izvoz <mapa> [organi.glb z virom oblike]
@@ -16,12 +16,12 @@ from scipy.spatial import Delaunay
 
 LO, HI, H = np.array([-120.0, 850, -60]), np.array([125.0, 1150, 115]), 1.5  # mreža prostora trebuha (mm; x levo, y gor, z naprej)
 S = np.ceil((HI - LO) / H).astype(int)
-R, SEME, POLNOST, DS = 10.0, 9, 0.78, 4.0  # polmer pri rasti (mm), seme, delež zapolnjenega prostora, korak vrvi (mm)
-R_CEVI = 11.2  # polmer cevi teščega črevesa (proti koncu vitega se zoži za 12 %)
+R, SEME, POLNOST, DS = 8.5, 5, 0.8, 3.4  # polmer pri rasti (mm), seme, delež zapolnjenega prostora, korak vrvi (mm)
+R_CEVI = 9.6  # polmer cevi teščega črevesa (proti koncu vitega se zoži za 12 %)
 ZACETEK = np.array([(17, 1091, 41), (25, 1091, 41), (34, 1086, 42)], float)  # v koncu dvanajstnika
 KONEC = np.array([(-60, 968, 36), (-69, 970, 32), (-77, 972, 27)], float)  # skozi notranjo steno slepega črevesa
 NE_OVIRA = re.compile("Jejunum|Ileum|Mesocol|taenia|Lesser omentum|Meso-app")
-OVIRA_ZILE = re.compile("Abdominal aorta|vena cava|[Ii]liac|[Rr]enal")
+OVIRA_ZILE = re.compile("Abdominal aorta|vena cava|[Ii]liac|[Rr]enal|Inferior epigastric|Superior mesenteric (artery|vein)$")
 
 
 def vzorci(t, k=0.8):

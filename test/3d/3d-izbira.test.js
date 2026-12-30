@@ -142,6 +142,17 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
     const pecnica = vrstice.find((r) => r.ime === "Greater omentum");
     const izbranPecnica = await tap(pecnica.c, "veliki pečni");
     assert.equal(izbranPecnica, pecnica.id, `veliki pečni ni izbirljiv: tap na njegovo središče je izbral ${izbranPecnica}`);
+    // Kviz »Najdi«: skozi prosojno pečico se vidi tanko črevo, zato zadetek pove tudi, kaj je za njo (odgovor je pravilen).
+    const zaPecnico = await p.evaluate(() => {
+      const o = {};
+      for (let x = -0.3; x <= 0.3; x += 0.03) for (let y = -0.8; y <= 0.8; y += 0.05) {
+        const z = window.__atlas.zadetek({ x, y });
+        if (z.id === "Greater omentum") o[z.za] = (o[z.za] || 0) + 1;
+        else if (z.za && !/^Meso/.test(z.id)) o.napaka = z.id; // oporek debelega črevesa je prav tako prosojen
+      }
+      return o;
+    });
+    assert.ok(zaPecnico.Jejunum && zaPecnico.Ileum && !zaPecnico.napaka, `za pečico: ${JSON.stringify(zaPecnico)}`);
     // Koža: tap na sredino prsnega koša (telo prsnice) izbere kost ali organ, drugi tap kožo, tretji počisti.
     // preklopiSloj vrne obljubo, ki se izpolni, ko je plast naložena in vidna.
     await p.evaluate(() => window.__atlas.preklopiSloj("koza", true));

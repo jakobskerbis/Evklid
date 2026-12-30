@@ -42,6 +42,7 @@ export const SOPOMENKE = {
   Lungs: "pljučni dihanje",
   Pancreas: "pankreas",
   "Vermiform appendix": "apendiks",
+  "Ascending colon": "slepo črevo cekum caecum",
   Oesophagus: "ezofagus",
   "Palatine tonsil": "tonzila tonzile mandlji",
   "Urinary bladder": "mehur",

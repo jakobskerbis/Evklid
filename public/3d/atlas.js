@@ -968,13 +968,13 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   const idZadetka = (h) => (h.object === sij ? izbran : h.object.userData.zid || h.object.userData[h.batchId]?.row.id || null);
   function zadetek(ndc) {
     const hits = kit.zadetki(ndc, vidniObjekti(), (h) => !prerez.on || ravnina.distanceToPoint(h.point) >= 0);
-    const { zadetek: h, spredaj } = skoziLupino(hits, (x) => x.object.material.userData.steklo || (x.object !== sij && !x.object.userData.zid && x.object.material.userData.razred === "koza"));
-    return { id: h ? idZadetka(h) : null, spredaj: spredaj.map(idZadetka).filter(Boolean) };
+    const lupina = (x) => x.object.material.userData.steklo || (x.object !== sij && !x.object.userData.zid && x.object.material.userData.razred === "koza"), { zadetek: h, spredaj } = skoziLupino(hits, lupina);
+    const mrena = (x) => vrstice.get(idZadetka(x))?.material === "Peritoneum", za = h && mrena(h) ? skoziLupino(hits, (x) => lupina(x) || mrena(x)).zadetek : null; // kar se vidi skozi prosojno pečico (kviz)
+    return { id: h ? idZadetka(h) : null, spredaj: spredaj.map(idZadetka).filter(Boolean), za: za && idZadetka(za) };
   }
   kit.naTap((ndc) => {
-    const { id, spredaj } = zadetek(ndc);
-    zapriPlavajoce();
-    if (kvizStanje?.nacin === "najdi" && !kvizStanje.odgovorjeno) return odgovorNajdi(id, spredaj);
+    const { id, spredaj, za } = zadetek(ndc); zapriPlavajoce();
+    if (kvizStanje?.nacin === "najdi" && !kvizStanje.odgovorjeno) return odgovorNajdi(id, za ? [...spredaj, za] : spredaj);
     if (kvizStanje) return;
     // Drugi tap na izbrani del pod kožo ali steklom izbere, kar je pred njim (tretji izbiro počisti).
     if (id && id === izbran && spredaj.length && deli.get(izbran)?.row.sistem !== "koza") return izberi(spredaj[0]);
@@ -1624,7 +1624,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     const d = k.vprasanja[k.i];
     if (!id) return;
     k.odgovorjeno = true;
-    const ok = id === d.row.id || spredaj.includes(d.row.id); // tudi koža, skozi katero je učenec tapnil
+    const ok = id === d.row.id || spredaj.includes(d.row.id); // tudi koža, skozi katero je učenec tapnil, ali del, ki se vidi skozi pečico
     const istoIme = !ok && vrstice.get(id)?.ime === d.row.ime;
     if (ok) k.prav++;
     else k.narobe++;
@@ -1820,7 +1820,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     get stekleni() {
       return globoko.stekleni; // za preizkuse
     },
-    preklopiSloj, // za preizkuse: plast vklopi/izklopi kot stikalo v Brskaj
+    zadetek, preklopiSloj, // za preizkuse: del pod točko zaslona; plast vklopi/izklopi kot stikalo v Brskaj
     // Za preizkuse (test/3d/3d-atlas-pomnilnik.test.js): koliko delov ima še svojo kopijo oglišč poleg BatchedMesh.
     get kopijeOglisc() {
       let n = 0;

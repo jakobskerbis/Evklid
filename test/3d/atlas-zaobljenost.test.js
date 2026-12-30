@@ -100,10 +100,51 @@ test("tanko črevo: tešče in vito črevo se stikata, sta gladki in vodita od d
     const [J, L] = [await del(`${d}/organi.glb`, "Jejunum"), await del(`${d}/organi.glb`, "Ileum")];
     assert.ok(oglatih(J, 0.0011) < 0.02 && oglatih(L, 0.0011) < 0.02, `${d}: cev je oglata`);
     assert.ok(J.I.length + L.I.length > 3 * (d === "telo" ? 10000 : 30000), `${d}: premalo trikotnikov`);
-    if (d === "telo-hd") continue;
+    assert.deepEqual([odprtih(J), odprtih(L)], [0, 0], `${d}: oba dela sta zaprta`);
+    if (d === "telo-hd") {
+      // skupna mesta obeh delov: Map namesto vseh parov (11.000 × 16.000 točk)
+      const kljuc = (p) => p.map((x) => Math.round(x * 5e3)).join(), J0 = new Set(J.t.map(kljuc));
+      assert.ok(L.t.filter((p) => J0.has(kljuc(p))).length > 10, "telo-hd: stik teščega in vitega črevesa");
+      continue;
+    }
     assert.ok(najblizje(J, L) < 1e-4, "stik teščega in vitega črevesa");
     assert.ok(najblizje(J, await del("telo/organi.glb", "Duodenum")) < 0.004, "stik z dvanajstnikom");
     assert.ok(najblizje(L, await del("telo/organi.glb", "Ascending colon")) < 0.004, "stik s slepim črevesom");
-    assert.deepEqual([odprtih(J), odprtih(L)], [0, 0], "oba dela sta zaprta");
+  }
+});
+
+// Delež površine vezi, ki leži v kosti: žarek iz težišča vsakega trikotnika naprej (+z) liho mnogokrat seka isto kost.
+function delezVKosti(vez, kosti) {
+  const C = 0.004, mreza = new Map(), sx = 0.013, sy = 0.021;
+  kosti.forEach(({ t, I }, k) => {
+    for (let i = 0; i < I.length; i += 3) {
+      const T = [t[I[i]], t[I[i + 1]], t[I[i + 2]]], od = [0, 1].map((e) => Math.floor(Math.min(...T.map((p) => p[e])) / C) - 1), doo = [0, 1].map((e) => Math.floor(Math.max(...T.map((p) => p[e])) / C) + 1);
+      for (let x = od[0]; x <= doo[0]; x++) for (let y = od[1]; y <= doo[1]; y++) mreza.set(`${x},${y}`, [...(mreza.get(`${x},${y}`) || []), [k, ...T]]);
+    }
+  });
+  let vse = 0, v = 0;
+  for (let i = 0; i < vez.I.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => vez.t[vez.I[i + k]]), u = minus(b, a), w = minus(c, a), p = a.map((x, k) => (x + b[k] + c[k]) / 3);
+    const S = Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2, n = {};
+    for (const [k, q, r, s] of mreza.get(`${Math.floor(p[0] / C)},${Math.floor(p[1] / C)}`) || []) {
+      // žarek p + h·(sx, sy, 1): v ravnini, premaknjeni za sx·z in sy·z, je to test točke v trikotniku
+      const Q = [q, r, s].map((e) => [e[0] - p[0] - sx * (e[2] - p[2]), e[1] - p[1] - sy * (e[2] - p[2]), e[2] - p[2]]);
+      const f = [0, 1, 2].map((m) => Q[(m + 1) % 3][0] * Q[(m + 2) % 3][1] - Q[(m + 1) % 3][1] * Q[(m + 2) % 3][0]), D = f[0] + f[1] + f[2];
+      if (!D || f.some((x) => x * D < 0)) continue;
+      const h = (f[0] * Q[0][2] + f[1] * Q[1][2] + f[2] * Q[2][2]) / D;
+      if (h > 0 && h < 0.02) n[k] = (n[k] || 0) + 1;
+    }
+    vse += S;
+    if (Object.values(n).some((x) => x % 2)) v += S;
+  }
+  return v / vse;
+}
+test("zaobljena vretenca ne prebadajo sprednje vzdolžne vezi", async () => {
+  for (const d of ["telo", "telo-hd"]) {
+    const idji = (await beri(`${d}/okostje.glb`)).getRoot().listNodes().map((n) => n.getExtras().zid).filter((id) => /^(Vertebra|Axis|Sacrum)/.test(id || ""));
+    assert.ok(idji.length > 15, `${d}: vretenca ${idji.length}`);
+    const x = delezVKosti(await del(`${d}/sklepi.glb`, "Anterior longitudinal ligament"), await Promise.all(idji.map((id) => del(`${d}/okostje.glb`, id))));
+    // vir sam 3,3 in 4,6 %; zaobljevanje brez omejitve 8,5 in 7,1 %
+    assert.ok(x < 0.055, `${d}: ${(x * 100).toFixed(1)} % površine vezi je v vretencih`);
   }
 });
