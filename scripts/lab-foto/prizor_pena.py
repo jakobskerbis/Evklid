@@ -208,7 +208,7 @@ def vata_telo(zb, premik, rv, seme=4, vlaken=14000, mokra=False):
     su.inputs["Scale"].default_value = 420; su.inputs["Detail"].default_value = 8; su.inputs["Distortion"].default_value = 2.5; bu.inputs["Strength"].default_value = 0.9; bu.inputs["Distance"].default_value = 0.0008
     nt.links.new(tc.outputs["Object"], su.inputs["Vector"]); nt.links.new(su.outputs[0], bu.inputs["Height"]); nt.links.new(bu.outputs[0], be.inputs["Normal"])
     nt.links.new(be.outputs[0], mx.inputs[1]); nt.links.new(pp.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
-    if mokra:                                                        # tekočina med vlakni: manj sipa, sije
+    if mokra:                                                        # med vlakni je bela pena: svetla, manj vlaknata, sije
         be.inputs["Color"].default_value = pp.inputs["Color"].default_value = (0.92, 0.92, 0.91, 1); mx.inputs[0].default_value = 0.35
         sij, fr, m2 = nt.nodes.new("ShaderNodeBsdfGlossy"), nt.nodes.new("ShaderNodeFresnel"), nt.nodes.new("ShaderNodeMixShader")
         M._nastavi(sij, Roughness=0.12, Color=(1, 1, 1, 1)); fr.inputs["IOR"].default_value = 1.5; vlaken //= 2

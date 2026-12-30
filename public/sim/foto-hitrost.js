@@ -4,7 +4,7 @@
 // Magnezij v kislini nariše foto-kovine.js s sloji poskusa lab-kovine; pri peroksidu so njegovi stojalo, brizga in lupa,
 // tu se čez bučko položi bučka s peroksidom in katalizatorjem (isti pogled in merilo).
 import { s, label } from "./kit.js";
-import { visinaIzProstornine, eksponent } from "./foto.js";
+import { prednalozi, visinaIzProstornine, eksponent } from "./foto.js";
 import { zaslon, zaslonBesedilo, visinaPene } from "./foto-co2.js";
 import { mehurcki, okvirMehurckov } from "./foto-mehurcki.js";
 
@@ -143,6 +143,9 @@ function penaPovecave(o, w, sloj, { cx, yD, h0, h1, k, kx, polmer, sin }) {
 const KREDA = [232, 231, 226];
 export const motnostPrahu = (kos, mehurcki, masa) => (kos?.oblika === "prah" ? 3 * (mehurcki / 4) * Math.min(1, kos.m / masa) ** 0.5 : 0);
 
+// Ko gre pena čez rob, se vata prepoji in sesede. Prah se skoraj vedno razpeni, zato se sloja naložita že z njim, da vrat bučke ni za hip prazen.
+export const slojiPrelitja = (st) => ({ vata: st.prelito ? "m-vata-mokra" : "m-vata", vnaprej: st.kos?.oblika === "prah" || st.pena > 20 ? ["m-vata-mokra", "m-prelito"] : [] });
+
 const PRELITO_OD = 10; // levi rob prelite pene ob gladini, v enotah risbe desno od osi bučke: mehurčkov za peno ni videti
 // st (vsi načini): { nacin, V (mL v bučki), kopel (°C) | null, ocala, hitrost, mehurcki 0–4 }
 // marmor: { tekocina, pena (mL), prelito, vata, kos { oblika, m0, m } | null, masa (niz) | null, cas (s) | null }
@@ -162,7 +165,8 @@ export function risiMarmor(o, meta, st, P) {
     s("path", { d: pasPene(m.x, m.x + m.w, cx, yD - hp * k, yL, r(hp), r(hh), Math.sin(el), k) }, s("clipPath", { id }, o.defs));
     o.slika("m-pena", o.mehko("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g)));
   }
-  const vata = st.prelito ? "m-vata-mokra" : "m-vata";
+  const { vata, vnaprej } = slojiPrelitja(st);
+  prednalozi(o.p, vnaprej);
   if (poln && st.vata) o.slika(vata, o.mehko(vata, g));
   // pena čez rob teče po bučki in čez skledo na ohišje tehtnice, zato tega dela tehtnica ne tehta več
   if (st.prelito) o.slika("m-prelito", s("g", { class: "lab-foto-hit-prelito" }, g));

@@ -3,8 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { visinaIzProstornine } from "../../public/sim/foto.js";
-import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti, motnostPrahu, visiniPene } from "../../public/sim/foto-hitrost.js";
+import { prednalozi, visinaIzProstornine } from "../../public/sim/foto.js";
+import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti, motnostPrahu, slojiPrelitja, visiniPene } from "../../public/sim/foto-hitrost.js";
 import { MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KATALIZATORJI, PEROKSID, TIO, MarmorBench, TiosulfatBench } from "../../public/sim/lab-model-reakcije.js";
 
 const meta = (p) => JSON.parse(fs.readFileSync(`public/sim/foto/${p}/meta.json`, "utf8"));
@@ -16,6 +16,17 @@ test("hitrost: za vsako obliko marmorja in vsak katalizator obstaja sloj", () =>
   for (const o of Object.keys(MARMOR_OBLIKE)) for (const pre of ["m", "dnoM"]) (ima(`${pre}-${o}`), ima(`${pre}-${o}-id`));
   for (const k of Object.keys(KATALIZATORJI)) if (k !== "brez") (ima(`p-${k}`), ima(`dnoP-${k}`));
   ["marmor", "m-polna", "m-pena", "m-vata", "m-vata-mokra", "m-prelito", "dnoM", "dnoM-pena", "dnoP-pena", "tio", "t-polna", "t-debelina", "t-valj-prazen", "kriz", "kriz-prazen", "kriz-maska", "dnoP", "dnoP-debelina", "p-odprta", "p-odprta-debelina", "p-zaprta", "p-zaprta-debelina"].forEach(ima);
+});
+
+test("hitrost: ob razlitju pene je vata mokra; njen sloj se naloži, še preden je potreben, in to enkrat", () => {
+  const st = (x) => slojiPrelitja({ kos: { oblika: "prah" }, pena: 0, prelito: false, ...x });
+  assert.equal(st().vata, "m-vata");
+  assert.equal(st({ prelito: true }).vata, "m-vata-mokra");
+  for (const x of [{}, { kos: { oblika: "kosi" }, pena: 30 }]) assert.deepEqual(st(x).vnaprej, ["m-vata-mokra", "m-prelito"]);
+  assert.deepEqual(st({ kos: { oblika: "kosi" }, pena: 5 }).vnaprej, [], "pri koščkih brez pene prenosa ni");
+  const klici = [], paket = { pred: (ime) => (klici.push(ime), Promise.reject(new Error("brez povezave"))) };
+  for (let i = 0; i < 3; i++) prednalozi(paket, st().vnaprej);
+  assert.deepEqual(klici, ["m-vata-mokra", "m-prelito"]);
 });
 
 test("hitrost: merila, gladine in okna", () => {
