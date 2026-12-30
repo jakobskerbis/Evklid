@@ -79,8 +79,8 @@ test("AUDIT-327: brez modula math (ustno, uganka) izraz za številom ni število
 
 test("AUDIT-327: dolg ostanek z »!« ali »^« se preveri hitro (CodeQL, #1704)", () => {
   const t0 = Date.now();
-  // prej eksponentno: 26 znakov »^« je trajalo več sekund
-  for (const v of ["3x^" + "^".repeat(27) + " a", "3x^" + "^".repeat(3000) + " a", "3x" + "!".repeat(3000) + " a"])
+  // prej eksponentno: 30 znakov »^« je trajalo več deset sekund
+  for (const v of ["3x^" + "^".repeat(30) + " a", "3x^" + "^".repeat(3000) + " a", "3x" + "!".repeat(3000) + " a"])
     for (const opts of [{}, { math: MATH }]) checkAnswer({ type: "number", value: 3 }, v, opts);
   assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 });
