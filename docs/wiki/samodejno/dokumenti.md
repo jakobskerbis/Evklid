@@ -1,8 +1,8 @@
 # Vsi dokumenti v docs/
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-29). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 0b415ffd09). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
+Vseh dokumentov: **90**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
 
 ## docs/
 
@@ -17,7 +17,7 @@ Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [igre-tedensko](../../igre-tedensko.md) | **Tedenske nove igre (j 2026-10-30)** – j: »Naj kozmetika in sorodni aspekti dobivajo tedenske update, z novimi vrstami iger, ki naj bodo usklajene s feedbackom uporabnikov.« Kozmetiko vodi svoj … |
 | [izbris-izvoz](../../izbris-izvoz.md) | **Izbris računa in izvoz podatkov: kaj je preverjeno (pilot, 15. 11. 2026)** – Test test/accounts/izbris-vse.test.js ne zaupa seznamu tabel. Vzame vse tabele v bazi (108 ob pisanju) in v vsako, ki ima stolpec računa ali profila (ali kaže … |
 | [kakovost](../../kakovost.md) | **Quality bar: lessons, tasks, simulations** – j (2026-10-29): every lesson, task and simulation in Evklid must be class-leading, i.e. better than Khan Academy (worked examples, hints, mastery), Brilliant … |
-| [koordinacija](../../koordinacija.md) | **Koordinacija: nadzorna plošča** – Ta plošča pove, kdo kaj dela, kdo je lastnik katerih datotek in po katerih pravilih delamo. Velja za vse niti obeh profilov (A in B). Naročil jo je j (j, 1. … |
+| [koordinacija](../../koordinacija.md) | **Koordinacija: niti, lastništvo, dovoljenja** – Kdo kaj dela, kdo je lastnik katerih datotek in kaj sme nit sama. Velja za vse niti obeh profilov (j, 1. 12. 2026). |
 | [kozmetika-posodobitve](../../kozmetika-posodobitve.md) | **Tedenske posodobitve kozmetike** – j, 30. 10. 2026: »naj kozmetika in sorodni aspekti dobivajo tedenske update«, usklajeno s povratnimi informacijami uporabnikov. Nove vrste iger vsak teden … |
 | [krizni-nacrt](../../krizni-nacrt.md) | **Krizni načrt: ko se zgodi kaj neljubega** – Celoten načrt (vloge, stopnje, časovnica, pripravljena sporočila za omrežja, starše, učitelje in medije): Evklid – krizni načrt za neljube dogodke. Dogodek … |
 | [laboratorij](../../laboratorij.md) | **Virtualni laboratorij** – English summary for agents: simulated experiments where the student builds the setup (substances, equipment, amounts, also wrong ones), measures with … |
@@ -39,7 +39,7 @@ Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [obnova](../../obnova.md) | **Obnova baze iz varnostne kopije (preizkušeno 15. 11. 2026)** – Postopek, kako Evklid vrnemo na delujoče stanje, ko se pokvari baza ali izgubimo cel strežnik. Vsi koraki so preizkušeni na sveži namestitvi z vajo … |
 | [odpri](../../odpri.md) | **Inštruktor odpre orodja aplikacije** – j, 4. 11. 2026 (ideje 1, 4, 6, 7, 11, 25, 26 s seznama »30 idej«): inštruktor ni le še en klepetalnik, ampak učencu sredi pogovora pokaže Evklidova orodja. |
 | [pilot-prikrivanje](../../pilot-prikrivanje.md) | **Prikrivanje majhnih skupin v poročilu pilota (AUDIT-247)** – Poročilo o preizkusu znanja (server/pilot/pilot-ucinek.js impactReport) vidi samo skrbnik (Račun → »Pilot: naloge članov«, API /api/admin/pilot-naloge, izvoz … |
-| [pilot-pripravljenost](../../pilot-pripravljenost.md) | **Pripravljenost za pilot, faza 1 (stanje 1. 12. 2026)** – Faza 1 je pilot s polnoletnimi člani. Začne se 10. 12. 2026. Zadnji dan je 31. 1. 2027 (odločitev j, 1. 12. 2026). Dokument za vsak pogoj faze 1 pove: ali je … |
+| [pilot-pripravljenost](../../pilot-pripravljenost.md) | **Pripravljenost za pilot, faza 1 (stanje 1. 12. 2026)** – Faza 1 je pilot s polnoletnimi člani. Začetek 10. 12. 2026 je odpadel: čaka, da je AI spet na voljo (ADR-000107); novega datuma j še ni določil. Zadnji dan je … |
 | [placila-poti](../../placila-poti.md) | **Plačila Stripe: poti in testi (pilot, 15. 11. 2026)** – Vsaka pot plačila ima test, ki pošlje podpisan dogodek na /api/stripe/webhook (kot Stripe v testnem načinu) in preveri, kar vidi uporabnik: dostop v … |
 | [pomen-crk](../../pomen-crk.md) | **Pomen interaktivnih črk (j, 6. 11. 2026)** – Črka v formuli je klikljiva le, če njen pomen zanesljivo poznamo iz konteksta. Raje nič kot napačno: x₁ v Lagrangevem izreku (kartica »nedoločeni integral«) … |
 | [posodobitve](../../posodobitve.md) | **Samodejne posodobitve** – Evklid se posodablja sam. Vse, kar pride v vejo main na GitHubu (nove lekcije, igre, orodja, prevodi, spremembe strežnika in baze), je v aplikaciji v … |
@@ -62,7 +62,7 @@ Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [urnik](../../urnik.md) | **Urnik učenca** – Učenec (Jaz → Urnik, na računalniku zavihek »Urnik«) vpiše svoje ure v tednu in datume testov, kolokvijev, izpitov, ustnih spraševanj in oddaj. Urnik je … |
 | [vabilo-email](../../vabilo-email.md) | **E-pošta: vabilo v pilot (gimnazijci)** – Pošlje j sam, vsakemu posebej. Pred pošiljanjem zamenjaj KODA (koda te osebe iz EVKLIDVABILA, server/accounts/vabila.js), [IME] in [KONTAKT] (npr. e-naslov … |
 | [varnost-podatkov](../../varnost-podatkov.md) | **Varnost podatkov učencev** – Kratek pregled za j in za prihodnje niti. Upravljavec podatkov je j (polnoleten), Evklid pa obdeluje podatke učencev, med njimi mladoletnih (GDPR, ZVOP-2). Ob … |
-| [zemljevid-kode](../../zemljevid-kode.md) | **Zemljevid kode** – Samodejno ustvarjeno z node scripts/zemljevid-kode.mjs (2026-11-19). Ne urejaj ročno: popravi uvodni komentar datoteke in znova poženi skripto. Opis je prva … |
+| [zemljevid-kode](../../zemljevid-kode.md) | **Zemljevid kode** – Samodejno ustvarjeno z node scripts/zemljevid-kode.mjs (2026-12-30). Ne urejaj ročno: popravi uvodni komentar datoteke in znova poženi skripto. Opis je prva … |
 | [zlati-nabor](../../zlati-nabor.md) | **Zlati nabor inštruktorja (P1-10)** – j, 25. 11. 2026 (»tri najvišje prioritete«, predlog P1-10): en nabor z znanimi odgovori, s katerim se izmeri vsaka sprememba poziva ali izbire modela, pred in … |
 | [zmogljivost](../../zmogljivost.md) | **Zmogljivost: koliko sočasnih učencev zdrži paket starter** – Točka D6 (sklop D, master brief j 13. 11. 2026). Meritev 14. 11. 2026. |
 
@@ -104,6 +104,7 @@ Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [prepis-nabora-instruktorja-2026-11-26](../../meritve/prepis-nabora-instruktorja-2026-11-26.md) | **Pravilnost prepisa uradnih nalog v nabor inštruktorja (26. 11. 2026)** – Glavna številka: 3 postavke s katerokoli napako od 83 v vzorcu (3,6 %; 95-% interval 1,2–10,1 %; cilj 0, nižje je bolje), n = 83. Na 80 postavkah vzorca, ki … |
 | [preverjanje-2026-11-26](../../meritve/preverjanje-2026-11-26.md) | **Matematično preverjanje na referenčnem naboru (2026-11-26)** – Glavna številka: napačno potrjene trditve 0/471 (skener: skener s SymPy, kot ga vidi učenec; cilj 0, nižje je bolje), 95-% interval 0,0 % – 0,9 % - Pomeni: … |
 | [prijavljen-mobilno-2026-11-19](../../meritve/prijavljen-mobilno-2026-11-19.md) | **Prijavljen učenec na počasnem telefonu (19. 11. 2026)** – Zunanji pregled je opozoril, da je LCP 2,8 s iz #860 izmerjen le lokalno in za neprijavljenega obiskovalca. Tu je Učna pot (#view-path) in Inštruktor za … |
+| [projektni-spomin-2026-12-30](../../meritve/projektni-spomin-2026-12-30.md) | **Preizkus popolne izgube pogovorov (30. 12. 2026)** – Glavna številka: pravilno in z virom odgovorjenih vprašanj 17 od 20 v drugem krogu (cilj 20, višje je bolje); trije odgovori so delni (vprašanja 10, 12 in … |
 | [prvi-obisk-2026-11-27](../../meritve/prvi-obisk-2026-11-27.md) | **Prvi obisk z računi, kot v produkciji (27. 11. 2026)** – Glavna številka: obrazec »Začni brezplačno« je viden 1890 ms po odprtju strani, prej 4282 ms (mediana 63 ponovitev na 9 napravah, nižje je bolje; cilj … |
 | [razred-2026-12-11](../../meritve/razred-2026-12-11.md) | **Cel razred hkrati: 100 in 300 učencev na paketu Render starter (11. 12. 2026)** – Področje »skalabilnost« načrta 9,5 (ocena 6,4), j 10. 12. 2026 (ideja 2: obremenitveni test s 100 učenci in odprava ozkih grl pred pilotom). Brez pravega … |
 | [README](../../meritve/README.md) | **Poročila meritev: enotna predloga (K-15)** – Načrt dviga kakovosti po neodvisni reviziji (j odobril 26. 11. 2026): vsaka trditev o kakovosti Evklida (pravilnost matematike, pedagogika, hitrost, … |

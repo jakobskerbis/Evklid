@@ -28,6 +28,15 @@ export function schoolYear(settings = {}) {
   return 8;
 }
 
+// [[pravilnih, napačnih] | null, …] → [{ topicId, n, wrong }]; null, če zapisa ni ali se ne ujema z igro.
+function gameParts(teme, lessons, correct, wrong) {
+  if (!Array.isArray(teme) || !teme.length || teme.length > lessons.length) return null;
+  const rows = teme.map((x, i) => ({ topicId: lessons[i], ok: int(x?.[0], 1000), wrong: int(x?.[1], 1000) }));
+  if (rows.reduce((a, r) => a + r.ok, 0) > correct || rows.reduce((a, r) => a + r.wrong, 0) > wrong) return null;
+  const parts = rows.filter((r) => r.ok + r.wrong).map((r) => ({ topicId: r.topicId, n: r.ok + r.wrong, wrong: r.wrong }));
+  return parts.length ? parts : null;
+}
+
 export function mountGames(app, store, { loadStudent, progress, avatars, knowledge }) {
   const db = store.db;
   db.exec(`
@@ -124,8 +133,15 @@ export function mountGames(app, store, { loadStudent, progress, avatars, knowled
     const concept = game.split(":")[1];
     noteGame(db, s.id, concept, correct, wrong, s);
     // Šibke točke iz vseh virov: igra šteje pri temi učne poti, ki uči njen pojem (server/napredek/weaknesses.js).
-    const topicId = topicForGame(Object.hasOwn(LESSONS, concept) ? LESSONS[concept] : [], schoolYear(s.settings));
-    if (topicId) recordSkill(db, s.id, { source: "game", topicId, n: correct + wrong, wrong });
+    // AUDIT-364: igra pove pravilne in napačne po vrsti naloge (teme[i] ↔ LESSONS[pojem][i]); starejša aplikacija
+    // tega ne pošlje, zato zanjo velja tema po letu šolanja.
+    const lessons = Object.hasOwn(LESSONS, concept) ? LESSONS[concept] : [];
+    const parts = gameParts(req.body.teme, lessons, correct, wrong);
+    if (parts) for (const p of parts) recordSkill(db, s.id, { source: "game", ...p });
+    else {
+      const topicId = topicForGame(lessons, schoolYear(s.settings));
+      if (topicId) recordSkill(db, s.id, { source: "game", topicId, n: correct + wrong, wrong });
+    }
     const room = Math.max(0, XP_PER_DAY - xpToday(s.id));
     const xp = Math.min(XP_PER_GAME, Math.floor(correct / 2), room);
     const summary = xp > 0 ? progress.award(s.id, [[xp, `igra: ${game}`]]) : null;
