@@ -114,14 +114,48 @@ export function splitTasks(pages) {
   return tasks;
 }
 
-// Besedilo v ročno označenem okviru (enote PDF, y od zgoraj): vrstice, katerih sredina je v okviru.
+// Del vodoravnega elementa v okviru: element, ki sega čez rob okvira, razrežemo na besede (lega po deležu znakov, torej
+// ocena) in obdržimo le tiste, ki so po oceni cele v okviru: raje beseda manj (slika jo vsebuje) kot beseda od zunaj.
+function clipItem(it, x0, x1) {
+  const x = it.transform[4];
+  const w = it.width || 0;
+  if (x >= x0 && x + w <= x1) return it;
+  const at = (i) => x + (w * i) / it.str.length;
+  const words = [...it.str.matchAll(/\S+/g)].filter((m) => at(m.index) >= x0 && at(m.index + m[0].length) <= x1);
+  if (!words.length) return null;
+  const from = words[0].index;
+  const to = words.at(-1).index + words.at(-1)[0].length;
+  return { ...it, str: it.str.slice(from, to), width: at(to) - at(from), transform: [...it.transform.slice(0, 4), at(from), it.transform[5]] };
+}
+
+// Elementi besedilne plasti v enotah prikazane strani (levo spodaj 0, 0): upošteva zasuk strani in izrez (CropBox), ki
+// ju pdf.js da v vp.transform, sicer bi okvir bral besedilo z drugega mesta, kot ga učenec vidi (AUDIT-352).
+export function naPrikaz(items, vp) {
+  const [a, b, c, d, e, f] = vp.transform;
+  const k = Math.hypot(a, b);
+  return items.map((it) => {
+    const t = it.transform;
+    if (!t) return it;
+    const os = (x, y) => [a * x + c * y, -(b * x + d * y)];
+    return { ...it, width: (it.width || 0) * k, height: (it.height || 0) * k, transform: [...os(t[0], t[1]), ...os(t[2], t[3]), a * t[4] + c * t[5] + e, vp.height - (b * t[4] + d * t[5] + f)] };
+  });
+}
+
+// Besedilo v ročno označenem okviru (enote PDF, y od zgoraj): samo deli, katerih sredina je v okviru, po višini in po
+// širini. AUDIT-352: inštruktor dobi samo označeno, ne tudi sosednjega stolpca.
 export function textInBox(page, box) {
-  return pageLines(page)
-    .filter((l) => {
-      const mid = (l.top + l.bottom) / 2;
-      return mid >= box.y0 && mid <= box.y1 && l.x >= box.x0 - 4 && l.x <= box.x1 && !isChrome(page, l);
+  const items = pageLines(page)
+    .filter((l) => !PAGE_NO.test(l.text) || !isChrome(page, l)) // številka strani je cela vrstica, ne njen odrezek
+    .flatMap((l) => l.items)
+    .filter((it) => {
+      const y = page.height - it.transform[5] + 1 - (it.height || Math.abs(it.transform[3]) || 10) / 2;
+      return y >= box.y0 && y <= box.y1;
     })
+    .map((it) => clipItem(it, box.x0, box.x1))
+    .filter(Boolean);
+  return pageLines({ ...page, items })
     .map((l) => l.text)
+    .filter((t) => !CHROME.some((re) => re.test(t)))
     .join("\n")
     .trim();
 }

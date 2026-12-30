@@ -1,7 +1,7 @@
 // Razdelitev prenesene pole na naloge (public/paper-tasks.js): elementi besedilne plasti pdf.js → naloge z območji.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { splitTasks, textInBox, pageLines } from "../../public/paper-tasks.js";
+import { splitTasks, textInBox, pageLines, naPrikaz } from "../../public/paper-tasks.js";
 import fixture from "../fixtures/tiny-pdf.cjs";
 
 const W = 595.32;
@@ -95,4 +95,56 @@ test("številka strani, črtna koda in koda pole niso del besedila naloge (j 1. 
   assert.equal(tasks[0].text, "1. Števili 126 in 150 razcepite na prafaktorje.\n12\n(3 točke)");
   assert.equal(tasks[1].text, "2. Izračunajte 5/6 : 0,5.");
   assert.equal(textInBox(pages[0], { x0: 60, y0: H - 420, x1: 560, y1: H - 30 }), "(3 točke)");
+});
+
+test("AUDIT-352: okvir vrne samo besedilo v njem, ne sosednjega stolpca (podatek o učencu ostane v napravi)", () => {
+  const p = page([
+    it("3. Izračunaj 2x = 6.", 50, 500, 10, 110), it("Ime in priimek: Testni Učenec", 320, 500, 10, 150),
+    it("Odgovor:", 50, 480, 10, 45), it("4. Reši x + 1 = 5.", 320, 480, 10, 100),
+  ]);
+  const y = { y0: H - 520, y1: H - 470 };
+  assert.equal(textInBox(p, { x0: 40, x1: 290, ...y }), "3. Izračunaj 2x = 6.\nOdgovor:");
+  assert.equal(textInBox(p, { x0: 310, x1: 560, ...y }), "Ime in priimek: Testni Učenec\n4. Reši x + 1 = 5.", "desni stolpec ni prazen");
+  assert.equal(textInBox(p, { x0: 310, x1: 560, y0: H - 492, y1: H - 470 }), "4. Reši x + 1 = 5.");
+  assert.equal(textInBox(p, { x0: 40, x1: 560, ...y }), "3. Izračunaj 2x = 6. Ime in priimek: Testni Učenec\nOdgovor: 4. Reši x + 1 = 5.");
+  // Ena sama vrstica besedila čez oba stolpca: obdržijo se le besede v okviru.
+  const eno = page([it("Izračunaj 2x = 6 in zapiši odgovor Ime: Testni Učenec", 50, 500, 10, 500)]);
+  const del = textInBox(eno, { x0: 40, x1: 340, ...y });
+  assert.match(del, /^Izračunaj 2x = 6 in/);
+  assert.doesNotMatch(del, /Testni|Učenec/);
+  assert.equal(textInBox(page([it("abcd efgh ijkl", 100, 500, 10, 140)]), { x0: 90, x1: 185, ...y }), "abcd", "beseda, ki sega čez rob, ne gre ven");
+  assert.equal(textInBox(eno, { x0: 560, x1: 590, ...y }), "");
+});
+
+test("AUDIT-352: rob okvira je natančen, sosednji stolpec ne vpliva na višino in na številko strani", () => {
+  const p = page([it("a) 5", 60, 500, 10, 20), it("7", 292, 500, 10, 3), it("12", 60, 760, 10, 10), it("13", 300, 760, 10, 10), it("levo", 60, 300, 10, 20), it("VELIKO", 320, 300, 40, 150),
+    it("Tukaj ne pišite", 40, 200, 10, 70), it("4. Reši x + 1 = 5.", 320, 200, 10, 100)]);
+  const okvir = (x0, x1, y0, y1) => textInBox(p, { x0, x1, y0: H - y0, y1: H - y1 });
+  assert.equal(okvir(50, 290, 515, 490), "a) 5");
+  assert.equal(okvir(50, 200, 775, 755), "12", "odrezek vrstice ni številka strani");
+  assert.equal(okvir(50, 200, 314, 296), "levo");
+  assert.equal(okvir(310, 560, 214, 196), "4. Reši x + 1 = 5.");
+  assert.equal(okvir(30, 200, 214, 196), "");
+});
+
+test("AUDIT-352: zasukana ali obrezana stran, okvir bere besedilo, ki ga učenec vidi", async () => {
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const osnova = fixture.tinyPdf([[[100, 400, "Naloga 2x=6"], [100, 340, "Ime: Testni Ucenec"]]]).toString("latin1");
+  for (const [ime, okno, rotation] of [["navadna", "0 0 595 842", 0], ["obrezana", "0 60 595 842", 0], ["zasuk 180", "0 0 595 842", 180]]) {
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(Buffer.from(osnova.replace("[0 0 595 842]", `[${okno}]`), "latin1")), verbosity: 0, isEvalSupported: false }).promise;
+    const pg = await doc.getPage(1);
+    const vp = pg.getViewport({ scale: 1, rotation });
+    const items = (await pg.getTextContent()).items;
+    const st = { width: vp.width, height: vp.height, items: naPrikaz(items, vp) };
+    // Okvir okoli naloge, kot ga učenec nariše na prikazani strani.
+    const [ax, ay] = vp.convertToViewportPoint(95, 415), [bx, by] = vp.convertToViewportPoint(300, 392);
+    const box = { x0: Math.min(ax, bx), x1: Math.max(ax, bx), y0: Math.min(ay, by), y1: Math.max(ay, by) };
+    const t = textInBox(st, box);
+    assert.equal(t, rotation ? "" : "Naloga 2x=6", ime); // na glavo obrnjeno besedilo se ne bere, ostane slika
+    await doc.loadingTask.destroy();
+  }
+  // Postrani zapisana stran, prikazana pokonci (/Rotate 90, skener): besedilo je na zaslonu vodoravno in se prebere.
+  const vp = { width: 842, height: 595, transform: [0, 1, 1, 0, 0, 0] };
+  const st = { width: 842, height: 595, items: naPrikaz([{ str: "Naloga", transform: [0, 11, -11, 0, 200, 100], width: 40, height: 11 }], vp) };
+  assert.equal(textInBox(st, { x0: 95, x1: 145, y0: 185, y1: 205 }), "Naloga");
 });
