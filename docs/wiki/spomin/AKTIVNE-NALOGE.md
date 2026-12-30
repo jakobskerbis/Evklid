@@ -27,6 +27,14 @@
 - **Veja:** `claude/project-thread-nlvj2s-a338` na `bf4dba1515a1`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (odprt), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (odprt), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (odprt)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
+## Popravi nezanesljive teste v CI
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
+- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
+- **Naslednji korak:** Ko nit kalkulatorja sporoči, uskladi in združi #1702, preveri predpomnilnik brskalnikov na main; čez teden dni ponovi meritev
+- **Veja:** `claude/project-thread-vz5jiw` na `7d980f82b2bc`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (odprt)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
+
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
 - **Stanje:** PREMOR; **profil:** A; **področje:** jedro, Lean; [Priklopi ChatGPT-jevo jedro k sodbi SymPy](niti/priklopi-chatgpt-jevo-jedro-k-sodbi-sympy.md)
