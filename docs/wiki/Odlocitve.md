@@ -9,12 +9,12 @@ tags: [wiki/zgodovina]
 [Domov](Domov.md) › Zgodovina
 
 > [!summary] Na kratko
-> - Kronika **150** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
-> - VELJAVNO: **124**, NADOMEŠČENO: **21**, ZAVRNJENO: **4**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **3** (manjše je boljše, cilj 0).
+> - Kronika **153** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
+> - ČAKA NA ODOBRITEV: **3**, VELJAVNO: **124**, NADOMEŠČENO: **21**, ZAVRNJENO: **4**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **3** (manjše je boljše, cilj 0).
 > - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:00 UTC, odtis virov `dda7fb753c`.
+> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Datum ni znan
@@ -27,6 +27,9 @@ tags: [wiki/zgodovina]
 
 | Datum | Odločitev | Stanje |
 |---|---|---|
+| 30. 12. 2026 | [ADR-000153](odlocitve/ADR-000153.md) Vadnica: ali »7/20« velja kot končni številski odgovor | ČAKA NA ODOBRITEV |
+| 30. 12. 2026 | [ADR-000152](odlocitve/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka | ČAKA NA ODOBRITEV |
+| 30. 12. 2026 | [ADR-000151](odlocitve/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano | ČAKA NA ODOBRITEV |
 | 30. 12. 2026 | [ADR-000149](odlocitve/ADR-000149.md) Aplikacija ostane na modelu 5.5 do meritve v januarju | VELJAVNO |
 | 30. 12. 2026 | [ADR-000148](odlocitve/ADR-000148.md) Predlog ali razlaga nista odobritev | VELJAVNO |
 | 30. 12. 2026 | [ADR-000147](odlocitve/ADR-000147.md) Za rutinsko dokumentiranje ni kartic | VELJAVNO |

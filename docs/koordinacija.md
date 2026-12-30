@@ -36,25 +36,37 @@ Najdbo v tujem področju pošlji lastniku: kalkulator in preverjanje v register 
 ## 2. Niti
 
 Profil je račun Claude, nit je seja. Delo profila B je 2. 12. 2026 prevzel profil A (j); kar je j pozneje dal profilu B, je v tabeli.
+Ime niti je natanko tako kot v delovnem zapisu; v oklepaju je ime, pod katerim jo poznajo starejši dokumenti.
 
 | Profil | Nit | Odgovornost |
 |---|---|---|
-| A | Prevzemi delo profila B (koordinator A) | vse, kar je prej vodil koordinator B |
-| A | Prevzemi kalkulator | kalkulator in preverjanje odgovorov, nočna matrika |
+| A | Prevzemi delo profila B | (koordinator A) vse, kar je prej vodil koordinator B |
+| A | Vzpostavi trajni projektni spomin Evklida | register odločitev, delovni zapisi, pravila in wiki (`docs/wiki/`, `scripts/spomin*`, `scripts/wiki*`) |
+| A | Vzpostavi revizijski PR za ChatGPT | register AUDIT, recenzije, popravki najdb brez svoje niti |
+| A | Popravi napake v kalkulatorju (AUDIT-271–276, 301) | (»Prevzemi kalkulator«) kalkulator in preverjanje odgovorov, nočna matrika |
 | A | Naredi skener zanesljiv | skener |
 | A | Naredi zvezek, ki bere in riše natančno | Zvezek |
-| A | Dvigni kakovost AI-inštruktorja na 8,8 | poziv in logika pogovora, meritve zlatega nabora, blok RACUN |
-| A | Povečaj pokritost matematičnega preverjanja | sodba SymPy v klepetu (`server/preverjanje/*`) |
-| A | Priklopi jedro k sodbi SymPy | jedro (`server/preverjanje/jedro/*`, `lean/`), dokazi Lean |
-| A | Dokončaj modularizacijo in varnost strežnika | strežnik, kopije, prijave, transakcije |
-| A | Kritično oceni prenovo v Evklid 2.0 | model znanja (stikala `EVKLID_PONAVLJANJE_NAPREJ`, `EVKLID_MOJE_NAPAKE`, `EVKLID_ZNANJE`) |
-| A | Dvigni celoten Evklid na 9,5 | 150 meril (`docs/kakovost/`), register revizije, živi del |
-| A | Preveri pripravljenost za zaprt pilot | `docs/pilot-pripravljenost.md`, začetek pilota |
-| A | Izboljšaj UI/UX po celem Evklidu | UI/UX: videz, postavitev, navigacija, dostopnost (j, 29. 12. 2026: »Ui/ux ima profil a«) |
-| A | Izboljšaj Evklid na telefonu in tablici | odstopanja telefona in tablice od računalnika, v dogovoru z nitjo UI/UX |
+| A | Priklopi ChatGPT-jevo jedro k sodbi SymPy | (»Priklopi jedro k sodbi SymPy«) jedro (`server/preverjanje/jedro/*`, `lean/`), dokazi Lean |
+| A | Izboljšaj 3D modele laboratorija in atlasa | fotografski laboratorij in atlas telesa |
+| A | Popravi nezanesljive teste v CI | CI in nestabilni testi |
+| A | Naredi wiki za razvoj Evklida | tedenski pregled izboljšav, wiki na telefonu |
 | B | Koordinator B | 3D svet, fakultetne lekcije, zvestoba matematičnega jedra (j, 8., 22. in 24. 12.) |
 
-Nova nit se vpiše sem s PR; ko konča, se vrstica izbriše.
+**Področja, katerih nit je končana** (stanje 30. 12. 2026). Pred spremembo vprašaj koordinatorja A; nova nit prevzame vse, kar je v §3 pod
+starim imenom:
+
+| Področje | Prejšnja nit |
+|---|---|
+| poziv in logika pogovora, meritve zlatega nabora, blok RACUN | Dvigni kakovost AI-inštruktorja na 8,8 |
+| sodba SymPy v klepetu (`server/preverjanje/*`) | Povečaj pokritost matematičnega preverjanja |
+| strežnik, kopije, prijave, transakcije (odprtih je pet PR, ki mirujejo) | Dokončaj modularizacijo in varnost strežnika |
+| model znanja (stikala `EVKLID_PONAVLJANJE_NAPREJ`, `EVKLID_MOJE_NAPAKE`, `EVKLID_ZNANJE`) | Kritično oceni prenovo v Evklid 2.0 |
+| 150 meril (`docs/kakovost/`) | Dvigni celoten Evklid na 9,5 |
+| `docs/pilot-pripravljenost.md`, začetek pilota | Preveri pripravljenost za zaprt pilot |
+| UI/UX: videz, postavitev, navigacija, dostopnost (j, 29. 12. 2026: »Ui/ux ima profil a«) | Izboljšaj UI/UX po celem Evklidu |
+| odstopanja telefona in tablice od računalnika | Izboljšaj Evklid na telefonu in tablici |
+
+Nova nit se vpiše sem s PR; ko konča, gre njeno področje v drugo tabelo.
 
 ## 3. Lastništvo datotek
 
@@ -68,7 +80,7 @@ Lastnik datoteko spreminja sam. Druga nit samo po najavi v živem delu in odgovo
 | `public/scan/*`, `server/scan.js` | Naredi skener zanesljiv |
 | `server/racun.js`, `prompts/system_prompt.md` | Dvigni kakovost AI-inštruktorja na 8,8 |
 | `server/cas.js` | profil A, preverjanje (potrdi) |
-| `docs/revizija/register.md` | Dvigni celoten Evklid na 9,5; vsak sme dodati vrstico |
+| `docs/revizija/register.md` | Vzpostavi revizijski PR za ChatGPT; vsak sme dodati vrstico |
 | `docs/pilot-pripravljenost.md` | Preveri pripravljenost za zaprt pilot |
 | `docs/kakovost/*`, `scripts/meritve/merila-150.mjs` | Dvigni celoten Evklid na 9,5; vsaka nit sme popraviti »Status« in »Povezano« svojih meril |
 | `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih |
@@ -84,9 +96,13 @@ kode nit združi sama, brez kartice. Preverjen pomeni: neodvisni pregledi po [`d
 popravljene, CI popolnoma zelen, regresijski test (§8). Kartica j ostane za videz, vsebino, cene, plačila in vse, kar gre
 k ljudem ali v javnost.
 
-**Razlaga koordinatorja, ne beseda j:** na kartici ostanejo tudi nove funkcije, poziv inštruktorja, osebni podatki, računi
-in varnost; popravki kalkulatorja in preverjanja sledijo B1b (lastništvo ene niti ostane), nova funkcija kalkulatorja
-ostane na kartici.
+**Kje je meja** (beseda j in razlaga koordinatorja nista isto):
+
+- *Beseda j (1. 12., spodaj pri B1a):* funkcionalnost, matematične sodbe, poziv inštruktorja, uporabniška izkušnja, cene, plačila,
+  računi, osebni podatki in varnost potrebujejo odobritev.
+- *Razlaga koordinatorja (30. 12.), ne beseda j:* novejša kartica velja tudi za **popravek napake** v kalkulatorju in preverjanju
+  (vrne že dogovorjeno pravilno sodbo). Na kartici ostanejo **nova ali drugačna pravila** sodbe (kaj šteje za pravilno), nove
+  funkcije, poziv, računi, osebni podatki in varnost, tudi kadar gre za popravek.
 
 PR z oznako NE ZDRUŽI v naslovu (med njimi #646 in #934) se ne združi brez izrecne odločitve j. Ob dvomu kartica. Ista
 kartica uvaja dnevno mejo porabe z rezervo za nujne napake; številke so v navodilih projekta, ne tu (javni repozitorij).

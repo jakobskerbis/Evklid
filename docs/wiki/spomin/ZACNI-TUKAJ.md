@@ -19,7 +19,8 @@ Evklid ([evklid.app](https://evklid.app)) je slovenski AI-inštruktor za matemat
 fakultete. Uporabniki so učenci, dijaki, študenti in starši; plačil in pilota še ni. Lastnik je **j**: ni programer, piše
 slovensko in odloča na karticah. Kodo pišejo niti Claude na dveh računih (**profil A** in **profil B**), ki se vidita **samo** prek tega
 repozitorija. Zgradba: strežnik Node 22 in ena datoteka SQLite na Renderju, vmesnik brez ogrodja ([Zgradba](../Zgradba.md)).
-Načelo matematike: **AI razloži, matematika preveri, Lean dokaže** ([Preverjanje](../../preverjanje.md)).
+Načelo matematike: **AI razloži, matematika preveri, Lean dokaže** ([Preverjanje](../../preverjanje.md),
+[skupna pravila sodb](../../preverjanje/enotna-semantika.md)).
 
 ## Začetek dela in vrnitev po kompakciji
 

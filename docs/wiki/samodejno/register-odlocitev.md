@@ -3,7 +3,7 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:00 UTC, odtis virov `dda7fb753c`.
+> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje (24)
@@ -52,10 +52,13 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000003](../odlocitve/ADR-000003.md) Kakovost pred porabo žetonov | VELJAVNO | PRAVILO DELA |  | `docs/token-rules.md` |
 | [ADR-000002](../odlocitve/ADR-000002.md) Vsaka stvar v aplikaciji je trikrat pregledana | VELJAVNO | PRAVILO DELA | [#138](https://github.com/jakobskerbis/Evklid/pull/138) | `docs/pregled.md` |
 
-## Matematika in preverjanje (13)
+## Matematika in preverjanje (16)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000153](../odlocitve/ADR-000153.md) Vadnica: ali »7/20« velja kot končni številski odgovor | ČAKA NA ODOBRITEV | NI ZAČETO |  | `docs/preverjanje/enotna-semantika.md` |
+| [ADR-000152](../odlocitve/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka | ČAKA NA ODOBRITEV | NI ZAČETO |  | `docs/preverjanje/enotna-semantika.md` |
+| [ADR-000151](../odlocitve/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano | ČAKA NA ODOBRITEV | NI ZAČETO |  | `docs/preverjanje/enotna-semantika.md` |
 | [ADR-000132](../odlocitve/ADR-000132.md) Decimalke so točna števila; vse veje in območje štejejo | VELJAVNO | ZDRUŽENO | [#1650](https://github.com/jakobskerbis/Evklid/pull/1650), AUDIT-283, AUDIT-303 | `test/skener/scan-najdbe-539.test.js` |
 | [ADR-000128](../odlocitve/ADR-000128.md) Vmesni rezultati se ne zaokrožujejo | VELJAVNO | ZDRUŽENO | [#1606](https://github.com/jakobskerbis/Evklid/pull/1606), AUDIT-267 |  |
 | [ADR-000127](../odlocitve/ADR-000127.md) Jedro je druga kontrola ob SymPy; ob neskladju se vzdrži | VELJAVNO | ZDRUŽENO | [#1424](https://github.com/jakobskerbis/Evklid/pull/1424), [#1617](https://github.com/jakobskerbis/Evklid/pull/1617) | `server/preverjanje/sodba-cas.js`, `docs/lean.md` |
@@ -228,7 +231,9 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 
 ## Odprte odločitve
 
-Nobena ni odprta v registru. Živi seznam, tudi kartice: `ODPRTE-ODLOCITVE.md` na živi veji.
+- [ADR-000151](../odlocitve/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
+- [ADR-000152](../odlocitve/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
+- [ADR-000153](../odlocitve/ADR-000153.md) Vadnica: ali »7/20« velja kot končni številski odgovor (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
 
 ## Zaporedja nadomestitev
 

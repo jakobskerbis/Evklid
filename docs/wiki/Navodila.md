@@ -15,7 +15,7 @@ tags: [wiki/zacetek]
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:00 UTC, odtis virov `dda7fb753c`.
+> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je
@@ -180,7 +180,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 | Zamrznjeno razen popravkov napak: mednarodni izpiti, 26 jezikov, aplikacija Expo, igre. Odpre jih samo tvoja nova odločitev, nič se ne briše | 1. 12. 2026 | [ADR-000095](odlocitve/ADR-000095.md), [B30](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu | 1. 12. 2026 | [ADR-000094](odlocitve/ADR-000094.md), [B31](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Kakovost, zanesljivost in povezanost obstoječega pred novimi funkcijami; novega vmesnika ne dodajaj, izboljšaj obstoječega | 26. 11. 2026 | [ADR-000073](odlocitve/ADR-000073.md), [B29](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md), [B32](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| 3D modele vidiš šele, ko jih dva ocenjevalca ocenita vsaj z 9,5 od 10; odprte licence, najprej popravki, nato prikaz | 10. 11. 2026 | [ADR-000033](odlocitve/ADR-000033.md) |
+| 3D modele vidiš šele, ko jih dva ocenjevalca ocenita vsaj z 9,5 od 10; odprte licence, najprej popravki, nato prikaz *Razlaga koordinatorja (ne beseda j):* od 22. 12. 2026 j na karticah potrjuje tudi vmesne kroge pod 9,5 (#1625 z oceno 8,7, #1637 z 8,6), zato mu niti pokažejo tudi te; 9,5 ostaja cilj | 10. 11. 2026 | [ADR-000033](odlocitve/ADR-000033.md) |
 
 ## Razvojna orodja
 

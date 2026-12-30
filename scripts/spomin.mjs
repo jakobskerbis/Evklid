@@ -14,6 +14,8 @@ const [ukaz, ...ostalo] = process.argv.slice(2);
 const beseda = (n) => ({ type: "string", multiple: n });
 const izpisi = (...v) => console.log(v.join("\n"));
 class Napaka extends Error {}
+// `| head` zapre izhod: ukaz mora vseeno do konca (zapis, lokalna datoteka, pregledi).
+process.stdout.on("error", (e) => { if (e.code !== "EPIPE") throw e; });
 
 const POMOC = `Projektni spomin Evklida
 

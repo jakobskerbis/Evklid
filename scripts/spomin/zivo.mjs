@@ -1,6 +1,6 @@
 // Pregledi na živi veji iz delovnih zapisov niti, čakajočih odločitev, registra napak in GitHuba. Ne kliče AI. Zapiše samo,
 // kadar se vsebina spremeni, zato ni praznih commitov; [skip ci] in GITHUB_TOKEN ne sprožita novih zagonov.
-import { spawnSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { datumSl, celica, ZAVEZUJE, zdajUtc } from "./format.mjs";
 import { VEJA, GLAVNA, beri, ref, git, zapisiNaVejo } from "./ziva-veja.mjs";
 import { CAKAJO, MAPA, izVeje, prekrij, napakeZapisa, napakeRegistra } from "./odlocitve.mjs";
@@ -20,8 +20,7 @@ export async function gh(pot) {
       const r = await fetch(`https://api.github.com/repos/jakobskerbis/Evklid/${pot}`, { headers: { authorization: `Bearer ${zeton}`, accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(20000) });
       return r.ok ? await r.json() : null;
     }
-    const r = spawnSync("gh", ["api", `repos/jakobskerbis/Evklid/${pot}`], { encoding: "utf8", maxBuffer: 1 << 26, timeout: 30000 });
-    return r.status === 0 ? JSON.parse(r.stdout) : null;
+    return await new Promise((ok) => execFile("gh", ["api", `repos/jakobskerbis/Evklid/${pot}`], { encoding: "utf8", maxBuffer: 1 << 26, timeout: 30000 }, (e, izpis) => { try { ok(e ? null : JSON.parse(izpis)); } catch { ok(null); } }));
   } catch { return null; }
 }
 
@@ -43,13 +42,30 @@ async function podatkiGithuba(odlocitve, niti) {
   const odprti = new Set(pri.map((p) => String(p.number)));
   const iskani = new Set([...odlocitve.filter((z) => ["PR ODPRT", "V IZVEDBI"].includes(z.meta.izvedba)).flatMap((z) => z.meta.pr || []), ...niti.flatMap((z) => [].concat(z.meta.pr || []))].map((x) => String(x).replace("#", "")).filter((x) => /^\d+$/.test(x) && !odprti.has(x)));
   const zdruzeni = new Map();
-  for (const n of [...iskani].slice(0, 60)) { const p = await gh(`pulls/${n}`); if (p) zdruzeni.set(n, p.merged_at ? `združen ${datumSl(p.merged_at)}` : p.state === "closed" ? "zaprt brez združitve" : p.state); }
+  await Promise.all([...iskani].slice(0, 40).map(async (n) => { const p = await gh(`pulls/${n}`); if (p) zdruzeni.set(n, p.merged_at ? `združen ${datumSl(p.merged_at)}` : p.state === "closed" ? "zaprt brez združitve" : p.state); }));
+  // Odprti PR iz zapisov niti: ali je v sporu ali za main in kaj pravi CI. Zapis niti to lahko zamudi.
+  const vNitih = new Set(niti.flatMap((z) => [].concat(z.meta.pr || [])).map((x) => String(x).replace("#", "")));
+  const stanjePr = new Map(await Promise.all(pri.filter((p) => vNitih.has(String(p.number))).slice(0, 25).map(async (p) => {
+    const [x, c] = await Promise.all([gh(`pulls/${p.number}`), gh(`commits/${p.head.sha}/check-runs?per_page=100`)]);
+    const runi = c?.check_runs || [];
+    const padli = runi.filter((r) => ["failure", "timed_out"].includes(r.conclusion)).length;
+    const ci = !c ? "" : !runi.length ? "CI ni tekel" : padli ? `CI rdeč (${padli})` : runi.some((r) => r.status !== "completed") ? "CI teče" : runi.some((r) => r.conclusion === "cancelled") ? "CI preklican" : "CI zelen";
+    return [String(p.number), [{ dirty: "**spor z main**", behind: "za main" }[x?.mergeable_state], ci].filter(Boolean).join(", ")];
+  })));
   let objavljeno = null;
   if (!process.env.SPOMIN_BREZ_OMREZJA) try { const r = await fetch("https://evklid.app/healthz/stanje", { signal: AbortSignal.timeout(15000) }); if (r.ok) objavljeno = String((await r.json()).razlicica || "").slice(0, 12) || null; } catch { /* iz sej ni dosegljivo */ }
-  return { pri, zdruzeni, objavljeno };
+  let neobjavljeno = null;
+  if (objavljeno) { const c = await gh(`compare/${objavljeno}...${GLAVNA}`); if (c?.commits) neobjavljeno = c.commits.map((x) => x.commit.message.split("\n")[0]); }
+  return { pri, zdruzeni, objavljeno, neobjavljeno, stanjePr };
 }
 
-export function strani({ niti, main, cakajo, register, github, mainCommit, prejsnje = {}, zdaj = Date.now() }) {
+// Niti iz docs/koordinacija.md §2 (»| profil | nit | … |«), da se vidi, katera nima delovnega zapisa.
+export function nitiIzKoordinacije(besedilo) {
+  const r = (besedilo || "").split(/^## /m).find((x) => /^2\. /.test(x)) || "";
+  return r.split("\n").filter((v) => /^\| [AB] \|/.test(v)).map((v) => { const [, profil, nit] = v.split("|").map((s) => s.trim()); return { profil, nit }; });
+}
+
+export function strani({ koordinacija = "", niti, main, cakajo, register, github, mainCommit, prejsnje = {}, zdaj = Date.now() }) {
   const vse = prekrij(main, cakajo);
   const naMain = new Set(main.map((z) => z.id));
   const adr = (id) => (naMain.has(id) ? `[${id}](${GH}/blob/main/${MAPA}/${id}.md)` : `[${id}](cakajo/${id}.md)`);
@@ -69,6 +85,7 @@ export function strani({ niti, main, cakajo, register, github, mainCommit, prejs
     `- **Niti z zapisom:** ${dejavne.length}, od tega zastarelih (dejavna, zapis starejši od ${ZASTARI_UR} ur): ${stare.length} (manjše je boljše, cilj 0).`,
     `- **Čaka j:** ${caka.length + predlogi.length}. **Blokade:** ${blokade.length}. **Odprte napake P0/P1:** ${p01 ? `${p01.filter((x) => x.p === "P0").length} / ${p01.filter((x) => x.p === "P1").length} (manjše je boljše, cilj 0)` : "registra ni bilo mogoče prebrati"}.`,
     `- **Objava:** ${objava}. **Odprtih PR:** ${github.pri ? github.pri.length : "ni bilo mogoče prebrati"}.`, "",
+    ...(github.neobjavljeno?.length ? ["## Združeno, a še ne objavljeno", "", ...github.neobjavljeno.slice(-40).reverse().map((n) => `- ${kratko(n, 160)}`), ""] : []),
     "## Niti", "", "| Nit | Stanje | Zdaj | Naslednji korak | Zapis |", "|---|---|---|---|---|",
     ...dejavne.map((z) => `| ${nit(z)} | ${z.meta.stanje}${zastarela(z, zdaj) ? " ⚠️ zastarel zapis" : ""} | ${kratko(z.razdelki.get("Zdaj"))} | ${kratko(z.razdelki.get("Naslednji korak"))} | ${String(z.meta.posodobljeno).replace("T", " ")} |`), "",
     "## Zadnje odločitve", "", ...zadnje.map((z) => `- ${datumSl(z.meta.velja_od)} ${adr(z.id)} ${z.meta.naslov}`), "",
@@ -77,7 +94,7 @@ export function strani({ niti, main, cakajo, register, github, mainCommit, prejs
   S["AKTIVNE-NALOGE.md"] = [...glava("Aktivne naloge", "Vsaka naloga ima lastnika, stanje in naslednji korak."), ...dejavne.flatMap((z) => [
     `## ${z.meta.nit}`, "", `- **Stanje:** ${z.meta.stanje}; **profil:** ${z.meta.profil || "NEPREVERJENO"}; **področje:** ${z.meta.podrocje || "NEPREVERJENO"}; ${nit(z)}`,
     `- **Naročilo:** ${kratko(z.razdelki.get("Naročilo"), 260) || "NEPREVERJENO"}`, `- **Naslednji korak:** ${kratko(z.razdelki.get("Naslednji korak"), 400) || "**manjka**"}`,
-    `- **Veja:** \`${z.meta.veja || "?"}\` na \`${z.meta.commit || "?"}\`${[].concat(z.meta.pr || []).length ? `; **PR:** ${[].concat(z.meta.pr).map((n) => { const s = String(n).replace("#", ""); const st = github.zdruzeni.get(s) || (github.pri?.some((p) => String(p.number) === s) ? "odprt" : ""); return `[#${s}](${GH}/pull/${s})${st ? ` (${st})` : ""}`; }).join(", ")}` : ""}`,
+    `- **Veja:** \`${z.meta.veja || "?"}\` na \`${z.meta.commit || "?"}\`${[].concat(z.meta.pr || []).length ? `; **PR:** ${[].concat(z.meta.pr).map((n) => { const s = String(n).replace("#", ""); const st = github.zdruzeni.get(s) || (github.pri?.some((p) => String(p.number) === s) ? ["odprt", github.stanjePr?.get(s)].filter(Boolean).join(", ") : ""); return `[#${s}](${GH}/pull/${s})${st ? ` (${st})` : ""}`; }).join(", ")}` : ""}`,
     ...(z.razdelki.get("Neizvedeno in znane napake") ? [`- **Neizvedeno in znane napake:** ${kratko(z.razdelki.get("Neizvedeno in znane napake"), 400)}`] : []), "",
   ]),
     "## Odprti PR", "", "Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.", "",
@@ -89,6 +106,8 @@ export function strani({ niti, main, cakajo, register, github, mainCommit, prejs
   const op = [];
   for (const z of stare) op.push(`${nit(z)}: zapis je star več kot ${ZASTARI_UR} ur (${String(z.meta.posodobljeno).replace("T", " ")})`);
   for (const z of dejavne) { if (!z.razdelki.get("Naslednji korak")) op.push(`${nit(z)}: ni naslednjega koraka`); if (z.meta.rok && z.meta.rok < new Date(zdaj).toISOString().slice(0, 10)) op.push(`${nit(z)}: rok ${z.meta.rok} je potekel`); }
+  for (const { profil, nit: ime } of nitiIzKoordinacije(koordinacija)) if (!niti.some((z) => z.meta.nit === ime)) op.push(`${ime} (profil ${profil}, docs/koordinacija.md §2): ni delovnega zapisa`);
+  for (const [n, st] of github.stanjePr || []) if (/spor|rdeč|ni tekel/.test(st)) op.push(`PR [#${n}](${GH}/pull/${n}): ${st}`);
   for (const z of vse) {
     for (const n of z.meta.pr || []) { const st = github.zdruzeni.get(String(n).replace("#", "")); if (st && ["PR ODPRT", "V IZVEDBI"].includes(z.meta.izvedba)) op.push(`${adr(z.id)}: PR #${String(n).replace("#", "")} je ${st}, izvedba pa »${z.meta.izvedba}«`); }
     if (z.meta.stanje === "ODOBRENO" && z.meta.izvedba === "NI ZAČETO" && zdaj - Date.parse(z.meta.velja_od) > 14 * 864e5) op.push(`${adr(z.id)}: odobreno pred več kot 14 dnevi, izvedba ni začeta`);
@@ -119,7 +138,7 @@ export async function osvezi(koren) {
     for (const z of koncani) spremembe.set(z.pot, null);
     cakajo = cakajo.filter((z) => !koncani.includes(z));
     const prejsnje = Object.fromEntries(["TRENUTNO-STANJE", "AKTIVNE-NALOGE", "BLOKADE", "ODPRTE-ODLOCITVE", "OPOZORILA"].map((i) => [`${SPOMIN}/${i}.md`, beri(koren, konica, `${SPOMIN}/${i}.md`)]));
-    const s = strani({ niti: vseNiti(koren, konica), main, cakajo, register: beri(koren, konica, "docs/revizija/register.md"), github, mainCommit: git(koren, ["rev-parse", "--short=10", ref(GLAVNA)]).trim(), prejsnje });
+    const s = strani({ koordinacija: beri(koren, ref(GLAVNA), "docs/koordinacija.md"), niti: vseNiti(koren, konica), main, cakajo, register: beri(koren, konica, "docs/revizija/register.md"), github, mainCommit: git(koren, ["rev-parse", "--short=10", ref(GLAVNA)]).trim(), prejsnje });
     for (const [p, b] of Object.entries(s)) if (b !== prejsnje[p]) spremembe.set(p, b);
     return { spremembe, rezultat: { strani: [...spremembe.keys()] } };
   }, () => "Spomin: osveženi pregledi");

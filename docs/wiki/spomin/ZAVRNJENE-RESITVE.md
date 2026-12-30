@@ -13,7 +13,7 @@ tags: [wiki/spomin]
 > - Ponovno odpiranje je dovoljeno, če se je spremenil razlog; to v predlogu povej.
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:00 UTC, odtis virov `dda7fb753c`.
+> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje

@@ -2,7 +2,7 @@
 
 Brief j, 17. 12. 2026 (pravilnost matematike), točka 5: ena skupna, strojno berljiva specifikacija matematičnega
 vedenja in diferencialni preizkus vseh izvedb, ki matematiko računajo ali sodijo. Specifikacija je ta dokument;
-strojni del je nabor `test/fixtures/semantika/primeri.json` (131 primerov, SEM-001 … SEM-131). Diferencialni
+strojni del je nabor `test/fixtures/semantika/primeri.json` (132 primerov, SEM-001 … SEM-132). Diferencialni
 preizkus: `node scripts/preverjanje/semantika-diff.mjs [--json p.json] [--md p.md] [--brez-sympy] [--samo SEM-001,…]`
 (okoli 5 s s SymPy). Test: `node --test test/preverjanje/semantika.test.js`.
 

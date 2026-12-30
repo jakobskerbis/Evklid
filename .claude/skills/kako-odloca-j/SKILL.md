@@ -11,7 +11,7 @@ Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Šte
 ## a) Kako uporabljati
 
 **Kontrolni seznam pred kartico ali odločitvijo, po vrsti:**
-- K1 Ali stvar že odloča stalno pravilo (§b; novejše na #539, v CLAUDE.md ali `docs/`)? Ravnaj po njem in ga na kartici imenuj.
+- K1 Ali stvar že odloča stalno pravilo (§b; novejše v `docs/wiki/Navodila.md`)? Ravnaj po njem in ga na kartici imenuj.
 - K2 Ali jo mora potrditi j (§a.1)? Potem kartica. Napoved, odločitev, ki jo prenese druga nit, ali kratek »ja« tega ne nadomestijo (c2, c8, c11).
 - K3 Priporočilo po §a.3. Preden kartico pošlješ, si zapiši napoved, katero možnost bo j izbral (§e).
 - K4 Oblika po §d (1–7).
@@ -40,8 +40,8 @@ Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Šte
    j jo je namesto priporočene izbral v 6 od 55 odgovorov (D142, D180, D186, D194 ×2, D198), ponujeno temeljitejšo
    pa je vsaj dvakrat zavrnil in izbral priporočeno (D123: cel nabor 8–12 $, v mejah B14; D146: najprej navedki SS-1).
    Pogoja, ki primere loči, dokazi ne dajo; temeljitejše zato ne priporočaj samo zato, ker je v mejah B14.
-4. Če j odloči drugače od napovedi, posodobi skill (§e). CLAUDE.md, `docs/` in objave »Novo stalno pravilo j« na #539
-   imajo prednost, kadar so novejši (B1a je prišlo na #539 po prvi različici tega skilla).
+4. Če j odloči drugače od napovedi, posodobi skill (§e). Register odločitev (`docs/wiki/Navodila.md`, ADR) ima prednost
+   pred tem skillom, kadar je novejši. #539 je samo dnevnik: pravilo, najdeno tam, najprej vpiši v register.
 
 ## b) Stalna pravila j
 

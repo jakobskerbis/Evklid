@@ -65,9 +65,9 @@ Each tool call resends the thread's whole context (200–400k tokens in threads 
 - At most one short reply per batch (≤ 60 words), none for routine steps. Write memory only when something new is decided, and update the existing file instead of adding a new one.
 
 **Handing over to a new thread** (j, 2026-11-03), when the thread still has work and its context is over about 200k tokens (`get_session` → `external_metadata.context_usage.used_tokens`; check when starting a new task):
-1. The old thread writes `/mnt/project-files/predaja/<thread-title-in-kebab-case>.md` (at most 6 KB): the goal; j's decisions with dates and message ids; open work and the next step; cards still waiting for j; PRs and branches; artifacts and links; its scheduled wakes (id, time, what each does); pitfalls; the memory files it maintains.
+1. The old thread saves its work record with `node scripts/spomin.mjs zapisi "<thread>" …` (public repo: nothing private); only what cannot be public goes to `/mnt/project-files/predaja/<thread-title-in-kebab-case>.md`. Together they hold: the goal; j's decisions with dates and message ids; open work and the next step; cards still waiting for j; PRs and branches; artifacts and links; its scheduled wakes (id, time, what each does); pitfalls; the memory files it maintains.
 2. It finishes a PR that a scheduled wake already started, disables its scheduled wakes (`update_trigger` with `enabled: false`), sends the file path to the coordinator and stops.
-3. The coordinator opens a thread with the same goal and title and gives it the path. The new thread reads the handover and memory, not the old thread's history, recreates the scheduled wakes and re-posts open cards.
+3. The coordinator opens a thread with the same goal and title and gives it the path. The new thread runs `node scripts/spomin.mjs zacni "<thread>"`, reads the handover and memory, not the old thread's history, recreates the scheduled wakes and re-posts open cards.
 
 ## 5. Model and effort
 
