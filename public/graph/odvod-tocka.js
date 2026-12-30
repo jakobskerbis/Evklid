@@ -49,12 +49,18 @@ function preveri(f, x, d, rok, stevilski) {
   if (!fin(f0)) return NaN;
   const m = Math.max(1, Math.abs(x));
   const k0 = fin(d) ? d : 0;
+  let sumF = 0; // izmerjen šum f (ostanek pri koraku 10⁻¹²): zaokrožitev vmesnih računov (ln(x² + 1) pri 0,01: 1 + x²)
   const ocena = (s, k) => {
     const h = 1e-2 * m * 10 ** (-k / 2);
     const [a, b] = [val(x + s * h), val(x + 2 * s * h)];
     // šum: zaokrožitev vrednosti f in koraka (x + h ni točno x + h: relativno EPS·|x|/h, sin(20x) pri −126,77)
     const sum =
-      (8 * EPS * Math.max(Math.abs(f0), Math.abs(a), Math.abs(b))) / h +
+      (8 *
+        Math.max(
+          EPS * Math.max(Math.abs(f0), Math.abs(a), Math.abs(b)),
+          sumF,
+        )) /
+        h +
       (4 * EPS * Math.abs(x) * Math.abs((-3 * f0 + 4 * a - b) / (2 * h))) / h;
     return fin(a) && fin(b)
       ? { D: (s * (-3 * f0 + 4 * a - b)) / (2 * h), sum }
@@ -98,13 +104,17 @@ function preveri(f, x, d, rok, stevilski) {
       1e-9 * Math.abs(val(x + s * 1e-2 * m) - f0),
       1e-300,
     );
+    let ostanek = Infinity;
     for (const k of stevilski ? [k0, 0] : [k0]) {
       const j = [1e-4, 1e-8, 1e-12].map((h) =>
         Math.abs(val(x + s * h * m) - f0 - s * h * m * k),
       );
       if (j.every(fin) && j[2] > sum && j[1] > 0.5 * j[0] && j[2] > 0.5 * j[1])
         return NaN;
+      // ostanek, ki se z manjšim korakom ne zmanjša, je šum; pri konici (√|x|) pada s korakom
+      if (j[2] >= 0.1 * j[1]) ostanek = Math.min(ostanek, j[2]);
     }
+    if (fin(ostanek)) sumF = Math.max(sumF, ostanek);
   }
   // enostranska odvoda drugega reda pri vedno manjšem h; meja napake ocene je večja razlika do sosednjih ocen
   // (korak ×√10 in ÷√10, ena sama lahko slučajno sovpade) in šum zaokrožitve

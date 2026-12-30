@@ -82,6 +82,18 @@ test("AUDIT-323: gladke funkcije ohranijo odvod v točki", () => {
     ["y = sin(5x)", -131.16, 5 * Math.cos(5 * -131.16)],
     ["y = mod(x,3)", 1, 1],
     ["y = ln(x-5)", 5 + 2e-8, 1 / (5 + 2e-8 - 5)],
+    // pregled 6 (#1680): šum vmesnega računa (1 + x², cos x) ni vogal
+    [
+      "y = ln(x^2+1)",
+      0.0100968432965045,
+      (2 * 0.0100968432965045) / (0.0100968432965045 ** 2 + 1),
+    ],
+    ["y = 1-cos(x)", 0.0014659211322750705, Math.sin(0.0014659211322750705)],
+    [
+      "y = ln(cos(x))",
+      -0.0059726910896355356,
+      -Math.tan(-0.0059726910896355356),
+    ],
   ]) {
     const d = vrstica(f);
     assert.ok(
