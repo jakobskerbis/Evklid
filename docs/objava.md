@@ -61,6 +61,9 @@ PDF razreda, poglavja in celega predmeta se ne izdela več na telefonu. Ob vsaki
   `server/pilot/meritev-po-objavi.js`). Največ 1 $ na zagon, 15 $ na teden (ISO, UTC; šteje le samodejne meritve v GitHubu, ročne meritve na Renderju ali
   računalniku ne), en zagon na commit; brez sprememb ni zagona. Enkrat na teden tek brez sprememb ohrani stanje
   (0 $), da GitHub predpomnilnika ne izbriše.
+  Uspešen zagon ni nujno meritev: »ni izmerjeno« pomeni, da ni bil ocenjen noben odgovor (npr. na računu AI ni dobroimetja).
+  Take lekcije ostanejo v povzetku na seznamu »Čaka na meritev« (AUDIT-382). Same se ne izmerijo; Actions > Meritev po
+  objavi > Run workflow z izbiro »cakajoce« izmeri do 4 naenkrat v istih mejah stroška (vsak tak zagon odobri j).
   Potrebuje skrivnost `ANTHROPIC_API_KEY` v GitHubu (Settings > Secrets and variables > Actions). Izid: Actions > Meritev po
   objavi > zagon (povzetek in artefakt z dnevnikom). Spremenljivko `EVKLID_MERITEV_PO_OBJAVI` v Render → Environment lahko izbrišeš;
   strežnik je ne bere več. `/api/admin/meritev-po-objavi` kaže le še staro zgodovino s strežnika.

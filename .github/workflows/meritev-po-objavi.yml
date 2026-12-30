@@ -23,6 +23,11 @@ on:
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
+    inputs:
+      cakajoce:
+        description: "Izmeri lekcije, ki čakajo na meritev (do 4, največ 1 $)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 # Zagoni drug za drugim (skupno stanje in tedenska knjiga); čakajoči novejši zamenja starejšega čakajočega,
@@ -61,6 +66,7 @@ jobs:
       - name: Meritev
         env:
           EVKLID_MERITEV_PO_OBJAVI: "1"
+          EVKLID_MERITEV_CAKAJOCE: ${{ inputs.cakajoce && '1' || '0' }}
           EVKLID_DB: ${{ github.workspace }}/.meritev/evklid.db
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node --disable-warning=ExperimentalWarning scripts/meritve/meritev-po-objavi.mjs
