@@ -1,5 +1,5 @@
-// Točen zapis ničel kvadratne funkcije za simulaciji kvadratne enačbe in neenačbe (AUDIT-365: −2/3 ni −0,67, √2 ni 1,41).
-// Koeficienti so večkratniki 1/4 (koraki drsnikov), zato računamo s celimi števili. Dogovor o zapisu je kot v
+// Točen zapis ničel kvadratne funkcije za simulacije kvadratne funkcije, enačbe in neenačbe (AUDIT-365: −2/3 ni −0,67, √2 ni 1,41).
+// Koeficienti so večkratniki 1/16 (koraki drsnikov, pri temenski obliki a·p²), zato računamo s celimi števili. Dogovor o zapisu je kot v
 // mat-algebra.js: ulomek, razen če ima decimalni zapis največ dve mesti; koren natančno, z dodanim približkom »≈«.
 import { fmt, tfmt, gcd } from "./kit.js";
 
@@ -16,7 +16,7 @@ export function ulomek(p, q) {
   return { tex: `${p < 0 ? "-" : ""}\\frac{${n}}{${q}}`, txt: `${p < 0 ? "−" : ""}${n}/${q}`, v };
 }
 // Količnik dveh koeficientov (−b/a, c/a, −b/(2a)).
-export const kolicnik = (u, v) => ulomek(Math.round(4 * u), Math.round(4 * v));
+export const kolicnik = (u, v) => ulomek(Math.round(16 * u), Math.round(16 * v));
 
 // (p + z·s√r)/q, z = ±1, r > 1 brez kvadratnih deliteljev
 function koren(p, z, s, r, q) {
@@ -35,7 +35,7 @@ function koren(p, z, s, r, q) {
 
 // Ničle ax² + bx + c (a ≠ 0) po velikosti: [], [dvojna] ali [manjša, večja].
 export function nicleKvadratne(a, b, c) {
-  let [A, B, C] = [a, b, c].map((x) => Math.round(4 * x));
+  let [A, B, C] = [a, b, c].map((x) => Math.round(16 * x));
   const g = gcd(gcd(Math.abs(A), Math.abs(B)), Math.abs(C)) * (A < 0 ? -1 : 1);
   [A, B, C] = [A / g, B / g, C / g];
   const D = B * B - 4 * A * C;

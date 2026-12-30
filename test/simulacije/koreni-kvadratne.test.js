@@ -33,6 +33,13 @@ test("AUDIT-365: ničle so točne za vse nastavitve drsnikov", () => {
     });
     assert.ok(blizu(vrednost(kolicnik(-b, a).txt), -b / a) && blizu(vrednost(kolicnik(c, a).txt), c / a), ime);
   }
+  // Temenska oblika a(x − p)² + q
+  for (let a = -3; a <= 3; a += 0.25) for (let q0 = -5; q0 <= 5; q0 += 0.5) for (let p = -4; p <= 4; p += 0.5) {
+    if (!a) continue;
+    const w = -q0 / a, z = nicleKvadratne(a, -2 * a * p, a * p * p + q0);
+    assert.equal(z.length, w < 0 ? 0 : w === 0 ? 1 : 2);
+    z.forEach((x, i) => assert.ok(blizu(vrednost(x.txt.split(" ≈ ")[0]), p + (i || w === 0 ? 1 : -1) * Math.sqrt(w)), `${a}, ${p}, ${q0}: ${x.txt}`));
+  }
   assert.ok(n > 10000);
   const t = (...k) => nicleKvadratne(...k).map((x) => x.txt);
   assert.deepEqual(t(3, -1, -2), ["−2/3", "1"]);
@@ -73,6 +80,12 @@ const sim = (preset, fn) => test(`AUDIT-365: ${preset} v brskalniku`, { timeout:
   await fn(daj, p);
   assert.deepEqual(errs, []);
   await p.close();
+});
+
+sim("kvadratna", async (daj) => {
+  assert.match(await daj({ a: 1, p: 0, q: -2 }), /Ničli: −√2 ≈ −1,41 in √2 ≈ 1,41\./);
+  assert.match(await daj({ a: 3, p: 0, q: -3 }), /Ničli: −1 in 1\./);
+  assert.match(await daj({ a: 0.25, p: 0.5, q: 0 }), /osjo y: \(0; 0,0625\)/);
 });
 
 sim("kvadratna-enacba", async (daj, p) => {

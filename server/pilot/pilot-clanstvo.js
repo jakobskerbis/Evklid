@@ -147,7 +147,10 @@ export function pokritostOkna(db, studentIds, env = process.env) {
   // Prejšnjega članstva po izstopu in ponovnem vpisu baza ne hrani, zato ga ne domnevamo.
   const licDay = new Map();
   const ranks = new Map();
+  // Vrne [{ plan, od, do }]: šola z manjšim id ima prednost (kot schoolAccess), a šele od svoje pridružitve; do tedaj velja naslednja.
   const solskiPaket = (sid, d) => {
+    const out = [];
+    let konec = d + DAY;
     const today = new Date(d).toISOString().slice(0, 10);
     for (const sch of schoolsOf.get(sid) || []) {
       const key = `${sch}|${today}`;
@@ -158,10 +161,12 @@ export function pokritostOkna(db, studentIds, env = process.env) {
       const rank = ranks.get(sch).get(sid);
       if (rank === undefined || !(rank < lic.seats)) continue;
       const od = Math.max(d, vRazreduOd.get(`${sid}|${sch}`) ?? NaN);
-      if (!(od < d + DAY)) continue; // tedaj še ni bil v razredu te šole
-      return { plan: lic.plan, od };
+      if (!(od < konec)) continue; // tedaj še ni bil v razredu te šole
+      out.push({ plan: lic.plan, od, do: konec });
+      konec = od;
+      if (od <= d) break;
     }
-    return null;
+    return out;
   };
   const allOn = env.EVKLID_PILOT_VSI === "1" && env.NODE_ENV !== "production";
   return (sid, finished, opens, closes) => {
@@ -185,11 +190,9 @@ export function pokritostOkna(db, studentIds, env = process.env) {
     if (inSchool.has(sid)) {
       // Licence veljajo po dnevih (UTC, activeLicence); po dnevih tudi menjava tipa licence in mesta (schoolAccess).
       for (let d = Math.floor(f / DAY) * DAY; d < closes.getTime(); d += DAY) {
-        let sola = null;
         try {
-          sola = solskiPaket(sid, d);
+          for (const x of solskiPaket(sid, d)) if (x.plan === "pilot") iv.push([x.od, x.do]);
         } catch {}
-        if (sola?.plan === "pilot") iv.push([sola.od, d + DAY]);
       }
     }
     if (!iv.length) return { unknown: true };

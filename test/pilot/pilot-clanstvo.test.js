@@ -176,6 +176,13 @@ test("AUDIT-249: šolski dostop šteje šele od pridružitve razredu; poznejši 
     join(dva, school(JAN), "2026-12-10 00:00:00");
     pre(dva);
     assert.deepEqual(one("2027-02-10T09:00:00Z"), DROP, "šola z zgodnejšo pridružitvijo pokrije okno");
+    reset();
+    // Sredi okna se sredi dneva pridruži še drugi pilotni šoli z manjšim id: članstvo ostane neprekinjeno.
+    const a = school(JAN), obe = pupil([], null, "2026-12-01 00:00:00");
+    join(obe, school(JAN), "2026-12-01 00:00:00");
+    join(obe, a, "2027-01-22 12:00:00");
+    pre(obe);
+    assert.deepEqual(one("2027-02-10T09:00:00Z"), DROP, "druga šola tisti dan ne naredi vrzeli");
   });
 });
 

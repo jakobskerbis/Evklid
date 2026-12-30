@@ -103,7 +103,7 @@ const PRESETS = {
       const b = -2 * P.a * P.p, c = P.a * P.p * P.p + P.q;
       const D = b * b - 4 * P.a * c;
       return `<p>Teme <b>T${pt(fmt(P.p), fmt(P.q))}</b>, simetrijska os x = ${fmt(P.p)}. ${P.a > 0 ? "a > 0: parabola je odprta navzgor, teme je najnižja točka." : P.a < 0 ? "a < 0: parabola je odprta navzdol, teme je najvišja točka." : "a = 0: to ni več kvadratna funkcija."} ${Math.abs(P.a) > 1 ? "|a| > 1: ožja od y = x²." : Math.abs(P.a) < 1 && P.a ? "|a| < 1: širša od y = x²." : ""}</p>
-        <p>${P.a ? `Splošna oblika: ${tex(`f(x) = ${term(P.a, "x^2", true)}${term(b, "x")}${term(c)}`)}. ` : ""}Presečišče z osjo y: ${pt("0", fmt(c))}. ${P.a ? (D > 0 ? `Ničli: ${fmt(P.p - Math.sqrt(-P.q / P.a))} in ${fmt(P.p + Math.sqrt(-P.q / P.a))}.` : D === 0 ? `Ena dvojna ničla: ${fmt(P.p)}.` : "Ničel ni: parabola ne seka osi x.") : ""}</p>
+        <p>${P.a ? `Splošna oblika: ${tex(`f(x) = ${term(P.a, "x^2", true)}${term(b, "x")}${c ? ` ${sgn(c)} ${T(Math.abs(c), 4)}` : ""}`)}. ` : ""}Presečišče z osjo y: ${pt("0", fmt(c, 4))}. ${P.a ? (D > 0 ? `Ničli: ${nicleKvadratne(P.a, b, c).map((x) => x.txt).join(" in ")}.` : D === 0 ? `Ena dvojna ničla: ${fmt(P.p)}.` : "Ničel ni: parabola ne seka osi x.") : ""}</p>
         <p class="muted">Zaloga vrednosti: ${P.a > 0 ? `[${fmt(P.q)}, ∞)` : P.a < 0 ? `(−∞, ${fmt(P.q)}]` : "{" + fmt(P.q) + "}"}. Parameter p premakne graf vodoravno, q navpično.</p>`;
     },
     tryText: "Kaj naredi parameter p? Zakaj se pri p = 2 graf premakne v desno, čeprav v oklepaju piše x − 2?",
