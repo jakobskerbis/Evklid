@@ -8,7 +8,7 @@ commit: e2c21d8c29fc
 pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-30T11:32Z
-prebral: 2026-12-30T11:31Z
+prebral: 2026-12-30T20:05Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
