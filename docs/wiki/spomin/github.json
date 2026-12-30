@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1716,
-   "title": "Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-nlvj2s-a378"
-   }
-  },
-  {
    "number": 1714,
    "title": "Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j)",
    "draft": false,
@@ -245,6 +237,7 @@
   "AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (#1713)",
   "Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo (#1677)",
   "Laboratorij: fotografski prikaz za pet poskusov (galvanski člen, slina, energija, hitrost, elektroliza) (#1669)",
-  "AUDIT-380, 375, 377, 379: vaje ob odjavi, teme v igrah, formule med pisanjem, skica Spin (#1715)"
+  "AUDIT-380, 375, 377, 379: vaje ob odjavi, teme v igrah, formule med pisanjem, skica Spin (#1715)",
+  "Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) (#1716)"
  ]
 }

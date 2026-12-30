@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a6a8306dad`. Vsebina nazadnje spremenjena: 2026-12-30 11:16 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `8e3db9e5df`. Vsebina nazadnje spremenjena: 2026-12-30 11:32 UTC.
+
+## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
+- **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
+- **Naslednji korak:** AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
+- **Veja:** `claude/project-thread-nlvj2s-a378` na `e2c21d8c29fc`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče)
+- **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -25,14 +33,6 @@
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 - **Naslednji korak:** Po j-jevem »Združi«: uskladi z main, zelen CI, združi, po nočni objavi preveri evklid.app
 - **Veja:** `claude/project-thread-fkdbjx` na `697762816fa7`
-
-## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
-- **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
-- **Naslednji korak:** AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
-- **Veja:** `claude/project-thread-nlvj2s-a323c` na `e17cef484b9e`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče)
-- **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
 ## Izboljšaj UI/UX po celem Evklidu
 
@@ -106,7 +106,6 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1716](https://github.com/jakobskerbis/Evklid/pull/1716) Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) · veja `claude/project-thread-nlvj2s-a378`
 - [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j) · veja `claude/project-thread-fkdbjx`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
