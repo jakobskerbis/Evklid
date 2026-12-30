@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 20:06 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 20:08 UTC.
+
+## Prevedi cel Evklid v angleščino
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
+- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
+- **Naslednji korak:** orodje za izločanje besedil, nato vzporedni prevod po sklopih
+- **Veja:** `claude/project-thread-kz8mvz` na `d84413e1adac`
 
 ## Prenovi vizualne elemente Evklida
 
