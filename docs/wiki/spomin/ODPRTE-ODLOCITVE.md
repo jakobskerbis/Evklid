@@ -13,3 +13,4 @@
 
 - [ADR-000151](cakajo/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
 - [ADR-000152](cakajo/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
+- [ADR-000153](cakajo/ADR-000153.md) Vadnica: ali »7/20« velja kot končni številski odgovor (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
