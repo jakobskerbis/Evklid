@@ -111,7 +111,7 @@ def pena_v_bucki(rk, zmin, zmax, seme=5, globina=2.2):
 
 
 def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
-    """Pena čez rob: gladka, mokra plast, ki se počasi spušča po steklu in razleze po skledi (ne grudasti curki).
+    """Pena čez rob: sklenjena plast drobnih mehurčkov, ki se počasi spušča po steklu in razleze po skledi (ne grudasti curki).
     plasc(a) → debelina [mm] na ustju pri kotu a; jeziki: poti [(x, y, z, širina, debelina)]; luže [(x, y, z, rx, ry, višina)]; mm.
     Telo je strjena in zglajena unija krogel, njegovo površje pokrivajo posamezni tanki mehurčki (mehurcki_na)."""
     rnd = random.Random(seme); telesa = []; N = mathutils.noise.noise
