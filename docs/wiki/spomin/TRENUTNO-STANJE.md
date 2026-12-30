@@ -1,11 +1,11 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:46 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:47 UTC.
 
 - **Niti z zapisom:** 11, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 6. **Blokade:** 4. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 31.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 32.
 
 ## Združeno, a še ne objavljeno
 
@@ -19,7 +19,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | Ponovni pregled popravkov in drugi krog preizkusa izgube pogovorov tečeta vzporedno | Popravi najdbe obeh, vpiši izid v docs/meritve/projektni-spomin-2026-12-30.md, uskladi z main, poln CI, en PR s kartico za j (nov tok s contents: write) | 2026-12-30 05:35Z |
+| [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1705 odprt, teče CI in zadnji potrditveni pregled | Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po zapori: #1703, #1702, #1696, #1701); po združitvi objavi spletni wiki, uredi živo ploščo, končno … | 2026-12-30 05:47Z |
 | [Naredi wiki za razvoj Evklida](niti/naredi-wiki-za-razvoj-evklida.md) | PREMOR | Do združitve PR projektnega spomina ne spreminja docs/wiki in scripts/wiki* | Ponedeljkov pregled izboljšav; po združitvi prevzame objavo spletnega wikija ob spremembah | 2026-12-30 05:20Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | Odprtega dela ni; s spremembo skenerja v evklid-racun.js (#1695) se strinja | Po združitvi #1695 preveri Zvezek; sicer čaka novo naročilo j | 2026-12-30 05:20Z |
 | [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md) | PREMOR | Pet odprtih PR (#1422, #1423, #1426, #1427, #1471) miruje; ali so še združljivi z main: NEPREVERJENO | Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti | 2026-12-30 05:09Z |

@@ -1,7 +1,7 @@
 # Opozorila
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:46 UTC.
+> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:47 UTC.
 
 - UI in UX izboljšave (profil B, docs/koordinacija.md §2): ni delovnega zapisa
 - Prevzemi delo profila B (koordinator A) (profil A, docs/koordinacija.md §2): ni delovnega zapisa
@@ -18,8 +18,7 @@
 - PR [#1683](https://github.com/jakobskerbis/Evklid/pull/1683): **spor z main**, CI zelen
 - PR [#1669](https://github.com/jakobskerbis/Evklid/pull/1669): **spor z main**, CI zelen
 - PR [#1423](https://github.com/jakobskerbis/Evklid/pull/1423): **spor z main**, CI rdeč (2)
-- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): CI rdeč (1)
-- [ADR-000154](cakajo/ADR-000154.md): PR #1700 je združen 30. 12. 2026, izvedba pa »V IZVEDBI«
+- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): **spor z main**, CI rdeč (1)
 - register: ADR-000154: povezane kaže na neobstoječ ADR-000140 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000140)
 - register: ADR-000155: izjema_od kaže na neobstoječ ADR-000140 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000140)
 - register: ADR-000155: izjema_od kaže na neobstoječ ADR-000083 (če čaka na živi veji: node scripts/spomin.mjs prevzemi ADR-000083)
