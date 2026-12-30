@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="v-crte" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="crta" d="M0 0V6"></path></pattern></defs></svg>
+
+<template id="brum">
+<section class="skica" aria-label="Skica: Kdaj okno odstrani brum">
+<div class="glava"><b class="ime">Kdaj okno odstrani brum</b><p>Brum omrežja ima 50 Hz, torej periodo 20 ms. <b>Napovej:</b> pri katerih dolžinah okna izgine in kaj ostane med njimi? <span class="navod">Povleci rob okna ali premakni drsnik.</span></p></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Signal v času:</b> brum in njegovo povprečje</p><svg class="il vleci" viewBox="0 0 400 240" role="img"></svg></div>
+<div><p class="graf"><b>Frekvenčni odziv okna:</b> faktor pri vsaki frekvenci</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+</div>
+<div class="upr"><label>Dolžina okna <i>T</i> = <b data-m="T"></b><input type="range" min="2" max="70" step="0.5" value="10"></label><button type="button" data-t="20">20 ms</button><button type="button" data-t="30">30 ms</button><button type="button" data-t="40">40 ms</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Period bruma v oknu</span><b data-m="per"></b></div><div><span>Faktor pri 50 Hz</span><b data-m="f"></b></div><div><span>Ostane bruma</span><b data-m="ost"></b></div><div><span>Prva ničla odziva</span><b data-m="nic"></b></div></div>
+<p class="opazi"><b>Opazi:</b> daljše okno stisne odziv proti nizkim frekvencam. Pri 50 Hz zato mimo črtkane črte potujejo ničle in vmes loki z izmenjujočim se predznakom: v ničli brum izgine, v negativnem loku se obrne.<small>Povprečje pri času 0 je razlika oranžnih ploščin (vrhovi) in črtastih ploščin (doline), deljena z dolžino okna.</small></p>
+</section>
+</template>

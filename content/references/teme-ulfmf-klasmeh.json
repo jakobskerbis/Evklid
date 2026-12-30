@@ -1,0 +1,46 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-KLASMEH/hamiltonov-formalizem": [
+      {
+        "title": "Hamiltonian Mechanics (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/08%3A_Hamiltonian_Mechanics",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Legendrova transformacija, Hamiltonove enačbe v različnih koordinatah, uporaba in Routhova redukcija; na koncu so naloge in povzetek.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Hamiltonian Mechanics (Classical Mechanics, Tatum)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/14%3A_Hamiltonian_Mechanics",
+        "source": "LibreTexts",
+        "author": "Jeremy Tatum",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Kratek uvod v Hamiltonove enačbe z zgledi in Poissonovimi oklepaji, primeren za prvo branje.",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "title": "Canonical Transformations, Hamilton-Jacobi Equations, and Action-Angle Variables (8.09, 4. poglavje)",
+        "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_chapter_4/",
+        "source": "MIT OpenCourseWare",
+        "author": "Iain Stewart",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Nadaljevanje teme: kanonične transformacije, Poissonovi oklepaji in Hamilton-Jacobijeva enačba, tudi za Keplerjev problem.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 5: Canonical Transformations, Poisson Brackets, Conserved Quantities (8.09)",
+        "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_pset5/",
+        "source": "MIT OpenCourseWare",
+        "author": "Iain Stewart",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o kanoničnih transformacijah, Poissonovih oklepajih in ohranjenih količinah; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

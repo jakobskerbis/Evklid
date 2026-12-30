@@ -1,0 +1,46 @@
+{
+  "topicItems": {
+    "UNI-ULFKKT-NOSNPROG/graficni-prikaz-in-obdelava-podatkov": [
+      {
+        "title": "Grafi in prilagajanje premice (Uvod v meritve, od str. 45)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=45",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: kako narisati graf meritev z napakami, prebrati smerni koeficient in uporabiti logaritemsko skalo; brez programiranja.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Data visualization (Introduction to Python Programming)",
+        "url": "https://openstax.org/books/introduction-python-programming/pages/15-5-data-visualization",
+        "source": "OpenStax",
+        "author": "Udayan Das, Aubrey Lawson, Chris Mayfield, Narges Norouzi",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vrste grafov in risanje s knjižnico Matplotlib v Pythonu s kratkimi vprašanji za utrjevanje.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Understanding Experimental Data (6.0002, 9. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/mit6_0002f16_lec9/",
+        "source": "MIT OpenCourseWare",
+        "author": "Eric Grimson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice na zgledu vzmeti: branje podatkov, risanje grafa in prilagajanje premice s funkcijo polyfit v Pythonu.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Correlation and Linear Regression Analysis (Principles of Data Science)",
+        "url": "https://openstax.org/books/principles-data-science/pages/4-3-correlation-and-linear-regression-analysis",
+        "source": "OpenStax",
+        "author": "Shaun V. Ault, Soohyun Nam Liao, Larry Musolino",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Razsevni diagram, korelacija in metoda najmanjših kvadratov z rešenimi zgledi in uporabo Pythona.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}
