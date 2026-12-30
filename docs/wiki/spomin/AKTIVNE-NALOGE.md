@@ -1,7 +1,7 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:09 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:10 UTC.
 
 ## Dokončaj modularizacijo in varnost strežnika
 
@@ -41,6 +41,14 @@
 - **Naslednji korak:** Ko nit kalkulatorja sporoči, uskladi in združi #1702, preveri predpomnilnik brskalnikov na main; čez teden dni ponovi meritev
 - **Veja:** `claude/project-thread-vz5jiw` na `7d980f82b2bc`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (odprt)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
+
+## Prevzemi delo profila B
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** koordinacija med profiloma; [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md)
+- **Naročilo:** Vse, kar je prej vodil koordinator B; nova navodila j v živi del
+- **Naslednji korak:** Ob novem trajnem navodilu j ga zapiši (do združitve orodij v živi del); ob spremembi stanja P1 posodobi pilot-pripravljenost
+- **Veja:** `main` na `a996fc0555b2`
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: docs/pilot-pripravljenost.md je iz 1. 12.: našteva 6 P1, zdaj jih je 9
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
