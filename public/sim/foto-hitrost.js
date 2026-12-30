@@ -143,7 +143,7 @@ function penaPovecave(o, w, sloj, { cx, yD, h0, h1, k, kx, polmer, sin }) {
 const KREDA = [232, 231, 226];
 export const motnostPrahu = (kos, mehurcki, masa) => (kos?.oblika === "prah" ? 3 * (mehurcki / 4) * Math.min(1, kos.m / masa) ** 0.5 : 0);
 
-// Ko gre pena čez rob, se vata prepoji in sesede. Prah se skoraj vedno razpeni, zato se sloja naložita že z njim, da vrat bučke ni za hip prazen.
+// Ko gre pena čez rob, se vata prepoji in sesede. Čez rob gre lahko že sekundo ali dve po dodanem prahu (5 g, 2 mol/L), zato se sloja (13 kB) z njim naložita vnaprej in vrat bučke ni za hip prazen.
 export const slojiPrelitja = (st) => ({ vata: st.prelito ? "m-vata-mokra" : "m-vata", vnaprej: st.kos?.oblika === "prah" || st.pena > 20 ? ["m-vata-mokra", "m-prelito"] : [] });
 
 const PRELITO_OD = 10; // levi rob prelite pene ob gladini, v enotah risbe desno od osi bučke: mehurčkov za peno ni videti
