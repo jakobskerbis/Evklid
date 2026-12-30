@@ -3,8 +3,8 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:09 UTC.
 
-- **Niti z zapisom:** 3, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
-- **Čaka j:** 0. **Blokade:** 2. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
+- **Niti z zapisom:** 4, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
+- **Čaka j:** 1. **Blokade:** 2. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
 - **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 32.
 
 ## Niti
@@ -13,6 +13,7 @@
 |---|---|---|---|---|
 | [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md) | DEJAVNA | #1695 je pregledan (tudi nit kalkulatorja: PASS) in čaka na #1697 | Ko je #1697 združen, uskladi #1695 z main, združi ob zelenem CI in SHA pošlji niti revizije in niti kalkulatorja | 2026-12-30 05:09Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | #1683 (AUDIT-274), #1699 (AUDIT-327) in #1703 (AUDIT-338) so pregledani in čakajo na vrsto združitev | Po združitvi #1697 in #1695 uskladi in združi najprej #1703 (AUDIT-338), nato #1683 in #1699; potem obvesti nit za nezanesljive teste (#1702) | 2026-12-30 05:09Z |
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | #1697 (priprava na test) čaka zelen CI; zapora združitev velja do združitve #1697, #1695 in #1703 | Združi #1697 ob zelenem CI, obvesti skener; po #1702 združi #1696 in #1701; nato odstrani zaporo z živega dela | 2026-12-30 05:09Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | Faza 8: iskanje in filtri v spletnem wikiju, posodobitev Domov/Procesi/Zgradba | wiki-splet.mjs: skupina odlocitve + stran #odlocitve s filtri; nato začetni zapisi drugih dejavnih niti in preizkus izgube pogovorov | 2026-12-30 05:07Z |
 
 ## Zadnje odločitve

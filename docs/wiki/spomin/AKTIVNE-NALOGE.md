@@ -19,6 +19,14 @@
 - **Veja:** `claude/project-thread-nlvj2s-a338` na `bf4dba1515a1`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (odprt), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (odprt), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (odprt)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
+## Vzpostavi revizijski PR za ChatGPT
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
+- **Naročilo:** Vodi register najdb AUDIT in popravke najdb, ki nimajo svoje niti; ureja vrsto nujnih združitev 30. 12.
+- **Naslednji korak:** Združi #1697 ob zelenem CI, obvesti skener; po #1702 združi #1696 in #1701; nato odstrani zaporo z živega dela
+- **Veja:** `claude/project-thread-onj59l-n539-priprava` na `acdbfa89ab48`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (odprt), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (odprt), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (odprt)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
+
 ## Vzpostavi trajni projektni spomin Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
