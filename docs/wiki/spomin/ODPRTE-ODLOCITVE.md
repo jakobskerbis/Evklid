@@ -1,13 +1,13 @@
 # Odprte odločitve
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `f36c5c6e41`. Vsebina nazadnje spremenjena: 2026-12-30 08:41 UTC.
+> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 09:49 UTC.
 
 ## Iz delovnih zapisov
 
-- [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md): 2026-12-30 07:40Z: kartica: združitev #1706
 - [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md): 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
 - [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
+- [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md): 2026-12-30 07:40Z: kartica: združitev #1706
 - [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2026-12-30 07:25Z: AUDIT-330 (ostanek): opozorilo ob odjavi, kadar prvi odgovor iz Učbenika še ni shranjen; kartica poslana 30. 12.
 - [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
 

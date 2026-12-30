@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1714,
+   "title": "Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j)",
+   "draft": true,
+   "head": {
+    "ref": "claude/project-thread-fkdbjx"
+   }
+  },
+  {
    "number": 1713,
    "title": "AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika",
    "draft": false,
@@ -228,8 +236,8 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1669": "**spor z main**, CI zelen",
-  "1677": "**spor z main**, CI zelen"
+  "1669": "CI teče",
+  "1677": "CI teče"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
