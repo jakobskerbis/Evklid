@@ -1,7 +1,7 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 08:52 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 09:30 UTC.
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -99,6 +99,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1713](https://github.com/jakobskerbis/Evklid/pull/1713) AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika · veja `claude/project-thread-onj59l-n539-odjava`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
 - [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`

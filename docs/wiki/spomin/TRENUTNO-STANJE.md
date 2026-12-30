@@ -1,11 +1,11 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 08:52 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 09:30 UTC.
 
 - **Niti z zapisom:** 12, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 9. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 24.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
 
 ## Združeno, a še ne objavljeno
 
@@ -45,6 +45,7 @@
 
 ## Zadnje odločitve
 
+- 30. 12. 2026 [ADR-000163](cakajo/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami
 - 30. 12. 2026 [ADR-000162](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000162.md) Popraviti šest najslabših testov in zastoje pri namestitvi brskalnikov v CI
 - 30. 12. 2026 [ADR-000161](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000161.md) Najdbo P0 ali P1 zapre neodvisen pregledovalec, ne ChatGPT
 - 26. 11. 2026 [ADR-000160](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine
@@ -54,6 +55,5 @@
 - 26. 11. 2026 [ADR-000156](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo
 - 30. 12. 2026 [ADR-000155](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice
 - 29. 12. 2026 [ADR-000154](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF
-- 29. 12. 2026 [ADR-000141](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000141.md) UI/UX ima profil A
 
 Podrobno: [aktivne naloge](AKTIVNE-NALOGE.md), [blokade](BLOKADE.md), [odprte odločitve](ODPRTE-ODLOCITVE.md), [opozorila](OPOZORILA.md); [veljavna navodila](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/Navodila.md), [začni tukaj](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/spomin/ZACNI-TUKAJ.md).

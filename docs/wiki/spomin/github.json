@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1713,
+   "title": "AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-odjava"
+   }
+  },
+  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
