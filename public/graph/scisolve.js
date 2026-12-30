@@ -143,7 +143,8 @@ function quadraticExact([a, b, c], v, comma, exact = null) {
   const tex = q === 1 ? num : `\\frac{${num}}{${q}}`;
   const re = -B / (2 * A);
   const im = Math.sqrt(Math.abs(D)) / (2 * A);
-  return D > 0 ? { tex: `${v}_{1,2} = ${tex}`, roots: [re - im, re + im] } : { tex: `${v}_{1,2} = ${tex}`, roots: [], complex: [[re, -im], [re, im]] };
+  const V = /_/.test(v) ? `{${v}}` : v; // ime z indeksom: {x_1}_{1,2} (dvojni indeks KaTeX zavrne)
+  return D > 0 ? { tex: `${V}_{1,2} = ${tex}`, roots: [re - im, re + im] } : { tex: `${V}_{1,2} = ${tex}`, roots: [], complex: [[re, -im], [re, im]] };
 }
 
 // ---------- polinom iz drevesa: točno ali po faktorjih ----------
@@ -928,12 +929,12 @@ export function solutionTex(r, comma = true, mode = "auto", multText = MULT_SL) 
   const ms = [...r.roots.map((_, i) => r.mult?.[i] || 1), ...(r.complex || []).map((_, j) => r.cmult?.[j] || 1)];
   const many = ms.reduce((a, b) => a + b, 0) > 1;
   const first = ms.map((_, i) => 1 + ms.slice(0, i).reduce((a, b) => a + b, 0));
-  const name = (i) => {
+  const name = (i, V = /_/.test(v) ? `{${v}}` : v) => {
     if (!many) return v;
     const k = first[i];
     const m = r.exact ? 1 : ms[i];
-    if (m === 1) return `${v}_{${k}}`;
-    return m <= 3 ? `${v}_{${Array.from({ length: m }, (_, t) => k + t).join(",")}}` : `${v}_{${k},\\ldots,${k + m - 1}}`;
+    if (m === 1) return `${V}_{${k}}`;
+    return m <= 3 ? `${V}_{${Array.from({ length: m }, (_, t) => k + t).join(",")}}` : `${V}_{${k},\\ldots,${k + m - 1}}`;
   };
   // nepotrjena (številsko združena) ničla: brez oznake kratnosti
   const unsure = (i) => (i < r.roots.length ? r.runc?.[i] : (r.cerr?.[i - r.roots.length] || 0) !== 0);
@@ -1683,12 +1684,11 @@ function identityOf([l, , rr], env, v, L, R) {
   }
   if (r?.kind !== "cas" || typeof r.resTex !== "string") return null;
   if (r.resTex === "0") return { c: 0, cond: r.cond || "" };
-  // rezultat brez neznanke (z indeksom je v TeX-u »x_{1}«, AUDIT-338; za grško ime (\\varphi) še številsko: razlika je
-  // povsod enaka)
+  // rezultat brez neznanke (indeks je v TeX-u »x_{1}«, AUDIT-338; grško ime še številsko: razlika je povsod enaka)
   if (new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z0-9])`).test(r.resTex.replace(/_\{([^{}]*)\}/g, "_$1").replace(/\\[A-Za-z]+/g, " "))) return null;
-  const t = [0.37, 1.3, -0.7, 2.9, 5.1, -3.3, 17.3, 0.013].map((x) => [L(x), R(x)]).filter(([a, b]) => typeof a === "number" && typeof b === "number" && Number.isFinite(a - b));
-  const ds = t.map(([a, b]) => a - b); // šum zaokrožitve glede na velikost strani (10^x + 1 = 10^x pri 17,3)
-  if (/[^\w]/.test(v) && t.some(([a, b], i) => Math.abs(ds[i] - ds[0]) > 1e-6 * Math.max(1, Math.abs(ds[0]), Math.abs(a), Math.abs(b)))) return null;
+  const t = [0.37, 1.3, -0.7, 2.9, 5.1, -3.3, 17.3, 0.013].map((x) => [L(x), R(x), x]).filter(([a, b]) => typeof a === "number" && typeof b === "number" && Number.isFinite(a - b));
+  const ds = t.map(([a, b]) => a - b); // šum zaokrožitve: le |x| < 10 (10^φ + 5 − 10^φ pri 17,3 je 0 ali 32)
+  if (/[^\w]/.test(v) && t.some(([a, b, x], i) => Math.abs(x) < 10 && Math.abs(ds[i] - ds[0]) > 1e-6 * Math.max(1, Math.abs(ds[0]), Math.abs(a), Math.abs(b)))) return null;
   return ds.some((d) => d !== 0) ? { c: ds.find((d) => d !== 0), cond: r.cond || "" } : null; // predznak konstante
 }
 

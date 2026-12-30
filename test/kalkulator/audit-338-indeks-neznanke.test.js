@@ -3,7 +3,8 @@
 // »x_{1}«, zato je razliko strani razglasil za konstanto. Zdaj še številsko: konstanta je le, če je razlika povsod enaka.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { analyze } from "../../public/graph/scisolve.js";
+import { analyze, solutionTex } from "../../public/graph/scisolve.js";
+import katex from "katex";
 import { presodiKorak } from "../../public/zvezek/evklid-racun.js";
 
 test("AUDIT-338: enačbe z neznanko z indeksom", () => {
@@ -45,4 +46,21 @@ test("AUDIT-338: Zvezek pravilen korak z indeksom označi kot pravilen", async (
   assert.equal(await presodiKorak("x_1+3=5", "x_1=2"), "prav");
   assert.equal(await presodiKorak("10=v₀+2*3", "v₀=4"), "prav");
   assert.equal(await presodiKorak("x_1+3=5", "x_1=3"), "narobe");
+});
+
+test("AUDIT-338: več rešitev z indeksom brez dvojnega indeksa (pregled #1703)", () => {
+  for (const [t, del] of [
+    ["x_1^2-4=0", "{x_1}_{1} = -2"],
+    ["x_1^2=-1", "{x_1}_{1,2}"],
+    ["v₀^2=9", "{v_0}_{2} = 3"],
+  ]) {
+    const tex = solutionTex(analyze(t, {}));
+    assert.ok(tex.includes(del), `${t}: ${tex}`);
+    assert.doesNotThrow(
+      () => katex.renderToString(tex, { throwOnError: true }),
+      t,
+    );
+  }
+  // grško ime: odštevanje velikih števil ni »ni konstanta«
+  assert.equal(analyze("10^(φ₀)+5-10^(φ₀)=4", {}).none, true);
 });
