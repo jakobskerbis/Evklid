@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Delo na meji
+  - $\delta W = -p_\mathrm{ex}\,\mathrm{d}V$
+  - razširjanje: $W < 0$, stiskanje: $W > 0$
+  - v vakuum: $W = 0$
+- Reverzibilna pot
+  - $p_\mathrm{ex}$ skoraj enak tlaku plina
+  - izotermno: $W = -nRT\ln\frac{V_2}{V_1}$
+  - plin odda največ dela
+- Prvi zakon
+  - $\Delta U = Q + W$
+  - $U$ je funkcija stanja, $Q$ in $W$ nista
+  - idealni plin: $\Delta U = nC_V\Delta T$
+- Entalpija
+  - $H = U + pV$, pri stalnem tlaku $\Delta H = Q_p$
+  - $\Delta H = \Delta U + \Delta n_\mathrm{g}RT$
+  - zaprta posoda meri $\Delta U$, odprta čaša $\Delta H$
+- Toplotni kapaciteti
+  - $C_p - C_V = R$
+  - enoatomni plin: $C_V = \frac{3}{2}R$
+- Adiabatna sprememba
+  - $Q = 0$, zato $\Delta U = W$
+  - reverzibilno: $pV^\gamma$ je stalen
+  - ireverzibilno: samo energijska bilanca

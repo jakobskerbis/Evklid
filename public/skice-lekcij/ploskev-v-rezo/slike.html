@@ -1,0 +1,30 @@
+<template id="tok">
+<section class="skica" data-faza="napoved" aria-label="Skica: Ploskev potuje v režo">
+<div class="glava"><b class="ime">Ploskev potuje v režo</b><p>Po vodniku teče stalen tok 1,00 mA in polni kondenzator z okroglima ploščama s polmerom 30 mm. Zanka okoli vodnika miruje, ploskev, napeta nanjo, pa se kot vreča raztegne proti reži. <b>Napovej:</b> kolikšen premikalni tok gre skozi ploskev, ko je njeno dno v reži? <span class="navod pred">Vrečo lahko povlečeš za oranžni krog že zdaj, tokova se pokažeta po napovedi.</span></p></div>
+<i class="zivo navod"></i>
+<div class="oder ozko"><p class="graf">Prerez skozi os; reža je narisana preširoko</p><svg class="il vleci" viewBox="0 0 328 258" height="258" role="img"><g data-g="prerez"></g><g class="rocaj navod"><circle class="prst" r="24"/><circle class="telo" r="11"/></g></svg>
+<p class="graf"><b>Tok skozi ploskev</b> glede na lego njenega dna</p><svg class="il" viewBox="0 0 328 128" height="128" role="img"><g data-g="graf"></g></svg></div>
+<div class="upr med"><button type="button" class="tece" data-a="pavza">Ustavi</button><button type="button" class="po" data-a="nova">Nova napoved</button></div>
+<div class="upr"><label>Dno ploskve: <b data-m="lega"></b><input type="range" min="0" max="100" step="1" value="0" data-d="x"></label><label>Polmer zanke: <b data-m="s"></b><input type="range" min="10" max="40" step="5" value="15" data-d="s"></label><label class="pred">Tvoja napoved premikalnega toka: <b data-m="ug"></b><input type="range" min="0" max="1" step="0.05" value="0.5" data-d="ug"></label></div>
+<div class="upr"><button type="button" class="glavni pred" data-a="pozeni">Pošlji ploskev v režo</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Prevodni tok</span><b class="navod skrito">?</b><b class="odg tprev" data-m="Ip"></b></div><div><span>Premikalni tok</span><b class="navod skrito">?</b><b class="odg tprem" data-m="Id"></b></div><div><span>Vsota</span><b class="navod skrito">?</b><b class="odg" data-m="I"></b></div><div><span><i>B</i> na zanki</span><b class="navod skrito">?</b><b class="odg" data-m="B"></b></div></div>
+<p class="opazi odg"><b>Opazi:</b> tokova se zamenjata, vsota pa ostane 1,00 mA, zato je tudi <i>B</i> na zanki za vsako ploskev isti. Če je zanka ožja od plošč, stena vreče seka levo ploščo. Po plošči teče naboj od osi proti robu, zato gre skozi steno še del prevodnega toka.<small>V reži je premikalni tok skozi dno enak <i>I s</i>²/<i>R</i>², dokler je polmer zanke <i>s</i> manjši od polmera plošč <i>R</i>, pri širši zanki pa kar <i>I</i>. Plošči sta v praznem prostoru, polje med njima je homogeno in enakomerno narašča, robno polje zanemarimo.</small></p>
+</section>
+</template>
+
+<template id="energija">
+<section class="skica" data-faza="napoved" aria-label="Skica: Kje vstopi energija">
+<div class="glava"><b class="ime">Kje vstopi energija</b><p>Isti kondenzator: tok 1,00 mA, plošči s polmerom 30 mm v razmiku 5,0 mm, med njima prazen prostor. V 5 μs se iz praznega napolni na 1 kV. <b>Napovej:</b> v katero smer med ploščama teče energija? <span class="navod pred">Smer, ki jo bosta imeli polji <i>E</i> in <i>H</i>, je že na sliki.</span></p></div>
+<i class="zivo navod"></i>
+<div class="dvoje oder">
+<div><p class="graf"><b>Prerez skozi os;</b> reža je narisana preširoko</p><svg class="il" viewBox="0 0 328 276" height="276" role="img"><g data-g="reza"></g></svg></div>
+<div><p class="graf"><b>Moč,</b> ki vstopa v prostor med ploščama</p><svg class="il" viewBox="0 0 328 276" height="276" role="img"><g data-g="moc"></g></svg></div>
+</div>
+<div class="upr pred"><div class="hitro" role="group" aria-label="Napoved smeri"><span>Energija teče:</span><button type="button" data-v="vzdolz" aria-pressed="false">od leve plošče proti desni</button><button type="button" data-v="noter" aria-pressed="false">s strani proti osi</button><button type="button" data-v="ven" aria-pressed="false">od osi navzven</button></div><button type="button" class="glavni" data-a="pozeni" disabled>Vklopi tok</button></div>
+<div class="upr med"><label class="po">Čas: <b data-m="tt"></b><input type="range" min="0" max="5" step="0.1" value="5" data-d="t"></label><button type="button" class="tece" data-a="pavza">Ustavi</button><button type="button" class="po" data-a="obrni">Obrni tok</button><button type="button" class="po" data-a="nova">Od začetka</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Napetost</span><b class="navod skrito" data-m="u0"></b><b class="odg" data-m="u"></b></div><div><span>Moč skozi plašč</span><b class="navod skrito">?</b><b class="odg" data-m="P"></b></div><div><span>Moč skozi plošči</span><b class="navod skrito">?</b><b class="odg">0</b></div><div><span>Energija polja</span><b class="navod skrito" data-m="W0"></b><b class="odg" data-m="W"></b></div></div>
+<p class="opazi odg"><b>Opazi:</b> <span data-m="opazi"></span><small>Puščice <i>S</i> so ob robu najdaljše in se proti osi krajšajo, ker je <i>H</i> sorazmerna z razdaljo od osi. Energija se zato odlaga po vsem prostoru enakomerno. Robno polje in drobno magnetno energijo zanemarimo.<span class="navod"> Prikaz je približno milijonkrat upočasnjen.</span></small></p>
+</section>
+</template>

@@ -1,8 +1,8 @@
 # Vsi dokumenti v docs/
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-22). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-29). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Vseh dokumentov: **88**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
+Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
 
 ## docs/
 
@@ -11,6 +11,7 @@ Vseh dokumentov: **88**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [3d](../../3d.md) | **3D modeli (atlas telesa, organi, celice, kemija, fizika, matematika)** – English below on purpose: it is read by agents. Plan for j: https://claude.ai/artifact/Fhiz6ws6NsaDrivm97mAc1 |
 | [aplikacija](../../aplikacija.md) | **Evklid kot aplikacija na telefonu** – Evklid je spletna aplikacija, ki jo uporabnik namesti na začetni zaslon (PWA). Ne potrebuje trgovine z aplikacijami: dobi svojo ikono, odpre se čez cel zaslon … |
 | [besedila](../../besedila.md) | **App text: how Evklid speaks** – j (2026-10-30): no more clumsy wording anywhere in the app. English on purpose (agents read this). Every new or changed UI string follows these rules; … |
+| [fakultetne-lekcije-navodila](../../fakultetne-lekcije-navodila.md) | **Briefs for university lessons (coordinator B)** – English on purpose (read by agents). Shared rules, then one section per role. The worktree and lesson ids are in the prompt. |
 | [gradiva](../../gradiva.md) | **Learning material types (gradiva)** – j's brief point 7 (2026-10-30), design doc »Evklid Osebno poleg šolske licence«, table »Vrste gradiv«. English on purpose: agents read this file. Code: … |
 | [igre-smernice](../../igre-smernice.md) | **Games that teach: design guide for IGRE** – j (2026-10-29): find the best ways to weave learning content into games, with nice animations and simple controls. This guide is for the IGRE thread and any … |
 | [igre-tedensko](../../igre-tedensko.md) | **Tedenske nove igre (j 2026-10-30)** – j: »Naj kozmetika in sorodni aspekti dobivajo tedenske update, z novimi vrstami iger, ki naj bodo usklajene s feedbackom uporabnikov.« Kozmetiko vodi svoj … |

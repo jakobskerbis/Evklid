@@ -1,0 +1,88 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-EMPOLJE/magnetostatika": [
+      {
+        "title": "Magnetni pretok, magnetna napetost, računanje B (Elektrika, od str. 50)",
+        "url": "https://users.fmf.uni-lj.si/seliger/elektrika.pdf#page=50",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: magnetni pretok, Amperov zakon in Biot-Savartov zakon z zgledi za vodnik, tuljavo in zanko.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Sources of Magnetic Fields (8.02T, 9. poglavje)",
+        "url": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/resources/ch9sourc_b_field/",
+        "source": "MIT OpenCourseWare",
+        "author": "Peter Dourmashkin, John Belcher in drugi",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Biot-Savartov in Amperov zakon, polje dipola in snov v magnetnem polju; veliko rešenih in dodatnih nalog.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Magnetic Potential (Electricity and Magnetism, Tatum)",
+        "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/09%3A_Magnetic_Potential",
+        "source": "LibreTexts",
+        "author": "Jeremy Tatum",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vektorski magnetni potencial: definicija ter izračun za dolg raven vodnik in dolgo tuljavo.",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "title": "Magnetostatics (Electromagnetics I)",
+        "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)/07%3A_Magnetostatics",
+        "source": "LibreTexts",
+        "author": "Steven W. Ellingson",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Magnetostatika v integralski in diferencialni obliki, robni pogoji za B in H ter induktivnost; inženirski pogled z veliko zgledi.",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-EMPOLJE/maxwellove-enacbe": [
+      {
+        "title": "Indukcija, Maxwellove enačbe (Elektrika, od str. 56)",
+        "url": "https://users.fmf.uni-lj.si/seliger/elektrika.pdf#page=56",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: indukcija, posplošeni Amperov zakon ob polnjenju kondenzatorja in Maxwellove enačbe v integralski obliki.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Maxwell's Equations (Electricity and Magnetism, Tatum)",
+        "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/15%3A_Maxwell's_Equations",
+        "source": "LibreTexts",
+        "author": "Jeremy Tatum",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vsaka Maxwellova enačba posebej v diferencialni obliki, Poissonova enačba, potenciali in umeritvene transformacije.",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "title": "Maxwell’s Equations and Electromagnetic Waves (8.02T, 13. poglavje)",
+        "url": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/resources/chapte13em_waves/",
+        "source": "MIT OpenCourseWare",
+        "author": "Peter Dourmashkin, John Belcher in drugi",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Premikalni tok, Maxwellove enačbe, elektromagnetno valovanje in Poyntingov vektor; rešene in dodatne naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Maxwell’s Equations and Electromagnetic Waves (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, William Moebs, Jeff Sanny",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Premikalni tok in Maxwellove enačbe v integralski obliki na uvodni ravni, z računskim zgledom in vprašanji za preverjanje.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

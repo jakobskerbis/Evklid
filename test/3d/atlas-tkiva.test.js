@@ -62,6 +62,18 @@ const delez = (a, k, pogoj) => {
   return n / (a.length / 4);
 };
 
+// Delež površine dela, ki ga pokriva drugo tkivo ali šiv v kanalu k (0 = v celoti, 255 = nič).
+const delezPovrsine = ({ toc, barva, idx }, k) => {
+  let vsa = 0, s = 0;
+  for (let i = 0; i < idx.length; i += 3) {
+    const [a, b, c] = [idx[i], idx[i + 1], idx[i + 2]], u = toc[b].map((v, e) => v - toc[a][e]), w = toc[c].map((v, e) => v - toc[a][e]);
+    const p = Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]);
+    vsa += p;
+    s += p * (1 - (barva[a * 4 + k] + barva[b * 4 + k] + barva[c * 4 + k]) / 765);
+  }
+  return s / vsa;
+};
+
 test("nobena mišica ni v celoti narisana kot kita (trapezasta mišica, upogibalke prstov ...)", () => {
   const napacne = vrstice.filter((r) => r.sistem === "misice" && r.material === "Tendon" && !SAMO_KITA.test(r.ime)).map((r) => r.id);
   assert.deepEqual(napacne, []);
@@ -134,7 +146,9 @@ for (const mapa of ["telo", "telo-hd"]) {
   test(`${mapa}: kosti imajo sklepni hrustanec, lobanja šive, zobje korenine`, async () => {
     const b = await barve(`${mapa}/okostje.glb`);
     for (const id of ["Femur.l", "Humerus.r", "Upper canine.l"]) assert.ok(delez(b.get(id), 3, (x) => x < 60) > 0.02, id);
-    assert.ok(delez(b.get("Parietal bone.l"), 1, (x) => x < 60) > 0.1, "šiv temenice");
+    // šiv temenice: delež površine (ne oglišč), da je merilo isto tudi po zgostitvi mreže (vir 8,7–9,2 %)
+    const siv = delezPovrsine(await misica(`${mapa}/okostje.glb`, "Parietal bone.l"), 1);
+    assert.ok(siv > 0.075 && siv < 0.105, `šiv temenice ${(siv * 100).toFixed(1)} %`);
     assert.ok(delez(b.get("Femur.l"), 3, (x) => x > 200) > 0.4, "stegnenica je večinoma kost");
   });
 }

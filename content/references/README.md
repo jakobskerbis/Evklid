@@ -28,7 +28,8 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
     }
   },
   "courses": { "UNI-ULFKKT-ORG1": ["kem-organska"] },
-  "courseItems": { "UNI-ULFKKT-ORG1": [] }
+  "courseItems": { "UNI-ULFKKT-ORG1": [] },
+  "topicItems": { "UNI-ULFKKT-ORG1/alkani": [] }
 }
 ```
 
@@ -36,6 +37,10 @@ Vsaka datoteka `*.json` v tej mapi ima obliko:
 - `courses`: predmet (ključ poti `UNI-…` iz `server/vsebina/university-data.js`) → 1–3 teme.
 - `courseItems`: gradivo, objavljeno prav za ta predmet (skripta fakultete, e-knjiga za predmet). Prikaže se prvo,
   z oznako »Gradivo fakultete«.
+- `topicItems`: 2 do 5 virov prav za eno temo (id teme): poglavje odprtega učbenika, posnetek predavanja, zapiski.
+  Povezava vodi naravnost na poglavje ali posnetek, ne na naslovnico učbenika. Prikažejo se na koncu lekcije
+  (j, 29. 12. 2026: »Naj ima vsaka tema tudi referencni material v učbeniku«); pod njimi so zloženi viri predmeta.
+  Vsaka nova fakultetna lekcija dobi svoj vnos, datoteka po fakultetnem predmetu: `teme-<predmet>.json`.
 - `type`: `ucbenik`, `zapiski`, `video`, `naloge`, `tecaj` ali `prirocnik`.
 - `lang`: koda jezika (`sl`, `en`, `hr` …). `license`: kot piše na strani vira (npr. `CC BY 4.0`); gradivo brez
   odprte licence, ki ga založnik uradno ponuja brezplačno, ima `prost dostop`.

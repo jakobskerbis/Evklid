@@ -1,0 +1,88 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-MODERNA1/vodikov-atom-in-kvantna-stevila": [
+      {
+        "title": "The Hydrogen Atom (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vodikov atom v kvantni mehaniki: kvantna števila n, l in m, energijski nivoji, orbitale in radialna verjetnost z zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Hydrogen Atom, Hydrogen Atom Spectrum (8.04, 22. predavanje)",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/resources/mit8_04s16_lecnotes22/",
+        "source": "MIT OpenCourseWare",
+        "author": "Barton Zwiebach",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Izpeljava energijskih nivojev vodika iz radialne enačbe in razvrstitev stanj po kvantnih številih.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Electron Shell Model & Quantum Numbers (3.091SC)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/structure-of-the-atom/5-electron-shell-model-quantum-numbers/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom: Bohr-Sommerfeldov model, kvantna števila, spektralne serije in Stern-Gerlachov poskus.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 8 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/8-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Zbirka računskih nalog za celotno poglavje o zgradbi atoma, tudi o kvantnih številih in vodikovem atomu.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-MODERNA1/spin-in-vecelektronski-atomi": [
+      {
+        "title": "Electron Spin (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Spin elektrona, spinski magnetni moment ter fina in hiperfina struktura vodikovega spektra z zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Exclusion Principle and the Periodic Table (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/8-4-the-exclusion-principle-and-the-periodic-table",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Paulijevo izključitveno načelo, zasedanje lupin in podlupin ter razlaga periodnega sistema.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Orbital Magnetic Dipole Moment of the Electron (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/8-2-orbital-magnetic-dipole-moment-of-the-electron",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Tirni magnetni moment elektrona in razcep energijskih nivojev v zunanjem magnetnem polju (Zeemanov pojav) z zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Zeeman Effect (Introductory Quantum Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introductory_Quantum_Mechanics_(Fitzpatrick)/11%3A_Time-Independent_Perturbation_Theory/11.08%3A_Zeeman_Effect",
+        "source": "LibreTexts",
+        "author": "Richard Fitzpatrick",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Izračun Zeemanovega pojava s perturbacijsko teorijo; zahtevnejše dopolnilo k uvodni obravnavi.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Krivuljni integral
+  - $\int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt$
+  - delo sile; po sklenjeni krivulji cirkulacija
+  - nasprotna smer spremeni predznak
+- Neodvisnost od poti
+  - potencialno polje: $\varphi(B) - \varphi(A)$
+  - po vsaki sklenjeni krivulji nič
+  - rotor nič zadošča na enostavno povezanem območju
+- Pretok skozi ploskev
+  - $\iint_D \vec F \cdot (\vec r_u \times \vec r_v)\,du\,dv$
+  - normala grafa: $(-g_x, -g_y, 1)$
+  - poševna rešetka v kanalu: enak pretok
+- Greenova formula
+  - $\oint P\,dx + Q\,dy = \iint_D (Q_x - P_y)\,dx\,dy$
+  - ploščina parcele iz koordinat meje
+- Stokesov izrek
+  - cirkulacija po robu je pretok rotorja
+  - pravilo desne roke
+  - tokovne klešče izmerijo objeti tok
+- Gaussov izrek
+  - pretok navzven je $\iiint_V \operatorname{div}\vec F\,dV$
+  - samo zaprta ploskev, zunanja normala
+  - odprto ploskev zapremo s pokrovom
+- Pogoji izrekov
+  - polje $C^1$ na vsej ploskvi ali telesu
+  - izjemi: žica, točkast naboj

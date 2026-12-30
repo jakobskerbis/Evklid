@@ -245,7 +245,14 @@ def main(mapa):
         V, N, I, obroc = mreza(cev(C, blok, ds, m))
         ao = np.clip(1.12 - 0.75 * vzorec(o1, V + N * 2.5) - 0.55 * vzorec(o2, V + N * 6), 0.25, 1)
         meja, izhod[ime] = int(0.42 * (obroc.max() + 1)), {}
-        for del_, tr in (("Jejunum", I[obroc < meja]), ("Ileum", I[obroc >= meja])):
+        # stik teščega in vitega črevesa dobi pokrov na obeh straneh, da je vsak del zase zaprt
+        rob = np.arange(meja * m, (meja + 1) * m)
+        pokrov = np.stack([np.roll(rob, -1), rob, np.full(m, len(V))], 1)
+        os_t = V[rob].mean(0)
+        if np.cross(V[pokrov[0, 1]] - V[pokrov[0, 0]], os_t - V[pokrov[0, 0]]) @ (V[rob + m].mean(0) - os_t) < 0:
+            pokrov = pokrov[:, ::-1]  # gleda proti vitemu črevesu
+        V, N, ao = np.vstack([V, os_t]), np.vstack([N, N[-1]]), np.r_[ao, 0.5]
+        for del_, tr in (("Jejunum", np.vstack([I[obroc < meja], pokrov])), ("Ileum", np.vstack([I[obroc >= meja], pokrov[:, ::-1]]))):
             u, inv = np.unique(tr, return_inverse=True)
             izhod[ime][del_] = dict(P=(V[u] / 1000).round(6).ravel().tolist(), N=N[u].round(4).ravel().tolist(), A=ao[u].round(3).tolist(), I=inv.ravel().tolist())
         print(ime, {k: len(v["I"]) // 3 for k, v in izhod[ime].items()}, f"dolžina {len(C) - 1} mm, prostor {obm.sum() * H**3 / 1e6:.2f} L")

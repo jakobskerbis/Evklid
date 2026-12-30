@@ -42,6 +42,18 @@ export function zaobliMrezo({ P, N, B, I }, prag, krogi = KROGI) {
       const m = mesto[i] * 3;
       if (N[i * 3] * S[m] + N[i * 3 + 1] * S[m + 1] + N[i * 3 + 2] * S[m + 2] < PREGIB) oster[mesto[i]] = 1;
     }
+    // Razdeli se le rob, ki si ga delita natanko dva prava trikotnika: na odprtem ali nemnogoternem robu vira in ob
+    // izrojenem trikotniku bi razdelitev podvojila napako ali odprla razpoko.
+    const kljucRoba = (a, b) => (a < b ? a * 4194304 + b : b * 4194304 + a), delitve = new Map();
+    for (let t = 0; t < I.length; t += 3) {
+      const v = [I[t], I[t + 1], I[t + 2]], d = [1, 2].map((k) => [0, 1, 2].map((e) => P[v[k] * 3 + e] - P[v[0] * 3 + e]));
+      const [x, y] = d, naj = Math.max(...d.map((q) => Math.hypot(...q)), Math.hypot(...x.map((q, e) => q - y[e])));
+      const izrojen = Math.hypot(x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]) < naj * naj * 0.02;
+      for (let k = 0; k < 3; k++) {
+        const r = kljucRoba(mesto[v[k]], mesto[v[(k + 1) % 3]]);
+        delitve.set(r, (delitve.get(r) || 0) + (izrojen ? 100 : 1));
+      }
+    }
     // odmik sredine roba od gladke krivulje, za rob med mestoma a in b (enak z obeh strani)
     const robovi = new Map();
     const odmik = (i, j) => {
@@ -52,7 +64,7 @@ export function zaobliMrezo({ P, N, B, I }, prag, krogi = KROGI) {
       if (o !== undefined) return o;
       o = null;
       const x = a * 3, y = b * 3;
-      if (a !== b && S[x] * S[y] + S[x + 1] * S[y + 1] + S[x + 2] * S[y + 2] > OSTRO) {
+      if (a !== b && delitve.get(k) === 2 && S[x] * S[y] + S[x + 1] * S[y + 1] + S[x + 2] * S[y + 2] > OSTRO) {
         const d = [0, 1, 2].map((e) => P[j * 3 + e] - P[i * 3 + e]);
         const u = oster[a] ? 0 : d[0] * S[x] + d[1] * S[x + 1] + d[2] * S[x + 2];
         const v = oster[b] ? 0 : -(d[0] * S[y] + d[1] * S[y + 1] + d[2] * S[y + 2]);

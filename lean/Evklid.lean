@@ -209,6 +209,10 @@ import Evklid.Lekcije.MAT_TEK_SS.PodobnostMenelajInCeva
 import Evklid.Lekcije.MAT_TEK_SS.PotencaTockeInRadikalnaOs
 import Evklid.Lekcije.MAT_TEK_SS.StetjeZBijekcijami
 import Evklid.Lekcije.MAT_TEK_SS.ZnacilneTockeTrikotnika
+import Evklid.Lekcije.UNI_ULFKKT_FIZKEM.DrugiZakonTermodinamike
+import Evklid.Lekcije.UNI_ULFKKT_FIZKEM.FaznaRavnotezja
+import Evklid.Lekcije.UNI_ULFKKT_FIZKEM.GibbsovaEnergijaInKemijskoRavnotezje
+import Evklid.Lekcije.UNI_ULFKKT_FIZKEM.PrviZakonTermodinamike
 import Evklid.Lekcije.UNI_ULFKKT_MAT.DiferencialneEnacbePrvegaReda
 import Evklid.Lekcije.UNI_ULFKKT_MAT.DoloceniIntegral
 import Evklid.Lekcije.UNI_ULFKKT_MAT.EkstremiFunkcijVecSpremenljivk
@@ -231,10 +235,14 @@ import Evklid.Lekcije.UNI_ULFKKT_MAT.VerjetnostInStatistika
 import Evklid.Lekcije.UNI_ULFKKT_MAT.Vrste
 import Evklid.Lekcije.UNI_ULFKKT_MAT.ZaporedjaInLimite
 import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.ResevanjeNelinearnihEnacb
+import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.NumericnoResevanjeDiferencialnihEnacb
+import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.NumericnoResevanjeSistemov
 import Evklid.Lekcije.UNI_ULFKKT_STATVAR.Cenilke
 import Evklid.Lekcije.UNI_ULFKKT_STATVAR.KlasicnaVerjetnost
 import Evklid.Lekcije.UNI_ULFKKT_STATVAR.SlucajneSpremenljivkeInPorazdelitve
 import Evklid.Lekcije.UNI_ULFKKT_STATVAR.StatisticnoSklepanje
+import Evklid.Lekcije.UNI_ULFKKT_STATVAR.LimitniIzreki
+import Evklid.Lekcije.UNI_ULFKKT_STATVAR.PricakovanaVrednostInDisperzija
 import Evklid.Lekcije.UNI_ULFMF_ALGEBRA1.LinearnePreslikave
 import Evklid.Lekcije.UNI_ULFMF_ALGEBRA1.SkalarniProduktInOrtogonalnost
 import Evklid.Lekcije.UNI_ULFMF_ALGEBRA1.VektorskiProstori

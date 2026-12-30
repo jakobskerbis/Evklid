@@ -1,0 +1,25 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Skupna porazdelitev
+  - tabela $p_{ij}$ ali gostota $f(x, y)$
+  - verjetnost je prostornina pod $f$
+- Robni porazdelitvi
+  - $f_X(x) = \int f(x, y)\,dy$
+  - iz robov skupne porazdelitve ne dobiš
+- Pogojna porazdelitev
+  - prerez, deljen z robno gostoto
+  - $f_{Y|X} = \frac{f}{f_X}$
+- Neodvisnost
+  - $f = f_X f_Y$ na vsej ravnini
+  - napaka: pozabljeno območje, na primer trikotnik
+- Kovariančna matrika
+  - disperzije na diagonali, simetrična
+  - $\mathbf\Sigma_Y = \mathbf A\,\mathbf\Sigma\,\mathbf A^{\mathsf T}$
+- Korelacijski koeficient
+  - $\rho = \frac{K(X, Y)}{\sigma_X\sigma_Y}$, med $-1$ in $1$
+  - napaka najboljše linearne napovedi $D(Y)(1 - \rho^2)$
+- Normalni vektor
+  - točke enake gostote ležijo na elipsah
+  - $\rho = 0$ tu pomeni neodvisnost

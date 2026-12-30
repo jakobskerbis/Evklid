@@ -1,0 +1,98 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-VERJFIZ/klasicna-verjetnost": [
+      {
+        "title": "Pogojna verjetnost in neodvisni dogodki (Matematika 2)",
+        "url": "https://users.fmf.uni-lj.si/pavesic/POUK/BIOKEMIJA/Matematika%202%202010-2011/15.pdf",
+        "source": "UL FMF",
+        "author": "Petar Pavešić",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenske prosojnice: pogojna verjetnost, popolna verjetnost, Bayesova formula in neodvisnost dogodkov z zgledi.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Counting and Sets (18.05, 1. srečanje)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class01-prep-b_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Osnove kombinatorike: pravilo produkta, permutacije in kombinacije ter pravilo vključitev in izključitev.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Conditional Probability, Independence and Bayes’ Theorem (18.05, 3. srečanje)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class03-prep_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Pogojna verjetnost, drevesa, neodvisnost in Bayesova formula z rešenimi zgledi, tudi o zmoti zaradi osnovne pogostosti.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Class 3 in-class problems (18.05)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class03_pset_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o pogojni verjetnosti, neodvisnosti in Bayesovi formuli, tudi Monty Hall; rešitve so na strani z gradivi istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Naloge iz verjetnostnega računa",
+        "url": "https://users.fmf.uni-lj.si/skreko/Pouk/Seminar2/Seminar2_RokPozar_1.pdf",
+        "source": "UL FMF",
+        "author": "Rok Požar",
+        "lang": "sl",
+        "type": "naloge",
+        "desc": "Slovenske naloge z rešitvami iz študentskega seminarja: kocke, kroglice, srečke in razporedi.",
+        "license": "prost dostop"
+      }
+    ],
+    "UNI-ULFMF-VERJFIZ/slucajne-spremenljivke-in-porazdelitve": [
+      {
+        "title": "Slučajne spremenljivke (Matematika 2)",
+        "url": "https://users.fmf.uni-lj.si/pavesic/POUK/BIOKEMIJA/Matematika%202%202010-2011/16.pdf",
+        "source": "UL FMF",
+        "author": "Petar Pavešić",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenske prosojnice: Poissonova, enakomerna, eksponentna in normalna porazdelitev ter gostota in porazdelitvena funkcija.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Primeri porazdelitev (Uvod v meritve, od str. 41)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=41",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta s pogledom fizika: enakomerna, eksponentna, normalna, binomska in Poissonova porazdelitev pri meritvah in razpadih.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Gallery of Continuous Random Variables (18.05, 5. srečanje)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class05-prep-c_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Pregled enakomerne, eksponentne in normalne porazdelitve: gostota, porazdelitvena funkcija in kaj opisujejo.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Class 5 in-class problems (18.05)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class05a_pset_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o varianci binomske porazdelitve, gostoti in porazdelitveni funkciji ter eksponentni porazdelitvi; rešitve so na strani z gradivi predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

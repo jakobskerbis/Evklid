@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="signala">
+<section class="skica" aria-label="Skica: Za pol odstotka drugačen signal">
+<div class="glava"><b class="ime">Za pol odstotka drugačen signal</b><p>V zraku sta ves čas 1 g/m³ acetona in 1 g/m³ toluena. <b>Napovej:</b> kam se premakne izračunani rezultat, če drugi signal zgreši za 0,01? <span class="navod">Premakni prvi drsnik, nato z drugim razpri premici.</span></p></div>
+<div class="plosca">
+<div class="oder"><svg class="il" viewBox="0 0 328 300" role="img"></svg></div>
+<div class="desno">
+<div class="upr"><label>Drugi signal <i>s</i>₂ = <b data-m="s"></b><input type="range" min="-10" max="10" step="1" value="0" data-d="signal"></label><label>Občutljivost drugega kanala na toluen <i>a</i> = <b data-m="a"></b><input type="range" min="0" max="7" step="1" value="0" data-d="kanal"></label></div>
+<p class="stanje" aria-live="polite"></p>
+</div>
+</div>
+<div class="meri"><div><span>Izračunani (<i>x</i>; <i>y</i>) v g/m³</span><b data-m="r"></b></div><div><span>Število občutljivosti κ(<i>A</i>)</span><b data-m="k"></b></div><div><span>Relativna napaka signala</span><b data-m="b"></b></div><div><span>Relativna napaka rezultata</span><b data-m="x"></b></div><div><span>Meja iz izreka: <span class="nl">κ(<i>A</i>) · napaka</span> signala</span><b data-m="m"></b></div><div><span>Kot med premicama</span><b data-m="f"></b></div></div>
+<p class="opazi"><b>Opazi:</b> skoraj vzporedni premici se na pogled ne premakneta, presečišče pa zdrsne z enega konca na drugega. Ko kanal topili bolje loči, se premici razpreta in ista napaka signala rezultata skoraj ne spremeni.<small>Polna modra: <i>x</i> + <i>y</i> = 2. Črtkana oranžna: <span class="nl"><i>x</i> + <i>ay</i> = <i>s</i>₂</span>. Široki pas: vsi rezultati, če <i>s</i>₂ zgreši za največ 0,01. Krogec: prava sestava (1; 1).</small></p>
+</section>
+</template>

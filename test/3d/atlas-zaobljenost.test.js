@@ -104,7 +104,6 @@ test("tanko črevo: tešče in vito črevo se stikata, sta gladki in vodita od d
     assert.ok(najblizje(J, L) < 1e-4, "stik teščega in vitega črevesa");
     assert.ok(najblizje(J, await del("telo/organi.glb", "Duodenum")) < 0.004, "stik z dvanajstnikom");
     assert.ok(najblizje(L, await del("telo/organi.glb", "Ascending colon")) < 0.004, "stik s slepim črevesom");
-    // vsak del je odprt samo na skupnem robu (14 stranic), sicer zaprta površina
-    assert.deepEqual([odprtih(J), odprtih(L)], [14, 14]);
+    assert.deepEqual([odprtih(J), odprtih(L)], [0, 0], "oba dela sta zaprta");
   }
 });

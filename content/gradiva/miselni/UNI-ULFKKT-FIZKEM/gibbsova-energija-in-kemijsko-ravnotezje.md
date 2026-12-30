@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Merilo spontanosti
+  - $G = H - TS$
+  - stalni $T$ in $p$: spontano $\mathrm{d}G < 0$
+  - največje oddano neprostorninsko delo je $-\Delta G$
+- Entalpija proti entropiji
+  - $\Delta G = \Delta H - T\,\Delta S$
+  - predznak se zamenja pri $T = \Delta H/\Delta S$
+  - beljakovina se razvije pri $334{,}4\,\mathrm{K}$
+- Vpliv sestave
+  - $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$
+  - naklon krivulje $G(\xi)$
+- Ravnotežje
+  - dno doline, $\Delta_\mathrm{r}G = 0$
+  - $\Delta_\mathrm{r}G^\circ = -RT\ln K$
+  - napaka: v ravnotežju ni $\Delta_\mathrm{r}G^\circ = 0$
+- Sklopljene reakcije
+  - Gibbsove energije se seštevajo, konstante množijo
+  - ATP poganja fosforilacijo glukoze
+- Vpliv temperature
+  - $\dfrac{\mathrm{d}\ln K}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{r}H^\circ}{RT^2}$
+  - eksotermna reakcija: $K$ s segrevanjem pada
+  - temperatura vedno v kelvinih

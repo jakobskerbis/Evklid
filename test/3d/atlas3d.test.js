@@ -11,6 +11,7 @@ import { openDb } from "../../server/db.js";
 import { cspFor3d, rewriteThreeImports, PODROCJA as PODROCJA_STREZNIK } from "../../server/orodja/tri-d.js";
 import { PODROCJA, preveriInfo, preveriModel, normalizirajViri } from "../../public/3d/pogodba.js";
 import sl from "../../public/i18n/sl.js";
+import { POMOZNE_CELICE } from "../pomocniki/pomozni-moduli-3d.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const D3 = path.join(ROOT, "public", "3d");
@@ -266,6 +267,7 @@ test("pogodba: vsak model iz kode v public/3d/modeli in kazala področij", async
   const vsiId = new Map();
   for (const file of datoteke(MODELI, ".js")) {
     if (path.basename(file) === "index.js") continue;
+    if (path.basename(path.dirname(file)) === "celice" && Object.hasOwn(POMOZNE_CELICE, path.basename(file))) continue;
     const info = await preveriGraditelja(file);
     assert.equal(path.basename(path.dirname(file)), info.podrocje, `${rel(file)}: mapa se mora ujemati s področjem`);
     assert.ok(!vsiId.has(info.id), `podvojen id modela ${info.id}`);
