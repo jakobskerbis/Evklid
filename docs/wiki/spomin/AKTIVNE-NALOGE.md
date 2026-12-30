@@ -3,6 +3,14 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:09 UTC.
 
+## Izboljšaj 3D modele laboratorija in atlasa
+
+- **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
+- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
+- **Naslednji korak:** Po odgovoru j združi ob zelenem CI ali naredi še en krog; potem črevo (tretji krog), želodec, uho
+- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
+
 ## Naredi skener zanesljiv
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** skener; [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md)
