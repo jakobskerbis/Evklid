@@ -261,7 +261,7 @@ export function risiPeroksid(o, meta, st, K, P) {
     o.slika("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g), { transform: `translate(${S.os} ${S.buckaDno}) scale(${q}) translate(${-M[0]} ${-M[1]})` });
   }
   const h = visinaIzProstornine(K.bucka.VodH, st.V), x = S.kovina[0];
-  if (st.kat && st.mehurcki) mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x, w: 34, y0: S.buckaDno - 1, y1: S.buckaDno - h * K.merila.kovine + 1, n: [0, 12, 34, 72, 130][st.mehurcki], r: [0.3, 0.85], v: 120, key: 3 });
+  if (st.kat && st.mehurcki) mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x, w: 34, y0: S.buckaDno - 1, y1: S.buckaDno - h * K.merila.kovine + 1, n: [0, 14, 48, 110, 170][st.mehurcki], r: [0.3, 0.85], v: 120, key: 3 });
   if (st.kat) {
     const w = o.okno("dnoP"), [ox, oy, ow, oh] = o.okna.dnoP, kd = meta.merila.dnoP, D = meta.sidra.p.dno;
     const d = plast(w);
@@ -271,7 +271,7 @@ export function risiPeroksid(o, meta, st, K, P) {
     if (st.pena > 2) penaPovecave(o, w, "dnoP-pena", { cx: D[0], yD: D[1], h0, h1, k: kd, kx: meta.merila.vodoravno.dnoP, polmer: meta.bucka.polmer, sin: Math.sin((meta.merila.visinaKamere.dnoP * Math.PI) / 180) });
     w.okvir();
     label(w.zunaj, 4, oh + 12, "dno bučke, 4×", "lbl small", "start");
-    if (st.mehurcki) mehurcki(okvirMehurckov(P, 0.8, ox, oy, ow, oh), { x: ox + D[0], w: 110, y0: oy + D[1] - 4, y1: oy + D[1] - h * kd + 2, n: [0, 12, 38, 85, 160][st.mehurcki], r: [0.5, 2.2], v: 40 * kd, key: 9 });
+    if (st.mehurcki) mehurcki(okvirMehurckov(P, 0.8, ox, oy, ow, oh), { x: ox + D[0], w: 110, y0: oy + D[1] - 4, y1: oy + D[1] - h * kd + 2, n: [0, 14, 55, 130, 210][st.mehurcki], r: [0.5, 2.2], v: 40 * kd, key: 9 });
   }
   stanje(o, st);
 }
