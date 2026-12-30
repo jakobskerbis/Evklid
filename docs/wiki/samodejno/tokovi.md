@@ -1,6 +1,6 @@
 # Delovni tokovi GitHub
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 33fe8f82dc); vir: `.github/workflows/`. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 2ef7b9b22e); vir: `.github/workflows/`. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kaj teče samo, kdaj in ali sme pisati v repozitorij. Ure urnika so UTC.
 
@@ -19,6 +19,7 @@ Kaj teče samo, kdaj in ali sme pisati v repozitorij. Ure urnika so UTC.
 | [Meritev zmogljivosti](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/meritev-zmogljivosti.yml) | ročno | ne | Meritev zmogljivosti, del 0.4 »prvo odprtje« (Faza 0, docs/meritve/zmogljivost-2026-11-13.md) v Chromiumu in WebKitu. |
 | [Posodobitev telefonov](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/ota.yml) | po drugem toku | ne | Posodobitev aplikacije brez nove gradnje (EAS Update) – samo po zelenih testih (j, 20. 11. 2026). |
 | [Posnetki naprav](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/posnetki-naprave.yml) | ročno | ne | Posnetki naprav za zunanji pregled (j, 25. 11. 2026, PR 0 načrta UX/UI): samo ročni zagon (Actions > Posnetki naprav > Run workflow). |
+| [Predpomnilnik brskalnikov](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/predpomnilnik-brskalnikov.yml) | urnik `40 2 * * *`, push | ne | Paketi .deb za brskalnike v testih (scripts/ci/namesti-brskalnike.sh), pripravljeni na main za vse PR-je. |
 | [Render](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/render-posodobitev.yml) | urnik `23 * * * *`, urnik `47 0,1 * * *`, push, ročno, po drugem toku | ne | Do 10. 12. 2026 (TAKOJ_DO v scripts/render-objava.js) se vsaka združitev objavi takoj po zelenih testih. |
 | [Revizija – stanje registra](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/revizija-stanje.yml) | urnik `17 5 * * *`, ročno | ne | K-01 (načrt dviga kakovosti po reviziji, j 26. 11. 2026: »Redno usklajuj revizijski register z dejanskim stanjem GitHuba«): vsak dan primerja register revizije (veja review/chatgpt-audit) z združenimi in odprtimi PR-ji ter testi z oznako AU |
 | [Projektni spomin](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/spomin.yml) | urnik `41 */3 * * *`, push, ročno | contents | Trajni projektni spomin (j, 30. 12. 2026): osveži žive preglede (docs/wiki/spomin/ na veji review/chatgpt-audit) in opozori na zastarele zapise niti. |

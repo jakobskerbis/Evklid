@@ -213,6 +213,18 @@ const normUnit = (u) =>
 const fmt = (x) => String(Number(x.toPrecision(10))).replace(".", ",").replace("-", "−");
 const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ? { remark } : {}) });
 
+// AUDIT-356: »10 tisoč«, »4 milijarde«, »2 mio ljudi«: beseda za tisoč, milijon ali milijardo pomnoži vpisano število.
+// { f, word, rest } ali null; »milijonina«, »tisočinka« in podobne besede niso množitelj.
+const MULTIPLIER = /^(?:(tisoč(?:a|e|i|ev|ih|em|imi)?|tis\.)|(milijon(?:a|i|e|u|ov|om|ih|oma)?|mio\.?)|(milijard(?:a|e|i|o|ah|am|ami)?|mrd\.?))(?![\p{L}])/iu;
+function multiplier(unit) {
+  const m = MULTIPLIER.exec(unit);
+  return m ? { f: m[1] ? 1e3 : m[2] ? 1e6 : 1e9, word: m[0], rest: unit.slice(m[0].length).trim() } : null;
+}
+// Ali enota ob polju ali vprašanje že šteje v teh enotah (»Koliko milijonov …?«, »… v tisočih«): potem »2 milijona«
+// pomeni tudi 2. Beseda drugje v besedilu (»Mesto ima 10 tisoč prebivalcev«) tega ne pove.
+const countsIn = (c, f) =>
+  multiplier(plainQ(c.unit).trim())?.f === f || (!c.unit && [...plainQ(c.q).matchAll(/(?:^|[^\p{L}])(?:(?:koliko(?:\s+je)?(?:\s+to)?|število)(?:\s+v)?(?:\s+celih)?|v)\s+(\p{L}+)/giu)].some((m) => multiplier(m[1])?.f === f));
+
 /** @typedef {{ ok: boolean, wrong: number, empty?: boolean, remark?: "decimal" | "percent" | "fraction" | "unit" | "convert", note?: "pct", typed?: string, is?: string }} NumberResult */
 
 /**
@@ -226,8 +238,15 @@ const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ?
  * @returns {NumberResult}
  */
 export function checkNumber(c, input) {
-  const tk = token(input) ?? fraction(input);
+  let tk = token(input) ?? fraction(input);
   if (!tk) return { empty: true, ok: false, wrong: -1 };
+  const mult = multiplier(tk.unit);
+  if (mult && !multiplier(plainQ(c.unit).trim())) {
+    // »Koliko milijonov …?« z odgovorom 2: »2 milijona« je pravilno.
+    const asked = countsIn(c, mult.f) && checkNumber(c, String(input).replace(mult.word, ""));
+    if (asked?.ok) return asked;
+    tk = { ...tk, value: tk.value * mult.f, alt: tk.alt == null ? null : tk.alt * mult.f, unit: mult.rest, decimals: 0 };
+  }
   const wrong = c.wrong || [];
   const need = demands(c.q);
   const wantText = c.unit || (need.percent ? "%" : "");

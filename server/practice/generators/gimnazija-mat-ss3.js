@@ -90,6 +90,12 @@ EXACT_VALS.cos = EXACT_VALS.sin;
 const FN = { sin: S, cos: Co, tan: (x) => Math.tan(x * DEG) };
 const FN_NAME = { sin: "sinus", cos: "kosinus", tan: "tangens" };
 const RULE = { sin: "x_2 = 180^\\circ - x_1", cos: "x_2 = 360^\\circ - x_1", tan: "x_2 = x_1 + 180^\\circ" };
+// AUDIT-361: pri negativnem sinusu in tangensu kot α iz računala ne leži na [0°, 360°), zato RULE (x₁ = α) da drugo
+// rešitev. Obrazca za manjšo in večjo rešitev iz α:
+const NEG_RULE = {
+  sin: ["x_1 = 180^\\circ - \\alpha", "x_2 = 360^\\circ + \\alpha"],
+  tan: ["x_1 = \\alpha + 180^\\circ", "x_2 = \\alpha + 360^\\circ"],
+};
 // Rešitve fn x = v na [0°, 360°) za decimalno vrednost v (računalo): [manjša, večja].
 function calcSols(fn, v) {
   if (fn === "sin") {
@@ -131,7 +137,7 @@ const trig = {
           answer: num(n, null, ms),
           hint: fn === "tan" ? "Pomisli, katere vrednosti lahko zavzame tangens in kolikokrat v eni periodi." : `Pomisli, katere vrednosti lahko zavzame ${FN_NAME[fn]}, nato si pomagaj s krožnico ali grafom.`,
           data: { given: [eq], find: ["\\text{število rešitev}"] },
-          formula: fn === "tan" ? ["\\tan x \\in \\mathbb{R}", RULE.tan] : [`-1 \\le \\${fn} x \\le 1`, RULE[fn]],
+          formula: fn === "tan" ? ["\\tan x \\in \\mathbb{R}", "\\tan(x + 180^\\circ) = \\tan x"] : [`-1 \\le \\${fn} x \\le 1`, fn === "sin" ? "\\sin(180^\\circ - x) = \\sin x" : "\\cos(360^\\circ - x) = \\cos x"],
           solution: n === 0
             ? `$|${vt0}| > 1$, ${FN_NAME[fn]} pa zavzame le vrednosti od $-1$ do $1$.\nEnačba nima rešitve: $0$ rešitev.`
             : `${fn === "tan" ? "Tangens zavzame vsako realno vrednost, perioda je $180^\\circ$." : `$|${vt0}| \\le 1$, zato rešitev obstaja.`}\nRešitve na $${D360}$: $${uniq.map((x) => `${tx(x)}^\\circ`).join(",\\ ")}$${uniq.some((x) => !Number.isInteger(x)) ? " (zaokroženo)" : ""}.\nŠtevilo rešitev: $${n}$.`,
@@ -147,6 +153,7 @@ const trig = {
         const ans = big ? sols[1] : sols[0];
         const eq = `\\${fn} x = ${tx(v)}`;
         const inv = { sin: "\\arcsin", cos: "\\arccos", tan: "\\arctan" }[fn];
+        const neg = v < 0 ? NEG_RULE[fn] : undefined;
         return {
           text: `Reši enačbo $${eq}$ na intervalu $${D360}$. Vpiši ${big ? "večjo" : "manjšo"} rešitev v stopinjah, zaokroženo na eno decimalko.`,
           answer: num(ans, 1, [
@@ -154,9 +161,11 @@ const trig = {
             { value: ans * DEG, why: "To je kot v radianih; računalo nastavi na stopinje (DEG)." },
             { value: big ? sols[0] : sols[1], why: `Vpisati moraš ${big ? "večjo" : "manjšo"} rešitev.` },
           ]),
-          hint: `Z računalom (v stopinjah) izračunaj $${inv}(${tx(v)})$, nato poišči še drugi kot na intervalu z isto vrednostjo ${FN_NAME[fn]}a.`,
+          hint: neg
+            ? `Z računalom (v stopinjah) izračunaj $\\alpha = ${inv}(${tx(v)})$. Kot $\\alpha$ je negativen in ne leži na intervalu: iz njega izračunaj obe rešitvi na $${D360}$.`
+            : `Z računalom (v stopinjah) izračunaj $${inv}(${tx(v)})$, nato poišči še drugi kot na intervalu z isto vrednostjo ${FN_NAME[fn]}a.`,
           data: { given: [eq], find: [big ? "x_2" : "x_1"] },
-          formula: [`x_1 = ${inv}(${tx(v)})`, RULE[fn]],
+          formula: neg ? [`\\alpha = ${inv}(${tx(v)})`, ...neg] : [`x_1 = ${inv}(${tx(v)})`, RULE[fn]],
           solution: `$${inv}(${tx(v)}) \\approx ${deg(raw, 2)}$\nRešitvi na $${D360}$: $x_1 \\approx ${deg(sols[0], 2)}$, $x_2 \\approx ${deg(sols[1], 2)}$\n${big ? "Večja" : "Manjša"} rešitev: $x \\approx ${deg(ans)}$`,
         };
       }
@@ -177,7 +186,7 @@ const trig = {
         ]),
         hint: "Rešitvi najprej poišči v stopinjah (ostri kot in kvadrant s pravim predznakom), nato ju pretvori v radiane.",
         data: { given: [eq], find: [big ? "x_2" : "x_1"] },
-        formula: [RULE[fn], "x\\,[\\mathrm{rad}] = x\\,[^\\circ] \\cdot \\dfrac{\\pi}{180^\\circ}"],
+        formula: [...(v < 0 && NEG_RULE[fn] ? [`\\alpha = \\${{ sin: "arcsin", tan: "arctan" }[fn]}\\left(${vt0}\\right)`, ...NEG_RULE[fn]] : [RULE[fn]]), "x\\,[\\mathrm{rad}] = x\\,[^\\circ] \\cdot \\dfrac{\\pi}{180^\\circ}"],
         solution: `Rešitvi v stopinjah: $${sols[0]}^\\circ$ in $${sols[1]}^\\circ$.\n$${d}^\\circ = ${radTex(d)}$\n$x = ${radTex(d)} \\approx ${tx(rad, 2)}$`,
       };
     }
@@ -205,7 +214,7 @@ const trig = {
           ]),
           hint: "Enačbo deli s $\\cos x$ (preveri, da $\\cos x = 0$ ni rešitev) in dobiš enačbo za $\\tan x$.",
           data: { given: [eq], find: [big ? "x_2" : "x_1"] },
-          formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", RULE.tan],
+          formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", ...(q < 0 ? [`\\alpha = \\arctan\\left(${ft(b, a)}\\right)`, ...NEG_RULE.tan] : [`x_1 = \\arctan\\left(${ft(b, a)}\\right)`, RULE.tan])],
           solution: `Pri $\\cos x = 0$ bi bil $\\sin x = \\pm 1$, kar enačbi ne ustreza; zato smemo deliti s $\\cos x$.\n$\\tan x = ${ft(b, a)}$\n$\\arctan\\left(${ft(b, a)}\\right) \\approx ${deg(atanD(q), 2)}$\nRešitvi na $${D360}$: $${deg(sols[0], 2)}$ in $${deg(sols[1], 2)}$\n${big ? "Večja" : "Manjša"} rešitev: $x \\approx ${deg(ans)}$`,
         };
       }
@@ -234,7 +243,7 @@ const trig = {
           ]),
           hint: `Vstavi $h = ${tx(h0)}$ in izrazi $\\${fn}\\left(\\frac{\\pi t}{6}\\right)$. Za $0 \\le t < 12$ je argument med $0$ in $2\\pi$.`,
           data: { given: [model, `h = ${tx(h0)}\\ \\mathrm{m}`], find: ["t"] },
-          formula: [fn === "sin" ? "\\sin y = c:\\ y_1 = \\arcsin c,\\ y_2 = \\pi - y_1" : "\\cos y = c:\\ y_1 = \\arccos c,\\ y_2 = 2\\pi - y_1", "t = \\dfrac{6y}{\\pi}"],
+          formula: [fn === "sin" ? (s > 0 ? "\\sin y = c:\\ y_1 = \\arcsin c,\\ y_2 = \\pi - y_1" : "\\sin y = c < 0:\\ y_1 = \\pi - \\arcsin c,\\ y_2 = 2\\pi + \\arcsin c") : "\\cos y = c:\\ y_1 = \\arccos c,\\ y_2 = 2\\pi - y_1", "t = \\dfrac{6y}{\\pi}"],
           solution: `$${tx(A)} + ${Bt}\\${fn}\\left(\\frac{\\pi t}{6}\\right) = ${tx(h0)}$ $\\Rightarrow$ $\\${fn}\\left(\\frac{\\pi t}{6}\\right) = ${vT}$\nNa $[0, 2\\pi)$: $\\frac{\\pi t}{6} = ${radTex(ts[0] * 30)}$ ali $${radTex(ts[1] * 30)}$\n$t = ${ts[0]}\\ \\mathrm{h}$ ali $t = ${ts[1]}\\ \\mathrm{h}$\n${second ? "Drugič" : "Prvič"}: $t = ${ans}\\ \\mathrm{h}$`,
         };
       }
@@ -338,7 +347,7 @@ const trig = {
       answer: num(ans, 1, ms),
       hint: "Preveri, ali je $\\cos x = 0$ lahko rešitev. Nato enačbo deli s $\\cos^2 x$ in dobiš kvadratno enačbo za $\\tan x$.",
       data: { given: [eq], find: [big ? "x_{\\max}" : "x_{\\min}"] },
-      formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", RULE.tan],
+      formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", "\\tan x = m:\\ x = \\arctan m + k \\cdot 180^\\circ"],
       solution: `Če je $\\cos x = 0$, je $\\sin^2 x = 1$ in leva stran ni 0, zato smemo deliti s $\\cos^2 x$.\n$\\tan^2 x${cn(B, "\\tan x")} ${sg(C)} = 0$\n$\\tan x = ${t1}$ ali $\\tan x = ${t2}$\n${line(t1, s1)}\n${line(t2, s2)}\n${big ? "Največja" : "Najmanjša"} rešitev: $x \\approx ${deg(ans)}$`,
     };
   },

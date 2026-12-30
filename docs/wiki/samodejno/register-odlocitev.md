@@ -3,7 +3,7 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 161 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:03 UTC, odtis virov `e896ada1f1`.
+> Vir: 162 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:56 UTC, odtis virov `22a7fa976e`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje (25)
@@ -36,10 +36,11 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000030](../odlocitve/ADR-000030.md) Nič ljudem ali v javnost brez j; ključe vpiše j sam | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000029](../odlocitve/ADR-000029.md) Nit sme navaden PR združiti sama po enem pregledu | NADOMEŠČENO | PRAVILO DELA |  |  |
 
-## Kakovost in pregledi (15)
+## Kakovost in pregledi (16)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000162](../odlocitve/ADR-000162.md) Popraviti šest najslabših testov in zastoje pri namestitvi brskalnikov v CI | VELJAVNO | ZDRUŽENO | [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) | `scripts/ci/namesti-brskalnike.sh` |
 | [ADR-000161](../odlocitve/ADR-000161.md) Najdbo P0 ali P1 zapre neodvisen pregledovalec, ne ChatGPT | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000122](../odlocitve/ADR-000122.md) Napaka s posnetka je naročilo popravka | VELJAVNO | PRAVILO DELA |  | `.claude/skills/napaka-s-posnetka/SKILL.md` |
 | [ADR-000117](../odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI | ČAKA NA ODOBRITEV | NEPREVERJENO |  |  |

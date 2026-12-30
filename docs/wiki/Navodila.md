@@ -15,7 +15,7 @@ tags: [wiki/zacetek]
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 161 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:03 UTC, odtis virov `e896ada1f1`.
+> Vir: 162 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:56 UTC, odtis virov `22a7fa976e`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je

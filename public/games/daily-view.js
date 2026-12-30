@@ -190,7 +190,8 @@ export function openDaily(root, ctx) {
     } else {
       const used = st.hints;
       const pen = used * HINT_MS + st.wrong * WRONG_MS;
-      const box = p.show && p.show.type !== "seq";
+      // okvirček za vnos je v prikazu uganke (piramida, enačba z □); sicer (npr. ostanek potence) vnos pod njo (AUDIT-358)
+      const box = p.show?.type === "pyr" || !!p.show?.text?.includes("□");
       body = `<div class="card gm-dz-play">
           <div class="gm-dz-meta"><span class="gm-dz-clock">${icon("timer")}<b dir="ltr">${esc(timeText(elapsed()))}</b></span>${pen ? `<span class="gm-dz-pen" dir="ltr">+${sec(pen)} s</span>` : ""}</div>
           <p class="gm-dz-q">${tx(p.q)}</p>
@@ -295,6 +296,8 @@ export function openDaily(root, ctx) {
     if (a === "start")
       return act(async () => {
         const r = await post("start", {});
+        // po polnoči (UTC) je strežnik začel uganko novega dne: naloži tisto (AUDIT-358)
+        if (r.day !== info.day) return load();
         st = r;
         info.status[level] = r;
         if (r.done) return load();
