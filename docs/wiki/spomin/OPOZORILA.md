@@ -20,3 +20,4 @@
 - register: ADR-000155: izjema_od kaže na neobstoječ ADR-000140
 - register: ADR-000155: izjema_od kaže na neobstoječ ADR-000083
 - register: ADR-000156: povezane kaže na neobstoječ ADR-000072
+- register: ADR-000157: povezane kaže na neobstoječ ADR-000065

@@ -32,6 +32,7 @@
 
 ## Zadnje odločitve
 
+- 26. 11. 2026 [ADR-000157](cakajo/ADR-000157.md) V preglede vključi tudi človeške strokovnjake
 - 26. 11. 2026 [ADR-000156](cakajo/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo
 - 30. 12. 2026 [ADR-000155](cakajo/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice
 - 29. 12. 2026 [ADR-000154](cakajo/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF
