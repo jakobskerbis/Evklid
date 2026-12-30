@@ -7,7 +7,7 @@ avtor: AI
 
 V roki držiš utež z maso $5\,\mathrm{kg}$, podlaht je vodoravna. Teža uteži je približno $49\,\mathrm{N}$. Biomehanski modeli mišic, preverjeni z elektromiografijo, pa pokažejo, da dvoglava nadlaktna mišica (biceps) pri tem vleče s silo okoli $400\,\mathrm{N}$ – osemkrat več, kot je teža uteži. Če bi o sili razmišljal le kot o »potegu, ki mora uravnotežiti drug poteg«, bi pričakoval približno $49\,\mathrm{N}$. Meritve tega ne potrdijo.
 
-Razlaga je v tem, **kje** sila prijemlje. Kita bicepsa je pripeta na podlaket le okoli $4\,\mathrm{cm}$ od komolca, utež pa je od komolca oddaljena okoli $33\,\mathrm{cm}$. Za zasuk okoli komolca ne šteje sama sila, ampak sila, pomnožena z razdaljo od osi: $F_b \cdot 0{,}04\,\mathrm{m}$ mora biti enako $49\,\mathrm{N} \cdot 0{,}33\,\mathrm{m}$, od tod $F_b \approx 405\,\mathrm{N}$. Ta zmnožek je **moment sile**. Isto orodje določa silo v vijaku, ki drži konzolo, preobremenitev žerjava, sile v podporah nosilca in silo, s katero ortodontska žica premika zob. Vsa statika, od ravnotežja nosilcev do paličij, stoji na dveh pojmih te lekcije: na sili kot vektorju z nosilko in na momentu.
+Razlaga je v tem, **kje** sila prijemlje. Kita bicepsa je pripeta na podlaket le okoli $4\,\mathrm{cm}$ od komolca, utež pa je od komolca oddaljena okoli $33\,\mathrm{cm}$. Za zasuk okoli komolca ne šteje sama sila, ampak sila, pomnožena z razdaljo od osi: $F_b \cdot 0{,}04\,\mathrm{m}$ mora biti enako $49\,\mathrm{N} \cdot 0{,}33\,\mathrm{m}$, od tod $F_b \approx 404\,\mathrm{N}$. Ta zmnožek je **moment sile**. Isto orodje določa silo v vijaku, ki drži konzolo, preobremenitev žerjava, sile v podporah nosilca in silo, s katero ortodontska žica premika zob. Vsa statika, od ravnotežja nosilcev do paličij, stoji na dveh pojmih te lekcije: na sili kot vektorju z nosilko in na momentu.
 
 ## Razlaga
 
@@ -292,7 +292,7 @@ Pravokotna plošča ima oglišča $O(0; 0)$, $A(4; 0)$, $B(4; 3)$ in $C(0; 3)$, 
 3. Skupaj: $M_{RO} = 24 + 24 - 9 - 10 = 29\,\mathrm{kN\,m}$.
 4. Nosilka: $xF_{Ry} - yF_{Rx} = M_{RO}$, torej $2x + 5y = 29$ (v metrih).
 5. Presečišča: pri $y = 0$ je $x = 14{,}5\,\mathrm{m}$, pri $x = 0$ je $y = 5{,}8\,\mathrm{m}$. Nosilka teče zunaj plošče, kar je dovoljeno: rezultanta je računski nadomestek, ne sila, ki bi morala prijemati na plošči.
-6. Razdalja nosilke od $O$: $d = M_{RO}/F_R \approx 29/5{,}39\,\mathrm{m} \approx 5{,}39\,\mathrm{m}$.
+6. Razdalja nosilke od $O$: $d = M_{RO}/F_R = 29/\sqrt{29}\,\mathrm{m} \approx 5{,}39\,\mathrm{m}$.
 7. Odgovor: redukcija na $O$ da silo $(-5; 2)\,\mathrm{kN}$ in dvojico $29\,\mathrm{kN\,m}$; rezultanta $5{,}39\,\mathrm{kN}$ leži na premici $2x + 5y = 29$, ki seka os $x$ pri $14{,}5\,\mathrm{m}$ in os $y$ pri $5{,}8\,\mathrm{m}$.
 
 ## Drugače: Na sliki

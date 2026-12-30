@@ -216,8 +216,8 @@ Vzporedni tirnici z razmikom $0{,}40\,\mathrm{m}$ sta nagnjeni za $30^\circ$ pro
 3. Drugi Newtonov zakon vzdolž klanca: $ma = mg\sin\alpha - \dfrac{B^2l^2v\cos^2\alpha}{R}$. Zaviralna sila raste s hitrostjo, zato pospešek pada proti nič.
 4. Končna hitrost ($a = 0$): $v_k = \dfrac{mgR\sin\alpha}{B^2l^2\cos^2\alpha} = \dfrac{0{,}050 \cdot 9{,}81 \cdot 0{,}50 \cdot 0{,}50}{0{,}60^2 \cdot 0{,}40^2 \cdot 0{,}75}\,\mathrm{m/s} \approx 2{,}84\,\mathrm{m/s}$.
 5. Tok: $I = \dfrac{0{,}60 \cdot 0{,}40 \cdot 2{,}84 \cdot 0{,}866}{0{,}50}\,\mathrm{A} \approx 1{,}18\,\mathrm{A}$.
-6. Moč teže: $mg\sin\alpha \cdot v_k = 0{,}050 \cdot 9{,}81 \cdot 0{,}50 \cdot 2{,}84\,\mathrm{W} \approx 0{,}696\,\mathrm{W}$; toplotna moč $I^2R = 1{,}18^2 \cdot 0{,}50\,\mathrm{W} \approx 0{,}696\,\mathrm{W}$. Splošno: pri $a = 0$ je $mg\sin\alpha = B^2l^2v_k\cos^2\alpha/R$, pomnoženo z $v_k$ to da $mg\sin\alpha\,v_k = (Blv_k\cos\alpha)^2/R = I^2R$.
-7. Odgovor: $v_k = mgR\sin\alpha/(B^2l^2\cos^2\alpha) \approx 2{,}84\,\mathrm{m/s}$, tok je okoli $1{,}18\,\mathrm{A}$; vsa sproščena potencialna energija se pretvori v toploto na uporu.
+6. Moč teže: $mg\sin\alpha \cdot v_k = 0{,}050 \cdot 9{,}81 \cdot 0{,}50 \cdot 2{,}839\,\mathrm{W} \approx 0{,}696\,\mathrm{W}$; toplotna moč $I^2R = 1{,}18^2 \cdot 0{,}50\,\mathrm{W} \approx 0{,}696\,\mathrm{W}$. Splošno: pri $a = 0$ je $mg\sin\alpha = B^2l^2v_k\cos^2\alpha/R$, pomnoženo z $v_k$ to da $mg\sin\alpha\,v_k = (Blv_k\cos\alpha)^2/R = I^2R$.
+7. Odgovor: $v_k = mgR\sin\alpha/(B^2l^2\cos^2\alpha) \approx 2{,}84\,\mathrm{m/s}$, tok je okoli $1{,}18\,\mathrm{A}$; pri končni hitrosti se vsa sproščena potencialna energija pretvori v toploto na uporu.
 
 ### Naloga 2
 

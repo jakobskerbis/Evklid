@@ -93,7 +93,7 @@ Zavrti se v nasprotno smer. Med teboj in kolesom delujejo le notranje sile, zato
 
 ### Ravnovesje in postopek
 
-**7. Ravnovesje togega telesa.** Togo telo miruje, če sta izpolnjena oba pogoja:
+**7. Ravnovesje togega telesa.** Togo telo, ki na začetku miruje, ostane na miru, če sta ves čas izpolnjena oba pogoja:
 
 $$\sum\vec{F} = 0, \qquad \sum\vec{M} = 0.$$
 
@@ -117,7 +117,7 @@ $M = rF\sin\varphi$
 **Rešitev:**
 
 1. Šteje le pravokotna razdalja od osi do nosilke sile, zato je ročica $r_\perp = r\sin\varphi = 0{,}25\,\mathrm{m} \cdot \sin 60^\circ \approx 0{,}217\,\mathrm{m}$.
-2. Navor: $M = r_\perp F = 0{,}217\,\mathrm{m} \cdot 80\,\mathrm{N} \approx 17{,}3\,\mathrm{N\,m}$.
+2. Navor: $M = r_\perp F = 0{,}2165\,\mathrm{m} \cdot 80\,\mathrm{N} \approx 17{,}3\,\mathrm{N\,m}$.
 3. Pri pravokotni sili bi bil navor $0{,}25 \cdot 80\,\mathrm{N\,m} = 20\,\mathrm{N\,m}$, kar je največ, kar lahko s to silo dosežemo.
 4. Odgovor: navor na matico je približno $17{,}3\,\mathrm{N\,m}$.
 
@@ -158,7 +158,7 @@ $J_1\omega_1 = J_2\omega_2$, $\omega = 2\pi\nu$, $W_k = \tfrac{1}{2}J\omega^2 = 
 1. Teža in sila ležaja sta vzporedni z osjo ali imata nosilko skozi njo, zato nimata navora okoli navpične osi. Vrtilna količina se ohranja.
 2. $\nu_2 = \nu_1 J_1/J_2 = 0{,}50\,\mathrm{s^{-1}} \cdot 6{,}0/2{,}0 = 1{,}5\,\mathrm{s^{-1}}$.
 3. Za energijo potrebujemo kotni hitrosti v $\mathrm{s^{-1}}$, ne obratov na sekundo: $\omega_1 = 2\pi \cdot 0{,}50\,\mathrm{s^{-1}} = \pi\,\mathrm{s^{-1}} \approx 3{,}14\,\mathrm{s^{-1}}$, $\omega_2 = 3\pi\,\mathrm{s^{-1}} \approx 9{,}42\,\mathrm{s^{-1}}$.
-4. $W_{k1} = \tfrac{1}{2} \cdot 6{,}0 \cdot 3{,}14^2\,\mathrm{J} \approx 29{,}6\,\mathrm{J}$, $W_{k2} = \tfrac{1}{2} \cdot 2{,}0 \cdot 9{,}42^2\,\mathrm{J} \approx 88{,}8\,\mathrm{J}$.
+4. $W_{k1} = \tfrac{1}{2} \cdot 6{,}0 \cdot 3{,}14^2\,\mathrm{J} \approx 29{,}6\,\mathrm{J}$, $W_{k2} = \tfrac{1}{2} \cdot 2{,}0 \cdot 9{,}425^2\,\mathrm{J} \approx 88{,}8\,\mathrm{J}$.
 5. Kinetična energija se je povečala za približno $59{,}2\,\mathrm{J}$. Ker je $W_k = \Gamma^2/(2J)$ in se $\Gamma$ ohranja, se energija poveča za faktor $J_1/J_2 = 3$.
 6. Obratno vprašanje: iz $J_1\nu_1 = J_3\nu_3$ je $J_3 = 6{,}0 \cdot 0{,}50/2{,}0\,\mathrm{kg\,m^2} = 1{,}5\,\mathrm{kg\,m^2}$.
 7. Delo mišic je sprememba kinetične energije: $\Gamma = J_1\omega_1 = 6{,}0 \cdot \pi\,\mathrm{kg\,m^2/s} \approx 18{,}85\,\mathrm{kg\,m^2/s}$, $W_{k3} = \Gamma^2/(2J_3) = 18{,}85^2/3{,}0\,\mathrm{J} \approx 118{,}4\,\mathrm{J}$, zato $A = 118{,}4\,\mathrm{J} - 29{,}6\,\mathrm{J} \approx 88{,}8\,\mathrm{J}$. Delo raste kot $1/J_3$, zato vsako nadaljnje zmanjšanje $J$ stane več.

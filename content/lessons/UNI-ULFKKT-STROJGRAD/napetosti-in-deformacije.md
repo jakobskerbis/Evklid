@@ -219,7 +219,7 @@ $\sigma = \dfrac{F}{A}$, $\varepsilon = \dfrac{\sigma}{E}$, $\Delta L = \varepsi
 :::premisli
 Kolikšna sta $\varepsilon$ in $\Delta L$, in koliko je kost oddaljena od porušitve?
 ---
-$\varepsilon = -6{,}76/17\,000 \approx -3{,}98 \cdot 10^{-4}$, $\Delta L \approx -3{,}98 \cdot 10^{-4} \cdot 400\,\mathrm{mm} \approx -0{,}16\,\mathrm{mm}$. Napetost je okoli $28$-krat manjša od tlačne trdnosti; kost je pri stoji močno predimenzionirana, ker mora prenesti še sunke, upogib in utrujanje.
+$\varepsilon = -2500/(370 \cdot 17\,000) \approx -3{,}97 \cdot 10^{-4}$, $\Delta L \approx -3{,}97 \cdot 10^{-4} \cdot 400\,\mathrm{mm} \approx -0{,}16\,\mathrm{mm}$. Napetost je okoli $28$-krat manjša od tlačne trdnosti; kost je pri stoji močno predimenzionirana, ker mora prenesti še sunke, upogib in utrujanje.
 :::
 
 ## Pogoste napake

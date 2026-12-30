@@ -255,7 +255,7 @@ Izpelji čas vzpona sistema prvega reda in pokaži, da je $t_r \approx 0{,}35/B$
 3. $t_r = t_2 - t_1 = \tau\ln 9 \approx 2{,}197\,\tau$.
 4. Vstavimo $\tau = 1/(2\pi B)$: $t_r = \ln 9/(2\pi B) \approx 0{,}350/B$.
 5. Naj bo $t_s = q\,t_o$. Relativna napaka je $t_m/t_s - 1 = \sqrt{1 + 1/q^2} - 1$.
-6. Pogoj $\sqrt{1 + 1/q^2} \le 1{,}05$ da $1/q^2 \le 1{,}1025 - 1 = 0{,}1025$, torej $q \ge 3{,}12$.
+6. Pogoj $\sqrt{1 + 1/q^2} \le 1{,}05$ da $1/q^2 \le 1{,}1025 - 1 = 0{,}1025$, torej $q \ge 3{,}13$.
 7. Preverba: pri $q = 3$ je napaka $5{,}4\,\%$, pri $q = 5$ pa $2{,}0\,\%$.
 8. Odgovor: $t_r = \ln 9/(2\pi B) \approx 0{,}35/B$; osciloskop mora biti vsaj okoli $3$-krat hitrejši od signala za napako do $5\,\%$, za napako okoli $2\,\%$ pa $5$-krat.
 
