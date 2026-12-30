@@ -5,4 +5,4 @@
 
 - Koordinator B (profil B, docs/koordinacija.md §2): ni delovnega zapisa
 - PR [#1423](https://github.com/jakobskerbis/Evklid/pull/1423): **spor z main**, CI rdeč (2)
-- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): CI rdeč (1)
+- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): **spor z main**, CI rdeč (1)
