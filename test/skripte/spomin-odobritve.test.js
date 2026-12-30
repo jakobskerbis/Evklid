@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { razcleni } from "../../scripts/spomin/format.mjs";
-import { napakeZapisa, napakeRegistra, prekrij, pokriva, jeDokaz, zapecati } from "../../scripts/spomin/odlocitve.mjs";
+import { lokalne, napakeZapisa, napakeRegistra, prekrij, pokriva, jeDokaz, zapecati } from "../../scripts/spomin/odlocitve.mjs";
 import { glede } from "../../scripts/spomin/preveri.mjs";
 import { izvor, pripravi, pospravi, g, sp, klon, naZivi, ODL, adr } from "../pomocniki/spomin-repo.js";
 
@@ -184,6 +184,28 @@ test("varovalke: odločitve z main v PR ne morejo izginiti ali se vrniti na star
   assert.deepEqual(glede(b).napake, []);
   fs.rmSync(path.join(b, `docs/wiki/odlocitve/${x}.md`));
   assert.match(sp(b, ["preveri"]).izpis, /nikoli ne izbriše/);
+});
+
+test("varovalke: preklic že nadomeščene ne obudi prve; verige med nitmi se uskladijo v enem zagonu", () => {
+  const [a, b, c] = ["ver1", "ver2", "ver3"].map(klon);
+  const stanje = (k, id) => { g(k, "fetch", "-q", "origin"); return sp(k, ["isci", id, "--vse"]).izpis.match(new RegExp(`${id} \\[([^;]+);`))[1]; };
+  const x = idIz(sp(a, ODL("X")));
+  zdruzi(a, "x");
+  const y = idIz(sp(a, ODL("Y", ["--nadomesca", x]))), z = idIz(sp(a, ODL("Z", ["--nadomesca", y])));
+  for (const id of [z, y]) assert.equal(sp(a, ["popravi", id, "--stanje", "ZAVRNJENO", "--odobritev", "kartica »Ne obema«"]).koda, 0);
+  assert.equal(stanje(c, x), "NADOMEŠČENO", "druge niti vidijo isto kot avtor");
+  // A: Y2 nadomesti X2; B: W nadomesti X2 in V. Naslednji popravek v A pripelje W, z njo pa tudi stanje V.
+  const x2 = idIz(sp(a, ODL("X2"))), v = idIz(sp(a, ODL("V")));
+  const y2 = idIz(sp(a, ODL("Y2", ["--nadomesca", x2]))), w = idIz(sp(b, ODL("W", ["--nadomesca", x2, "--nadomesca", v])));
+  sp(a, ["popravi", y2, "--pr", "7"]); sp(a, ["popravi", x2, "--pr", "7"]); sp(a, ["ustvari"]);
+  assert.deepEqual(napakeRegistra(lokalne(a)), []);
+  // Zaostala veja prevzame zapis, ki kaže na odločitev, ki je že na main in ne čaka več.
+  const zaostala = klon("ver4"), q = idIz(sp(a, ODL("Q")));
+  zdruzi(a, "q"); sp(a, ["osvezi"]); assert.equal(cakajoci(q), null);
+  const r = idIz(sp(a, ODL("R", ["--povezane", q])));
+  assert.equal(sp(zaostala, ["prevzemi", r]).koda, 0);
+  assert.deepEqual(napakeRegistra(lokalne(zaostala)), []);
+  assert.ok(w);
 });
 
 test("varovalke: nadomestitev že nadomeščene, zavrnitev veljavne in odstranjen napačen PR so popolni", () => {

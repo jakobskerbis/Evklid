@@ -265,7 +265,7 @@ export function popravi(koren, id, sprememba, { izDatoteke = false } = {}) {
     if (ovire.length) throw new Error(`NEVELJAVNO\n${ovire.join("\n")}`);
     const spremembe = new Map([[`${CAKAJO}/${id}.md`, besedilo]]);
     // Preklic (zavrnitev, vrnitev v predlog) veljavne odločitve ne obudi tiste, ki jo je nadomestila: to stanje se zapiše izrecno (obudi jo samo nov vpis).
-    if (ZAVEZUJE.includes(z.meta.stanje) && ![...ZAVEZUJE, "NADOMEŠČENO"].includes(meta.stanje)) for (const s of meta.nadomesca || []) { const t = vsi.find((x) => x.id === s); if (t?.meta.stanje === "NADOMEŠČENO") spremembe.set(`${CAKAJO}/${s}.md`, zapecati(t.meta, t.telo)); }
+    if ([...ZAVEZUJE, "NADOMEŠČENO"].includes(z.meta.stanje) && ![...ZAVEZUJE, "NADOMEŠČENO"].includes(meta.stanje)) for (const s of meta.nadomesca || []) { const t = vsi.find((x) => x.id === s); if (t?.meta.stanje === "NADOMEŠČENO") spremembe.set(`${CAKAJO}/${s}.md`, zapecati(t.meta, t.telo)); }
     return { spremembe, rezultat: { id, besedilo, stare } };
   }, () => `Spomin: ${id} ${[...Object.keys(sprememba), izDatoteke && "besedilo"].filter(Boolean).join(", ")}`);
   if (izid.ok) for (const x of [izid.rezultat, ...izid.rezultat.stare]) zapisiLokalno(koren, x.id, x.besedilo);
@@ -299,7 +299,7 @@ export function prevzemiCakajoce(koren, idji = []) {
         spremembe.set(`${CAKAJO}/${id}.md`, besedilo);
       }
       // Na kar kaže prevzeti zapis in še čaka, gre zraven, sicer bi PR padel na »neobstoječ ADR«.
-      for (const k of ["nadomesca", "nadomescena_z", "izjema_od", "povezane"]) for (const x of z.meta[k] || []) if (!doma.has(x) && cakajo.has(x) && !vrsta.includes(x)) vrsta.push(x);
+      for (const k of ["nadomesca", "nadomescena_z", "izjema_od", "povezane"]) for (const x of z.meta[k] || []) if (!doma.has(x) && (cakajo.has(x) || main.has(x)) && !vrsta.includes(x)) vrsta.push(x);
       if (l && !l.rocno && c && String(l.meta.spremenjeno) > String(z.meta.spremenjeno) && pokriva(l, c)) { obdrzani.push(id); continue; }
       zapisani.push({ id, besedilo });
     }

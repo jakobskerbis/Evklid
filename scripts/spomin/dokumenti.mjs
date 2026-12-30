@@ -162,7 +162,8 @@ export function izracunaj(koren) {
   return Object.fromEntries(Object.entries(STRANI).map(([p, f]) => [p, f(vsi)]));
 }
 export function ustvari(koren) {
-  const popravljeno = uskladiNadomestitve(koren);
+  let popravljeno = 0;
+  for (let n, krog = 0; krog < 20 && (n = uskladiNadomestitve(koren)); krog++) popravljeno += n; // prevzeta odločitev lahko nadomesti še katero
   const izid = [];
   for (const [pot, b] of Object.entries(izracunaj(koren))) {
     const abs = path.join(koren, pot);
