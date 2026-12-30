@@ -1663,7 +1663,8 @@ a.ref-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
   .tb-ans::details-content { content-visibility: visible; }
 }
 
-/* Test predznanja v lekciji: na telefonu je gumb nad pojasnilom, da ob odprtju ni pod krogi Nazaj · 1/12 · Naprej. */
+/* Test predznanja v lekciji je nad namigom in cilji (textbook.js), na telefonu gumb nad pojasnilom, da ob odprtju ni pod krogi
+   Nazaj · 1/12 · Naprej (nočni preizkus 26.–29. 12.: v WebKitu na 390 × 664 je bil). */
 @media (max-width: 760px) {
   .tb-pretest { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .tb-pretest > * { margin: 0; }
