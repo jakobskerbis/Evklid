@@ -157,6 +157,16 @@ test("tanko črevo leži za veliko pečico in ne sili skoznjo; oporek je zaprt l
     const [xA, xV, xP] = [naVisini(M, 1), naVisini(M, 2), naVisini(await del(`${d}/zile.glb`, "Superior mesenteric artery"))];
     assert.ok(xV < xA - 0.002, `${d}: vena desno od arterije (${xV}, ${xA})`);
     assert.ok(Math.abs(xA - xP) < 0.004, `${d}: deblo na mestu zgornje oporkove arterije (${xA}, ${xP})`);
+    // žile ležijo na listu, spredaj ne gledajo ven in ne sekajo sosednjih organov (globina, m)
+    const jeZila = (i) => Math.min(M.barva[i][1], M.barva[i][2]) < 0.5, tz = M.t.filter((_, i) => jeZila(i)), list = { t: M.t, I: [] };
+    for (let i = 0; i < M.I.length; i += 3) if (!jeZila(M.I[i]) && !jeZila(M.I[i + 1]) && !jeZila(M.I[i + 2])) list.I.push(M.I[i], M.I[i + 1], M.I[i + 2]);
+    const obListu = obPloskvi(tz, list), nadPragom = (f) => obListu.filter(f).length / obListu.length;
+    assert.ok(nadPragom(([z, a]) => z < a - 0.004) < 0.04, `${d}: žile visijo za oporkom`);
+    assert.ok(nadPragom(([z, , b]) => z > b + 0.001) < 0.005, `${d}: žile gledajo skozi oporek med zanke`);
+    for (const [ime, o] of [["dvanajstnik", D], ["leva skupna črevnična arterija", Z[0]], ["desna skupna črevnična arterija", Z[1]]]) {
+      const globina = Math.max(...obPloskvi(tz, o).map(([z, a, b]) => Math.min(z - a, b - z)));
+      assert.ok(globina < 0.0035, `${d}: žila sega ${(globina * 1000).toFixed(1)} mm v organ ${ime}`);
+    }
     const skozi = delez(obPloskvi(zanke, M), ([z, naj]) => z < naj - 0.001), predOporekom = (deli) => delez(obPloskvi(deli.flatMap((u) => u.t), M), ([z, , naj]) => z > naj + 0.001);
     assert.ok(skozi < 0.02, `${d}: ${(skozi * 100).toFixed(2)} % točk črevesa gleda skozi oporek`);
 for (const [ime, deli] of [["sečevodov", U], ["dvanajstnika", [D]], ["medeničnih arterij", Z]]) {

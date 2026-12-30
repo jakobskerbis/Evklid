@@ -362,17 +362,23 @@ def zile_oporka(rob, koren, ploskve, ds, m):
         if not kos.any():
             continue
         del_ = kos == np.bincount(kos[kos > 0]).argmax()
-        p, z = p[del_], nd.minimum_filter1d(z[del_], 9)
+        p, z = p[del_], nd.minimum_filter1d(z[del_], 5)
         L = np.linalg.norm(np.diff(p, axis=0), axis=1).sum() if len(p) > 3 else 0
         if L < 4:
             continue
-        k = np.linspace(0, len(p) - 1, max(2, int(round(L / (ds if m < 6 or r0 > 0.9 else 0.6 * ds))) + 1))
+        k = np.linspace(0, len(p) - 1, max(2, int(round(L / (0.75 * ds if r0 > 0.9 else ds if m < 6 else 0.6 * ds))) + 1))
         P = np.stack([np.interp(k, np.arange(len(p)), x) for x in (p[:, 0], p[:, 1], nd.gaussian_filter1d(z, 1.5))], 1)
         r = np.linspace(r0, r1, len(P))[:, None]
         if r0 > 0.9:                                                 # debla in veje se proti koncu stanjšajo
             r *= 0.4 + 0.6 * np.clip(np.arange(len(P))[::-1] * L / (len(P) - 1) / (40 if r0 > 2 else 14), 0, 1)[:, None]
         zp = ploskev(P[:, :2])
-        P[:, 2] = np.fmin(P[:, 2], zp + 0.2 * r[:, 0])                # tudi čez grebene lista ostane vidna
+        zp = np.where(np.isnan(zp), P[:, 2], zp)
+        P[:, 2] = np.clip(P[:, 2], zp - 0.5 * r[:, 0] - 1.6, zp + 0.2 * r[:, 0])  # čez grebene ostane vidna, čez kotanje ne visi v zraku
+        A, B, ras = P[:-1], P[1:], np.zeros(len(P) - 1)
+        for w in (0.25, 0.5, 0.75):                                  # list med točkama cevke ne sme viseti čeznjo
+            q = A * (1 - w) + B * w
+            ras = np.fmax(ras, q[:, 2] - ploskev(q[:, :2]) - 0.2 * r[1:, 0])
+        P[:, 2] -= np.maximum(np.r_[0, ras], np.r_[ras, 0])
         rob_ = np.minimum(np.arange(len(P)), np.arange(len(P))[::-1]) * L / (len(P) - 1) / (9 if r0 > 2 else 4)
         P[:, 2] += (1.9 * (1 - np.clip(rob_, 0, 1)) * (r0 > 0.9) - 0.35) * r[:, 0]  # konca debel in vej potoneta v maščevje
         meja, spredaj = ovira(P[:, :2]) - 1.4, sprednja(P[:, :2])
@@ -380,6 +386,7 @@ def zile_oporka(rob, koren, ploskve, ds, m):
         blizu = P[:, 2] - r[:, 0] < meja
         r[blizu, 0] = np.clip((spredaj - meja)[blizu] / 2, 0.5 * r[blizu, 0], r[blizu, 0])
         P[:, 2] = np.where(blizu, np.maximum(P[:, 2], np.minimum(meja + r[:, 0], spredaj)), P[:, 2])
+        P[:, 2] = np.minimum(P[:, 2], np.maximum(spredaj - 0.9 * r[:, 0], zp - r[:, 0]))  # spredaj, med zankami, ne pogleda ven
         t = np.gradient(P, axis=0)
         t /= np.linalg.norm(t, axis=1, keepdims=True)
         u = np.cross(t, [0, 0, 1.0])
