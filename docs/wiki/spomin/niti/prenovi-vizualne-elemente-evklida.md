@@ -3,10 +3,10 @@ nit: Prenovi vizualne elemente Evklida
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-fkdbjx
-commit: af4e42990836
+commit: d84413e1adac
 pr: ["1714"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T17:04Z
+posodobljeno: 2026-12-30T20:06Z
 prebral: 2026-12-30T16:52Z
 ---
 # Prenovi vizualne elemente Evklida
@@ -17,11 +17,15 @@ Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 
 ## Zdaj
 
-Čaka nočno objavo 31. 12. med 3. in 5. uro
+Popravek AUDIT-387 (ikone3d ob evklid:theme)
 
 ## Naslednji korak
 
-31. 12. ob 5:10 preveri evklid.app (ikone-3d/zap.webp 200, videz), javi j, zapri nit
+Test, popravek, pregled, CI, združitev, SHA niti pregledov
+
+## Navodila j v tej niti
+
+- 2026-12-30 20:06Z: j 30. 12. 20:04 UTC na kartici »Popravi vseh osem«: popravek AUDIT-387, po pregledu in zelenem CI združitev brez nove kartice
 
 ## Odobritve
 
@@ -33,4 +37,4 @@ Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 
 ## Neshranjene spremembe
 
-5 datotek ni v commitu in jih izguba vsebnika izbriše: `docs/wiki/Navodila.md`, `docs/wiki/Odlocitve.md`, `docs/wiki/odlocitve/ADR-000163.md`, `docs/wiki/samodejno/register-odlocitev.md`, `docs/wiki/spomin/ZAVRNJENE-RESITVE.md`
+Delovna mapa je čista.
