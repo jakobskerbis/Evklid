@@ -13,19 +13,17 @@ const EPS = Number.EPSILON;
 const fin = Number.isFinite;
 
 const PREKINJENO = Symbol("prekinjeno");
-let prekinjen = false; // zadnji klic je presegel čas: izida si ne zapomnimo
 
 /**
- * f′(x) (d je simbolna ali, s stevilski = true, številska vrednost odvoda v x) ali NaN, kjer odvoda ni. Pri dragi f (integral, vsota v
+ * f′(x) (d je simbolna ali, s stevilski = true, številska vrednost odvoda v x) ali NaN, kjer odvoda ni. Pri
+ * številskem d vrne ustaljeno povprečje levega in desnega odvoda, ki je natančnejše od sredinske razlike. Pri dragi f (integral, vsota v
  * vrstici) preverjanje traja največ ~40 ms; če ne konča, velja d, kot pred AUDIT-323 (izid ni odvisen od dela pregleda).
  */
 export function odvodVTocki(f, x, d, stevilski = false) {
-  prekinjen = false;
   try {
     return preveri(f, x, d, Date.now() + 40, stevilski);
   } catch (e) {
     if (e !== PREKINJENO) throw e;
-    prekinjen = true;
     return fin(d) ? d : NaN;
   }
 }
@@ -120,6 +118,7 @@ function preveri(f, x, d, rok, stevilski) {
       return {
         ...o,
         napaka,
+        k,
         rel,
         raste:
           rel > 1e-2 &&
@@ -141,16 +140,24 @@ function preveri(f, x, d, rok, stevilski) {
         .filter((o) => o && o.rel <= 1e-2)
         .map((o) => Math.abs(o.D)),
     );
-  const strani = vse.map((ocene) => {
+  // prvi (največji) korak, pri katerem se stran ustali sama po sebi (rel ≤ 10⁻²)
+  const prvi = vse.map((ocene) =>
+    ocene.findIndex((o) => o && !o.raste && o.rel <= 1e-2),
+  );
+  const strani = vse.map((ocene, i) => {
     let naj = null;
     const brezRasti = ocene.some((o) => o && !o.raste);
-    for (const o of ocene)
-      if (
-        o &&
-        !(o.raste && brezRasti) &&
-        (!naj || o.napaka / Math.max(Math.abs(o.D), T, 1e-300) < naj.ocena)
-      )
-        naj = { ...o, ocena: o.napaka / Math.max(Math.abs(o.D), T, 1e-300) };
+    // ocena, ustaljena sama po sebi, ima prednost pred tisto, ki je majhna le ob merilu T. Te so tudi le pri koraku,
+    // ki ni veliko daljši od tistega, kjer se ustali druga stran: pri hitrem nihanju so ocene z velikim korakom vse
+    // omejene z razponom f/h in zato blizu 0 (sin(x³) pri 7637)
+    const sama = prvi[i] >= 0;
+    const od = sama || prvi[1 - i] < 0 ? 0 : prvi[1 - i] - 2;
+    for (const o of ocene) {
+      if (!o || o.k < od || (o.raste && brezRasti) || (sama && o.rel > 1e-2))
+        continue;
+      const ocena = o.napaka / Math.max(Math.abs(o.D), T, 1e-300);
+      if (!naj || ocena < naj.ocena) naj = { ...o, ocena };
+    }
     // ocena, ki z vsakim manjšim korakom zraste (brez šuma), ne konvergira: navpična tangenta ali konica (|x|^p, p > 0,2:
     // ×10^((1 − p)/2) na korak); rast ×√10 na korak je šum ∝ 1/h, ki ga meja šuma iz vrednosti f ne ujame
     // (10¹¹·ln(x² + 1) pri 0)
@@ -163,6 +170,7 @@ function preveri(f, x, d, rok, stevilski) {
     const q = z.slice(1).map((v, i) => Math.log(v / z[i]));
     if (naj)
       naj.raste =
+        naj.rel > 1e-2 && // ustaljena ocena ne raste (sin(x²) pri 37811,8)
         q.length === 3 &&
         q.every((v) => v > Math.log(1.03) && v < Math.log(2.5)) &&
         Math.min(...q) >= 0.6 * Math.max(...q);
@@ -182,9 +190,11 @@ function preveri(f, x, d, rok, stevilski) {
     return NaN; // vogal
   if (!fin(d)) return NaN;
   const sred = (L.D + R.D) / 2;
+  // številski d (sredinska razlika) je pogosto manj natančen od ustaljenih enostranskih ocen (vsote, max(sin(10x); −2))
+  if (stevilski && ustaljeni) return sred;
   return !ustaljeni ||
     Math.abs(d - sred) <=
-      3 * (L.napaka + R.napaka) + 1e-6 * (Math.abs(sred) + Math.abs(d))
+      3 * (L.napaka + R.napaka) + 1e-6 * (Math.abs(sred) + Math.abs(d)) + 1e-300
     ? d
     : NaN;
 }
@@ -195,7 +205,7 @@ export function zapomni(fn) {
   return (x) => {
     if (zadnji && Object.is(zadnji.x, x)) return zadnji.y;
     const y = fn(x);
-    zadnji = prekinjen ? null : { x, y }; // prekinjenega izida (čas) ne zapomnimo
+    zadnji = { x, y }; // tudi izid po izteku časa (d): ob premikanju pogleda se ne računa znova
     return y;
   };
 }

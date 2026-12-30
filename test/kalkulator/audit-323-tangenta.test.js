@@ -92,6 +92,38 @@ test("AUDIT-323: gladke funkcije ohranijo odvod v točki", () => {
   }
 });
 
+test("AUDIT-323: vrstice brez simbolnega odvoda in hitro nihanje (pregled 5, #1680)", () => {
+  const vsota = (n, x, g) =>
+    Array.from({ length: n }, (_, i) => g(i + 1, x)).reduce((a, b) => a + b, 0);
+  for (const [f, x, k] of [
+    [
+      "y = ∑_(n=1)^(20) sin(n x)/n",
+      -4.71,
+      vsota(20, -4.71, (n, x) => Math.cos(n * x)),
+    ],
+    [
+      "y = ∑_(n=1)^(5) sin((2n-1)x)/(2n-1)",
+      5.97,
+      vsota(5, 5.97, (n, x) => Math.cos((2 * n - 1) * x)),
+    ],
+    ["y = max(sin(10x),-2)", 35.42, 10 * Math.cos(354.2)],
+    ["y = max(sqrt(x),-1)", 0.001, 1 / (2 * Math.sqrt(0.001))],
+    ["y = mod(x,3)", 2.99999, 1],
+    ["y = frac(x)", 0.99999, 1],
+    [
+      "y = sin(x^2)",
+      -40105.2989485,
+      2 * -40105.2989485 * Math.cos(40105.2989485 ** 2),
+    ],
+  ]) {
+    const d = vrstica(f);
+    assert.ok(
+      Math.abs(d.at(x) - k) < 1e-7 * Math.max(1, Math.abs(k)),
+      `${f} pri ${x}: ${d.at(x)}`,
+    );
+  }
+});
+
 test("AUDIT-323: odvodVTocki ne vrže napake", () => {
   assert.ok(Number.isNaN(odvodVTocki((x) => Math.abs(x), 0, 0)));
   assert.equal(
