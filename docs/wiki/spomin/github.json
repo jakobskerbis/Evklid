@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1714,
-   "title": "Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-fkdbjx"
-   }
-  },
-  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
@@ -207,15 +199,15 @@
   "1708": "združen 30. 12. 2026",
   "1709": "združen 30. 12. 2026",
   "1710": "združen 30. 12. 2026",
+  "1714": "združen 30. 12. 2026",
   "1715": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
-  "1471": "CI zelen",
-  "1714": "**spor z main**, CI zelen"
+  "1471": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -239,6 +231,7 @@
   "Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo (#1677)",
   "Laboratorij: fotografski prikaz za pet poskusov (galvanski člen, slina, energija, hitrost, elektroliza) (#1669)",
   "AUDIT-380, 375, 377, 379: vaje ob odjavi, teme v igrah, formule med pisanjem, skica Spin (#1715)",
-  "Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) (#1716)"
+  "Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) (#1716)",
+  "Videz »Globina«: mehke sence in 3D ikone (#1714)"
  ]
 }
