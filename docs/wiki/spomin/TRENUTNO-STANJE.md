@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 09:49 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 09:56 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 9. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 26.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
 
 ## Združeno, a še ne objavljeno
 
+- AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (#1713)
 - Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) (#1712)
 - Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)
 - Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)
@@ -30,11 +31,11 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 31 odobrenih najdb in vsi ostanki (#1708, #1710–#1713) so v main; čaka na nočno objavo | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 09:56Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | ČAKA NA J | 6. krog objavljen na vejah: #1677 (tanko črevo na novo z blažjimi zavoji: zavoji 7,0 proti 5,0) in #1669 (pena iz posameznih mehurčkov: 6,3 in 5,8 proti 5,5 in 5,0). CI teče, … | odgovor j na kartici; združi šele na njegovo izbiro »Združi« | 2026-12-30 09:48Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | Izvedba na veji claude/project-thread-fkdbjx, testi in pregledi | Osnutek PR, dva pregleda, kartica za združitev | 2026-12-30 09:30Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 08:52Z |
 | [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md) | DEJAVNA | Čaka na nočni zagon v WebKitu (matrika-nocna) in nočno objavo | 31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA | 2026-12-30 08:41Z |
-| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 31 odobrenih najdb in ostanek AUDIT-360 (#1708) so v main; čaka na nočno objavo | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 07:56Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1705 združen (1fa0f7a0f), tok spomin.yml deluje na main (zagon 52702315402), wiki objavljen, #1689 zaprt, živa tabla skrčena | končno poročilo j; nato tedensko vzdrževanje ob četrtkih | 2026-12-30 07:24Z |
 | [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md) | DEJAVNA | #1695 je združen (dc4b874ee); odprt #1710 (ostanek AUDIT-326) | Združi #1710 ob zelenem CI po vrsti s table; lastnik zapis preveri in dopolni | 2026-12-30 07:23Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | DEJAVNA | #1702 je združen (89c5e873c) | Okrog 6. 1. 2027 ponovi meritev ponovitev testov (cilj pod 10 % PR-jev, manjše je boljše); #1705 in prejšnji zagoni kažejo ponovitve pri anketa-teden-splet, povabi-brskalnik, … | 2026-12-30 07:23Z |

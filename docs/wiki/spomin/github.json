@@ -9,14 +9,6 @@
    }
   },
   {
-   "number": 1713,
-   "title": "AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-onj59l-n539-odjava"
-   }
-  },
-  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
@@ -231,7 +223,7 @@
   "1710": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
@@ -256,6 +248,7 @@
   "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)",
   "Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)",
   "Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)",
-  "Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) (#1712)"
+  "Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) (#1712)",
+  "AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (#1713)"
  ]
 }
