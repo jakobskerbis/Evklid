@@ -32,31 +32,58 @@ export const ikone3d = (doc = document) => {
   const list = [...doc.styleSheets].find((s) => /\/globina\.css/.test(s.href || ""));
   return [...(list?.cssRules || [])].map((r) => /url\("?([^")]+)/.exec(r.style?.getPropertyValue("--i3d") || "")?.[1]).filter(Boolean).map((u) => new URL(u, list.href).href);
 };
-// Shrani jih ob zagonu in po menjavi sloga (Igriv → Čist: ob zagonu je bil seznam prazen; AUDIT-387), a le enkrat: ko so
-// vse v predpomnilniku, menjava barve ne naredi ničesar. Če slik ni mogoče dobiti (menjava že brez povezave), dobi <html>
-// razred brez-3d in globina.css pokaže črtne ikone; ob vrnitvi povezave se poskus ponovi.
+// Shrani jih ob zagonu, po menjavi sloga (Igriv → Čist: ob zagonu je bil seznam prazen; AUDIT-387) in ob izklopu lahkega
+// načina, a le enkrat: ko so vse v predpomnilniku z različico te strani (kopije prejšnje različice service worker zavrže),
+// menjava barve ne naredi ničesar. Če slik ni mogoče dobiti (npr. menjava brez povezave), dobi <html> razred brez-3d in
+// globina.css pokaže črtne ikone; poskus se ponovi ob vrnitvi povezave ali čez 30 s.
 export const ikoneBrezPovezave = (shrani) => {
   const koren = document.documentElement;
-  const manjka = async (urls) => {
-    for (const u of urls) if (!(await caches.match(u))) return u;
-    return "";
+  const razlicica = document.querySelector('meta[name="evklid-app"]')?.content;
+  const manjkajo = async (urls) => {
+    const r = [];
+    for (const u of urls) {
+      const k = await caches.match(u);
+      if (!k || (razlicica && k.headers.get("X-Evklid-App") !== razlicica)) r.push(u);
+    }
+    return r;
   };
   const seNalozi = (u) => new Promise((ok) => Object.assign(new Image(), { onload: () => ok(true), onerror: () => ok(false), src: u }));
-  let gotovo = false;
+  let gotovo = false, tece = null, znova = false, ura = 0;
+  const crtne = (da) => {
+    koren.classList.toggle("brez-3d", da);
+    clearTimeout(ura);
+    if (da && navigator.onLine) ura = setTimeout(zazeni, 30000);
+  };
   const uredi = async () => {
     const urls = gotovo ? [] : ikone3d();
     if (!urls.length) return;
-    if (await manjka(urls)) {
-      if (!navigator.onLine) koren.classList.add("brez-3d"); // takoj, ne šele po neuspelih prenosih
-      await shrani(urls);
+    let m = await manjkajo(urls);
+    if (m.length) {
+      if (!navigator.onLine) crtne(true); // takoj, ne šele po neuspelem prenosu
+      if (!(await seNalozi(m[0]))) return crtne(true);
+      await shrani(m);
+      m = await manjkajo(urls);
     }
-    const u = await manjka(urls);
-    gotovo = !u;
-    koren.classList.toggle("brez-3d", !!u && !(await seNalozi(u)));
+    gotovo = !m.length;
+    for (const u of m) if (!(await seNalozi(u))) return crtne(true);
+    crtne(false);
   };
-  let vrsta = Promise.resolve();
-  const zazeni = () => (vrsta = vrsta.then(uredi).catch(() => {}));
+  // Največ en potek in en čakajoč (vlečenje barve pošlje veliko dogodkov).
+  const zazeni = () => {
+    znova = true;
+    return (tece ??= (async () => {
+      while (znova) {
+        znova = false;
+        await uredi().catch(() => {});
+      }
+      tece = null;
+    })());
+  };
   addEventListener("evklid:theme", zazeni);
   addEventListener("online", zazeni);
+  let lahek = koren.classList.contains("lite");
+  new MutationObserver(() => {
+    if (lahek !== (lahek = koren.classList.contains("lite")) && !lahek) zazeni();
+  }).observe(koren, { attributes: true, attributeFilter: ["class"] });
   return zazeni();
 };
