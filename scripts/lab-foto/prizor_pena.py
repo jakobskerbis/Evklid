@@ -59,7 +59,7 @@ def mokra_mat(ime="pena-mokra"):
 
 
 PROZORNO, GLOBINA = 0.8, 0.8  # prozornost sredine mehurčka in globina bele pene pod opno [mm]
-CELICA, OBOK, SIRINA = 3.6, 1.5, 0.78  # premer velikih mehurčkov na površini mokre pene in višina njihovega oboka [mm], polmer krogle (v deležu premera)
+CELICA, OBOK, SIRINA = 2.6, 1.3, 0.8  # premer velikih mehurčkov na površini mokre pene in višina njihovega oboka [mm], polmer krogle (v deležu premera)
 
 
 def oboki(me):
@@ -199,7 +199,7 @@ def vata_telo(zb, premik, rv, seme=4, vlaken=14000, mokra=False):
         f = 1 + 0.26 * N(d * 1.9 + mathutils.Vector((7, 0, 2))) + 0.12 * N(d * 5)
         z = d.z * 16 * f; r = math.hypot(d.x, d.y); a = math.atan2(d.y, d.x)
         R = 11.8 * f * r if z > 2 else (rv - 0.2) * min(1.0, r ** 0.45 * 1.05) + max(0.0, z) * 0.4 * r
-        return mathutils.Vector((R * math.cos(a), R * math.sin(a), z * (0.62 if mokra and z > 0 else 1)))
+        return mathutils.Vector((R * math.cos(a), R * math.sin(a), z * (0.75 if mokra and z > 0 else 1)))
     ime = "vata-mokra" if mokra else "vata"
     m, nt, out = M._mat(ime)
     be, pp, mx = nt.nodes.new("ShaderNodeBsdfDiffuse"), nt.nodes.new("ShaderNodeBsdfTranslucent"), nt.nodes.new("ShaderNodeMixShader")
@@ -209,9 +209,9 @@ def vata_telo(zb, premik, rv, seme=4, vlaken=14000, mokra=False):
     nt.links.new(tc.outputs["Object"], su.inputs["Vector"]); nt.links.new(su.outputs[0], bu.inputs["Height"]); nt.links.new(bu.outputs[0], be.inputs["Normal"])
     nt.links.new(be.outputs[0], mx.inputs[1]); nt.links.new(pp.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
     if mokra:                                                        # tekočina med vlakni: manj sipa, sije
-        be.inputs["Color"].default_value = pp.inputs["Color"].default_value = (0.74, 0.76, 0.75, 1); mx.inputs[0].default_value = 0.45
+        be.inputs["Color"].default_value = pp.inputs["Color"].default_value = (0.92, 0.92, 0.91, 1); mx.inputs[0].default_value = 0.35
         sij, fr, m2 = nt.nodes.new("ShaderNodeBsdfGlossy"), nt.nodes.new("ShaderNodeFresnel"), nt.nodes.new("ShaderNodeMixShader")
-        M._nastavi(sij, Roughness=0.12, Color=(1, 1, 1, 1)); fr.inputs["IOR"].default_value = 1.5; vlaken //= 4
+        M._nastavi(sij, Roughness=0.12, Color=(1, 1, 1, 1)); fr.inputs["IOR"].default_value = 1.5; vlaken //= 2
         nt.links.new(fr.outputs[0], m2.inputs[0]); nt.links.new(mx.outputs[0], m2.inputs[1]); nt.links.new(sij.outputs[0], m2.inputs[2]); nt.links.new(m2.outputs[0], out.inputs["Surface"])
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1.0)
     for v in bm.verts:
@@ -219,7 +219,7 @@ def vata_telo(zb, premik, rv, seme=4, vlaken=14000, mokra=False):
     me = bpy.data.meshes.new(ime); bm.to_mesh(me); bm.free(); M.gladko(me, 180)
     M.predmet(ime, me, m, zb, premik)
     rnd = random.Random(seme)
-    cu = bpy.data.curves.new(ime + "-vlakna", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = (0.11 if mokra else 0.028) * MM; cu.bevel_resolution = 0; cu.resolution_u = 2
+    cu = bpy.data.curves.new(ime + "-vlakna", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = (0.06 if mokra else 0.028) * MM; cu.bevel_resolution = 0; cu.resolution_u = 2
     for _ in range(vlaken):
         d = mathutils.Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0.25, 1))).normalized()
         t = mathutils.Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).cross(d).normalized()
