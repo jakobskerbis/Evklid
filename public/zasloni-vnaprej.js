@@ -32,3 +32,31 @@ export const ikone3d = (doc = document) => {
   const list = [...doc.styleSheets].find((s) => /\/globina\.css/.test(s.href || ""));
   return [...(list?.cssRules || [])].map((r) => /url\("?([^")]+)/.exec(r.style?.getPropertyValue("--i3d") || "")?.[1]).filter(Boolean).map((u) => new URL(u, list.href).href);
 };
+// Shrani jih ob zagonu in po menjavi sloga (Igriv → Čist: ob zagonu je bil seznam prazen; AUDIT-387), a le enkrat: ko so
+// vse v predpomnilniku, menjava barve ne naredi ničesar. Če slik ni mogoče dobiti (menjava že brez povezave), dobi <html>
+// razred brez-3d in globina.css pokaže črtne ikone; ob vrnitvi povezave se poskus ponovi.
+export const ikoneBrezPovezave = (shrani) => {
+  const koren = document.documentElement;
+  const manjka = async (urls) => {
+    for (const u of urls) if (!(await caches.match(u))) return u;
+    return "";
+  };
+  const seNalozi = (u) => new Promise((ok) => Object.assign(new Image(), { onload: () => ok(true), onerror: () => ok(false), src: u }));
+  let gotovo = false;
+  const uredi = async () => {
+    const urls = gotovo ? [] : ikone3d();
+    if (!urls.length) return;
+    if (await manjka(urls)) {
+      if (!navigator.onLine) koren.classList.add("brez-3d"); // takoj, ne šele po neuspelih prenosih
+      await shrani(urls);
+    }
+    const u = await manjka(urls);
+    gotovo = !u;
+    koren.classList.toggle("brez-3d", !!u && !(await seNalozi(u)));
+  };
+  let vrsta = Promise.resolve();
+  const zazeni = () => (vrsta = vrsta.then(uredi).catch(() => {}));
+  addEventListener("evklid:theme", zazeni);
+  addEventListener("online", zazeni);
+  return zazeni();
+};

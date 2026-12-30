@@ -85,22 +85,22 @@
    Slika je ozadje iste <svg> ikone (icons.js), črte so skrite. Tako ostanejo napisi, značke in postavitev enaki, brez
    nove slike v HTML in brez JS. Ime brez slike pokaže črtno ikono (--i3v ni nastavljen). Vsaka ikona na ploščici mora imeti sliko (test/vmesnik/ikone-3d.test.js).
    Tu brez :where: datoteka je pred slogi zaslonov (urnik, laboratorij), ikone pa morajo veljati povsod.
-   V lahkem načinu (varčevanje s podatki) ostanejo črtne ikone. Opravljen korak (.qs-done) obdrži kljukico. */
-:root:not([data-style="igriv"], [data-era], .lite) :is(.modes, .list-row:not(.qs-done), .set-grp-head, .sch-remind-row, .lab-card-head, .subj-sw-btn) .ic,
-:root:not([data-style="igriv"], [data-era], .lite) :is(.land-ic, .me-stats .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon) { background: none; }
-:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon) > svg.i[data-i]:not([data-i="check"]) { width: 48px; height: 48px; margin: -3px; background: var(--i3d) center / contain no-repeat; fill: none; print-color-adjust: exact; }
-:root:not([data-style="igriv"], [data-era], .lite) .modes .ic > svg.i[data-i] { width: 54px; height: 54px; margin: -7px; }
+   V lahkem načinu (varčevanje s podatki) in brez povezave, če slike še niso shranjene (.brez-3d), ostanejo črtne ikone. Opravljen korak (.qs-done) obdrži kljukico. */
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) :is(.modes, .list-row:not(.qs-done), .set-grp-head, .sch-remind-row, .lab-card-head, .subj-sw-btn) .ic,
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) :is(.land-ic, .me-stats .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon) { background: none; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon) > svg.i[data-i]:not([data-i="check"]) { width: 48px; height: 48px; margin: -3px; background: var(--i3d) center / contain no-repeat; fill: none; print-color-adjust: exact; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .modes .ic > svg.i[data-i] { width: 54px; height: 54px; margin: -7px; }
 @media (max-width: 520px) {
-  :root:not([data-style="igriv"], [data-era], .lite) .modes button { gap: 9px; padding-inline: 8px 6px; }
-  :root:not([data-style="igriv"], [data-era], .lite) .modes .ic { width: 42px; }
-  :root:not([data-style="igriv"], [data-era], .lite) .modes .ic > svg.i[data-i] { width: 52px; height: 52px; margin: -8px -5px; }
+  :root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .modes button { gap: 9px; padding-inline: 8px 6px; }
+  :root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .modes .ic { width: 42px; }
+  :root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .modes .ic > svg.i[data-i] { width: 52px; height: 52px; margin: -8px -5px; }
 }
-:root:not([data-style="igriv"], [data-era], .lite) .modes .ic .badge { top: -9px; right: -9px; }
-:root:not([data-style="igriv"], [data-era], .lite) .session-icon > svg.i[data-i] { width: 60px; height: 60px; margin: -4px; }
-:root:not([data-style="igriv"], [data-era], .lite) .subj-sw-btn .ic > svg.i[data-i] { width: 38px; height: 38px; margin: -2px; }
-:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon, .hero-icon) > svg.i[data-i]:not([data-i="check"]) > * { visibility: var(--i3v, visible); }
-:root:not([data-style="igriv"], [data-era], .lite) .hero-icon { background: none; width: 64px; height: 64px; }
-:root:not([data-style="igriv"], [data-era], .lite) .hero-icon > svg.i[data-i] { width: 88px; height: 88px; margin: -12px; background: var(--i3d) center / contain no-repeat; fill: none; print-color-adjust: exact; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .modes .ic .badge { top: -9px; right: -9px; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .session-icon > svg.i[data-i] { width: 60px; height: 60px; margin: -4px; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .subj-sw-btn .ic > svg.i[data-i] { width: 38px; height: 38px; margin: -2px; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .session-icon, .hero-icon) > svg.i[data-i]:not([data-i="check"]) > * { visibility: var(--i3v, visible); }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .hero-icon { background: none; width: 64px; height: 64px; }
+:root:not([data-style="igriv"], [data-era], .lite, .brez-3d) .hero-icon > svg.i[data-i] { width: 88px; height: 88px; margin: -12px; background: var(--i3d) center / contain no-repeat; fill: none; print-color-adjust: exact; }
 svg[data-i="bell"] { --i3d: url("ikone-3d/bell.webp"); --i3v: hidden; }
 svg[data-i="book-open"] { --i3d: url("ikone-3d/book-open.webp"); --i3v: hidden; }
 svg[data-i="calculator"] { --i3d: url("ikone-3d/calculator.webp"); --i3v: hidden; }
