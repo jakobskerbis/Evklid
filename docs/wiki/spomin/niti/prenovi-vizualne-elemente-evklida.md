@@ -3,10 +3,10 @@ nit: Prenovi vizualne elemente Evklida
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-fkdbjx
-commit: "28e3ab670f89"
+commit: "35c27f5450d3"
 pr: ["1714", "1717"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T20:48Z
+posodobljeno: 2026-12-30T21:00Z
 prebral: 2026-12-30T16:52Z
 ---
 # Prenovi vizualne elemente Evklida
@@ -17,11 +17,11 @@ Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 
 ## Zdaj
 
-#1717 (AUDIT-387): 2 pregleda, odobreno, usklajeno z main, čaka CI
+AUDIT-387, PR #1717: pregledan (2), CI na 28e3ab67 zelen, usklajen z main (#1718) in znova v CI. CodeQL opozorilo 347 (srednje) čaka karto j.
 
 ## Naslednji korak
 
-Zelen CI, združi #1717 (j kartica »Popravi vseh osem«), SHA niti pregledov; 31. 12. po 5. uri preveri evklid.app
+Ko j odgovori na kartico in je CI zelen: squash #1717, SHA v nit revizije; 31. 12. po 5. uri preveri evklid.app (#1714, #1717).
 
 ## Navodila j v tej niti
 
