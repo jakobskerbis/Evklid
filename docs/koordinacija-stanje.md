@@ -16,7 +16,7 @@ Commit neposredno na to vejo z `[skip ci]`. Najava, starejša od 14 dni, ne velj
 
 ## Zapore in vrstni red združitev (30. 12. 2026, 21.00 UTC)
 
-#1705, #1708–#1713, #1715, #1716 in #1718–#1720 so združeni. V delu: #1717 (AUDIT-387) in kalkulator (AUDIT-384–386). Zapor ni.
+#1705, #1708–#1713, #1715, #1716 in #1718–#1721 so združeni. V delu: #1717 (AUDIT-387). Zapor ni.
 
 ## Najave skupnih datotek
 
