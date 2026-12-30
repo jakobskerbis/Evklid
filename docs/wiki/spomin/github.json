@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1704,
+   "title": "Kalkulator: neznanka z indeksom, natipkana pretvorba enot, ostanek števila v odgovoru (AUDIT-338, 274, 327)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-skupaj"
+   }
+  },
+  {
    "number": 1703,
    "title": "Kalkulator: enačba z neznanko z indeksom (v₀, x₁) ima rešitev (AUDIT-338)",
    "draft": false,
@@ -38,14 +46,6 @@
    "draft": false,
    "head": {
     "ref": "claude/project-thread-onj59l-n539-mali"
-   }
-  },
-  {
-   "number": 1695,
-   "title": "Skener: periodična decimalna števila (AUDIT-326), območje v neenačbah (AUDIT-328), decimalni imenovalec in potenca pred ulomkom (AUDIT-337, 339), zaporedje fotografij (AUDIT-350)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-0kda1p"
    }
   },
   {
@@ -250,30 +250,31 @@
   }
  ],
  "zdruzeni": {
+  "1695": "združen 30. 12. 2026",
   "1697": "združen 30. 12. 2026",
   "1700": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1669": "za main, CI zelen",
+  "1669": "**spor z main**, CI zelen",
   "1677": "za main, CI zelen",
-  "1683": "za main, CI zelen",
-  "1695": "CI teče",
+  "1683": "**spor z main**, CI zelen",
   "1696": "za main, CI zelen",
   "1699": "**spor z main**, CI ni tekel",
   "1701": "za main, CI zelen",
-  "1702": "za main, CI zelen",
-  "1703": "za main, CI zelen"
+  "1702": "**spor z main**, CI zelen",
+  "1703": "**spor z main**, CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
   "Kalkulator: izpis regresije z letnicami in tangenta brez odvoda (AUDIT-275 ostanek, AUDIT-323) (#1680)",
   "Pravila: manj kartic in vsak ukaz j za vse profile (j, 30. 12.) (#1698)",
   "Fizika UL FMF: kvantna mehanika (4 lekcije) (#1700)",
-  "Priprava na test, urnik in uvoz PowerPointa (AUDIT-357, 359, 360, 362, 363, 373) (#1697)"
+  "Priprava na test, urnik in uvoz PowerPointa (AUDIT-357, 359, 360, 362, 363, 373) (#1697)",
+  "Skener: periodična decimalna števila (AUDIT-326), območje v neenačbah (AUDIT-328), decimalni imenovalec in potenca pred ulomkom (AUDIT-337, 339), zaporedje fotografij (AUDIT-350) (#1695)"
  ]
 }

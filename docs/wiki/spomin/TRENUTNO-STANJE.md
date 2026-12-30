@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:35 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `dc4b874eef`. Vsebina nazadnje spremenjena: 2026-12-30 05:46 UTC.
 
 - **Niti z zapisom:** 11, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 6. **Blokade:** 4. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
@@ -9,6 +9,7 @@
 
 ## Združeno, a še ne objavljeno
 
+- Skener: periodična decimalna števila (AUDIT-326), območje v neenačbah (AUDIT-328), decimalni imenovalec in potenca pred ulomkom (AUDIT-337, 339), zaporedje …
 - Priprava na test, urnik in uvoz PowerPointa (AUDIT-357, 359, 360, 362, 363, 373) (#1697)
 - Fizika UL FMF: kvantna mehanika (4 lekcije) (#1700)
 - Pravila: manj kartic in vsak ukaz j za vse profile (j, 30. 12.) (#1698)
@@ -34,8 +35,8 @@
 
 - 26. 11. 2026 [ADR-000160](cakajo/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine
 - 26. 11. 2026 [ADR-000159](cakajo/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev
-- 26. 11. 2026 [ADR-000158](cakajo/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo
 - 26. 11. 2026 [ADR-000157](cakajo/ADR-000157.md) V preglede vključi tudi človeške strokovnjake
+- 26. 11. 2026 [ADR-000158](cakajo/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo
 - 26. 11. 2026 [ADR-000156](cakajo/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo
 - 30. 12. 2026 [ADR-000155](cakajo/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice
 - 29. 12. 2026 [ADR-000154](cakajo/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF
