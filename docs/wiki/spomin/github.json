@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1711,
-   "title": "Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-nlvj2s-c327b"
-   }
-  },
-  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
@@ -235,7 +227,7 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1669": "CI zelen",
+  "1669": "CI teče",
   "1677": "CI zelen",
   "1706": "CI zelen"
  },
@@ -253,6 +245,7 @@
   "Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)",
   "Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)",
   "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)",
-  "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)"
+  "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)",
+  "Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)"
  ]
 }

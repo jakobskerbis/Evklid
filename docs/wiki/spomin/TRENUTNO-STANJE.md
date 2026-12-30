@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b18fa9d3f`. Vsebina nazadnje spremenjena: 2026-12-30 08:11 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `e9b8ef0665`. Vsebina nazadnje spremenjena: 2026-12-30 08:23 UTC.
 
 - **Niti z zapisom:** 12, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 9. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 26.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
 
 ## Združeno, a še ne objavljeno
 
+- Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)
 - Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)
 - AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)
 - Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)
@@ -27,10 +28,10 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | ČAKA NA J | Peti krog obeh PR končan: #1677 (glava c88406fe2, žile v oporku) in #1669 (glava 4f5e1bd93, prosojna pena, mokra vata) sta na vejah; lokalno test/3d 660/0, test/skripte 387/0, … | Kartici j za #1677 in #1669; združitev samo na njegov odgovor. | 2026-12-30 08:23Z |
+| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | ostanek AUDIT-323 (odvod v točki v znanstvenem kalkulatorju) s cenejšo potjo | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 08:22Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 31 odobrenih najdb in ostanek AUDIT-360 (#1708) so v main; čaka na nočno objavo | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 07:56Z |
-| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | 5. krog: žile v oporku in mehkejši pregibi (#1677), prosojna pena in mokra vata (#1669) | slepa primerjava, pregled, novi kartici | 2026-12-30 07:41Z |
 | [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md) | ČAKA NA J | PR #1706 (UX-197) usklajen z main, testi na zadnjem commitu tečejo; kartica za združitev poslana 30. 12. | Po odgovoru »Združi« na kartici in zelenem CI združi #1706, sporoči SHA koordinatorju; #1633 zapri po prvem zelenem nočnem zagonu v WebKitu | 2026-12-30 07:40Z |
-| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | Vse odobrene srednje napake 30. 12. združene (#1704, #1709) | Ostanek AUDIT-323 v znanstvenem kalkulatorju (hitra pot za reševalnik); nato AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 07:39Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1705 združen (1fa0f7a0f), tok spomin.yml deluje na main (zagon 52702315402), wiki objavljen, #1689 zaprt, živa tabla skrčena | končno poročilo j; nato tedensko vzdrževanje ob četrtkih | 2026-12-30 07:24Z |
 | [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md) | DEJAVNA | #1695 je združen (dc4b874ee); odprt #1710 (ostanek AUDIT-326) | Združi #1710 ob zelenem CI po vrsti s table; lastnik zapis preveri in dopolni | 2026-12-30 07:23Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | DEJAVNA | #1702 je združen (89c5e873c) | Okrog 6. 1. 2027 ponovi meritev ponovitev testov (cilj pod 10 % PR-jev, manjše je boljše); #1705 in prejšnji zagoni kažejo ponovitve pri anketa-teden-splet, povabi-brskalnik, … | 2026-12-30 07:23Z |
