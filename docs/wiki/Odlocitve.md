@@ -19,6 +19,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 30. 12. 2026 | Manj kartic: preverjen popravek kode (neodvisen pregled, najdbe popravljene, CI zelen) se združi brez kartice; kartica ostane za videz, vsebino, cene, plačila ter vse za ljudi in javnost. Dnevna meja porabe z rezervo za nujno. Vsak trajni ukaz j dobijo vsi profili | kartica »Limit in manj kartic«, klepet projekta, [Navodila](Navodila.md) |
 | 29. 12. 2026 | Vsaka nit ima naenkrat največ 2 pomočnika (agenta) | B15d, [Navodila](Navodila.md) |
 | 24. 12. 2026 | Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 študijskih programih; raven vsaj kot dosedanje, primeri iz stroke študentov, dokazi Lean in skice sproti; vsaka združitev na svoji kartici | klepet koordinatorja B, [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
 | 23. 12. 2026 | Oko in možgane v 3D zgraditi na novo namesto nadaljnjih popravkov starih mrež (dva kroga popravkov nista dvignila ocene); združitev na svoji kartici | kartica, [3D](../3d.md) »Current eye«, »Current brain« |

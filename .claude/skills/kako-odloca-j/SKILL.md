@@ -20,7 +20,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
-   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti bistveno ne spremeni (B1a);
+   - združitev v main in objava (D117, D154, D179, D089); izjemi: preverjen popravek kode (neodvisen pregled, najdbe popravljene, CI zelen) od 30. 12. 2026 brez kartice (kartica »Limit in manj kartic«, `docs/koordinacija.md` §4), in izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti ne spremeni (B1a); videz, vsebina in nove funkcije ostanejo na kartici;
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -29,7 +29,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
    - ključi in skrivnosti (vpiše jih j sam), nastavitve v Renderju in GitHubu (D071, D047, D131, D189);
    - odpiranje zamrznjenih področij, večje nove funkcije, množično refaktoriranje, sprememba arhitekture (D181, D171, D082);
    - začetek kode, kjer je j naročil »najprej načrt« ali »najprej poročilo« (D134, D171, D103);
-   - kalkulator: spreminja ga samo njegova seja, združitev na j-jevi kartici (CLAUDE.md), tudi pri B1a, dokler j ne odloči drugače (`docs/koordinacija.md` §4).
+   - kalkulator: spreminja ga samo njegova seja; preverjen popravek brez kartice, nova funkcija na kartici (30. 12. 2026, `docs/koordinacija.md` §4).
 2. **Najprej stalna pravila (§b).** Če pravilo že odloča (število pregledov, zagonov meritve, jezik …), ga
    uporabi in ga na kartici imenuj (»3 zagoni na stran, tvoje pravilo 1. 12.«). Kar je j že potrdil, dokončaj
    brez ponovnega spraševanja (D047). Pravilo, ki zahteva j (točka 1), še vedno potrebuje kartico.
