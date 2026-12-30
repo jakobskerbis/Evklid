@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: "2ef7b9b22ed8"
+commit: ff5148a8e47d
 pr: ["1705"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T06:15Z
+posodobljeno: 2026-12-30T06:57Z
 prebral: 2026-12-30T06:55Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,11 +26,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-#1705 odobren, čaka na vrsto #1702, #1696, #1701
+#1705 usklajen z main (a0c81b1e5), na vrsti za združitev, teče CI
 
 ## Naslednji korak
 
-kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #1701 združeni; nato čiščenje žive table, objava wikija, končno poročilo
+ko je CI zelen: squash merge #1705, sporoči koordinatorju (kalkulatorjev PR čaka), zapri #1689, osvezi, počisti živo tablo, objavi wiki, končno poročilo
 
 ## Odobritve
 
