@@ -3,10 +3,10 @@ nit: Prenovi vizualne elemente Evklida
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-fkdbjx
-commit: d84413e1adac
-pr: ["1714"]
+commit: "28e3ab670f89"
+pr: ["1714", "1717"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T20:06Z
+posodobljeno: 2026-12-30T20:48Z
 prebral: 2026-12-30T16:52Z
 ---
 # Prenovi vizualne elemente Evklida
@@ -17,11 +17,11 @@ Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 
 ## Zdaj
 
-Popravek AUDIT-387 (ikone3d ob evklid:theme)
+#1717 (AUDIT-387): 2 pregleda, odobreno, usklajeno z main, čaka CI
 
 ## Naslednji korak
 
-Test, popravek, pregled, CI, združitev, SHA niti pregledov
+Zelen CI, združi #1717 (j kartica »Popravi vseh osem«), SHA niti pregledov; 31. 12. po 5. uri preveri evklid.app
 
 ## Navodila j v tej niti
 
@@ -34,6 +34,10 @@ Test, popravek, pregled, CI, združitev, SHA niti pregledov
 ## Opravljeno
 
 - 2026-12-30 17:04Z: PR #1714 združen 30. 12. 2026 (d84413e1a), CI zelen
+
+## Ugotovitve
+
+- 2026-12-30 20:48Z: Po objavi in enem osveževanju lahko drugo osveževanje v headless Chromiumu visi > 20 s (main 6/6 po 25 s); vzrok ni raziskan, najdba poslana niti pregledov
 
 ## Neshranjene spremembe
 
