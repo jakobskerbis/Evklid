@@ -18,6 +18,24 @@ Razlike registra z GitHubom: `node scripts/revizija-stanje.mjs --github`.
 
 ---
 
+## Stalna navodila j za vse profile (preberi pred vsakim delom)
+
+**Posodobljeno:** 30. 12. 2026, 03.45 UTC (profil A, nit »Prevzemi delo profila B«)
+
+Pravilo (j, 30. 12. 2026: »Naj vsak moj ukaz dobijo vsi profili«): vsako **trajno** navodilo ali odločitev j velja
+za vse niti obeh profilov. Nit, ki ga dobi, ga **isti dan** vpiše sem (najnovejše zgoraj, datum, dobesedno ali s
+kartice, vir), vsaka nit obeh profilov pa ta razdelek prebere pred delom (plošča, razdelek 1). Posamezna opravila
+se ne prepisujejo sem: dela jih nit, ki jih je dobila, da se ne delajo dvakrat. Ko navodilo pride v stalni del
+(`docs/koordinacija.md`, `CLAUDE.md`, wiki), vrstica tu ostane s povezavo na PR.
+
+| Od | Navodilo | Vir |
+|---|---|---|
+| 30. 12. 2026 | **Manj kartic.** Preverjen popravek kode (neodvisen pregled po `docs/pregled.md`, najdbe popravljene, CI popolnoma zelen) nit združi sama, brez kartice. Kartica j ostane za videz, vsebino, cene, plačila in vse, kar gre k ljudem ali v javnost. Razlaga koordinatorja (ne beseda j): na kartici ostanejo tudi nove funkcije, poziv inštruktorja, osebni podatki, računi in varnost; #646, #934 in PR z oznako NE ZDRUŽI se ne združijo. Velja tudi za popravke kalkulatorja (ena nit kalkulatorja ostane). | kartica j »Limit in manj kartic« |
+| 30. 12. 2026 | **Dnevna meja porabe** z rezervo za nujne napake; številke so v navodilih projekta (repozitorij je javen). | ista kartica |
+| 30. 12. 2026 | Vsak trajni ukaz j dobijo vsi profili (zgornje pravilo). | j v klepetu projekta |
+
+---
+
 ## Skupno (ureja profil A, naslednik koordinatorja B od 2. 12.)
 
 **Posodobljeno:** 3. 12. 2026, 19.55 UTC (profil A, nit »Prevzemi delo profila B«)
