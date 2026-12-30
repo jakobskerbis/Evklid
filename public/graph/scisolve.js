@@ -1753,15 +1753,17 @@ function system(parts, env) {
 }
 
 /** TeX rezultata sistema: brez zaokroževanja na 10⁻⁹ (10⁹ + 0,5 ni 10⁹ + 1, 1 + 5·10⁻¹⁰ ni 1; AUDIT-384). */
-export function systemTex(r, comma = true, mode = "auto") {
+export function systemTex(res, comma = true, mode = "auto") {
   const tex = (v) => {
     const r = Math.abs(v - Math.round(v));
-    // blizu celega, a nad šumom zaokrožitve rešitve (10⁻¹²): toliko decimalk, da zapis vrednosti ne spremeni
-    if (!(r < 1e-9 * Math.max(1, Math.abs(v))) || r < 1e-12 * Math.max(1, Math.abs(v))) return plainTex(v, comma, mode);
+    // blizu celega, a nad šumom rešitve (r.sum, vsaj 10⁻¹²): toliko decimalk, da zapis vrednosti ne spremeni; le v
+    // samodejni obliki in ne za majhna števila (tam ostane zapis z 10ⁿ)
+    const sum = Math.max(1e-12 * Math.max(1, Math.abs(v)), res.sum ?? 0);
+    if (mode !== "auto" || Math.abs(v) < 1e-3 || !(r < 1e-9 * Math.max(1, Math.abs(v))) || r <= sum) return plainTex(v, comma, mode);
     let d = 1;
-    while (d < 15 && Math.abs(Number(v.toFixed(d)) - v) > 1e-12 * Math.max(1, Math.abs(v))) d++;
+    while (d < 15 && Math.abs(Number(v.toFixed(d)) - v) > sum) d++;
     const t = v.toFixed(d).replace(/0+$/, "").replace(/\.$/, "");
     return comma ? t.replace(".", "{,}") : t;
   };
-  return r.unknowns.map((u, j) => `${u} = ${tex(r.values[j])}`).join(",\\quad ");
+  return res.unknowns.map((u, j) => `${u} = ${tex(res.values[j])}`).join(",\\quad ");
 }

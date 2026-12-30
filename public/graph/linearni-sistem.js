@@ -69,15 +69,23 @@ export function solveLinear(Gs, unknowns) {
   pivCol.forEach((col, r) => (values[col] = M[r][n] / M[r][col]));
   // celo število le, kadar ga potrdijo enačbe: zaokrožena neznanka ne sme povečati ostanka nad šum zaokrožitve členov
   // (−30 + 6·10⁻¹⁰ ob −2·10⁷ je −30; 10⁹ + 0,5 ni 10⁹ + 1: ostanek 1; AUDIT-384, prej zaokroževanje na 10⁻⁹)
-  const ostanek = (vec) => Gs.map((G) => Math.abs(G(vec)));
-  const r0 = ostanek(values);
-  values.forEach((x, j) => {
-    const c = Math.abs(x) < 1e-12 ? 0 : Math.round(x);
-    if (c === x || !(Math.abs(x - c) < 1e-9 * Math.max(1, Math.abs(x)))) return;
-    const poskus = values.slice();
-    poskus[j] = c;
-    const r = ostanek(poskus);
-    if (r.every((y, i) => y <= Math.max(4 * r0[i], 64 * Number.EPSILON * (Gs[i].mera?.(poskus) ?? 1)))) values[j] = c;
-  });
-  return { kind: "system", unknowns, values };
+  // slabo pogojen sistem (−8,00001x + 1,000001y, x − 1,000001y): rešitev je manj natančna, ostanek dovolimo večji za
+  // razmerje pivotov K (ocena pogojenosti vrstic, merjenih na ~1)
+  const piv = pivCol.map((col, r) => Math.abs(M[r][col]));
+  const K = Math.max(1, Math.max(...piv) / Math.min(...piv));
+  const r0 = Gs.map((G) => Math.abs(G(values)));
+  const velja = (vec) => Gs.every((G, i) => Math.abs(G(vec)) <= Math.max(4 * r0[i], 64 * K * Number.EPSILON * (G.mera?.(vec) ?? 1)));
+  const celo = values.map((x) => (Math.abs(x) < 1e-12 ? 0 : Math.round(x)));
+  const blizu = values.map((x, j) => celo[j] !== x && Math.abs(x - celo[j]) < 1e-9 * Math.max(1, Math.abs(x)));
+  // najprej vse skupaj (slabo pogojen sistem: napaki x in y sta povezani, 100x + 99y = 199), nato vsako posebej
+  const skupaj = values.map((x, j) => (blizu[j] ? celo[j] : x));
+  if (blizu.some(Boolean) && velja(skupaj)) skupaj.forEach((x, j) => (values[j] = x));
+  else
+    blizu.forEach((b, j) => {
+      const poskus = values.slice();
+      poskus[j] = celo[j];
+      if (b && velja(poskus)) values[j] = celo[j];
+    });
+  // šum rešitve za izpis (systemTex): bližje celemu od tega ni »necelo«
+  return { kind: "system", unknowns, values, sum: 64 * K * Number.EPSILON * Math.max(1, ...values.map(Math.abs)) };
 }

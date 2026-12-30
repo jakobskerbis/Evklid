@@ -82,7 +82,12 @@ test("AUDIT-386: koren, potenca in absolutna vrednost s produktom povejo konec (
   assert.notEqual(speech("2^(3*4)"), speech("2^(3)*4"));
   assert.notEqual(speech("abs(4*9)"), speech("abs(4)*9"));
   assert.notEqual(speech("√(8/2)"), speech("√(8)/2"));
-  // en sam člen ostane kratek
+  // implicitni produkt (pregled): √(2x) ≠ √(2)x, e^(2x) ≠ e^(2)x
+  assert.notEqual(speech("√(2x)"), speech("√(2)x"));
+  assert.notEqual(speech("e^(2x)"), speech("e^(2)x"));
+  // en sam člen ali eno število ostane kratko
+  assert.equal(speech("√(2,5)"), "koren iz 2 cela 5 kazalec");
+  assert.equal(speech("√(12)"), "koren iz 12 kazalec");
   assert.equal(speech("√(x²)+1"), "koren iz x na 2 plus 1 kazalec");
   assert.equal(speech("2^(x)+1"), "2 na x plus 1 kazalec");
 });

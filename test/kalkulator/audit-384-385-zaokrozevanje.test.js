@@ -17,6 +17,10 @@ test("AUDIT-384: necela rešitev sistema ostane necela", () => {
   const [v, tex] = sistem("x+y+y/2147483648=1073741824;y=1073741824");
   assert.deepEqual(v, [-0.5, 1073741824]);
   assert.match(tex, /^x = -\\frac\{1\}\{2\}/);
+  // slabo pogojen sistem obdrži celo rešitev (pregled: napaki x in y sta povezani)
+  assert.deepEqual(sistem("100x+99y=199;99x+98y=197"), [[1, 1], "x = 1,\\quad y = 1"]);
+  assert.deepEqual(sistem("x+y=2;x+1.000001y=2.000001"), [[1, 1], "x = 1,\\quad y = 1"]);
+  assert.equal(sistem("-8.00001*x+1.000001*y=136.000168;-8*x+1*y=136")[1], "x = -16,\\quad y = 8");
   // kot prej: šum zaokrožitve da celo število ali ulomek
   assert.deepEqual(sistem("0.1x+0.2y=0.3;x-y=0"), [[1, 1], "x = 1,\\quad y = 1"]);
   assert.equal(sistem("3x+y=1;x+3y=2")[1], "x = \\frac{1}{8},\\quad y = \\frac{5}{8}");
