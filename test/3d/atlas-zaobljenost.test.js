@@ -113,6 +113,40 @@ test("tanko črevo: tešče in vito črevo se stikata, sta gladki in vodita od d
   }
 });
 
+// Za vsako točko, ki jo ploskev P v čelni ravnini pokrije: [z točke, najmanjši z ploskve, največji z ploskve].
+function obPloskvi(tocke, P) {
+  const C = 0.004, mreza = new Map(), izid = [];
+  for (let i = 0; i < P.I.length; i += 3) {
+    const T = [P.t[P.I[i]], P.t[P.I[i + 1]], P.t[P.I[i + 2]]], [x0, y0, x1, y1] = [Math.min, Math.max].flatMap((f) => [0, 1].map((e) => Math.floor(f(...T.map((p) => p[e])) / C)));
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) mreza.set(`${x},${y}`, [...(mreza.get(`${x},${y}`) || []), T]);
+  }
+  for (const p of tocke) {
+    const z = [];
+    for (const [a, b, c] of mreza.get(`${Math.floor(p[0] / C)},${Math.floor(p[1] / C)}`) || []) {
+      const D = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]), u = ((p[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (p[1] - a[1])) / D, v = ((b[0] - a[0]) * (p[1] - a[1]) - (p[0] - a[0]) * (b[1] - a[1])) / D;
+      if (u >= 0 && v >= 0 && u + v <= 1) z.push(a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]));
+    }
+    if (z.length) izid.push([p[2], Math.min(...z), Math.max(...z)]);
+  }
+  return izid;
+}
+
+test("tanko črevo leži za veliko pečico in ne sili skoznjo; oporek je zaprt list med zankami in hrbtno steno", async () => {
+  const vrstice = JSON.parse(fs.readFileSync(path.join(D3, "atlas-strukture.json"), "utf8"));
+  assert.equal(JSON.parse(fs.readFileSync(path.join(D3, "atlas-imena.json"), "utf8")).Mesentery.sl, "opornjak tankega črevesa");
+  assert.deepEqual(vrstice.filter((x) => x.id === "Mesentery").map((x) => [x.sistem, x.material]), [["organi", "Mesentery"]]);
+  for (const d of ["telo", "telo-hd"]) {
+    const [J, L, M, P, ...U] = await Promise.all(["Jejunum", "Ileum", "Mesentery", "Greater omentum", "Ureter.l", "Ureter.r"].map((id) => del(`${d}/organi.glb`, id))), zanke = [...J.t, ...L.t];
+    const delez = (izid, f) => (assert.ok(izid.length > 30, `${d}: ${izid.length} točk`), izid.filter(f).length / izid.length);
+    const pred = delez(obPloskvi(zanke, P), ([z, , naj]) => z > naj + 0.001);
+    assert.ok(pred < 0.002, `${d}: ${(pred * 100).toFixed(2)} % točk črevesa je pred veliko pečico`);
+    assert.equal(odprtih(M), 0, `${d}: oporek je zaprt`);
+    const skozi = delez(obPloskvi(zanke, M), ([z, naj]) => z < naj - 0.001), secevod = delez(obPloskvi(U.flatMap((u) => u.t), M), ([z, , naj]) => z > naj + 0.001);
+    assert.ok(skozi < 0.02, `${d}: ${(skozi * 100).toFixed(2)} % točk črevesa gleda skozi oporek`);
+    assert.ok(secevod < 0.02, `${d}: ${(secevod * 100).toFixed(2)} % točk sečevodov je pred oporkom`);
+  }
+});
+
 // Delež površine vezi, ki leži v kosti: žarek iz težišča vsakega trikotnika naprej (+z) liho mnogokrat seka isto kost.
 function delezVKosti(vez, kosti) {
   const C = 0.004, mreza = new Map(), sx = 0.013, sy = 0.021;

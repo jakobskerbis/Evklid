@@ -90,6 +90,7 @@ const TOCNO = {
   Gallbladder: ["vlazno", "#5f9040"],
   Ductus: ["vlazno", "#a3bf5c"],
   Peritoneum: ["mrena", "#f0ddd2"],
+  Mesentery: ["vlazno", "#e2b886"], // oporek tankega črevesa: list maščevja, prekrit s potrebušnico
   Skin: ["koza", "#f6ad84"],
   "Skin-in": ["koza", "#f6ad84"],
   Black: ["lasje", "#3a2a1f"],

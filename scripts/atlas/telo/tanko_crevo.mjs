@@ -45,7 +45,7 @@ if (nacin === "izvoz") {
   for (const [m, deli] of Object.entries(crevo)) {
     const pot = path.join(D3, "modeli", m, "organi.glb"), doc = await io.read(pot), koren = doc.getRoot();
     const tesce = koren.listNodes().find((n) => zid(n) === "Jejunum");
-    for (const id of ["Ileum", "Jejunum"]) {
+    for (const id of ["Mesentery", "Ileum", "Jejunum"]) {
       const g = deli[id], { c, r } = skatla(g), s = r / 2, n = g.A.length;
       let node = koren.listNodes().find((x) => zid(x) === id);
       if (!node) {
@@ -70,9 +70,9 @@ if (nacin === "izvoz") {
     await io.write(pot, doc);
     console.log(`${m}/organi.glb: ${fs.statSync(pot).size} B`);
   }
-  const pot = path.join(D3, "atlas-strukture.json"), vrstice = JSON.parse(fs.readFileSync(pot, "utf8")).filter((x) => x.id !== "Ileum");
+  const pot = path.join(D3, "atlas-strukture.json"), vrstice = JSON.parse(fs.readFileSync(pot, "utf8")).filter((x) => x.id !== "Ileum" && x.id !== "Mesentery");
   const j = vrstice.findIndex((x) => x.id === "Jejunum");
   const lega = (id) => { const { c, r } = skatla(crevo["telo-hd"][id]); return { c: c.map((v) => +v.toFixed(4)), r: +r.toFixed(4) }; };
-  vrstice.splice(j, 1, { ...vrstice[j], ...lega("Jejunum") }, { ...vrstice[j], id: "Ileum", ime: "Ileum", ...lega("Ileum") });
+  vrstice.splice(j, 1, { ...vrstice[j], ...lega("Jejunum") }, { ...vrstice[j], id: "Ileum", ime: "Ileum", ...lega("Ileum") }, { ...vrstice[j], id: "Mesentery", ime: "Mesentery", material: "Mesentery", ...lega("Mesentery") });
   fs.writeFileSync(pot, JSON.stringify(vrstice));
 }
