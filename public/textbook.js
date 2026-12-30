@@ -826,6 +826,8 @@ async function renderLesson(topicId, name = "", y = 0) {
         <a class="tb-pdf" href="${esc(pdfHref(L.path, { topic: L.id.split("/")[1] }))}" target="_blank" rel="noopener">${ic("download")}${esc(t("tbk.pdfLesson"))}</a>${L.unit ? `<a class="tb-pdf" href="${esc(pdfHref(L.path, { unit: L.unit }))}" target="_blank" rel="noopener">${ic("download")}${esc(t("tbk.pdfUnit"))}</a>` : ""}<span class="tb-gradiva"></span>
       </div>
     </div>`;
+  // Referenčni material fakultetne lekcije (j, 29. 12. 2026): prav za temo je odprt, viri predmeta so zloženi.
+  const refsHtml = lessonRefs(L.references);
   // »Kaj zdaj?«: po korakih je del zadnjega koraka, nad krogi Nazaj · 1/12 · Naprej (ti plavajo na dnu nad
   // vsebino; vrstica zavzame svojo višino na koncu, zato zadnje vrstice odpeljemo nadnjo). Krogi so za mrežo,
   // ne v levem stolpcu: na računalniku s poskusi desno je ← levo spodaj, številka na sredini in → desno spodaj.
@@ -836,6 +838,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       ${lesson ? `<button type="button" class="secondary" data-ustno="${esc(L.id)}">${ic("speech")}${esc(t("ustno.vprasajMe"))}</button>` : ""}
       ${pending ? "" : `<button type="button" class="secondary" id="tb-ask">${ic("message-circle")}Še ni jasno? Vprašaj inštruktorja</button>`}
     </div>` : ""}
+    ${refsHtml}
     <div class="tb-nav">
       ${L.prev ? `<button type="button" class="ghost" data-lesson="${esc(L.prev.id)}">← ${esc(L.prev.name)}</button>` : "<span></span>"}
       ${L.next ? `<button type="button" class="ghost" data-lesson="${esc(L.next.id)}">${esc(L.next.name)} →</button>` : ""}
@@ -1143,6 +1146,18 @@ const refRow = (it) => `<a class="list-row ref-row" href="${esc(it.url)}" target
     </span>
     ${ic("external-link")}<span class="sr-only">${esc(t("refs.newTab"))}</span>
   </a>`;
+
+// Viri na koncu lekcije: { topic, course } s strežnika (server/vsebina/references.js, topicReferences).
+function lessonRefs(refs) {
+  const topic = refs?.topic || [];
+  const course = refs?.course || [];
+  if (!topic.length && !course.length) return "";
+  return `<section class="tb-refs" aria-labelledby="tb-refs-h">
+      <h3 id="tb-refs-h">${esc(t("refs.title"))}</h3>
+      ${topic.length ? `<div class="list-card ref-list">${topic.map(refRow).join("")}</div>` : ""}
+      ${course.length ? `<details class="tb-refs-course"><summary>${esc(t("refs.forCourse", { count: course.length }))}</summary><div class="list-card ref-list">${course.map(refRow).join("")}</div></details>` : ""}
+    </section>`;
+}
 
 async function renderRefs(body, book, stale) {
   if (tb.refs?.program !== tb.program) {

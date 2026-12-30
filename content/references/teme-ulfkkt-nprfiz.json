@@ -1,0 +1,88 @@
+{
+  "topicItems": {
+    "UNI-ULFKKT-NPRFIZ/statisticna-obdelava-rezultatov": [
+      {
+        "title": "Povprečne vrednosti (Uvod v meritve, od str. 36)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=36",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: povprečje, varianca, standardni odklon in napaka povprečja, dodano je tehtano povprečje.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Confidence intervals based on normal data (18.05, 22. srečanje)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class22-prep_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Interval zaupanja za povprečje pri znanem in neznanem standardnem odklonu (porazdelitvi z in t) z zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Significant Figures (University Physics Volume 1)",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Točnost in natančnost meritve, odstotna negotovost ter pravila za značilne števke z računskimi zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Class 22 in-class problems (18.05)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class22_pset_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o intervalih zaupanja iz majhnega vzorca meritev; rešitve so na strani z gradivi istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFKKT-NPRFIZ/napake-in-prilagajanje": [
+      {
+        "title": "Kombiniranje napak (Uvod v meritve, od str. 39)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=39",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta za Fizikalni praktikum I: napaka vsote, produkta in poljubne funkcije izmerjenih količin z računskimi primeri.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Analitično določanje napak (Uvod v meritve, od str. 52)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=52",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: metoda najmanjših kvadratov, smerni koeficient in presečišče premice z napakama ter korelacijski koeficient.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Linear regression (18.05, 26. srečanje)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class26-prep_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Premica po metodi najmanjših kvadratov, prilagajanje drugih krivulj in predpostavke linearne regresije.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Class 26 in-class problems (18.05)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class26_pset_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o prilagajanju premice, parabole in eksponentne funkcije trem točkam; rešitve so na strani z gradivi istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

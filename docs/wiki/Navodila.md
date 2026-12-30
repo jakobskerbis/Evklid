@@ -108,7 +108,7 @@ Claudovih omejitvah porabe.
 | Navodilo | Od | Vir |
 |---|---|---|
 | Za 3D, vsebino in preglede Opus 5.6; za običajno programiranje Sonnet 5.6 | 22. 12. 2026 | B15c |
-| Število pomočnikov (agentov) v niti ni omejeno | 21. 12. 2026 | B15b |
+| Največ 2 pomočnika (agenta) naenkrat na nit | 29. 12. 2026 | B15d |
 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37a |
 | Wiki za razvoj (Obsidian in iPad); niti vpisujejo trajne odločitve v [Odločitve](Odlocitve.md) | 20. 12. 2026 | CLAUDE.md |
 | Tedenski pregled izboljšav delovnega toka vsak ponedeljek, vsak predlog na kartici | 20. 12. 2026 | [Procesi](Procesi.md) |
@@ -122,6 +122,7 @@ Claudovih omejitvah porabe.
 | Objava takoj po zelenih testih (24. 11.) | objava samo ponoči (od 10. 12.) |
 | Največ 2 agenta na nit (do 7. 12.) | B15a: največ en pomočnik naenkrat, več samo na tvojo prošnjo |
 | Največ en pomočnik naenkrat, več samo na tvojo prošnjo (7. 12.) | B15b: brez omejitve števila pomočnikov (21. 12.) |
+| Brez omejitve števila pomočnikov (21. 12.) | B15d: največ 2 pomočnika naenkrat na nit (29. 12.) |
 | Sonnet samo za mehansko delo (7. 12.) | B15c: Opus 5.6 za 3D, vsebino in preglede, Sonnet 5.6 za običajno programiranje (22. 12.) |
 | ChatGPT kot revizor (njegove najdbe so šle v register AUDIT) | B37a: ChatGPT je recenzent, ne avtor (8. 12.) |
 | Ena koordinacijska nit na profil prejme vse odločitve (25. 11.) | odločitve so v lastniških nitih, na njihovih karticah (od 1. 12., B33) |

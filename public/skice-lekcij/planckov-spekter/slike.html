@@ -1,0 +1,13 @@
+<template id="spekter">
+<section class="skica" aria-label="Skica: Kje se klasična napoved zlomi">
+<div class="glava"><b class="ime">Kje se klasična napoved zlomi</b><p>Črno telo segrejemo s 500 K na 1000 K, približno od pekovske peči do žarečega jekla. <b>Napovej:</b> kam se premakne vrh in kolikokrat večja je ploščina pod krivuljo? <span class="navod">Preveri z zgornjim drsnikom, nato s spodnjim poišči, kje se klasična krivulja odlepi od prave.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 270" role="img"></svg></div>
+<p class="legenda"><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="planck" d="M1 7H25"></path></svg>Planck</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="klas" d="M0 7H26"></path></svg>klasično</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="prej" d="M0 7H26"></path></svg>Planck pri 500 K</span></p>
+<label class="drs"><span>Temperatura <i>T</i><output data-o="T"></output></span><input type="range" data-v="T" min="500" max="1000" step="50" value="800"></label>
+<label class="drs"><span>Opazovana valovna dolžina <i>λ</i><output data-o="l"></output></span><input type="range" data-v="l" min="1" max="20" step="0.1" value="8"></label>
+<div class="upr"><button type="button" data-g="vrh">λ v vrh</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Vrh <i>λ</i><sub>m</sub></span><b data-m="vrh"></b></div><div><span>Ves tok <i>j</i> (ploščina)</span><b data-m="j"></b></div><div><span>Energija fotona pri <i>λ</i></span><b data-m="x"></b></div><div><span>Klasično : Planck pri <i>λ</i></span><b data-m="r"></b></div></div>
+<p class="opazi"><b>Opazi:</b> dvojna temperatura prepolovi <i>λ</i><sub>m</sub>, ploščina pa se poveča 16-krat. Napaka klasične napovedi je odvisna le od tega, koliko <i>kT</i> stane en foton: v vrhu vedno skoraj 5 <i>kT</i>, zato je tam napoved pri vsaki temperaturi približno 29-krat prevelika.<small>Planck: enačba iz lekcije. Klasično (Rayleigh in Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; pod to krivuljo je ploščina neskončna.</small></p>
+</section>
+</template>

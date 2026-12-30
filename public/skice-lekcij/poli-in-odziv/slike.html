@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="miza">
+<section class="skica" aria-label="Skica: Premakni pol, poglej odziv">
+<div class="glava"><b class="ime">Premakni pol, poglej odziv</b><p>Na mizo merilnega stroja v hipu pritisne sila, ki jo na koncu odmakne za 5 mm. <b>Napovej:</b> kam moraš premakniti pola, da se bo miza umirila dvakrat hitreje, prenihaj pa bo ostal enak? <span class="navod">Povleci zgornji križec, spodnji mu sledi.</span></p></div>
+<div class="oder"><svg class="il ravnina" viewBox="0 0 328 270"><g class="ozadje"></g><g class="rocaj" tabindex="0" role="slider" aria-label="Zgornji pol: puščici levo in desno spreminjata realni del, gor in dol imaginarni del" aria-valuemin="-60" aria-valuemax="20" aria-valuenow="-20"><circle class="prst" r="23"/><path class="kriz" d="M-7 -7L7 7M-7 7L7 -7"/><path class="smer" d="M-13 -4L-17 0L-13 4M13 -4L17 0L13 4M-4 -13L0 -17L4 -13M-4 13L0 17L4 13"/></g></svg><svg class="il odziv" viewBox="0 0 328 270" role="img"></svg></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="upr"><button type="button" data-p="-20;40">3. primer</button><button type="button" data-p="-40;80">Dvakrat dlje</button><button type="button" data-p="0;40">Na osi</button></div>
+<div class="upr"><label>Realni del: <b data-m="re"></b><input type="range" min="-60" max="20" step="2" value="-20" data-d="re"></label><label>Imaginarni del: <b data-m="im"></b><input type="range" min="0" max="80" step="2" value="40" data-d="im"></label></div>
+<div class="meri"><div><span>Pola v s⁻¹</span><b data-m="p"></b></div><div><span>Razmernik dušenja ζ</span><b data-m="z"></b></div><div><span>Prvi vrh ob času</span><b data-m="tp"></b></div><div><span>Prenihaj</span><b data-m="mp"></b></div><div><span>Umiritveni čas z grafa (±2 %)</span><b data-m="ts"></b></div><div><span>Ocena 4/σ</span><b data-m="oc"></b></div></div>
+<p class="opazi"><b>Opazi:</b> na črtkanem poltraku iz izhodišča je prenihaj ves čas enak. Navpični premik spreminja, kako hitro miza niha, vodoravni, kako hitro nihanje zamre. Na imaginarni osi ne zamre več, desno od nje raste.<small>Pikčasto pri odzivu: ovojnica s členom <i>e</i><sup>−σ<i>t</i></sup>, zeleni pas: ±2 % okoli končne vrednosti. Sila je vsakič izbrana tako, da je ravnovesna lega 5 mm. V desno polovico pride miza le, če jo poganja napačno nastavljen regulator. Blizu realne osi je umiritveni čas daljši od ocene 4/σ.</small></p>
+</section>
+</template>
