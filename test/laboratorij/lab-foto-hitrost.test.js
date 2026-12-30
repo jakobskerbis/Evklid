@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { prednalozi, visinaIzProstornine } from "../../public/sim/foto.js";
+import { playwright, serve, odpri } from "./laboratorij-pomoc.js";
 import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti, motnostPrahu, slojiPrelitja, visiniPene } from "../../public/sim/foto-hitrost.js";
 import { MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KATALIZATORJI, PEROKSID, TIO, MarmorBench, TiosulfatBench } from "../../public/sim/lab-model-reakcije.js";
 
@@ -125,4 +126,78 @@ test("hitrost: motna je kislina s prahom, ne pa s koščki; bolj, kadar burneje 
 test("hitrost: križ sega izpod bučke, da se vidi tudi s strani, in ostane v oknu od zgoraj", () => {
   const { krak } = m.kriz, R = m.sidra.kriz.polmer / m.merila.kriz;
   assert.ok(krak / 2 > R + 10 && (krak / 2) * Math.SQRT1_2 * m.merila.kriz < m.sloji.kriz.w / 2);
+});
+
+test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se eden od paketov slik ne naloži", { timeout: 90000 }, async (t) => {
+  if (!playwright) return t.skip("Playwright ni nameščen");
+  const b = await playwright.chromium.launch().catch(() => null);
+  if (!b) return t.skip("Chromium ni nameščen");
+  const srv = await serve();
+  t.after(async () => { await b.close(); srv.close(); });
+  for (const paket of ["hitrost", "kovine", "(hitrost|kovine)"]) {
+    const ctx = await b.newContext({ locale: "sl-SI", serviceWorkers: "block" });
+    let zahtevkov = 0;
+    const izpad = new RegExp(`/foto/${paket}/meta\\.json`);
+    await ctx.route(izpad, (r) => (zahtevkov++, r.fulfill({ status: 503, body: "" })));
+    const { p } = await odpri(ctx, `http://127.0.0.1:${srv.address().port}`, "lab-hitrost");
+    const gumb = p.locator(".lab-foto-gumb"), izbira = () => p.evaluate(() => localStorage.getItem("evklid.lab.foto"));
+    const stanje = (gumbKaze, fotografija) => p.waitForFunction(([v, f]) => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === v && !!document.querySelector("svg.lab-foto-on g.lab-foto image") === f, [gumbKaze, fotografija], { timeout: 15000 });
+    const nacin = (ime) => p.getByText(ime).first().click();
+    if (paket === "hitrost") {
+      await stanje("false", false);
+      await nacin(/^Mg \+ HCl/);
+      await stanje("true", true);
+      for (let i = 0; i < 2; i++) {
+        const prej = zahtevkov;
+        await gumb.click();
+        await stanje("false", false);
+        assert.equal(await izbira(), "0", "klik fotografijo izklopi");
+        await gumb.click();
+        await stanje("true", true);
+        assert.equal(await izbira(), "1");
+        // osnovni paket medtem spet odpove: gumb še vedno kaže, kar je na sliki
+        for (let k = 0; k < 50 && zahtevkov === prej; k++) await p.waitForTimeout(100);
+        assert.ok(zahtevkov > prej, "klik znova zahteva osnovni paket");
+        await p.waitForTimeout(400);
+        await stanje("true", true);
+      }
+      await nacin(/^marmor \+ HCl/); // marmor potrebuje osnovni paket: na sliki je risba in gumb to pokaže takoj
+      await p.waitForFunction(() => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === "false" && !document.querySelector("svg.lab-foto-on"), null, { timeout: 3000 });
+      await ctx.unroute(izpad);
+      await gumb.click(); // en klik fotografijo naloži
+      await stanje("true", true);
+    } else if (paket === "(hitrost|kovine)") { // oba izpadeta, nato je dosegljivo samo stojalo z brizgo
+      await stanje("false", false);
+      await nacin(/^Mg \+ HCl/);
+      await gumb.click();
+      await stanje("false", false);
+      await ctx.unroute(izpad);
+      await ctx.route(/\/foto\/hitrost\/meta\.json/, (r) => r.fulfill({ status: 503, body: "" }));
+      await gumb.click();
+      await stanje("true", true);
+      // po ponastavitvi stari poskus klika ne požre
+      await p.getByRole("button", { name: "Ponastavi" }).first().click();
+      await p.waitForFunction(() => document.querySelector(".lab-foto-gumb"));
+      const prej = await gumb.getAttribute("aria-pressed");
+      await gumb.click();
+      assert.equal(await izbira(), prej === "true" ? "0" : "1");
+    } else {
+      await stanje("true", true);
+      await nacin(/^Mg \+ HCl/);
+      await stanje("false", false); // po 8 s brez stojala z brizgo
+      await gumb.click(); // poskusi znova
+      assert.equal(await gumb.getAttribute("aria-pressed"), "true");
+      await gumb.click(); // med nalaganjem jo izklopi
+      await stanje("false", false);
+      assert.equal(await izbira(), "0");
+      await nacin(/^marmor \+ HCl/);
+      await stanje("false", false);
+      await ctx.unroute(izpad);
+      await nacin(/^Mg \+ HCl/);
+      await gumb.click();
+      await p.waitForFunction(() => document.querySelector("svg.lab-foto-on g.lab-foto image"), null, { timeout: 5000 }); // takoj, ne šele po 10 s premora
+      await stanje("true", true);
+    }
+    await ctx.close();
+  }
 });

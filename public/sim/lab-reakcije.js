@@ -4,7 +4,7 @@
 // Mehurčki in plamen so v ločeni plasti (plastMehurckov), da animacija teče gladko, čeprav se risba obnovi 10-krat na sekundo.
 import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label, stage as stageBox, controls as controlsBox, texBlock } from "./kit.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez } from "./lab.js";
-import { fotoPoskus } from "./foto.js";
+import { fotoPoskus, fotoVklopljen } from "./foto.js";
 import { risiPlamensko, OKNA_PLAMENSKA } from "./foto-plamenska.js";
 import { risiEnergijo, posodobiEnergijo, OKNA_ENERGIJA } from "./foto-energija.js";
 import { risiKovine, OKNA_KOVINE } from "./foto-kovine.js";
@@ -561,15 +561,14 @@ export function labHitrost(el, opts = {}) {
   const penaPeroksida = (b) => (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0);
   let fotoK = null, fotoKBila = false, fotoKOd = 0; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
   // Če sloj stojala odpove ali se v 8 s ne naloži (npr. brez povezave), gumb »Fotografija« kaže izklopljeno in en klik poskusi znova.
-  const odpovedK = () => (mode === "mg" || mode === "h2o2") && foto.pripravljen && fotoK && !fotoK.pripravljen && (fotoKBila || Date.now() - fotoKOd > 8000);
+  const odpovedK = () => (mode === "mg" ? fotoVklopljen() : mode === "h2o2" && foto.pripravljen) && fotoK && !fotoK.pripravljen && (fotoKBila || Date.now() - fotoKOd > 8000);
   const kaziGumb = (v) => { const g = el.querySelector(".lab-foto-gumb"); if (g && g.getAttribute("aria-pressed") !== v) g.setAttribute("aria-pressed", v); };
+  // Klik za vklop naloži tudi stojalo znova, če še ni na sliki (preklop sam opravi foto.js). Po »Ponastavi« poslušalec starega poskusa ne dela nič.
   el.addEventListener("click", (e) => {
-    if (!e.target.closest?.(".lab-foto-gumb") || !odpovedK()) return;
-    e.stopPropagation();
-    kaziGumb("true");
+    const g = e.target.closest?.(".lab-foto-gumb");
+    if (!g || !svg.isConnected || g.getAttribute("aria-pressed") === "true" || fotoK?.pripravljen) return;
     fotoK = null;
     fotoKBila = false;
-    draw();
   }, true);
   function narisiFoto(st) {
     const brizga = mode === "mg" || mode === "h2o2";
@@ -580,7 +579,7 @@ export function labHitrost(el, opts = {}) {
     const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
     if (brizga && fotoK.pripravljen) fotoKBila = true;
     if (pripravljeno) kaziGumb("true");
-    else if (odpovedK()) kaziGumb("false");
+    else if (odpovedK() || (mode !== "mg" && foto.odpovedal)) kaziGumb("false");
     if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();
