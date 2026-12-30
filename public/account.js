@@ -327,8 +327,7 @@ export function openProfileLock(student, students = []) {
     // (sicer bi aplikacija iz shranjene kopije spet pokazala isto okno in gumb bi bil videti mrtev).
     const out = $(".lock-logout", box);
     submit(out, async () => {
-      await poslji();
-      if (!(await zvezekPredOdjavo())) return;
+      if (!(await smeOdjava())) return;
       await logoutRequest();
       await finishLogout();
     });
@@ -1444,6 +1443,15 @@ async function zvezekPredOdjavo() {
 // obvestilce ob preusmeritvi takoj izgubilo.
 const poslji = () => odgovoriPredOdjavo(api, (n) => alert(t("off.skipped", { n })));
 
+// Vse, kar še čaka na napravi, gre pred odjavo na strežnik. true = odjava sme naprej; prve odgovore iz učbenika
+// (AUDIT-330) in strani zvezka, ki jih strežnik ni sprejel, izbriše le s potrditvijo.
+async function smeOdjava() {
+  const n = await poslji();
+  if (n && navigator.onLine === false) return (toast(t("lock.offline")), false);
+  if (n && !confirm(t("logout.answersUnsaved", { n }))) return false;
+  return zvezekPredOdjavo();
+}
+
 // Po odjavi na strežniku: naprava se pobriše (P7) in stran se odpre na začetku.
 async function finishLogout() {
   await clearPrivate(); // predpomnilnik API, paketi vaj, seznam profilov, zgodovina skenerja …
@@ -1459,10 +1467,8 @@ export const predOdjavo = new Set(); // obljube dela v ozadju, ki naj se konča 
 export async function logout() {
   if (status?.parent?.guest && !confirm(t("guest.logoutConfirm"))) return;
   odjavaTece = true;
-  // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
-  await poslji();
-  // Strani zvezka, ki jih strežnik ni sprejel: brez potrditve odjava ne izbriše ničesar.
-  if (!(await zvezekPredOdjavo())) {
+  // Neposlani odgovori in strani zvezka gredo pred odjavo na strežnik; brez potrditve odjava ne izbriše ničesar.
+  if (!(await smeOdjava())) {
     odjavaTece = false;
     return;
   }

@@ -2532,6 +2532,10 @@
     "one": "{n} füzetoldal még nincs mentve az Evklidbe. A kijelentkezés törli erről az eszközről. Mégis kijelentkezel?",
     "other": "{n} füzetoldal még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
   },
+  "logout.answersUnsaved": {
+    "one": "{n} tankönyvi válasz még nincs mentve az Evklidbe. A kijelentkezés törli erről az eszközről. Mégis kijelentkezel?",
+    "other": "{n} tankönyvi válasz még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
+  },
   "guest.off": "Fiók nélkül már nem lehet használni az Evklid alkalmazást. Hozz létre fiókot, hogy megtartsd a haladásodat.",
   "games.e.diner": "Büfé",
   "games.e.diner.how": "Egy vendég feladatot rendel. Koppints a jó választ tartalmazó hozzávalóra, mielőtt a vendég türelme elfogy. Billentyűk: 1–4.",
