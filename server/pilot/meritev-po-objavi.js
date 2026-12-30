@@ -206,13 +206,16 @@ export function pokritost(primeri, idji = [], ponovi = PONOVI) {
   return { izmerjeni, neizmerjeni, stanje: !izmerjeni.length ? "ni izmerjeno" : [...od.values()].some((n) => n < ponovi) ? "delno izmerjeno" : "končano" };
 }
 
-// Zakaj odgovori niso ocenjeni, v enem stavku (najpogostejši razlog). razlogi: besedila napak iz runChecked.
+// Zakaj odgovori niso ocenjeni, v enem stavku (najpogostejši razlog). razlogi: besedila iz runChecked; »napaka klica: …« je
+// neuspel klic (HTTP ali omrežje), vse drugo je besedilo ocenjevalca brez veljavne ocene.
 export function razlogNeocenjenih(razlogi) {
   const stej = new Map();
   for (const x of razlogi || []) {
-    const t = String(x || "").trim();
-    const r = /dobroimetj|credit balance/i.test(t) ? "ponudnik AI je klice zavrnil: na računu ni dobroimetja" : /\b429\b/.test(t) ? "klici so bili zavrnjeni (429, omejitev)" : /\b(5\d\d|529)\b|fetch failed|povezave/i.test(t) ? "ponudnik AI ali strežnik ni bil dosegljiv" : t.slice(0, 120);
-    if (r) stej.set(r, (stej.get(r) || 0) + 1);
+    const t = String(x || "").replace(/\s+/g, " ").trim();
+    if (!t) continue;
+    const napaka = /"error":\s*"((?:[^"\\]|\\.)*)/.exec(t)?.[1] || t.replace(/^napaka klica: /, "");
+    const r = !t.startsWith("napaka klica:") ? "ocenjevalec ni vrnil veljavne ocene" : /dobroimetj|credit balance/i.test(t) ? "ponudnik AI je klice zavrnil: na računu ni dobroimetja" : /klepet 429\b|^napaka klica: 429\b/.test(t) ? "klici so bili zavrnjeni (429, omejitev)" : /klepet 5\d\d\b|^napaka klica: 5\d\d\b|fetch failed/.test(t) ? "ponudnik AI ali strežnik ni bil dosegljiv" : `klic ni uspel: ${napaka.slice(0, 120)}`;
+    stej.set(r, (stej.get(r) || 0) + 1);
   }
   return [...stej].sort((a, b) => b[1] - a[1])[0]?.[0] || "";
 }
@@ -254,8 +257,12 @@ export async function zaženi({
 
   const zdaj = odtisi(root);
   // Spremenjene, a še neizmerjene lekcije (AUDIT-382); izbrisanih ni več treba meriti.
-  stanje.cakajo ||= cakajoIzZgodovine(stanje.zgodovina);
-  for (const id of Object.keys(stanje.cakajo)) if (!zdaj[`content/lessons/${id}.md`]) delete stanje.cakajo[id];
+  if (!stanje.cakajo) {
+    stanje.cakajo = cakajoIzZgodovine(stanje.zgodovina);
+    // Stara zgodovina pozna največ MAX_PRIMEROV lekcij na zagon; drugih spremenjenih lekcij iz nje ni mogoče obnoviti.
+    if ((stanje.zgodovina || []).some((z) => z.spremenjenih > (z.idji || []).length)) stanje.cakajo_nepopoln = true;
+  }
+  for (const id of Object.keys(stanje.cakajo)) if (!zdaj[`content/lessons/${id}.md`] || !jeMerljiv(id)) delete stanje.cakajo[id];
   // Ročni zagon delovnega toka z izbiro »cakajoce«: izmeri čakajoče lekcije; nove spremembe pusti naslednji objavi.
   const rocno = env.EVKLID_MERITEV_CAKAJOCE === "1" && !!stanje.odtisi;
   const commit = env.GITHUB_SHA || env.RENDER_GIT_COMMIT || `odtis-${crypto.createHash("sha1").update(JSON.stringify(zdaj)).digest("hex").slice(0, 12)}`;
@@ -270,7 +277,7 @@ export async function zaženi({
   try {
     krog = idjiKroga(fs.readFileSync(path.join(root, "docs/spremembe-prompta.md"), "utf8"));
   } catch {}
-  const vsi = rocno ? Object.keys(stanje.cakajo).filter((id) => jeMerljiv(id)) : izberiIdje(poti, { krog, merljiv: jeMerljiv, max: Infinity });
+  const vsi = rocno ? Object.keys(stanje.cakajo) : izberiIdje(poti, { krog, merljiv: jeMerljiv, max: Infinity });
   const idji = vsi.slice(0, MAX_PRIMEROV);
   const odl = prvic ? { ok: false, razlog: "prvi zagon: shranjeno izhodišče za primerjavo naslednjih objav" } : odlociZagon(stanje, { objava, teden, idji, knjiga: porabaKnjige(knjiga, teden) });
 
@@ -280,8 +287,11 @@ export async function zaženi({
   // Odtisi so že premaknjeni, zato vsaka izbrana lekcija čaka, dokler ni ocenjen vsaj en njen odgovor (tudi če se zagon sesuje).
   const kratko = rocno ? objava : objava.slice(0, 12);
   for (const [i, id] of vsi.entries())
-    if (!rocno || i < MAX_PRIMEROV) stanje.cakajo[id] = { objava: kratko, razlog: !odl.ok ? odl.razlog : i < MAX_PRIMEROV ? "zagon se ni končal" : `v enem zagonu največ ${MAX_PRIMEROV} lekcije` };
-  const vnos = { cas: now().toISOString(), objava: kratko, teden, spremenjenih: poti.length, idji, stanje: odl.ok ? "teče" : !prvic && !vsi.length ? "brez sprememb" : "preskočeno", razlog: rocno && !vsi.length ? "nobena lekcija ne čaka na meritev" : odl.razlog };
+    if (!rocno || i < MAX_PRIMEROV) {
+      delete stanje.cakajo[id]; // na konec seznama: tudi po sesutem ročnem zagonu so naslednje na vrsti druge
+      stanje.cakajo[id] = { objava: kratko, razlog: !odl.ok ? odl.razlog : i < MAX_PRIMEROV ? "zagon se ni končal" : `v enem zagonu največ ${MAX_PRIMEROV} lekcije` };
+    }
+  const vnos = { cas: now().toISOString(), objava: kratko, teden, spremenjenih: poti.length, idji, stanje: odl.ok ? "teče" : !prvic && !vsi.length ? (poti.length ? "brez merljivih sprememb" : "brez sprememb") : "preskočeno", razlog: rocno && !vsi.length ? "nobena lekcija ne čaka na meritev" : odl.razlog };
   stanje.zgodovina = [vnos, ...(stanje.zgodovina || [])].slice(0, ZGODOVINA);
   if (!odl.ok) {
     zapisiStanje(file, stanje);
@@ -328,6 +338,13 @@ export async function zaženi({
   return { ok: true, vnos: v2 };
 }
 
+// Opozorilo za stran zagona v GitHubu iz izida zaženi() (ena vrstica); prazno, ko je vse izmerjeno ali ni bilo česa meriti.
+export function opozoriloZagona(r) {
+  const v = r?.vnos;
+  const t = !v ? (/tedenska meja|pokvarjeno/.test(r?.razlog || "") ? `ni izmerjeno: ${r.razlog}` : "") : v.stanje === "končano" ? "" : `${v.stanje}${v.razlog ? `: ${v.razlog}` : ""}`;
+  return t.replace(/\s+/g, " ");
+}
+
 function pocistiDnevnike(mapa) {
   try {
     const f = fs.readdirSync(mapa).filter((x) => x.endsWith(".log")).sort();
@@ -370,6 +387,7 @@ export function povzetekBesedilo(s, { knjiga = 0 } = {}) {
     if (cakajo.length > 40) vrstice.push(`  … in še ${cakajo.length - 40}`);
     vrstice.push("");
   }
+  if (s.cakajo_nepopoln) vrstice.push("Seznam čakajočih ni popoln: pred uvedbo seznama (31. 12. 2026) so bile spremenjene še druge lekcije, ki jih stara zgodovina ne našteje.", "");
   const zg = s.zgodovina || [];
   if (!zg.length) vrstice.push("Še ni bilo nobenega zagona.");
   for (const z of zg) {

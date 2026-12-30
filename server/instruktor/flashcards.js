@@ -19,8 +19,9 @@ const clean = (s, max) =>
     .replace(/<<|>>/g, "")
     .trim()
     .slice(0, max);
-// Klicaj na koncu je fakulteta (4!, (2+3)!, n!), če stoji za številko, zaklepajem ali eno samo črko; sicer ločilo.
-const FAKULTETA = /([\d)\]}]|(?<!\p{L})\p{L}) ?(!+)$/u;
+// Klicaj na koncu je fakulteta (4!, x²!, (2+3)!, $4$!, n!, \pi!), če stoji za številko, zaklepajem, koncem formule ali eno
+// samo črko oziroma ukazom TeX; sicer ločilo.
+const FAKULTETA = /([\p{N})\]}$|]|\\[a-z]+|(?<!\p{L})\p{L}) ?(!+)$/u;
 // Ključ za podvojene kartice: male črke, brez ločil na koncu in odvečnih presledkov. Fakulteta ostane, ker sta »4!« in »4«
 // različni vprašanji (AUDIT-383).
 export const normCard = (front) => {
@@ -34,8 +35,10 @@ export const normCard = (front) => {
 };
 
 // Enkratni preračun ključev kartic, shranjenih pred AUDIT-383 (»4!« je imela ključ »4«): teče ob odprtju baze, pred prvim
-// novim vpisom, zato se ključa ne moreta srečati. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo. Neberljive
-// kartice (ključ šifriranja manjka) pusti in poskusi ob naslednjem zagonu.
+// novim vpisom. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo. Če ima učenec isto kartico že dvakrat (menjava
+// ključa šifriranja), druga dobi ključ s svojo številko, kot v encryptionSteps (server/varnost/zasebnost.js). Neberljive
+// kartice (ključ šifriranja manjka) pusti in poskusi ob naslednjem zagonu. Po vrnitvi na starejšo različico kode pred novo
+// objavo izbriši vrstico kv »kartice_norm_fakulteta«, da se preračunajo tudi vmes dodane kartice.
 export function preracunajKljuceKartic(db) {
   if (db.prepare("SELECT 1 FROM kv WHERE key = 'kartice_norm_fakulteta'").get()) return 0;
   const upd = db.prepare("UPDATE OR IGNORE flashcards SET norm = ? WHERE id = ?");
@@ -44,7 +47,7 @@ export function preracunajKljuceKartic(db) {
   for (const { id, front } of db.prepare("SELECT id, front FROM flashcards").all()) {
     const f = unseal(front, null);
     if (f === null) neberljivih++;
-    else if (normCard(f).endsWith("!")) n += Number(upd.run(blindIndex(normCard(f)), id).changes);
+    else if (normCard(f).endsWith("!")) n += Number(upd.run(blindIndex(normCard(f)), id).changes || upd.run(blindIndex(`${normCard(f)}#${id}`), id).changes);
   }
   if (!neberljivih) db.prepare("INSERT OR IGNORE INTO kv (key, value) VALUES ('kartice_norm_fakulteta', datetime('now'))").run();
   return n;

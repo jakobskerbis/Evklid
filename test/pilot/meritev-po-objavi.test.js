@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import {
   zaženi, odlociZagon, izberiIdje, idjiKroga, isoTeden, vklopljeno, porabaTedna, preberiStanje,
-  vpisiVKnjigo, porabaKnjige, pokritost, razlogNeocenjenih, povzetekBesedilo,
+  vpisiVKnjigo, porabaKnjige, pokritost, razlogNeocenjenih, povzetekBesedilo, opozoriloZagona,
   MAX_ZAGON_USD, MAX_TEDEN_USD, MAX_PRIMEROV, PONOVI,
 } from "../../server/pilot/meritev-po-objavi.js";
 
@@ -416,6 +416,33 @@ test("AUDIT-382: stara zgodovina s »končano« in 0 ocenjenimi se pokaže kot n
   fs.writeFileSync(file, JSON.stringify(s));
   await zaženi({ ...o, env: env("c0") }); // tudi ob že obdelani objavi (tedenski tek)
   assert.deepEqual(cakajo(file), [A]);
+  assert.doesNotMatch(povzetekBesedilo(preberiStanje(file)), /ni popoln/);
+  // Star zapis z več spremembami, kot jih našteje: povzetek pove, da seznam ni popoln.
+  s.zgodovina[1].spremenjenih = 40;
+  fs.writeFileSync(file, JSON.stringify(s));
+  await zaženi({ ...o, env: env("c0") });
+  assert.match(povzetekBesedilo(preberiStanje(file)), /ni popoln/);
+  // Lekcija, ki je ni več mogoče meriti, ne čaka večno.
+  await zaženi({ ...o, env: env("c0"), merljiv: (id) => id !== A });
+  assert.deepEqual(cakajo(file), []);
+});
+
+test("AUDIT-382: po sesutih ročnih zagonih pridejo na vrsto tudi druge lekcije; neizmerljiva sprememba ni »brez sprememb«", async () => {
+  const { root, w, file, knjiga } = repo();
+  const o = { root, file, knjiga, merljiv: (id) => id.startsWith("KEM-SS-1/"), log() {}, now: ura("2026-12-29T10:00:00Z") };
+  await zaženi({ ...o, env: env("c0") });
+  for (let i = 0; i < 6; i++) w(`content/lessons/KEM-SS-1/k${i}.md`, "k");
+  await zaženi({ ...o, env: env("c1"), zagon: zagonOcen(() => 0) });
+  const izbrani = new Set();
+  for (const id of ["1", "2"]) {
+    const z = lazniZagon(null, { code: 1 });
+    await zaženi({ ...o, env: { ...env("c1"), EVKLID_MERITEV_CAKAJOCE: "1", GITHUB_RUN_ID: id }, zagon: z });
+    z.klici[0].idji.forEach((x) => izbrani.add(x));
+  }
+  assert.equal(izbrani.size, 6);
+  w("content/lessons/MAT-OS-7/a.md", "a2");
+  await zaženi({ ...o, env: env("c2") });
+  assert.equal(preberiStanje(file).zgodovina[0].stanje, "brez merljivih sprememb");
 });
 
 test("AUDIT-382: razlog neocenjenih odgovorov je razumljiv", () => {
@@ -423,5 +450,13 @@ test("AUDIT-382: razlog neocenjenih odgovorov je razumljiv", () => {
   assert.match(razlogNeocenjenih(["napaka klica: klepet 200: event: error", "napaka klica: klepet 429: {\"error\":\"Inštruktor je za nekaj minut nedosegljiv (dobroimetje za AI je porabljeno).", "napaka klica: klepet 429: dobroimetje za AI je porabljeno"]), /ni dobroimetja/);
   assert.match(razlogNeocenjenih(["napaka klica: klepet 429: počakaj"]), /429/);
   assert.match(razlogNeocenjenih(["napaka klica: fetch failed"]), /dosegljiv/);
+  assert.match(razlogNeocenjenih(["napaka klica: klepet 503: "]), /dosegljiv/);
+  // Besedilo ocenjevalca s številko ni napaka ponudnika; napaka iz toka je v eni vrstici.
+  assert.equal(razlogNeocenjenih(["Masa je 500 g, zato je odgovor nejasen", "429 J ni prav"]), "ocenjevalec ni vrnil veljavne ocene");
+  assert.equal(razlogNeocenjenih(['napaka klica: klepet 200: event: error\ndata: {"error":"Ups, nekaj je šlo narobe.","code":1}']), "klic ni uspel: Ups, nekaj je šlo narobe.");
+  assert.equal(opozoriloZagona({ ok: false, razlog: "ta objava je že obdelana (največ en zagon na objavo)" }), "", "ponovljen commit ne ponovi opozorila");
+  assert.match(opozoriloZagona({ ok: false, razlog: "tedenska meja: porabljeno 15,00 $" }), /^ni izmerjeno: tedenska meja/);
+  assert.equal(opozoriloZagona({ ok: true, vnos: { stanje: "končano", razlog: "" } }), "");
+  assert.match(opozoriloZagona({ ok: true, vnos: { stanje: "napaka", razlog: "skripta ni zapisala izida" } }), /^napaka: skripta/);
   assert.deepEqual(pokritost([], [A]), { izmerjeni: [], neizmerjeni: [A], stanje: "ni izmerjeno" });
 });

@@ -10,7 +10,7 @@ import { openDb } from "../../server/db.js";
 import { normCard } from "../../server/instruktor/flashcards.js";
 import { blindIndex } from "../../server/varnost/crypto-polje.js";
 
-const PARI = [["2+3!", "2+3"], ["(2+3)!", "(2+3)"], ["4!", "4"], ["n!", "n"]];
+const PARI = [["2+3!", "2+3"], ["(2+3)!", "(2+3)"], ["4!", "4"], ["n!", "n"], ["$4$!", "$4$"], ["x²!", "x²"], ["|x|!", "|x|"], ["\\pi!", "\\pi"]];
 // Ključ, kot ga je naredila koda pred popravkom.
 const stariKljuc = (s) => s.toLowerCase().replace(/\s+/g, " ").replace(/[\s.?!:;…]+$/, "").trim();
 const dodaj = (store, sid, front, back = "x") => store.cards.add(sid, [{ front, back }], { source: "own" }).length;
@@ -46,6 +46,11 @@ for (const sifrirano of [false, true])
     // Baza pred popravkom: ključi brez klicaja, kartica že ocenjena, oznake preračuna še ni.
     const stara = store.createStudent("Cene", {}).id;
     const besedila = ["4!", "2+3!", "Kaj je ulomek!", "7"];
+    // Ista kartica dvakrat (nastane le ob menjavi ključa): preračun ne pusti ključa »9«.
+    const [d1] = store.cards.add(stara, [{ front: "9!", back: "a" }], { source: "own" });
+    store.db.prepare("UPDATE flashcards SET norm = ? WHERE id = ?").run(blindIndex(`9#${d1.id}`), d1.id);
+    const [d2] = store.cards.add(stara, [{ front: "9!", back: "b" }], { source: "own" });
+    store.db.prepare("UPDATE flashcards SET norm = ? WHERE id = ?").run(blindIndex("9"), d2.id);
     for (const f of besedila) {
       const [k] = store.cards.add(stara, [{ front: f, back: "odg" }], { source: "own" });
       store.cards.review(stara, k.id, true);
@@ -60,6 +65,8 @@ for (const sifrirano of [false, true])
     assert.deepEqual(brezKljuca(), pred, "vprašanje, odgovor in razpored ostanejo");
     assert.equal(dodaj(store, stara, "4!"), 0, "stara »4!« je še vedno znana");
     assert.equal(dodaj(store, stara, "4"), 1);
+    assert.equal(dodaj(store, stara, "9"), 1);
+    assert.equal(dodaj(store, stara, "9!"), 0);
     assert.equal(dodaj(store, stara, "2+3"), 1);
     assert.equal(dodaj(store, stara, "kaj je ulomek?"), 0);
     assert.equal(dodaj(store, stara, "7!"), 1);
