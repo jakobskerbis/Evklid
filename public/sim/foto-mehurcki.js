@@ -9,7 +9,7 @@ export const faza = (T, d) => (-((performance.now() / 1000 + d) % T)).toFixed(2)
 // Izrez plasti mehurčkov (pravokotnik okna povečave).
 export function okvirPlasti(P, x, y, w, hh) {
   const id = `${P.g._uid}-o${x}`;
-  P.g._sig.push(`o${x},${y}`);
+  P.g._sig.push(`o${x},${y},${w},${hh}`);
   s("rect", { x, y, width: w, height: hh, rx: 8 }, s("clipPath", { id }, P.g));
   const c = s("g", { "clip-path": `url(#${id})` }, P.g);
   c._sig = P.g._sig;
