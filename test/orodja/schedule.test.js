@@ -372,6 +372,12 @@ test("AUDIT-360: ko učenec odkljuka vse sklope testa, se priprava vrne na privz
     assert.deepEqual(po.events[0].units, []);
     assert.deepEqual(po.testPlan.units, privzeti, "ne prejšnja ročna izbira");
     assert.deepEqual((await req("GET", pot)).body.schedule.testPlan.units, privzeti, "branje je ne spremeni");
+    // Odkljukani sklopi, ki so enaki privzetim: načrt je isti, zato začeta seja priprave ostane odprta.
+    await req("PUT", pot, { events: [dogodek(id, privzeti)] });
+    const seja = (await req("POST", `/api/students/${s.id}/test-prep`)).body;
+    assert.ok(seja.sessionId);
+    await req("PUT", pot, { events: [dogodek(id, [])] });
+    assert.equal((await req("POST", `/api/students/${s.id}/test-prep`)).body.sessionId, seja.sessionId);
     assert.deepEqual((await req("PUT", pot, { events: [dogodek(id, [izbran])] })).body.schedule.testPlan.units, [izbran], "nova izbira velja");
   });
 });
