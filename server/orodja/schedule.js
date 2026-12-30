@@ -567,8 +567,9 @@ function defaultUnits(view) {
   return open ? [open.i] : [];
 }
 
-// Priprava na test sledi najbližjemu testu iz urnika, dokler je učenec ne nastavi sam.
-export function syncTestPlan(progress, studentId, view) {
+// Priprava na test sledi najbližjemu testu iz urnika, dokler je učenec ne nastavi sam. odkljukani: id-ji dogodkov, pri
+// katerih je učenec pravkar umaknil vse izbrane sklope; zanje spet veljajo privzeti sklopi, ne prejšnja izbira (AUDIT-360).
+export function syncTestPlan(progress, studentId, view, { odkljukani = null } = {}) {
   const plan = progress.testPlan(studentId);
   const auto = !plan || plan.daysLeft < 0 || plan.eventId;
   if (!auto) return plan;
@@ -584,8 +585,10 @@ export function syncTestPlan(progress, studentId, view) {
   }
   // Sklopi, ki jih pot nima (ostali so od prejšnjega predmeta testa), ne veljajo (AUDIT-359).
   const own = next.units.filter((i) => getPath(next.path)?.units[i]);
-  if (plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path && (!own.length || plan.units.join() === own.join())) return plan;
+  const istiTest = plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path;
+  if (istiTest && !own.length && !odkljukani?.has(next.id)) return plan;
   const units = own.length ? own : defaultUnits(progress.pathView(studentId, next.path));
+  if (istiTest && plan.units.join() === units.join()) return plan; // enak načrt: odprta seja priprave ostane odprta
   return progress.setTestPlan(studentId, next.path, units, next.date, next.id, next.name) || plan;
 }
 
