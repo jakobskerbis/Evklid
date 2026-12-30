@@ -815,7 +815,7 @@ async function renderAccount() {
       setStatus(await api("/api/account/status"));
       return route();
     }
-    if (err.status === 401) return logout();
+    if (err.status === 401 && (await logout())) return; // brez odjave (preklic) pove, zakaj zavihka ni
     view.innerHTML = `<p class="form-error">${esc(err.message)}</p>`;
     return;
   }
