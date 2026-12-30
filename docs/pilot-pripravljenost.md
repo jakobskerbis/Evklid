@@ -3,7 +3,8 @@
 > **Stanje je zgodovinsko (1. 12. 2026).** Trenutne napake P0/P1: [Blokade](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/wiki/spomin/BLOKADE.md);
 > veljavne odločitve o pilotu: [Navodila](wiki/Navodila.md), tema Pilot. Pogoje mora lastnik pred začetkom preveriti znova.
 
-Faza 1 je pilot s polnoletnimi člani. Začne se 10. 12. 2026. Zadnji dan je 31. 1. 2027 (odločitev j, 1. 12. 2026).
+Faza 1 je pilot s polnoletnimi člani. Začetek 10. 12. 2026 je **odpadel**: čaka, da je AI spet na voljo
+([ADR-000107](wiki/odlocitve/ADR-000107.md)); novega datuma j še ni določil. Zadnji dan je 31. 1. 2027 (odločitev j, 1. 12. 2026).
 Dokument za vsak pogoj faze 1 pove: ali je izpolnjen, s katerim dokazom, kdo je lastnik in kaj narediš sam.
 
 - **Preverjeno:** 1. 12. 2026 ob 11.55 po slovenskem času, na `main` `4939cd152` (#1253) in na registru ugotovitev

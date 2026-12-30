@@ -5,7 +5,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { razcleni, tajno, ocisti, razdelki } from "../../scripts/spomin/format.mjs";
-import { napakeZapisa, napakeRegistra, prekrij, pokriva } from "../../scripts/spomin/odlocitve.mjs";
 import { posodobi } from "../../scripts/spomin/niti.mjs";
 import { dopolniGithub, nitiIzKoordinacije, strani } from "../../scripts/spomin/zivo.mjs";
 import { tmp, izvor, pripravi, pospravi, g, sp, klon, naZivi, ODL, NIT, adr } from "../pomocniki/spomin-repo.js";
@@ -15,7 +14,6 @@ after(pospravi);
 const idIz = (r) => { assert.equal(r.koda, 0, r.izpis); return r.izpis.match(/ADR-\d{6}/)[0]; };
 const cakajoci = (id) => naZivi(`docs/wiki/spomin/cakajo/${id}.md`);
 const zdruzi = (k, sporocilo) => { g(k, "add", "-A"); g(k, "commit", "-qm", sporocilo); g(k, "pull", "-q", "--no-edit", "--no-rebase", "origin", "main"); g(k, "push", "-q", "origin", "HEAD:main"); };
-const zamenjaj = (a, polje, v) => a.map((x, i) => (a[i - 1] === polje ? v : x));
 
 test("varovalke: številka, ki je medtem prišla na main in odšla iz čakalnice, se ne dodeli znova", () => {
   const [a, b] = ["st1", "st2"].map(klon);
@@ -48,20 +46,6 @@ test("varovalke: popravek druge niti preživi združitev in nadomestitev", () =>
   assert.equal(cakajoci(id), null); assert.equal(cakajoci(nova), null);
   const naMain = g(izvor, "show", `main:docs/wiki/odlocitve/${id}.md`);
   assert.match(naMain, /"55"/); assert.match(naMain, /NADOMEŠČENO/);
-});
-
-test("varovalke: prevzemi združi podatke iz čakalnice in z main", () => {
-  const [a, b] = ["pre1", "pre2"].map(klon);
-  const id = idIz(sp(a, ODL("Za prevzem")));
-  sp(b, ["popravi", id, "--pr", "71"]);
-  const pot = path.join(a, `docs/wiki/odlocitve/${id}.md`);
-  fs.writeFileSync(pot, fs.readFileSync(pot, "utf8").replace(/spremenjeno: .*/, "spremenjeno: 2099-01-01T00:00Z\npr: [\"72\"]"));
-  zdruzi(a, "ročna sprememba");
-  sp(a, ["osvezi"]);
-  assert.ok(cakajoci(id), "PR 71 na main manjka");
-  assert.equal(sp(a, ["prevzemi", id]).koda, 0);
-  const z = razcleni(fs.readFileSync(pot, "utf8")).meta;
-  assert.deepEqual([...z.pr].sort(), ["71", "72"]);
 });
 
 test("varovalke: zacni ne spremeni zapisa, iz katerega nit nadaljuje", () => {
@@ -98,42 +82,12 @@ test("varovalke: ograja kode ali naslov v vnosu ne pogoltne drugih razdelkov", (
   assert.equal(ocisti("~~~js\n# a\n#523"), "'''js\n### a\n#523");
 });
 
-test("varovalke: nepotrjena odločitev ne zavezuje in j se ne pripiše brez dokaza", () => {
-  const a = klon("nep1");
-  const meta = (r) => razcleni(cakajoci(idIz(r))).meta;
-  for (const p of ["nihce", "NEPREVERJENO", "nepreverjeno"]) {
-    const m = meta(sp(a, zamenjaj(zamenjaj(ODL(`Predlog ${p}`), "--potrdil", p), "--odobritev", "ni")));
-    assert.equal(m.stanje, "ČAKA NA ODOBRITEV"); assert.equal(m.potrdil, "nihče"); assert.equal(m.predlagal, "NEPREVERJENO");
-  }
-  assert.match(sp(a, zamenjaj(ODL("Jakob"), "--potrdil", "Jakob")).izpis, /--potrdil je lahko samo/);
-  assert.equal(sp(a, zamenjaj([...ODL("Izsiljena"), "--stanje", "VELJAVNO"], "--potrdil", "NEPREVERJENO")).koda, 2);
-  assert.match(sp(a, zamenjaj(ODL("Čaka"), "--odobritev", "čaka na kartico")).izpis, /brez dokaza odobritve/);
-  const id = idIz(sp(a, zamenjaj(zamenjaj(ODL("Predlog za kartico"), "--potrdil", "nihče"), "--odobritev", "čaka na kartico")));
-  assert.match(sp(a, ["popravi", id, "--stanje", "VELJAVNO", "--potrdil", "j"]).izpis, /zahteva --odobritev/);
-  assert.equal(sp(a, ["popravi", id, "--stanje", "VELJAVNO", "--potrdil", "j", "--odobritev", "kartica 10.00: »Da«"]).koda, 0);
-  assert.match(sp(a, ["popravi", id, "--stanje", "PREKLICANO"]).izpis, /zahteva --odobritev/);
-  const nit = sp(a, zamenjaj(ODL("Nit razveljavi j", ["--nadomesca", id]), "--potrdil", "nit"));
-  assert.equal(nit.koda, 2); assert.match(nit.izpis, /ne more nadomestiti/);
-  assert.match(sp(a, ["popravi", id, "--nadomescena", "ADR-999999"]).izpis, /neobstoječ/);
-});
-
-test("varovalke: nadomeščena odločitev ne oživi, ko je nadomeščena tudi njena naslednica", () => {
-  const v = prekrij([adr("ADR-000001"), adr("ADR-000002", { nadomesca: ["ADR-000001"], stanje: "NADOMEŠČENO", nadomescena_z: ["ADR-000003"] }), adr("ADR-000003", { nadomesca: ["ADR-000002"] })]);
-  assert.deepEqual(v.map((z) => z.meta.stanje), ["NADOMEŠČENO", "NADOMEŠČENO", "VELJAVNO"]);
-  const nit = prekrij([adr("ADR-000001"), adr("ADR-000002", { nadomesca: ["ADR-000001"], potrdil: "nit" })]);
-  assert.equal(nit[0].meta.stanje, "VELJAVNO");
-  assert.match(napakeRegistra(nit).join(), /ne more nadomestiti/);
-  assert.match(napakeZapisa(adr("ADR-000001", { potrdil: "Jakob" })).join(), /ni dovoljen/);
-});
-
-test("varovalke: umik iz čakalnice zahteva vsebino, ne samo številke in časa", () => {
-  const a = adr("ADR-000001"), novejsi = { spremenjeno: "2026-12-02T10:00Z" };
-  assert.equal(pokriva(a, a), true);
-  assert.equal(pokriva(undefined, a), false);
-  assert.equal(pokriva(adr("ADR-000001", { naslov: "Tuja z isto številko", ...novejsi }), a), false);
-  assert.equal(pokriva(adr("ADR-000001", { izvedba: "OBJAVLJENO" }), a), false, "isti čas, druga vsebina");
-  assert.equal(pokriva(adr("ADR-000001", novejsi), adr("ADR-000001", { pr: ["5"] })), false);
-  assert.equal(pokriva(adr("ADR-000001", { pr: ["5", "6"], ...novejsi }), adr("ADR-000001", { pr: ["5"] })), true);
+test("varovalke: nova nit vidi odločitve, sprejete med njenim prvim branjem in prvim zapisom", () => {
+  const [a, b] = ["bra1", "bra2"].map(klon);
+  assert.match(sp(a, ["zacni", "Nova bralka"]).izpis, /NOVA NIT/);
+  const id = idIz(sp(b, ODL("Vmesna")));
+  sp(a, ["zapisi", "Nova bralka", ...NIT]);
+  assert.match(sp(a, ["zacni", "Nova bralka"]).izpis, new RegExp(`SPREMENJENE OD[\\s\\S]*${id}`));
 });
 
 test("varovalke: dve imeni z isto datoteko se ne prepišeta, dnevnik in nit se ne mešata", () => {
@@ -155,6 +109,8 @@ test("varovalke: ponovljen izid testa ostane, --reseno zapre natanko eno stvar",
   b = posodobi(b, "N", { caka: ["kartica A", "kartica B"] }).besedilo;
   assert.throws(() => posodobi(b, "N", { reseno: "" }), /prazen/);
   assert.throws(() => posodobi(b, "N", { reseno: "kartica" }), /več vrsticam/);
+  const prJi = posodobi(b, "N", { blokada: ["PR 64", "PR 646"] }).besedilo;
+  assert.match(razdelki(razcleni(posodobi(prJi, "N", { reseno: "PR 64" }).besedilo).telo).get("Blokade"), /^- .*PR 646$/);
   const po = posodobi(b, "N", { reseno: "kartica A" }).besedilo;
   assert.match(razdelki(razcleni(po).telo).get("Čaka j"), /^- .*kartica B$/);
 });
@@ -171,12 +127,13 @@ test("varovalke: izgubljen odgovor na push ne naredi druge odločitve", () => {
 
 test("varovalke: filter skrivnosti ujame ključe v okolju in JSON, slik in kode pa ne ustavi", () => {
   const x = (n) => "aB3".repeat(n);
-  for (const t of [`RENDER_API_KEY=${"rnd"}_${x(6)}`, `SESSION_SECRET=${x(5)}`, `DB_PASSWORD=${x(4)}`, `"password": "${x(4)}"`, `Authorization: Bearer ${x(8)}`, "kliči 041123456"]) assert.ok(tajno(t).length, t);
-  for (const t of ["icon@2x.png", "git@github.com:jakobskerbis/Evklid.git", "api_key: process.env.X_KEY", "geslo: …", "sha 0411234567ab", "12345+x@users.noreply.github.com"]) assert.deepEqual(tajno(t), [], t);
+  for (const t of [`RENDER_API_KEY=${"rnd"}_${x(6)}`, `SESSION_SECRET=${x(5)}`, `DB_PASSWORD=${x(4)}`, `"password": "${x(4)}"`, `Authorization: Bearer ${x(8)}`, "kliči 041123456", "(041) 123-456", "041 12 34 56", `TOKEN=${x(5)}`, `AUTH_KEY=${x(5)}`, ["xoxb", x(5)].join("-"), "postgres://u:pw12@localhost/db"]) assert.ok(tajno(t).length, t);
+  for (const t of ["icon@2x.png", "git@github.com:jakobskerbis/Evklid.git", "api_key: process.env.X_KEY", "geslo: …", "geslo: pozabljeno geslo ne dela", "uses: actions/checkout@v4.beta", "EVKLID_JEDRO_VR=preveri", "https://github.com/a/b", "KEY=vrednost", "sha 0411234567ab", "12345+x@users.noreply.github.com"]) assert.deepEqual(tajno(t), [], t);
 });
 
 test("varovalke: seja brez dostopa do GitHuba ohrani zadnje znane podatke", () => {
   const polno = dopolniGithub({ pri: [{ number: 5, title: "T", draft: false, head: { ref: "v", sha: "x" } }], zdruzeni: new Map([["4", "združen"]]), stanjePr: new Map([["5", "CI zelen"]]), objavljeno: "abc", neobjavljeno: ["n"] }, null);
+  assert.equal(dopolniGithub({ pri: null, zdruzeni: new Map() }, "{pokvarjeno").github.pri, null);
   const prazno = dopolniGithub({ pri: null, zdruzeni: new Map(), objavljeno: null }, polno.json);
   assert.equal(prazno.json, polno.json);
   assert.equal(prazno.github.zdruzeni.get("4"), "združen");

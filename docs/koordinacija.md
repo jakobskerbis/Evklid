@@ -87,7 +87,7 @@ Lastnik datoteko spreminja sam. Druga nit samo po najavi v živem delu in odgovo
 | `docs/kakovost/*`, `scripts/meritve/merila-150.mjs` | Dvigni celoten Evklid na 9,5; vsaka nit sme popraviti »Status« in »Povezano« svojih meril |
 | `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih |
 
-**Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/account.js`, `public/scan/solvecore.js`,
+**Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/account.js`, `public/scan/solvecore.js` (last skenerja, uporablja jo tudi kalkulator),
 `server/cas/worker.py`, `.github/workflows/*`): pred spremembo najava v živem delu z imeni funkcij. Manjše spremembe
 na koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
 
@@ -96,7 +96,8 @@ na koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
 **Manj kartic (B1b; j, 30. 12. 2026, kartica »Limit in manj kartic«; velja pred starejšimi pravili).** Preverjen popravek
 kode nit združi sama, brez kartice. Preverjen pomeni: neodvisni pregledi po [`docs/pregled.md`](pregled.md), vse najdbe
 popravljene, CI popolnoma zelen, regresijski test (§8). Kartica j ostane za videz, vsebino, cene, plačila in vse, kar gre
-k ljudem ali v javnost.
+k ljudem ali v javnost. Izjema pri vsebini: lekcije za **fiziko na UL FMF** se po vseh treh pregledih in ob zelenem CI združijo
+brez kartice (j, kartica 30. 12.; ADR-000155).
 
 **Kje je meja** (beseda j in razlaga koordinatorja nista isto):
 

@@ -3,8 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { TEME, STANJA, ZAVEZUJE, NEPREVERJENO, razdelki, datumSl, celica, sestavi, razcleni } from "./format.mjs";
-import { MAPA, lokalne, prekrij } from "./odlocitve.mjs";
+import { TEME, STANJA, ZAVEZUJE, NEPREVERJENO, razdelki, datumSl, celica, sestavi } from "./format.mjs";
+import { MAPA, lokalne, vse } from "./odlocitve.mjs";
 
 const GH = "https://github.com/jakobskerbis/Evklid";
 const SKILL = `${GH}/blob/main/.claude/skills/kako-odloca-j/SKILL.md`;
@@ -143,11 +143,11 @@ export const STRANI = {
 export function uskladiNadomestitve(koren) {
   let n = 0;
   const izv = lokalne(koren);
-  for (const z of prekrij(izv)) {
+  // Vir je najnovejša znana različica (main, živa veja, moja mapa), ne lokalna kopija: ta je lahko brez popravkov druge niti.
+  for (const z of vse(koren, { sveze: false }).odlocitve) {
     const prej = izv.find((x) => x.id === z.id);
-    if (prej.meta.stanje === z.meta.stanje) continue;
-    const { telo } = razcleni(prej.besedilo);
-    fs.writeFileSync(path.join(koren, z.pot), sestavi(z.meta, telo));
+    if (!prej || prej.meta.stanje === z.meta.stanje || z.meta.stanje !== "NADOMEŠČENO" || !(z.meta.nadomescena_z || []).some((x) => izv.some((y) => y.id === x))) continue;
+    fs.writeFileSync(path.join(koren, MAPA, `${z.id}.md`), sestavi(z.meta, z.telo));
     n++;
   }
   return n;

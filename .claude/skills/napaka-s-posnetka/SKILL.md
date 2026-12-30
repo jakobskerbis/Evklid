@@ -84,7 +84,7 @@ popravlja. Skupne datoteke: najava v živem delu po §3.
    računih, osebnih podatkih, pozivu ali vsebini) en pregledovalec, sicer dva.
 
 **P0 (škoduje zdaj):** `[nujno]` na začetek naslova PR, da gre na evklid.app takoj po zelenih testih
-([Posodobitve](../../../docs/posodobitve.md)). Kartica za združitev ostane.
+([Posodobitve](../../../docs/posodobitve.md)). Kdo jo združi, pove §7 (preverjen popravek kode nit sama).
 
 ## 7. Kartica za j
 

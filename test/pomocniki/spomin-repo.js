@@ -12,7 +12,7 @@ export const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..
 export const SKRIPT = path.join(KOREN, "scripts/spomin.mjs");
 export let tmp, izvor;
 export const g = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=T", "-c", "user.email=t@t.invalid", "-c", "commit.gpgsign=false", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, `git ${a.join(" ")}: ${r.stderr}`); return r.stdout.trim(); };
-export const okolje = (koren, dod) => ({ ...process.env, SPOMIN_KOREN: koren, SPOMIN_VEJA: "ziva", SPOMIN_BREZ_OMREZJA: "1", GITHUB_ACTIONS: "", ...dod });
+export const okolje = (koren, dod) => ({ ...process.env, SPOMIN_KOREN: koren, SPOMIN_VEJA: "ziva", SPOMIN_BREZ_OMREZJA: "1", SPOMIN_BREZ_PREGLEDOV: "1", GITHUB_ACTIONS: "", ...dod });
 export const sp = (koren, args, dod) => { const r = spawnSync(process.execPath, [SKRIPT, ...args], { encoding: "utf8", env: okolje(koren, dod) }); return { koda: r.status, izpis: r.stdout + r.stderr }; };
 export const spHkrati = (koren, args) => new Promise((ok) => { const p = spawn(process.execPath, [SKRIPT, ...args], { env: okolje(koren) }); let i = ""; p.stdout.on("data", (d) => (i += d)); p.stderr.on("data", (d) => (i += d)); p.on("close", (koda) => ok({ koda, izpis: i })); });
 export const klon = (ime) => { const d = path.join(tmp, ime); g(tmp, "clone", "-q", "-b", "main", izvor, d); return d; };

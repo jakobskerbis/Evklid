@@ -52,14 +52,18 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
   const neujeto = [];
   for (const iskano of [].concat(vnosi.reseno ?? [])) {
     if (!String(iskano).trim()) throw new Error("NEVELJAVNO\n--reseno je prazen: napiši del vrstice, ki je rešena");
-    const ujeti = RAZDELKI.filter(([, nacin]) => nacin === "odprto").flatMap(([naslov]) => vrstice(r.get(naslov)).filter((v) => v.toLowerCase().includes(iskano.toLowerCase())));
-    if (new Set(ujeti.map((v) => v.replace(/^- [\d-]+ [\d:]+Z: /, ""))).size > 1) throw new Error(`NEVELJAVNO\n--reseno »${iskano}« ustreza več vrsticam, navedi daljši del ene:\n${ujeti.join("\n")}`);
+    // Najprej cela vrstica, nato cele besede (»PR 64« ni »PR 646«), nazadnje del besedila.
+    const kaj = String(iskano).trim().toLowerCase(), cista = (v) => v.replace(/^- [\d-]+ [\d:]+Z: /, "").toLowerCase();
+    const beseda = new RegExp(`(?<![\\p{L}\\p{N}])${kaj.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+    const odprte = RAZDELKI.filter(([, nacin]) => nacin === "odprto").flatMap(([naslov]) => vrstice(r.get(naslov)));
+    const ujeti = [(v) => cista(v) === kaj, (v) => beseda.test(cista(v)), (v) => cista(v).includes(kaj)].map((f) => odprte.filter(f)).find((l) => l.length) || [];
+    if (new Set(ujeti.map(cista)).size > 1) throw new Error(`NEVELJAVNO\n--reseno »${iskano}« ustreza več vrsticam, navedi daljši del ene:\n${ujeti.join("\n")}`);
     let n = 0;
     for (const [naslov, nacin] of RAZDELKI) {
       if (nacin !== "odprto") continue;
       const ostane = [];
       for (const v of vrstice(r.get(naslov))) {
-        if (!v.toLowerCase().includes(iskano.toLowerCase())) { ostane.push(v); continue; }
+        if (!ujeti.includes(v)) { ostane.push(v); continue; }
         n++;
         r.set("Opravljeno", [`- ${cas.replace("T", " ")}: rešeno (${naslov.toLowerCase()}): ${v.replace(/^- /, "")}`, ...vrstice(r.get("Opravljeno"))].join("\n"));
       }
@@ -79,7 +83,6 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
     ].filter(Boolean).join(" "));
   }
   meta.posodobljeno = cas;
-  if (!staro) meta.prebral = cas;
   const teloN = `# ${meta.nit}\n\n` + RAZDELKI.filter(([n]) => r.get(n)).map(([n]) => `## ${n}\n\n${r.get(n)}`).concat([...r].filter(([n, v]) => n && v && !RAZDELKI.some(([x]) => x === n)).map(([n, v]) => `## ${n}\n\n${v}`)).join("\n\n");
   return { besedilo: sestavi(meta, teloN, POLJA_NITI), arhiv, neujeto };
 }

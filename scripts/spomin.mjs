@@ -34,7 +34,8 @@ const POMOC = `Projektni spomin Evklida
       izvedba:  ${IZVEDBE.join(", ")}
       teme:     ${TEME.join("; ")}
   popravi ADR-000012 [--stanje --izvedba --pr --commit --issue --datoteka --navodilo --odobritev --potrdil --pregled-ob]
-      odločitvi, ki jo je potrdil j, stanje spremeniš samo z --odobritev "<nov dokaz>"
+      odločitvi, ki jo je potrdil j, stanje ali navodilo spremeniš samo z --odobritev "<nov dokaz>"
+      --iz-datoteke: popravljen naslov, navedek ali besedilo v tvoji datoteki ADR postane različica za vse (nikoli ne popravljaj brez tega)
   prevzemi [ADR-000012 …]       čakajoče odločitve z žive veje v tvojo mapo, da gredo v tvoj PR (tudi ob sporu v Gitu)
   spremembe [--od 2026-12-30]   odločitve, spremenjene od datuma
   isci "<besede>" [--stanje --tema --lastnik --od --do --vse]
@@ -51,6 +52,7 @@ const vrsticaAdr = (z) => `- ${z.id} [${z.meta.stanje}; ${z.meta.izvedba}] ${z.m
 
 // Po vsakem zapisu osveži žive preglede. Zapis sam je takrat že shranjen, zato neuspeh ni napaka (popravi ga naslednji zagon).
 async function preglede() {
+  if (process.env.SPOMIN_BREZ_PREGLEDOV) return; // testi: preglede naredi izrecni `osvezi`
   try { const { osvezi } = await import("./spomin/zivo.mjs"); const i = await osvezi(KOREN); if (!i.ok) throw new Error(i.napaka); }
   catch (e) { izpisi(`Opomba: živi pregledi niso osveženi (${e.message.split("\n")[0]}); naredi jih naslednji zapis ali samodejni tok.`); }
 }
@@ -66,7 +68,9 @@ const UKAZI = {
     const { odlocitve, opozorila } = adr.vse(KOREN);
     for (const o of opozorila) izpisi(`OPOZORILO: ${o}. Izpis je morda star.`);
     const z = niti.najdiNit(KOREN, ime);
-    const od = z?.meta.prebral ? new Date(Date.parse(z.meta.prebral) - PREKRIVANJE_MIN * 6e4).toISOString().slice(0, 16) + "Z" : null;
+    // Nit brez zabeleženega branja (zapis je ravno nastal ali ga je naredil kdo drug) vidi vse od dneva svojega začetka.
+    const prebral = z && (z.meta.prebral || `${z.meta.zacetek || "2026-12-30"}T00:00Z`);
+    const od = z ? new Date(Date.parse(prebral) - PREKRIVANJE_MIN * 6e4).toISOString().slice(0, 16) + "Z" : null;
     if (z) {
       if (z.arhiv) izpisi("OPOZORILO: ta nit je bila zaključena (KONČANA, zapis je v arhivu). Nadaljuj samo, če je prišlo novo naročilo; prvi zapis jo znova odpre.");
       izpisi(`=== TVOJ DELOVNI ZAPIS (${z.pot}, ${z.meta.posodobljeno}) ===`, z.telo.trim(), `Veja ${z.meta.veja} na ${z.meta.commit}; PR ${[].concat(z.meta.pr || []).join(", ") || "ni"}.`);
@@ -132,12 +136,12 @@ const UKAZI = {
   async popravi(args) {
     const polja = { stanje: "stanje", izvedba: "izvedba", navodilo: "navodilo", odobritev: "odobritev", potrdil: "potrdil", "pregled-ob": "pregled_ob" };
     const sez = { pr: "pr", commit: "commiti", issue: "issues", datoteka: "datoteke", povezane: "povezane", nadomescena: "nadomescena_z" };
-    const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { ...Object.fromEntries(Object.keys(polja).map((k) => [k, beseda(false)])), ...Object.fromEntries(Object.keys(sez).map((k) => [k, beseda(true)])) } });
+    const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { ...Object.fromEntries(Object.keys(polja).map((k) => [k, beseda(false)])), ...Object.fromEntries(Object.keys(sez).map((k) => [k, beseda(true)])), "iz-datoteke": { type: "boolean" } } });
     if (!/^ADR-\d{6}$/.test(positionals[0] || "") || !Object.keys(v).length) throw new Napaka(POMOC);
     const s = {};
     for (const [k, p] of Object.entries(polja)) if (v[k]) s[p] = v[k];
     for (const [k, p] of Object.entries(sez)) if (v[k]) s[p] = v[k].map((x) => x.replace(/^#/, ""));
-    const i = adr.popravi(KOREN, positionals[0], s);
+    const i = adr.popravi(KOREN, positionals[0], s, { izDatoteke: v["iz-datoteke"] });
     if (!i.ok) neuspeh(i);
     potrdi(i, positionals[0]);
     await UKAZI.ustvari();
@@ -146,8 +150,10 @@ const UKAZI = {
 
   async prevzemi(args) {
     const i = adr.prevzemiCakajoce(KOREN, args);
-    if (!i.ok) throw new Napaka(i.napaka);
-    izpisi(`V delovno mapo zapisanih: ${i.zapisani.length}${i.zapisani.length ? ` (${i.zapisani.join(", ")})` : ""}. Dodaj jih v svoj PR.`);
+    if (!i.ok) neuspeh(i);
+    const { zapisani, obdrzani } = i.rezultat;
+    for (const x of zapisani) adr.zapisiLokalno(KOREN, x.id, x.besedilo);
+    izpisi(`V delovno mapo zapisanih: ${zapisani.length}${zapisani.length ? ` (${zapisani.map((x) => x.id).join(", ")})` : ""}${obdrzani.length ? `; tvoja različica že vsebuje vse: ${obdrzani.join(", ")}` : ""}. Dodaj jih v svoj PR.`);
     await UKAZI.ustvari();
   },
 
