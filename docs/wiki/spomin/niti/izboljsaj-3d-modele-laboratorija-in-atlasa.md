@@ -1,13 +1,13 @@
 ---
 nit: Izboljšaj 3D modele laboratorija in atlasa
-stanje: ČAKA NA J
+stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: claude/atlas-tkiva
-commit: "6a5e772d6e5c"
+veja: atlas-tkiva
+commit: "1f2af92ced9e"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T05:09Z
+posodobljeno: 2026-12-30T07:41Z
 prebral: 2026-12-30T05:09Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T05:09Z
 
 ## Zdaj
 
-Kartici za #1677 (atlas) in #1669 (laboratorij) sta poslani
+5. krog: žile v oporku in mehkejši pregibi (#1677), prosojna pena in mokra vata (#1669)
 
 ## Naslednji korak
 
-Po odgovoru j združi ob zelenem CI ali naredi še en krog; potem črevo (tretji krog), želodec, uho
+slepa primerjava, pregled, novi kartici
 
 ## Čaka j
 
@@ -33,10 +33,18 @@ Po odgovoru j združi ob zelenem CI ali naredi še en krog; potem črevo (tretji
 
 - 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
+## Odobritve
+
+- 2026-12-30 07:41Z: j 30. 12. 07:40 UTC, kartici #1677 in #1669: Najprej še en krog (ne združi)
+
+## Opravljeno
+
+- 2026-12-30 07:41Z: 4. krog: #1677 (oporek, zanke črevesa; anatomija 7,5, videz 7,0) in #1669 (pena 6,2), CI zelen
+
 ## Ugotovitve
 
 - 2026-12-30 05:09Z: Začetni zapis naredila nit projektnega spomina 30. 12. 2026 iz seznama opravil te niti in odprtih PR; lastnik ga ob prvem delu preveri in dopolni.
 
 ## Neshranjene spremembe
 
-NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.
+Delovna mapa je čista.
