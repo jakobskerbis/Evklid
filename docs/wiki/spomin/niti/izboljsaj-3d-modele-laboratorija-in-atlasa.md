@@ -1,13 +1,13 @@
 ---
 nit: Izboljšaj 3D modele laboratorija in atlasa
-stanje: DEJAVNA
+stanje: ČAKA NA J
 profil: A
 podrocje: "3D"
 veja: atlas-tkiva
-commit: "1f2af92ced9e"
+commit: c88406fe28c2
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:41Z
+posodobljeno: 2026-12-30T08:23Z
 prebral: 2026-12-30T08:23Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T08:23Z
 
 ## Zdaj
 
-5. krog: žile v oporku in mehkejši pregibi (#1677), prosojna pena in mokra vata (#1669)
+Peti krog obeh PR končan: #1677 (glava c88406fe2, žile v oporku) in #1669 (glava 4f5e1bd93, prosojna pena, mokra vata) sta na vejah; lokalno test/3d 660/0, test/skripte 387/0, test/laboratorij 375/0; CI teče. Nobeden ni odobren za združitev.
 
 ## Naslednji korak
 
-slepa primerjava, pregled, novi kartici
+Kartici j za #1677 in #1669; združitev samo na njegov odgovor.
 
 ## Čaka j
 
