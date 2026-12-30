@@ -75,3 +75,14 @@ test("polje kalkulatorja ima aria-describedby na skrit opis, ki se osveži ob vn
   assert.match(src, /class="sc-say sr-only" id="\$\{sayId\}"/);
   assert.match(src, /speak\(tex\)/);
 });
+
+test("AUDIT-386: koren, potenca in absolutna vrednost s produktom povejo konec (√(4·9) ≠ √(4)·9)", () => {
+  assert.notEqual(speech("√(4*9)"), speech("√(4)*9"));
+  assert.equal(speech("√(4*9)"), "koren iz 4 krat 9, konec korena kazalec");
+  assert.notEqual(speech("2^(3*4)"), speech("2^(3)*4"));
+  assert.notEqual(speech("abs(4*9)"), speech("abs(4)*9"));
+  assert.notEqual(speech("√(8/2)"), speech("√(8)/2"));
+  // en sam člen ostane kratek
+  assert.equal(speech("√(x²)+1"), "koren iz x na 2 plus 1 kazalec");
+  assert.equal(speech("2^(x)+1"), "2 na x plus 1 kazalec");
+});

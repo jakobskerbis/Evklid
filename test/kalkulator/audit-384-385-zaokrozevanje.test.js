@@ -1,0 +1,32 @@
+// AUDIT-384 (ostanek AUDIT-341): sistem z necelo rešitvijo blizu celega števila se ni smel zaokrožiti na celo
+// (zaokroževanje z relativno mejo 10⁻⁹ v linearni-sistem.js in systemTex). AUDIT-385: zgodovina je vneseno število
+// zapisala na 12 mest (1000000000001 − 1000000000000 kot dve enaki števili z izidom 1). ChatGPT, #539.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { analyze, systemTex } from "../../public/graph/scisolve.js";
+import { evaluate } from "../../public/graph/scicore.js";
+
+const sistem = (t) => {
+  const r = analyze(t, { comma: true });
+  return [r.values.map((v) => v + 0), systemTex(r, true)]; // −0 je 0
+};
+
+test("AUDIT-384: necela rešitev sistema ostane necela", () => {
+  assert.deepEqual(sistem("2*x+y=2000000001;y=0"), [[1000000000.5, 0], "x = 1000000000{,}5,\\quad y = 0"]);
+  assert.deepEqual(sistem("2*x+y=2000000001/1000000000;y=0"), [[1.0000000005, 0], "x = 1{,}0000000005,\\quad y = 0"]);
+  const [v, tex] = sistem("x+y+y/2147483648=1073741824;y=1073741824");
+  assert.deepEqual(v, [-0.5, 1073741824]);
+  assert.match(tex, /^x = -\\frac\{1\}\{2\}/);
+  // kot prej: šum zaokrožitve da celo število ali ulomek
+  assert.deepEqual(sistem("0.1x+0.2y=0.3;x-y=0"), [[1, 1], "x = 1,\\quad y = 1"]);
+  assert.equal(sistem("3x+y=1;x+3y=2")[1], "x = \\frac{1}{8},\\quad y = \\frac{5}{8}");
+  assert.equal(sistem("1.1x+2.3y=4.7;0.7x-1.9y=0.33")[1], "x = 2{,}618649,\\quad y = 0{,}791081");
+});
+
+test("AUDIT-385: zgodovina pokaže vneseno število v celoti", () => {
+  assert.equal(evaluate("1000000000001-1000000000000", { comma: true }).tex, "1000000000001-1000000000000");
+  assert.equal(evaluate("1,23456789012345", { comma: true }).tex, "1{,}23456789012345");
+  assert.equal(evaluate("100000000000000,5-1", { comma: true }).tex, "100000000000000{,}5-1");
+  // izračunano število s šumom ostane na 12 mest
+  assert.equal(evaluate("0,1+0,2", { comma: true }).tex, "0{,}1+0{,}2");
+});

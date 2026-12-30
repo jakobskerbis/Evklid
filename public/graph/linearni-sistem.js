@@ -1,7 +1,8 @@
 // Sistem linearnih enačb (iz scisolve.js): koeficienti iz vrednosti G = L − R, Gaussova eliminacija z delnim pivotiranjem.
 
 const near = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.abs(a), Math.abs(b));
-const clean = (x) => (Math.abs(x - Math.round(x)) < 1e-9 * Math.max(1, Math.abs(x)) ? Math.round(x) : Math.abs(x) < 1e-12 ? 0 : x);
+// celo število le ob šumu zaokrožitve (10⁻¹²): 10⁹ + 0,5 in 1 + 2⁻³¹ nista celi (AUDIT-384; prej 10⁻⁹)
+const clean = (x) => (Math.abs(x - Math.round(x)) < 1e-12 * Math.max(1, Math.abs(x)) ? Math.round(x) : Math.abs(x) < 1e-12 ? 0 : x);
 
 /** Gs: funkcije G(vec) = L − R (z G.mera = |L| + |R|); vrne { kind: "system", values | none | many } ali null (ni linearen). */
 export function solveLinear(Gs, unknowns) {
@@ -65,6 +66,18 @@ export function solveLinear(Gs, unknowns) {
   if (inconsistent) return { kind: "system", unknowns, none: true };
   if (rank < n) return { kind: "system", unknowns, many: true };
   const values = new Array(n);
-  pivCol.forEach((col, r) => (values[col] = clean(M[r][n] / M[r][col])));
+  pivCol.forEach((col, r) => (values[col] = M[r][n] / M[r][col]));
+  // celo število le, kadar ga potrdijo enačbe: zaokrožena neznanka ne sme povečati ostanka nad šum zaokrožitve členov
+  // (−30 + 6·10⁻¹⁰ ob −2·10⁷ je −30; 10⁹ + 0,5 ni 10⁹ + 1: ostanek 1; AUDIT-384, prej zaokroževanje na 10⁻⁹)
+  const ostanek = (vec) => Gs.map((G) => Math.abs(G(vec)));
+  const r0 = ostanek(values);
+  values.forEach((x, j) => {
+    const c = Math.abs(x) < 1e-12 ? 0 : Math.round(x);
+    if (c === x || !(Math.abs(x - c) < 1e-9 * Math.max(1, Math.abs(x)))) return;
+    const poskus = values.slice();
+    poskus[j] = c;
+    const r = ostanek(poskus);
+    if (r.every((y, i) => y <= Math.max(4 * r0[i], 64 * Number.EPSILON * (Gs[i].mera?.(poskus) ?? 1)))) values[j] = c;
+  });
   return { kind: "system", unknowns, values };
 }
