@@ -3,11 +3,11 @@ nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
-veja: claude/project-thread-nlvj2s-c327b
-commit: a2640a6d9bd6
-pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06"]
+veja: claude/project-thread-nlvj2s-a323c
+commit: e17cef484b9e
+pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T08:22Z
+posodobljeno: 2026-12-30T08:43Z
 prebral: 2026-12-30T08:22Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,7 +18,7 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-ostanek AUDIT-323 (odvod v točki v znanstvenem kalkulatorju) s cenejšo potjo
+#1712 čaka CI, nato združitev (vrsta prosta po #1706)
 
 ## Naslednji korak
 
@@ -40,6 +40,10 @@ AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 - 2026-12-30 07:24Z: rešeno (blokade): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
 - 2026-12-30 07:22Z: #1704 združen 30. 12. 06:13 UTC (600c72d6): AUDIT-338, 274 ostanek, 327; #1683, #1699, #1703 zaprti
 - 2026-12-30 05:09Z: #1673, #1676, #1680 združeni
+
+## Testi
+
+- 2026-12-30 08:43Z: kalkulator 786/0; vogali 191: staro 79 sprejetih → 0; gladke 1540: zavrnjenih 271 → 2; reševalnik ~1,7× počasnejši (59→104 ms)
 
 ## Ugotovitve
 
