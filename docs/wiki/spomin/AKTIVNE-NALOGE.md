@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1fa0f7a0f7`. Vsebina nazadnje spremenjena: 2026-12-30 07:24 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1fa0f7a0f7`. Vsebina nazadnje spremenjena: 2026-12-30 07:25 UTC.
+
+## Vzpostavi revizijski PR za ChatGPT
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
+- **Naročilo:** Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
+- **Naslednji korak:** Združi #1708 ob zelenem CI; 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
+- **Veja:** `claude/project-thread-onj59l-n539-ostanki` na `15c7f3bb9248`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (odprt, CI teče)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -10,14 +18,6 @@
 - **Naslednji korak:** Ostanek AUDIT-323 (znanstveni kalkulator: odvod v točki kot graf) s hitro potjo v reševalniku; nato AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 - **Veja:** `claude/project-thread-nlvj2s-p2` na `4df9c2bc7955`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (odprt, CI teče)
 - **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
-
-## Vzpostavi revizijski PR za ChatGPT
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
-- **Naročilo:** Vodi register najdb AUDIT in popravke najdb, ki nimajo svoje niti; ureja vrsto nujnih združitev 30. 12.
-- **Naslednji korak:** Združi #1708 po vrsti s table; lastnik zapis preveri in dopolni
-- **Veja:** `claude/project-thread-onj59l-n539-ostanki` na `bc76e87106ec`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (odprt, CI teče)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Vzpostavi trajni projektni spomin Evklida
 
@@ -31,7 +31,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** skener; [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md)
 - **Naročilo:** Skener naj bere in računa zanesljivo; j, 30. 12. 2026: popravi AUDIT-326, 328, 337 (P1), 339 in 350
 - **Naslednji korak:** Združi #1710 ob zelenem CI po vrsti s table; lastnik zapis preveri in dopolni
-- **Veja:** `claude/project-thread-0kda1p` na `1ae61e71d922`; **PR:** [#1695](https://github.com/jakobskerbis/Evklid/pull/1695) (združen 30. 12. 2026), [#1710](https://github.com/jakobskerbis/Evklid/pull/1710) (odprt, CI teče)
+- **Veja:** `claude/project-thread-0kda1p` na `1ae61e71d922`; **PR:** [#1695](https://github.com/jakobskerbis/Evklid/pull/1695) (združen 30. 12. 2026), [#1710](https://github.com/jakobskerbis/Evklid/pull/1710) (odprt, **spor z main**, CI teče)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: znan robni primer 2^3^2/2 m
 
 ## Popravi nezanesljive teste v CI
