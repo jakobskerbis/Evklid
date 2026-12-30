@@ -350,7 +350,7 @@ function checkNumber(ans, input, opts = {}) {
   // »3x²«, »3xy« (izraz s spremenljivko) niso odgovor 3; sam »3x« je 3-krat (zgoraj)
   if (!ans.unit && /^[eE][+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   if (!ans.unit && /(?:^|[\s;,])[+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
-  if (!ans.unit && /^[xyzXYZ](?:[xyz²³!]|\^\S*)+$/.test(p.unit)) return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
+  if (!ans.unit && /^[xyzXYZ](?:[xyz²³!]+(?:\^\S*)?|\^\S*)$/.test(p.unit)) return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
   // MAT-09: »35 %« pri nalogi brez enote je 0,35 (»0,35 %« je 0,0035), razen ko vprašanje sprašuje po odstotkih.
   // Brez besedila naloge (ustno, dnevna uganka) le, ko vrednost/100 velja, sama vrednost pa ne.
   if (!ans.unit && PCT_SUFFIX[p.unit] && (opts.text ? !asksPercent(opts.text) : !sameValue(ans, p.value) && sameValue(ans, p.value / PCT_SUFFIX[p.unit]))) {
