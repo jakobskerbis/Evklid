@@ -5,7 +5,7 @@ import { skicaZa } from "../skice/index.js";
 import { plainTex } from "../formula-data.js";
 import { createUnits } from "./sci.js";
 import { formatNumber } from "./scicore.js";
-import { evalComplex, polyRoots, readMatrix, M, convertBase, logic32, LOGIC_OPS, molarMass, readNumber, solveRatio } from "./toolscore.js";
+import { evalComplex, polyRoots, readMatrix, M, convertBase, logic32, LOGIC_OPS, molarMass, readNumber, solveRatio, solveAXB } from "./toolscore.js";
 import { ELEMENTS, CATEGORIES, MASSES, shells, EXTRA } from "./pse-data.js";
 
 import { esc, texHtml, usesComma, remember } from "./tools-kit.js";
@@ -184,7 +184,7 @@ export function createTools(root, opts) {
         const vals = st.ratio.map((x) => (/^\s*x?\s*$/i.test(x) ? NaN : readNumber(x)));
         if (st.ratio.some((x, i) => !/^\s*x?\s*$/i.test(x) && !Number.isFinite(vals[i]))) return (out.innerHTML = err(t("gc.errSyntax")));
         const r = solveRatio(vals);
-        if (r.error) return (out.innerHTML = err(t(r.error === "zero" ? "sc.eq.ratioZero" : "sc.eq.ratioHint")));
+        if (r.error) return (out.innerHTML = err(t(r.error === "zero" ? "sc.eq.ratioZero" : r.error === "all" ? "sc.eq.ratioAll" : "sc.eq.ratioHint")));
         const v = (j) => (vals[j] < 0 && j !== den ? `(${num(vals[j]).tex})` : num(vals[j]).tex); // 3 · (−2), ne 3 · −2
         // za neznanko: produkt zunanjih (a·d) = produkt notranjih (b·c)
         const [p, q, den] = [
@@ -374,8 +374,8 @@ export function createTools(root, opts) {
         }
         case 7: {
           if (!sq || B.length !== A.length) break;
-          const r = M.solve(A, B.map((x) => x[0]));
-          res = r.none ? "!" + t("sc.eq.noSol") : r.many ? "!" + t("sc.eq.many") : `x = ${mTex(r.x.map((v) => [v]))}`;
+          const r = solveAXB(A, B); // vsak stolpec B (AUDIT-348)
+          res = r.none ? "!" + t("sc.eq.noSol") : r.many ? "!" + t("sc.eq.many") : `${B[0].length > 1 ? "X" : "x"} = ${mTex(r.X)}`;
           break;
         }
       }
