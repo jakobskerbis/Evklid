@@ -114,17 +114,14 @@ export function splitTasks(pages) {
   return tasks;
 }
 
-// Del vodoravnega elementa v okviru: element, ki sega čez rob okvira, razrežemo na besede (lega po deležu znakov) in
-// obdržimo tiste s sredino v okviru.
+// Del vodoravnega elementa v okviru: element, ki sega čez rob okvira, razrežemo na besede (lega po deležu znakov, torej
+// ocena) in obdržimo le tiste, ki so po oceni cele v okviru: raje beseda manj (slika jo vsebuje) kot beseda od zunaj.
 function clipItem(it, x0, x1) {
   const x = it.transform[4];
   const w = it.width || 0;
   if (x >= x0 && x + w <= x1) return it;
   const at = (i) => x + (w * i) / it.str.length;
-  const words = [...it.str.matchAll(/\S+/g)].filter((m) => {
-    const mid = at(m.index + m[0].length / 2);
-    return mid >= x0 && mid <= x1;
-  });
+  const words = [...it.str.matchAll(/\S+/g)].filter((m) => at(m.index) >= x0 && at(m.index + m[0].length) <= x1);
   if (!words.length) return null;
   const from = words[0].index;
   const to = words.at(-1).index + words.at(-1)[0].length;
