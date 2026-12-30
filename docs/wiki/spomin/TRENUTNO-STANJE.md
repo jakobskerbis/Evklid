@@ -3,7 +3,7 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 09:30 UTC.
 
-- **Niti z zapisom:** 12, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
+- **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 9. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
 - **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
 
@@ -30,6 +30,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | Izvedba na veji claude/project-thread-fkdbjx, testi in pregledi | Osnutek PR, dva pregleda, kartica za združitev | 2026-12-30 09:30Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 08:52Z |
 | [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md) | DEJAVNA | Čaka na nočni zagon v WebKitu (matrika-nocna) in nočno objavo | 31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA | 2026-12-30 08:41Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | 6. krog #1677: j je 30. 12. 08:32 UTC na kartici izbral »Najprej še en krog« (ne združi); tanko črevo raste na novo z blažjimi zavoji. #1669 čaka na odgovor j. | nova rast črevesa, slepa primerjava, pregled, kartica | 2026-12-30 08:32Z |

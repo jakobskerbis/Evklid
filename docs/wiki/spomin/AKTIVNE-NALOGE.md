@@ -3,6 +3,13 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `477ea8a55e`. Vsebina nazadnje spremenjena: 2026-12-30 09:30 UTC.
 
+## Prenovi vizualne elemente Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
+- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
+- **Naslednji korak:** Osnutek PR, dva pregleda, kartica za združitev
+- **Veja:** `claude/project-thread-fkdbjx` na `a6314bc12a99`
+
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
