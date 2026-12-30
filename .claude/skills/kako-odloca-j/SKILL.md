@@ -20,7 +20,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
-   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti bistveno ne spremeni (B1a);
+   - združitev v main in objava (D117, D154, D179, D089); izjemi: preverjen popravek kode od 30. 12. 2026 brez kartice (B1b, `docs/koordinacija.md` §4) in izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti ne spremeni (B1a); videz in vsebina ostaneta na kartici (j), nove funkcije tudi (razlaga koordinatorja);
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -29,7 +29,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
    - ključi in skrivnosti (vpiše jih j sam), nastavitve v Renderju in GitHubu (D071, D047, D131, D189);
    - odpiranje zamrznjenih področij, večje nove funkcije, množično refaktoriranje, sprememba arhitekture (D181, D171, D082);
    - začetek kode, kjer je j naročil »najprej načrt« ali »najprej poročilo« (D134, D171, D103);
-   - kalkulator: spreminja ga samo njegova seja, združitev na j-jevi kartici (CLAUDE.md), tudi pri B1a, dokler j ne odloči drugače (`docs/koordinacija.md` §4).
+   - kalkulator: spreminja ga samo njegova seja; preverjen popravek brez kartice (B1b, razlaga koordinatorja), nova funkcija na kartici.
 2. **Najprej stalna pravila (§b).** Če pravilo že odloča (število pregledov, zagonov meritve, jezik …), ga
    uporabi in ga na kartici imenuj (»3 zagoni na stran, tvoje pravilo 1. 12.«). Kar je j že potrdil, dokončaj
    brez ponovnega spraševanja (D047). Pravilo, ki zahteva j (točka 1), še vedno potrebuje kartico.
@@ -53,8 +53,9 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
   - brez kartice sme nit narediti in združiti spremembo, ki samo pospeši ali poceni (testi, CI, zagon, nalaganje, odziv strežnika, manj računanja ali prenosa, manjši svežnji, manj žetonov agentov, ne v pozivu inštruktorja in ne stroški AI učencev);
   - ostanejo pregledi po `docs/pregled.md`, popolnoma zelen CI, meritev prej in potem, ohranjena ali boljša pokritost testov (j); meritev v opisu PR in lastništvo datotek (B34) sta predloga niti;
   - kartica ostane, ko uporabnik kaj vidi ali doživi drugače (besedilo, postavitev, vrstni red, rezultat, sodba), pri mejah, cenah, stroških AI učencev, modelu, pozivu ali tem, kar gre modelu, pri osebnih podatkih, računih, varnosti otrok in ob dvomu;
-  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator ostane kartica j (CLAUDE.md), dokler j ne odloči drugače.
-- B2 Odločitev pošlji takoj, ko obstaja: združitve vedno na kartici (izjema B1a), ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
+  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator je do 30. 12. 2026 ostala kartica j; od takrat preverjen popravek kalkulatorja sledi B1b (razlaga koordinatorja), nova funkcija ostane na kartici.
+- B1b Manj kartic (30. 12. 2026, D215): preverjen popravek kode (neodvisen pregled po `docs/pregled.md`, najdbe popravljene, CI popolnoma zelen, regresijski test) nit združi sama. Kartica ostane za videz, vsebino, cene, plačila in vse, kar gre k ljudem ali javno (j); po razlagi koordinatorja tudi za nove funkcije, poziv inštruktorja, osebne podatke, račune in varnost. (Prej: vsaka združitev na kartici razen B1a, 25. 11. D117.)
+- B2 Odločitev pošlji takoj, ko obstaja: združitve na kartici, razen B1a in B1b, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
 - B3 Kartica: namen, obseg, tveganje, možnosti, priporočilo; ena tema na vprašanje; največ 4 vprašanja; priporočeno prvo (25. 11. D117; 10. 11. D047).
 - B4 Vsak PR, ki ga odpreš, takoj spremljaj (CI, komentarji) in sproti popravljaj, brez vprašanja (1. 12. »vedno«, D178).
 - B5 Ko čakaš na j, končaj potezo; stanja ne preverjaj v zanki (D118).
@@ -227,6 +228,6 @@ Iz kartic, ki jih je j odgovoril brez dodatnih vprašanj (npr. D121, D128, D145,
 - Dokazov ne briši. Vzorec, ki mu nasprotuje novejši dokaz, dobi pogoj, ki primera loči, ali gre ven.
 - V SKILL.md gre samo izrecno pravilo j ali vzorec z vsaj dvema neodvisnima primeroma (šteje odločitve, ne kartic); enkratno ostane v `dokazi.md`.
 - Brez osebnih ali čustvenih opisov j in brez e-naslova; samo delovno vedenje.
-- Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev na j-jevi kartici.
+- Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev na j-jevi kartici (to je pravilo, ne popravek kode).
 - Odprto (j še ni odločil): D078 (marža 75 % v slabšem scenariju), D023 (tveganje garancije pred vklopom plačil).
 - Iz rabe (sklep): začetek vsakega sporočila z »Ti ni treba narediti ničesar« ali »Tvoja naloga« in paketi odločitev ob 8, 13 in 20 h (D045, D047, 10. 11.). V nitih od 25. 11. jih ni in j jih ni zahteval; namen ohranja prva vrstica iz c11, paketi pa so v nasprotju z B2.
