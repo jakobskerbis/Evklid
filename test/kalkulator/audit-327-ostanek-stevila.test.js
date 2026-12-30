@@ -17,7 +17,7 @@ const sodba = (a, v) => {
 test("AUDIT-327: ostanek za številom ni prezrt (slovenske in angleške naloge)", () => {
   for (const dot of [false, true]) {
     const a = { value: 3, dot };
-    for (const v of ["3!", "3x", "3^2", "3^(-1)", "3+1", "3·2", "3*2", "3²"])
+    for (const v of ["3!", "3x²", "3^2", "3^(-1)", "3+1", "3·2", "3*2", "3²"])
       assert.equal(sodba(a, v), "wrong:chk.expression", `${v} (dot=${dot})`);
     assert.equal(sodba(a, "3e999"), "format:chk.number", `3e999 (dot=${dot})`);
     for (const v of ["3 ali 4", "3 or 4", "3; 4"])
@@ -37,7 +37,7 @@ test("AUDIT-327: izraz s pravo vrednostjo je »izračunaj do konca«, tudi pri n
   }
 });
 
-test("AUDIT-327: »4x« pri »Kolikokrat …?« je 4-krat (pregled #1699)", () => {
+test("AUDIT-327: »4x« je 4-krat (kolikokrat, povečava, faktor; pregled #1699)", () => {
   const r = (a, v, text) =>
     checkAnswer({ type: "number", ...a }, v, { math: MATH, text }).kind;
   for (const v of ["4x", "4 x", "4×", "4X"]) {
@@ -52,7 +52,16 @@ test("AUDIT-327: »4x« pri »Kolikokrat …?« je 4-krat (pregled #1699)", () =
       v,
     );
   }
-  for (const v of ["3X", "3x²", "3xy"])
+  for (const v of ["3X²", "3x^2", "3xy", "3 x²", "3x!"])
     assert.equal(sodba({ value: 3 }, v), "wrong:chk.expression", v);
+  // povečava mikroskopa, faktor: »400x« je 400-krat tudi brez besede »kolikokrat«
+  assert.equal(
+    r({ value: 400 }, "400x", "Kolikšna je skupna povečava?"),
+    "correct",
+  );
+  assert.equal(
+    r({ value: 1.25 }, "1,25x", "Izračunaj Lorentzov faktor."),
+    "correct",
+  );
   assert.equal(sodba({ value: 3 }, "3±1"), "format:chk.number");
 });
