@@ -19,6 +19,14 @@
 - **Veja:** `claude/project-thread-nlvj2s-a338` na `bf4dba1515a1`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (odprt), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (odprt), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (odprt)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
+## Priklopi ChatGPT-jevo jedro k sodbi SymPy
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** jedro, Lean; [Priklopi ChatGPT-jevo jedro k sodbi SymPy](niti/priklopi-chatgpt-jevo-jedro-k-sodbi-sympy.md)
+- **Naročilo:** Dokazi Lean za fakultetne lekcije (cilj vsaj 60 % vrstic); jedro kot drugo mnenje k SymPy
+- **Naslednji korak:** Ko koordinator sprosti porabo: dva neodvisna pregleda teh 16 lekcij, nato drugih 12 (mehanika, elektromagnetizem, optimizacija, organska kemija)
+- **Veja:** `claude/project-thread-0zaodb-uninove` na `ed584848aedf`
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: 8 lekcij je začela druga seja: najprej preveri, ali jih še dokončuje
+
 ## Vzpostavi revizijski PR za ChatGPT
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
