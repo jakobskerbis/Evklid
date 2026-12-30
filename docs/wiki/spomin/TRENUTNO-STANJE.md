@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:37 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3ed02d9312`. Vsebina nazadnje spremenjena: 2026-12-30 10:49 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 7. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 26.
 
 ## Združeno, a še ne objavljeno
 
+- Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo (#1677)
 - AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (#1713)
 - Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) (#1712)
 - Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)
@@ -31,7 +32,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | #1677 usklajen z main (CI teče), nato združitev; zatem #1669 uskladi z main, CI, združitev | združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo | 2026-12-30 10:37Z |
+| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | #1669 usklajen z main, CI teče | združi #1669 ob zelenem CI (j odobril 10:36 UTC); po nočni objavi preveri v živo | 2026-12-30 10:49Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | PR #1714 na 69776281: CI zelen brez ponovitev, 2 pregleda + najdba ChatGPT popravljena; kartica za združitev poslana 30. 12. ob 10:25 UTC, j še ni odgovoril | Po j-jevem »Združi«: uskladi z main, zelen CI, združi, po nočni objavi preveri evklid.app | 2026-12-30 10:37Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 31 odobrenih najdb in vsi ostanki (#1708, #1710–#1713) so v main; čaka na nočno objavo | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 09:56Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 08:52Z |

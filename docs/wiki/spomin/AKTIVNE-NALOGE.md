@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:37 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3ed02d9312`. Vsebina nazadnje spremenjena: 2026-12-30 10:49 UTC.
 
 ## Izboljšaj 3D modele laboratorija in atlasa
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
-- **Naslednji korak:** združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
-- **Veja:** `atlas-tkiva` na `3d1cdd0abc92`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI teče), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
+- **Naslednji korak:** združi #1669 ob zelenem CI (j odobril 10:36 UTC); po nočni objavi preveri v živo
+- **Veja:** `lab-fototri` na `e9b046ecb821`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, CI ni tekel)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Prenovi vizualne elemente Evklida
@@ -84,7 +84,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 
@@ -106,11 +106,12 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1716](https://github.com/jakobskerbis/Evklid/pull/1716) Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) · veja `claude/project-thread-nlvj2s-a378`
+- [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) AUDIT-380, 375, 377, 379: vaje ob odjavi, teme v igrah, formule med pisanjem, skica Spin · veja `claude/project-thread-onj59l-n539-manjse`
 - [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j) · veja `claude/project-thread-fkdbjx`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
 - [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`
-- [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo · veja `claude/atlas-tkiva`
 - [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) Laboratorij: fotografski prikaz za pet poskusov (galvanski člen, slina, energija, hitrost, elektroliza) · veja `claude/project-thread-fsvpsk`
 - [#1579](https://github.com/jakobskerbis/Evklid/pull/1579) (osnutek) Zvezek: PDF neskončne table upošteva spremenljivke iz nenaloženih kosov · veja `chatgpt/zvezek-pdf-kontekst-539`
 - [#1495](https://github.com/jakobskerbis/Evklid/pull/1495) (osnutek) NE ZDRUŽI: Folio – celostni oblikovni poskus · veja `chatgpt/folio-test`
