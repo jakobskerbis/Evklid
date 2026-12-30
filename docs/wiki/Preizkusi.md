@@ -75,6 +75,7 @@ Od najnovejšega. Nov preizkus doda Claude s PR (vrstica na vrh).
 
 | Datum | Preizkus | Način | Izid |
 |---|---|---|---|
+| 30. 12. 2026 | Tedenski pregled delovnega toka: nezanesljivi testi (51 od 95 PR-jev je potrebovalo ponovitev testa, manjše je boljše, cilj pod 10) in zastoji pri namestitvi brskalnikov v CI | testna veja | uvedeno: vzroki odpravljeni v testih in v `scripts/ci/namesti-brskalnike.sh`; eden od testov je kazal pravo napako (prazen oblaček med čakanjem). Ponovna meritev po tednu dni |
 | 17. 12. 2026 | Ves Evklid kot ena neskončna tabla (prototip platna, Artifact) | prototip | izdelan; naslednji korak odločiš ti |
 | 10. 12. 2026 | Meritev inštruktorja brez kredita API | meritev brez API | uvedeno: ponovljiva meritev za 0 $ ([izid](../meritve/instruktor-brez-api-2026-12-10.md)) |
 | 27. 11. 2026 | Priprava na test: Evklid ob drugem AI-orodju na 10 kompletih zapiskov, slepo | A/B na naboru | zapisano v [meritvi K-10](../meritve/k10-astra-2026-11-27.md) |

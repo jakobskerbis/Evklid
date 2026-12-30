@@ -63,9 +63,9 @@ rm -rf "$nad"
 echo "Paketov: $(echo "$PAKETI" | wc -w), manjka: $(manjka | wc -l), v predpomnilniku: $(find "$ARHIV" -maxdepth 1 -name '*.deb' | wc -l)"
 [ -n "$(manjka)" ] || zakljuci "nič ne manjka"
 
-# 1. Brez omrežja: posredniški naslov, ki ne obstaja, da apt ne čaka na počasno ogledalo (--no-download zavrne tudi krajevne datoteke)
+# 1. Brez omrežja: prazen seznam ogledal (sicer apt raje prenese isto različico z ogledala), le datoteke iz predpomnilnika
 if compgen -G "$ARHIV/*.deb" >/dev/null; then
-  BREZ=(-o Acquire::http::Proxy=http://127.0.0.1:9 -o Acquire::https::Proxy=http://127.0.0.1:9 -o Acquire::Retries=0)
+  BREZ=(-o Dir::State::Lists="$(mktemp -d)" -o Acquire::http::Proxy=http://127.0.0.1:9 -o Acquire::https::Proxy=http://127.0.0.1:9 -o Acquire::Retries=0)
   if "${APT[@]}" 4m apt-get install -y -q "${BREZ[@]}" --no-install-recommends "$ARHIV"/*.deb && [ -z "$(manjka)" ]; then zakljuci "brez omrežja"; fi
   echo "Paketi iz predpomnilnika ne zadoščajo: prenesem manjkajoče."
   pocisti

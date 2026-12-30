@@ -124,7 +124,8 @@ jobs:
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit
       # Brskalniki in njihovi sistemski paketi: scripts/ci/namesti-brskalnike.sh (tam piše, zakaj ne »--with-deps«).
       # Ključ je različica slike strežnika: zanjo je seznam paketov .deb vedno enak, zato namestitev iz predpomnilnika ne
-      # potrebuje omrežja. Nova slika začne s paketi prejšnje (restore-keys) in prenese le razliko.
+      # potrebuje omrežja. Nova slika začne s paketi prejšnje (restore-keys) in prenese le razliko. Za vse PR-je ga na main
+      # pripravi predpomnilnik-brskalnikov.yml (predpomnilnik, shranjen v PR, vidi le ta PR).
       - id: slika
         timeout-minutes: 1
         run: echo "v=${ImageOS:-ubuntu}-${ImageVersion:-brez}" >> "$GITHUB_OUTPUT"
@@ -227,7 +228,8 @@ jobs:
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium
       # Brskalniki in njihovi sistemski paketi: scripts/ci/namesti-brskalnike.sh (tam piše, zakaj ne »--with-deps«).
       # Ključ je različica slike strežnika: zanjo je seznam paketov .deb vedno enak, zato namestitev iz predpomnilnika ne
-      # potrebuje omrežja. Nova slika začne s paketi prejšnje (restore-keys) in prenese le razliko.
+      # potrebuje omrežja. Nova slika začne s paketi prejšnje (restore-keys) in prenese le razliko. Za vse PR-je ga na main
+      # pripravi predpomnilnik-brskalnikov.yml (predpomnilnik, shranjen v PR, vidi le ta PR).
       - id: slika
         timeout-minutes: 1
         run: echo "v=${ImageOS:-ubuntu}-${ImageVersion:-brez}" >> "$GITHUB_OUTPUT"

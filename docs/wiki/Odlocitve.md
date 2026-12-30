@@ -19,6 +19,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 30. 12. 2026 | Popraviti šest najslabših testov in zastoje pri namestitvi brskalnikov v CI (tedenski pregled delovnega toka) | kartica, [Preizkusi](Preizkusi.md) |
 | 29. 12. 2026 | Vsaka nit ima naenkrat največ 2 pomočnika (agenta) | B15d, [Navodila](Navodila.md) |
 | 24. 12. 2026 | Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 študijskih programih; raven vsaj kot dosedanje, primeri iz stroke študentov, dokazi Lean in skice sproti; vsaka združitev na svoji kartici | klepet koordinatorja B, [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
 | 23. 12. 2026 | Oko in možgane v 3D zgraditi na novo namesto nadaljnjih popravkov starih mrež (dva kroga popravkov nista dvignila ocene); združitev na svoji kartici | kartica, [3D](../3d.md) »Current eye«, »Current brain« |
