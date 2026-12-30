@@ -14,10 +14,9 @@ Vse drugo ima svoj vir (od 30. 12. 2026, [#1705](https://github.com/jakobskerbis
 Commit neposredno na to vejo z `[skip ci]`. Najava, starejša od 14 dni, ne velja več. Prejšnja vsebina (do 30. 12. 2026) je v
 [`docs/koordinacija-arhiv-2026-12.md`](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/koordinacija-arhiv-2026-12.md); ne velja kot stanje.
 
-## Zapore in vrstni red združitev (30. 12. 2026, 08.15 UTC)
+## Zapore in vrstni red združitev (30. 12. 2026, 08.25 UTC)
 
-#1705, #1709, #1708 in #1710 so združeni. Naslednji je [#1711](https://github.com/jakobskerbis/Evklid/pull/1711) (kalkulator, ostanek AUDIT-327), ko je
-pregledan in zelen. Zapore združitev ni.
+#1705, #1709, #1708, #1710 in #1711 so združeni. Vrsta za združitev je prazna, zapor ni.
 
 ## Najave skupnih datotek
 
