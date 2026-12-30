@@ -260,7 +260,7 @@ export async function zaženi({
   if (!stanje.cakajo) {
     stanje.cakajo = cakajoIzZgodovine(stanje.zgodovina);
     // Stara zgodovina pozna največ MAX_PRIMEROV lekcij na zagon; drugih spremenjenih lekcij iz nje ni mogoče obnoviti.
-    if ((stanje.zgodovina || []).some((z) => z.spremenjenih > (z.idji || []).length)) stanje.cakajo_nepopoln = true;
+    if ((stanje.zgodovina || []).some((z) => (z.idji || []).length >= MAX_PRIMEROV)) stanje.cakajo_nepopoln = true;
   }
   for (const id of Object.keys(stanje.cakajo)) if (!zdaj[`content/lessons/${id}.md`] || !jeMerljiv(id)) delete stanje.cakajo[id];
   // Ročni zagon delovnega toka z izbiro »cakajoce«: izmeri čakajoče lekcije; nove spremembe pusti naslednji objavi.
@@ -387,7 +387,7 @@ export function povzetekBesedilo(s, { knjiga = 0 } = {}) {
     if (cakajo.length > 40) vrstice.push(`  … in še ${cakajo.length - 40}`);
     vrstice.push("");
   }
-  if (s.cakajo_nepopoln) vrstice.push("Seznam čakajočih ni popoln: pred uvedbo seznama (31. 12. 2026) so bile spremenjene še druge lekcije, ki jih stara zgodovina ne našteje.", "");
+  if (s.cakajo_nepopoln) vrstice.push("Seznam čakajočih morda ni popoln: pred uvedbo seznama (31. 12. 2026) je zgodovina naštela največ štiri lekcije na zagon.", "");
   const zg = s.zgodovina || [];
   if (!zg.length) vrstice.push("Še ni bilo nobenega zagona.");
   for (const z of zg) {

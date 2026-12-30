@@ -416,12 +416,12 @@ test("AUDIT-382: stara zgodovina s »končano« in 0 ocenjenimi se pokaže kot n
   fs.writeFileSync(file, JSON.stringify(s));
   await zaženi({ ...o, env: env("c0") }); // tudi ob že obdelani objavi (tedenski tek)
   assert.deepEqual(cakajo(file), [A]);
-  assert.doesNotMatch(povzetekBesedilo(preberiStanje(file)), /ni popoln/);
-  // Star zapis z več spremembami, kot jih našteje: povzetek pove, da seznam ni popoln.
-  s.zgodovina[1].spremenjenih = 40;
+  assert.doesNotMatch(povzetekBesedilo(preberiStanje(file)), /morda ni popoln/);
+  // Star zapis, ki je dosegel mejo štirih lekcij: povzetek pove, da seznam morda ni popoln.
+  s.zgodovina[1].idji = [A, "KEM-SS-1/x1", "KEM-SS-1/x2", "KEM-SS-1/x3"];
   fs.writeFileSync(file, JSON.stringify(s));
   await zaženi({ ...o, env: env("c0") });
-  assert.match(povzetekBesedilo(preberiStanje(file)), /ni popoln/);
+  assert.match(povzetekBesedilo(preberiStanje(file)), /morda ni popoln/);
   // Lekcija, ki je ni več mogoče meriti, ne čaka večno.
   await zaženi({ ...o, env: env("c0"), merljiv: (id) => id !== A });
   assert.deepEqual(cakajo(file), []);
