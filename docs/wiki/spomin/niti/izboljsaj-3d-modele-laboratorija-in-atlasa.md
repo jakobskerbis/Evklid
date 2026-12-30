@@ -24,10 +24,6 @@ prebral: 2026-12-30T09:15Z
 
 združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
 
-## Čaka j
-
-- 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
-
 ## Neizvedeno in znane napake
 
 - 2026-12-30 05:09Z: atlas na telefonu ni preverjen
@@ -39,6 +35,7 @@ združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
 
 ## Opravljeno
 
+- 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 - 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
 - 2026-12-30 07:41Z: 4. krog: #1677 (oporek, zanke črevesa; anatomija 7,5, videz 7,0) in #1669 (pena 6,2), CI zelen
 
