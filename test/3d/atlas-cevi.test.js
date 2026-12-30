@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
-import { cev, NATANCNO, poenostaviOs, zlijStike } from "../../scripts/atlas/telo/cevi.mjs";
+import { cev, NAJ_PREMIK, NATANCNO, poenostaviOs, zlijStike } from "../../scripts/atlas/telo/cevi.mjs";
 
 const D3 = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "3d", "modeli");
 await MeshoptDecoder.ready;
@@ -44,6 +44,35 @@ test("stik: konca dveh cevk dobita isto točko, polmer in smer", () => {
   assert.deepEqual(osi.a[0].konec, osi.b[0].zacetek);
   assert.ok(Math.abs(osi.a[0].at(-1)[3] - 0.0045) < 2e-4);
   assert.deepEqual(osi.a[0][0], [0, 0, 0, 0.005], "drugi konec miruje");
+});
+
+test("stik debele zavite žile: os se ne odmakne, veja se konča v deblu in ne štrli iz njega", () => {
+  const kot = (a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const f = a + ((b - a) * i) / n; return [0.04 * Math.cos(f), 0.04 * Math.sin(f), 0, 0.012]; });
+  const veja = Array.from({ length: 20 }, (_, i) => [0, 0.0521 + i * 0.004, 0, 0.004]); // začne se na površini loka
+  const osi = { "Aortic arch": [kot(Math.PI, Math.PI / 3)], "Descending aorta": [kot(Math.PI / 3, -0.5)], "Left common carotid artery": [veja] }, prej = structuredClone(osi);
+  assert.equal(zlijStike(osi), 1);
+  for (const k of ["Aortic arch", "Descending aorta"]) osi[k][0].forEach((p, i) => assert.ok(Math.hypot(...[0, 1, 2].map((e) => p[e] - prej[k][0][i][e])) < NAJ_PREMIK + 1e-6, k));
+  const z = osi["Left common carotid artery"][0], deblo = [...osi["Aortic arch"][0], ...osi["Descending aorta"][0]];
+  assert.ok(Math.min(...deblo.map((p) => Math.hypot(...[0, 1, 2].map((e) => p[e] - z[0][e])))) < 0.0105, "veja sega v deblo");
+  assert.deepEqual(z.at(-1), prej["Left common carotid artery"][0].at(-1), "drugi konec veje miruje");
+});
+
+test("leva in desna ledvična vena nista ena cev", () => {
+  const v = (x0, x1) => Array.from({ length: 20 }, (_, i) => [x0 + ((x1 - x0) * i) / 19, 0, 0, 0.005]);
+  assert.equal(zlijStike({ "Right renal vein": [v(-0.05, 0.018)], "Left renal vein": [v(0.02, 0.09)] }), 0);
+});
+
+test("objavljene veje loka aorte se loka dotikajo", async () => {
+  for (const d of ["telo", "telo-hd"]) {
+    const deli = (await io.read(path.join(D3, d, "zile.glb"))).getRoot().listNodes();
+    const tocke = (id) => { const n = deli.find((x) => x.getExtras().zid === id), p = n.getMesh().listPrimitives()[0], A = p.getAttribute("POSITION"), s = n.getScale()[0], T = n.getTranslation(); return { P: Array.from({ length: A.getCount() }, (_, i) => A.getElement(i, []).map((x, e) => x * s + T[e])), I: p.getIndices().getArray() }; };
+    const lok = tocke("Aortic arch"), G = [];
+    for (let t = 0; t < lok.I.length; t += 3) for (let a = 0; a <= 8; a++) for (let b = 0; a + b <= 8; b++) G.push([0, 1, 2].map((e) => (lok.P[lok.I[t]][e] * a + lok.P[lok.I[t + 1]][e] * b + lok.P[lok.I[t + 2]][e] * (8 - a - b)) / 8));
+    for (const id of ["Brachiocephalic trunk", "Left common carotid artery", "Left subclavian artery"]) {
+      const naj = Math.min(...tocke(id).P.map((p) => G.reduce((m, g) => Math.min(m, Math.hypot(p[0] - g[0], p[1] - g[1], p[2] - g[2])), 1)));
+      assert.ok(naj < 0.0015, `${d} ${id}: ${(naj * 1000).toFixed(1)} mm od loka aorte`);
+    }
+  }
 });
 
 test("objavljene žile so gladke in zaprte", async () => {

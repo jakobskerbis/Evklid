@@ -51,16 +51,19 @@ export function poenostaviOs(os, { os: tol, delPolmera, zasuk }) {
 
 // Stiki: kjer se konec ene cevke nadaljuje v drugo (npr. zunanja črevnična → stegenska arterija), imata v viru različna
 // polmera in na stiku je stopnica. Konca premaknemo na skupno točko in polmera na dolžini nekaj premerov zlijemo.
+// Os debla se pri tem premakne največ za NAJ_PREMIK, priključene veje se premaknejo z njo (priklopiVeje).
+export const NAJ_PREMIK = 0.0012;
 export function zlijStike(osi) {
-  const konci = [];
-  for (const nizi of Object.values(osi)) for (const n of nizi) {
+  const konci = [], prej = new Map();
+  for (const [ime, nizi] of Object.entries(osi)) for (const n of nizi) {
+    prej.set(n, { ime, os: n.map((p) => [...p]) });
     if (n.length < 4) continue;
-    konci.push({ n, z: 1, p: n[0], t: enota(minus(n[0], n[3])) }, { n, z: -1, p: n[n.length - 1], t: enota(minus(n[n.length - 1], n[n.length - 4])) });
+    konci.push({ ime, n, z: 1, p: n[0], t: enota(minus(n[0], n[3])) }, { ime, n, z: -1, p: n[n.length - 1], t: enota(minus(n[n.length - 1], n[n.length - 4])) });
   }
   const pari = [];
   konci.forEach((a, i) => konci.slice(i + 1).forEach((b) => {
     const d = Math.hypot(...minus(a.p, b.p)), r = Math.max(a.p[3], b.p[3]), r2 = Math.min(a.p[3], b.p[3]);
-    if (a.n !== b.n && d < 1.2 * r && r2 > 0.55 * r && skalar(a.t, b.t) < -0.75) pari.push([d, a, b]);
+    if (a.n !== b.n && d < 1.2 * r && r2 > 0.55 * r && skalar(a.t, b.t) < -0.75 && !leviDesni(a, b)) pari.push([d, a, b]);
   }));
   const vzeti = new Set();
   let stikov = 0;
@@ -82,16 +85,58 @@ export function zlijStike(osi) {
     // pregib na stiku: glajenje obeh osi skozi skupno točko (skrajni vzorci mirujejo), nato skupna smer konca
     const [A, B] = [a, b].map((k) => { let v = 0; while (v < k.n.length - 2 && Math.hypot(...minus(k.n[k.z > 0 ? v : k.n.length - 1 - v], cilj)) < dolz / 2) v++; return Array.from({ length: v + 1 }, (_, i) => (k.z > 0 ? i : k.n.length - 1 - i)); });
     const niz = [...A.toReversed().map((i) => [a.n, i]), ...B.slice(1).map((i) => [b.n, i])];
+    const zacetna = niz.map(([n, i]) => [...n[i]]);
     for (let krog = 0; krog < 60; krog++) {
       const x = niz.map(([n, i]) => n[i]);
       niz.forEach(([n, i], j) => { if (j && j < niz.length - 1) n[i] = n[i].map((v, e) => 0.5 * v + 0.25 * (x[j - 1][e] + x[j + 1][e])); });
+      niz.forEach(([n, i], j) => { // debelo deblo se ne sme odmakniti od svojih vej in sosedov
+        const o = zacetna[j], d = minus(n[i], o), l = Math.hypot(...d), naj = Math.min(NAJ_PREMIK, 0.4 * o[3]);
+        if (l > naj) n[i] = [...o.slice(0, 3).map((x, e) => x + (d[e] * naj) / l), n[i][3]];
+      });
       b.n[B[0]] = [...a.n[A[0]]];
     }
     const t = enota(minus(b.n[B[1]], a.n[A[1]])), nasprotno = t.map((x) => -x); // od cevke a proti b
     if (a.z > 0) a.n.zacetek = nasprotno; else a.n.konec = t;
     if (b.z > 0) b.n.zacetek = t; else b.n.konec = nasprotno;
   }
+  priklopiVeje(prej);
   return stikov;
+}
+// Leva in desna ledvična vena se obe izlivata v votlo veno in nista ena cev; čez sredino telesa gredo le parni deli ob x = 0.
+const stran = (ime) => (/\.l\b|^left\b/i.test(ime) ? -1 : /\.r\b|^right\b/i.test(ime) ? 1 : 0);
+const leviDesni = (a, b) => stran(a.ime) * stran(b.ime) < 0 && Math.abs(a.p[0] + b.p[0]) / 2 > 0.004;
+const vrsta = (ime) => (/vein|ven(a|ous)|cava|sinus/i.test(ime) ? "v" : /arter|aort|trunk|arch/i.test(ime) ? "a" : "");
+
+// Prosti konec veje, ki je v viru segal v deblo ali se ga dotikal: gre z deblom in se konča v njem, da kapica ne štrli ven.
+function priklopiVeje(prej) {
+  const vse = [...prej].map(([n, { ime, os }]) => {
+    const s = [0, 1, 2].map((e) => os.reduce((m, p) => [Math.min(m[0], p[e]), Math.max(m[1], p[e])], [Infinity, -Infinity]));
+    return { n, os, vrsta: vrsta(ime), s, R: Math.max(...os.map((p) => p[3])) };
+  });
+  const premiki = [];
+  for (const v of vse) for (const z of [1, -1]) {
+    if (v.os.length < 3 || (z > 0 ? v.n.zacetek : v.n.konec)) continue;
+    const p = v.os[z > 0 ? 0 : v.os.length - 1], r = p[3];
+    let naj = 0.5 * r, kje = null;
+    for (const d of vse) {
+      if (d === v || d.vrsta !== v.vrsta || d.s.some(([a, b], e) => p[e] < a - 2 * d.R - r || p[e] > b + 2 * d.R + r)) continue;
+      d.os.forEach((c, i) => { const l = Math.hypot(...minus(p, c)) - c[3]; if (c[3] > 0.8 * r && l < naj) (naj = l), (kje = { d, i }); });
+    }
+    if (kje) premiki.push({ v, z, ...kje });
+  }
+  // najprej debla, nato veje: premik debla je takrat že znan
+  for (const { v, z, d, i } of premiki.sort((a, b) => b.v.R - a.v.R)) {
+    const e0 = z > 0 ? 0 : v.n.length - 1, p = v.n[e0], c = d.n[i], r = p[3], q = minus(p, c), l = Math.hypot(...q) || 1e-9;
+    const meja = r < 0.7 * c[3] ? Math.min(r, 0.003) : Math.min(0.25 * r, NAJ_PREMIK), cilj = Math.min(l, Math.max(0, c[3] - 1.05 * r, l - meja)); // enako debeli žili se le stakneta
+    const nov = c.slice(0, 3).map((x, e) => x + (q[e] * cilj) / l), pr = minus(nov, p), dolz = Math.min(0.6 * dolzina(v.n), Math.max(6 * r, 4 * Math.hypot(...pr)));
+    let pot = 0;
+    for (let k = e0, j = k; k >= 0 && k < v.n.length; j = k, k += z) {
+      pot += Math.hypot(...minus(v.os[k], v.os[j]));
+      const u = Math.max(0, 1 - pot / dolz), w = u * u * (3 - 2 * u);
+      if (!w) break;
+      v.n[k] = [...v.n[k].slice(0, 3).map((x, e) => x + pr[e] * w), v.n[k][3]];
+    }
+  }
 }
 const dolzina = (n) => n.reduce((v, p, i) => v + (i ? Math.hypot(...minus(p, n[i - 1])) : 0), 0);
 
@@ -113,8 +158,9 @@ export function cev(os, stranic, { zacetek, konec } = {}, faza = 0) {
   };
   const pas = (x, y) => { for (let j = 0; j < k; j++) { const q = (j + 1) % k; I.push(x + j, x + q, y + q, x + j, y + q, y + j); } };
   const vrh = (c, t, r, s) => (P.push(...c.slice(0, 3).map((x, q) => x + s * t[q] * r)), N.push(...t.map((x) => x * s)), P.length / 3 - 1);
-  const zac = vrh(os[0], smer[0], os[0][3] * 0.8, -1);
-  let prej = obroc(os[0], smer[0], os[0][3], -0.45 * os[0][3], -0.6);
+  const visina = (r) => Math.min(0.8 * r, 0.0012); // debela žila ima nizko kapico, ne krogle
+  const h0 = visina(os[0][3]), h1 = visina(os[n - 1][3]), zac = vrh(os[0], smer[0], h0, -1);
+  let prej = obroc(os[0], smer[0], os[0][3], -0.56 * h0, -0.6);
   for (let j = 0; j < k; j++) I.push(zac, prej + ((j + 1) % k), prej + j);
   for (let i = 0; i < n; i++) {
     const p = skalar(a, smer[i]);
@@ -123,9 +169,9 @@ export function cev(os, stranic, { zacetek, konec } = {}, faza = 0) {
     pas(prej, z);
     prej = z;
   }
-  const kap = obroc(os[n - 1], smer[n - 1], os[n - 1][3], 0.45 * os[n - 1][3], 0.6);
+  const kap = obroc(os[n - 1], smer[n - 1], os[n - 1][3], 0.56 * h1, 0.6);
   pas(prej, kap);
-  const kon = vrh(os[n - 1], smer[n - 1], os[n - 1][3] * 0.8, 1);
+  const kon = vrh(os[n - 1], smer[n - 1], h1, 1);
   for (let j = 0; j < k; j++) I.push(kon, kap + j, kap + ((j + 1) % k));
   return { P, N, I };
 }

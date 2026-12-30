@@ -41,7 +41,9 @@ function dodajOci(bm, vrstice, material, podrocje) {
     oko.userData.c = new THREE.Vector3(r.c[0], r.c[1], r.c[2] - 0.0009);
     oko.position.copy(oko.userData.c);
     oko.renderOrder = 6;
-    oko.raycast = () => {}; // zrklo ni struktura te plasti: klik gre na veko ali mimo
+    // zrklo ni struktura te plasti: v koži gre klik na veko ali mimo, v mišicah (neprosojno) pa na krožno mišico okoli njega
+    if (podrocje === OKO_KOZE) oko.raycast = () => {};
+    else (oko.userData.zid = oko.userData.podrocje), (oko.raycast = (zarek, zadetki) => { if (oko.visible) THREE.Mesh.prototype.raycast.call(oko, zarek, zadetki); });
     bm.add(oko);
   }
 }

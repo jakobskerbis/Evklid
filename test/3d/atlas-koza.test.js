@@ -88,6 +88,15 @@ test("atlas: oči, globina kože, razredi tkiv in senčilniki", { skip: playwrig
     assert.deepEqual((await k("oci")).map((o) => o.v), [false, false], "brez kože ni oči");
     // mišice brez kože: obraz ima svoji zrkli; neprosojni, ker se prosojni deli rišejo, ko so mišice skrite (scena.js)
     assert.deepEqual(await k("ociMisic"), [[true, false], [true, false]], "obraz iz mišic ima oči");
+    // tap na neprosojno zrklo izbere krožno mišico, ne kosti, ki je za njim skrita
+    const naOko = await p.evaluate(() => {
+      const { scene, camera, renderer } = window.__atlas.kit, r = renderer.domElement.getBoundingClientRect();
+      const o = scene.getObjectsByProperty("isMesh", true).find((x) => x.userData.podrocje === "Orbital part of orbicularis oculi.l"), v = o.getWorldPosition(camera.position.clone()).project(camera);
+      return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height];
+    });
+    await p.mouse.click(...naOko);
+    await p.waitForFunction(() => window.__atlas.izbran, null, { timeout: 15000 });
+    assert.match(await p.evaluate(() => window.__atlas.izbran), /orbicularis oculi/);
     await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     assert.deepEqual(napake, []);
   } finally {
