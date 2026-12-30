@@ -1,13 +1,13 @@
 ---
 nit: Izboljšaj 3D modele laboratorija in atlasa
-stanje: ČAKA NA J
+stanje: DEJAVNA
 profil: A
 podrocje: "3D"
 veja: atlas-tkiva
-commit: c88406fe28c2
+commit: c88624e9d860
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T08:23Z
+posodobljeno: 2026-12-30T08:32Z
 prebral: 2026-12-30T08:23Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T08:23Z
 
 ## Zdaj
 
-Peti krog obeh PR končan: #1677 (glava c88406fe2, žile v oporku) in #1669 (glava 4f5e1bd93, prosojna pena, mokra vata) sta na vejah; lokalno test/3d 660/0, test/skripte 387/0, test/laboratorij 375/0; CI teče. Nobeden ni odobren za združitev.
+6. krog #1677: j je 30. 12. 08:32 UTC na kartici izbral »Najprej še en krog« (ne združi); tanko črevo raste na novo z blažjimi zavoji. #1669 čaka na odgovor j.
 
 ## Naslednji korak
 
-Kartici j za #1677 in #1669; združitev samo na njegov odgovor.
+nova rast črevesa, slepa primerjava, pregled, kartica
 
 ## Čaka j
 
