@@ -7,7 +7,7 @@ veja: claude/project-thread-movcnb
 commit: "2ef7b9b22ed8"
 pr: ["1705"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T06:14Z
+posodobljeno: 2026-12-30T06:15Z
 prebral: 2026-12-30T05:03Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,22 +26,20 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-PR #1705 (2ef7b9b22) čaka na kartico j in vrsto #1704, #1702, #1696, #1701
+#1705 odobren, čaka na vrsto #1702, #1696, #1701
 
 ## Naslednji korak
 
 kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #1701 združeni; nato čiščenje žive table, objava wikija, končno poročilo
 
-## Čaka j
-
-- 2026-12-30 06:14Z: kartica 30. 12.: združitev #1705 (nov tok s pravico pisanja), zapre se #1689
-
 ## Odobritve
 
+- 2026-12-30 06:15Z: j, kartica 30. 12. 2026 06:15 UTC »Da, združi« (#1705 po vrsti in ob zelenih testih, zapri #1689, objavi wiki)
 - 2026-12-30 04:55Z: j, 30. 12. 2026: naročilo dovoljuje implementacijo v repozitoriju in wikiju; ne dovoljuje sprememb produkcije, plačljivih storitev, novih dostopnih pravic
 
 ## Opravljeno
 
+- 2026-12-30 06:15Z: rešeno (čaka j): 2026-12-30 06:14Z: kartica 30. 12.: združitev #1705 (nov tok s pravico pisanja), zapre se #1689
 - 2026-12-30 06:14Z: tedensko opravilo v tej niti (četrtek 10.47); koordinator obveščen
 - 2026-12-30 06:02Z: pečat odločitev, primerjava z main v CI, popolne verige nadomestitev, najdbi CodeQL
 - 2026-12-30 05:47Z: drugi krog preizkusa izgube pogovorov: 17/20 v celoti, 4/4 prekinitve
