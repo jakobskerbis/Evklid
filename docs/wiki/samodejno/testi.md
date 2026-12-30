@@ -1,8 +1,8 @@
 # Testi po področjih
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 697762816f). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit e2c6819b70). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **938**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **940**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
@@ -13,10 +13,10 @@ Testnih datotek: **938**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | instruktor | 49 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
 | izpiti | 24 | 83 | [test/izpiti/](https://github.com/jakobskerbis/Evklid/tree/main/test/izpiti/) |
 | jedro | 46 | 239 | [test/jedro/](https://github.com/jakobskerbis/Evklid/tree/main/test/jedro/) |
-| kalkulator | 98 | 419 | [test/kalkulator/](https://github.com/jakobskerbis/Evklid/tree/main/test/kalkulator/) |
+| kalkulator | 99 | 419 | [test/kalkulator/](https://github.com/jakobskerbis/Evklid/tree/main/test/kalkulator/) |
 | laboratorij | 27 | 357 | [test/laboratorij/](https://github.com/jakobskerbis/Evklid/tree/main/test/laboratorij/) |
 | mobile | 8 | 12 | [test/mobile/](https://github.com/jakobskerbis/Evklid/tree/main/test/mobile/) |
-| napredek | 30 | 42 | [test/napredek/](https://github.com/jakobskerbis/Evklid/tree/main/test/napredek/) |
+| napredek | 31 | 42 | [test/napredek/](https://github.com/jakobskerbis/Evklid/tree/main/test/napredek/) |
 | orodja | 16 | 36 | [test/orodja/](https://github.com/jakobskerbis/Evklid/tree/main/test/orodja/) |
 | pilot | 45 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
 | placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |

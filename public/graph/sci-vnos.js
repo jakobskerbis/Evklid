@@ -1257,8 +1257,8 @@ export function texSpeech(tex, { say, words, greek = {}, parse }) {
   const w = (k) => words[k] ?? k;
   // en člen (brez presledka; beseda »kazalec« ne šteje)
   const one = (x) => !/ /.test(x.replace(w("caret"), "").trim());
-  // več členov: na vrhnji ravni skupine je + ali − (√(x²+1), ne √(x²))
-  const terms = (g) => list(g?.type === "ordgroup" ? g.body : g).some((x) => x?.type === "atom" && x.family === "bin" && /^(\+|-|−|\\pm)$/.test(x.text));
+  // več členov ali faktorjev na vrhnji ravni skupine (√(x²+1), √(4·9) ≠ √(4)·9, AUDIT-386; ne √(x²))
+  const terms = (g, num = (x) => /^[\d.,]$/.test(x?.text ?? "") || (x?.type === "ordgroup" && x.body?.length === 1 && /^[.,]$/.test(x.body[0].text ?? ""))) => list(g?.type === "ordgroup" ? g.body : g).filter((x) => node(x).replace(w("caret"), "").trim()).some((x, i, a) => (x?.type === "atom" && x.family === "bin") || (x?.type === "textord" && x.text === "/") || (i > 0 && !(num(x) && num(a[i - 1])))); // tudi implicitni produkt √(2x) ≠ √(2)x; števke in decimalna vejica so eno število
   const list = (body) => (Array.isArray(body) ? body : body ? [body] : []);
   const sp = (nodes) => {
     const out = [];
