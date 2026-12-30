@@ -2532,6 +2532,10 @@
     "one": "{n} Heftseite ist noch nicht in Evklid gespeichert. Beim Abmelden wird sie von diesem Gerät gelöscht. Trotzdem abmelden?",
     "other": "{n} Heftseiten sind noch nicht in Evklid gespeichert. Beim Abmelden werden sie von diesem Gerät gelöscht. Trotzdem abmelden?"
   },
+  "logout.answersUnsaved": {
+    "one": "{n} Antwort aus dem Lehrbuch ist noch nicht in Evklid gespeichert. Beim Abmelden wird sie von diesem Gerät gelöscht. Trotzdem abmelden?",
+    "other": "{n} Antworten aus dem Lehrbuch sind noch nicht in Evklid gespeichert. Beim Abmelden werden sie von diesem Gerät gelöscht. Trotzdem abmelden?"
+  },
   "guest.off": "Die Nutzung ohne Konto ist nicht mehr möglich. Erstelle ein Konto, um deinen Fortschritt zu behalten.",
   "games.e.diner": "Imbiss",
   "games.e.diner.how": "Ein Gast bestellt eine Aufgabe. Tippe auf die Zutat mit der richtigen Antwort, bevor der Gast ungeduldig wird. Tasten 1–4.",
