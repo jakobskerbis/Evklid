@@ -109,7 +109,7 @@ SKICE.zeeman = (root) => {
       return v;
     };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("aria-label", cakamo() ? `Nivoja črte (${c().ime.replace(/<.*?>/g, "")}) brez polja.` : `Zgornji nivo ima ${2 * d.gor[2] + 1}, spodnji ${2 * d.dol[2] + 1} podnivojev; dovoljenih prehodov je ${d.prehodi.length}.`);
+    svg.setAttribute("aria-label", cakamo() ? `Nivoja črte (${c().ime.replace(/<.*?>/g, "")}) brez polja.` : faza === "tece" ? "Nivoja v magnetnem polju, slika se spreminja." : `Zgornji nivo ima ${2 * d.gor[2] + 1}, spodnji ${2 * d.dol[2] + 1} podnivojev; dovoljenih prehodov je ${d.prehodi.length}.`);
     const brez = `<path class="pusc c9" d="M${r1((x0 + x1) / 2 + 8)} ${YG + 44}V${YD - 32}"/><path d="M${r1((x0 + x1) / 2 + 8)} ${YD - 24}l-4-9h8z" style="fill:var(--text)"/>`;
     g("nivoja").innerHTML = a + brez + (cakamo() ? `<g class="odg">${kaj(1, "pre", 1)}</g><g class="navod">${T((x2 + x3) / 2, 145, "?", "sr mu velik")}</g>` : kaj(B, smer, bledi));
   };
@@ -128,7 +128,7 @@ SKICE.zeeman = (root) => {
         .join("");
     };
     svgG.setAttribute("viewBox", `0 0 ${W} ${HG}`);
-    svgG.setAttribute("aria-label", cakamo() ? "Spekter brez polja: ena črta." : B ? `Vidnih črt je ${vidne(smer).length}, premiki v gigahertzih: ${vidne(smer).map((p) => st(p.x * MUB * B, 1)).join("; ")}.` : "Brez polja je ena črta.");
+    svgG.setAttribute("aria-label", cakamo() ? "Spekter brez polja: ena črta." : faza === "tece" ? "Spekter, slika se spreminja." : B ? `Vidnih črt je ${vidne(smer).length}, premiki v gigahertzih: ${vidne(smer).map((p) => st(p.x * MUB * B, 1)).join("; ")}.` : "Brez polja je ena črta.");
     g("spekter").innerHTML = a + (cakamo() ? `<g class="odg">${kaj(1, "pre", 1)}</g><g class="navod">${kaj(0)}</g>` : kaj(B, smer, bledi));
   };
   const vidneZa = (s, zac) =>
@@ -151,7 +151,7 @@ SKICE.zeeman = (root) => {
     m("smer", smer === "pre" ? "pravokotno na polje" : "vzdolž polja");
     m("B", `${st(B, 2)} T`);
     m("mB", `${st(B, 2)} T`);
-    m("preh", cakamo() || faza === "tece" ? "?" : c().prehodi.length);
+    m("preh", cakamo() || (faza === "tece" && krog === 1) ? "?" : c().prehodi.length);
     m("crt", skrito ? "?" : B ? vidne(smer).length : 1);
     m("sir", skrito ? "?" : sirina(smer, B));
     m("tpreh", c().prehodi.length);
@@ -193,6 +193,7 @@ SKICE.zeeman = (root) => {
     const fokus = root.activeElement === gumb("pavza") || root.activeElement === gumb("pozeni");
     pavza = false;
     B = 1;
+    el.querySelector(`[data-o="${crta}"]`).classList.add("vidno");
     if (krog === 2) {
       bledi = 1;
       znaSmer = true;

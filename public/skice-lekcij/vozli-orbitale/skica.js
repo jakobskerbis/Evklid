@@ -191,9 +191,9 @@ const orbitala = (n, l, u) => {
     }
   return (SHRANJENE[kljuc] = { n, l, u, R, K, G, prag, delez, doseg, vozli, ravni: RAVNI.map(prag), povprecje: (3 * n * n - l * (l + 1)) / 2, poti: {} });
 };
-/** Rob slike: isti za vse orbitale z istim n, da se velikosti dajo primerjati. */
+/** Rob slike: isti za vse orbitale z istim n, da se velikosti dajo primerjati; ob robu je prostor za oznaki osi. */
 const ROB = {};
-const rob = (n) => (ROB[n] ||= 1.06 * max(...[0, 1, 2].filter((l) => l < n).map((l) => ((o) => o.doseg(o.prag(0.99)))(orbitala(n, l, 0)))));
+const rob = (n) => (ROB[n] ||= 1.15 * max(...[0, 1, 2].filter((l) => l < n).map((l) => ((o) => o.doseg(o.prag(0.99)))(orbitala(n, l, 0)))));
 const lep = (v) => [1, 2, 5, 10, 20, 50].findLast((x) => x <= v) || 1;
 
 export const SKICE = {};
@@ -283,7 +283,7 @@ SKICE.orbitala = (root) => {
       return a;
     };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("aria-label", cakamo() ? "Osi prereza skozi jedro. Orbitala se nariše po napovedi." : `Prerez orbitale. ${kajVozli()} Ploskev z ${st(100 * f)} % verjetnosti sega do ${st(o.doseg(o.prag(f)), 1)} a.`);
+    svg.setAttribute("aria-label", cakamo() ? "Osi prereza skozi jedro. Orbitala se nariše po napovedi." : faza === "tece" && krog === 1 ? "Orbitala se riše." : `Prerez orbitale. ${kajVozli()} Ploskev z ${st(100 * f)} % verjetnosti sega do ${st(o.doseg(o.prag(f)), 1)} a.`);
     g("prerez").innerHTML = cakamo() ? `${osi}<g class="odg">${kaj(0.9)}</g><g class="navod">${T(cx + 30, cy - 34, "?", "sr mu velik")}</g><circle class="jedro" cx="${r1(cx)}" cy="${cy}" r="2.5"/>` : `${osi}${kaj(f)}<circle class="jedro" cx="${r1(cx)}" cy="${cy}" r="2.5"/>`;
   };
 
@@ -316,7 +316,7 @@ SKICE.orbitala = (root) => {
       return a;
     };
     svgG.setAttribute("viewBox", `0 0 ${W} ${HG}`);
-    svgG.setAttribute("aria-label", cakamo() ? "Osi radialne gostote. Krivulja se nariše po napovedi." : `Radialna gostota ima ${o.vozli.length ? `ničle pri ${o.vozli.map((v) => st(v, 1)).join("; ")} a` : "en sam vrh in nobene ničle vmes"}.`);
+    svgG.setAttribute("aria-label", cakamo() ? "Osi radialne gostote. Krivulja se nariše po napovedi." : faza === "tece" && krog === 1 ? "Radialna gostota se riše." : `Radialna gostota ima ${o.vozli.length ? `ničle pri ${o.vozli.map((v) => st(v, 1)).join("; ")} a` : "en sam vrh in nobene ničle vmes"}.`);
     g("graf").innerHTML = cakamo() ? `${osi}<g class="odg">${kaj(0.9)}</g><g class="navod">${T((x0 + x1) / 2, 60, "?", "sr mu velik")}</g>` : osi + kaj(f);
   };
 

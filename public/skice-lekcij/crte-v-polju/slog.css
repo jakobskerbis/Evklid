@@ -44,6 +44,8 @@ sub{line-height:0}
 .skica [hidden]{display:none!important}
 /* Opažanje se pokaže šele po obeh krogih (skica.js doda razred vidno); v tisku je vedno. */
 .zivo~.opazi:not(.vidno){display:none!important}
+/* Stavek o črti se pokaže šele, ko je učenec to črto napovedal in videl; v tisku so vsi. */
+.zivo~.opazi [data-o]:not(.vidno){display:none}
 .zivo~* .tisk{display:none!important}
 .skica [data-k]{align-items:flex-start}
 /* Zeemanov pojav: modra ΔM = +1, zelena ΔM = 0, oranžna ΔM = −1; zelenih vzdolž polja ne vidimo. */
