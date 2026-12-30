@@ -1,14 +1,22 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1040173836`. Vsebina nazadnje spremenjena: 2026-12-30 20:56 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1040173836`. Vsebina nazadnje spremenjena: 2026-12-30 20:59 UTC.
+
+## Vzpostavi revizijski PR za ChatGPT
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
+- **Naročilo:** Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
+- **Naslednji korak:** 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
+- **Veja:** `(ločen HEAD)` na `1040173836fd`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026)
+- **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 - **Naslednji korak:** Zelen CI, združi #1717 (j kartica »Popravi vseh osem«), SHA niti pregledov; 31. 12. po 5. uri preveri evklid.app
-- **Veja:** `claude/project-thread-fkdbjx` na `28e3ab670f89`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-fkdbjx` na `28e3ab670f89`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (odprt, za main, CI zelen)
 
 ## Izboljšaj 3D modele laboratorija in atlasa
 
@@ -32,14 +40,6 @@
 - **Naslednji korak:** AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 - **Veja:** `claude/project-thread-nlvj2s-a378` na `e2c21d8c29fc`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče)
 - **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
-
-## Vzpostavi revizijski PR za ChatGPT
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
-- **Naročilo:** Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
-- **Naslednji korak:** 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
-- **Veja:** `(ločen HEAD)` na `a6a8306dadde`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Izboljšaj UI/UX po celem Evklidu
 
@@ -91,7 +91,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 

@@ -208,15 +208,16 @@
   "1709": "združen 30. 12. 2026",
   "1710": "združen 30. 12. 2026",
   "1714": "združen 30. 12. 2026",
-  "1715": "združen 30. 12. 2026"
+  "1715": "združen 30. 12. 2026",
+  "1718": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "CI rdeč (1)",
+  "1422": "**spor z main**, CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "CI zelen"
+  "1717": "za main, CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
