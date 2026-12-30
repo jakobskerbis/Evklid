@@ -1,13 +1,13 @@
 ---
 nit: Izboljšaj 3D modele laboratorija in atlasa
-stanje: ČAKA NA J
+stanje: DEJAVNA
 profil: A
 podrocje: "3D"
 veja: atlas-tkiva
-commit: "3b2c7a06f850"
+commit: "3d1cdd0abc92"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T09:48Z
+posodobljeno: 2026-12-30T10:37Z
 prebral: 2026-12-30T09:15Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,15 +18,14 @@ prebral: 2026-12-30T09:15Z
 
 ## Zdaj
 
-6. krog objavljen na vejah: #1677 (tanko črevo na novo z blažjimi zavoji: zavoji 7,0 proti 5,0) in #1669 (pena iz posameznih mehurčkov: 6,3 in 5,8 proti 5,5 in 5,0). CI teče, nato kartici.
+#1677 usklajen z main (CI teče), nato združitev; zatem #1669 uskladi z main, CI, združitev
 
 ## Naslednji korak
 
-odgovor j na kartici; združi šele na njegovo izbiro »Združi«
+združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
 
 ## Čaka j
 
-- 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
 - 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 
 ## Neizvedeno in znane napake
@@ -35,10 +34,12 @@ odgovor j na kartici; združi šele na njegovo izbiro »Združi«
 
 ## Odobritve
 
+- 2026-12-30 10:37Z: j 30. 12. 10:36 UTC, kartici: »Združi, ko so preizkusi zeleni« za #1677 in za #1669
 - 2026-12-30 07:41Z: j 30. 12. 07:40 UTC, kartici #1677 in #1669: Najprej še en krog (ne združi)
 
 ## Opravljeno
 
+- 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
 - 2026-12-30 07:41Z: 4. krog: #1677 (oporek, zanke črevesa; anatomija 7,5, videz 7,0) in #1669 (pena 6,2), CI zelen
 
 ## Ugotovitve
