@@ -1,12 +1,12 @@
 ---
 nit: Izboljšaj UI/UX po celem Evklidu
-stanje: DEJAVNA
+stanje: KONČANA
 profil: A
-veja: claude/project-thread-7p57za-12
-commit: NEPREVERJENO
+veja: (ločen HEAD)
+commit: b51602ca4438
 pr: ["1706"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T09:55Z
+posodobljeno: 2026-12-31T11:04Z
 prebral: 2026-12-30T08:40Z
 ---
 # Izboljšaj UI/UX po celem Evklidu
@@ -17,11 +17,11 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 ## Zdaj
 
-Čaka na nočni zagon v WebKitu (matrika-nocna) in nočno objavo
+Vse združeno, nočni preizkus v WebKitu zelen
 
 ## Naslednji korak
 
-31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA
+Nič; odprti ostajajo UX-166, UX-196 in UX-198 v docs/NACRT-UX-UI.md
 
 ## Neizvedeno in znane napake
 
@@ -39,6 +39,7 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 ## Testi
 
+- 2026-12-31 11:04Z: matrika-nocna 30. in 31. 12.: nocni-preveri (telefon-webkit) zelen; #1633 zaprta 30. 12.
 - 2026-12-30 07:40Z: ucbenik-predznanje-splet 1/1; preveri-aplikacijo --samo telefon (Chromium) 0 težav; WebKit NEPREVERJENO, potrdi ga nočni zagon
 
 ## Ugotovitve
@@ -47,4 +48,4 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 ## Neshranjene spremembe
 
-NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.
+Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
