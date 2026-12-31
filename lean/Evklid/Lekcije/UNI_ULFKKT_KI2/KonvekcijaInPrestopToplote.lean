@@ -938,18 +938,19 @@ theorem iv_wilson {U : ℝ → ℝ} {R₀ α₀ : ℝ} (h : ∀ v, 0 < v → 1 /
   rw [this]
   exact iv_w (iv_sub (iv_c _) (iv_mul pot_05 k (by norm_num) (by norm_num))) (by norm_num) (by norm_num)
 
-/-- Naloga 1 a: iz meritev pri 0,50 in 3,0 m/s sledijo naklon, α₀ (na 50) in R₀; drugi dve meritvi se ujemata (na 1).
+/-- Naloga 1 a: iz meritev pri 0,50 in 3,0 m/s sledijo naklon, α₀ (na 50) in R₀; drugi dve meritvi se ujemata (na 1). Zadnji člen: obratni vrednosti iz koraka 3.
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-1a
 besedilo: »Odgovor: $R_0 \approx 2{,}5 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$, $\alpha_0 \approx 5{,}0\,\mathrm{kW/(m^2\,K)}$« -/
 theorem naloga_1a (U : ℝ → ℝ) (R₀ α₀ : ℝ) (h : ∀ v, 0 < v → 1 / U v = R₀ + v ^ (-0.8 : ℝ) / α₀) (h₁ : U 0.50 = 1672) (h₂ : U 3.0 = 3003) :
     |(0.50 : ℝ) ^ (-0.8 : ℝ) - 1.7411| ≤ 0.00005 ∧ |(3.0 : ℝ) ^ (-0.8 : ℝ) - 0.4152| ≤ 0.00005 ∧ |(2.0 : ℝ) ^ (-0.8 : ℝ) - 0.5743| ≤ 0.00005 ∧
-      |1 / α₀ - 2.00e-4| ≤ 0.005e-4 ∧ |α₀ - 5000| ≤ 50 ∧ |R₀ - 2.50e-4| ≤ 0.005e-4 ∧ |U 1.0 - 2222| ≤ 1 ∧ |U 2.0 - 2741| ≤ 1 := by
+      |1 / α₀ - 2.00e-4| ≤ 0.005e-4 ∧ |α₀ - 5000| ≤ 50 ∧ |R₀ - 2.50e-4| ≤ 0.005e-4 ∧ |U 1.0 - 2222| ≤ 1 ∧ |U 2.0 - 2741| ≤ 1 ∧
+      |(1 / 1672 : ℝ) - 5.981e-4| ≤ 0.0005e-4 ∧ |(1 / 3003 : ℝ) - 3.330e-4| ≤ 0.0005e-4 := by
   obtain ⟨b, r⟩ := iv_wilson h h₁ h₂
   have a : α₀ = 1 / (1 / α₀) := (one_div_one_div _).symm
   have u : ∀ v, U v = 1 / (1 / U v) := fun v => (one_div_one_div _).symm
   have o : (1.0 : ℝ) ^ (-0.8 : ℝ) = 1 := by rw [show (1.0 : ℝ) = 1 by norm_num, Real.one_rpow]
   refine ⟨iv_abs pot_05 (by norm_num) (by norm_num), iv_abs pot_3 (by norm_num) (by norm_num), iv_abs pot_20 (by norm_num) (by norm_num),
-    iv_abs b (by norm_num) (by norm_num), ?_, iv_abs r (by norm_num) (by norm_num), ?_, ?_⟩
+    iv_abs b (by norm_num) (by norm_num), ?_, iv_abs r (by norm_num) (by norm_num), ?_, ?_, by norm_num [abs_le], by norm_num [abs_le]⟩
   · rw [a]; exact iv_abs (iv_div (iv_c 1) b (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
   · rw [u, h _ (by norm_num), o]
     exact iv_abs (iv_div (iv_c 1) (iv_add r b) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)

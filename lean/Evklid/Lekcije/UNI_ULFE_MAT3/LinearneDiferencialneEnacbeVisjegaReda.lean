@@ -1677,16 +1677,28 @@ theorem dva_clena {K : ℝ} (hK : 0 < K) (z : ℂ) : ((z + 1) ^ 2 = -(K : ℂ) �
 
 example := (dva_clena one_pos (-1 + Complex.I)).2 (by simp)
 
-/-- K = 26: koeficienti so pozitivni, a 9 < 27 in ena ničla ima pozitiven realni del; pozitivni koeficienti izključijo le nenegativne realne ničle.
+/-- κ³ = K in κ > 2 pri K > 8.
+pomozno -/
+theorem kub_koren {K : ℝ} (hK : 8 < K) : ∃ κ : ℝ, 2 < κ ∧ κ ^ 3 = K := by
+  have h : (K ^ (1 / 3 : ℝ)) ^ 3 = K := by rw [← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]; norm_num
+  refine ⟨K ^ (1 / 3 : ℝ), ?_, h⟩
+  by_contra c
+  have := pow_le_pow_left₀ (Real.rpow_nonneg (by linarith : (0 : ℝ) ≤ K) _) (not_lt.1 c) 3
+  rw [h] at this
+  linarith
+
+/-- K = 26: koeficienti so pozitivni, a 9 < 27 in ena ničla ima pozitiven realni del; pozitivni koeficienti izključijo nenegativne realne ničle.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#k-26
 besedilo: »Pri $K = 26$ so koeficienti $3$, $3$ in $27$ pozitivni, a $3 \cdot 3 = 9$ je manj kot $27$. Pozitivni koeficienti preprečijo le pozitivne realne ničle: vsota pozitivnih členov ne more biti nič.« -/
-theorem k_26 : (3 : ℝ) * 3 = 9 ∧ (9 : ℝ) < 27 ∧ (∃ z : ℂ, z ^ 3 + 3 * z ^ 2 + 3 * z + 27 = 0 ∧ 0 ≤ z.re) ∧
+theorem k_26 : (3 : ℝ) * 3 = 9 ∧ (9 : ℝ) < 27 ∧ (∃ z : ℂ, z ^ 3 + 3 * z ^ 2 + 3 * z + 27 = 0 ∧ 0 < z.re) ∧
     ∀ a b c x : ℝ, 0 < a → 0 < b → 0 < c → 0 ≤ x → x ^ 3 + a * x ^ 2 + b * x + c ≠ 0 := by
   refine ⟨by norm_num, by norm_num, ?_, fun a b c x ha hb hc hx => by positivity⟩
-  by_contra h
-  push Not at h
-  have := (hurwitz 3 3 27).1 (by push_cast; exact h)
-  norm_num at this
+  obtain ⟨κ, h2, h3⟩ := kub_koren (K := 26) (by norm_num)
+  refine ⟨-1 + κ / 2 + Complex.I * ((√3 / 2 * κ : ℝ) : ℂ), ?_, by rw [(uganka_meja κ).1]; linarith⟩
+  have := (uganka_nicle κ _).2 (Or.inr (Or.inl rfl))
+  rw [h3] at this
+  push_cast at this ⊢
+  linear_combination this
 
 example := k_26.2.2.2 1 1 1 1 one_pos one_pos one_pos zero_le_one
 
@@ -2012,6 +2024,28 @@ theorem uganka_razplet {K : ℝ} (hK : 0 < K) : (∀ y, Enacba univ (fun i _ => 
     · rw [div_lt_iff₀ (by positivity)]; norm_num at *; linarith
 
 example := uganka_razplet one_pos
+
+/-- Pri K > 8 ima enačba zanke s tremi členi nihajočo rešitev e^(αt)cos βt z α > 0, torej z ovojnico, ki raste čez vse meje.
+trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#uganka-narasca
+besedilo: »pri večjem $K$ nihanje celo narašča.« -/
+theorem uganka_narasca {K : ℝ} (hK : 8 < K) : ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ Red3 univ 3 3 (1 + K) (fun _ => 0) (fun t => exp (α * t) * cos (β * t)) ∧
+    Tendsto (fun t => exp (α * t)) atTop atTop := by
+  obtain ⟨κ, h2, h3⟩ := kub_koren hK
+  have ha : 0 < -1 + κ / 2 := by linarith
+  refine ⟨-1 + κ / 2, √3 / 2 * κ, ha, by positivity, ?_, tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop ha)⟩
+  have r := (uganka_nicle κ _).2 (Or.inr (Or.inl rfl))
+  rw [h3] at r
+  have k := (tabela_par (n := 3) (a := ![1 + K, 3, 3]) (α := -1 + κ / 2) (β := √3 / 2 * κ) (m := 1) (j := 0) (by
+    rw [pow_one, Polynomial.dvd_iff_isRoot, Polynomial.IsRoot, (karakteristicni_polinom _ _).1]
+    simp only [Fin.sum_univ_three]
+    push_cast at r ⊢
+    simp
+    linear_combination r) one_pos).1
+  have ec : (![fun _ => 1 + K, fun _ => 3, fun _ => 3] : Fin 3 → ℝ → ℝ) = fun i _ => (![1 + K, 3, 3] : Fin 3 → ℝ) i := by ext i t; fin_cases i <;> rfl
+  rw [red3, ec]
+  simpa using k
+
+example := uganka_narasca (K := 9) (by norm_num)
 
 /-! ## Primer 1 -/
 
@@ -2396,6 +2430,17 @@ theorem napaka_nastavek (A : ℝ) : Red3 univ 1 4 4 (fun _ => 0) (fun t => A * e
   have := (h.2 0 (mem_univ 0)).symm.trans (h'.2 0 (mem_univ 0))
   norm_num at this
 
+/-- Pozitivni koeficienti: pri prvem in drugem redu natanko oni dajo stabilnost.
+trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#napaka-pozitivni
+besedilo: »To drži pri prvem in drugem redu.« -/
+theorem napaka_pozitivni : (∀ p : ℝ, (∀ z : ℂ, z + p = 0 → z.re < 0) ↔ 0 < p) ∧ ∀ p q : ℝ, (∀ z : ℂ, z ^ 2 + p * z + q = 0 → z.re < 0) ↔ 0 < p ∧ 0 < q := by
+  refine ⟨fun p => ⟨fun h => ?_, fun hp z hz => ?_⟩, hurwitz2⟩
+  · have := h (-(p : ℂ)) (by ring)
+    simpa using this
+  · rw [eq_neg_of_add_eq_zero_left hz]; simpa using hp
+
+example := (napaka_pozitivni.2 1 1).2 ⟨one_pos, one_pos⟩
+
 /-! ## Naloga 1 -/
 
 /-- Korak 1: ničle 0 in ±i ter baza 1, cos t, sin t.
@@ -2733,7 +2778,7 @@ theorem kviz_dvojni : (∀ x : ℝ, (x ^ 2 + 4) ^ 2 = x ^ 4 + 8 * x ^ 2 + 16) �
   refine exists_congr fun A => exists_congr fun B => exists_congr fun C => exists_congr fun E => forall_congr' fun t => ?_
   rw [show A * _ + B * _ + C * _ + E * _ = (A + C * t) * cos (2 * t) + (B + E * t) * sin (2 * t) by simp [G]; ring]
 
-/-- A je te^(−t) z vrhom pri 1 (≈ 0,37), B je t²/2·e^(−t) z vrhom pri 2 (≈ 0,27).
+/-- A je te^(−t) z vrhom pri 1, B je t²/2·e^(−t) z vrhom pri 2; B reši (D+1)³y = 0, enačbe drugega reda (D+1)²y = 0 pa ne.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#kviz-krivulji
 besedilo: »A je $te^{-t}$ z vrhom pri $t = 1$, B je $\frac{t^2}{2}e^{-t}$ z vrhom pri $t = 2$. Če bi B rešila enačbo drugega reda, bi bila zaradi $y(0) = y'(0) = 0$ ves čas nič.« -/
 theorem kviz_krivulji : (∀ t : ℝ, t * exp (-t) ≤ 1 * exp (-1)) ∧ (∀ t : ℝ, 0 ≤ t → t ^ 2 / 2 * exp (-t) ≤ 2 ^ 2 / 2 * exp (-2)) ∧

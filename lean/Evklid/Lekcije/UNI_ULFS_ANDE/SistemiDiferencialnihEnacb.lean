@@ -6,8 +6,7 @@ Model: rešitev sistema x' = A(t)x + f(t) na odprtem intervalu I je `Res I A f x
 Kompleksne lastne vrednosti so v ℂ. Enote (kg, N/m, m³, g/m³, dan, K, min) so izpuščene, zaokrožena števila so dokazana kot meje.
 Ni v Leanu: zgodbe, uporaba v stroki, risbe in skica dve-smeri; tabela faznih portretov (vozel, sedlo, spirala, središče) kot razvrstitev risb – dokazani so predznaki,
 kriterij stabilnosti in periodičnost pri ±iβ; neodvisnost rešitev x₁, x₂ pri kompleksnem paru in pri dvojni lastni vrednosti v splošni obliki (dokazano je, da sta rešitvi);
-zaprti ali polodprti intervali I; v Primeru 3 globalni maksimum temperature (dokazano: do t ≈ 0,19 narašča, tam je odvod 0, na koncu gre proti 0; vrednost 3,34 na stotinko);
-formula z integralom e^(A(t−τ))f(τ) (dokazana je oblika Φ∫Φ⁻¹f), konvergenca vrste za e^(At) kot ločena trditev ter to, da pravilo e^(A+B) = e^A e^B brez komutiranja praviloma ne velja.
+zaprti ali polodprti intervali I; konvergenca vrste za e^(At) kot ločena trditev ter to, da pravilo e^(A+B) = e^A e^B brez komutiranja praviloma ne velja.
 -/
 module
 
@@ -201,20 +200,25 @@ theorem uvod_rast : Tendsto (fun t => 2 * exp t + exp (-3 * t)) atTop atTop ∧ 
   rw [mul_zero] at this
   exact this.congr fun t => by ring
 
-/-- Začetek (−2, 1): a = −1/2, b = −3/2, obe odstopanji gresta v −∞; odloča predznak x + y.
+/-- Začetek (−2, 1): a = −1/2, b = −3/2, obe odstopanji gresta v −∞; odloča predznak vsote x + y na začetku (pri pozitivni gresta v +∞).
 trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#premisli-zacetek
 besedilo: »Iz $a(1, 1) + b(1, -1) = (-2, 1)$ dobimo $a = -\frac12$, $b = -\frac32$. Del z $e^{-3t}$ izgine, ostane $-\frac12e^t$. Obe odstopanji sta na koncu negativni, čeprav je B začel nad načrtom.« -/
 theorem premisli_zacetek : (∀ a b : ℝ, (a + b = -2 ∧ a - b = 1) ↔ a = -1 / 2 ∧ b = -3 / 2) ∧
-    ∀ x y, S2 (-1) 2 2 (-1) (fun _ => 0) (fun _ => 0) x y → x 0 + y 0 < 0 → Tendsto x atTop atBot ∧ Tendsto y atTop atBot := by
-  refine ⟨fun a b => ⟨fun ⟨h1, h2⟩ => ⟨by linarith, by linarith⟩, by rintro ⟨rfl, rfl⟩; norm_num⟩, fun x y h h0 => ?_⟩
+    ∀ x y, S2 (-1) 2 2 (-1) (fun _ => 0) (fun _ => 0) x y → (x 0 + y 0 < 0 → Tendsto x atTop atBot ∧ Tendsto y atTop atBot) ∧
+      (0 < x 0 + y 0 → Tendsto x atTop atTop ∧ Tendsto y atTop atTop) := by
+  refine ⟨fun a b => ⟨fun ⟨h1, h2⟩ => ⟨by linarith, by linarith⟩, by rintro ⟨rfl, rfl⟩; norm_num⟩, fun x y h => ?_⟩
   have e := (zac2 (X := fun t => (x 0 + y 0) / 2 * exp t + (x 0 - y 0) / 2 * exp (-3 * t)) (Y := fun t => (x 0 + y 0) / 2 * exp t - (x 0 - y 0) / 2 * exp (-3 * t))
     (fun t => ⟨(((hasDerivAt_exp t).const_mul _).add ((hexp (-3) t).const_mul _)).congr_deriv (by ring), (((hasDerivAt_exp t).const_mul _).sub ((hexp (-3) t).const_mul _)).congr_deriv (by ring)⟩)
     (by norm_num; ring) (by norm_num; ring) x y).1 ⟨h, rfl, rfl⟩
-  have h1 : Tendsto (fun t => (x 0 + y 0) / 2 * exp t) atTop atBot := tendsto_exp_atTop.const_mul_atTop_of_neg (by linarith)
   have h2 := (lim0 (show (-3 : ℝ) < 0 by norm_num)).const_mul ((x 0 - y 0) / 2)
-  exact ⟨(h1.atBot_add h2).congr fun t => (congrFun e.1 t).symm, (h1.atBot_add h2.neg).congr fun t => by rw [congrFun e.2 t]; ring⟩
+  constructor <;> intro h0
+  · have h1 : Tendsto (fun t => (x 0 + y 0) / 2 * exp t) atTop atBot := tendsto_exp_atTop.const_mul_atTop_of_neg (by linarith)
+    exact ⟨(h1.atBot_add h2).congr fun t => (congrFun e.1 t).symm, (h1.atBot_add h2.neg).congr fun t => by rw [congrFun e.2 t]; ring⟩
+  · have h1 : Tendsto (fun t => (x 0 + y 0) / 2 * exp t) atTop atTop := tendsto_exp_atTop.const_mul_atTop (by linarith)
+    exact ⟨(h1.atTop_add h2).congr fun t => (congrFun e.1 t).symm, (h1.atTop_add h2.neg).congr fun t => by rw [congrFun e.2 t]; ring⟩
 
-example := premisli_zacetek.2 _ _ (last2 (k := 1) (A := -1) (B := -1) (by norm_num) (by norm_num)) (by norm_num)
+example := (premisli_zacetek.2 _ _ (last2 (k := 1) (A := -1) (B := -1) (by norm_num) (by norm_num))).1 (by norm_num)
+example := (premisli_zacetek.2 _ _ (last2 (k := 1) (A := 1) (B := 1) (by norm_num) (by norm_num))).2 (by norm_num)
 
 /-! ## Razlaga 2 in 3: sistem, obstoj, zgradba rešitev -/
 
@@ -973,11 +977,45 @@ besedilo: »iz enačbe je $x'(0) = 3 - 0 + 1 = 4$, iz rešitve $10 - 6 = 4$.« -
 theorem p3_preizkus : (3 : ℝ) - 2 * 0 + exp (-2 * 0) = 4 ∧ HasDerivAt (fun t => (3 + 10 * sin t) * exp (-2 * t)) (10 - 6) 0 ∧ (10 : ℝ) - 6 = 4 :=
   ⟨by norm_num, (((hasDerivAt_sin 0).const_mul 10).const_add 3 |>.mul (hexp (-2) 0)).congr_deriv (by norm_num), by norm_num⟩
 
-/-- Korak 9: x ima stacionarno točko pri t ≈ 0,19 z vrednostjo okoli 3,34 (na stotinko), do nje narašča, nato gresta x in y proti 0.
+/-- V ničli s ∈ [0, 1] odvoda je x največji za vse t ≥ 0.
+pomozno -/
+theorem p3_vrh {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (hs : 10 * cos s - 20 * sin s - 6 = 0) (hv : 3 ≤ (3 + 10 * sin s) * exp (-2 * s)) :
+    ∀ t, 0 ≤ t → (3 + 10 * sin t) * exp (-2 * t) ≤ (3 + 10 * sin s) * exp (-2 * s) := by
+  have hd : ∀ t, HasDerivAt (fun t => (3 + 10 * sin t) * exp (-2 * t)) ((10 * cos t - 20 * sin t - 6) * exp (-2 * t)) t := fun t =>
+    ((((hasDerivAt_sin t).const_mul 10).const_add 3).mul (hexp (-2) t)).congr_deriv (by ring)
+  have dc : Continuous fun t => (3 + 10 * sin t) * exp (-2 * t) := by fun_prop
+  have h12 : (1 : ℝ) ≤ π / 2 := by have := pi_gt_three; linarith
+  intro t h0
+  rcases le_total t s with c | c
+  · refine monotoneOn_of_deriv_nonneg (f := fun t => (3 + 10 * sin t) * exp (-2 * t)) (convex_Icc 0 s) dc.continuousOn
+      (fun t _ => (hd t).differentiableAt.differentiableWithinAt) (fun t ht => ?_) ⟨h0, c⟩ ⟨hs0, le_rfl⟩ c
+    rw [interior_Icc] at ht
+    rw [(hd t).deriv]
+    refine mul_nonneg ?_ (exp_pos _).le
+    have t1 := sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [pi_pos, ht.1]) (hs1.trans h12) ht.2
+    have t2 := cos_lt_cos_of_nonneg_of_le_pi_div_two ht.1.le (hs1.trans h12) ht.2
+    linarith
+  rcases le_total t 1 with c1 | c1
+  · refine antitoneOn_of_deriv_nonpos (f := fun t => (3 + 10 * sin t) * exp (-2 * t)) (convex_Icc s 1) dc.continuousOn
+      (fun t _ => (hd t).differentiableAt.differentiableWithinAt) (fun t ht => ?_) ⟨le_rfl, hs1⟩ ⟨c, c1⟩ c
+    rw [interior_Icc] at ht
+    rw [(hd t).deriv]
+    refine mul_nonpos_of_nonpos_of_nonneg ?_ (exp_pos _).le
+    have t1 := sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [pi_pos]) (ht.2.le.trans h12) ht.1
+    have t2 := cos_lt_cos_of_nonneg_of_le_pi_div_two hs0 (ht.2.le.trans h12) ht.1
+    linarith
+  · have k1 : exp (-2 * t) ≤ exp (-2) := exp_le_exp.2 (by linarith)
+    have k2 : exp (-2) * exp 2 = 1 := by rw [← exp_add, neg_add_cancel, exp_zero]
+    have k3 := emeje.2.2.2.1.1
+    have k4 : (3 + 10 * sin t) * exp (-2 * t) ≤ 13 * exp (-2 * t) := mul_le_mul_of_nonneg_right (by linarith [sin_le_one t]) (exp_pos _).le
+    have k6 : exp (-2) * 7 ≤ 1 := k2 ▸ mul_le_mul_of_nonneg_left (by linarith) (exp_pos _).le
+    linarith
+
+/-- Korak 9: x do t ≈ 0,19 narašča, tam doseže največjo vrednost za t ≥ 0 (okoli 3,34), nato gresta x in y proti 0.
 trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#p3-odgovor
 besedilo: »temperatura najprej še naraste (na okoli $3{,}34\,\mathrm{K}$ po $0{,}19$ minute, ker ventil zamuja), nato gresta obe količini proti nič.« -/
-theorem p3_odgovor : (∃ s : ℝ, |s - 0.19| < 0.005 ∧ HasDerivAt (fun t => (3 + 10 * sin t) * exp (-2 * t)) 0 s ∧ |(3 + 10 * sin s) * exp (-2 * s) - 3.34| < 0.01 ∧
-      ∀ t, 0 ≤ t → t < s → 0 < deriv (fun t => (3 + 10 * sin t) * exp (-2 * t)) t) ∧
+theorem p3_odgovor : (∃ s : ℝ, |s - 0.19| < 0.005 ∧ HasDerivAt (fun t => (3 + 10 * sin t) * exp (-2 * t)) 0 s ∧ |(3 + 10 * sin s) * exp (-2 * s) - 3.34| < 0.005 ∧
+      (∀ t, 0 ≤ t → t < s → 0 < deriv (fun t => (3 + 10 * sin t) * exp (-2 * t)) t) ∧ ∀ t, 0 ≤ t → (3 + 10 * sin t) * exp (-2 * t) ≤ (3 + 10 * sin s) * exp (-2 * s)) ∧
     Tendsto (fun t => (3 + 10 * sin t) * exp (-2 * t)) atTop (𝓝 0) ∧ Tendsto (fun t => (5 + 15 * sin t - 5 * cos t) * exp (-2 * t)) atTop (𝓝 0) := by
   have hd : ∀ t, HasDerivAt (fun t => (3 + 10 * sin t) * exp (-2 * t)) ((10 * cos t - 20 * sin t - 6) * exp (-2 * t)) t := fun t =>
     ((((hasDerivAt_sin t).const_mul 10).const_add 3).mul (hexp (-2) t)).congr_deriv (by ring)
@@ -989,40 +1027,44 @@ theorem p3_odgovor : (∃ s : ℝ, |s - 0.19| < 0.005 ∧ HasDerivAt (fun t => (
       have b := sin_bound h
       rw [abs_of_nonneg h0] at a b
       exact ⟨a, b⟩
-    have a1 := cb 0.1915 (by norm_num) (by norm_num)
-    have a2 := cb 0.1922 (by norm_num) (by norm_num)
+    have a1 := cb 0.1919 (by norm_num) (by norm_num)
+    have a2 := cb 0.1921 (by norm_num) (by norm_num)
     have a3 := abs_le.1 a1.1
     have a4 := abs_le.1 a1.2
     have a5 := abs_le.1 a2.1
     have a6 := abs_le.1 a2.2
-    obtain ⟨s, ⟨s1, s2⟩, hs⟩ := intermediate_value_Icc' (f := fun t : ℝ => 10 * cos t - 20 * sin t - 6) (show (0.1915 : ℝ) ≤ 0.1922 by norm_num) (by fun_prop)
+    obtain ⟨s, ⟨s1, s2⟩, hs⟩ := intermediate_value_Icc' (f := fun t : ℝ => 10 * cos t - 20 * sin t - 6) (show (0.1919 : ℝ) ≤ 0.1921 by norm_num) (by fun_prop)
       (show (0 : ℝ) ∈ Icc _ _ from ⟨by norm_num at *; linarith, by norm_num at *; linarith⟩)
     simp only at hs
     have hp : s ≤ π / 2 := by have := pi_gt_three; norm_num at *; linarith
-    refine ⟨s, meja (by norm_num at *; linarith) (by norm_num at *; linarith), (hd s).congr_deriv (by rw [hs, zero_mul]), ?_, fun t h0 ht => ?_⟩
-    · have hs0 : 0 ≤ s := by norm_num at *; linarith
-      have t1 : sin 0.1915 ≤ sin s := sin_le_sin_of_le_of_le_pi_div_two (by have := pi_gt_three; norm_num at *; linarith) hp s1
-      have t2 : sin s ≤ sin 0.1922 := sin_le_sin_of_le_of_le_pi_div_two (by linarith [pi_pos]) (by have := pi_gt_three; norm_num at *; linarith) s2
+    have hs0 : 0 ≤ s := by norm_num at *; linarith
+    have hs1 : s ≤ 1 := by norm_num at *; linarith
+    have hm : ∀ t, 0 ≤ t → t < s → 0 < deriv (fun t => (3 + 10 * sin t) * exp (-2 * t)) t := fun t h0 ht => by
+      rw [(hd t).deriv]
+      refine mul_pos ?_ (exp_pos _)
+      have t1 : sin t < sin s := sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [pi_pos]) hp ht
+      have t2 : cos s < cos t := cos_lt_cos_of_nonneg_of_le_pi_div_two h0 hp ht
+      linarith
+    have hv : |(3 + 10 * sin s) * exp (-2 * s) - 3.34| < 0.005 := by
+      have t1 : sin 0.1919 ≤ sin s := sin_le_sin_of_le_of_le_pi_div_two (by have := pi_gt_three; norm_num at *; linarith) hp s1
+      have t2 : sin s ≤ sin 0.1921 := sin_le_sin_of_le_of_le_pi_div_two (by linarith [pi_pos]) (by have := pi_gt_three; norm_num at *; linarith) s2
       have eb : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → 1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 ≤ exp x ∧ exp x ≤ 1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 / 24 + x ^ 5 / 100 := fun x h0 h1 => by
         have u := exp_bound' h0 h1 (n := 5) (by norm_num)
         have l := sum_le_exp_of_nonneg h0 5
         simp [Finset.sum_range_succ, Nat.factorial] at u l
         constructor <;> norm_num at * <;> linarith
-      have e1 := (eb 0.383 (by norm_num) (by norm_num)).1
-      have e2 := (eb 0.385 (by norm_num) (by norm_num)).2
-      have e3 := e1.trans (exp_le_exp.2 (show 0.383 ≤ 2 * s by norm_num at *; linarith))
-      have e4 := (exp_le_exp.2 (show 2 * s ≤ 0.385 by norm_num at *; linarith)).trans e2
+      have e1 := (eb 0.3838 (by norm_num) (by norm_num)).1
+      have e2 := (eb 0.3842 (by norm_num) (by norm_num)).2
+      have e3 := e1.trans (exp_le_exp.2 (show 0.3838 ≤ 2 * s by norm_num at *; linarith))
+      have e4 := (exp_le_exp.2 (show 2 * s ≤ 0.3842 by norm_num at *; linarith)).trans e2
       have e5 : exp (-2 * s) = (exp (2 * s))⁻¹ := by rw [← Real.exp_neg]; congr 1; ring
       have e6 : 0 < exp (2 * s) := exp_pos _
       rw [e5, ← div_eq_mul_inv]
       refine meja ?_ ?_
       · rw [lt_div_iff₀ e6]; norm_num at *; linarith
       · rw [div_lt_iff₀ e6]; norm_num at *; linarith
-    · rw [(hd t).deriv]
-      refine mul_pos ?_ (exp_pos _)
-      have t1 : sin t < sin s := sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [pi_pos]) hp ht
-      have t2 : cos s < cos t := cos_lt_cos_of_nonneg_of_le_pi_div_two h0 hp ht
-      linarith
+    refine ⟨s, meja (by norm_num at *; linarith) (by norm_num at *; linarith), (hd s).congr_deriv (by rw [hs, zero_mul]), hv, hm, fun t h0 => ?_⟩
+    exact p3_vrh hs0 hs1 hs (by linarith [(abs_lt.1 hv).1]) t h0
   · refine squeeze_zero_norm (a := fun t => 13 * exp (-2 * t)) (fun t => ?_) (by simpa using l0.const_mul 13)
     rw [norm_mul, Real.norm_of_nonneg (exp_pos _).le]
     gcongr
@@ -1395,6 +1437,38 @@ theorem exp_vsota {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ} (h : A * B = B * 
 
 example := exp_vsota (A := (1 : Matrix (Fin 1) (Fin 1) ℝ)) (B := 1) rfl
 
+/-- Variacija konstant z matrično eksponentno funkcijo: edina rešitev x' = Ax + f, x(0) = x₀, za zvezen f.
+trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#variacija-eksponentna
+besedilo: »$$\vec x(t) = e^{At}\vec x_0 + \int_0^t e^{A(t-\tau)}\vec f(\tau)\,d\tau.$$« -/
+theorem variacija_eksponentna {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) {f : ℝ → Fin n → ℝ} (hf : ∀ i, Continuous fun t => f t i) (x₀ : Fin n → ℝ) (x : ℝ → Fin n → ℝ) :
+    (ResK A f x ∧ x 0 = x₀) ↔ x = fun t => NormedSpace.exp (t • A) *ᵥ x₀ + ∫ s in (0 : ℝ)..t, NormedSpace.exp ((t - s) • A) *ᵥ f s := by
+  obtain ⟨h1, h2, h3⟩ := matricna_eksponentna A
+  have hs : ∀ t s : ℝ, NormedSpace.exp ((t - s) • A) = NormedSpace.exp (t • A) * NormedSpace.exp ((-s) • A) := fun t s => by
+    rw [← exp_vsota (by rw [smul_mul_smul_comm, smul_mul_smul_comm, mul_comm]), ← add_smul, sub_eq_add_neg]
+  have hi : ∀ s : ℝ, (NormedSpace.exp (s • A))⁻¹ = NormedSpace.exp ((-s) • A) := fun s => Matrix.inv_eq_right_inv (by rw [← hs, sub_self, h2])
+  have hd : ∀ t ∈ (univ : Set ℝ), (NormedSpace.exp (t • A)).det ≠ 0 := fun t _ h => by
+    have := congrArg Matrix.det (hs t t)
+    rw [sub_self, h2, Matrix.det_mul, h, zero_mul, Matrix.det_one] at this
+    exact one_ne_zero this
+  have hg : Continuous fun s => NormedSpace.exp ((-s) • A) *ᵥ f s := by
+    refine continuous_pi fun i => ?_
+    simp only [Matrix.mulVec, dotProduct]
+    refine continuous_finsetSum _ fun j _ => Continuous.mul ?_ (hf j)
+    exact (continuous_iff_continuousAt.2 fun t => (h1 t i j).continuousAt).comp continuous_neg
+  have hp : ResK A f (fun t => NormedSpace.exp (t • A) *ᵥ x₀ + ∫ s in (0 : ℝ)..t, NormedSpace.exp ((t - s) • A) *ᵥ f s) := by
+    have k1 := variacija_formula isOpen_univ isPreconnected_univ (A := fun _ => A) (Φ := fun t => NormedSpace.exp (t • A)) (f := f) (fun t _ => h1 t) hd
+      (fun i => (hf i).continuousOn) (mem_univ 0)
+    refine resK.2 ((nehomogena k1 _).2 ⟨_, resK.1 ((h3 x₀ _).2 rfl).1, funext fun t => congrArg _ ?_⟩)
+    have := ContinuousLinearMap.intervalIntegral_comp_comm (LinearMap.toContinuousLinearMap (Matrix.toLin' (NormedSpace.exp (t • A)))) (hg.intervalIntegrable (μ := MeasureTheory.volume) 0 t)
+    simp only [LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply] at this
+    simp only [hi, hs t, ← Matrix.mulVec_mulVec]
+    exact this
+  have h0 : (fun t => NormedSpace.exp (t • A) *ᵥ x₀ + ∫ s in (0 : ℝ)..t, NormedSpace.exp ((t - s) • A) *ᵥ f s) 0 = x₀ := by
+    simp only [intervalIntegral.integral_same, h2, Matrix.one_mulVec, add_zero]
+  exact ⟨fun ⟨a, b⟩ => enolK a hp (t₀ := 0) (b.trans h0.symm), by rintro rfl; exact ⟨hp, h0⟩⟩
+
+example := (variacija_eksponentna (0 : Matrix (Fin 1) (Fin 1) ℝ) (f := fun _ => 1) (fun _ => continuous_const) 0 _).2 rfl
+
 /-! ## Pogoste napake in Preveri se -/
 
 /-- Prevedba 2y'' + 8y' + 6y = 10: najprej delimo z 2.
@@ -1462,6 +1536,19 @@ theorem kviz_trgovec : ((!![0, 1; -4, -2] : Matrix (Fin 2) (Fin 2) ℝ).trace = 
   have h : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   refine ⟨⟨by rw [Matrix.trace_fin_two_of]; norm_num, by rw [Matrix.det_fin_two_of]; norm_num⟩, fun z => ?_, fun s p h => stab2 (by norm_num) (by norm_num) h⟩
   rw [show z ^ 2 + 2 * z + 4 = (z - (-1 + Complex.I * (√3 : ℝ))) * (z - (-1 - Complex.I * (√3 : ℝ))) by linear_combination ((√3 : ℝ) : ℂ) ^ 2 * Complex.I_sq - h, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+
+/-- Odziv samo na zalogo, p' = −ks: pri k = 9 sta lastni vrednosti ±3i, pri k = 1 pa ±i; nihanje ne zamre pri nobenem k.
+trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#kviz-trgovec-odziv
+besedilo: »Lastni vrednosti sta potem $\pm3i$: nihanje je le hitrejše, zamira pa še vedno ne.« -/
+theorem kviz_trgovec_odziv : (∀ z : ℂ, z ^ 2 + 9 = 0 ↔ z = 3 * Complex.I ∨ z = -(3 * Complex.I)) ∧ (∀ z : ℂ, z ^ 2 + 1 = 0 ↔ z = Complex.I ∨ z = -Complex.I) ∧
+    (∀ k l : ℝ, (!![0, 1; -k, 0] - l • (1 : Matrix (Fin 2) (Fin 2) ℝ)).det = l ^ 2 + k) ∧ ∀ k : ℝ, ¬∀ x, ResK !![0, 1; -k, 0] (fun _ => 0) x → Tendsto x atTop (𝓝 0) := by
+  refine ⟨fun z => ?_, fun z => ?_, fun k l => ?_, fun k h => ?_⟩
+  · rw [show z ^ 2 + 9 = (z - 3 * Complex.I) * (z + 3 * Complex.I) by linear_combination 9 * Complex.I_sq, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
+  · rw [show z ^ 2 + 1 = (z - Complex.I) * (z + Complex.I) by linear_combination Complex.I_sq, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
+  · rw [karakteristicna.2]; ring
+  · have := ((stabilnost_2 0 1 (-k) 0).1 h).1
+    rw [Matrix.trace_fin_two_of] at this
+    norm_num at this
 
 example := kviz_trgovec.2.2 _ _ (nic2 0 1 (-4) (-2))
 

@@ -855,7 +855,7 @@ theorem rq4 (x : ℝ) : (P (vo 4) fun i => R (vo 4 i)).eval x = 1 * x ^ 0 + (-32
     intro i; fin_cases i <;> norm_num [vo, R])]
   simp
 
-/-- Rungejeva funkcija, n = 4: največja napaka polinoma.
+/-- Rungejeva funkcija, n = 4: največja napaka polinoma in največja napaka lomljene črte.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#runge-polinom-4
 besedilo: »| 4 | 0,44 | 0,18 |« -/
 theorem runge_4 : |sSup ((fun x => |R x - (P (vo 4) fun i => R (vo 4 i)).eval x|) '' Icc (-1) 1) - (11/25)| ≤ (1/200) ∧
@@ -1115,7 +1115,7 @@ theorem rq8 (x : ℝ) : (P (vo 8) fun i => R (vo 8 i)).eval x = 1 * x ^ 0 + (-98
     intro i; fin_cases i <;> norm_num [vo, R])]
   simp
 
-/-- Rungejeva funkcija, n = 8: največja napaka polinoma.
+/-- Rungejeva funkcija, n = 8: največja napaka polinoma in največja napaka lomljene črte.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#runge-polinom-8
 besedilo: »| 8 | 1,05 | 0,064 |« -/
 theorem runge_8 : |sSup ((fun x => |R x - (P (vo 8) fun i => R (vo 8 i)).eval x|) '' Icc (-1) 1) - (21/20)| ≤ (1/200) ∧
@@ -1485,7 +1485,7 @@ theorem rq16 (x : ℝ) : (P (vo 16) fun i => R (vo 16 i)).eval x = 1 * x ^ 0 + (
     intro i; fin_cases i <;> norm_num [vo, R])]
   simp
 
-/-- Rungejeva funkcija, n = 16: največja napaka polinoma.
+/-- Rungejeva funkcija, n = 16: največja napaka polinoma in največja napaka lomljene črte.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#runge-polinom-16
 besedilo: »| 16 | 14,4 | 0,054 |« -/
 theorem runge_16 : |sSup ((fun x => |R x - (P (vo 16) fun i => R (vo 16 i)).eval x|) '' Icc (-1) 1) - (72/5)| ≤ (1/20) ∧
@@ -1931,10 +1931,19 @@ theorem n1_ocena : |Real.log 1.5 - (P ![1, 2, 3] ![Real.log 1, Real.log 2, Real.
   rw [h, abs_mul, n1_omega.1, n1_omega.2, abs_div, show |(((2 + 1)! : ℕ) : ℝ)| = 6 by norm_num [Nat.factorial]]
   gcongr
 
-/-- Naloga 1 (b), korak 6: dejanska napaka z danimi vrednostmi.
+/-- Naloga 1 (b), korak 6: dejanska napaka z danimi vrednostmi in iz točnih logaritmov (na pol zadnje decimalke).
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#naloga-1-dejanska
 besedilo: »Razlika $0{,}405465 - 0{,}382534$ da dejansko napako $0{,}022931$.« -/
-theorem n1_dejanska : (0.405465 - 0.382534 : ℝ) = 0.022931 := by norm_num
+theorem n1_dejanska : (0.405465 - 0.382534 : ℝ) = 0.022931 ∧
+    |Real.log 1.5 - (P ![1, 2, 3] ![Real.log 1, Real.log 2, Real.log 3]).eval 1.5 - 0.022931| < 0.0000005 := by
+  refine ⟨by norm_num, ?_⟩
+  have h3 := lmeje 3 1.09861228 1.09861230 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [ehi, elo, Finset.sum_range_succ, Nat.factorial]) (by norm_num [elo, Finset.sum_range_succ, Nat.factorial])
+  have h2 := Real.log_two_gt_d9
+  have h2' := Real.log_two_lt_d9
+  have e : Real.log 1.5 = Real.log 3 - Real.log 2 := by rw [← Real.log_div (by norm_num) (by norm_num)]; norm_num
+  rw [(n1_p 1.5).2, n1_vrednosti.1.1, n1_vrednosti.2.1, e, abs_lt]
+  constructor <;> norm_num at * <;> linarith
 
 /-- Naloga 1 (c), korak 7: drugi odvod in M₂ = 1 (dosežen pri x = 1).
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#naloga-1-m2
