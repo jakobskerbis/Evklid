@@ -71,7 +71,7 @@ Definicija pove tudi, kaj je $k_BT$. Ko telesu pri stalni temperaturi dodamo ene
 :::premisli
 Izolirani telesi v stiku imata skupaj deset milijonov milijard delcev. Osnovni postulat dopušča tudi mikrostanja, pri katerih je skoraj vsa energija v enem telesu. Zakaj tega nikoli ne opazimo?
 ---
-Vsako posamezno mikrostanje je enako verjetno, vendar je takih, ki pripadajo neenaki delitvi, neprimerno manj. Število mikrostanj raste eksponentno s številom delcev. Relativni odmiki od najverjetnejše delitve so reda $1/\sqrt N$, tu približno $10^{-8}$. Drugi zakon je zato statističen, a pri velikih telesih praktično brez izjem.
+Vsako posamezno mikrostanje je enako verjetno, vendar je takih, ki pripadajo delitvi daleč od najverjetnejše, neprimerno manj. Število mikrostanj raste eksponentno s številom delcev. Relativni odmiki od najverjetnejše delitve so reda $1/\sqrt N$, tu približno $10^{-8}$. Drugi zakon je zato statističen, a pri velikih telesih praktično brez izjem.
 :::
 
 ### Boltzmannova porazdelitev
@@ -207,7 +207,7 @@ $\dfrac{N_J}{N_0} = (2J + 1)\,\mathrm e^{-J(J + 1)\,\theta/T}$, $\quad \theta = 
 
 ### Primer 4 – zdaj ti: vodik v zvezdni atmosferi
 
-Balmerjeve črte v vidnem spektru zvezde absorbirajo samo atomi vodika z $n = 2$. Nivo je $10{,}199\,\mathrm{eV}$ nad osnovnim, degeneracija je $2n^2$. Primerjaj razmerje $N_2/N_1$ pri $5800\,\mathrm K$ in pri $10\,000\,\mathrm K$.
+Balmerjeve črte v vidnem spektru zvezde absorbirajo samo atomi vodika z $n = 2$. Nivo je $10{,}199\,\mathrm{eV}$ nad osnovnim, degeneracija je $2n^2$. Primerjaj razmerje $N_2/N_1$ pri $5800\,\mathrm K$ (površje Sonca) in pri $10\,000\,\mathrm K$.
 
 **Podatki:** $\varepsilon = 10{,}199\,\mathrm{eV}$, $g_1 = 2$, $g_2 = 8$
 **Iščemo:** $N_2/N_1$ pri obeh temperaturah
@@ -225,7 +225,7 @@ $\dfrac{N_2}{N_1} = \dfrac{g_2}{g_1}\,\mathrm e^{-\varepsilon/(k_BT)}$
 :::premisli
 V atmosferi s $5800\,\mathrm K$ je razmerje vodikovih atomov z $n = 2$ in $n = 1$ enako $5{,}5 \cdot 10^{-9}$. Kolikokrat večje je pri $10\,000\,\mathrm K$, če je $\varepsilon/k_B = 1{,}1835 \cdot 10^5\,\mathrm K$? Zakaj so Balmerjeve črte pri še precej bolj vročih zvezdah kljub temu spet šibkejše?
 ---
-Pri $10\,000\,\mathrm K$ je $4\,\mathrm e^{-11{,}835} \approx 2{,}9 \cdot 10^{-5}$, približno $5300$-krat več. Temperatura se poveča za faktor $1{,}7$, razmerje za več tisoč, ker je $\varepsilon$ mnogo večji od $k_BT$. V bolj vročih atmosferah pa je večina vodika ionizirana in nevtralnih atomov, ki bi absorbirali, je malo. Boltzmannova formula primerja samo nivoja istega nevtralnega atoma.
+Pri $10\,000\,\mathrm K$ je $4\,\mathrm e^{-11{,}835} \approx 2{,}9 \cdot 10^{-5}$, približno $5300$-krat več. Temperatura se poveča za faktor $1{,}7$, razmerje za več tisoč, ker je $\varepsilon$ mnogo večji od $k_BT$. V precej bolj vročih atmosferah pa je skoraj ves vodik ioniziran, zato je nevtralnih atomov, ki bi absorbirali, malo. Boltzmannova formula primerja samo nivoja istega nevtralnega atoma.
 :::
 
 ## Pogoste napake
@@ -234,7 +234,7 @@ Pri $10\,000\,\mathrm K$ je $4\,\mathrm e^{-11{,}835} \approx 2{,}9 \cdot 10^{-5
 - **Pozabljena degeneracija.** $\mathrm e^{-E/(k_BT)}$ primerja *stanji*. Pri nivojih dodaj $g_2/g_1$; v Primeru 3 bi brez trojke dobil $6{,}1\,\mathrm K$.
 - **»Pri dovolj visoki temperaturi so vsi zgoraj.«** Pri dveh nivojih z $g = 1$ v ravnovesju s pozitivno $T$ zgornji nikoli nima več kot polovice.
 - **Celzijeve stopinje v eksponentu.** $T$ je v kelvinih, energija in $k_BT$ v isti enoti.
-- **Formula zunaj ravnovesja.** V laserju ali razelektritvi zasedenosti določa črpanje. Iz razmerja dobljena »temperatura« je tedaj le računska in je za različne pare nivojev lahko različna.
+- **Formula zunaj ravnovesja.** V delujočem laserju na zasedenosti vpliva črpanje, zato v splošnem niso Boltzmannove. Iz razmerja dobljena »temperatura« je tedaj le računska in je za različne pare nivojev lahko različna.
 
 ## Povzetek
 
@@ -346,13 +346,13 @@ Vrstice od $5$ do $8$ smo izpustili; vseh načinov je $\binom{17}{8} = 24\,310$.
 
 ## Drugače: Uporaba v stroki
 
-**Astrofizika.** Iz razmerij jakosti črt istega atoma določijo temperaturo zvezdne atmosfere. Logaritem zasedenosti na stanje, $\ln(N_i/g_i)$, narišejo v odvisnosti od $E_i$. Premica pomeni Boltzmannovo porazdelitev, naklon je $-1/(k_BT)$. Če točke niso na premici, plin ni v ravnovesju ali pa so nekatere črte zasičene.
+**Astrofizika.** Iz jakosti črt istega atoma ali iona lahko ocenijo temperaturo zvezdne atmosfere. Logaritem zasedenosti na stanje, $\ln(N_i/g_i)$, narišejo v odvisnosti od $E_i$. Premica pomeni Boltzmannovo porazdelitev, naklon je $-1/(k_BT)$. Če točke niso na premici, je možen razlog odmik od ravnovesja ali pa zasičenost močnih črt, iz katerih smo zasedenost napačno razbrali.
 
-**Optična merilna tehnika.** Pri Ramanovem sipanju svetloba nihanju snovi odda ali odvzame kvant. Odvzame ga lahko le že vzbujenim nihanjem, zato razmerje obeh črt meri temperaturo brez dotika, na primer vzdolž optičnega vlakna.
+**Optična merilna tehnika.** Pri Ramanovem sipanju svetloba nihanju snovi odda ali odvzame kvant. Odvzame ga lahko le že vzbujenim nihanjem, teh pa je po Boltzmannu tem več, čim višja je temperatura. Iz razmerja obeh črt zato lahko določimo temperaturo brez dotika, če upoštevamo še, da jakost sipanja in občutljivost merilnika nista pri obeh črtah enaki.
 
-**Laserji.** Ojačenje zahteva na zgornjem laserskem nivoju več delcev na stanje kot na spodnjem. Segrevanje tega ne more doseči. Zato snov pogosto črpajo prek tretjega ali četrtega nivoja.
+**Laserji.** Ojačenje zahteva na zgornjem laserskem nivoju več delcev na stanje kot na spodnjem. V toplotnem ravnovesju s pozitivno temperaturo to ni mogoče. Tudi s stalnim optičnim črpanjem samih dveh nivojev obrnjene zasedenosti ne dosežemo, zato pri optičnem črpanju uporabijo še tretji ali četrti nivo.
 
-**Biofizika.** V pasti iz laserske svetlobe se kroglica trese. Iz porazdelitve njenih leg izračunajo potencialno energijo, $U(x) = -k_BT\ln P(x) + \text{konst.}$, in tako umerijo silo, s katero vlečejo posamezno molekulo.
+**Biofizika.** V pasti iz laserske svetlobe se kroglica trese. Po Boltzmannu je njena potencialna energija $U(x) = -k_BT\ln P(x) + \text{konst.}$ Če je $U = \frac{1}{2}\alpha x^2$, dobimo togost pasti iz razpršenosti leg: $\alpha = k_BT/\langle x^2\rangle$. Z umerjeno pastjo merijo sile nekaj pikonewtonov, na primer pri razpiranju dvojne vijačnice DNA.
 
 ## Preveri se
 
@@ -383,7 +383,7 @@ Vrstice od $5$ do $8$ smo izpustili; vseh načinov je $\binom{17}{8} = 24\,310$.
 ~ Energiji sta res stalni, spreminja pa se Boltzmannov faktor.
 > $\mathrm e^{-\varepsilon/(k_BT)} \to 1$, zato sta obe stanji enako verjetni.
 
-? Graf kaže logaritem števila kroglic v plasti v odvisnosti od višine. Na kateri višinski razliki se število zmanjša za faktor $\mathrm e$? Odgovori v mikrometrih.
+? Graf (izmišljeni podatki) kaže logaritem števila kroglic v plasti v odvisnosti od višine. Na kateri višinski razliki se število zmanjša za faktor $\mathrm e$? Odgovori v mikrometrih.
 :::risba graf
 opis: Padajoča premica. Pri višini 0 je logaritem števila 5, pri 40 mikrometrih 4, pri 80 mikrometrih 3 in pri 120 mikrometrih 2.
 x: 0 .. 130 | 20 | višina (μm)
@@ -400,7 +400,7 @@ točka: 120; 2
 ~ 0,025 | To je velikost naklona. Iskana višina je njena obratna vrednost.
 > Zmanjšanje za faktor $\mathrm e$ pomeni, da se $\ln N$ zmanjša za $1$. Ta višina je $k_BT/(m'g_0)$.
 
-? Defekta v kristalu imata nedegenerirani stanji z razmikom $10{,}0\,\mathrm{meV}$. Izmerjeno razmerje zasedenosti $N_2/N_1$ je $0{,}10$. Kolikšna je temperatura? ($k_B = 8{,}617 \cdot 10^{-5}\,\mathrm{eV/K}$)
+? Defekt v kristalu ima dve nedegenerirani stanji z razmikom $10{,}0\,\mathrm{meV}$. Razmerje zasedenosti $N_2/N_1$ je $0{,}10$ (izmišljena podatka). Kolikšna je temperatura? ($k_B = 8{,}617 \cdot 10^{-5}\,\mathrm{eV/K}$)
 = 50,4 K | 0,5
 ~ 116 | Uporabil si desetiški logaritem. V eksponentu je osnova e, zato je ln 10 ≈ 2,30.
 ~ -50,4 | Izgubil si minus: ln 0,10 je negativen, v formuli pa je že en minus.
@@ -449,7 +449,9 @@ B | rotacijska konstanta; v Nalogi 1 magnetno polje | | cm^{-1}
 J | rotacijsko kvantno število | | –
 \theta | rotacijska temperatura | \theta = \frac{hcB}{k_B} | K
 \mu_B | Bohrov magneton | | J/T
-x | delež spinov v zgornjem stanju | x = \frac{n}{N} | –
+x | delež spinov v zgornjem stanju; pri optični pasti odmik kroglice | x = \frac{n}{N} | –
+U | potencialna energija kroglice v pasti | U = \frac{1}{2}\alpha x^2 | J
+\alpha | togost optične pasti | \alpha = \frac{k_BT}{\langle x^2\rangle} | N/m
 a | naklon premice | a = -\frac{m'g_0}{k_BT} | m^{-1}
 q_A | število kvantov telesa A | | –
 e | osnova naravnih logaritmov | | –

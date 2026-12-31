@@ -5,7 +5,7 @@ stanje: osnutek
 
 - Vsota po stanjih
   - $Z = \sum_r \mathrm e^{-E_r/(k_BT)}$
-  - približno število dosegljivih stanj
+  - z ničlo v osnovnem stanju približno število dosegljivih stanj
 - Energija
   - $U = -\frac{\partial\ln Z}{\partial\beta}$
   - $C_V$ meri nihanje energije

@@ -39,7 +39,7 @@ Ker je $C_V = \frac{\partial U}{\partial T}$ in $\frac{\partial\beta}{\partial T
 
 $$C_V = \frac{\langle E^2\rangle - \langle E\rangle^2}{k_BT^2}$$
 
-Toplotna kapaciteta torej meri, kako močno energija sistema *niha*. Zato nikoli ni negativna. Pri $N$ neodvisnih delcih je razpršenost sorazmerna z $N$, relativno nihanje energije pa z $1/\sqrt N$.
+Toplotna kapaciteta torej meri, kako močno energija sistema *niha*. Zato pri sistemu v ravnovesju z rezervoarjem nikoli ni negativna. Pri $N$ neodvisnih delcih je razpršenost sorazmerna z $N$, relativno nihanje energije pa z $1/\sqrt N$.
 
 *Preizkus:* kaj se zgodi z $U$, če vsem energijam prištejemo $E_0$? $Z$ se pomnoži z $\mathrm e^{-\beta E_0}$, $U$ zraste za $E_0$, $C_V$ ostane enak.
 
@@ -51,7 +51,7 @@ Za verjetnosti, ki niso enake, entropijo zapišemo splošneje: $S = -k_B\sum_r P
 
 $$F = -k_BT\ln Z$$
 
-Iz $F(T, V, N)$ dobimo entropijo, tlak in **kemijski potencial** $\mu$ (prirast $F$ ob dodanem delcu):
+Iz $F(T, V, N)$ dobimo entropijo, tlak in **kemijski potencial** $\mu$ (prirast $F$ ob dodanem delcu, torej energija na delec; molski je $N_A$-krat večji):
 
 $$S = -\left(\frac{\partial F}{\partial T}\right)_{V, N}$$
 
@@ -70,7 +70,7 @@ To je $\mathrm dS = \mathrm dU/T$. Splošno je $\mathrm dU = T\,\mathrm dS - p\,
 :::premisli
 Molekula ima dve obliki. Prva je eno stanje z nižjo energijo, druga ima višjo energijo in veliko stanj. Zakaj pri nizki temperaturi prevlada prva, pri visoki pa druga, in katera količina o tem odloča?
 ---
-Odloča prosta energija oblike $F = \varepsilon - k_BT\ln g$. Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\ln g$ povečuje s temperaturo. Obliki sta enako pogosti, ko sta prosti energiji enaki, torej pri $\varepsilon = k_BT\ln g$. Tako se talijo lasnice DNA in razvijajo proteini.
+Odloča prosta energija oblike $F = \varepsilon - k_BT\ln g$. Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\ln g$ povečuje s temperaturo. Obliki sta enako pogosti, ko sta prosti energiji enaki, torej pri $\varepsilon = k_BT\ln g$. To je tudi najpreprostejši model za taljenje lasnice DNA.
 :::
 
 ### Četrti kos: neodvisni deli se množijo
@@ -115,7 +115,7 @@ Obe krivulji se začneta pri nič: ko je $k_BT$ mnogo manjši od razmika, se sis
 
 ### Enoatomni plin
 
-Stanja atoma v škatli so tako gosta, da vsoto nadomesti integral po legah in gibalnih količinah, deljen s $h^3$ (eno stanje na prostornino $h^3$ faznega prostora):
+Atom naj ima eno samo osnovno stanje in premalo toplotne energije za vzbujena, tako kot argon v sobi. Stanja njegovega gibanja v škatli so tako gosta, da vsoto nadomesti integral po legah in gibalnih količinah, deljen s $h^3$ (eno stanje na prostornino $h^3$ faznega prostora):
 
 $$z = \frac{V}{h^3}\left(\int_{-\infty}^{\infty}\mathrm e^{-\beta p_x^2/(2m)}\,\mathrm dp_x\right)^3 = \frac{V}{\lambda^3}$$
 
@@ -142,9 +142,9 @@ $$z_{\mathrm{rot}} \approx \frac{T}{\sigma\theta}, \qquad \theta = \frac{hcB}{k_
 $B$ je rotacijska konstanta, $\sigma$ pa pove, koliko zasukov molekulo preslika vase: $2$ za $\mathrm{N_2}$, $1$ za $\mathrm{CO}$. Ker je $\ln z_{\mathrm{rot}} = \ln T + \text{konst.}$, vrtenje k $C_V$ prispeva $k_B$ na molekulo.
 
 :::premisli
-Zakaj so toplotne kapacitete dvoatomnih plinov pri sobni temperaturi blizu $\frac{5}{2}k_B$ na molekulo in ne $\frac{7}{2}k_B$, kolikor da klasični račun z nihanjem vred?
+Zakaj so toplotne kapacitete $C_V$ dušika, kisika in podobnih lahkih dvoatomnih plinov pri sobni temperaturi blizu $\frac{5}{2}k_B$ na molekulo in ne $\frac{7}{2}k_B$, kolikor da klasični račun z nihanjem vred?
 ---
-Rotacijski razmiki so navadno mnogo manjši od $k_BT$, zato vrtenje prispeva polni $k_B$ poleg $\frac{3}{2}k_B$ gibanja. Nihajni kvant lahkih dvoatomnih molekul je pri sobni temperaturi mnogo večji od $k_BT$. Skoraj vse molekule so v najnižjem nihajnem stanju in toplota ga skoraj ne spremeni. Pri težkih molekulah s šibko vezjo, na primer pri jodu, nihanje prispeva že pri sobni temperaturi.
+Rotacijski razmiki so navadno mnogo manjši od $k_BT$, zato vrtenje prispeva polni $k_B$ poleg $\frac{3}{2}k_B$ gibanja. Nihajni kvant lahkih dvoatomnih molekul je pri sobni temperaturi mnogo večji od $k_BT$. Skoraj vse molekule so v najnižjem nihajnem stanju in toplota ga skoraj ne spremeni. Pri težkih molekulah s šibko vezjo, na primer pri $\mathrm{I_2}$, kjer nihajni kvant ustreza približno $310\,\mathrm K$, nihanje prispeva že pri sobni temperaturi.
 :::
 
 ## Rešeni primeri
@@ -213,7 +213,7 @@ $z = 1 + K$, $\quad K = g\,\mathrm e^{-\varepsilon/(RT)}$, $\quad f = \dfrac{K}{
 4. Vrh je skoraj natanko pri $T_m$, kjer je $f(1 - f) = \frac{1}{4}$:
    $$C = \frac{120\,000^2}{4 \cdot 8{,}31446 \cdot 329{,}9^2} \approx 3{,}98 \cdot 10^3\,\mathrm{J/(mol\,K)}$$
 5. (d) Tangenta v $T_m$ gre od $f = 0$ do $1$ na širini $\dfrac{1}{f'} = \dfrac{4RT_m^2}{\varepsilon} = \dfrac{4 \cdot 8{,}31446 \cdot 329{,}9^2}{120\,000} \approx 30{,}2$ (v $\mathrm K$).
-6. Odgovor: $T_m \approx 330\,\mathrm K$ ($57\,^\circ\mathrm C$), pri $310\,\mathrm K$ je odprtih $5{,}7\,\%$, vrh je $4{,}0\,\mathrm{kJ/(mol\,K)}$, prehod je širok približno $30\,\mathrm K$. Prave spremembe faze ena kratka veriga nima; ostrejši je prehod z večjim $\varepsilon$.
+6. Odgovor: $T_m \approx 330\,\mathrm K$ ($57\,^\circ\mathrm C$), pri $310\,\mathrm K$ je odprtih $5{,}7\,\%$, vrh je $4{,}0\,\mathrm{kJ/(mol\,K)}$, prehod je širok približno $30\,\mathrm K$. Prave spremembe faze ena kratka veriga nima; pri istem $T_m$ je prehod ostrejši, če je $\varepsilon$ večji.
 
 ### Primer 4 – zdaj ti: entropija argona
 
@@ -251,7 +251,7 @@ $v/\lambda^3 \approx 1{,}0055 \cdot 10^7$, logaritem je $16{,}124$. Entropija je
 
 ## Povzetek
 
-- **Particijska funkcija** je vsota po vseh stanjih, približno število dosegljivih stanj:
+- **Particijska funkcija** je vsota po vseh stanjih; z ničlo energije v osnovnem stanju je to približno število dosegljivih stanj:
 
 $$Z = \sum_r \mathrm e^{-E_r/(k_BT)}$$
 
@@ -375,15 +375,15 @@ Logaritem vsebuje $-\frac{1}{2}\ln\beta$, zato vsak kvadratni člen prispeva $U 
 
 ## Drugače: Uporaba v stroki
 
-**Biofizika.** Kalorimeter meri $C(T)$ raztopine proteina ali DNA. Ploščina pod vrhom je energija prehoda, iz višine vrha pa po modelu dveh stanj dobimo $\varepsilon$ še enkrat. Če se vrednosti razlikujeta, model ne velja in obstajajo vmesne oblike.
+**Biofizika.** Kalorimeter lahko meri $C(T)$ raztopine DNA kot v Primeru 3. Ploščina pod vrhom, deljena z množino verig, je molska energija prehoda. Iz oblike vrha po modelu dveh stanj dobimo $\varepsilon$ še enkrat. Če se vrednosti razlikujeta bolj, kot dopušča napaka meritve, model dveh stanj za ta vzorec ni ustrezen.
 
-**Astrofizika.** Celotno število nevtralnih atomov elementa v zvezdni atmosferi določijo iz ene same črte: izmerijo zasedenost enega nivoja in jo pomnožijo z $\frac{Z}{g_i}\,\mathrm e^{E_i/(k_BT)}$. Za to potrebujejo tabelirane particijske funkcije.
+**Astrofizika.** Absorpcijska črta pove, koliko atomov je na njenem spodnjem nivoju. V toplotnem ravnovesju dobimo število vseh atomov iste ionizacijske stopnje, če to zasedenost pomnožimo z $\frac{z}{g_i}\,\mathrm e^{E_i/(k_BT)}$. Za to potrebujemo temperaturo in particijsko funkcijo atoma $z$.
 
-**Fizika nizkih temperatur.** Schottkyjev vrh v toplotni kapaciteti kristala razkrije majhne razcepe nivojev, tudi hiperfine, ki jih je s spektroskopijo težko videti.
+**Fizika nizkih temperatur.** Schottkyjev vrh v toplotni kapaciteti razkrije razmik $\varepsilon$ med nivojema. Pri dveh nedegeneriranih nivojih je vrh pri $T \approx 0{,}42\,\varepsilon/k_B$. Vrh pri $1\,\mathrm K$ torej pomeni razmik približno $0{,}2\,\mathrm{meV}$.
 
 ## Preveri se
 
-? Molekula ima štiri nedegenerirana stanja. Slika kaže njihove Boltzmannove faktorje. Kolikšna je verjetnost stanja B?
+? Molekula ima štiri nedegenerirana stanja. Slika kaže njihove Boltzmannove faktorje (izmišljeni podatki). Kolikšna je verjetnost stanja B?
 :::risba stolpci
 opis: Boltzmannovi faktorji štirih stanj: A 1,0; B 0,6; C 0,3 in D 0,1.
 os: Boltzmannov faktor
@@ -425,7 +425,7 @@ stolpec: D | 0,1
 ~ En nivo ima stalno energijo, zato je C povsod nič in vrha ni.
 > Ko so vsa stanja skoraj enako zasedena, segrevanje energije skoraj ne poveča več. To je Schottkyjeva anomalija.
 
-? Protitelo ima dve enaki, neodvisni vezavni mesti. Pri dani koncentraciji je utež zasedenega mesta $x = 2$, praznega $1$. Kolikšna je verjetnost, da sta zasedeni obe?
+? Protitelo ima dve enaki, neodvisni vezavni mesti. Pri dani koncentraciji je utež zasedenega mesta $x = 2$ (izmišljen podatek), praznega $1$. Kolikšna je verjetnost, da sta zasedeni obe?
 = 0,44 | 0,01
 ~ 0,67 | To je verjetnost, da je zasedeno eno izbrano mesto. Za obe jo kvadriraj.
 ~ 0,57 | V vsoti si stanje z enim zasedenim mestom štel enkrat. Mogoče je na dva načina.
