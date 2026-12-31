@@ -1,42 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a515457cd9`. Vsebina nazadnje spremenjena: 2026-12-31 02:05 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a515457cd9`. Vsebina nazadnje spremenjena: 2026-12-31 02:06 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 23.
+- **Objava:** na evklid.app teče `4dfde2e24e08`. **Odprtih PR:** 23.
 
 ## Združeno, a še ne objavljeno
 
-- Test izbire delov v atlasu: lažji nabor modelov, da ne poteče čas v CI (#1724)
-- Test AUDIT-388 ni več odvisen od hitrosti računalnika (#1722)
-- Znanstveni kalkulator: sistem ne zaokroži necele rešitve, zgodovina pokaže vneseno število, bralnik loči √(4·9) od √(4)·9 (AUDIT-384–386) (#1721)
-- AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto (#1718)
-- Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388) (#1720)
-- Zvezek: število v e-zapisu pred enoto (AUDIT-381) (#1719)
-- Videz »Globina«: mehke sence in 3D ikone (#1714)
-- Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) (#1716)
-- AUDIT-380, 375, 377, 379: vaje ob odjavi, teme v igrah, formule med pisanjem, skica Spin (#1715)
-- Laboratorij: fotografski prikaz za pet poskusov (galvanski člen, slina, energija, hitrost, elektroliza) (#1669)
-- Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo (#1677)
-- AUDIT-330 (ostanek): odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (#1713)
-- Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323) (#1712)
-- Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)
-- Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)
-- Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)
-- AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)
-- Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)
-- Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)
-- Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) (#1701)
-- Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366) (#1696)
-- Nezanesljivi testi in namestitev brskalnikov v CI; napis med čakanjem na počasni napravi (#1702)
-- Kalkulator: neznanka z indeksom, natipkana pretvorba enot, ostanek števila v odgovoru (AUDIT-338, 274, 327) (#1704)
-- Skener: periodična decimalna števila (AUDIT-326), območje v neenačbah (AUDIT-328), decimalni imenovalec in potenca pred ulomkom (AUDIT-337, 339), zaporedje …
-- Priprava na test, urnik in uvoz PowerPointa (AUDIT-357, 359, 360, 362, 363, 373) (#1697)
-- Fizika UL FMF: kvantna mehanika (4 lekcije) (#1700)
-- Pravila: manj kartic in vsak ukaz j za vse profile (j, 30. 12.) (#1698)
-- Kalkulator: izpis regresije z letnicami in tangenta brez odvoda (AUDIT-275 ostanek, AUDIT-323) (#1680)
+- Nezanesljivi preizkusi: skrbnikova prijava, geslo računa in povabilo počakajo na dogodek (#1723)
 
 ## Niti
 
