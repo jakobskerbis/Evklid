@@ -3,11 +3,11 @@ nit: Koordinator profila B
 stanje: DEJAVNA
 profil: B
 podrocje: fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B
-veja: claude/fizika-4-objava
-commit: "28c74b0ba23d"
+veja: claude/fakultetne-lekcije-4
+commit: b791a8ae1bf2
 pr: ["#1725"]
 zacetek: 2026-12-31
-posodobljeno: 2026-12-31T04:01Z
+posodobljeno: 2026-12-31T04:17Z
 ---
 # Koordinator profila B
 
@@ -17,11 +17,11 @@ Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 
 ## Zdaj
 
-#1725 čaka CI; STATTERMO (Boltzmannova porazdelitev, particijska funkcija): pravilnost preverjena, skici nastajata; 8 dokazov Lean na claude/fakultetne-lekcije-1 v pregledu zvestobe
+STATTERMO: pravilnost preverjena, skici nastajata; 8 dokazov Lean (claude/fakultetne-lekcije-1): pregled zvestobe opravljen, teče napad
 
 ## Naslednji korak
 
-združi #1725 ob zelenem CI (fizika brez kartice); STATTERMO: skici, pregled, študentsko branje, objava; dokazi Lean: napad, PR, kartica j; potem par 9 iz docs/fakultetne-lekcije-navodila.md
+STATTERMO: pregled, študentsko branje, objava brez kartice; dokazi Lean: PR in kartica j; par 9 (kvantni plini, kristalne strukture)
 
 ## Čaka j
 
@@ -29,6 +29,7 @@ združi #1725 ob zelenem CI (fizika brez kartice); STATTERMO: skici, pregled, š
 
 ## Opravljeno
 
+- 2026-12-31 04:17Z: #1725 združen 31. 12. (4 lekcije sodobne fizike; 14 od 88 tem fizike na main)
 - 2026-12-31 04:01Z: #1700 združen 30. 12. (4 lekcije kvantne mehanike)
 
 ## Ugotovitve
@@ -37,4 +38,4 @@ združi #1725 ob zelenem CI (fizika brez kartice); STATTERMO: skici, pregled, š
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.
