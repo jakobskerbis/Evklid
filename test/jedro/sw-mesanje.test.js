@@ -9,6 +9,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
+import { brskalnikBrezNadzora } from "../pomocniki/brskalnik-brez-nadzora.js";
 
 const require = createRequire(import.meta.url);
 let chromium = null;
@@ -53,6 +54,8 @@ async function withDeploy(fn) {
       // oznaka na začetku modula (za uvozi): app.js se lahko osveži (reloadOnceFor), preden pride do konca
       if (url.pathname === "/app.js") text = "window.__evklidNova = 1;\n" + text;
       if (url.pathname === "/graph/tools.js") text += "\n//NOVA\n";
+      // nov service worker na vprašanje pove, da je nov (stari ne odgovori): test ve, kateri je res aktiven
+      if (url.pathname === "/sw.js") text += '\nself.addEventListener("message", (e) => e.data?.type === "test-nov" && e.ports[0].postMessage(APP));\n';
       body = Buffer.from(text);
       out["cache-control"] = "no-store";
       // fetch() je že razpakiral telo
@@ -162,9 +165,11 @@ for (const q of ["/?pogled=chat", "/?koda=ABC123"]) {
 }
 
 // Pregled B2 P1-2: nov service worker ne sme obviseti v »waiting« – nov zavihek po objavi se odpre takoj.
+// Brez Playwrighta: njegov razhroščevalnik na service workerju je med menjavo sam povzročil zastoj osvežitve
+// (test/pomocniki/brskalnik-brez-nadzora.js).
 test("po objavi: nov zavihek in osvežitev se odpreta takoj (nov service worker ne obvisi)", opts, async () => {
   await withDeploy(async (base, state) => {
-    const ctx = await chromium.newContext({ serviceWorkers: "allow" });
+    const ctx = await brskalnikBrezNadzora(require("playwright").chromium.executablePath());
     try {
       const p = await installOld(ctx, base);
       state.mode = "nova";
@@ -177,8 +182,22 @@ test("po objavi: nov zavihek in osvežitev se odpreta takoj (nov service worker 
       await p.reload({ timeout: 10000 });
       await p.waitForFunction(() => window.__evklidNova === 1, null, { timeout: 10000 });
       assert.ok(Date.now() - t0 < 15000, `nov zavihek in osvežitev: ${Date.now() - t0} ms`);
-      // nov service worker je aktiven (ne čaka)
-      await p.waitForFunction(() => navigator.serviceWorker.getRegistration().then((r) => !r.waiting && !r.installing), null, { timeout: 10000, polling: 500 });
+      // Nov service worker je prevzel strani in nobeden ne čaka. Samo »nobeden ne čaka« velja tudi, preden brskalnik novega
+      // sploh začne nameščati, zato mora aktivni povedati novo različico.
+      // 60 s: na obremenjenem stroju Chromium starega včasih zamenja šele po svojih 30 s mirovanja (izmerjeno 31. 12. 2026:
+      // 3 s ali okoli 33 s, največ 36 s). Strani medtem delajo, stari bere z omrežja; to, da ne čakajo, je preverjeno zgoraj.
+      await p.waitForFunction(
+        async (NEW) => {
+          const r = await navigator.serviceWorker.getRegistration();
+          if (!r?.active || r.waiting || r.installing) return false;
+          const ch = new MessageChannel();
+          const v = new Promise((ok) => ((ch.port1.onmessage = (e) => ok(e.data)), setTimeout(ok, 700, "")));
+          r.active.postMessage({ type: "test-nov" }, [ch.port2]);
+          return (await v) === NEW;
+        },
+        NEW,
+        { timeout: 60000, polling: 300 },
+      );
     } finally {
       await ctx.close();
     }
