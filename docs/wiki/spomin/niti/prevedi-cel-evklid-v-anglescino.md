@@ -5,7 +5,7 @@ profil: A
 veja: claude/project-thread-kz8mvz
 commit: ee3209c7537d
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T16:31Z
+posodobljeno: 2026-12-31T16:56Z
 prebral: 2026-12-31T16:53Z
 ---
 # Prevedi cel Evklid v angleščino
@@ -16,11 +16,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-#1741 združen, a je bil lean-lekcije rdeč (ci-stanje ga je skril). PR #1743: 6 lekcij fizike v angleščini, 17 dokazov Lean usklajenih, ci-stanje popravljen; neodvisna pregleda opravljena, CI teče.
+#1741 in #1743 združena 31. 12.; vsi prevodi (manjka 0) in popravki izvirnikov so na main.
 
 ## Naslednji korak
 
-Združi #1743, ko so zeleni vsi poteki, tudi lean in lean-lekcije; nato končno poročilo j in zaključek
+1. 1. zjutraj preveri, da je nočna objava uspela (healthz/stanje) in da je main zelen; nato zaključi nit
 
 ## Navodila j v tej niti
 
