@@ -5149,6 +5149,14 @@
    "h": "9fb3d0e7e1a3",
    "o": "D"
   },
+  "UNI-ULFKKT-KVANT/perturbacijska-teorija#p0": {
+   "h": "8af05cdba868",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/perturbacijska-teorija#p1": {
+   "h": "a9520f0f100a",
+   "o": "D"
+  },
   "UNI-ULFKKT-KVANT/spin#p1": {
    "h": "28bd0eb1f61f",
    "o": "D"
@@ -5726,6 +5734,23 @@
   },
   "UNI-ULFMF-MODERNA1/posebna-teorija-relativnosti#p1": {
    "h": "36da06aea47a",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA1/spin-in-vecelektronski-atomi#p1": {
+   "h": "be49a584fc97",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA1/vodikov-atom-in-kvantna-stevila#p1": {
+   "h": "e66030a6981c",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov#p0": {
+   "h": "2978116b4da2",
+   "o": "I",
+   "r": "sklic na krivulji s slike v lekciji"
+  },
+  "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov#p1": {
+   "h": "fbdb1be23592",
    "o": "D"
   },
   "UNI-ULFMF-NMIKROEK/ponudba-in-povprasevanje#p1": {
