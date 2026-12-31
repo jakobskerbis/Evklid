@@ -11,5 +11,6 @@
 "⟨1⟩ kilograma, ⟨2⟩ kilojoulov dela":"⟨1⟩ kilograms, ⟨2⟩ kilojoules of work",
 "Kilogram je še v generatorju. Para dela še ni opravila.":"The kilogram is still in the generator. The steam has not done any work yet.",
 "Ves kilogram je zunaj. Paro pred seboj je odrinil za ⟨1⟩ m in ji oddal ⟨2⟩ kJ.":"The whole kilogram is outside. It has pushed the steam ahead of it ⟨1⟩ m and transferred ⟨2⟩ kJ to it.",
-"Para na izstopu odriva paro pred seboj. Delo raste z vsakim metrom poti.":"The steam at the outlet pushes the steam ahead of it. The work grows with every metre of the distance."
+"Para na izstopu odriva paro pred seboj. Delo raste z vsakim metrom poti.":"The steam at the outlet pushes the steam ahead of it. The work grows with every metre of the distance.",
+"toplota":"heat"
 }

@@ -24,5 +24,7 @@
 "⟨1⟩ Izberi odprt podproblem v drevesu.":"⟨1⟩ Choose an open subproblem in the tree.",
 "⟨1⟩ = ⟨2⟩ je že cel. Veji po ⟨3⟩.":"⟨1⟩ = ⟨2⟩ is already an integer. Branch on ⟨3⟩.",
 "cela točka z vrednostjo":"integer point with value",
-"Pas ⟨1⟩ < ⟨2⟩ < ⟨3⟩ nima celih točk, zato izpade. ⟨4⟩. Izberi naslednji odprti podproblem.":"The strip ⟨1⟩ < ⟨2⟩ < ⟨3⟩ contains no integer points, so it drops out. ⟨4⟩. Choose the next open subproblem."
+"Pas ⟨1⟩ < ⟨2⟩ < ⟨3⟩ nima celih točk, zato izpade. ⟨4⟩. Izberi naslednji odprti podproblem.":"The strip ⟨1⟩ < ⟨2⟩ < ⟨3⟩ contains no integer points, so it drops out. ⟨4⟩. Choose the next open subproblem.",
+"meja":"bound",
+"odprt":"open"
 }

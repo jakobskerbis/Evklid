@@ -33,5 +33,9 @@
 "odda":"gives up",
 "prejme":"receives",
 "vzame":"takes in",
-"⟨1⟩ volta":"⟨1⟩ volts"
+"⟨1⟩ volta":"⟨1⟩ volts",
+"1,23 V":"1.23 V",
+"1,48 V":"1.48 V",
+"pol":"electrode",
+"vir":"source"
 }

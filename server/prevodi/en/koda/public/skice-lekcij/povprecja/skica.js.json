@@ -10,5 +10,6 @@
 "En sam čas: gostota pada od 0 naprej, normalni krivulji ni podobna.":"A single time: the density falls from 0 onwards and looks nothing like the normal curve.",
 "Nastal je hrib, vendar je nesimetričen: vrh je levo od sredine, desni rep pa je dolg.":"A hill has formed, but it is asymmetric: the peak is to the left of the middle and the right tail is long.",
 "Podobno normalni krivulji, vrh pa je še nekoliko levo od sredine.":"Similar to the normal curve, but the peak is still slightly to the left of the middle.",
-"Krivulji se skoraj prekrivata, čeprav posamezni časi ostanejo eksponentni.":"The curves almost coincide, although the individual times remain exponential."
+"Krivulji se skoraj prekrivata, čeprav posamezni časi ostanejo eksponentni.":"The curves almost coincide, although the individual times remain exponential.",
+"<tspan class=\"i\">z</tspan> = 1,5":"<tspan class=\"i\">z</tspan> = 1.5"
 }

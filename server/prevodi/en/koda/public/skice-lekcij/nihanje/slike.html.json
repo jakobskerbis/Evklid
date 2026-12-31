@@ -106,7 +106,7 @@
 "Dolžini vrvi sta v istem merilu, zibanje je narisano le približno.":"The two rope lengths are to the same scale; the swinging is only drawn approximately.",
 "Narobe: vrhovi padajo po premici in so po desetih nihajih na ničli.":"Wrong: the peaks fall along a straight line and reach zero after ten oscillations.",
 "nihaji":"oscillations",
-"Narobe: odštevaš 10 % začetne":"Wrong: you subtract 10 % of the initial one",
+"Narobe: odštevaš 10 % začetne":"Wrong: minus 10 % of the first one",
 "konec?":"the end?",
 "Prav: vrhovi 1; 0,9; 0,81 in tako naprej, po desetih nihajih ostane 0,35 začetne amplitude.":"Right: the peaks are 1, 0.9, 0.81 and so on; after ten oscillations 0.35 of the initial amplitude is left.",
 "Prav: množiš z 0,9":"Right: you multiply by 0.9",

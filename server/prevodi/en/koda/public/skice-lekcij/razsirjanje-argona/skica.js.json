@@ -12,5 +12,6 @@
 "Premakni krog":"Move the circle",
 "Premakni kroge":"Move the circles",
 "<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"⟨1⟩. zunanji tlak v barih\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"External pressure ⟨1⟩ in bar\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>",
-"nazaj":"back"
+"nazaj":"back",
+"konec":"end"
 }

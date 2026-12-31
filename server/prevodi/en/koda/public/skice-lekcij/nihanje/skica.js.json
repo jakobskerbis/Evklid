@@ -57,5 +57,14 @@
 "Potiskaš.":"You are pushing.",
 "Vsak potisk pride, ko se bratec začne gibati stran: zamahi rastejo.":"Every push comes when your brother starts moving away: the swings grow.",
 "Potisk v smeri gibanja: dodal si energijo.":"A push in the direction of motion: you added energy.",
-"Potisk proti gibanju: bratca si zavrl.":"A push against the motion: you slowed your brother down."
+"Potisk proti gibanju: bratca si zavrl.":"A push against the motion: you slowed your brother down.",
+"0,25":"0.25",
+"0,5":"0.5",
+"0,75":"0.75",
+"0,25 s":"0.25 s",
+"naprava":"machine",
+"amplituda [mm]":"amplitude [mm]",
+"1,8 Hz":"1.8 Hz",
+"5,0 cm":"5.0 cm",
+"⟨1⟩⟨2⟩":"⟨1⟩⟨2⟩"
 }

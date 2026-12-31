@@ -16,5 +16,6 @@
 "se ne umiri":"does not settle",
 "⟨1⟩ na sekundo":"⟨1⟩ per second",
 "Pola ⟨1⟩. ⟨2⟩":"Poles ⟨1⟩. ⟨2⟩",
-"Odziv mize pri polih ⟨1⟩. ⟨2⟩":"Response of the table for poles ⟨1⟩. ⟨2⟩"
+"Odziv mize pri polih ⟨1⟩. ⟨2⟩":"Response of the table for poles ⟨1⟩. ⟨2⟩",
+"odmik [mm]":"displacement [mm]"
 }

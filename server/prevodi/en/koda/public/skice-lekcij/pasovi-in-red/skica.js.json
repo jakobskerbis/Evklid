@@ -18,5 +18,7 @@
 "Pol manjši korak kot pri n = ⟨1⟩: napaka trapezov je manjša ⟨2⟩, ":"Half the step of n = ⟨1⟩: the error of the trapezia is ⟨2⟩ smaller, ",
 "za parabole pa primerjave ni, ker ⟨1⟩ ni sodo število.":"but there is no comparison for the parabolas because ⟨1⟩ is not an even number.",
 "napaka parabol ⟨1⟩.":"the error of the parabolas ⟨1⟩.",
-" Vrednosti in napaki so v MW·min.</small>":" The values and errors are in MW·min.</small>"
+" Vrednosti in napaki so v MW·min.</small>":" The values and errors are in MW·min.</small>",
+"⟨1⟩-krat":"⟨1⟩ times",
+"napaka":"error"
 }

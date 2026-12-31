@@ -14,5 +14,6 @@
 "Nestabilna: krivulja seka realno os tudi pri ⟨1⟩, levo od −1. Nihanje raste.":"Unstable: the curve also crosses the real axis at ⟨1⟩, to the left of −1. The oscillation grows.",
 "⟨1⟩ na sekundo":"⟨1⟩ per second",
 "⟨1⟩ milisekund":"⟨1⟩ milliseconds",
-"Kot lopatice v prvih dveh sekundah po skoku. ⟨1⟩":"Blade angle in the first two seconds after the step. ⟨1⟩"
+"Kot lopatice v prvih dveh sekundah po skoku. ⟨1⟩":"Blade angle in the first two seconds after the step. ⟨1⟩",
+"faza":"phase"
 }
