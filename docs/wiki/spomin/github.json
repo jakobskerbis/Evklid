@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1736,
+   "title": "Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, 397, 399)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-a393"
+   }
+  },
+  {
    "number": 1735,
    "title": "Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400)",
    "draft": false,

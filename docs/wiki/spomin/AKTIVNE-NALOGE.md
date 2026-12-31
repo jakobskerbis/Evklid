@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `befdcd6ae4`. Vsebina nazadnje spremenjena: 2026-12-31 09:12 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `befdcd6ae4`. Vsebina nazadnje spremenjena: 2026-12-31 09:20 UTC.
+
+## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
+- **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
+- **Naslednji korak:** AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
+- **Veja:** `claude/project-thread-nlvj2s-a393` na `6a36efb3e026`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče), [#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče](https://github.com/jakobskerbis/Evklid/pull/1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče)
+- **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
 ## Izboljšaj 3D modele laboratorija in atlasa
 
@@ -39,14 +47,6 @@
 - **Naslednji korak:** 6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (skripte v kopiji mape; cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %); poglej tudi anketa-teden-splet, varnost in jedro/sw-mesanje
 - **Veja:** `claude/project-thread-vz5jiw` na `150a88506b37`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-31 01:42Z: jedro/sw-mesanje »nov zavihek in osvežitev« je 30. 12. enkrat potekel (page.reload 10 s), vzrok neznan; ob ponovitvi išči pravo obvisenje service workerja 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
-
-## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
-- **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
-- **Naslednji korak:** AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
-- **Veja:** `claude/project-thread-nlvj2s-a384` na `c3b63d6ddd07`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče), [#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče](https://github.com/jakobskerbis/Evklid/pull/1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče)
-- **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -120,6 +120,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1736](https://github.com/jakobskerbis/Evklid/pull/1736) Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, … · veja `claude/project-thread-nlvj2s-a393`
 - [#1735](https://github.com/jakobskerbis/Evklid/pull/1735) Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) · veja `claude/project-thread-onj59l-n539-deset`
 - [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) Zvezek: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394) · veja `claude/project-thread-oq9k7t-a394`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
