@@ -77,7 +77,7 @@ test("veriga jezikov: srbščina dobi hrvaška imena, francoščina angleška; s
   for (const l of LIVE_UI_LANGUAGES.filter((x) => x !== "en")) assert.deepEqual(localTopic(uni, l), uni, l);
   // Angleščina (ADR-000164): sklop fakultete ima angleško ime (imena-tem/en-faks.json), id in pot ostaneta.
   const en = localTopic(uni, "en");
-  assert.equal(en.unit, "Differentiation");
+  assert.equal(en.unit, "The derivative");
   assert.deepEqual([en.id, en.path, en.unitIndex], [uni.id, uni.path, uni.unitIndex]);
 });
 

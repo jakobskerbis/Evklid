@@ -327,6 +327,6 @@ m_\mathrm{N,1}, m_\mathrm{N,2} | masses of nitrogen in the two components of the
 m_\mathrm{N,needed} | mass of nitrogen needed by the microorganisms | m_\mathrm{N,needed} = \dfrac{m_\mathrm{C,biomass}}{8} | kg | microbial biomass has C/N = 8
 m_\mathrm{C,biomass} | mass of carbon built into microbial biomass | | kg
 m_\mathrm{N,released} | mass of nitrogen released from the decomposed matter | | kg
-m_\mathrm{N,iz\ tal} | mass of nitrogen that microbes take from the soil | m_\mathrm{N,from\ soil} = m_\mathrm{N,needed} - m_\mathrm{N,released} | kg
+m_\mathrm{N,from\ soil} | mass of nitrogen that microbes take from the soil | m_\mathrm{N,from\ soil} = m_\mathrm{N,needed} - m_\mathrm{N,released} | kg
 x | mass of grass | | kg
 :::

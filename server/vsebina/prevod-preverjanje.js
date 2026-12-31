@@ -20,7 +20,7 @@ const besedilnih = /\\(?:text|mathrm|operatorname|textbf|textit|mbox|mathit|math
 const jedro = (f, en) =>
   f
     .replace(/^\$\$?|\$\$?$/g, "")
-    .replace(/[.,\s]+$/, "")
+    .replace(/[.,;\s]+$/, "")
     .replace(/\\operatorname\{(?:sl|tr)\}/g, "¤") // sled matrike
     .replace(/\\mathrm\{AE\}/g, "\\mathrm{AU}") // astronomska enota
     .replace(/([_^])\{\s*\p{Ll}{3,}\s*\}/gu, "$1¤")

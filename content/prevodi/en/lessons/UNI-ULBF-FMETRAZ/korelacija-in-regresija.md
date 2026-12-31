@@ -157,7 +157,7 @@ The two Greek letters are the unknown population coefficients, and $b_0$ and $b_
 - the mean of $y$ changes **linearly** with $x$;
 - the deviations $\varepsilon_i$ are **independent** of each other;
 - their expected value is $0$, and the standard deviation $\sigma$ is **the same** at all $x$;
-- the deviations are **normal** (for inferences about the gradient this matters mainly at small $n$, for predicting a single unit at any $n$).
+- the deviations are **normal** (for inferences about the gradient this matters mainly at small $n$, for predicting a single unit whatever the sample size).
 
 We estimate $\sigma$ by the **standard deviation of the residuals**. We divide by $n - 2$ because we have estimated two coefficients from the data:
 

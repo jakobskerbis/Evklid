@@ -8,7 +8,7 @@ const par = (s) => new Map(s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => 
 // Cela skupina \text{…}, \mathrm{…} (tudi v indeksu).
 const FRAZE = par(`vsaj dva isti dan = at least two on the same day; vsaj en = at least one; vsaj = at least; suhi zrak = dry air; red vezi = bond order;
   samo za = only for; delo v kWh = energy in kWh; cena 1 kosa = price of 1 piece; vseh sil = all forces; mio. let = million years; os = axis;
-  let = years; led = ice; ne = not; ali = or; deli = divides; sod = even; lih = odd; sodo = even; liho = odd; soda = even; liha = odd; ITM = BMI; z DDV = incl. VAT; ZF = SPF; KM = hp; kot = angle; a.e. = au`);
+  let = years; led = ice; ne = not; ali = or; deli = divides; sod = even; lih = odd; sodo = even; liho = odd; soda = even; liha = odd; ITM = BMI; z DDV = incl. VAT; ZF = SPF; N,iz\\ tal = N,from\\ soil; KM = hp; kot = angle; a.e. = au`);
 // Beseda kjer koli v skupini.
 const BESEDE = par(`voda=water; vode=water; vodo=water; dan=day; dni=days; leto=year; leta=years; teden=week; zrak=air; zraka=air; plin=gas; ledu=ice; les=wood; telo=body;
   soli=salt; baza=base; baze=base; masa=mass; cena=price; vlak=train; roka=arm; sova=owl; konj=horse; osel=donkey; mula=mule; kisa=vinegar; sode=baking soda;
@@ -24,7 +24,7 @@ const INDEKSI = par(`ne=no; tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp
   cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc; vezi=bond; sol=salt; ob=ob`);
 // Isti indeks ob drugi oznaki pomeni drugo: F_vz je vzgon, A_vz vzorec; \\rho_tek tekočina, t_tek tek; V_izp izpodrinjena prostornina, H_izp izparilna;
 // m_soda je masa sode (snov), sicer je »soda« sodo število.
-const PO_OZNAKI = par(`F vz=b; \\rho tek=liq; V izp=disp; n izp=purge; y izp=purge; I kor=corr; E kor=corr; m sode=soda; m soda=soda; \\beta tek=liq; V izt=out; F vzg=b; V nad=above; V pot=sub; h pot=sub; P ok=eye; P ob=obj;
+const PO_OZNAKI = par(`F vz=b; j č=b; \\rho tek=liq; V izp=disp; n izp=purge; y izp=purge; I kor=corr; E kor=corr; m sode=soda; m soda=soda; \\beta tek=liq; V izt=out; F vzg=b; V nad=above; V pot=sub; h pot=sub; P ok=eye; P ob=obj;
   d greben-greben=crest-crest; d greben-dolina=crest-trough`);
 const OPERATORJI = [[/\\text\{sin\}/g, "\\text{son}"], [/\\operatorname\{sl\}|\\mathrm\{sl\}(?=\s*[A-Z(])/g, "\\operatorname{tr}"], [/\\operatorname\{sh\}/g, "\\sinh"], [/\\operatorname\{ch\}/g, "\\cosh"], [/\\operatorname\{arsh\}/g, "\\operatorname{arsinh}"], [/\\operatorname\{arch\}/g, "\\operatorname{arcosh}"]];
 
