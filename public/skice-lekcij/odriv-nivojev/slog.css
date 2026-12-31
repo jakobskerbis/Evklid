@@ -1,0 +1,49 @@
+/* Dva povezana nivoja: modra = natančno, oranžna črtkano = približek drugega reda, siva črtkano = napoved. */
+:host{--s-mreza:light-dark(rgba(20,24,33,.12),rgba(232,236,243,.15))}
+.il{display:block;width:100%;height:auto;margin:0 auto;font-family:inherit;direction:ltr}
+.il text{font-size:13px;fill:var(--text);stroke:none}
+.il .k{font-weight:700}.il .mu{fill:var(--muted)}.il .sr{text-anchor:middle}.il .de{text-anchor:end}
+.il .ob{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
+.skica{margin:24px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.skica .glava{padding:14px 16px 8px}.skica .glava b.ime{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}
+.skica .glava p{margin:0;font-size:16px;line-height:1.45}
+.skica .oder{user-select:none;-webkit-user-select:none}
+.skica .oder svg{max-width:none}.skica .oder text{pointer-events:none}
+.skica .graf{padding:10px 16px 2px;margin:0;font-size:15px;line-height:1.4}
+.skica .upr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px 4px}
+.skica .upr label{flex:1 1 200px;font-size:16px;line-height:1.4}.skica .upr label b{font-variant-numeric:tabular-nums}
+.skica .upr button{min-height:44px;min-width:52px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.25;color:var(--accent);background:var(--accent-soft);border:1.5px solid transparent;border-radius:10px;cursor:pointer}
+.skica .upr button.glavni{color:var(--accent-text);background:var(--accent)}
+.skica .upr button:disabled{opacity:.55;cursor:default}
+.skica .upr button[aria-pressed=true]{border-color:var(--warm);box-shadow:inset 0 0 0 1px var(--warm)}
+.skica .hitro{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;flex:1 1 280px}.skica .hitro>span{flex:1 0 100%}
+.skica .stanje{margin:0;padding:8px 16px 0;font-size:16px;line-height:1.4;font-weight:600;min-height:54px}
+@container (max-width: 600px){.skica .stanje{min-height:76px}}
+.skica .meri{margin-top:12px;display:grid;gap:1px;background:var(--border);border-block:1px solid var(--border)}
+.skica .meri div{background:var(--surface);padding:8px 14px}
+.skica .meri span{display:block;font-size:14px;line-height:1.3;color:var(--muted)}.skica .meri b{font-size:19px;line-height:1.3;font-variant-numeric:tabular-nums}
+.skica .opazi{margin:0;padding:12px 16px 14px;font-size:16px;line-height:1.45}.skica .opazi small{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.zivo{display:none!important}
+/* Pred napovedjo je odgovor (.odg) skrit, po njej pa vse, kar sodi le k napovedi (.pred). Tisk nima ne .zivo ne .navod in pokaže odgovor. */
+[data-napoved]>.zivo~* .odg,[data-napoved]>.zivo~.odg,.skica:not([data-napoved]) .pred{display:none!important}
+.zivo~.opazi [data-o]:not(.vidno),.zivo~.opazi:not(.vidno){display:none}
+.skica .oder{display:grid;grid-template-columns:1fr}
+@container (min-width: 600px){.skica .oder{grid-template-columns:1fr 1fr}.skica .oder>.upr{grid-column:1/-1;grid-row:2}.skica .oder>.stanje{grid-column:1/-1;grid-row:3}}
+.skica .meri{grid-template-columns:repeat(3,1fr)}
+@container (max-width: 560px){.skica .meri{grid-template-columns:1fr 1fr}}
+.skica .opazi [data-o]{display:block;margin-top:4px}
+.il .nat{fill:none;stroke:var(--accent);stroke-width:3}.il .dva{fill:none;stroke:var(--warm);stroke-width:3;stroke-dasharray:7 4}
+.il .ena{fill:none;stroke:var(--text);stroke-width:1.8;stroke-dasharray:2 4}
+.il .nem{fill:none;stroke:var(--text);stroke-width:3}.il .nap{fill:none;stroke:var(--muted);stroke-width:2.6;stroke-dasharray:4 3}
+.il .vez{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 3}
+.il .pika{fill:var(--accent);stroke:var(--surface);stroke-width:2}.il .pikad{fill:var(--warm);stroke:var(--surface);stroke-width:2}
+.il .krog{fill:var(--surface);stroke:var(--muted);stroke-width:2.6}
+.rocaj{cursor:ns-resize;touch-action:none;outline:none}.rocaj .plosca{fill:transparent}.rocaj .rob{fill:none;stroke:none}
+.rocaj:focus-visible .rob{stroke:var(--accent);stroke-width:3}
+.rocaj .prijemka{fill:var(--warm);stroke:var(--surface);stroke-width:2}.rocaj .znak{fill:none;stroke:var(--surface);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skica .leg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--muted);padding:0 16px}
+.leg span{white-space:nowrap}.leg i{display:inline-block;width:24px;border-top:3px solid var(--accent);vertical-align:middle;margin-right:6px}
+.leg .l2 i{border-top:3px dashed var(--warm)}.leg .l1 i{border-top:2px dotted var(--text)}
+/* Okvir fokusa ne sme prekriti napisa nad drsnikom. */
+.skica .upr input:focus-visible{outline-offset:-6px}
