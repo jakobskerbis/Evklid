@@ -77,8 +77,8 @@ const KOVINE = {
         `${kol2} ${el(simbol).rod} damo v vodo. ${kol2 === "Zrno" ? "Začne" : "Kovina začne"} reagirati in izhaja vodik. Katera spojina še nastane?`,
         hidr,
         [
-          [hidr.replace("hidroksid", "klorid"), "Klora v reaktantih ni."],
-          [hidr.replace("hidroksid", "hidrid"), "Vodik se pri tej reakciji sprosti kot plin, kovina pa se poveže s skupino OH."],
+          [`${ime}ev klorid`, "Klora v reaktantih ni."],
+          [`${ime}ev hidrid`, "Vodik se pri tej reakciji sprosti kot plin, kovina pa se poveže s skupino OH."],
           [drug[2], `Reagira ${ime}, ne ${drug[0]}.`],
         ],
         "Kovine 1. skupine in kalcij z vodo dajo bazično raztopino hidroksida in vodik.",

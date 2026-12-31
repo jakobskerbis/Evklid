@@ -15,6 +15,7 @@ import { BIRTH_MISSING_PAY } from "../accounts/age.js";
 import { insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, livePayBlocked, LIVE_BLOCKED } from "../accounts/potrdilo.js";
 import { appMark } from "../mobile/trgovina.js";
 import { kotOpravilo } from "../proces/opravila.js";
+import { jezikTeka } from "../prevodi/sporocila.js";
 
 export const PODARI_DAYS = 90; // 3 mesece
 export const PODARI_MONTHS = 3;
@@ -150,7 +151,7 @@ export function mountPodari(app, ctx) {
         line_items: [{ price_data: { currency: "eur", unit_amount: amount, tax_behavior: "inclusive", product_data: { name: "Podari Evklid – 1 mesec za otroka, ki ga izbere šola" } }, quantity: 1 }],
         success_url: `${base}/?billing=podari${appMark(req)}&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${base}/?billing=cancel`,
-        locale: "sl",
+        locale: jezikTeka(),
         metadata: meta,
         payment_intent_data: { metadata: meta },
       });

@@ -20,6 +20,7 @@ import { TOPIC_CONCEPTS } from "../../public/games/learn-link.js";
 import { getTopic, pathKeyFor } from "../vsebina/curriculum.js";
 import { rankLessons, terms } from "./lekcija-za-vprasanje.js";
 import { formulaSheet } from "../vsebina/textbook.js";
+import { contentLanguage } from "../../public/i18n/languages.js";
 import { stopnja } from "../../public/stopnja.js";
 import { SKUPINE, najdiSkupino, delPoImenu } from "../../public/3d/skupine.js";
 import { temaZVajo, vajaVklopljena } from "./vaja-po-razlagi.js";
@@ -358,7 +359,7 @@ function findFormula(q, settings) {
   const books = [...new Set([`${subj}-${level}`, `${subj}-OS`, `${subj}-SS`])];
   let best = null;
   for (const book of books) {
-    const raw = formulaSheet(book);
+    const raw = formulaSheet(book, contentLanguage(settings?.language || "sl"));
     if (!raw) continue;
     let section = "";
     for (const line of raw.split("\n")) {

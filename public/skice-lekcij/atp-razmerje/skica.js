@@ -1,5 +1,7 @@
 // Interaktivna skica lekcije o bioenergetiki: kalcijeva črpalka sarkoplazemskega retikuluma. Učenec spreminja
 // koncentracije ATP, ADP in Pi; ΔG = ΔG°′ + RT ln Q pove, ali energija še zadošča za prenos dveh ionov Ca²⁺.
+import { kotNaZaslonu } from "../../sim/kot-na-zaslonu.js";
+
 const RT = 0.008314 * 310; // kJ/mol
 const G0 = -30.5;
 const POTREBA = 2 * RT * Math.log(1e4); // 2 Ca²⁺ iz 0,1 µmol/L v 1 mmol/L
@@ -97,7 +99,7 @@ SKICE.crpalka = (root) => {
     svg.innerHTML = prizor(dela) + lestvica(q, g, dela);
     v.forEach((k, i) => {
       el.querySelector(`[data-o="${i}"]`).textContent = konc(C[k]);
-      drs[i].setAttribute("aria-valuetext", konc(C[k]).replace("mmol/L", "milimola na liter").replace("mol/L", "mol na liter"));
+      drs[i].setAttribute("aria-valuetext", konc(C[k]).replace("mmol/L", kotNaZaslonu("milimola na liter")).replace("mol/L", kotNaZaslonu("mol na liter")));
     });
     m("q", potenca(q));
     m("g", st(g, 1));

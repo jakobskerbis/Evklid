@@ -113,7 +113,7 @@ test("AUDIT-263: menjava jezika med izdajo in oddajo ne vpliva na sodbo", () => 
   const pack = p.offlinePack(id, "NAR-OS-6");
   const s = store.getStudent(id);
   store.updateStudent(id, { settings: { ...s.settings, language: "en" } });
-  assert.equal(p.taskLang(id), "en");
+  assert.equal(p.taskLang(id), "en-GB"); // prevedena naloga slovenske poti (server/practice/naloga-en.js)
   const r = Object.entries(pack.tasks).flatMap(([topic_id, ts]) => ts.filter((x) => x.answer.type === "choice").map((x) => ({ topic_id, level: x.level, seed: x.seed, answer: String(x.answer.index) })));
   const out = p.offlineSync(id, r);
   assert.deepEqual([out.synced, out.correct, out.skipped], [r.length, r.length, undefined]);

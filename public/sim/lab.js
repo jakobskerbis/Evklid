@@ -6,7 +6,7 @@ import { icon } from "../icons.js";
 
 // Prevodi: public/i18n.js naložimo šele v brskalniku (preizkusi v Node uvozijo ta modul brez njega); do tedaj slovensko.
 let t = (k, v = {}) => String(SL[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
-if (typeof document !== "undefined") import("../i18n.js").then((m) => (t = m.t)).catch(() => {});
+const prevodi = typeof document === "undefined" ? null : import("../i18n.js").then((m) => (t = m.t)).catch(() => {});
 
 // Ura, ki teče v realnem času in se ustavi, ko simulacije ni več na strani.
 // Ne uporablja requestAnimationFrame, ker meritve tečejo tudi pri »manj gibanja« (ni animacije, le odčitki).
@@ -88,6 +88,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
   // Legenda je hkrati vklop in izklop: vsaka vrsta meritev, njena premica in mreža (public/sim/prikaz.js za ostale grafe).
   const legend = h("figcaption", { class: "lab-legend", role: "group" });
   wrap.append(legend);
+  prevodi?.then(() => legend.setAttribute("aria-label", t("sim.layers"))); // prvi izris je lahko pred prevodi
   if (formula) wrap.append(h("p", { class: "lab-graph-formula", html: `Formula: ${formula}` }));
   let A = null, last = [], legSig = "";
   const off = new Set();
@@ -358,7 +359,7 @@ export const faktorDeset = (x, prava) => {
 export function napoved(o) {
   const stevilo = !o.moznosti;
   const moznosti = () => (typeof o.moznosti === "function" ? o.moznosti() : o.moznosti) || [];
-  const enota = (o.enota || "").replace(/^-/, ""); // »-krat«: brez presledka za številom (2-krat), v oznaki polja »krat«
+  const enota = o.enota === "-krat" ? "krat" : o.enota || ""; // »-krat«: brez presledka za številom (2-krat), v oznaki polja »krat«
   const vprasanje = () => (typeof o.vprasanje === "function" ? o.vprasanje() : o.vprasanje);
   let v = null, txt = "", zaprto = false, kljuc = null;
   const tekst = h("p", { class: "lab-q-text", html: vprasanje() });

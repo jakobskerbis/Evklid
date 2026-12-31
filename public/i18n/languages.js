@@ -370,6 +370,10 @@ export function uiDicts(code) {
   return chain.slice(0, chain.findIndex((c) => LIVE_UI_LANGUAGES.includes(c)) + 1).filter((c) => c !== "sl");
 }
 
+/** Jezik lekcij, gradiv in listov s formulami: angleški (content/prevodi/en), kjer je vmesnik angleški (tudi zamrznjeni
+ *  jeziki, ki padejo na angleščino); sl, de, hr, it in hu ostanejo pri slovenskem besedilu. */
+export const contentLanguage = (code) => (uiChain(code).find((c) => LIVE_UI_LANGUAGES.includes(c)) === "en" ? "en" : "sl");
+
 // Prvi jezik iz verige, ki ima prevod vmesnika.
 export function uiLanguage(code) {
   return uiChain(code).find((c) => UI_LANGUAGES.includes(c) || c === "sr-Latn");

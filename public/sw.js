@@ -63,9 +63,10 @@ const POLJA_OBRAZCA = /^(?:(?:current_|new_|profile_)?password|other_pw_.*|birth
 // Enako kot server/app.js POLJA_ZETONA (tam: Cache-Control: no-store za take strani).
 const POLJA_ZETONA = /^(?:reset|verify|gost|token|koda|geslo|t|session_id)$/;
 const zZetonom = (u) => [...new URL(u.url || u, self.location.origin).searchParams.keys()].some((k) => POLJA_ZETONA.test(k));
-async function storePublicLesson(id) {
+// lang: lekcija v angleščini (»&lang=en«, public/i18n-osnova.js jezikVsebine) ima svojo kopijo.
+async function storePublicLesson(id, lang) {
   const cache = await caches.open(API);
-  const url = `${self.location.origin}/api/lesson?id=${encodeURIComponent(id)}`;
+  const url = `${self.location.origin}/api/lesson?id=${encodeURIComponent(id)}${lang === "en" ? "&lang=en" : ""}`;
   if (await cache.match(url)) return;
   const res = await fetch(url, { credentials: "same-origin" });
   if (res.ok && !privateRes(res)) await cache.put(url, res);
@@ -443,7 +444,7 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith("/ucbenik-pdf/")) return;
   if (url.pathname.startsWith("/api/")) {
     if (STUDENT_LESSON.test(url.pathname) && url.searchParams.get("id")) {
-      e.waitUntil(storePublicLesson(url.searchParams.get("id")).catch(() => null));
+      e.waitUntil(storePublicLesson(url.searchParams.get("id"), url.searchParams.get("lang")).catch(() => null));
       return;
     }
     if (NO_CACHE.test(url.pathname) || !PUBLIC_API.test(url.pathname)) return;

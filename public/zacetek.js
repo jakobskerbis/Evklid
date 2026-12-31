@@ -578,11 +578,17 @@
     seme = {};
     rod++;
   }
+  function glave() {
+    var g = { "Content-Type": "application/json" };
+    var L = jezik();
+    if (L && L !== "sl") g["X-Evklid-Jezik"] = L; // kot public/i18n-osnova.js glavaJezika
+    return g;
+  }
   function vnaprejZacni(url) {
     var s0 = izSemena(url);
     if (s0) return s0;
     try {
-      pred[url] = fetch(url, { headers: { "Content-Type": "application/json" } })
+      pred[url] = fetch(url, { headers: glave() })
         .then(function (r) {
           if (r.ok) return r.json();
           try {
@@ -657,7 +663,7 @@
     ovij();
     var r0 = rod;
     try {
-      paket = fetch("/api/zacetni-podatki", { headers: { "Content-Type": "application/json" } })
+      paket = fetch("/api/zacetni-podatki", { headers: glave() })
         .then(function (r) {
           if (r.ok && r.status === 200) return r.json();
           try {

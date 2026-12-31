@@ -4,10 +4,12 @@ import crypto from "node:crypto";
 import { getPath, getTopic, localTopic, localUnitTitle, baseTopicIds, pathKeyFor } from "../vsebina/curriculum.js";
 import { conceptsOfTopics } from "../../public/games/learn-link.js";
 import { sameSubject } from "../vsebina/subjects.js";
-import { uiLanguage } from "../../public/i18n/languages.js";
+import { uiLanguage, contentLanguage } from "../../public/i18n/languages.js";
 import { generateTask, hasGenerator, generatorIds, publicTask, hintSteps } from "../practice/index.js";
+import { zaPreverjanje } from "../practice/naloga-en.js";
 import { odtisIzdaje, spremenjenGenerator } from "../practice/odtis.js";
 import { checkAnswer } from "../practice/check.js";
+import { preveriOdgovor } from "../../public/enote-izbira.js";
 import * as MATH from "../../public/graph/math.js";
 import { CONTEST, TRAINING_TASKS, isCompetitionPath, topicsForYear } from "../izpiti/competition.js";
 import { isExamPath, mockPlan, scaledScore, examGrade, ravenKeeps, ravenProfila } from "../izpiti/exams.js";
@@ -177,7 +179,10 @@ export class Progress {
   // Jezik nalog pri dvojezičnih generatorjih (indijski izpiti): hindijsko za hindijščino in
   // jezike, ki v vmesniku padejo nazaj nanjo (bhodžpuri, maratščina …), sicer angleško.
   taskLang(studentId) {
-    return taskLanguage(this.store.getStudent?.(studentId)?.settings?.language);
+    // "en-GB": naloge slovenskih generatorjev v angleščini (server/practice/naloga-en.js).
+    const jezik = this.store.getStudent?.(studentId)?.settings?.language;
+    const naloge = taskLanguage(jezik);
+    return naloge === "en" && contentLanguage(jezik) === "en" ? "en-GB" : naloge;
   }
   // Leto šolanja (OŠ 1–9, SŠ 10–13, faks 14) za izbiro nalog po razredu (practice/index.js fitsYear).
   taskYear(studentId) {
@@ -1051,7 +1056,7 @@ export class Progress {
         const level = Math.max(1, Math.min(3, t.level + (i % 3 === 2 ? 1 : 0)));
         const task = generateTask(t.id, level, undefined, this.taskLang(studentId), this.taskYear(studentId));
         issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId), task.generator, odtisIzdaje(t.id, level, task.seed, this.taskYear(studentId), task.generator));
-        return { level, seed: task.seed, task: publicTask(task), answer: task.answer, solution: task.solution, hint: task.hint };
+        return { level, seed: task.seed, task: publicTask(task), answer: task.answer, solution: task.solution, hint: task.hint, ...(task.izvirnik ? { izvirnik: task.izvirnik } : {}) };
       });
     }
     return { path: pathKey, created: new Date().toISOString(), view, topics: info, tasks };
@@ -1157,7 +1162,7 @@ export class Progress {
     const task = row.payload;
     // Pravilno pretvorjen rezultat (druga predpona) velja povsod, kjer besedilo ne zahteva enote (j, 17. 11. 2026).
     // math: cel zapis (»5√7«, »y = −9x + 6«) in izraz namesto števila; find: »b = 7« pri iskani količini b.
-    const res = checkAnswer(task.answer, input, { convert: true, text: task.text, find: task.data?.find, math: MATH });
+    const res = preveriOdgovor(checkAnswer, task.answer, input, { convert: true, ...zaPreverjanje(task), math: MATH });
     // code/params: prevod sporočila v jeziku vmesnika (message ostane slovenski).
     const out = { kind: res.kind, message: res.message || null, ...(res.code ? { code: res.code, params: res.params || {} } : {}) };
 
