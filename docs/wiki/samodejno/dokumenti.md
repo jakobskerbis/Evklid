@@ -1,8 +1,8 @@
 # Vsi dokumenti v docs/
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 0b415ffd09). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 83cb039c0a). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Vseh dokumentov: **90**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
+Vseh dokumentov: **91**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
 
 ## docs/
 
@@ -50,6 +50,7 @@ Vseh dokumentov: **90**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [preizkus](../../preizkus.md) | **Seznam za preizkušanje (za učitelja)** – Vsako nalogo vpiši v nov pogovor. Ob vsaki preveri: ali je fizika/matematika/kemija pravilna, ali je raven primerna, ali se drži načina, in ali se META … |
 | [preverjanje-s-kodo](../../preverjanje-s-kodo.md) | **Preverjanje s kodo (SymPy)** – j, 2026-11-11: »naredi najbolj napredno kodo za preverjanje enačb itd., da lahko odgovore inštruktorja vedno potrdimo s kodo«, »in tudi na ostalih mestih, … |
 | [preverjanje](../../preverjanje.md) | **Matematično preverjanje: skupni statusi in zapis trditve** – j, 25. 11. 2026 (»Celovit sistem matematičnega preverjanja«): vsaka matematična trditev v Evklidu naj ima status preverjanja, ki ne obljublja več, kot dokazi … |
+| [prevodi](../../prevodi.md) | **Prevod Evklida v angleščino** – Naročilo j, 30. 12. 2026 (docs/wiki/odlocitve/ADR-000164.md): vse, kar vidi učenec, naj bo tudi v angleščini. Nit »Prevedi cel Evklid v angleščino«. … |
 | [prijave-samodejno](../../prijave-samodejno.md) | **Samodejni pregled prijav napak** – j, 4. 11. 2026: »Naj evklid/ti prijave avtomatsko pregleda in pripravi popravke ter mi jih da v pregled.« j je izbral: vsak dan zjutraj (5.43 po ljubljanskem … |
 | [priprava](../../priprava.md) | **Priprava na test iz zapiskov** – Načrt (j, 24. 11. 2026, projektna zahteva »Evklid – priprava na test iz lastnih zapiskov«). Celoten načrt s primerjavo z Astro, stroški in UI je v dokumentu … |
 | [sibke-tocke](../../sibke-tocke.md) | **Šibke točke (weak points) from every task surface** – j 2026-11-04: »Naj za šibke točke Evklid zbira info od povsod, kjer uporabnik rešuje naloge.« English on purpose (agents read it). |

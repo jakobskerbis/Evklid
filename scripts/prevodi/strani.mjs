@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { prevediStran } from "../../server/jedro/strani-en.js";
-import { aboutPage, whyPage } from "../../server/jedro/vidnost.js";
+import { aboutPage, reportStatsHtml, whyPage } from "../../server/jedro/vidnost.js";
 import { solePage } from "../../server/accounts/sole.js";
 import { publishedHtml } from "../../server/accounts/pogoji-stran.js";
 import { storeHtml } from "../../server/mobile/trgovina.js";
@@ -14,6 +14,9 @@ import { storeHtml } from "../../server/mobile/trgovina.js";
 const koren = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLOVAR = path.join(koren, "server/prevodi/en/strani.json");
 const beri = (f) => fs.readFileSync(path.join(koren, "public", f), "utf8");
+
+// Števec prijav napak (reportStatsHtml): vse slovnične oblike števila prijav in rešenih.
+const STEVCI = [{ total: 0, fixed: 0 }, ...[1, 2, 3, 5].flatMap((total) => [0, 1, 2, 3, 5].map((fixed) => ({ total, fixed })))];
 
 /** Vse različice slovenskih strani, ki jih lahko pošlje strežnik. */
 export function razlicice() {
@@ -30,6 +33,7 @@ export function razlicice() {
 export function kljuci() {
   const vsi = new Map();
   for (const [pot, strani] of Object.entries(razlicice())) for (const html of strani) prevediStran(html, (k) => void (vsi.has(k) || vsi.set(k, pot)));
+  for (const st of STEVCI) prevediStran(reportStatsHtml(st), (k) => void (vsi.has(k) || vsi.set(k, "/zakaj-evklid")));
   return vsi;
 }
 

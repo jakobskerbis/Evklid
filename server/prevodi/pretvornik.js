@@ -341,8 +341,13 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
     }
     return l;
   }
+  // Strežnik: besede, ki še nimajo prevoda, da angleška naloga z vstavljeno slovensko besedo ostane slovenska (server/practice/naloga-en.js).
+  const manjka = new Set();
+  if (streznik)
+    for (const x of [...a.nizi, ...a.predloge])
+      if (!ima(x.kljuc)) for (const b of x.kljuc.replace(/\$[^$]*\$/g, " ").replace(/[\w.]*[\\/_-][\w./-]*/g, " ").match(/(?<!\p{L})\p{Ll}{2,}(?!\p{L})/gu) || []) manjka.add(b);
   const telo = obseg(0, src.length);
-  const uvozna = `import { prevajalec as ${PREDPONE} } from ${JSON.stringify(pomoc)}; const ${IME} = ${PREDPONE}(${JSON.stringify(besede)}); `;
+  const uvozna = `import { prevajalec as ${PREDPONE} } from ${JSON.stringify(pomoc)}; const ${IME} = ${PREDPONE}(${JSON.stringify(besede)}${manjka.size ? `, ${JSON.stringify([...manjka].join(" "))}` : ""}); `;
   // V isti vrstici kot prva vrstica izvirnika: številke vrstic v napakah ostanejo.
   return telo.startsWith("#!") ? telo.replace("\n", `\n${uvozna}`) : uvozna + telo;
 }
