@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-9/fizika-v-sodobnih-napravah.md
-sha256: 7f0f54f690bb8a868cb4ee6c63e836509a8ba32bf351e81655a86137830cabeb
+sha256: 32434c5caaca3029993d31b27f6d0680bbcb21015fb0889aeb3fe8e77b7beda3
 Model: količine so realna števila v osnovnih enotah SI (m, s, V, A, W, J; vse enote 1), pretvorbe so faktorji: `km` = 1000 m, `kW` = 1000 W,
 `MW` = 10⁶ W, `h` = 3600 s, `kWh` = kW·h. Hitrost svetlobe je `c` = 300 000 km/s, hitrost zvoka 340 m/s (vrednosti lekcije). Signal je enakomerno
 gibanje: odvod poti po času je stalna hitrost. Zaporedno vezane celice: napetosti se seštejejo. `Vir U I P`: v času t > 0 je elektrina e = I·t,

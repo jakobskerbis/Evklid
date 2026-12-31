@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFE-OE2/faradayev-zakon-indukcije.md
-sha256: c2f08db360075162be4094f0cc32392362d50f69c6a560461b68331d6f1e05ec
+sha256: f4558b547c0601c82c70b2cf267dc0edeca92b487ff7ae3bd62d2c00e741a4bf
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene (cm², ms, mV, mA, mN, mW so potence 10); vektorji so v ℝ³
 (`Fin 3 → ℝ`), `norma` je dolžina, `Kot a b α` kot med vektorjema. Naravni zakoni so predpostavke: indukcijski zakon za en ovoj, u = −Φ'
 (`Ovoj`), tuljava je zaporedje ovojev (`Tuljava`), Lorentzova sila q(v × B) (`silaN`), sila na vodnik F = NibB, Ohmov zakon i = u/R, polje

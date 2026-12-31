@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/KEM-SS-2/elektroliti-in-ionske-reakcije.md
-sha256: bfc3fcd001b34afc09ba15036d2879466745cc8fad72892b27a6cf787c9de4ed
+sha256: 273398a78497538ddf42461e9544d8b089058080a99c5ad9236e491dc309a6a2
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q`; enačba je urejena, če ohranja atome vsakega elementa in
 skupni naboj; oznake stanj (aq), (s), (g) so izpuščene. Pravila topnosti iz lekcije so tabela `topnost` (kation, anion). Množine so
 v mol, prostornine v L, koncentracije v mol/L, mase v g, konstante brez enote; pOH = −log₁₀[OH⁻], pH = 14 − pOH pri 25 °C. Za raztopino
 šibke baze vzamemo približek lekcije [OH⁻]² = K_b · c. Zaokrožene vrednosti (≈; 0,396; 0,00600; 2,59; 1,43;
-5,6·10⁻¹⁰; 7,5·10⁻⁶; 8,9; 2,1·10⁻⁴; 2,2·10⁻⁸), so dokazane z mejo pol enote zadnjega zapisanega mesta.
+5,6·10⁻¹⁰; 7,5·10⁻⁶; 8,9; 2,1·10⁻⁴; 2,3·10⁻⁸), so dokazane z mejo pol enote zadnjega zapisanega mesta.
 Ni v Leanu: katera snov prevaja tok in kako močan je elektrolit, da reakcije in oborine res nastanejo, pravila topnosti in konstante
 (podatki), protoliza ionov soli in lakmus (izkustvo), imena kislin in soli, slike čaš (dokazano je le štetje iz opisa).
 -/
@@ -580,16 +580,16 @@ theorem karbonat_ph (Kb KbAc oh : ℝ) (hK : 4.7 * 10 ^ (-11 : ℤ) * Kb = Kw) (
 example := karbonat_ph (1 / 4700) (1 / 1800000000) (√(1 / 47000)) (by norm_num [Kw]) (by norm_num [Kw])
   (Real.sqrt_pos.2 (by norm_num)) (by rw [Real.mul_self_sqrt (by norm_num)]; norm_num)
 
-/-- HCO₃⁻ kot baza: K_b = K_w/(4,5·10⁻⁷) = 2,2·10⁻⁸ (na zapisani mesti), več od K_a = 4,7·10⁻¹¹.
+/-- HCO₃⁻ kot baza: K_b = K_w/(4,3·10⁻⁷) = 2,3·10⁻⁸ (na zapisani mesti), več od K_a = 4,7·10⁻¹¹.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#hidrogenkarbonat-konstanti
-besedilo: »Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}5 \cdot 10^{-7}$, torej $K_\mathrm{b} \approx 2{,}2 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.« -/
-theorem hidrogenkarbonat_konstanti (Kb : ℝ) (hK : 4.5 * 10 ^ (-7 : ℤ) * Kb = Kw) :
-    Kb = Kw / (4.5 * 10 ^ (-7 : ℤ)) ∧ |Kb - 2.2 * 10 ^ (-8 : ℤ)| ≤ 0.05 * 10 ^ (-8 : ℤ) ∧ 4.7 * 10 ^ (-11 : ℤ) < Kb := by
-  have h1 : Kb = Kw / (4.5 * 10 ^ (-7 : ℤ)) := by rw [eq_div_iff (by positivity), ← hK, mul_comm]
+besedilo: »Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}3 \cdot 10^{-7}$, torej $K_\mathrm{b} \approx 2{,}3 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.« -/
+theorem hidrogenkarbonat_konstanti (Kb : ℝ) (hK : 4.3 * 10 ^ (-7 : ℤ) * Kb = Kw) :
+    Kb = Kw / (4.3 * 10 ^ (-7 : ℤ)) ∧ |Kb - 2.3 * 10 ^ (-8 : ℤ)| ≤ 0.05 * 10 ^ (-8 : ℤ) ∧ 4.7 * 10 ^ (-11 : ℤ) < Kb := by
+  have h1 : Kb = Kw / (4.3 * 10 ^ (-7 : ℤ)) := by rw [eq_div_iff (by positivity), ← hK, mul_comm]
   refine ⟨h1, ?_, by rw [h1]; norm_num [Kw]⟩
   rw [h1, abs_le]; constructor <;> norm_num [Kw]
 
-example := hidrogenkarbonat_konstanti (1 / 45000000) (by norm_num [Kw])
+example := hidrogenkarbonat_konstanti (1 / 43000000) (by norm_num [Kw])
 
 /-! ## Preveri se -/
 

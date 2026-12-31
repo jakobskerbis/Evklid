@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-LAVA/krivuljni-in-ploskovni-integrali.md
-sha256: 42cc061c9429e8f2db121a13b402e9fd0c2dd961400e1349b7a8b69f6d5c5fb1
+sha256: 18ee326ce2989b2472e7120a89e09764b02928eb0de2cac002843fdbdd007e0f
 Model: točke in vektorji so trojice V = ℝ × ℝ × ℝ s skalarnim produktom `dot`, vektorskim `kri` in dolžino `dol`; ravninska polja in krivulje
 imajo z = 0. Krivuljna integrala sta `KS f r a b` = ∫ f(r(t)) |r'(t)| dt in `KV F r a b` = ∫ F(r(t)) · r'(t) dt, ploskovna `PS f r D` =
 ∬ f(r) |r_u × r_v| du dv in `PV F r D` = ∬ F(r) · (r_u × r_v) du dv, natanko po definicijah iz lekcije (odvodi so `deriv`, integral po D je

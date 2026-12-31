@@ -39,6 +39,15 @@ test("ponovni zagon: šteje najnovejši tek istega imena", () => {
   assert.equal(p.skupaj, 1);
 });
 
+test("posla z istim imenom v različnih potekih sta dva preizkusa: padec enega se ne skrije za drugim", () => {
+  const p = povzemi([tek("lekcije", "failure", { potek: "lean-lekcije" }), tek("lekcije", "success", { potek: "Testi" })]);
+  assert.equal(p.stanje, "padlo");
+  assert.equal(p.skupaj, 2);
+  assert.deepEqual(p.padli.map((t) => t.potek), ["lean-lekcije"]);
+  const q = povzemi([tek("lekcije", "failure", { potek: "Testi" }), tek("lekcije", "success", { potek: "Testi" })]);
+  assert.equal(q.stanje, "zeleno");
+});
+
 test("ponovitev, ki še čaka brez started_at, prekrije star padec", () => {
   const p = povzemi([tek("lekcije", "failure"), tek("lekcije", null, { status: "queued", started_at: null })]);
   assert.equal(p.stanje, "teče");

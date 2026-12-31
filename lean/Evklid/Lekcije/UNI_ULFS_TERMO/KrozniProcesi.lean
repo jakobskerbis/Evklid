@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-TERMO/krozni-procesi.md
-sha256: 92ded786bb251ce854cf3f818001fec1cd55c2cf7ecb232b89bc04e6e70b779d
+sha256: 5c3bfa1c0c74f064c3bb500ae6f87ac3ede5ec21d077aa7145cb244fe01983db
 Model: temperature so v kelvinih, energije v kJ/kg, tlaki v barih (razen kjer izrek piše kPa), prostornine v poljubni isti enoti. Delovna snov je idealni plin s stalnima c_p in c_v; adiabata je
 T·V^(κ−1) = konst. oziroma T·p^((1−κ)/κ) = konst. (`adiabata`: izpeljano iz prvega zakona za adiabatno spremembo). Ottov, Dieslov in Joulov proces so strukture z enačbami adiabat, izohor
 in izobar, izkoristek je w/q_dov z w = q_dov − q_odv. κ = 1,4 je po lekciji zapisana vrednost; c_p/c_v = 1,005/0,718 je 1,3997, zato se računi s c_p in c_v od obrazcev s κ minimalno
