@@ -148,17 +148,19 @@ export const prikazRazdelka = (s, lang) => (lang === "en" ? { ...s, title: naslo
 // Imena predmetov, ravni in poti za angleški učbenik (server/vsebina/textbook.js listBooks, tocView; tisk).
 export const PREDMETI_EN = { MAT: "Mathematics", FIZ: "Physics", KEM: "Chemistry", BIO: "Biology", NAR: "Science" };
 export const SOLE_EN = { OS: "primary school", SS: "secondary school", TEK: "competitions and olympiads" };
-/** Ime poti: »Fizika, 1. letnik« → »Physics, year 1«, »Izbirni predmet: …« → »Elective: …«. Drugo (imena fakultetnih
+/** Ime poti: »Fizika, 1. letnik« → »Physics, Year 1 (secondary school)«, »Izbirni predmet: …« → »Elective: …«. Drugo (imena fakultetnih
  *  predmetov) ostane, kot je. */
 export function potPrikaza(label, lang, predmet = "") {
   if (lang !== "en" || !label) return label;
+  const ime = imeEn(label); // isto ime kot v seznamu enot (server/vsebina/imena-tem/en-faks.json)
+  if (ime) return ime;
   const i = label.indexOf(",");
   const s = PREDMETI_EN[predmet] && i > 0 && /razred|letnik|tekmovanja/.test(label) ? PREDMETI_EN[predmet] + label.slice(i) : label;
   return s
     .replace(/Izbirni predmeti/g, "Electives")
     .replace(/Izbirni predmet/g, "Elective")
-    .replace(/(\d+)\. letnik/g, "year $1")
-    .replace(/(\d+)\. razred/g, "grade $1")
+    .replace(/(\d+)\. letnik/g, "Year $1")
+    .replace(/(\d+)\. razred/g, "Year $1")
     .replace(/tekmovanja OŠ/, "primary school competitions")
     .replace(/tekmovanja SŠ/, "secondary school competitions")
     .replace(/olimpijada/, "olympiad")

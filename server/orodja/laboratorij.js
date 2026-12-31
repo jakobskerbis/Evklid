@@ -4,6 +4,8 @@
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
 import { hasEngine } from "../../public/sim/index.js";
 import { getTopic, getPath, pathKeyFor } from "../vsebina/curriculum.js";
+import { potPrikaza } from "../vsebina/prevod-prikaza.js";
+import { jezikTeka } from "../prevodi/sporocila.js";
 
 const SUBJECT_ORDER = ["FIZ", "KEM", "NAR", "BIO"];
 const parts = (key) => /^([A-Z]+)-([A-Z]+)-(\d+)$/.exec(key || "") || [];
@@ -26,7 +28,7 @@ export function labList(myPath = "") {
         .map((tp) => {
           const t = getTopic(tp.id);
           if (!t) return null;
-          const label = getPath(t.path)?.label || t.path;
+          const label = potPrikaza(getPath(t.path)?.label, jezikTeka()) || t.path; // »8. razred«, v angleščini »Year 8 (primary school)«
           return { id: t.id, name: t.name, path: t.path, subject: t.path.split("-")[0], level: label.split(",").slice(1).join(",").trim() || label, rank: rank(t.path) };
         })
         .filter(Boolean)
@@ -57,7 +59,7 @@ export function teme3d(modelId, myPath = "") {
     .map((id) => {
       const t = getTopic(id);
       if (!t) return null;
-      const label = getPath(t.path)?.label || t.path;
+      const label = potPrikaza(getPath(t.path)?.label, jezikTeka()) || t.path;
       return { id: t.id, name: t.name, level: label.split(",").slice(1).join(",").trim() || label, rank: rank(t.path) };
     })
     .filter(Boolean)

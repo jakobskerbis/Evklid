@@ -12,7 +12,7 @@ function load() {
     URLSearchParams,
     location: { search: "" },
     navigator: { language: "sl-SI" },
-    document: { getElementById: el },
+    document: { getElementById: el, documentElement: { lang: "sl" } },
     fetch: () => new Promise(() => {}),
   });
   vm.runInContext(readFileSync(new URL("../../public/starsi.js", import.meta.url), "utf8"), ctx);
