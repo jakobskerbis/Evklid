@@ -2110,7 +2110,7 @@
  "\\text{obodnikot}=\\tfrac{1}{2}\\,\\text{središčnikot}": "trditev",
  "\\text{obrati}=\\dfrac{v(z_1,z_2)}{z_2}": "naloga",
  "\\text{order}=\\text{highestderivative},\\\\text{degree}=\\text{itspower}": "definicija",
- "\\text{ostri}<90^\\circ<\\text{topi}<180^\\circ<\\text{izbočeni}<360^\\circ": "definicija",
+ "\\text{ostri}<90^\\circ<\\text{topi}<180^\\circ<\\text{udrti}<360^\\circ": "definicija",
  "\\text{ostrokotni:vsikoti}<90^\\circ;\\\\text{topokotni:enkot}>90^\\circ": "definicija",
  "\\text{perioda}=\\text{številolupin}": "trditev",
  "\\text{polnikot}=360^\\circ": "definicija",
