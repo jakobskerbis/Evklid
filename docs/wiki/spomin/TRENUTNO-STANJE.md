@@ -1,11 +1,11 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a515457cd9`. Vsebina nazadnje spremenjena: 2026-12-31 02:08 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a515457cd9`. Vsebina nazadnje spremenjena: 2026-12-31 04:01 UTC.
 
-- **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
-- **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `4dfde2e24e08`. **Odprtih PR:** 23.
+- **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
+- **Čaka j:** 6. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
+- **Objava:** na evklid.app teče `4dfde2e24e08`. **Odprtih PR:** 24.
 
 ## Združeno, a še ne objavljeno
 
@@ -15,6 +15,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1725 čaka CI; STATTERMO (Boltzmannova porazdelitev, particijska funkcija): pravilnost preverjena, skici nastajata; 8 dokazov Lean na claude/fakultetne-lekcije-1 v pregledu … | združi #1725 ob zelenem CI (fizika brez kartice); STATTERMO: skici, pregled, študentsko branje, objava; dokazi Lean: napad, PR, kartica j; potem par 9 iz … | 2026-12-31 04:01Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | Pregled lekcij OŠ/SŠ končan (najdbe popravljene), besedila nalog, simulacij in 3D prevedena (312 od 40223 ostane). Varnostni pregled kode: 7 najdb, popravki v teku, prej se ne … | Popravki najdb, PR 1, CI, združitev in takojšnja objava ([nujno]); nato tekmovalne in fakultetne lekcije, imena, gradiva. | 2026-12-31 02:08Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | #1702 in #1723 združena (a515457cd) | 6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (skripte v kopiji mape; cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %); poglej tudi … | 2026-12-31 02:05Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | PR #1724 združen (samo test), CI zelen v prvem poskusu; čakam nočno objavo | 31. 12. ob 5:20 preveri atlas, laboratorij in gumb pri magneziju v živo, sporoči j in zaključi nit | 2026-12-31 01:41Z |

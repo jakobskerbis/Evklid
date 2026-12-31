@@ -1,10 +1,11 @@
 # Odprte odločitve
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a6a8306dad`. Vsebina nazadnje spremenjena: 2026-12-30 11:16 UTC.
+> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a515457cd9`. Vsebina nazadnje spremenjena: 2026-12-31 04:01 UTC.
 
 ## Iz delovnih zapisov
 
+- [Koordinator profila B](niti/koordinator-profila-b.md): 2026-12-31 04:01Z: odobritev popravkov AUDIT-371
 - [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md): 2026-12-30 07:40Z: kartica: združitev #1706
 
 ## Predlogi v registru (niso odobreni)

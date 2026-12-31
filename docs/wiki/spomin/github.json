@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1725,
+   "title": "Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov",
+   "draft": false,
+   "head": {
+    "ref": "claude/fizika-4-objava"
+   }
+  },
+  {
    "number": 1717,
    "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
    "draft": false,
@@ -218,7 +226,8 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "**spor z main**, CI zelen"
+  "1717": "**spor z main**, CI zelen",
+  "1725": "CI teče"
  },
  "objavljeno": "4dfde2e24e08",
  "neobjavljeno": [
