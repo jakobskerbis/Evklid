@@ -37,15 +37,15 @@ test("vzorci: vrednosti po angleško, natančno besedilo ima prednost", () => {
 });
 
 test("odgovor: kopija, nastavitve in pogovori ostanejo", () => {
-  const v = { error: "Pot ne obstaja.", settings: { level: "Pot ne obstaja." }, messages: ["Pot ne obstaja."], name: "Matematika, 8. razred", n: 3, prazno: null, datum: new Date(0) };
+  const v = { error: "Pot ne obstaja.", settings: { level: "Pot ne obstaja." }, messages: ["Pot ne obstaja."], pot: { key: "MAT-OS-8", name: "Matematika, 8. razred" }, n: 3, prazno: null, datum: new Date(0) };
   const e = prevediOdgovor(v);
   assert.equal(v.error, "Pot ne obstaja.");
   assert.equal(e.error, "This address does not exist.");
-  assert.equal(e.name, "Mathematics, Year 8 (primary school)");
+  assert.equal(e.pot.name, "Mathematics, Year 8 (primary school)");
   assert.equal(e.settings, v.settings);
   assert.equal(e.messages, v.messages);
   assert.equal(e.datum, v.datum);
-  assert.equal(prevediOdgovor(v, "en", { imena: false }).name, v.name);
+  assert.equal(prevediOdgovor(v, "en", { pot: "/api/teacher/classes/1" }).pot, v.pot);
   assert.equal(prevediOdgovor(v, "sl"), v);
 });
 

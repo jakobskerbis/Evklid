@@ -1,7 +1,8 @@
 // Angleška e-pošta, potisna obvestila in preproste strani strežnika (j, 30. 12. 2026). Predloge (server/accounts/email.js,
 // weekly.js, goal-reminder.js, potrdilo.js, server/placila/*) ostanejo slovenske; tik pred pošiljanjem se prevedejo zadeva,
 // navadno besedilo po vrsticah in besedilni deli HTML. Slovar: server/prevodi/en/posta.json (zapis kot sporocila.json).
-// Besedila potrditev pri nakupu ostanejo slovenska: to je shranjeno besedilo (ADR-000134).
+// Kar predloga našteje v `izvirno` (imena in besedila uporabnikov, potrditve pri nakupu), ostane do znaka enako. Potrditve
+// pri nakupu so shranjeno slovensko besedilo (ADR-000134); pod vsako stoji angleški prevod z oznako, da je prevod.
 // Novo pismo: dodaj vrstice v slovar; test/jezik/posta-en.test.js pove, kaj manjka.
 import fs from "node:fs";
 import { contentLanguage } from "../../public/i18n/languages.js";
@@ -33,12 +34,14 @@ const KOLICINE = [
   [/(\d) %/g, "$1%"],
 ];
 const kolicine = (s) => KOLICINE.reduce((t, [re, v]) => t.replace(re, v), s);
+let IZVIRNO = new Set(); // besedila pisma, ki se prevaja (prevediPosto teče brez čakanja, zato se pisma ne mešajo)
 const velika = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const mala = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 // Vrednost v vzorcu: znano besedilo, ime (tudi z malo začetnico), našteta imena, sicer števila in datumi.
 function vrednost(x) {
   const s = String(x);
+  if (IZVIRNO.has(s)) return s;
   const znano = poSlovarju(slovar(), s, vrednost) ?? imeEn(s);
   if (znano) return znano;
   const ime = /^\p{Ll}/u.test(s) ? imeEn(velika(s)) : null;
@@ -52,7 +55,7 @@ function vrednost(x) {
 function nastej(s) {
   for (const locilo of [", ", " in "]) {
     if (!s.includes(locilo)) continue;
-    const deli = s.split(locilo).map((d) => slovar().natancno.get(d) ?? imeEn(d));
+    const deli = s.split(locilo).map((d) => (IZVIRNO.has(d) ? d : null) ?? slovar().natancno.get(d) ?? imeEn(d));
     if (deli.every(Boolean)) return deli.join(locilo === ", " ? ", " : " and ");
   }
   return null;
@@ -67,7 +70,7 @@ function predmet(t) {
 /** Angleško besedilo ene vrstice ali enega dela HTML; neznano ostane. */
 export function prevediVrstico(s) {
   const t = s.trim();
-  if (!/\p{L}|\d/u.test(t)) return s;
+  if (!/\p{L}|\d/u.test(t) || IZVIRNO.has(t)) return s;
   // »1. korak« (navadno besedilo) in »Matematika: Ulomki, Potence«: predpona posebej.
   const [, stevilka, korak] = /^(\d{1,2}\. )(\p{Lu}.*)$/su.exec(t) || [];
   if (stevilka) return s.replace(t, () => stevilka + prevediVrstico(korak));
@@ -98,15 +101,46 @@ export function prevediHtml(html) {
     .join("");
 }
 
-/** Pismo { subject, html, text } v jeziku prejemnika. */
+// Shranjena potrditev v pismu: izvirnik in pod njim prevod z oznako (brez prevoda v slovarju samo izvirnik).
+const PREVOD = "English translation, for information only: ";
+const prevodIzjave = (s) => {
+  const p = slovar().natancno.get(s) ?? prevediSporocilo(s);
+  return p === s ? null : PREVOD + p;
+};
+
+/** Besedilo, prevedeno z danimi izvirniki (imena), ki ostanejo. */
+export function zIzvirnimi(izvirno, fn) {
+  const prej = IZVIRNO;
+  IZVIRNO = new Set((izvirno || []).map((x) => String(x ?? "").trim()).filter(Boolean));
+  try {
+    return fn();
+  } finally {
+    IZVIRNO = prej;
+  }
+}
+
+/** Pismo { subject, html, text, izvirno, izjave } v jeziku prejemnika. */
 export function prevediPosto(msg, jezik) {
   if (contentLanguage(jezik) !== "en") return msg;
-  return {
-    ...msg,
-    ...(msg.subject ? { subject: prevediVrstico(msg.subject) } : {}),
-    ...(msg.text ? { text: msg.text.split("\n").map(prevediVrstico).join("\n") } : {}),
-    ...(msg.html ? { html: prevediHtml(msg.html) } : {}),
+  const { izvirno = [], izjave = [], ...pismo } = msg;
+  const vrstica = (v) => {
+    const izjava = v.startsWith("- ") && izjave.includes(v.slice(2)) ? v.slice(2) : null;
+    if (!izjava) return prevediVrstico(v);
+    const p = prevodIzjave(izjava);
+    return p ? `${v}\n  (${p})` : v;
   };
+  return zIzvirnimi([...izvirno, ...izjave], () => {
+    if (pismo.subject) pismo.subject = prevediVrstico(pismo.subject);
+    if (pismo.text) pismo.text = pismo.text.split("\n").map(vrstica).join("\n");
+    if (pismo.html) {
+      pismo.html = prevediHtml(pismo.html);
+      for (const s of new Set(izjave)) {
+        const p = prevodIzjave(s);
+        pismo.html = pismo.html.replaceAll(`<li>${ubezi(s)}</li>`, () => `<li><span lang="sl">${ubezi(s)}</span>${p ? `<br><span style="color:#5f6779">${ubezi(p)}</span>` : ""}</li>`);
+      }
+    }
+    return pismo;
+  });
 }
 
 /** Jezik prejemnika: angleški, kadar imajo angleški vmesnik vsi profili računa; brez profila jezik zahteve, ki teče. */

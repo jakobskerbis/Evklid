@@ -2,6 +2,8 @@
 // prevajalcu ne pokaže (do štiri črke brez šumnikov so videti kot enota). Zamenjava je enaka v formuli, v razlagi oznak
 // (:::simboli) in v napisu risbe, zato klik na simbol še najde pomen. Popravi že sestavljene prevode:
 //   node scripts/prevodi/besede-formul.mjs
+// Drugi zagon ne sme spremeniti ničesar: angleška beseda, ki je hkrati slovenski ključ (soda, not), potrebuje svoj izid
+// (test/vsebina/besede-formul.test.js).
 const par = (s) => new Map(s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => x.split("=").map((y) => y.trim())));
 // Cela skupina \text{…}, \mathrm{…} (tudi v indeksu).
 const FRAZE = par(`vsaj dva isti dan = at least two on the same day; vsaj en = at least one; vsaj = at least; suhi zrak = dry air; red vezi = bond order;
@@ -9,19 +11,21 @@ const FRAZE = par(`vsaj dva isti dan = at least two on the same day; vsaj en = a
   let = years; led = ice; ne = not; ali = or; deli = divides; sod = even; lih = odd; sodo = even; liho = odd; soda = even; liha = odd; ITM = BMI; ZF = SPF; KM = hp; kot = angle; a.e. = au`);
 // Beseda kjer koli v skupini.
 const BESEDE = par(`voda=water; vode=water; vodo=water; dan=day; dni=days; leto=year; leta=years; teden=week; zrak=air; zraka=air; plin=gas; ledu=ice; les=wood; telo=body;
-  soli=salt; baza=base; baze=base; masa=mass; cena=price; vlak=train; roka=arm; sova=owl; konj=horse; osel=donkey; mula=mule; kisa=vinegar; sode=soda;
+  soli=salt; baza=base; baze=base; masa=mass; cena=price; vlak=train; roka=arm; sova=owl; konj=horse; osel=donkey; mula=mule; kisa=vinegar; sode=baking soda;
   jod=iodine; nova=new; prva=first; zdaj=now; prej=before; snov=substance; snovi=substance; vzorca=sample; vsi=all; vse=all; meja=limit; gozd=forest;
   trak=strip; prah=powder; luna=Moon; olje=oil; moka=flour; pica=pizza; pita=pie; igra=game; kruh=bread; sir=cheese; zmes=mixture; faza=phase;
   vir=source; vira=source; viri=sources; brat=brother; bajt=byte; amid=amide; eter=ether; akva=aqua; amin=amine; poti=paths; grb=heads;
   enot=units; neto=net; oddana=lost; prejeta=gained; hitrost=speed; sila=force; stran=side`);
 // Samo cel indeks: _{…}, _\mathrm{…}, _\text{…}.
-const INDEKSI = par(`tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp; izg=loss; zun=ext; dov=in; odv=out; vst=in; izst=out; not=int; notr=int; pred=before;
+const INDEKSI = par(`ne=no; tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp; izg=loss; zun=ext; dov=in; odv=out; vst=in; izst=out; not=int; notr=int; pred=before;
   po=after; tal=fus; kor=useful; vl=in; vr=string; kis=acid; suho=dry; lok=loc; izr=calc; izm=meas; mer=meas; tek=run; kal=cal; odp=res; odp.=res;
   dod=add; izs=sec; povp=avg; eksp=exp; krit=crit; nas=sat; ravn=eq; ravn.=eq; potr=req; zg=up; vrt=rot; nad=gauge; pod=sur; hidr=hyd; izol=iso;
   kons=cons; izh=out; vh=in; op=obs; sr=avg; oks=ox; bakt=bact; evk=euk; cit=cyt; vod=aq; rob=edge; mezo=meso; mir=rest; vez=bound; sk=tot; skup=tot; cel=tot;
   cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc; vezi=bond; sol=salt; ob=ob`);
-// Isti indeks ob drugi oznaki pomeni drugo: F_vz je vzgon, A_vz vzorec; \\rho_tek tekočina, t_tek tek; V_izp izpodrinjena prostornina, H_izp izparilna.
-const PO_OZNAKI = par(`F vz=b; \\rho tek=liq; V izp=disp; n izp=purge; y izp=purge; I kor=corr; E kor=corr`);
+// Isti indeks ob drugi oznaki pomeni drugo: F_vz je vzgon, A_vz vzorec; \\rho_tek tekočina, t_tek tek; V_izp izpodrinjena prostornina, H_izp izparilna;
+// m_soda je masa sode (snov), sicer je »soda« sodo število.
+const PO_OZNAKI = par(`F vz=b; \\rho tek=liq; V izp=disp; n izp=purge; y izp=purge; I kor=corr; E kor=corr;
+  m sode=soda; m soda=soda`);
 const OPERATORJI = [[/\\text\{sin\}/g, "\\text{son}"], [/\\operatorname\{sl\}|\\mathrm\{sl\}(?=\s*[A-Z(])/g, "\\operatorname{tr}"], [/\\operatorname\{sh\}/g, "\\sinh"], [/\\operatorname\{ch\}/g, "\\cosh"], [/\\operatorname\{arsh\}/g, "\\operatorname{arsinh}"], [/\\operatorname\{arch\}/g, "\\operatorname{arcosh}"]];
 
 const SKUPINA = /(_\s*\{?\s*)?\\(text|mathrm|textbf|textit|mathit|mathbf|mbox)\s*\{([^{}]*)\}|(_)\{(\s*[a-zčšž.]{2,}\s*)\}/g;

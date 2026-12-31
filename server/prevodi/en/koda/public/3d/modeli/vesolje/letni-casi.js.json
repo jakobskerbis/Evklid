@@ -1,4 +1,6 @@
 {
+"⟨1⟩. ⟨2⟩":"⟨1⟩ ⟨2⟩",
+"⟨1⟩. ⟨2⟩.":"⟨1⟩/⟨2⟩",
 "Letni časi":"Seasons",
 "Zemlja kroži okoli Sonca z nagnjeno osjo, ki ves čas kaže proti Severnici. Izberi dan v letu in poglej, kako visoko je opoldne Sonce v Ljubljani in kako dolg je dan.":"The Earth orbits the Sun with a tilted axis that always points towards Polaris. Choose a day of the year and see how high the Sun is at noon in Ljubljana and how long the day is.",
 "premer Zemljine tirnice ≈ 300 milijonov km":"diameter of the Earth's orbit ≈ 300 million km",

@@ -131,3 +131,27 @@ test("modul brez angleške različice kaže na skupni modul; analiza ne spremeni
   const a = analiziraj('const o = { "topli zrak": 1 }; o["topli zrak"]; f("topli zrak");');
   assert.ok(a.nizi.filter((x) => x.kljuc === "topli zrak").every((x) => !x.neposredno), "niz, ki je tudi ključ, se v kodi ne zamenja");
 });
+
+test("datumi: »21. junija« je v angleščini »21 June«, »21. 6.« je »21/6«; slovenski modul se ne spremeni", async () => {
+  const koren = new URL("../../", import.meta.url);
+  const beri = (p) => fs.readFileSync(new URL(p, koren), "utf8");
+  // Vsaka predloga, ki je samo datum, ima prevod (sicer bi angleški učenec videl slovensko piko: »21. June«).
+  let datumov = 0;
+  const mapa = "server/prevodi/en/koda/public/";
+  for (const f of fs.readdirSync(new URL(mapa, koren), { recursive: true }).map(String).filter((x) => x.endsWith(".js.json"))) {
+    const slovar = JSON.parse(beri(mapa + f));
+    for (const p of analiziraj(beri(`public/${f.slice(0, -5)}`)).predloge) {
+      if (!/^⟨1⟩\. ⟨2⟩(?:\.|\. ⟨3⟩)?$/.test(p.kljuc) || !/UTC|MESECI|m \+ 1/.test(p.izrazi.map((e) => beri(`public/${f.slice(0, -5)}`).slice(e.node.start, e.node.end)).join())) continue;
+      datumov++;
+      assert.ok(slovar[p.kljuc] && !/\. /.test(slovar[p.kljuc]), `${f}: ${p.kljuc}`);
+    }
+  }
+  assert.ok(datumov >= 3, String(datumov));
+  // Izračun v prevedenem modulu: samo datumske vrstice letnih časov.
+  const pot = "3d/modeli/vesolje/letni-casi.js";
+  const vrstice = beri(`public/${pot}`).split("\n").filter((v) => /^const (?:MESECI|kratko|dolgo) = /.test(v));
+  const src = `const datum = () => [21, 5];\n${vrstice.join("\n")}\nexport const izid = [dolgo(1), kratko(1)];`;
+  const uvozi = async (koda) => (await import(`data:text/javascript,${encodeURIComponent(koda)}`)).izid;
+  assert.deepEqual(await uvozi(src), ["21. junija", "21. 6."]);
+  assert.deepEqual(await uvozi(pretvori(src, JSON.parse(beri(`${mapa}${pot}.json`)), { pomoc: new URL("public/prevod-kode.js", koren).href })), ["21 June", "21/6"]);
+});

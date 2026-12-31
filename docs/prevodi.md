@@ -31,7 +31,19 @@ Kratke slovenske besede v formulah (indeksi `\text{tr}`, `\text{izk}`) prevede `
   število ali vrstica. Skladnja lekcije (`**Podatki:**`, naslovi razdelkov) ostane v datoteki slovenska in se prevede ob prikazu.
 - Naloga: o pravilnosti vedno odloči slovenska naloga istega semena. Če se angleška razlikuje v številih ali odgovoru, učenec
   dobi slovensko, strežnik pa to zapiše v dnevnik. `node scripts/prevodi/koda.mjs preveri 20` primerja vse generatorje.
-- Pogoji, zasebnost, garancija in soglasja: velja slovensko besedilo, prevod je v pomoč. V bazo se shrani slovensko.
+- Naloga ni nikoli mešana: če je ena sama vrstica (namig, rešitev, razlaga napake) še slovenska, je slovenska cela naloga.
+  `node scripts/prevodi/mesane-naloge.mjs` pove, kateri generatorji so še taki.
+- Angleški odgovor ima decimalno piko (`32.480`), vejice tisočic (`1,234.5`) veljajo; decimalna vejica velja tudi. Zapis uredi
+  `preveriOdgovor` (`public/enote-izbira.js`), preden odgovor dobi `check.js`.
+- Prevod odgovora JSON gre samo v polja s seznama `server/prevodi/polja.js`. Besedilo uporabnika (ime profila, naslov
+  pogovora, zapiski), izvoz podatkov in soglasja se ne prevajajo.
+- Pogoji, zasebnost, garancija in soglasja: velja slovensko besedilo, prevod je v pomoč. V bazo se shrani slovensko,
+  tako ga vrne API in tako stoji v potrdilu o nakupu (angleški prevod je pod njim, z oznako).
+
+## Pomnilnik in zagon
+
+Angleški generatorji nalog (~20 MB kopice) se naložijo šele ob prvi zahtevi angleškega učenca (`server/prevodi/leno.js`). Po
+zagonu ločen proces samo pripravi prevedeno kodo na disku (`/tmp/evklid-prevod-<uid>`), da prvo nalaganje traja ~0,5 s.
 
 ## Ko spremeniš slovensko besedilo
 
@@ -40,7 +52,8 @@ Kratke slovenske besede v formulah (indeksi `\text{tr}`, `\text{izk}`) prevede `
    `izloci <izvor.md> <izhod.txt>`, prevedi vrstice `št|besedilo`, `sestavi <izvor.md> <prevod.txt>`.
 2. **Koda (naloge, simulacije):** `node scripts/prevodi/koda.mjs stanje`, nato `izloci` in `sestavi`. Nov niz brez prevoda se
    pokaže slovensko.
-3. **Sporočilo strežnika:** dodaj vrstico v `sporocila.json`; `⟨1⟩` je mesto za vrednost.
+3. **Sporočilo strežnika:** dodaj vrstico v `sporocila.json`; `⟨1⟩` je mesto za vrednost. Če ni v polju `error`, dodaj polje v
+   `server/prevodi/polja.js`.
 4. **Javna stran:** `node scripts/prevodi/strani.mjs` pokaže, kaj manjka; test `test/jezik/strani-en.test.js` pade, če manjka.
 5. **Ime teme ali predmeta:** `node scripts/prevodi/imena.mjs stanje`.
 

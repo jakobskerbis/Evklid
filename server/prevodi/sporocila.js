@@ -10,14 +10,12 @@ import fs from "node:fs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { contentLanguage } from "../../public/i18n/languages.js";
 import { imeEn } from "./imena.js";
+import { jePogovor, pravilaPoti, smePrevesti, streznikovNaslov } from "./polja.js";
 
 export const GLAVA_JEZIKA = "x-evklid-jezik";
 const NAJDALJSE = 1200; // daljša besedila niso sporočila (lekcije, pogovori)
-// Učenčevi podatki in polja z lastnim prevodom: ne pregledujemo.
+// Vsebina z lastnim prevodom in veliki deli: vanje ne gremo. Kaj se sme prevesti, našteva server/prevodi/polja.js.
 const PRESKOCI = new Set(["settings", "content", "payload", "messages", "html", "svg", "md", "settings_json", "consent_text", "consent_self"]);
-// Imena tem in predmetov prevajamo samo tam, kjer jih piše učni načrt; v zvezkih, urniku in skupinah so učenčeva.
-const LASTNA_IMENA = /^\/api\/(?:students\/\d+\/(?:zvezek|schedule|graphs|groups|leagues|feedback)|leagues|schools?|teacher|admin|ucitelj)\b/;
-const KLJUCI_IMEN = /^(?:name|label|title|unit|group|goals|topic|subject|path|course|program|faculty|university|book|desc|description|sub|area|what|themes?|license|unitTitles|naslov)$|(?:Name|Label|Title|_name|_label|_title|Goals)$/;
 
 /** "en" ali "sl": jezik, v katerem naj bo odgovor na to zahtevo. */
 export function jezikZahteve(req) {
@@ -96,19 +94,26 @@ export function prevediSporocilo(s, jezik = "en") {
   return poSlovarju(slovar(), s) ?? s;
 }
 
-/** Kopija odgovora z angleškimi sporočili (izvirnik se ne spremeni: moduli ga lahko hranijo). */
-export function prevediOdgovor(v, jezik = "en", { imena = true } = {}) {
+/**
+ * Kopija odgovora z angleškimi sporočili in imeni iz učnega načrta (izvirnik se ne spremeni: moduli ga lahko hranijo).
+ * Prevedejo se samo polja z dovolilnega seznama za pot zahteve (polja.js); uporabnikova besedila ostanejo, kot so.
+ */
+export function prevediOdgovor(v, jezik = "en", { pot = "" } = {}) {
   if (jezik !== "en") return v;
-  const hodi = (x, kljuc, globina, ucni = imena) => {
-    if (typeof x === "string") {
-      const p = prevediSporocilo(x);
-      return p === x && ucni && KLJUCI_IMEN.test(kljuc) ? imeEn(x) ?? x : p;
-    }
+  const pravila = pravilaPoti(pot);
+  const niz = (x, polje, kljuc, oce) => {
+    if (jePogovor(pot, polje)) return streznikovNaslov(x, imeEn) ? prevediSporocilo(x) : x;
+    if (!smePrevesti(pravila, polje, kljuc, oce)) return x;
+    const p = prevediSporocilo(x);
+    return p === x ? imeEn(x) ?? x : p;
+  };
+  const hodi = (x, polje, kljuc, oce, globina) => {
+    if (typeof x === "string") return niz(x, polje, kljuc, oce);
     if (!x || typeof x !== "object" || globina > 12 || typeof x.toJSON === "function") return x;
     if (Array.isArray(x)) {
       let nov = null;
       for (let i = 0; i < x.length; i++) {
-        const y = hodi(x[i], kljuc, globina + 1, ucni);
+        const y = hodi(x[i], polje, kljuc, oce, globina + 1);
         if (y !== x[i]) (nov ||= x.slice())[i] = y;
       }
       return nov || x;
@@ -116,12 +121,12 @@ export function prevediOdgovor(v, jezik = "en", { imena = true } = {}) {
     let nov = null;
     for (const k of Object.keys(x)) {
       if (PRESKOCI.has(k)) continue;
-      const y = hodi(x[k], k, globina + 1, ucni || k === "courses"); // predmeti programa (tudi ob urniku)
+      const y = hodi(x[k], polje ? `${polje}.${k}` : k, k, x, globina + 1);
       if (y !== x[k]) (nov ||= { ...x })[k] = y;
     }
     return nov || x;
   };
-  return hodi(v, "", 0);
+  return hodi(v, "", "", null, 0);
 }
 
 // Jezik zahteve, ki teče: pošta novemu računu brez profila (server/prevodi/posta.js) nima druge sledi o jeziku.
@@ -133,7 +138,7 @@ export function angleskaSporocila(req, res, next) {
   if (!req.path.startsWith("/api/")) return next();
   if (req.method === "GET") res.vary(GLAVA_JEZIKA);
   if (jezikZahteve(req) !== "en") return next();
-  const imena = !LASTNA_IMENA.test(req.path);
+  const pot = req.path; // ob izhodu je req.path lahko že drug (vgnezdene poti)
   // Poznejši vmesniki res.json zamenjajo (server/jedro/compress.js compressedJson): prevod ostane zunanja plast, telo pa
   // se prevede enkrat.
   let osnovni = res.json;
@@ -143,7 +148,7 @@ export function angleskaSporocila(req, res, next) {
     if (!prevedeno) {
       prevedeno = true;
       try {
-        v = prevediOdgovor(telo, "en", { imena });
+        v = prevediOdgovor(telo, "en", { pot });
       } catch (e) {
         console.error("[evklid] prevod odgovora:", e?.message || e); // raje slovenski odgovor kot napaka
       }

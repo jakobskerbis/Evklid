@@ -1,8 +1,8 @@
 # Testi po področjih
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 83cb039c0a). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 318ab11877). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **948**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **952**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
@@ -12,8 +12,8 @@ Testnih datotek: **948**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | igre | 19 | 29 | [test/igre/](https://github.com/jakobskerbis/Evklid/tree/main/test/igre/) |
 | instruktor | 49 | 230 | [test/instruktor/](https://github.com/jakobskerbis/Evklid/tree/main/test/instruktor/) |
 | izpiti | 24 | 83 | [test/izpiti/](https://github.com/jakobskerbis/Evklid/tree/main/test/izpiti/) |
-| jedro | 47 | 239 | [test/jedro/](https://github.com/jakobskerbis/Evklid/tree/main/test/jedro/) |
-| jezik | 3 | 0 | [test/jezik/](https://github.com/jakobskerbis/Evklid/tree/main/test/jezik/) |
+| jedro | 48 | 239 | [test/jedro/](https://github.com/jakobskerbis/Evklid/tree/main/test/jedro/) |
+| jezik | 5 | 0 | [test/jezik/](https://github.com/jakobskerbis/Evklid/tree/main/test/jezik/) |
 | kalkulator | 99 | 419 | [test/kalkulator/](https://github.com/jakobskerbis/Evklid/tree/main/test/kalkulator/) |
 | laboratorij | 27 | 357 | [test/laboratorij/](https://github.com/jakobskerbis/Evklid/tree/main/test/laboratorij/) |
 | mobile | 8 | 12 | [test/mobile/](https://github.com/jakobskerbis/Evklid/tree/main/test/mobile/) |
@@ -30,4 +30,4 @@ Testnih datotek: **948**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | skripte | 54 | 257 | [test/skripte/](https://github.com/jakobskerbis/Evklid/tree/main/test/skripte/) |
 | varnost | 29 | 90 | [test/varnost/](https://github.com/jakobskerbis/Evklid/tree/main/test/varnost/) |
 | vmesnik | 59 | 467 | [test/vmesnik/](https://github.com/jakobskerbis/Evklid/tree/main/test/vmesnik/) |
-| vsebina | 55 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |
+| vsebina | 56 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |
