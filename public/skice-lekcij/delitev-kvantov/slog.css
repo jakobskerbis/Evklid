@@ -1,4 +1,4 @@
-/* Delitev kvantov: modra = telo A in stolpci, siva = telo B, oranžna = napoved in gumb, črtice = neskončen rezervoar. */
+/* Delitev kvantov: modra = telo A in stolpci, siva = telo B, oranžna = napoved in gumb, črtice = neskončno veliko telo B. */
 :host{--s-mreza:light-dark(rgba(20,24,33,.12),rgba(232,236,243,.15));--s-pas:light-dark(rgba(20,24,33,.07),rgba(232,236,243,.1))}
 .il{display:block;width:100%;height:auto;margin:0 auto;font-family:inherit;direction:ltr}
 .il text{font-size:13px;fill:var(--text);stroke:none}

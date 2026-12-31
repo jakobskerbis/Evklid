@@ -113,7 +113,7 @@ podnapis: Črtkano oscilator (ε = ħω), polno dva nivoja z g = {g}
 
 Obe krivulji se začneta pri nič: ko je $k_BT$ mnogo manjši od razmika, se sistem ne more vzbuditi. Pri oscilatorju je na voljo vedno nov nivo, zato se $C$ bliža klasični vrednosti $k_B$. Dva nivoja se nasitita in $C$ spet pade; vrhu pravimo **Schottkyjeva anomalija**. V aplikaciji povečaj $g$ in opazuj, kaj se zgodi z višino in lego vrha.
 
-Dva nivoja z zelo velikim $g$ so tudi model lasnice DNA z začetka lekcije. Preden računamo, ugibajmo. Pri kateri temperaturi je odprta polovica verig? Napovej in segrevaj ter hkrati glej skupno višino stolpcev $z$ in vrh $C$. Nato naj bo odprtih stanj desetkrat več: za koliko se premakne ta temperatura? Po segrevanju povleci gumb še na $310\,\mathrm K$ in preberi delež odprtih. Račun je v Primeru 3.
+Dva nivoja z zelo velikim $g$ so tudi model lasnice DNA z začetka lekcije. Preden računamo, ugibajmo. V skici ima vsako stanje stolpec z višino $\mathrm e^{-E/(RT)}$; energija je na mol, zato namesto $k_B$ stoji $R$. Pri kateri temperaturi je odprta polovica verig? Napovej in segrevaj ter hkrati glej skupno višino stolpcev $z$ in vrh $C$. Nato naj bo odprtih stanj desetkrat več: za koliko se premakne ta temperatura? Formulo za $T_m$, s katero premik tudi izračunaš, izpeljemo v Primeru 3.
 
 :::skica taljenje-lasnice/lasnica
 opis: Interaktivna skica. Lasnica DNA ima eno zaprto stanje z energijo 0 in g odprtih z energijo 120 kJ/mol, podatki so izmišljeni. Učenec napove, pri kateri temperaturi je odprta polovica verig, in segreva od 290 do 370 K. Pri g = 10 na 19 je to pri 329,9 K: en odprti stolpec je visok 10 na minus 19, vsi skupaj 1, zato je skupna višina z = 2. Skoraj tam je tudi vrh toplotne kapacitete, 3,98 kJ/(mol K). Pri 310 K je odprtih 5,7 % verig. Desetkrat več odprtih stanj temperaturo zniža na 313,4 K, desetkrat manj jo zviša na 348,2 K.
@@ -219,7 +219,7 @@ $z = 1 + K$, $\quad K = g\,\mathrm e^{-\varepsilon/(RT)}$, $\quad f = \dfrac{K}{
 4. Vrh je skoraj natanko pri $T_m$, kjer je $f(1 - f) = \frac{1}{4}$:
    $$C = \frac{120\,000^2}{4 \cdot 8{,}31446 \cdot 329{,}9^2} \approx 3{,}98 \cdot 10^3\,\mathrm{J/(mol\,K)}$$
 5. (d) Tangenta v $T_m$ gre od $f = 0$ do $1$ na širini $\dfrac{1}{f'} = \dfrac{4RT_m^2}{\varepsilon} = \dfrac{4 \cdot 8{,}31446 \cdot 329{,}9^2}{120\,000} \approx 30{,}2$ (v $\mathrm K$).
-6. Odgovor: $T_m \approx 330\,\mathrm K$ ($57\,^\circ\mathrm C$), pri $310\,\mathrm K$ je odprtih $5{,}7\,\%$, vrh je $4{,}0\,\mathrm{kJ/(mol\,K)}$, prehod je širok približno $30\,\mathrm K$. Prave spremembe faze ena kratka veriga nima; pri istem $T_m$ je prehod ostrejši, če je $\varepsilon$ večji.
+6. Odgovor: $T_m \approx 330\,\mathrm K$ ($57\,^\circ\mathrm C$), pri $310\,\mathrm K$ je odprtih $5{,}7\,\%$, vrh je $4{,}0\,\mathrm{kJ/(mol\,K)}$, prehod je širok približno $30\,\mathrm K$. Prave spremembe faze ena kratka veriga nima; pri istem $T_m$ je prehod ostrejši, če je $\varepsilon$ večji. *Preizkus:* v skici lasnice v Razlagi po segrevanju povleci gumb na $310\,\mathrm K$ in primerjaj delež z (b).
 
 ### Primer 4 – zdaj ti: entropija argona
 

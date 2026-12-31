@@ -12,7 +12,7 @@ const sirina = (svg) => max(280, svg.clientWidth || 328);
 const NAD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const eksp = (v) => {
   const [m, e] = v.toExponential(1).split("e");
-  return `${m.replace(".", ",")}·10${e.replace("+", "").replace("-", "⁻").replace(/\d/g, (c) => NAD[c])}`;
+  return `${m.replace(".", ",")}\u2009·\u200910${e.replace("+", "").replace("-", "⁻").replace(/\d/g, (c) => NAD[c])}`;
 };
 const celo = (v) => (v < 1e6 ? st(round(v), 0).replace(/(\d{2})(\d{3})$/, "$1\u202f$2") : eksp(v));
 const verj = (v) => (v < 0.0005 ? eksp(v) : st(v, 3));
@@ -72,40 +72,41 @@ SKICE.delitev = (root) => {
     for (let n = 1; n <= NAJ; n++) if (P(n) > P(i) * (1 + 1e-9)) i = n;
     return i;
   };
+  /** Črtice neskončno velikega telesa B pridejo šele z velikim telesom, sicer bi izdale njegov izid. */
+  const crtice = () => N === 50 || videni.has("1;50");
   const konec = () => !anim && t >= KONEC;
   const zdaj = () => (napoved ? p : t < KONEC ? min(NAJ, Math.floor(t)) : q);
   const veljavna = () => oddano && oddano.N === N && oddano.a === a;
 
   const telesi = (W, n) => {
-    const H = 146;
     const vrzel = 26;
     const pa = N === 9 ? (W - 16 - vrzel) / 9 : 26;
     const pb = (W - 16 - vrzel - pa * a) / (N - a);
     const xb = 8 + pa * a + vrzel;
-    const dno = 126;
+    const dno = 106;
     let s = `<rect class="posoda a" x="8" y="22" width="${r1(pa * a)}" height="${dno - 19}" rx="5"/><rect class="posoda b" x="${r1(xb)}" y="22" width="${r1(pb * (N - a))}" height="${dno - 19}" rx="5"/>`;
     const kupcek = (x0, korak, koliko, od, k, seme) => {
       const visina = Array(od).fill(0);
-      const r = min(4.6, korak * 0.4);
-      for (const i of vrstni(N, od, seme).slice(0, koliko)) s += `<circle class="${k}" cx="${r1(x0 + korak * (i + 0.5))}" cy="${r1(dno - 5 - 10.8 * visina[i]++)}" r="${r1(r)}"/>`;
+      const r = min(3.9, korak * 0.4);
+      for (const i of vrstni(N, od, seme).slice(0, koliko)) s += `<circle class="${k}" cx="${r1(x0 + korak * (i + 0.5))}" cy="${r1(dno - 5 - 8.6 * visina[i]++)}" r="${r1(r)}"/>`;
       for (let i = 0; i < od; i++) s += `<path class="os" d="M${r1(x0 + korak * (i + 0.18))} ${dno}h${r1(korak * 0.64)}"/>`;
     };
     kupcek(8, pa, n, a, "ka", 11);
     kupcek(xb, pb, N - n, N - a, "kb", 5);
     s += T(8, 14, `A: ${kvantov(n)}`, "k") + T(W - 8, 14, `B: ${kvantov(N - n)}`, "k de");
-    return { s, H };
+    return s;
   };
 
   const narisiTelesi = () => {
     const W = sirina(svgT);
     const n = napoved ? p : zdaj();
     const omega = (x) => `Ω<tspan dy="3" font-size="10">${x}</tspan><tspan dy="-3"> </tspan>`;
-    const zm = (i) => T(W / 2, 149, `${omega("A")}· ${omega("B")}= ${celo(oa(i))} · ${celo(ob(i))} = ${celo(oa(i) * ob(i))}`, "sr");
+    const zm = (i) => T(W / 2, 129, `${omega("A")}· ${omega("B")}= ${celo(oa(i))} · ${celo(ob(i))} = ${celo(oa(i) * ob(i))}`, "sr");
     // Pred napovedjo slika sledi gumbu, v tisku pa pokaže najverjetnejšo delitev.
     let s = "";
-    if (napoved) s = `<g class="pred navod">${telesi(W, p).s}${T(W / 2, 149, "koliko razporeditev je takih?", "sr mu")}</g><g class="odg">${telesi(W, q).s}${zm(q)}</g>`;
-    else s = telesi(W, n).s + zm(n);
-    svgT.setAttribute("viewBox", `0 0 ${W} 158`);
+    if (napoved) s = `<g class="pred navod">${telesi(W, p)}${T(W / 2, 129, "koliko razporeditev je takih?", "sr mu")}</g><g class="odg">${telesi(W, q)}${zm(q)}</g>`;
+    else s = telesi(W, n) + zm(n);
+    svgT.setAttribute("viewBox", `0 0 ${W} 138`);
     svgT.setAttribute("aria-label", napoved || konec() ? `Telo A ima ${kvantov(n)}, telo B ${kvantov(N - n)}.` : "Telesi si izmenjujeta kvante.");
     g("telesi").innerHTML = s;
   };
@@ -115,8 +116,8 @@ SKICE.delitev = (root) => {
     const L = 36;
     const korak = (W - L - 6) / KONEC;
     const X = (n) => L + korak * (n + 0.5);
-    const DNO = 162;
-    const Y = (v) => DNO - 270 * v;
+    const DNO = 142;
+    const Y = (v) => DNO - 230 * v;
     let s = "";
     for (let i = 0; i <= 5; i++) s += `<path class="mr" d="M${L} ${Y(i / 10)}H${W - 6}"/>` + T(L - 6, Y(i / 10) + 4.5, st(i / 10, 1), "de mu");
     const n = zdaj();
@@ -129,9 +130,9 @@ SKICE.delitev = (root) => {
       if (v) o += `<rect class="st ${i === (napoved ? q : n) ? "izb" : ""}" x="${r1(X(i) - korak * 0.36)}" y="${r1(min(DNO - 1, Y(v)))}" width="${r1(korak * 0.72)}" height="${r1(max(1, DNO - Y(v)))}"/>`;
       if (a !== 1 || del < 1) continue;
       const meja = 2 ** -(i + 1);
-      o += `<path class="mej" d="M${r1(X(i) - korak * 0.46)} ${r1(Y(meja))}h${r1(korak * 0.92)}"/>`;
+      if (crtice()) o += `<path class="mej" d="M${r1(X(i) - korak * 0.46)} ${r1(Y(meja))}h${r1(korak * 0.92)}"/>`;
       // Razmerja pišemo le pri prvih stolpcih: naprej so stolpci prenizki in napisi bi se prekrivali.
-      if (i && i <= 4) napisi += T(X(i), Y(max(meja, P(i))) - 6, st(P(i) / P(i - 1), 2), "sr ob");
+      if (i && i <= 4) napisi += T(X(i), Y(max(crtice() ? meja : 0, P(i))) - (i === 3 ? 11 : 6), st(P(i) / P(i - 1), 2), "sr ob");
     }
     if (!napoved && veljavna()) {
       const x = X(oddano.p);
@@ -140,11 +141,11 @@ SKICE.delitev = (root) => {
     s += `<g class="odg">${o}${napisi}</g><path class="os" d="M${L} ${DNO}H${W - 6}"/>`;
     for (let i = 0; i <= NAJ; i++) s += T(X(i), DNO + 17, i, !napoved && i === n ? "sr k" : "sr mu");
     s += T((L + W - 6) / 2, DNO + 35, "kvantov v telesu A", "sr mu");
-    svgG.setAttribute("viewBox", `0 0 ${W} 250`);
-    svgG.setAttribute("aria-label", !napoved && konec() ? `Verjetnosti za 0 do 9 kvantov v telesu A: ${Array.from({ length: KONEC }, (_, i) => verj(P(i))).join("; ")}.` : "Graf verjetnosti");
+    svgG.setAttribute("viewBox", `0 0 ${W} 230`);
+    svgG.setAttribute("aria-label", !napoved && konec() ? `Verjetnosti za 0 do 9 kvantov v telesu A: ${Array.from({ length: KONEC }, (_, i) => verj(P(i))).join("; ")}.${a === 1 ? ` Razmerja prvih petih stolpcev: ${[1, 2, 3, 4].map((i) => st(P(i) / P(i - 1), 2)).join("; ")}.` : ""}` : "Graf verjetnosti");
     g("graf").innerHTML = s;
     // Gumb ostane isti element: menjata se le lega in število, sicer bi se poteg s prstom prekinil.
-    rocaj.setAttribute("transform", `translate(${r1(min(W - 40, max(40, X(n))))} 225)`);
+    rocaj.setAttribute("transform", `translate(${r1(min(W - 40, max(40, X(n))))} 205)`);
     rocaj.classList.toggle("skrit", !napoved && !konec());
     rocaj.setAttribute("aria-valuenow", n);
     rocaj.setAttribute("aria-valuetext", napoved || !konec() ? kvantov(n) : `${kvantov(n)}, verjetnost ${verj(P(n))}`);
@@ -164,6 +165,8 @@ SKICE.delitev = (root) => {
     drsnik.value = a;
     drsnik.setAttribute("aria-valuetext", `${a} od 9`);
     el.querySelector(".leg").hidden = a !== 1;
+    el.querySelector("[data-c]").hidden = !crtice();
+    el.querySelector("[data-v]").hidden = N !== 50;
     velikost.hidden = N !== 9 || !videni.has("3;9") || !videni.has("1;9");
     narisiTelesi();
     narisiGraf();

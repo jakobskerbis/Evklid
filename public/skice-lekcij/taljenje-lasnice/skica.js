@@ -16,7 +16,7 @@ const NAD = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const eksp = (v) => {
   const [m, e] = v.toExponential(1).split("e");
   const pot = `10${e.replace("+", "").replace("-", "⁻").replace(/\d/g, (c) => NAD[c])}`;
-  return m === "1.0" ? pot : `${m.replace(".", ",")}·${pot}`;
+  return m === "1.0" ? pot : `${m.replace(".", ",")}\u2009·\u2009${pot}`;
 };
 const kelvin = (v) => `${st(v, Number.isInteger(v) ? 0 : 1)} K`;
 
@@ -112,7 +112,7 @@ SKICE.lasnica = (root) => {
     for (let v = 0; v <= 5; v++) s += `<path class="mr" d="M${L} ${Y(v)}H${r1(X(T1))}"/>` + B(L - 7, Y(v) + 4.5, v, "de mu");
     for (let v = T0; v <= T1; v += 20) s += `<path class="mr" d="M${r1(X(v))} ${DNO}V${Y(5)}"/>` + B(X(v), DNO + 17, v, "sr mu");
     s += B((L + X(T1)) / 2, DNO + 34, "temperatura (K)", "sr mu");
-    if (videni.has(19) && lg !== 19) s += `<g class="navod"><path class="prej" d="${pot(19, T1)}"/>${B(lg > 19 ? X(T1) - 4 : L + 6, Y(5) + 14, "črtkano: g = 10¹⁹", lg > 19 ? "mu ob de" : "mu ob")}</g>`;
+    if (videni.has(19) && lg !== 19) s += `<g class="navod"><path class="prej" d="${pot(19, T1)}"/></g>`;
     s += `<path class="os navod" d="M${r1(X(n))} ${DNO}V${Y(5)}"/>`;
     const cas = !napoved && t < T1;
     let o = `<path class="c" d="${pot(lg, cas ? t : T1)}"/>`;
@@ -128,6 +128,8 @@ SKICE.lasnica = (root) => {
       const tx = !cas && abs(d) < 14 ? X(Tm()) + (desno ? 14 : -14) : xp + (desno ? -2 : 2);
       s += `<g class="navod"><path class="naps" d="M${r1(xp)} 20V${DNO}"/>${B(tx, 14, "napoved", `k napt${desno ? "" : " de"}`)}</g>`;
     }
+    // Napis pride na vrh, da ga črta napovedi ne prečrta.
+    if (videni.has(19) && lg !== 19) s += `<g class="navod">${B(lg > 19 ? X(T1) - 4 : L + 6, Y(5) + 14, "črtkano: g = 10¹⁹", lg > 19 ? "mu ob de" : "mu ob")}</g>`;
     svgG.setAttribute("viewBox", `0 0 ${W} 223`);
     svgG.setAttribute("aria-label", !napoved && konec() ? `Toplotna kapaciteta ima vrh pri približno ${st(Tm(), 0)} K, visok je ${st(C(Tm()) / 1000, 2)} kJ/(mol K).` : "Graf toplotne kapacitete");
     g("graf").innerHTML = s;

@@ -78,7 +78,7 @@ Vsako posamezno mikrostanje je enako verjetno, vendar je takih, ki pripadajo del
 
 Dve majhni telesi iz enakih oscilatorjev si delita devet kvantov. Telo A ima tri oscilatorje, telo B šest. Najprej napovej, koliko kvantov bo najverjetneje v A, nato preštej razporeditve. Kje je vrh zmnožka $\Omega_A\Omega_B$ in koliko nižji je sosednji stolpec?
 
-Potem telo A skrči na en sam oscilator. Kje pričakuješ vrh zdaj, ko je na oscilator povprečno en kvant? Nazadnje naj bo telo B veliko. Primerjaj razmerja sosednjih stolpcev. Ista števila so v delu »Korak za korakom s številkami«.
+Potem telo A skrči na en sam oscilator, telo B jih ima osem. Na oscilator pride še vedno povprečno en kvant. Kje zdaj pričakuješ vrh? Nazadnje naj bo telo B veliko: $49$ oscilatorjev, skupaj $50$ kvantov. Primerjaj razmerja sosednjih stolpcev s prejšnjimi. Formula za štetje in ista števila so v delu »Korak za korakom s številkami«.
 
 :::skica delitev-kvantov/delitev
 opis: Interaktivna skica. Devet oscilatorjev si deli devet kvantov. Učenec napove, koliko kvantov je najverjetneje v telesu A, nato vidi število razporeditev za vsako delitev. Pri treh oscilatorjih v A in šestih v B je vrh pri 2 kvantih, 4752 od 24310 razporeditev, skoraj enako jih je pri 3, namreč 4620. Ko ima A en sam oscilator, je vrh pri 0 in stolpci padajo, razmerja sosednjih so 0,56; 0,53; 0,50; 0,46. Pri petdesetih oscilatorjih s petdesetimi kvanti so prva razmerja 0,51; 0,51; 0,50, torej skoraj stalna.
