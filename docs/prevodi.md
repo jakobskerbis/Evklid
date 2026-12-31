@@ -1,0 +1,55 @@
+# Prevod Evklida v angleščino
+
+Naročilo j, 30. 12. 2026 (`docs/wiki/odlocitve/ADR-000164.md`): vse, kar vidi učenec, naj bo tudi v angleščini. Nit
+»Prevedi cel Evklid v angleščino«. Slovenščina je edini vir; angleščina iz nje nastane in slovenski prikaz ostane, kot je bil.
+Angleščina je britanska, decimalno ločilo je pika.
+
+## Kdo dobi angleško vsebino
+
+- Vmesnik v angleščini → lekcije, naloge, simulacije in sporočila v angleščini. Nemščina, hrvaščina, italijanščina in
+  madžarščina imajo preveden vmesnik, učna vsebina pa ostane slovenska (`contentLanguage` v `public/i18n/languages.js`).
+- Vrstni red pri klicih API: `?lang=`, glava `X-Evklid-Jezik`, nastavitev učenca, slovenščina. Javne strani: `?l=en`, sicer
+  jezik brskalnika.
+- Kar še ni prevedeno, se pokaže v slovenščini. Nič ne pade in nič ne izgine.
+
+## Deli
+
+| Kaj | Kje je prevod | Kako zaživi | Orodje |
+|---|---|---|---|
+| vmesnik | `public/i18n/ui/en.json` | `t("ključ")` | ročno, vseh 6 živih jezikov |
+| lekcije, listi s formulami, gradiva | `content/prevodi/en/<lessons, formulas, gradiva>/…md` | strežnik izbere datoteko (`server/vsebina/prevod-prikaza.js`) | `scripts/prevodi/lekcije.mjs` |
+| besedila v kodi: naloge, simulacije, laboratorij, 3D, igre | `server/prevodi/en/koda/<pot>.json` | modul se ob strežbi prevede (`server/prevodi/pretvornik.js`, `moduli.js`; v brskalniku `X.js?l=en`) | `scripts/prevodi/koda.mjs` |
+| imena predmetov, sklopov, tem, fakultet | `server/vsebina/imena-tem/en.json`, `en-faks.json` | `imeEn()` v `server/prevodi/imena.js` | `scripts/prevodi/imena.mjs` |
+| sporočila strežnika, e-pošta | `server/prevodi/en/sporocila.json`, `posta.json` | na izhodu odgovora JSON (`server/prevodi/sporocila.js`) | ročno |
+| javne strani | `server/prevodi/en/strani.json` | `server/jedro/strani-en.js` | `scripts/prevodi/strani.mjs` |
+
+Kratke slovenske besede v formulah (indeksi `\text{tr}`, `\text{izk}`) prevede `server/vsebina/besede-formul.js`.
+
+## Pravilnost
+
+- Lekcija: prevajalec dobi samo besedilo, formule in risbe so oznake `⟦k⟧`. Orodje zavrne prevod, v katerem manjka formula,
+  število ali vrstica. Skladnja lekcije (`**Podatki:**`, naslovi razdelkov) ostane v datoteki slovenska in se prevede ob prikazu.
+- Naloga: o pravilnosti vedno odloči slovenska naloga istega semena. Če se angleška razlikuje v številih ali odgovoru, učenec
+  dobi slovensko, strežnik pa to zapiše v dnevnik. `node scripts/prevodi/koda.mjs preveri 20` primerja vse generatorje.
+- Pogoji, zasebnost, garancija in soglasja: velja slovensko besedilo, prevod je v pomoč. V bazo se shrani slovensko.
+
+## Ko spremeniš slovensko besedilo
+
+1. **Lekcija:** angleška datoteka nosi v glavi odtis izvirnika (`izvirnik:`). `node scripts/prevodi/lekcije.mjs stanje` izpiše
+   manjkajoče in zastarele. Zastarel prevod se pokaže naprej, zato ga posodobi v istem PR.
+   `izloci <izvor.md> <izhod.txt>`, prevedi vrstice `št|besedilo`, `sestavi <izvor.md> <prevod.txt>`.
+2. **Koda (naloge, simulacije):** `node scripts/prevodi/koda.mjs stanje`, nato `izloci` in `sestavi`. Nov niz brez prevoda se
+   pokaže slovensko.
+3. **Sporočilo strežnika:** dodaj vrstico v `sporocila.json`; `⟨1⟩` je mesto za vrednost.
+4. **Javna stran:** `node scripts/prevodi/strani.mjs` pokaže, kaj manjka; test `test/jezik/strani-en.test.js` pade, če manjka.
+5. **Ime teme ali predmeta:** `node scripts/prevodi/imena.mjs stanje`.
+
+Pravila za prevajalca: `scripts/prevodi/NAVODILA.md` (lekcije) in `scripts/prevodi/NAVODILA-KODA.md` (koda). Prevaja in pregleda
+Opus ali Fable; plačanih klicev API ni.
+
+## Kaj je še slovensko
+
+- fakultetne lekcije, lekcije za tekmovanja, del gradiv (miselni vzorci, poskusi, projekti, videi) in del imen fakultetnih predmetov (v delu),
+- deli besedil v nalogah, simulacijah, laboratoriju in 3D, ki jih našteje `koda.mjs stanje` (v delu),
+- ustni izpit z AI (`ustno.js`), deljeni kvizi in naloge pilota, imena delov v 3D atlasu (`public/3d/atlas-imena.json`),
+- izpitne pole RIC, literatura, imena izdelkov v Stripu, predračun, skrbniški zasloni.
