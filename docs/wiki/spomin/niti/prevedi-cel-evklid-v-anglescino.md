@@ -3,9 +3,9 @@ nit: Prevedi cel Evklid v angleščino
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-kz8mvz
-commit: "4b4fc3db6bcd"
+commit: "8fb73da3f199"
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T15:54Z
+posodobljeno: 2026-12-31T16:12Z
 prebral: 2026-12-31T16:12Z
 ---
 # Prevedi cel Evklid v angleščino
@@ -16,11 +16,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-PR #1741: napake v slovenskih izvirnikih popravljene (j odobril na kartici 31. 12. »Popravi vse«), 2 pregleda končana, CI teče.
+#1741 (popravki izvirnikov) združen 31. 12.; PR #1743 (6 novih lekcij fizike v angleščini) odprt, pregledan, CI teče.
 
 ## Naslednji korak
 
-Združi #1741, ko je CI zelen (brez [nujno]); nato prevedi 6 novih lekcij fizike in njihovih 6 miselnih vzorcev (lekcije.mjs stanje)
+Združi #1743, ko je CI zelen (brez [nujno], objava ponoči); nato zaključi nit
 
 ## Navodila j v tej niti
 
