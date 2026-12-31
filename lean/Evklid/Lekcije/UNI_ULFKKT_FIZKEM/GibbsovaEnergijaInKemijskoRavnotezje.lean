@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje.md
-sha256: 80cfb149d054302414c758c904cf3d44fd70183d62f34afa58b4dec27601553f
+sha256: 16d6ae784abcd75870312c37341f3b99b6a1515eb1e581bbe973cb102a5f7192
 Model: količine so realna števila v osnovnih enotah SI (J, mol, K), tlaki v aktivnostih so v bar, enote so izpuščene; `R0` = 8,314,
 `K t` = t + 273,15. Naravni zakoni so predpostavke izrekov: prvi zakon `Prvi dU Q W` (dU = Q + W), drugi zakon `Drugi dS Q T`
 (dS ≥ Q/T), dU = T dS − p dV za stalno sestavo, plinska enačba, dG/dT = −S. Kemijski potencial je `mu` = μ° + RT ln a (enačba iz lekcije,
@@ -881,16 +881,16 @@ theorem krvnicka_konstanta : |(-1700 / 2579 : ℝ) - -0.659| ≤ 0.0005 ∧ |Rea
   refine ⟨by rw [abs_le]; constructor <;> norm_num, ?_, (by rw [kr (x := -1700/(8.314*310.15)) (by norm_num [R0, K])]; exact okoli (exp_ocena (-0.6602758) (-0.6582757) (ha := (ln_ocena (a := -0.6635894) (b := -0.6602758) (-1)).2) (hb := (ln_ocena (a := -0.6582757) (b := -0.6443560) (-1)).1)))⟩
   rw [Kr, Real.log_exp, R0, K, abs_le]; constructor <;> norm_num
 
-/-- Primer 4: Q = 0,169, ΔrG = −2,9 kJ/mol (na 0,05), Q < K'; delež F6P je 0,145 (na 0,001).
+/-- Primer 4: Q = 0,169, ΔrG = −2,9 kJ/mol (na 0,05), Q < K'; delež F6P je 0,144 (na 0,0005), lega drsnika 0,145 je na 0,001.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#krvnicka-smer
 besedilo: »$$\Delta_\mathrm{r}G = 1{,}7 + 2{,}579 \cdot (-1{,}78) = -2{,}9\,\mathrm{kJ/mol}.$$« -/
 theorem krvnicka_smer : |(14 / 83 : ℝ) - 0.169| ≤ 0.0005 ∧ |Real.log (14 / 83) - -1.78| ≤ 0.005 ∧
     |(1700 + R0 * K 37 * Real.log (14 / 83)) / 1000 - -2.9| ≤ 0.05 ∧ 14 / 83 < Kr R0 (K 37) 1700 ∧
-    |(14 / (83 + 14) : ℝ) - 0.145| ≤ 0.001 := by
+    |(14 / (83 + 14) : ℝ) - 0.144| ≤ 0.0005 ∧ |(14 / (83 + 14) : ℝ) - 0.145| ≤ 0.001 := by
   have h := (ln_ocena (-3) : (-1.7797835 : ℝ) ≤ Real.log (14 / 83) ∧ Real.log (14 / 83) ≤ -1.7797830)
   have k := abs_le.1 krvnicka_konstanta.2.2
   refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [abs_le]; constructor <;> linarith [h.1, h.2], ?_,
-    lt_of_lt_of_le (by norm_num) (by linarith [k.1] : (0.515 : ℝ) ≤ _), by rw [abs_le]; constructor <;> norm_num⟩
+    lt_of_lt_of_le (by norm_num) (by linarith [k.1] : (0.515 : ℝ) ≤ _), by rw [abs_le]; constructor <;> norm_num, by rw [abs_le]; constructor <;> norm_num⟩
   rw [R0, K, abs_le]; constructor <;> linarith [h.1, h.2]
 
 /-! ## Pogoste napake -/

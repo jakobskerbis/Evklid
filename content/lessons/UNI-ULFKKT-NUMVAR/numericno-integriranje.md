@@ -290,7 +290,7 @@ Hitrost sproščanja toplote pri gorenju zaboja opišemo s funkcijo $f(t) = t e^
    $$0{,}135336 + 1{,}005839 = 1{,}141175$$
    Torej je $T_4 = 0{,}5 \cdot 1{,}141175 \approx 0{,}57059$.
 3. Lihi vrednosti z utežjo $4$ dasta $2{,}551840$. Sredinska vrednost da $2 \cdot 0{,}367879 = 0{,}735758$, robova pa $0{,}270671$. Skupaj je $3{,}558269$, zato je
-   $$S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}59305$$
+   $$S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}593045$$
 4. (b) Odvajamo: $f'(t) = (1 - t)e^{-t}$, $f''(t) = (t - 2)e^{-t}$, $f'''(t) = (3 - t)e^{-t}$, $f^{(4)}(t) = (t - 4)e^{-t}$.
 5. Na $[0;\ 2]$ je $|f''(t)| = (2 - t)e^{-t}$ zmnožek dveh nenegativnih padajočih funkcij, zato je največji pri $t = 0$: $M_2 = 2$. Enako je $|f^{(4)}(t)| = (4 - t)e^{-t}$ in $M_4 = 4$.
 6. Oceni: trapezna $\frac{2 \cdot 2}{12} \cdot 0{,}5^2 \approx 0{,}0833$, Simpsonova $\frac{2 \cdot 4}{180} \cdot 0{,}5^4 \approx 0{,}00278$.
@@ -473,7 +473,8 @@ vrednost: 52+(52-48)/3 | 53.33
 integral: x*exp(-x) | x | 0 | 2 | 1-3*exp(-2)
 odvod: (1-x)*exp(-x) | x | (x-2)*exp(-x)
 odvod: (3-x)*exp(-x) | x | (x-4)*exp(-x)
-vrednost: (4*0.5*exp(-0.5)+2*exp(-1)+4*1.5*exp(-1.5)+2*exp(-2))/6 | 0.59305
+vrednost: (4*0.5*exp(-0.5)+2*exp(-1)+4*1.5*exp(-1.5)+2*exp(-2))/6 | 0.593045
+vrednost: 0.5/3*3.558269 | 0.593045
 vrednost: (0.5*exp(-0.5)+exp(-1)+1.5*exp(-1.5)+exp(-2))/2 | 0.57059
 integral: sqrt(x) | x | 0 | 1 | 2/3
 vrednost: (1/2+sqrt(1/4)+sqrt(1/2)+sqrt(3/4))/4 | 0.64328
