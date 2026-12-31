@@ -197,7 +197,7 @@ $\hat u = 100 \cdot 0{,}25 \cdot 0{,}020 \cdot 157{,}1 \approx 78{,}5\,\mathrm{V
 - **Lenzovo pravilo kot »nasprotuje polju«.** Inducirani tok ne nasprotuje polju, ampak spremembi pretoka. Pri padajočem pretoku inducirani tok polje celo krepi.
 - **Pozabljeno število ovojev ali kot.** Pretok skozi en ovoj je $BA\cos\alpha$, sklopljeni pretok $N$-krat večji. Če pozabiš $N$, je rezultat napačen za faktor $N$.
 - **Gostota polja ob vodniku kot stalna.** Pri zanki ob kablu ne smeš vzeti $B$ v sredini zanke in pomnožiti s ploščino. Polje pada z $1/r$, zato pride logaritem.
-- **Napetost iz meritve brez integrala.** Pri Primeru 2 ne zadošča največja vrednost napetosti krat čas. Pretok je ploščina pod krivuljo $u(t)$.
+- **Pretok iz meritve brez integrala.** Pri Primeru 2 ne zadošča največja vrednost napetosti krat čas. Sprememba sklopljenega pretoka je ploščina pod krivuljo $u(t)$.
 
 ## Povzetek
 

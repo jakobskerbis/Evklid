@@ -712,7 +712,7 @@
   },
   {
    "n": 23,
-   "intro": "Koruzna vešča je metulj, katerega gosenice vrtajo rove v steblih koruze in povzročajo veliko škodo. Znanstveniki so v laboratoriju v dedno snov koruze vnesli gen bakterije, ki živi v tleh. Zaradi tega gena celice koruze izdelujejo beljakovino, ki je strupena za gosenice koruzne vešče, za ljudi in vretenčarje pa ne. Taki koruzi pravimo Bt-koruza.",
+   "intro": "Koruzna vešča je metulj, katerega gosenice vrtajo rove v steblih koruze in povzročajo veliko škodo. Znanstveniki so v laboratoriju v dedno snov koruze vnesli gen bakterije, ki živi v tleh. Zaradi tega gena celice koruze izdelujejo beljakovino, ki je strupena za gosenice koruzne vešče, za ljudi in druge vretenčarje pa ne. Taki koruzi pravimo Bt-koruza.",
    "parts": [
     {
      "id": "a",
@@ -741,7 +741,7 @@
       }
      ],
      "scoring": "1 t. za eno smiselno posledico za okolje (pozitivno ali negativno).",
-     "mistake": "Zapisati, da bo koruza strupena za ljudi. Po opisu beljakovina deluje na gosenice, za ljudi in vretenčarje pa ni strupena; poleg tega vprašanje sprašuje po posledici za okolje."
+     "mistake": "Zapisati, da bo koruza strupena za ljudi. Po opisu beljakovina deluje na gosenice, za ljudi in druge vretenčarje pa ni strupena; poleg tega vprašanje sprašuje po posledici za okolje."
     }
    ]
   },

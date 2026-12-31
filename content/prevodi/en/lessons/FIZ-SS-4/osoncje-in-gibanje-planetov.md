@@ -1,5 +1,5 @@
 ---
-izvirnik: aa4f4611bd5d
+izvirnik: cb10605ad959
 stanje: preverjeno
 avtor: AI
 ---
@@ -22,7 +22,7 @@ We measure distances in the Solar System in **astronomical units**. One astronom
 
 **2. Circular motion you already know.** A stone on a string moves in a circle because the string pulls it towards the centre. The force towards the centre is the **centripetal force** $F_\mathrm{c} = \dfrac{m v^2}{r}$. The stone's speed is constant, its path is a circle, and you choose the period yourself: the faster you whirl it, the shorter it is.
 
-A planet orbiting the Sun is similar to the stone, but differs from it in three ways:
+A planet orbiting the Sun is similar to the stone, but differs from it in four ways:
 
 | | stone on a string | planet around the Sun |
 |---|---|---|

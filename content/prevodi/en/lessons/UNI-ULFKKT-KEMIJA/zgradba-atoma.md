@@ -1,5 +1,5 @@
 ---
-izvirnik: b38a5feeee63
+izvirnik: 9a6ae7065485
 stanje: preverjeno
 avtor: AI
 ---
@@ -23,7 +23,7 @@ Oxygen has $Z = 8$, so $8$ electrons. Two go into $1s$, two into $2s$, and the r
 
 ### In general: from particles to rules
 
-**1. Particles in the atom.** An atom has a positive **nucleus** of protons and neutrons (together: nucleons) and a negative electron cloud. The **atomic number** $Z$ is the number of protons, the **mass number** $A$ is the number of nucleons. Atoms with the same $Z$ and different $A$ are called **isotopes**, e.g. $^{12}\mathrm{C}$ and $^{14}\mathrm{C}$. The nucleus has a diameter of about $10^{-15}\,\mathrm{m}$, the atom about $10^{-10}\,\mathrm{m}$: almost all the mass is in the nucleus, while almost all the volume belongs to the electrons.
+**1. Particles in the atom.** An atom has a positive **nucleus** of protons and neutrons (together: nucleons) and a negative electron cloud. The **atomic number** $Z$ is the number of protons, the **mass number** $A$ is the number of nucleons. Atoms with the same $Z$ and different $A$ are called **isotopes**, e.g. $^{12}\mathrm{C}$ and $^{14}\mathrm{C}$. The nucleus has a diameter from about $10^{-15}\,\mathrm{m}$ (hydrogen) to about $10^{-14}\,\mathrm{m}$ (heavy atoms), the atom about $10^{-10}\,\mathrm{m}$: almost all the mass is in the nucleus, while almost all the volume belongs to the electrons.
 
 **2. Quantisation of energy.** Atoms emit and absorb light only at certain wavelengths (a line spectrum). The energy of an electron in an atom is therefore **quantised**. For the hydrogen atom
 

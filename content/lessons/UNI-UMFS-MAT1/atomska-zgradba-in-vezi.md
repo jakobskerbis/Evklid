@@ -351,6 +351,6 @@ r_\mathrm{MgO} | razdalja med ionoma v MgO | | m
 F_\mathrm{NaCl} | sila med ionoma v NaCl | | N
 F_\mathrm{MgO} | sila med ionoma v MgO | | N
 p_\mathrm{i} | delež ionskega značaja | p_\mathrm{i} = 1 - e^{-0{,}25\,(\Delta\chi)^2} | – | med $0$ in $1$
-\Delta\chi | razlika elektronegativnosti | \Delta\chi = |\chi_A - \chi_B| | –
+\Delta\chi | razlika elektronegativnosti | \Delta\chi = \lvert\chi_A - \chi_B\rvert | –
 \chi_A, \chi_B | elektronegativnosti atomov A in B | | – | Paulingova lestvica
 :::

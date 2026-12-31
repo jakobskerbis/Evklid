@@ -1,5 +1,5 @@
 ---
-izvirnik: 2bf12d454e91
+izvirnik: 0ded50ff9dd6
 stanje: preverjeno
 avtor: AI
 ---
@@ -254,7 +254,7 @@ For a real parameter $a$ we are given the form $q_a(x, y, z) = x^2 + y^2 + z^2 +
 2. The sum of each row is $1 + 2a$, so $A(1, 1, 1) = (1 + 2a)(1, 1, 1)$: the eigenvalue $\lambda_1 = 1 + 2a$.
 3. $A(1, -1, 0) = (1 - a,\ a - 1,\ 0) = (1 - a)(1, -1, 0)$: the eigenvalue $\lambda_2 = 1 - a$.
 4. $A(1, 1, -2) = (1 + a - 2a,\ a + 1 - 2a,\ 2a - 2) = (1 - a)(1, 1, -2)$: again $1 - a$, so this eigenvalue is double. Check with the trace: $(1 + 2a) + 2(1 - a) = 3$.
-5. The vectors $(1, 1, 1)$, $(1, -1, 0)$, $(1, 1, -2)$ are pairwise perpendicular: $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$, $1 - 1 + 0 = 0$. After normalising (lengths $\sqrt3$, $\sqrt2$, $\sqrt6$) they are the columns of an orthogonal $Q$. For $a = 0$ we have $A = I$ and every vector is an eigenvector.
+5. The vectors $(1, 1, 1)$, $(1, -1, 0)$, $(1, 1, -2)$ are pairwise perpendicular: $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$, $1 - 1 + 0 = 0$. After normalising (lengths $\sqrt3$, $\sqrt2$, $\sqrt6$) they are the columns of an orthogonal $Q$. For $a = 0$ we have $A = I$ and every non-zero vector is an eigenvector.
 6. (b) In the principal axes: $q_a = (1 + 2a)u_1^2 + (1 - a)(u_2^2 + u_3^2)$. The form is positive definite if and only if $1 + 2a > 0$ and $1 - a > 0$, that is, for $-\tfrac12 < a < 1$.
 7. (c) For $a = -\tfrac12$ we have $\lambda_1 = 0$ and $\lambda_2 = \lambda_3 = \tfrac32$, so $q_a = \tfrac32(u_2^2 + u_3^2)$. This is zero exactly when $u_2 = u_3 = 0$, that is, for the vectors in the direction of the first principal axis.
 8. Answer: the eigenvalues are $1 + 2a$ (eigenvector $(1, 1, 1)$) and the double $1 - a$ (eigenvectors $(1, -1, 0)$ and $(1, 1, -2)$); the form is positive definite for $-\tfrac12 < a < 1$; for $a = -\tfrac12$, $q_a = 0$ exactly for the vectors $t(1, 1, 1)$, $t \in \mathbb{R}$.

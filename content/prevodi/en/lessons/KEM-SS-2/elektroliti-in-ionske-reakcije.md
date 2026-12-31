@@ -1,5 +1,5 @@
 ---
-izvirnik: bfc3fcd001b3
+izvirnik: 273398a78497
 stanje: preverjeno
 avtor: AI
 ---
@@ -316,7 +316,7 @@ $K_\mathrm{w} = 1.0 \cdot 10^{-14}$ is the ionic product of water. Acetic acid h
 
 As an acid, the hydrogencarbonate ion has $K_\mathrm{a} = 4.7 \cdot 10^{-11}$, so the carbonate ion is a considerably stronger base: $K_\mathrm{b} \approx 2.1 \cdot 10^{-4}$. A $\mathrm{Na_2CO_3}$ solution with a concentration of $0.10\,\mathrm{mol/L}$ has a pH of about $11.7$.
 
-As a base, $\mathrm{HCO_3^-}$ has the constant $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, where $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4.5 \cdot 10^{-7}$, so $K_\mathrm{b} \approx 2.2 \cdot 10^{-8}$. This is greater than its $K_\mathrm{a} = 4.7 \cdot 10^{-11}$, so accepting a proton wins.
+As a base, $\mathrm{HCO_3^-}$ has the constant $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, where $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4.3 \cdot 10^{-7}$, so $K_\mathrm{b} \approx 2.3 \cdot 10^{-8}$. This is greater than its $K_\mathrm{a} = 4.7 \cdot 10^{-11}$, so accepting a proton wins.
 
 ## Preveri se
 

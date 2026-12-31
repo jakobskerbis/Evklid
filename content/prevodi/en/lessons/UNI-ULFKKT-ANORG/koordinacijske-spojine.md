@@ -1,5 +1,5 @@
 ---
-izvirnik: ce2f0a191a4e
+izvirnik: 8cf45d3fa5b7
 stanje: preverjeno
 avtor: AI
 ---

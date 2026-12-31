@@ -77,7 +77,7 @@ To je **fotosinteza**: kisik je stranski produkt. Obratna pot je **aerobno dihan
 
 $$\mathrm{C_6H_{12}O_6} + 6\,\mathrm{O_2} \to 6\,\mathrm{CO_2} + 6\,\mathrm{H_2O}$$
 
-Pri tem iz ene molekule glukoze nastane približno $36$ molekul ATP. Brez kisika (vrenje) nastaneta le $2$.
+Pri tem iz ene molekule glukoze nastane okoli $30$ molekul ATP (starejši učbeniki navajajo $36$ do $38$). Brez kisika (vrenje) nastaneta le $2$.
 
 ## Rešeni primeri
 
@@ -118,9 +118,9 @@ $t = \dfrac{\text{čas od nastanka Zemlje}}{T} \cdot t_\mathrm{p}$
 
 ### Primer 3: bobnar in kisik
 
-Bobnar med hitrim solom potrebuje v mišični celici $720$ molekul ATP. Pri aerobnem dihanju dobi iz ene glukoze $36$ ATP, pri mlečnokislinskem vrenju (brez kisika) le $2$ ATP. Koliko glukoze porabi celica v vsakem primeru in kolikokrat več je potrebuje brez kisika?
+Bobnar med hitrim solom potrebuje v mišični celici $720$ molekul ATP. Pri aerobnem dihanju dobi iz ene glukoze $30$ ATP, pri mlečnokislinskem vrenju (brez kisika) le $2$ ATP. Koliko glukoze porabi celica v vsakem primeru in kolikokrat več je potrebuje brez kisika?
 
-**Podatki:** potreba $720$ ATP, aerobno $36$ ATP na glukozo, brez kisika $2$ ATP na glukozo
+**Podatki:** potreba $720$ ATP, aerobno $30$ ATP na glukozo, brez kisika $2$ ATP na glukozo
 **Iščemo:** število molekul glukoze za oba načina in njuno razmerje
 
 :::formula
@@ -129,13 +129,13 @@ $\text{št. glukoz} = \dfrac{\text{potrebni ATP}}{\text{ATP na glukozo}}$
 
 **Rešitev:**
 
-1. Aerobno: $\dfrac{720}{36} = 20$ molekul glukoze.
+1. Aerobno: $\dfrac{720}{30} = 24$ molekul glukoze.
 2. Brez kisika uporabi isto pravilo, le z $2$ ATP na glukozo. Nato izračunaj še razmerje.
 
 :::premisli
 Koliko glukoze porabi celica brez kisika in kolikokrat več je to?
 ---
-$\dfrac{720}{2} = 360$ molekul glukoze. Razmerje $\dfrac{360}{20} = 18$: brez kisika porabi $18$-krat več glukoze. Zato so imeli organizmi z aerobnim dihanjem po kopičenju kisika veliko prednost.
+$\dfrac{720}{2} = 360$ molekul glukoze. Razmerje $\dfrac{360}{24} = 15$: brez kisika porabi $15$-krat več glukoze. Zato so imeli organizmi z aerobnim dihanjem po kopičenju kisika veliko prednost.
 :::
 
 ## Pogoste napake
@@ -150,7 +150,7 @@ $\dfrac{720}{2} = 360$ molekul glukoze. Razmerje $\dfrac{360}{20} = 18$: brez ki
 - Zemlja je stara okoli $4{,}6$ milijarde let; prvotna atmosfera ni imela kisika.
 - Kemijska evolucija: iz plinov ob energiji nastanejo organske molekule (Millerjev poskus), nato verige, RNA, ki se podvaja, in protobionti z ovojnico.
 - Prvi organizmi (pred okoli $3{,}8$ milijarde let) so bili anaerobni heterotrofni prokarionti.
-- Cianobakterije s fotosintezo sproščajo kisik; ta omogoči ozonsko plast in aerobno dihanje (okoli $36$ ATP na glukozo namesto $2$).
+- Cianobakterije s fotosintezo sproščajo kisik; ta omogoči ozonsko plast in aerobno dihanje (okoli $30$ ATP na glukozo namesto $2$).
 - Endosimbiontska teorija: mitohondrij je bila aerobna bakterija, kloroplast cianobakterija; dokazi so dvojna membrana, lastna krožna DNA, bakterijski ribosomi, delitev na dvoje.
 - Prehod na kopno omogoči ozonska plast; potrebne so prilagoditve proti izsušitvi, za oporo, dihanje zraka in razmnoževanje brez vode.
 
@@ -206,13 +206,13 @@ Predstavljaj si orkester, ki nastaja milijarde let.
 ~ Leta niso sekunde; čas moraš pretvoriti z deležem celotne zgodovine.
 > Od nastanka Zemlje mine $4{,}6 - 2{,}4 = 2{,}2$ mrd let, $\dfrac{2{,}2}{4{,}6} \cdot 276\,\mathrm{s} = 132\,\mathrm{s}$.
 
-? Celica potrebuje $540$ molekul ATP. Koliko glukoze porabi pri aerobnem dihanju, ki da $36$ ATP na glukozo?
+? Celica potrebuje $540$ molekul ATP. Koliko glukoze porabi pri aerobnem dihanju, ki da $30$ ATP na glukozo?
 - $270$
 ~ To je število za vrenje brez kisika ($2$ ATP na glukozo). Aerobno dihanje da več ATP, zato je glukoze manj.
-- $19\,440$
-~ To je zmnožek $540 \cdot 36$. Število glukoz dobiš z deljenjem potrebnega ATP z ATP na eno glukozo.
-+ $15$
-> $\dfrac{540}{36} = 15$ molekul glukoze. Brez kisika bi jih potrebovala $270$, kar je $18$-krat več.
+- $16\,200$
+~ To je zmnožek $540 \cdot 30$. Število glukoz dobiš z deljenjem potrebnega ATP z ATP na eno glukozo.
++ $18$
+> $\dfrac{540}{30} = 18$ molekul glukoze. Brez kisika bi jih potrebovala $270$, kar je $15$-krat več.
 
 :::simboli
 T | starost Zemlje | | leto | 4,6 milijarde let

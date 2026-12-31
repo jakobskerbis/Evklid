@@ -1,5 +1,5 @@
 ---
-izvirnik: 6bc601f2c8fb
+izvirnik: 3e0325493d5d
 stanje: preverjeno
 avtor: AI
 ---
@@ -101,7 +101,7 @@ Key points:
 
 **Definition.** The *eutectoid reaction* is the isothermal transformation of one **solid** phase into two other solid phases. It differs from the eutectic reaction only in that the initial phase is solid.
 
-The boundary between steel and cast iron is $2.11\,\%$ C. Steel with less than $0.77\,\%$ C is **hypoeutectoid**, with more it is **hypereutectoid**. A sketch of the steel region (the boundaries are simplified to straight lines):
+The boundary between steel and cast iron is $2.11\,\%$ C (in some sources, mainly German ones, $2.06\,\%$). Steel with less than $0.77\,\%$ C is **hypoeutectoid**, with more it is **hypereutectoid**. A sketch of the steel region (the boundaries are simplified to straight lines):
 
 :::risba graf
 opis: The steel region in the iron-cementite diagram. The horizontal axis is the mass fraction of carbon from 0 to 2.4 per cent, the vertical axis the temperature from 600 to 1200 degrees Celsius. The A₃ line falls from 912 degrees at 0 per cent to the point S at 0.77 per cent and 727 degrees. The horizontal line A₁ runs at 727 degrees. The A cm line rises from the point S to 2.11 per cent at 1147 degrees. Above A₃ and A cm is austenite γ, between A₃ and A₁ the region α + γ, and to the right of A cm the region γ + Fe₃C. Below A₁ there is α + P to the left of 0.77 per cent and P + Fe₃C to the right.

@@ -84,7 +84,7 @@ Lahko, v mitohondrijih. Ribosomi mitohondrijev so podobni bakterijskim, ker izvi
 
 ### Primer 1: dve celici iz hladilnika
 
-Pod mikroskopom primerjaš kapljico jogurta in malo kvasa, raztopljenega v vodi. Celica A je dolga $2\,\mu\text{m}$, nima jedra, ima celično steno in ribosome. Celica B meri $6\,\mu\text{m}$, ima jedro, mitohondrije, vakuolo in celično steno iz hitina. Katera celica je iz jogurta in katera iz kvasa? Kateri skupini pripada vsaka?
+Pod mikroskopom primerjaš kapljico jogurta in malo kvasa, razmešanega v vodi. Celica A je dolga $2\,\mu\text{m}$, nima jedra, ima celično steno in ribosome. Celica B meri $6\,\mu\text{m}$, ima jedro, mitohondrije, vakuolo in celično steno iz hitina. Katera celica je iz jogurta in katera iz kvasa? Kateri skupini pripada vsaka?
 
 **Podatki:** celica A: $2\,\mu\text{m}$, brez jedra, celična stena, ribosomi; celica B: $6\,\mu\text{m}$, jedro, mitohondriji, vakuola, stena iz hitina
 **Iščemo:** vrsto celice A in B

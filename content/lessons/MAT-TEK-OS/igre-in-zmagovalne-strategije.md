@@ -62,7 +62,7 @@ Bor. Število $12$ je večkratnik števila $3$, zato je to položaj **P** za Ano
 :::premisli
 Zakaj zrcalna strategija ne deluje, če sta kupčka različna, na primer $5$ in $3$, in je na potezi prvi igralec?
 ---
-Ker zrcali tisti, ki *prejme* enaka kupčka. Pri $5$ in $3$ prvi vzame $2$ z večjega kupčka, naredi $3$ in $3$ in od tedaj zrcali sam. Zrcalna strategija tu pripada prvemu igralcu.
+Ker zrcali tisti, ki nasprotniku *pusti* enaka kupčka. Pri $5$ in $3$ prvi vzame $2$ z večjega kupčka, naredi $3$ in $3$ in od tedaj zrcali sam. Zrcalna strategija tu pripada prvemu igralcu.
 :::
 
 **5. Postopek.** Končni položaj → nazaj označuj **P** in **Z** → poišči vzorec ali simetrijo → opiši potezo, ki nasprotniku vedno pusti **P**.

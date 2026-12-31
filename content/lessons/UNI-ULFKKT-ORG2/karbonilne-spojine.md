@@ -17,10 +17,10 @@ Paradoks razreši ena beseda: **polarnost**. Ne gre za to, kako močna je vez, a
 
 1. Kisik je bolj elektronegativen od ogljika, zato elektrone vezi C=O vleče k sebi. Ogljik ima delni pozitivni naboj ($\delta+$), kisik delni negativni ($\delta-$).
 2. Cianidni ion ima na ogljiku prost elektronski par in negativen naboj. Ta par napade $\delta+$ karbonilni ogljik. **Nukleofil** je delec s prostim elektronskim parom (Lewisova baza), ki ta par odda elektronsko revnemu atomu in z njim tvori novo kovalentno vez. **Elektrofil** je elektronsko reven atom ali delec (Lewisova kislina), ki par sprejme.
-3. Hkrati se šibkejša vez $\pi$ med C in O razcepi, njen elektronski par preide na kisik. Nastane **alkoksidni ion**, CH$_3$CH(O$^-$)CN.
+3. Hkrati se vez $\pi$ med C in O razcepi, njen elektronski par preide na kisik. Nastane **alkoksidni ion**, CH$_3$CH(O$^-$)CN.
 4. Alkoksid vzame proton iz vode ali HCN. Nastane **cianohidrin**: spojina s skupinama OH in CN na istem ogljiku.
 
-Pomembno: močna vez $\sigma$ med C in O ostane. Razcepi se le vez $\pi$, ki je šibkejša od vezi $\sigma$. V tem je odgovor na paradoks iz uvoda.
+Pomembno: vez $\sigma$ med C in O ostane. Razcepi se le vez $\pi$: njeni elektroni so nad ravnino in pod ravnino skupine ter že premaknjeni h kisiku, zato jih nukleofil zlahka potisne nanj. Hkrati nastane nova vez $\sigma$ z ogljikom. V tem je odgovor na paradoks iz uvoda.
 
 :::premisli
 Karbonilni ogljik v etanalu je planaren (sp$^2$), v produktu pa tetraedričen. Če bi začeli z butanonom, ali bi dobili en sam enantiomer cianohidrina?

@@ -1,5 +1,5 @@
 ---
-izvirnik: 92ded786bb25
+izvirnik: 5c3bfa1c0c74
 stanje: preverjeno
 avtor: AI
 ---
@@ -105,7 +105,7 @@ In isentropic expansion $s_4 = s_3$. From this we find the **dryness fraction** 
 :::premisli
 Why does a steam power station compress water as a liquid and not as steam? What would happen to the efficiency if the steam were compressed with a compressor, as in a gas turbine?
 ---
-The work of compression is $\int v\,dp$; a liquid has a specific volume a hundred to several thousand times smaller than steam (at $0.1\,\mathrm{bar}$ about $14\,000$ times), so the pump uses only a few kJ/kg. If steam were compressed, the compressor would swallow a large part of the turbine work, as in the Joule cycle, and the efficiency would drop sharply.
+The work of compression is $\int v\,dp$; at the low condenser pressure a liquid has a specific volume many thousands of times smaller than steam (at $0.1\,\mathrm{bar}$ about $14\,500$ times), so the pump uses only a few kJ/kg. If steam were compressed, the compressor would swallow a large part of the turbine work, as in the Joule cycle, and the efficiency would drop sharply.
 :::
 
 **8. Overview of the four cycles.**

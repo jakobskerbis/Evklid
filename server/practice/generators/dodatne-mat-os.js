@@ -126,13 +126,13 @@ const digitAt = (n, p) => Math.floor(n / p) % 10;
 const ROUND_RULE = "\\text{števka desno od mesta zaokroževanja: } 0\\text{–}4 \\Rightarrow \\text{navzdol},\\ 5\\text{–}9 \\Rightarrow \\text{navzgor}";
 
 // Vrsta kota glede na velikost.
-const KOTI = ["ostri kot", "pravi kot", "topi kot", "iztegnjeni kot", "izbočeni kot", "polni kot"];
+const KOTI = ["ostri kot", "pravi kot", "topi kot", "iztegnjeni kot", "udrti kot", "polni kot"];
 const KOT_WHY = {
   "ostri kot": "Ostri kot meri več kot 0° in manj kot 90°.",
   "pravi kot": "Pravi kot meri natanko 90°.",
   "topi kot": "Topi kot meri več kot 90° in manj kot 180°.",
   "iztegnjeni kot": "Iztegnjeni kot meri natanko 180°.",
-  "izbočeni kot": "Izbočeni kot meri več kot 180° in manj kot 360°.",
+  "udrti kot": "Udrti kot meri več kot 180° in manj kot 360°.",
   "polni kot": "Polni kot meri natanko 360°.",
 };
 const kotVrsta = (a) => (a < 90 ? KOTI[0] : a === 90 ? KOTI[1] : a < 180 ? KOTI[2] : a === 180 ? KOTI[3] : a < 360 ? KOTI[4] : KOTI[5]);
@@ -1106,7 +1106,7 @@ export const DODATNE_MAT_OS = [
             hint: "Primerjaj kot s pravim (90°), iztegnjenim (180°) in polnim kotom (360°).",
             given: [`\\alpha = ${deg(a)}`],
             find: ["\\text{vrsta kota}"],
-            formula: "\\text{ostri} < 90^\\circ < \\text{topi} < 180^\\circ < \\text{izbočeni} < 360^\\circ",
+            formula: "\\text{ostri} < 90^\\circ < \\text{topi} < 180^\\circ < \\text{udrti} < 360^\\circ",
             steps: [`Primerjamo: ${KOT_WHY[correct]}`, `$${deg(a)}$ je ${correct}.`],
           });
         }

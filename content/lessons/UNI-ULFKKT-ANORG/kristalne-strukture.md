@@ -313,7 +313,7 @@ Izpeljava gostote zloga: v $f = Z \cdot \tfrac43\pi r^3 / a^3$ vstavimo $r$, izr
 > $a\sqrt2 = 4r$, zato $r = \dfrac{361{,}5\,\mathrm{pm} \cdot \sqrt2}{4} \approx 127{,}8\,\mathrm{pm}$.
 
 ? Na površju Marsa so našli minerale, med njimi okside. $\mathrm{MgO}$ ima strukturo NaCl. Koliko ionov $\mathrm{Mg^{2+}}$ in koliko $\mathrm{O^{2-}}$ pripada eni osnovni celici?
-- 14 in 13
+- 13 in 14
 ~ To so vse narisane krogle. Oglišča, robovi in ploskve si celica deli s sosednjimi celicami.
 - 6 in 6
 ~ 6 je koordinacijsko število (sosedje enega iona), ne število ionov v celici.

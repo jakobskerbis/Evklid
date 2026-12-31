@@ -104,7 +104,7 @@ Pri izentropni ekspanziji je $s_4 = s_3$. Iz tega določimo **suhost** $x_4$ (ma
 :::premisli
 Zakaj parna elektrarna stiska vodo kot kapljevino in ne kot paro? Kaj bi se zgodilo z izkoristkom, če bi paro stiskali s kompresorjem kot plinska turbina?
 ---
-Delo stiskanja je $\int v\,dp$; kapljevina ima sto- do več tisočkrat manjšo specifično prostornino kot para (pri $0{,}1\,\mathrm{bar}$ okoli $14\,000$-krat), zato črpalka porabi le nekaj kJ/kg. Pri stiskanju pare bi kompresor požrl velik del dela turbine, kot pri Joulovem procesu, in izkoristek bi močno padel.
+Delo stiskanja je $\int v\,dp$; kapljevina ima pri nizkem tlaku kondenzatorja več tisočkrat manjšo specifično prostornino kot para (pri $0{,}1\,\mathrm{bar}$ okoli $14\,500$-krat), zato črpalka porabi le nekaj kJ/kg. Pri stiskanju pare bi kompresor požrl velik del dela turbine, kot pri Joulovem procesu, in izkoristek bi močno padel.
 :::
 
 **8. Pregled štirih procesov.**

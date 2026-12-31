@@ -142,7 +142,7 @@ Dva robotka na kolescih stojita drug ob drugem. Prvi ima maso $0{,}4\,\mathrm{kg
 **Iščemo:** pospeška $a_1$ in $a_2$
 
 :::formula
-3. zakon: na drugega deluje enako velika sila; nato $a_1 = \dfrac{F}{m_1}$ in $a_2 = \dfrac{F}{m_2}$
+Tretji zakon: na drugega deluje enako velika sila; nato $a_1 = \dfrac{F}{m_1}$ in $a_2 = \dfrac{F}{m_2}$
 :::
 
 **Rešitev:**

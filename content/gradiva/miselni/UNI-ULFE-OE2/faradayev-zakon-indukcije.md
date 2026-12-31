@@ -21,6 +21,6 @@ stanje: osnutek
   - $\Phi = \frac{\mu_0 i b}{2\pi}\ln\frac{r_2}{r_1}$
   - napaka: $B$ iz sredine zanke
 - Meritev pretoka
-  - pretok je ploščina pod $u(t)$
+  - sprememba pretoka je ploščina pod $u(t)$
   - fluksmeter integrira napetost tuljave
   - Rogowskijeva tuljava meri tok
