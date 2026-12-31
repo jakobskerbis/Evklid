@@ -3,9 +3,9 @@ nit: Prevedi cel Evklid v angleščino
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-kz8mvz
-commit: cba4e186ee66
+commit: aee311007b4d
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T08:49Z
+posodobljeno: 2026-12-31T11:09Z
 prebral: 2026-12-31T10:06Z
 ---
 # Prevedi cel Evklid v angleščino
@@ -16,11 +16,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-#1729 (prevodi) in #1730 (koda, [nujno]) združena 31. 12. 2026; objava na evklid.app teče.
+#1737 (izpitne pole) združen in objavljen 31. 12.; PR #1739 (varovalo enakaVprasanja) odprt, pregled opravljen. Kartica j: popravek napak v slovenskih izvirnikih.
 
 ## Naslednji korak
 
-Preveri evklid.app kot angleški učenec, sporoči j; nato ostanki: lastne izpitne pole, razrezi v strani-en.js linearno, napake v slovenskih izvirnikih v register
+Združi #1739, ko je CI zelen (brez [nujno]); nato izvedi izbiro j na kartici (seznam v /mnt/project-files/evklid/prevod-en/napake-v-slovenskih-izvirnikih.md)
 
 ## Navodila j v tej niti
 
