@@ -212,7 +212,7 @@ async function zberi(app, req) {
     for (const url of naslovi(s, pot)) await get(url);
   }
   // Angleški profil: isti odgovori z angleškimi sporočili in imeni, kot jih dobi odjemalec z glavo jezika.
-  if (contentLanguage(s?.settings?.language || "sl") === "en") for (const [url, txt] of Object.entries(d)) d[url] = JSON.stringify(prevediOdgovor(parse(txt), "en"));
+  if (contentLanguage(s?.settings?.language || "sl") === "en") for (const [url, txt] of Object.entries(d)) d[url] = JSON.stringify(prevediOdgovor(parse(txt), "en", { pot: url.split("?")[0] }));
   const parts = Object.entries(d).map(([url, txt]) => `${JSON.stringify(url)}:${txt}`);
   const json = varenJson(`{"s":${s ? s.id : "null"},"d":{${parts.join(",")}}}`);
   // podatki: za Učno pot v strani (server/jedro/pot-takoj.js), ki jo sestavi iz istih odgovorov.
