@@ -7,7 +7,7 @@ veja: lab-389
 commit: "859bc78829d0"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T08:52Z
+posodobljeno: 2026-12-31T09:11Z
 prebral: 2026-12-31T08:50Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-31T08:50Z
 
 ## Zdaj
 
-AUDIT-389 (naročil j 31. 12. na kartici »Popravi vseh deset«): PR odprt z veje claude/project-thread-fsvpsk, pregled in CI tečeta
+AUDIT-389 popravljen, PR #1732 združen 31. 12.; objava v noči na 1. 1.
 
 ## Naslednji korak
 
-po pregledu in zelenem CI združi, SHA pošlji revizijski niti; nato 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji
+7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji
 
 ## Neizvedeno in znane napake
 
