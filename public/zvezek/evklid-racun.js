@@ -78,10 +78,11 @@ function izEZapisa(st, e) {
   return out.replace(/^0+(?=\d)/, "");
 }
 export function vEnote(besedilo, znana, spremenljivke = []) {
-  // e-zapis števila (2,5e-3, 3E2) kot navadno število (AUDIT-381): sicer črka e ni del števila in enota ni prepoznana
+  // e-zapis števila (2,5e-3, 3E2, .5e3) kot navadno število (AUDIT-381): sicer črka e ni del števila in enota ni
+  // prepoznana; enota sme biti tik za eksponentom (3e2km, AUDIT-394)
   const s = String(besedilo ?? "")
     .replace(/\s*\^\s*/g, "^")
-    .replace(/(?<![\w.,^])(\d+(?:[.,]\d+)?)[eE]([-+−]?\d+)(?![\w.,])/gu, (m, st, e) => izEZapisa(st, Number(e.replace("−", "-"))) ?? m);
+    .replace(/(?<![\w.,^])(\d*[.,]\d+|\d+(?:[.,]\d+)?)[eE]([-+−]?\d+)(?![\d.,])/gu, (m, st, e) => izEZapisa(st, Number(e.replace("−", "-"))) ?? m);
   if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
   const deli = s.split(/\s*(?:→|->|=>|\s+v\s+)\s*/);
   if (deli.length > 2) return null;
