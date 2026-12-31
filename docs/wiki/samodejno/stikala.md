@@ -1,10 +1,10 @@
 # Nastavitve in stikala EVKLID_*
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-23). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit e2c6819b70). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
 Vsako ime `EVKLID_…`, ki ga bere strežnik ali skript. Vrednosti nastavi j na Renderju (Environment) ali v `.env`; ključev in gesel ta stran nikoli ne vsebuje. Stikalo, ki je izdelano, a izklopljeno, je vklopljeno šele, ko ga nastavi j.
 
-Imen: **254**, od tega opisanih v [README](https://github.com/jakobskerbis/Evklid/blob/main/README.md#nastavitve-okolja): **29**. Kjer README molči, je opis komentar iz kode (lahko je skop); prazno polje pomeni, da poglej datoteko. **skript** pomeni, da ime bere samo orodje v `scripts/` (meritve, izdelava), ne strežnik na Renderju.
+Imen: **255**, od tega opisanih v [README](https://github.com/jakobskerbis/Evklid/blob/main/README.md#nastavitve-okolja): **29**. Kjer README molči, je opis komentar iz kode (lahko je skop); prazno polje pomeni, da poglej datoteko. **skript** pomeni, da ime bere samo orodje v `scripts/` (meritve, izdelava), ne strežnik na Renderju.
 
 | Ime | Privzeto | Kaj | Kje v kodi |
 |---|---|---|---|
@@ -117,6 +117,7 @@ Imen: **254**, od tega opisanih v [README](https://github.com/jakobskerbis/Evkli
 | `EVKLID_MAX_TOKENS_DEEP` |  |  | [server/instruktor/claude.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/claude.js) |
 | `EVKLID_MAX_TOKENS_LITE` |  |  | [server/instruktor/claude.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/claude.js) |
 | `EVKLID_MAX_TOKENS_THINK` |  | Razmišljanje Haikuja pri visokem naporu porabi več tisoč žetonov; 5000 je odgovor lahko odrezalo (SŠ, 2026-11-04). *(komentar v kodi)* | [server/instruktor/claude.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/claude.js) |
+| `EVKLID_MERITEV_CAKAJOCE` |  | Ročni zagon delovnega toka z izbiro »cakajoce«: izmeri čakajoče lekcije; nove spremembe pusti naslednji objavi. *(komentar v kodi)* | [server/pilot/meritev-po-objavi.js](https://github.com/jakobskerbis/Evklid/blob/main/server/pilot/meritev-po-objavi.js) |
 | `EVKLID_MERITEV_PO_OBJAVI` |  | le v GitHub Actions z EVKLID_MERITEV_PO_OBJAVI=1 in ključem (delovni tok), nikoli na strežniku (Render), *(komentar v kodi)* | [server/pilot/meritev-po-objavi.js](https://github.com/jakobskerbis/Evklid/blob/main/server/pilot/meritev-po-objavi.js), [scripts/meritve/meritev-po-objavi.mjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/meritve/meritev-po-objavi.mjs), [scripts/vaja-obnove.mjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/vaja-obnove.mjs) |
 | `EVKLID_MERI_IZID` |  | **skript**  | [scripts/meritve/meri-astra.mjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/meritve/meri-astra.mjs), [scripts/meritve/meri-k10-priprava.mjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/meritve/meri-k10-priprava.mjs), [scripts/meritve/meri-naval.mjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/meritve/meri-naval.mjs) +5 |
 | `EVKLID_MOCK` |  | (izjema samo izrecno z EVKLID_MOCK=1; *(komentar v kodi)* | [server/index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/index.js), [server/instruktor/claude.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/claude.js), [server/instruktor/nujno.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/nujno.js) +33 |

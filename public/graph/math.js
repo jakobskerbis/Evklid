@@ -2951,7 +2951,9 @@ const CMPTEX = { "<": "<", ">": ">", "<=": "\\le", ">=": "\\ge", "=": "=", "!=":
 
 export function numTex(v, comma = true) {
   if (!Number.isFinite(v)) return v > 0 ? "\\infty" : v < 0 ? "-\\infty" : "\\text{?}";
-  let s = Math.abs(v) >= 1e15 || (Math.abs(v) < 1e-6 && v !== 0) ? v.toExponential(4).replace(/\.?0+e/, "e") : String(Number(v.toPrecision(12)));
+  // število, ki ga double zapiše z največ 15 mesti (vneseno 1000000000001), ostane celo; daljše (šum: 0,1 + 0,2) na 12 (AUDIT-385)
+  const kratko = /^-?\d*\.?\d*$/.test(String(v)) && String(v).replace(/[-.]/g, "").replace(/^0+/, "").length <= 15;
+  let s = Math.abs(v) >= 1e15 || (Math.abs(v) < 1e-6 && v !== 0) ? v.toExponential(4).replace(/\.?0+e/, "e") : kratko ? String(v) : String(Number(v.toPrecision(12)));
   const m = /^(-?[\d.]+)e([+-]\d+)$/.exec(s);
   if (m) s = `${m[1]}\\cdot 10^{${Number(m[2])}}`;
   return comma ? s.replace(".", "{,}") : s;
@@ -2965,8 +2967,8 @@ export function toTex(node, opt = {}) {
   if (!node) return "";
   const n = node;
   switch (n.k) {
-    case "num":
-      return numTex(n.v, comma);
+    case "num": // dolgo vneseno število (raw, več kot 15 mest) tako, kot je vpisano (AUDIT-385)
+      return n.raw && /^\d+(?:\.\d+)?$/.test(n.raw) ? (comma ? n.raw.replace(".", "{,}") : n.raw) : numTex(n.v, comma);
     case "const":
       return { pi: "\\pi", "π": "\\pi", tau: "\\tau", "τ": "\\tau", e: "e", inf: "\\infty" }[n.name];
     case "var": {
