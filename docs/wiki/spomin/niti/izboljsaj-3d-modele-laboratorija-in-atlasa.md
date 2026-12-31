@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: "3D"
 veja: lab-izbira
-commit: "9b3da9644af5"
+commit: "627126ef7c63"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T01:28Z
+posodobljeno: 2026-12-31T01:29Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,7 +18,7 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-PR #1724 (9b3da9644): test izbire v atlasu z lažjim naborom telo + nov test nalaganja telo-hd; pregled 1 opravljen (sme se združiti), najdba o pokritosti popravljena, CI teče
+PR #1724 na 627126ef7: obe najdbi pregleda popravljeni, CI teče
 
 ## Naslednji korak
 
