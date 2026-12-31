@@ -7,7 +7,7 @@
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** 1. 1. po 5. uri preveri #1717 na evklid.app in zapri nit.
+- **Naslednji korak:** 1. 1. po 5. uri preveri #1717 na evklid.app, izid v enem stavku pošlji niti revizije ChatGPT (AUDIT-387), sporoči j in zapri nit.
 - **Veja:** `claude/project-thread-fkdbjx` na `a9e747637501`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (združen 31. 12. 2026)
 
 ## Izboljšaj 3D modele laboratorija in atlasa
