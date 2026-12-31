@@ -291,7 +291,9 @@ const DISPLAY_FORMULA_RE = /^[ \t]*:::[ \t]*formula[ \t]*\n([\s\S]*?)\n[ \t]*:::
 const ALWAYS_KNOWN = new Set(["π"]);
 export function checkSymbols(body, err, warn) {
   // Blok pred zadnjim velja samo v svojem podrazdelku ### (parseLesson): tam mora stati, biti edini in pokriti njegove formule.
-  const mesta = [...body.matchAll(SYMBOLS_BLOCK_RE)].slice(0, -1).map((m) => podrazdelek(body.slice(0, m.index)));
+  const obseg = [...body.matchAll(SYMBOLS_BLOCK_RE)].map((m) => podrazdelek(body.slice(0, m.index)));
+  if (obseg.length > 1 && obseg.at(-1)) warn("manjka blok »:::simboli« za vso lekcijo: zadnji blok stoji v podrazdelku ###, velja pa povsod");
+  const mesta = obseg.slice(0, -1);
   if (mesta.some((o) => !o)) warn("več blokov »:::simboli«; blok za eno nalogo stoji v njenem podrazdelku ###, drugi so združeni v enega na koncu lekcije");
   const kje = mesta.filter(Boolean).map((o) => `${o.r}|${o.h}`);
   if (new Set(kje).size < kje.length) warn("podrazdelek ### ima več blokov »:::simboli« ali pa se njegov naslov ponovi");

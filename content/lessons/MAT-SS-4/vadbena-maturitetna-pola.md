@@ -476,6 +476,10 @@ d) Določite točko $D$, da bo štirikotnik $ABDC$ paralelogram. (2 točki)
 
 **Točkovanje:** a) $1$ točka za vektorja, $1$ točka za dolžini; b) $1$ točka za $\cos \alpha = \frac{1}{2}$, $1$ točka za $60°$; c) $1$ točka; d) $1$ točka za $\vec{CD} = \vec{AB}$ (ali $\vec{BD} = \vec{AC}$), $1$ točka za $D(2, 4, 1)$.
 
+:::simboli
+\alpha | kot med vektorjema $\vec{AB}$ in $\vec{AC}$ | | ° |
+:::
+
 ### Naloga 14: krajša strukturirana naloga, 7 točk, pola 1 (brez računala)
 
 Dan je izraz $\left(x^2 - \dfrac{2}{x}\right)^6$, $x \neq 0$.
@@ -574,6 +578,11 @@ Lestev, dolga $4{,}5\,\text{m}$, je prislonjena ob navpično steno. Njen spodnji
 
 **Točkovanje:** 1 točka za zapis $\cos \alpha = \frac{1{,}4}{4{,}5}$ (ali enakovredno), 1 točka za kot $71{,}9^\circ$ in 1 točka za višino $4{,}28\,\text{m}$.
 
+:::simboli
+\alpha | kot med lestvijo in tlemi | | ° |
+h | višina, do katere seže lestev | | m |
+:::
+
 ### Naloga 18: kratka naloga, 2 točki, pola 2 (z računalom)
 
 Mesto je imelo leta $2020$ $12\,400$ prebivalcev, leta $2025$ pa $13\,900$. Predpostavite, da število prebivalcev raste eksponentno po zakonu $N(t) = 12\,400 \cdot a^t$, kjer je $t$ število let od leta $2020$. Izračunajte $a$ (zaokrožite na pet decimalnih mest) in napovejte število prebivalcev leta $2035$ (zaokrožite na celo število).
@@ -670,6 +679,10 @@ V pravokotniku $ABCD$ s stranicama $|AB| = 8\,\text{cm}$ in $|BC| = 5\,\text{cm}
 4. Odgovor: verjetnost je približno $0{,}3534$.
 
 **Točkovanje:** 1 točka za ugodno ploščino $\frac{9\pi}{2}\,\text{cm}^2$ (dve četrtini kroga), 1 točka za verjetnost $0{,}3534$.
+
+:::simboli
+P | verjetnost, da je točka dovolj blizu $A$ ali $C$ | | – |
+:::
 
 ### Naloga 23: kratka naloga, 3 točke, pola 2 (z računalom)
 
@@ -828,6 +841,10 @@ c) Izračunajte verjetnost, da sta med njimi vsaj dve semeni rumene sorte. (2 to
 
 **Točkovanje:** a) 1 točka za $\binom{20}{4}$ in $\binom{14}{4}$, 1 točka za $0{,}2066$; b) 1 točka za $6 \cdot \binom{14}{3}$ ugodnih izbir, 1 točka za $0{,}4508$; c) 1 točka za $1 - P(A) - P(B)$, 1 točka za $0{,}3426$.
 
+:::simboli
+P | verjetnost dogodka v oklepaju | | – |
+:::
+
 ### Naloga 29: krajša strukturirana naloga, 7 točk, pola 2 (z računalom)
 
 Pokončni stožec ima stranico $s = 20\,\text{cm}$. Višino stožca označite s $h$.
@@ -855,6 +872,7 @@ s | stranica stožca | | cm |
 h | višina stožca | | cm |
 r | polmer osnovne ploskve | r^2 = s^2 - h^2 | cm |
 V | prostornina stožca | V = \frac{\pi r^2 h}{3} | cm^3 |
+V' | odvod prostornine po višini | V'(h) = \frac{\pi}{3}(400 - 3h^2) | cm^2 |
 \varphi | kot ob vrhu osnega preseka | \tan \frac{\varphi}{2} = \frac{r}{h} | ° |
 :::
 
@@ -924,8 +942,8 @@ p | premica, ki seka krožnico | | |
 t | tangenta na krožnico v točki $A$ | | |
 S | središče krožnice | | |
 r | polmer krožnice | | |
-\varphi | središčni kot $ASB$ | | ° | v formuli za ploščino odseka je v radianih
-S_o | ploščina krožnega odseka | S_o = \frac{r^2}{2}(\varphi - \sin \varphi) | | kot v radianih
+\varphi | središčni kot $ASB$ | | ° | v formuli za ploščino odseka mora biti v radianih
+S_o | ploščina krožnega odseka | S_o = \frac{r^2}{2}(\varphi - \sin \varphi) | | v tej formuli mora biti $\varphi$ v radianih
 k_t | smerni koeficient tangente | | – |
 k_p | smerni koeficient premice $p$ | | – |
 \delta | kot med tangento in premico | \tan \delta = \left\lvert \frac{k_p - k_t}{1 + k_p k_t} \right\rvert | ° |
@@ -957,12 +975,12 @@ c) Povprečna koncentracija v prvih $6$ urah je $\bar c = \dfrac{1}{6} \int_0^6 
 
 :::simboli
 c | koncentracija zdravila v krvi | c(t) = 10t \cdot e^{-0{,}5t} | mg/l |
-c' | hitrost spreminjanja koncentracije (odvod po času) | | |
+c' | hitrost spreminjanja koncentracije (odvod po času) | | mg/(l\,h) |
 \bar c | povprečna koncentracija v prvih $6$ urah | \bar c = \frac{1}{6} \int_0^6 c(t)\,dt | mg/l |
 t | čas po zaužitju v urah | | h |
 u, v | funkciji pri integraciji po delih (per partes) | \int u\,dv = uv - \int v\,du | |
 C | integracijska konstanta | | |
-d | oznaka diferenciala v integralu ($dt$) | | |
+d | oznaka diferenciala ($dt$, $dv$) | | |
 :::
 
 ### Ustno vprašanje 1

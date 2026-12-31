@@ -278,7 +278,7 @@ export function steviloVStevec(value, start, end, ins, maxLength = -1) {
   if (ins !== "(@)/()" || start !== end) return null;
   const v = String(value ?? "");
   const pred = v.slice(0, start);
-  if (/(?:\d[ \u00a0\u202f]\d{3}|[\^_][-−]\d+)(?:[.,]\d+)?$/.test(pred)) return null; // tisočice »1 000«, potenca »x^-5«
+  if (/(?:\d[ \u00a0\u202f]\d{3}|[\^_][-−]\d+)(?:[.,]\d+)?(?:[eE][+\-−]?\d+)?$/.test(pred)) return null; // tisočice »1 000«, potenca »x^-5«
   const n = /(?:^|[^\p{L}\p{N}\p{M}_^√∛⁻/).,'′])(\d+(?:[.,]\d+)?(?:[eE][+\-−]?\d+)?)$/u.exec(pred)?.[1];
   if (!n || (/\d[eE][+\-−]\d+$/.test(pred) && !/e/i.test(n))) return null; // 2e-3 je eno število, x^2e-3 pa del potence (AUDIT-398)
   const text = `(${n})/()`;

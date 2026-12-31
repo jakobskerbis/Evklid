@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/vadbena-maturitetna-pola.md
-sha256: ce0079cb405e4fe1e3ec817a42cdbd0f4c0ce44f1db0663b2e8e98f8d4bc1b98
+sha256: 76265824396b6c728e2c1fa6f1ff3d419bc9871d7a6599fafcd3f23b4fabf153
 Model: enote so izpuščene (dolžine v m ali cm, časi v min, h ali letih, kot so v nalogi), koti so v radianih, stopinje so
 `x·180/π` oziroma `x·(π/180)`. »≈« je |vrednost − približek| ≤ pol enote zadnjega mesta, »4,2766…« pa spodnja in zgornja
 meja na zapisano število decimalk. Pri besedilnih nalogah je model tisti iz lekcije: `N(t) = 12 400·aᵗ`, pH `= −log₁₀ c`,

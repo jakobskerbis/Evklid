@@ -48,9 +48,10 @@ const PRICAKOVANO = {
   "Naloga 24": { v: ["višina valja", "height of the cylinder"] },
   "Naloga 25": { a: ["stranica BC", "side BC"], v_a: ["višina na stranico", "height to side"] },
   "Naloga 26": { T: ["temperatura čaja", "temperature of the tea"], t: ["v minutah", "in minutes"], k: ["konstanta ohlajanja", "cooling constant"] },
+  "Naloga 29": { V: ["prostornina", "volume"], "V'": ["odvod prostornine", "derivative of the volume"] },
   "Naloga 30": { n: ["število let", "number of years"] },
-  "Naloga 31": { t: ["tangenta", "tangent"], k_t: ["smerni koeficient", "slope"], k_p: ["smerni koeficient", "slope"] },
-  "Naloga 32": { t: ["čas po zaužitju", "after taking the medicine"], v: ["po delih", "integration by parts"] },
+  "Naloga 31": { t: ["tangenta", "tangent"], k_t: ["smerni koeficient", "gradient"], k_p: ["smerni koeficient", "gradient"] },
+  "Naloga 32": { t: ["čas po zaužitju", "after taking the drug"], v: ["po delih", "integration by parts"] },
   "Ustno vprašanje 1": { a: ["osnova", "base"] },
   "Ustno vprašanje 2": { a: ["vodilni", "leading"], b: ["vodilni", "leading"] },
   "Ustno vprašanje 3": { n: ["število členov", "number of terms"], d: ["diferenca", "common difference"] },
@@ -115,4 +116,5 @@ test("AUDIT-400: preverjevalnik lekcije preveri vsak obseg posebej", () => {
   assert.match(opozorila(`## Za maturo\n### Naloga 1\n$$k = n$$${blok("k | a | | – |")}## Preveri se\n$$n = 1$$${blok("n | b | | – |")}`).join(), /Naloga 1: .*\bn\b/, "črka naloge manjka v njenem bloku");
   assert.match(opozorila(`## Razlaga\n$k$${blok("k | a | | – |")}## Preveri se\n$k$${blok("k | b | | – |")}`).join(), /več blokov/);
   assert.match(opozorila(`## Za maturo\n### Naloga 1\n$k$${blok("k | a | | – |")}$k$${blok("k | c | | – |")}## Preveri se\n$m$${blok("m | b | | – |")}`).join(), /ima več blokov/);
+  assert.match(opozorila(`## Za maturo\n### Naloga 1\n$k$${blok("k | a | | – |")}### Naloga 2\n$k$${blok("k | b | | – |")}`).join(), /manjka blok/);
 });

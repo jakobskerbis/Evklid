@@ -1,5 +1,5 @@
 ---
-izvirnik: 7869cce99f32
+izvirnik: 76265824396b
 stanje: preverjeno
 avtor: AI
 ---
@@ -477,6 +477,10 @@ d) Find the point $D$ such that the quadrilateral $ABDC$ is a parallelogram. (2 
 
 **Točkovanje:** a) $1$ mark for the vectors, $1$ mark for the lengths; b) $1$ mark for $\cos \alpha = \frac{1}{2}$, $1$ mark for $60°$; c) $1$ mark; d) $1$ mark for $\vec{CD} = \vec{AB}$ (or $\vec{BD} = \vec{AC}$), $1$ mark for $D(2, 4, 1)$.
 
+:::simboli
+\alpha | angle between the vectors $\vec{AB}$ and $\vec{AC}$ | | ° |
+:::
+
 ### Question 14: shorter structured question, 7 marks, Paper 1 (no calculator)
 
 The expression $\left(x^2 - \dfrac{2}{x}\right)^6$, $x \neq 0$ is given.
@@ -575,6 +579,11 @@ A ladder $4.5\,\text{m}$ long is leaning against a vertical wall. Its lower end 
 
 **Točkovanje:** 1 mark for writing $\cos \alpha = \frac{1.4}{4.5}$ (or equivalent), 1 mark for the angle $71.9^\circ$ and 1 mark for the height $4.28\,\text{m}$.
 
+:::simboli
+\alpha | angle between the ladder and the ground | | ° |
+h | height that the ladder reaches | | m |
+:::
+
 ### Question 18: short question, 2 marks, Paper 2 (with a calculator)
 
 In the year $2020$ a town had $12\,400$ inhabitants, and in $2025$ it had $13\,900$. Assume that the number of inhabitants grows exponentially according to the law $N(t) = 12\,400 \cdot a^t$, where $t$ is the number of years since $2020$. Calculate $a$ (round to five decimal places) and predict the number of inhabitants in $2035$ (round to a whole number).
@@ -672,6 +681,10 @@ We choose a point at random in the rectangle $ABCD$ with sides $|AB| = 8\,\text{
 
 **Točkovanje:** 1 mark for the favourable area $\frac{9\pi}{2}\,\text{cm}^2$ (two quarter circles), 1 mark for the probability $0.3534$.
 
+:::simboli
+P | probability that the point is close enough to $A$ or $C$ | | – |
+:::
+
 ### Question 23: short question, 3 marks, Paper 2 (with a calculator)
 
 The ellipse with equation $\dfrac{x^2}{16} + \dfrac{y^2}{9} = 1$ is given. The point $T$ lies on the ellipse in the first quadrant and has x-coordinate $2$. Calculate the coordinates of the foci $F_1$ and $F_2$, the distances $|F_1T|$ and $|F_2T|$ and the size of the angle $\angle F_1TF_2$. Round the distances to two decimal places and the angle to a tenth of a degree.
@@ -693,7 +706,7 @@ a | semi-major axis of the ellipse | | |
 b | semi-minor axis of the ellipse | | |
 e | linear eccentricity (distance from the centre to a focus) | e = \sqrt{a^2 - b^2} | |
 F_1, F_2 | foci of the ellipse | | |
-T | point on the ellipse with abscissa $2$ | | |
+T | point on the ellipse with x-coordinate $2$ | | |
 \varphi | angle between the segments from $T$ to the foci | | ° |
 :::
 
@@ -802,9 +815,9 @@ d) Calculate the angle that the bank of the channel makes with the horizontal at
 **Točkovanje:** a) 1 mark for the width $10\,\text{m}$ and the depth $2\,\text{m}$; b) 1 mark for the integral with limits $-5$ and $5$ and the right sign, 1 mark for the antiderivative, 1 mark for $13.33\,\text{m}^2$; c) 1 mark for $3333\,\text{m}^3$; d) 1 mark for $y'(5) = 0.8$ and 1 mark for the angle $38.7^\circ$.
 
 :::simboli
-S | area of the cross-section of the canal | | m^2 |
-V | volume of water in the full canal | V = S \cdot 250 | m^3 |
-\varphi | angle of inclination of the tangent at the edge of the canal | \tan \varphi = 0.8 | ° |
+S | area of the cross-section of the channel | | m^2 |
+V | volume of water in the full channel | V = S \cdot 250 | m^3 |
+\varphi | angle of inclination of the tangent at the edge of the channel | \tan \varphi = 0.8 | ° |
 d | differential sign in the integral ($dx$) | | |
 :::
 
@@ -828,6 +841,10 @@ c) Calculate the probability that at least two of them are of the yellow variety
 6. Answer: a) $0.2066$; b) $0.4508$; c) $0.3426$.
 
 **Točkovanje:** a) 1 mark for $\binom{20}{4}$ and $\binom{14}{4}$, 1 mark for $0.2066$; b) 1 mark for $6 \cdot \binom{14}{3}$ favourable selections, 1 mark for $0.4508$; c) 1 mark for $1 - P(A) - P(B)$, 1 mark for $0.3426$.
+
+:::simboli
+P | probability of the event in brackets | | – |
+:::
 
 ### Question 29: shorter structured question, 7 marks, Paper 2 (with a calculator)
 
@@ -856,6 +873,7 @@ s | slant height of the cone | | cm |
 h | height of the cone | | cm |
 r | radius of the base | r^2 = s^2 - h^2 | cm |
 V | volume of the cone | V = \frac{\pi r^2 h}{3} | cm^3 |
+V' | derivative of the volume with respect to the height | V'(h) = \frac{\pi}{3}(400 - 3h^2) | cm^2 |
 \varphi | apex angle of the axial section | \tan \frac{\varphi}{2} = \frac{r}{h} | ° |
 :::
 
@@ -925,10 +943,10 @@ p | line that intersects the circle | | |
 t | tangent to the circle at the point $A$ | | |
 S | centre of the circle | | |
 r | radius of the circle | | |
-\varphi | central angle $ASB$ | | ° | in the formula for the area of the segment it is in radians
-S_o | area of the circular segment | S_o = \frac{r^2}{2}(\varphi - \sin \varphi) | | angle in radians
-k_t | slope of the tangent | | – |
-k_p | slope of the line $p$ | | – |
+\varphi | central angle $ASB$ | | ° | in the formula for the area of the segment it must be in radians
+S_o | area of the circular segment | S_o = \frac{r^2}{2}(\varphi - \sin \varphi) | | in this formula $\varphi$ must be in radians
+k_t | gradient of the tangent | | – |
+k_p | gradient of the line $p$ | | – |
 \delta | angle between the tangent and the line | \tan \delta = \left\lvert \frac{k_p - k_t}{1 + k_p k_t} \right\rvert | ° |
 :::
 
@@ -957,13 +975,13 @@ c) The average concentration during the first $6$ hours is $\bar c = \dfrac{1}{6
 **Točkovanje:** a) 1 mark for the derivative, 1 mark for $t = 2$ with a justification of the maximum, 1 mark for $7.36\,\text{mg/l}$; b) 1 mark for $c(7)$ and $c(8)$ with a justification (continuity, change of sign), 1 mark for the first step of bisection, 1 mark for the interval $[7, 7.25]$; c) 1 mark for the choice of $u$ and $dv$, 1 mark for the antiderivative, 1 mark for the value of the integral $4 - 16e^{-3}$, 1 mark for $\bar c \approx 5.34\,\text{mg/l}$.
 
 :::simboli
-c | concentration of the medicine in the blood | c(t) = 10t \cdot e^{-0.5t} | mg/l |
-c' | rate of change of the concentration (derivative with respect to time) | | |
+c | concentration of the drug in the blood | c(t) = 10t \cdot e^{-0.5t} | mg/l |
+c' | rate of change of the concentration (derivative with respect to time) | | mg/(l\,h) |
 \bar c | average concentration in the first $6$ hours | \bar c = \frac{1}{6} \int_0^6 c(t)\,dt | mg/l |
-t | time after taking the medicine, in hours | | h |
+t | time after taking the drug, in hours | | h |
 u, v | functions in integration by parts | \int u\,dv = uv - \int v\,du | |
 C | constant of integration | | |
-d | differential sign in the integral ($dt$) | | |
+d | differential sign ($dt$, $dv$) | | |
 :::
 
 ### Oral question 1

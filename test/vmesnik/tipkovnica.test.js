@@ -119,7 +119,7 @@ test("AUDIT-398: a/b vzame znanstveni zapis 2e-3 kot eno število, ⌫ ga vrne n
   }
   assert.equal(evaluate("(2e-3)/(4)").value, 0.0005);
   // Del potence, spremenljivke ali korena ni število zase, niti le njegov eksponent.
-  for (const v of ["x^2e-3", "x2e-3", "√2e-3"]) assert.equal(steviloVStevec(v, v.length, v.length, "(@)/()"), null, v);
+  for (const v of ["x^2e-3", "x2e-3", "√2e-3", "1 000e3", "12 500e-3", "10^-2e3", "x^−2,5e-3"]) assert.equal(steviloVStevec(v, v.length, v.length, "(@)/()"), null, v);
   for (const [v, r] of [["2e-3+5", "2e-3+(5)/()"], ["2e−3-4", "2e−3-(4)/()"], ["2+3", "2+(3)/()"]]) assert.equal(steviloVStevec(v, v.length, v.length, "(@)/()").value, r);
 });
 
