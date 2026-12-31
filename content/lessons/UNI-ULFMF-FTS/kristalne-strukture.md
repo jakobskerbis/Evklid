@@ -5,11 +5,11 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Silicijevo rezino prekrijejo z masko, v njej pustijo kvadratna okenca in jo potopijo v vročo raztopino $\mathrm{KOH}$. Pod vsakim okencem nastane jamica s štirimi ravnimi stenami. Naklon sten je pri vseh enak: $54{,}7^\circ$. Če isti kristal razrežejo pod drugim kotom, dobijo z enako raztopino in primerno obrnjeno masko žlebove z *navpičnimi* stenami.
+Silicijevo rezino prekrijejo z masko, v njej pustijo primerno zasukana kvadratna okenca in jo potopijo v vročo raztopino $\mathrm{KOH}$. Pod vsakim okencem nastane jamica s štirimi ravnimi stenami. Naklon sten je pri vseh enak: $54{,}7^\circ$. Če isti kristal razrežejo pod drugim kotom, dobijo z enako raztopino in primerno obrnjeno masko žlebove z *navpičnimi* stenami.
 
 Kemija raztopine tega kota ne pojasni. V kapljevini ni nobene posebne smeri. Kot je lahko skrit le v razporedu atomov.
 
-Isti postopek uporabljajo pri sončnih celicah: drobne piramide na površini zmanjšajo odboj svetlobe. V Primeru 2 bomo kot izračunali brez enega samega podatka o siliciju, razen tega, da je njegova mreža kubična.
+Isti postopek uporabljajo pri sončnih celicah: drobne piramide na površini zmanjšajo odboj svetlobe. V Primeru 2 bomo kot izračunali le iz tega, da je mreža silicija kubična in da se najpočasneje raztapljajo ravnine, pravokotne na telesne diagonale kocke.
 
 ## Razlaga
 
@@ -111,7 +111,7 @@ Mreže po simetriji razvrstimo v **sedem kristalnih sistemov**, z dodatnimi toč
 | monoklinski | različni | dva $90^\circ$ |
 | triklinski | različni | različni |
 
-Znak $\ne$ tu pomeni, da simetrija enakosti ne zahteva. Trigonalni sistem je opisan z romboedrsko celico.
+Znak $\ne$ tu pomeni, da simetrija enakosti ne zahteva. Trigonalni sistem je opisan z romboedrsko celico; trigonalni kristali imajo lahko tudi heksagonalno mrežo. Mrež je po vrstah tabele $3 + 2 + 4 + 1 + 1 + 2 + 1 = 14$.
 
 **Izrek.** Če zasuk za kot $\frac{360^\circ}{n}$ tridimenzionalno mrežo preslika vase, je $n$ lahko le $1$, $2$, $3$, $4$ ali $6$.
 
@@ -142,7 +142,7 @@ Heksagonalni gosti zlog (hcp) ima enak $f$ kot fcc, a ni Bravaisova mreža: v ba
 
 ### Smeri in ravnine
 
-**Definicija.** **Smer** $[uvw]$ je smer vektorja $u\vec a + v\vec b + w\vec c$ z najmanjšimi celimi števili. **Millerjevi indeksi** $(hkl)$ družine vzporednih ravnin so najmanjša cela števila v razmerju obratnih vrednosti odsekov na oseh, merjenih v enotah $a$, $b$, $c$. Odseku v neskončnosti pripada $0$. Minus pišemo nad številko: $[1\bar10]$.
+**Definicija.** **Smer** $[uvw]$ je smer vektorja $u\vec a + v\vec b + w\vec c$ z najmanjšimi celimi števili. **Millerjevi indeksi** $(hkl)$ družine vzporednih ravnin so najmanjša cela števila v razmerju obratnih vrednosti odsekov, ki jih ravnina zunaj izhodišča odreže na oseh, merjenih v enotah $a$, $b$, $c$. Odseku v neskončnosti pripada $0$. Minus pišemo nad številko: $[1\bar10]$.
 
 Vse po simetriji enakovredne smeri označimo z $\langle uvw\rangle$, ravnine z $\{hkl\}$.
 
@@ -201,7 +201,7 @@ podnapis: Izhodišče je zadaj spodaj levo, os x proti gledalcu, y desno, z navz
 
 $$d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$$
 
-**Dokaz.** Ravnina z odseki $\frac{a}{h}$, $\frac{a}{k}$, $\frac{a}{l}$ ima enačbo $hx + ky + lz = a$. V pravokotnih koordinatah je njena normala $(h, k, l)$, to je smer $[hkl]$. Sosednja ravnina družine gre skozi izhodišče, razdalja od njega pa je $\frac{a}{\sqrt{h^2 + k^2 + l^2}}$. $\blacksquare$
+**Dokaz.** Ravnina z odseki $\frac{a}{h}$, $\frac{a}{k}$, $\frac{a}{l}$ ima enačbo $hx + ky + lz = a$. V pravokotnih koordinatah je njena normala $(h, k, l)$, to je smer $[hkl]$. V ogliščih kock je $hx + ky + lz$ celoštevilski večkratnik $a$, zato gre sosednja ravnina družine skozi izhodišče. Razdalja od njega je $\frac{a}{\sqrt{h^2 + k^2 + l^2}}$. $\blacksquare$
 
 Kot med ravninama je zato kot med normalama:
 
@@ -217,7 +217,7 @@ Prostorska gostota atomov je ena sama. Enaka je ploskovni gostoti, deljeni z raz
 
 ### Od kristala do pločevine: teksture
 
-Kos kovine je navadno **polikristal**, sestavljen iz mnogo zrn. Če so zrna obrnjena naključno, so lastnosti v povprečju v vseh smereh enake. Če so njihove smeri razporejene neenakomerno, ima snov **teksturo**. V valjani pločevini jo zapišemo z $\{hkl\}\langle uvw\rangle$: ravnine $\{hkl\}$ ležijo v ravnini pločevine, smeri $\langle uvw\rangle$ kažejo v smeri valjanja.
+Kos kovine je navadno **polikristal**, sestavljen iz mnogo zrn. Če so zrna obrnjena naključno, so lastnosti v povprečju v vseh smereh enake. Če so njihove smeri razporejene neenakomerno, ima snov **teksturo**. Za valjano pločevino uporabljamo zapis $\{hkl\}\langle uvw\rangle$, ki pomeni: ravnine $\{hkl\}$ so vzporedne s pločevino, smeri $\langle uvw\rangle$ kažejo v smeri valjanja.
 
 Koliko je to pomembno, pokaže železo. Njegovi kristali se najlaže namagnetijo vzdolž robov kocke, v smereh $\langle100\rangle$. Monokristal, magneten vzdolž takega roba, se nasiti že v polju pod $100\,\mathrm{A/m}$. Za polikristal z zrni v vseh smereh je potrebnih približno $2 \cdot 10^5\,\mathrm{A/m}$, saj je treba magnetizacijo v zrnih zasukati stran od lahkih smeri. V jedru transformatorja je magnetno polje vzdolž pločevine. Ugodna je zato tekstura, pri kateri rob kocke kaže v tej smeri.
 
@@ -290,7 +290,7 @@ $n_a = \dfrac{8}{a^3}$, $\quad \varrho = \dfrac{n_aM}{N_A}$, $\quad d = \dfrac{a
 
 ### Primer 2: skrivnost kota $54{,}7^\circ$
 
-Raztopina $\mathrm{KOH}$ silicij pri ravninah $\{100\}$ razjeda do $400$-krat hitreje kot pri $\{111\}$. (a) Kolikšen je naklon sten jamice na rezini s površino $(100)$? (b) Kako globoka je jamica, ko se stene pod kvadratnim okencem s stranico $100\,\mathrm{\mu m}$ (izmišljen podatek) srečajo? (c) Zakaj so na rezini $(110)$ mogoče navpične stene?
+Raztopina $\mathrm{KOH}$ silicij pri ravninah $\{100\}$ razjeda do $400$-krat hitreje kot pri $\{111\}$. (a) Kolikšen je naklon sten jamice na rezini s površino $(100)$? (b) Kako globoka je jamica, ko se stene pod kvadratnim okencem s stranico $100\,\mathrm{\mu m}$ (izmišljen podatek) srečajo? Stranice okenca so vzporedne s smermi $\langle110\rangle$, v katerih ravnine $\{111\}$ sekajo površino. (c) Zakaj so na rezini $(110)$ mogoče navpične stene?
 
 **Podatki:** površina $(100)$ oziroma $(110)$, stene $\{111\}$, $w = 100\,\mathrm{\mu m}$
 **Iščemo:** kot $\alpha$, globina $t$
@@ -328,12 +328,14 @@ $K = V\,\dfrac{\mathrm d^2E}{\mathrm dV^2}$, $\quad E_0 = -\alpha\,\dfrac{e_0^2}
 4. (c) Privlak: $\dfrac{1{,}7476 \cdot 1{,}43996}{0{,}2820} \approx 8{,}924$ (v $\mathrm{eV}$).
    $$E_0 = -8{,}924 \cdot \left(1 - \frac{1}{7{,}78}\right) \approx -7{,}78\,\mathrm{eV}$$
 5. Na mol je to $7{,}78 \cdot 96{,}485 \approx 751$ (v $\mathrm{kJ/mol}$).
-6. (d) Viri za izmerjeno vrednost navajajo od $764$ do $787\,\mathrm{kJ/mol}$. Odstopamo za $2$ do $5\,\%$. Model je izpustil van der Waalsov privlak in ničelno nihanje, temperaturi meritev $K$ in energije pa nista nujno enaki.
-7. Odgovor: $n \approx 7{,}8$, vezavna energija $7{,}8\,\mathrm{eV}$ na par ali $751\,\mathrm{kJ/mol}$.
+6. (d) Neposredno je ne merimo, dobimo jo iz krožnega procesa. Kristal razstavimo na elementa ($411{,}1$), natrij uparimo ($107{,}5$) in ioniziramo ($495{,}8$), iz molekul klora naredimo atome ($121{,}3$) in jim dodamo elektron ($-348{,}6$). Podatki so v $\mathrm{kJ/mol}$ pri $298\,\mathrm K$ (NIST):
+   $$411{,}1 + 107{,}5 + 495{,}8 + 121{,}3 - 348{,}6 \approx 787$$
+7. To je *entalpija*. Vsebuje delo, ki ga pri stalnem tlaku opravita dva mola nastalega plina ionov, približno $5\,\mathrm{kJ/mol}$. *Energija* je zato približno $782\,\mathrm{kJ/mol}$, naš model je $4\,\%$ nižji. Med drugim je izpustil van der Waalsov privlak, ki vezavo poveča, in ničelno nihanje, ki jo zmanjša. V učbenikih najdeš tudi $764$ ali $769\,\mathrm{kJ/mol}$. Tolikšne razlike prehod med energijo in entalpijo ne pojasni, zato preveri, iz katerih podatkov je vrednost izračunana.
+8. Odgovor: $n \approx 7{,}8$, vezavna energija $7{,}8\,\mathrm{eV}$ na par ali $751\,\mathrm{kJ/mol}$.
 
 ### Primer 4 – zdaj ti: pločevina za transformator
 
-Železova pločevina ima teksturo z ravninami $(110)$ v ravnini pločevine in smerjo $[001]$ vzdolž valjanja. Gostota anizotropijske energije je $w_a = K_1(\alpha_1^2\alpha_2^2 + \alpha_2^2\alpha_3^2 + \alpha_3^2\alpha_1^2)$ z $K_1 = 4{,}8 \cdot 10^4\,\mathrm{J/m^3}$; $\alpha_i$ so kosinusi kotov med magnetizacijo in robovi kocke. Primerjaj magnetizacijo v smereh $[001]$, $[1\bar10]$ in $[1\bar11]$.
+Železova pločevina ima teksturo z ravninami $(110)$ vzporedno s pločevino in smerjo $[001]$ vzdolž valjanja. Gostota anizotropijske energije je $w_a = K_1(\alpha_1^2\alpha_2^2 + \alpha_2^2\alpha_3^2 + \alpha_3^2\alpha_1^2)$ z $K_1 = 4{,}8 \cdot 10^4\,\mathrm{J/m^3}$; $\alpha_i$ so kosinusi kotov med magnetizacijo in robovi kocke. Primerjaj magnetizacijo v smereh $[001]$, $[1\bar10]$ in $[1\bar11]$.
 
 **Podatki:** smeri, $K_1 = 4{,}8 \cdot 10^4\,\mathrm{J/m^3}$
 **Iščemo:** kot proti smeri valjanja in $w_a$
@@ -463,9 +465,9 @@ Druga že $1{,}752$, tretja $1{,}747$.
 
 ## Drugače: Uporaba v stroki
 
-**Sončne celice.** Polirana silicijeva rezina odbije približno tretjino svetlobe. Po jedkanju v vročem $\mathrm{KOH}$ jo pokrijejo piramide z osnovnico okrog mikrometra in odboj pade približno na tretjino prejšnjega. Žarek, ki se odbije od ene stene, zadene še sosednjo.
+**Sončne celice.** Po jedkanju v vročem $\mathrm{KOH}$ polirano silicijevo rezino pokrijejo piramide z osnovnico okrog mikrometra in odboj pade približno na tretjino prejšnjega. Žarek, ki se odbije od ene stene, zadene še sosednjo.
 
-**Mikromehanika.** Ravnine $\{111\}$ delujejo kot vgrajeno merilo: naklon in globino jamice določi kristal, ne trajanje jedkanja, zato so žlebovi in membrane natančni. Na rezinah $(110)$ naredijo utore z navpičnimi stenami.
+**Mikromehanika.** Ravnine $\{111\}$ delujejo kot vgrajeno merilo: naklon sten določi kristal, končno globino jamice pa širina okenca. Ko se stene srečajo, trajanje jedkanja skoraj ni več pomembno, zato so žlebovi natančni. Na rezinah $(110)$ naredijo utore z navpičnimi stenami.
 
 ## Preveri se
 
@@ -578,6 +580,11 @@ vrednost: 18*2.40*10^10*(2.820*10^(-10))^4/(1.7476*2.30708*10^(-28)) | 6.776
 vrednost: 1.7476*1.43996/0.2820 | 8.9237
 vrednost: 8.924*(1-1/7.78) | 7.777
 vrednost: 7.78*96.485 | 750.65
+vrednost: 5.13908*96.485 | 495.84
+vrednost: 3.6127*96.485 | 348.57
+vrednost: 411.1+107.5+495.8+121.3-348.6 | 787.1
+vrednost: 2*8.31446*298.15/1000 | 4.958
+vrednost: 1-751/782 | 0.0396
 vrednost: 2.5165*0.282^6.78/7.78*10^5 | 6.0605
 vrednost: 48000/3 | 16000
 vrednost: 48000/4 | 12000

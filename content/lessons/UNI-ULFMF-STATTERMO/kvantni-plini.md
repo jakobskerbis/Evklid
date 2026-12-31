@@ -134,7 +134,7 @@ je v osnovnem stanju makroskopsko število delcev:
 
 $$\frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2}$$
 
-**Dokaz.** $T_c$ je temperatura, pri kateri je $2{,}612\,V/\lambda^3 = N$, torej $n\lambda^3 = 2{,}612$. Pod njo je meja za vzbujena stanja $N(T/T_c)^{3/2}$, ker je $\lambda^{-3} \propto T^{3/2}$. Preostali so lahko le v osnovnem stanju. Integral ga izpusti, ker je $g(0) = 0$. Da sprejme $N_0$ delcev, zadošča $\mu \approx -k_BT/N_0$, kar je praktično nič, zato je $\zeta \approx 1$. $\blacksquare$
+**Dokaz.** $T_c$ je temperatura, pri kateri je $2{,}612\,V/\lambda^3 = N$, torej $n\lambda^3 = 2{,}612$. Pod njo je meja za vzbujena stanja $N(T/T_c)^{3/2}$, ker je $\lambda^{-3} \propto T^{3/2}$. Preostali so lahko le v osnovnem stanju. Integral ga izpusti, ker je $g(0) = 0$. Posamezno vzbujeno stanje z energijo $\varepsilon$ ima kvečjemu $k_BT/\varepsilon$ delcev. Pri najnižjih je $\varepsilon \propto V^{-2/3}$, to število torej raste le kot $V^{2/3}$ in je v veliki posodi zanemarljivo proti $N \propto V$. Integral zato vzbujena stanja opiše prav. Da osnovno stanje sprejme $N_0$ delcev, zadošča $\mu \approx -k_BT/N_0$, kar je praktično nič, zato je $\zeta \approx 1$. $\blacksquare$
 
 :::risba graf
 opis: Delež bozonov v osnovnem stanju v odvisnosti od temperature, deljene s kritično. Pri temperaturi 0 je delež 1, pri polovici kritične 0,65, pri kritični in nad njo 0.
@@ -151,7 +151,7 @@ V veliki posodi se kondenzacija začne, ko je $k_BT$ še mnogo večji od razmika
 :::premisli
 Tekoči helij $\mathrm{^4He}$ postane supertekoč pri $2{,}18\,\mathrm K$. Atomi $\mathrm{^3He}$ so lažji in imajo pri isti temperaturi celo večjo termično valovno dolžino, pa ta tekočina pri $2\,\mathrm K$ ni supertekoča. Zakaj?
 ---
-Atom $\mathrm{^4He}$ ima sodo število delcev s spinom $\frac{1}{2}$ (dva protona, dva nevtrona, dva elektrona) in je bozon. $\mathrm{^3He}$ jih ima pet in je fermion: v istem stanju je lahko le en atom, zato se tak plin ne more kondenzirati. Supertekoč postane šele pri nekaj tisočinkah kelvina, ko se atomi povežejo v pare, ki se obnašajo podobno kot bozoni.
+Atom $\mathrm{^4He}$ ima sodo število delcev s spinom $\frac{1}{2}$ (dva protona, dva nevtrona, dva elektrona) in je bozon. $\mathrm{^3He}$ jih ima pet in je fermion: v istem stanju je lahko le en atom, zato se tak plin ne more kondenzirati. Tekočina postane supertekoča šele pri nekaj tisočinkah kelvina, ko se atomi povežejo v pare, ki se obnašajo podobno kot bozoni.
 :::
 
 ### Fotoni: bozoni brez stalnega števila
@@ -160,7 +160,7 @@ Stene votline fotone vpijajo in sevajo, zato njihovo število ni predpisano. Rav
 
 $$\langle E\rangle = \frac{\hbar\omega}{\mathrm e^{\hbar\omega/(k_BT)} - 1}$$
 
-To je jedro Planckovega zakona iz lekcije o sevanju. Pri ohlajanju fotoni ne kondenzirajo: preprosto jih je manj. Pri energiji $\varepsilon = pc$ in dveh polarizacijah dobimo z isto vrsto kot prej
+To je jedro Planckovega zakona iz lekcije o sevanju. Pri ohlajanju votline ti fotoni ne kondenzirajo: preprosto jih je manj. Pri energiji $\varepsilon = pc$ in dveh polarizacijah dobimo z isto vrsto kot prej
 
 $$n_\gamma = \frac{1}{\pi^2}\left(\frac{k_BT}{\hbar c}\right)^3\int_0^\infty\frac{x^2\,\mathrm dx}{\mathrm e^x - 1}$$
 
@@ -210,7 +210,7 @@ $T_c = \dfrac{2\pi\hbar^2}{mk_B}\left(\dfrac{n}{2{,}612}\right)^{2/3}$, $\quad \
 
 ### Primer 3 (izpitna raven): kaj drži belo pritlikavko
 
-Model bele pritlikavke ima maso Sonca $1{,}989 \cdot 10^{30}\,\mathrm{kg}$ in polmer Zemlje $6{,}378 \cdot 10^6\,\mathrm m$. Snov je popolnoma ionizirana, na en elektron prideta dva nukleona, temperatura v notranjosti je $10^7\,\mathrm K$. (a) Izračunaj $n$ in $\varepsilon_F$. (b) Je elektronski plin degeneriran? (c) Oceni degeneracijski tlak in ga primerjaj s tlakom jeder $\mathrm{^4He}$. (d) Preveri, ali smemo uporabiti nerelativistični izraz.
+Model bele pritlikavke ima maso Sonca $1{,}989 \cdot 10^{30}\,\mathrm{kg}$ in polmer Zemlje $6{,}378 \cdot 10^6\,\mathrm m$. Računamo s povprečno gostoto. Snov je popolnoma ionizirana, na en elektron prideta dva nukleona, temperatura v notranjosti je $10^7\,\mathrm K$. (a) Izračunaj $n$ in $\varepsilon_F$. (b) Je elektronski plin degeneriran? (c) Oceni degeneracijski tlak in ga primerjaj s tlakom jeder $\mathrm{^4He}$. (d) Preveri, ali smemo uporabiti nerelativistični izraz.
 
 **Podatki:** $M = 1{,}989 \cdot 10^{30}\,\mathrm{kg}$, $r = 6{,}378 \cdot 10^6\,\mathrm m$, $T = 10^7\,\mathrm K$, $2\,\mathrm u$ na elektron
 **Iščemo:** $n$, $\varepsilon_F$, $p$, razmerje $p_F/(m_ec)$
@@ -227,7 +227,7 @@ $n = \dfrac{\varrho}{2\,\mathrm u}$, $\quad p_F = \hbar(3\pi^2n)^{1/3}$, $\quad 
 4. $\varepsilon_F = \dfrac{(2{,}675 \cdot 10^{-22})^2}{2 \cdot 9{,}10938 \cdot 10^{-31}} \approx 3{,}93 \cdot 10^{-14}$ (v $\mathrm J$), torej približno $245\,\mathrm{keV}$.
 5. (b) $k_BT \approx 0{,}86\,\mathrm{keV}$, skoraj tristokrat manj. Plin je močno degeneriran: pri deset milijonih kelvinov je »hladen«.
 6. (c) Elektroni: $p = \frac{2}{5} \cdot 5{,}51 \cdot 10^{35} \cdot 3{,}93 \cdot 10^{-14} \approx 8{,}7 \cdot 10^{21}$ (v $\mathrm{Pa}$). Jeder $\mathrm{^4He}$ je pol manj kot elektronov, njihov klasični tlak je $\dfrac{n}{2}k_BT \approx 3{,}8 \cdot 10^{19}\,\mathrm{Pa}$, manj kot stotina.
-7. (d) $m_ec \approx 2{,}731 \cdot 10^{-22}\,\mathrm{kg\,m/s}$, zato je $\dfrac{p_F}{m_ec} = \dfrac{2{,}675}{2{,}731} \approx 0{,}98$. Elektroni so že relativistični. Pravilna kinetična energija na meji je $\sqrt{p_F^2c^2 + m_e^2c^4} - m_ec^2 \approx 204\,\mathrm{keV}$, naša vrednost je za petino prevelika.
+7. (d) $m_ec \approx 2{,}731 \cdot 10^{-22}\,\mathrm{kg\,m/s}$, zato je $\dfrac{p_F}{m_ec} = \dfrac{2{,}675}{2{,}731} \approx 0{,}98$. Elektroni so že relativistični. Pravilna kinetična energija na meji je $\sqrt{p_F^2c^2 + m_e^2c^4} - m_ec^2 \approx 204\,\mathrm{keV}$, naša vrednost je za petino prevelika. Tudi tlak smo precenili, in sicer za skoraj tretjino. Jedra so mnogo težja in ostanejo nerelativistična.
 8. Odgovor: zvezdo drži tlak elektronov, ki ga določa gostota in ne temperatura. Zato se bela pritlikavka lahko ohlaja, ne da bi se sesedla. Nerelativistični račun da pravi red velikosti, za natančen model ni dovolj dober.
 
 ### Primer 4 – zdaj ti: fotoni prasevanja
@@ -302,7 +302,7 @@ Kalij ima gostoto $862\,\mathrm{kg/m^3}$, molsko maso $39{,}098\,\mathrm{g/mol}$
 1. (a) $n = \dfrac{862 \cdot 6{,}02214 \cdot 10^{23}}{0{,}039098} \approx 1{,}3277 \cdot 10^{28}$ (v $\mathrm{m^{-3}}$).
 2. $k_F = (3\pi^2 \cdot 1{,}3277 \cdot 10^{28})^{1/3} \approx 7{,}325 \cdot 10^9$ (v $\mathrm{m^{-1}}$), $\hbar k_F \approx 7{,}725 \cdot 10^{-25}\,\mathrm{kg\,m/s}$ in $\varepsilon_F = \dfrac{(7{,}725 \cdot 10^{-25})^2}{2 \cdot 9{,}10938 \cdot 10^{-31}} \approx 3{,}275 \cdot 10^{-19}$ (v $\mathrm J$).
 3. To je $2{,}04\,\mathrm{eV}$, $T_F = \dfrac{3{,}275 \cdot 10^{-19}}{1{,}380649 \cdot 10^{-23}} \approx 2{,}37 \cdot 10^4$ (v $\mathrm K$).
-4. (b) $\gamma = \dfrac{\pi^2R}{2T_F} = \dfrac{\pi^2 \cdot 8{,}31446}{2 \cdot 2{,}37 \cdot 10^4} \approx 1{,}73 \cdot 10^{-3}$ (v $\mathrm{J/(mol\,K^2)}$). Izmerjena vrednost je za $14\,\%$ večja: elektroni v kristalu niso povsem prosti.
+4. (b) $\gamma = \dfrac{\pi^2R}{2T_F} = \dfrac{\pi^2 \cdot 8{,}31446}{2 \cdot 2{,}37 \cdot 10^4} \approx 1{,}73 \cdot 10^{-3}$ (v $\mathrm{J/(mol\,K^2)}$). Izmerjena vrednost je za približno $14\,\%$ večja: elektroni v kristalu niso povsem prosti.
 5. (c) $C = 1{,}73 \cdot 10^{-3} \cdot 300 \approx 0{,}52$ (v $\mathrm{J/(mol\,K)}$), klasično pa $12{,}47\,\mathrm{J/(mol\,K)}$. Razmerje je $4{,}2\,\%$.
 6. Odgovor: $\varepsilon_F = 2{,}04\,\mathrm{eV}$, $T_F = 2{,}37 \cdot 10^4\,\mathrm K$, $\gamma = 1{,}73\,\mathrm{mJ/(mol\,K^2)}$, delež $4{,}2\,\%$. Zato pri sobni temperaturi v toplotni kapaciteti kovine prispevek elektronov komaj opazimo.
 
@@ -317,7 +317,7 @@ Delci z maso $m$ se prosto gibljejo v ravnini s ploščino $A$. (a) Pokaži, da 
    $$\mu = k_BT\ln\left(\mathrm e^{\varepsilon_F/(k_BT)} - 1\right)$$
 3. (c) $m \approx 6{,}377 \cdot 10^{-32}\,\mathrm{kg}$ in $\pi\hbar^2 \approx 3{,}4938 \cdot 10^{-68}\,\mathrm{J^2\,s^2}$, zato je $\varepsilon_F = \dfrac{3{,}4938 \cdot 10^{-68} \cdot 3{,}0 \cdot 10^{15}}{6{,}377 \cdot 10^{-32}} \approx 1{,}644 \cdot 10^{-21}$ (v $\mathrm J$), torej $10{,}26\,\mathrm{meV}$.
 4. $k_BT = 25{,}85\,\mathrm{meV}$, razmerje je $\dfrac{10{,}26}{25{,}85} \approx 0{,}3969$ in $\mu = 25{,}85 \cdot \ln(\mathrm e^{0{,}3969} - 1) \approx -18{,}6$ (v $\mathrm{meV}$).
-5. (d) Za bozone je $g$ pol manjša. Število v vzbujenih stanjih je sorazmerno z $-\ln\left(1 - \mathrm e^{\mu/(k_BT)}\right)$. Ko gre $\mu \to 0$, raste brez meje. Vzbujena stanja torej sprejmejo poljubno mnogo delcev in osnovno stanje v veliki ravnini ne dobi končnega deleža.
+5. (d) Za bozone je $g$ pol manjša. Število v vzbujenih stanjih je sorazmerno z $-\ln\left(1 - \mathrm e^{\mu/(k_BT)}\right)$. Ko gre $\mu \to 0$, raste brez meje. Pri stalni ploskovni gostoti iz tega sledi $1 - \mathrm e^{\mu/(k_BT)} = \mathrm e^{-n_2\lambda^2}$. V osnovnem stanju je zato $\mathrm e^{n_2\lambda^2} - 1$ delcev. To število ni odvisno od $A$, delež gre v veliki ravnini proti nič.
 6. Odgovor: $\varepsilon_F = 10{,}3\,\mathrm{meV}$, $\mu(300\,\mathrm K) = -18{,}6\,\mathrm{meV}$. Negativen $\mu$ pove, da je plin pri sobni temperaturi že blizu klasičnega; pri nekaj kelvinih je $\mu \approx \varepsilon_F$.
 
 ### Naloga 3
@@ -328,7 +328,7 @@ a) Izpelji povprečno zasedenost za fermione in bozone. b) Pokaži, da za razred
 
 1. a) Utež zasedenosti $N$ je $q^N$, $q = \mathrm e^{-\beta(\varepsilon - \mu)}$. Fermioni: $\bar n = \frac{0 \cdot 1 + 1 \cdot q}{1 + q}$. Bozoni: $Z_{\mathrm v} = \sum q^N = \frac{1}{1 - q}$ za $q < 1$, $\bar n = \frac{\sum Nq^N}{Z_{\mathrm v}} = \frac{q/(1 - q)^2}{1/(1 - q)} = \frac{q}{1 - q}$. Delimo s $q$ in dobimo $\frac{1}{q^{-1} \pm 1}$.
 2. b) Za razredčen plin je $\bar n \approx \mathrm e^{\mu/(k_BT)}\,\mathrm e^{-\varepsilon/(k_BT)}$. Vsota po stanjih da $N \approx \mathrm e^{\mu/(k_BT)}\,\frac{V}{\lambda^3}$, od tod trditev. Približek je upravičen, če je $n\lambda^3 \ll 1$; potem je $\mu < 0$.
-3. c) Ne drži. Fermionov je v enem stanju največ eden, zato pri $T \to 0$ zasedejo $N$ najnižjih stanj do $\varepsilon_F$. Fotonom število pri ohlajanju pada proti nič. Trditev velja za idealni plin bozonov s stalnim številom, pri $T \to 0$.
+3. c) Ne drži. Fermionov je v enem stanju največ eden, zato pri $T \to 0$ zasedejo $N$ najnižjih stanj do $\varepsilon_F$. Fotonom število pri ohlajanju pada proti nič. Trditev velja za idealni plin bozonov s stalnim številom in enim samim najnižjim stanjem, pri $T \to 0$.
 
 ## Drugače: Na sliki
 
@@ -382,15 +382,15 @@ S $\phi = g$ in stalnim $N$ dobimo $\mu \approx \varepsilon_F\left[1 - \frac{\pi
 
 **Energija in tlak kondenzata.** Z isto vrsto kot za $N_{\mathrm{vzb}}$ dobimo pod $T_c$ energijo $U = \frac{3}{2}k_BT\,\frac{V}{\lambda^3}\sum j^{-5/2}$, kjer je vsota $1{,}341$. Tlak $p = \frac{2U}{3V}$ je odvisen le od temperature. Stiskanje pri stalni $T$ ga ne poveča, le več delcev potisne v osnovno stanje.
 
-**Zakaj ima bela pritlikavka največjo maso.** Tlak, ki uravnoteži gravitacijo, je reda $GM^2/r^4$. Nerelativistični degeneracijski tlak je sorazmeren z $n^{5/3} \propto M^{5/3}/r^5$; izenačitev da $r \propto M^{-1/3}$: težja zvezda je *manjša*. Pri zelo veliki gostoti so elektroni skoraj svetlobno hitri, $\varepsilon \approx pc$, in tlak je sorazmeren z $n^{4/3} \propto M^{4/3}/r^4$. Polmer se pokrajša in ravnovesje je mogoče le pri eni masi. Natančen račun da približno $1{,}4$ mase Sonca.
+**Zakaj ima bela pritlikavka največjo maso.** Tlak, ki uravnoteži gravitacijo, je reda $GM^2/r^4$. Nerelativistični degeneracijski tlak je sorazmeren z $n^{5/3} \propto M^{5/3}/r^5$; izenačitev da $r \propto M^{-1/3}$: težja zvezda je *manjša*. Pri zelo veliki gostoti so elektroni skoraj svetlobno hitri, $\varepsilon \approx pc$, in tlak je sorazmeren z $n^{4/3} \propto M^{4/3}/r^4$. Polmer se pokrajša in ravnovesje je mogoče le pri eni masi. Natančen račun za nevrtečo se zvezdo z dvema nukleonoma na elektron da približno $1{,}4$ mase Sonca.
 
 ## Drugače: Uporaba v stroki
 
-**Astrofizika.** Zveza med maso in polmerom iz prejšnjega razdelka je preizkus modela. Pri dvojnih zvezdah maso določimo iz gibanja, polmer iz izseva in temperature. Bele pritlikavke z maso nad $1{,}4$ mase Sonca po tem modelu ne morejo obstajati.
+**Astrofizika.** Zveza med maso in polmerom iz prejšnjega razdelka je preizkus modela. Pri dvojnih zvezdah maso določimo iz gibanja, polmer iz izseva in temperature. Nevrteče se bele pritlikavke z maso nad približno $1{,}4$ mase Sonca po tem modelu ne morejo obstajati.
 
-**Fizika nizkih temperatur.** Pod nekaj kelvini nihanje kristala zamre hitreje kot linearni prispevek elektronov. Meritev $C/T$ tedaj da $\gamma$ in s tem gostoto stanj pri Fermijevi energiji.
+**Fizika nizkih temperatur.** Pod nekaj kelvini nihanje kristala zamre hitreje kot linearni prispevek elektronov. Razmerje $C/T$, podaljšano do $T = 0$, da $\gamma$ in s tem oceno gostote stanj pri Fermijevi energiji.
 
-**Hladni atomi.** Leta 1995 so v razredčenih parah $\mathrm{^{87}Rb}$ in $\mathrm{^{23}Na}$ prvič opazili kondenzat. V plinu je sil med atomi malo, zato se preprosta teorija z meritvami ujema mnogo bolje kot pri tekočem heliju. Atomi so v pasti, ne v škatli z ravnim dnom, in se jim zato gostota stanj ter z njo eksponent $\frac{3}{2}$ spremenita.
+**Hladni atomi.** Leta 1995 so v razredčenih parah $\mathrm{^{87}Rb}$ in $\mathrm{^{23}Na}$ prvič opazili kondenzat. V razredčenem plinu so atomi daleč narazen in sile med njimi manj pomembne, zato se preprosta teorija z meritvami ujema mnogo bolje kot pri tekočem heliju. V pasti pa eksponent ni $\frac{3}{2}$. Pri harmonični pasti v treh razsežnostih je $\varepsilon$ vsota treh energij nihanja, stanj z energijo do $\varepsilon$ je zato sorazmerno $\varepsilon^3$ in $g \propto \varepsilon^2$. Integral za $N_{\mathrm{vzb}}$ tedaj raste s $T^3$ in delež kondenzata je $1 - (T/T_c)^3$.
 
 ## Preveri se
 
@@ -463,7 +463,7 @@ n | številska gostota | n = \frac{N}{V} | m^{-3}
 n_2 | ploskovna gostota delcev | | m^{-2}
 n_\gamma | številska gostota fotonov | n_\gamma = \frac{2{,}404}{\pi^2}\left(\frac{k_BT}{\hbar c}\right)^3 | m^{-3}
 \lambda | termična valovna dolžina | \lambda = \frac{h}{\sqrt{2\pi mk_BT}} | m
-\zeta | razmerje med kemijskim potencialom in termično energijo v eksponentu | \zeta = \mathrm e^{\mu/(k_BT)} | –
+\zeta | kemijski potencial, zapisan kot utež: potenca z eksponentom $\mu/(k_BT)$ | \zeta = \mathrm e^{\mu/(k_BT)} | –
 j | zaporedna številka člena vrste | | –
 T_c | temperatura kondenzacije | T_c = \frac{2\pi\hbar^2}{mk_B}\left(\frac{n}{2{,}612}\right)^{2/3} | K
 T | temperatura | | K
@@ -508,6 +508,8 @@ vrednost: 1.054572*10^(-34)*(3*pi^2*5.51*10^35)^(1/3)*10^22 | 2.6746
 vrednost: (2.675*10^(-22))^2/(2*9.10938*10^(-31))*10^14 | 3.9276
 vrednost: 3.9276*10^(-14)/(1.602177*10^(-16)) | 245.14
 vrednost: 0.4*5.51*3.93 | 8.662
+vrednost: 0.47*4.184 | 1.9665
+vrednost: 1.97/1.73 | 1.1387
 vrednost: 5.51*10^35/2*1.380649*10^(-23)*10^7/10^19 | 3.804
 vrednost: 2.675*10^(-22)/(9.10938*10^(-31)*2.99792*10^8) | 0.9795
 vrednost: 511*(sqrt(1+0.9795^2)-1) | 204.3

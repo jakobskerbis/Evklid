@@ -11,7 +11,7 @@ stanje: osnutek
   - Wigner-Seitzova ohrani simetrijo mreže
 - Simetrija
   - sedem sistemov, štirinajst mrež
-  - petkratne osi ni, ker je $1 + 2\cos\varphi$ celo število
+  - petkratne osi ni: $1 + 2\cos\varphi$ mora biti celo število
 - Gostota zloga
   - fcc in hcp $0{,}74$, bcc $0{,}68$, diamant $0{,}34$
 - Smeri in ravnine
@@ -19,7 +19,7 @@ stanje: osnutek
   - kubični kristal: $d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}$
   - kot med $(100)$ in $(111)$ je $54{,}7^\circ$
 - Teksture
-  - $\{hkl\}\langle uvw\rangle$: ravnina pločevine in smer valjanja
+  - $\{hkl\}\langle uvw\rangle$: ravnina, vzporedna s pločevino, in smer valjanja
   - železo: lahka smer je $\langle100\rangle$
 - Ionski kristali
   - Madelungova konstanta $\alpha$ zajame geometrijo, $\mathrm{NaCl}$ $1{,}748$
