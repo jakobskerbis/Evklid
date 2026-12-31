@@ -1,8 +1,8 @@
 # Testi po področjih
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 4a13c8de60). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit aee311007b). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **964**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **965**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
@@ -30,4 +30,4 @@ Testnih datotek: **964**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | skripte | 54 | 257 | [test/skripte/](https://github.com/jakobskerbis/Evklid/tree/main/test/skripte/) |
 | varnost | 29 | 90 | [test/varnost/](https://github.com/jakobskerbis/Evklid/tree/main/test/varnost/) |
 | vmesnik | 60 | 467 | [test/vmesnik/](https://github.com/jakobskerbis/Evklid/tree/main/test/vmesnik/) |
-| vsebina | 57 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |
+| vsebina | 58 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |

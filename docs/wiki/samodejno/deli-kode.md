@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 4a13c8de60); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit aee311007b); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -26,7 +26,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `server/priprava/` | 12 | 3375 | [poti.js](https://github.com/jakobskerbis/Evklid/blob/main/server/priprava/poti.js) Poti priprave na test iz zapiskov (docs/priprava.md, PR 2a): seznam, nova, ena, sprememba in izbris priprave ter | – |
 | `server/proces/` | 3 | 161 | [opravila.js](https://github.com/jakobskerbis/Evklid/blob/main/server/proces/opravila.js) Opravila strežnika, ki morajo končati pred zaustavitvijo (REV-SRV-001; server/jedro/zaustavitev.js). | – |
 | `server/varnost/` | 8 | 2382 | [kopije.js](https://github.com/jakobskerbis/Evklid/blob/main/server/varnost/kopije.js) Dnevne varnostne kopije baze in obnova iz kopije (docs/objava.md → »Varnostna kopija«). | – |
-| `server/vsebina/` | 23 | 61545 | [university-extra.js](https://github.com/jakobskerbis/Evklid/blob/main/server/vsebina/university-extra.js) Dodatne naravoslovne fakultete in strokovni predmeti. | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
+| `server/vsebina/` | 23 | 61558 | [university-extra.js](https://github.com/jakobskerbis/Evklid/blob/main/server/vsebina/university-extra.js) Dodatne naravoslovne fakultete in strokovni predmeti. | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
 
 ## public/
 
