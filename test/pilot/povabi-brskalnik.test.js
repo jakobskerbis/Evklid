@@ -36,15 +36,18 @@ async function nastavi(base, store, { birthYear }) {
   return { cookie, id: (await s.json()).id };
 }
 
-async function doUspeha(p, base) {
+// nova: prvi obisk teme s tem profilom (začne se s testom predznanja); posnetki spodaj temo odprejo znova.
+async function doUspeha(p, base, { nova = true } = {}) {
   await p.goto(base + "/");
   await p.waitForSelector(".iq-wrap [data-iq=skip]", { timeout: 15000 }).then((b) => b.click()).catch(() => {});
   await p.waitForSelector("#xp-card .next-row[data-open]", { timeout: 20000 });
   // Nova tema se začne s testom predznanja, ki pride s svojo zahtevo šele za glavo teme. Kdor ga na počasnem strežniku ne
   // počaka, odgovori na njegovo nalogo namesto na vajo in napisa o osvojeni temi ni (CI, 30. 12. 2026).
-  const pretest = p.waitForResponse((r) => r.request().method() === "POST" && /\/pretest$/.test(new URL(r.url()).pathname), { timeout: 20000 });
-  await p.click("#xp-card .next-row[data-open]");
-  const pt = await (await pretest).json();
+  const [odgovor] = await Promise.all([
+    nova ? p.waitForResponse((r) => r.request().method() === "POST" && /\/pretest$/.test(new URL(r.url()).pathname), { timeout: 20000 }) : null,
+    p.click("#xp-card .next-row[data-open]"),
+  ]);
+  const pt = await odgovor?.json();
   if (pt?.task && !pt.skip && !pt.finished) {
     await p.waitForSelector("#p-skip", { timeout: 15000 });
     for (let i = 0; i < 6 && !(await p.locator("#pt-practice").count()); i++) {
@@ -53,10 +56,11 @@ async function doUspeha(p, base) {
       await p.waitForFunction((h) => document.querySelector("#practice").innerHTML !== h && document.querySelector("#pt-practice, #p-skip:not([disabled])"), prej, { timeout: 15000 });
     }
     await p.click("#pt-practice");
-  } else await p.click("#t-practice");
+  } else await p.click("#t-practice", { timeout: 15000 });
   await p.waitForSelector("#ex-next, #practice .task .task-text", { timeout: 15000 });
   if (await p.locator("#ex-next").isVisible()) await p.click("#ex-next");
-  await p.waitForSelector("#practice .task .task-text", { timeout: 15000 });
+  // Vaja (data-task-id), ne rešeni primer, ki je do odgovora strežnika še na zaslonu.
+  await p.waitForSelector("#practice .card.task[data-task-id] .task-text", { timeout: 15000 });
   const choice = p.locator("#practice .task .choices .choice");
   if (await choice.count()) await choice.first().click();
   else {
@@ -149,7 +153,7 @@ test("povabilo po osvojeni temi: kartica, Kopiraj, Ne zdaj, 7 dni", opts, async 
       const c = await chromium.newContext({ ...o, serviceWorkers: "block" });
       try {
         const p = await stran(c, base, cookie, id, init);
-        await doUspeha(p, base).catch(async (e) => {
+        await doUspeha(p, base, { nova: false }).catch(async (e) => {
           await p.screenshot({ path: `${SHOTS}/napaka-${ime}` });
           throw e;
         });
