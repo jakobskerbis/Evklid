@@ -303,7 +303,7 @@ $\tilde\nu_{\mathrm D} = \tilde\nu_{\mathrm H}\sqrt{\dfrac{\mu_{\mathrm H}}{\mu_
 
 **Rešitev:**
 
-1. $\tilde\nu_{\mathrm D} = 2900 \cdot \sqrt{0.9297/1.7246} \approx 2129$ (v $\mathrm{cm^{-1}}$).
+1. $\tilde\nu_{\mathrm D} = 2900 \cdot \sqrt{0.9297/1.7246} \approx 2129$ (in $\mathrm{cm^{-1}}$).
 2. Both bonds have the same curve and the same top of the barrier. $\mathrm{C{-}D}$ starts lower, so it has to get over a higher barrier; the difference is $\Delta E_0$.
 3. Continue on your own: calculate $\Delta E_0$ and the ratio, with $RT = 2.579\,\mathrm{kJ/mol}$.
 

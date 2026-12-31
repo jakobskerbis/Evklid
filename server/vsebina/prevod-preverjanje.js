@@ -22,7 +22,7 @@ const jedro = (f, en) =>
   f
     .replace(/^\$\$?|\$\$?$/g, "")
     .replace(/[.,;\s]+$/, "")
-    .replace(/\\operatorname\{(?:sl|tr)\}/g, "¤") // sled matrike
+    .replace(/\\(?:operatorname\{(?:sl|tr)|mathrm\{(?:Sl|Tr))\}/g, "¤") // sled matrike
     .replace(/\\mathrm\{AE\}/g, "\\mathrm{AU}") // astronomska enota
     .replace(/([_^])\{\s*\p{Ll}{3,}\s*\}/gu, "$1¤")
     .replace(/\\(?:operatorname|mathrm|text)\{tg\}|\\tg(?![a-zA-Z])/g, "\\tan ")
@@ -67,7 +67,7 @@ const besedila = (md) =>
 
 /** Vrstice, v katerih je najbrž ostala slovenščina: [{ beseda, vrstica }]. */
 export function slovenskiOstanki(md) {
-  const out = [];
+  const out = [...stripRacunBlocks(md).matchAll(/^.*\(v (?=\$).*$/gm)].map((m) => ({ beseda: "v", vrstica: m[0].trim().slice(0, 140) })); // »(v $\mathrm{s}$)«
   for (const vrstica of besedila(stripRacunBlocks(md)).split("\n")) {
     const v = vrstica.replace(/\*\*|\bKI\b|\bKi-67\b/g, ""); // KI je kalijev jodid, Ki-67 beljakovina
     const b = SL_BESEDE.exec(v)?.[0] || (/(?<!\p{L})\p{Ll}*[čšž]\p{Ll}*(?!\p{L})/u.exec(v.replace(/\*[^*\n]+\*/g, " ").replace(/[“"][^”"]*[”"]/g, " ")) || [])[0];

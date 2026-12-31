@@ -283,7 +283,7 @@ export function sestavi(src, prevodTxt) {
     if (blok === null && t.startsWith("|")) out[i] = out[i].replace(/(\|\s*)([IVX]{1,4})\.(?=\s)/g, "$1$2"); // »II.« (drugi) → »II«
     if (!rabljene.has(i)) {
       if (blok === null && /^[=~] /.test(t)) out[i] = out[i].replace(/(\d),(?=\d)/g, "$1.");
-      else if (blok === null) out[i] = formulaVrstice(t.startsWith("|") || /^[+\-−]?[\s\d,]+$/.test(t) ? decimalnePike(out[i]) : out[i], mnogovrstica(vrstice, i));
+      else if (blok === null) out[i] = enotaVOklepaju(formulaVrstice(t.startsWith("|") || /^[+\-−]?[\s\d,]+$/.test(t) ? decimalnePike(out[i]) : out[i], mnogovrstica(vrstice, i)));
       else if (blok === "r" && /(?<!\\)\|/.test(t) && !/:/.test(t.split("|")[0])) out[i] = out[i].split(/(?<!\\)\|/).map((d, k) => (k === 2 || k > 3 ? formulaEn(d) : d)).join("|");
     } else if (blok === null && /^(?:= |~ [-−]?\d)/.test(t)) {
       const d = out[i].split("|");
@@ -302,6 +302,8 @@ export function sestavi(src, prevodTxt) {
 // Vrstica samih števil (tabela, pisno računanje), ki je prevajalec ne dobi: 0,5 → 0.5. Seznam »1, 2« ali »1,2,3«, par »(1,2)« in
 // formule ($…$) ostanejo.
 const decimalnePike = (s) => s.split(/(\$[^$]*\$)/).map((d, k) => (k % 2 ? d : d.replace(/(?<![\d,([{])(\d+),(\d+)(?![\d,])/g, "$1.$2"))).join("");
+// »… ≈ 63,86$ (v $\mathrm{MHz}$)«: vrstica je sicer brez besedila, zato je prevajalec ne dobi.
+const enotaVOklepaju = (s) => s.replace(/\(v (?=\$)/g, "(in ");
 // Je vrstica znotraj večvrstične $$ … $$?
 function mnogovrstica(v, i) {
   let n = 0;

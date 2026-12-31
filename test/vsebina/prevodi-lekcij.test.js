@@ -59,6 +59,15 @@ test("v prevodih ni slovenskih ostankov", () => {
   assert.deepEqual(ostanki.slice(0, 40), []);
 });
 
+test("enota v oklepaju: »(v $…$)« v vrstici brez drugega besedila postane »(in $…$)«", () => {
+  const vrstica = "$f = 42{,}5 \\cdot 1{,}5 \\approx 63{,}9$ (v $\\mathrm{MHz}$).";
+  assert.deepEqual(slovenskiOstanki(vrstica).map((o) => o.beseda), ["v"]);
+  const { md, napake } = sestavi(vrstica, "");
+  assert.deepEqual(napake, []);
+  assert.match(md, /\(in \$\\mathrm\{MHz\}\$\)/);
+  assert.deepEqual(slovenskiOstanki(md), []);
+});
+
 test("primerjajPrevod najde drugačen pravilni odgovor, število, formulo in blok RACUN", () => {
   const f = VSE.find((x) => x.includes(`${path.sep}lessons${path.sep}`) && /^= .*\d/m.test(fs.readFileSync(x, "utf8")) && !zastarel(fs.readFileSync(path.join(CONTENT, path.relative(EN, x)), "utf8"), fs.readFileSync(x, "utf8")));
   assert.ok(f);
