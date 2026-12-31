@@ -1,21 +1,23 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `befdcd6ae4`. Vsebina nazadnje spremenjena: 2026-12-31 09:20 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6a66388847`. Vsebina nazadnje spremenjena: 2026-12-31 09:50 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `6f13cd5aa20a`. **Odprtih PR:** 27.
+- **Objava:** na evklid.app teče `6f13cd5aa20a`. **Odprtih PR:** 26.
 
 ## Združeno, a še ne objavljeno
 
+- Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, 397, 399) (#1736)
+- Zvezek: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394) (#1734)
 - Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) (#1732)
 
 ## Niti
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | #1736 čaka CI, nato združitev | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-31 09:20Z |
+| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | nič ne teče | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-31 09:50Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | AUDIT-389 popravljen, PR #1732 združen 31. 12.; objava v noči na 1. 1. | 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji | 2026-12-31 09:11Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | #1729 (prevodi) in #1730 (koda, [nujno]) združena 31. 12. 2026; objava na evklid.app teče. | Preveri evklid.app kot angleški učenec, sporoči j; nato ostanki: lastne izpitne pole, razrezi v strani-en.js linearno, napake v slovenskih izvirnikih v register | 2026-12-31 08:49Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | #1717 (AUDIT-387) združen 31. 12. 2026; #1714 je v živo. | 1. 1. po 5. uri preveri #1717 na evklid.app, izid v enem stavku pošlji niti revizije ChatGPT (AUDIT-387), sporoči j in zapri nit. | 2026-12-31 06:17Z |

@@ -1,11 +1,11 @@
 {
  "pri": [
   {
-   "number": 1736,
-   "title": "Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, 397, 399)",
+   "number": 1737,
+   "title": "[nujno] Izpitne pole v angleščini",
    "draft": false,
    "head": {
-    "ref": "claude/project-thread-nlvj2s-a393"
+    "ref": "claude/project-thread-kz8mvz"
    }
   },
   {
@@ -14,14 +14,6 @@
    "draft": false,
    "head": {
     "ref": "claude/project-thread-onj59l-n539-deset"
-   }
-  },
-  {
-   "number": 1734,
-   "title": "Zvezek: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-oq9k7t-a394"
    }
   },
   {
@@ -248,7 +240,7 @@
   "1726": "združen 31. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
@@ -256,6 +248,8 @@
  },
  "objavljeno": "6f13cd5aa20a",
  "neobjavljeno": [
-  "Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) (#1732)"
+  "Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) (#1732)",
+  "Zvezek: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394) (#1734)",
+  "Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, 397, 399) (#1736)"
  ]
 }
