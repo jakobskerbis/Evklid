@@ -1285,7 +1285,7 @@
      "ways": [
       {
        "title": "Razlaga",
-       "text": "Po endosimbiontski hipotezi je večja celica (podobno, kot ameba danes zajema alge) s fagocitozo zajela manjšo **fotosintetsko prokariontsko celico – cianobakterijo** – in je ni prebavila. Zajeta celica je v njej preživela, ji dajala organske snovi iz fotosinteze in postopno postala kloroplast.\n\nZa to govorijo značilnosti današnjih kloroplastov:\n- obdajata ju **dve membrani** (notranja izvira iz cianobakterije, zunanja iz membrane gostiteljice),\n- imajo **lastno krožno DNA**, podobno bakterijski,\n- imajo **manjše ribosome**, kakršni so pri bakterijah,\n- **delijo se samostojno** z delitvijo na dvoje."
+       "text": "Po endosimbiontski hipotezi je večja celica (podobno, kot ameba danes zajema alge) s fagocitozo zajela manjšo **fotosintetsko prokariontsko celico – cianobakterijo** – in je ni prebavila. Zajeta celica je v njej preživela, ji dajala organske snovi iz fotosinteze in postopno postala kloroplast.\n\nZa to govorijo značilnosti današnjih kloroplastov:\n- obdajata jih **dve membrani** (notranja izvira iz cianobakterije, zunanja iz membrane gostiteljice),\n- imajo **lastno krožno DNA**, podobno bakterijski,\n- imajo **manjše ribosome**, kakršni so pri bakterijah,\n- **delijo se samostojno** z delitvijo na dvoje."
       }
      ],
      "mistake": "Prednik kloroplasta ni bila evkariontska alga ali mitohondrij. Mitohondrij je nastal po enaki poti, vendar iz aerobne (nefotosintetske) bakterije."
@@ -1602,12 +1602,12 @@
      "points": 1,
      "format": "open",
      "text": "Za zatiranje topinamburja priporočajo, da ga v istem letu večkrat pokosimo. Pojasni, zakaj redna košnja rastlino izčrpa.",
-     "answer": "S košnjo odstranimo liste, zato rastlina ne more fotosintetizirati. Za vsako ponovno rast porabi zaloge (sladkor inulin) iz gomoljev, ki jih ne more obnoviti, zato se zaloge izčrpajo in novih gomoljev ni.",
+     "answer": "S košnjo odstranimo liste, zato rastlina ne more fotosintetizirati. Za vsako ponovno rast porabi zaloge (polisaharid inulin) iz gomoljev, ki jih ne more obnoviti, zato se zaloge izčrpajo in novih gomoljev ni.",
      "scoring": "1 točka: odstranjeni listi – ni fotosinteze **in** poraba založnih snovi iz gomoljev, ki se ne obnovijo.",
      "ways": [
       {
        "title": "Po korakih",
-       "text": "1. Spomladi poganjki zrastejo na račun **založnih snovi v gomoljih** (topinambur shranjuje sladkor inulin).\n2. Ko ima rastlina liste, s **fotosintezo** izdela nove sladkorje in jih del pošlje v nove gomolje.\n3. Košnja odstrani liste, preden rastlina povrne porabljeno. Rastlina mora znova odgnati – in znova porabi zaloge iz gomoljev.\n4. Po več košnjah so zaloge porabljene, novi gomolji ne nastanejo ali so zelo majhni, rastlina oslabi in naslednje leto ne odžene ali odžene šibko."
+       "text": "1. Spomladi poganjki zrastejo na račun **založnih snovi v gomoljih** (topinambur shranjuje polisaharid inulin).\n2. Ko ima rastlina liste, s **fotosintezo** izdela nove sladkorje in jih del pošlje v nove gomolje.\n3. Košnja odstrani liste, preden rastlina povrne porabljeno. Rastlina mora znova odgnati – in znova porabi zaloge iz gomoljev.\n4. Po več košnjah so zaloge porabljene, novi gomolji ne nastanejo ali so zelo majhni, rastlina oslabi in naslednje leto ne odžene ali odžene šibko."
       }
      ],
      "mistake": "Košnja rastline ne izčrpa zato, ker bi »izgubila vodo« ali ker bi poškodovali korenine: gomolji ostanejo v tleh nepoškodovani. Rastlino izčrpa porabljanje zalog brez možnosti, da jih s fotosintezo nadomesti."
@@ -1833,7 +1833,7 @@
      "ways": [
       {
        "title": "Po korakih",
-       "text": "1. Normalno se večina $\\mathrm{Na^+}$ iz primarnega seča vrne v kri. Ko se vračajo ioni, se koncentracija snovi v okoliškem tkivu poveča in **voda jim z osmozo sledi** v kri.\n2. Diuretik vračanje $\\mathrm{Na^+}$ zavre: več $\\mathrm{Na^+}$ **ostane v seču**.\n3. Ker ostane v seču več raztopljenih snovi, se vanj vrača manj vode – voda ostane v seču, zato je **seča več**.\n\nŠportnik izgubi vodo in soli (hitro izgubi telesno maso), seč pa je razredčen, kar otežuje odkrivanje drugih snovi. Nevarno je izsušenje in porušeno razmerje ionov, kar lahko povzroči motnje v delovanju srca."
+       "text": "1. Normalno se večina $\\mathrm{Na^+}$ iz primarnega seča vrne v kri. Ko se vračajo ioni, se koncentracija snovi v okoliškem tkivu poveča in **voda jim z osmozo sledi** v kri.\n2. Diuretik vračanje $\\mathrm{Na^+}$ zavre: več $\\mathrm{Na^+}$ **ostane v seču**.\n3. Ker ostane v seču več raztopljenih snovi, se iz njega v kri vrača manj vode – voda ostane v seču, zato je **seča več**.\n\nŠportnik izgubi vodo in soli (hitro izgubi telesno maso), seč pa je razredčen, kar otežuje odkrivanje drugih snovi. Nevarno je izsušenje in porušeno razmerje ionov, kar lahko povzroči motnje v delovanju srca."
       }
      ],
      "mistake": "»V seču je manj ionov, ker je seč razredčen« zamenjuje koncentracijo s količino. Skupna količina izločenih $\\mathrm{Na^+}$ se poveča; njihova koncentracija je lahko zaradi velike količine seča celo manjša."
@@ -1951,7 +1951,7 @@
        "text": "1. Prehranjevalne ravni štejemo **od spodaj navzgor**, ne glede na to, kako široki so pravokotniki:\n   - 1. raven: proizvajalci (alge),\n   - 2. raven: potrošniki 1. reda (rastlinojedci: paglavci, ličinke, polži),\n   - 3. raven: potrošniki 2. reda (zelene žabe),\n   - 4. raven: potrošniki 3. reda (nerca, plenilec vrha).\n2. **Piramida A** se oži od spodaj navzgor: alg je ogromno, nerca je ena.\n3. **Piramida B** je pri dnu obrnjena: biomasa drobnih alg je v nekem trenutku manjša od biomase rastlinojedcev, ker se alge zelo hitro razmnožujejo in so sproti pojedene. Tudi tu so žabe na **tretji** in nerca na **četrti** ravni."
       }
      ],
-     "mistake": "Pri piramidi B kdo žabe označi na najširšem pravokotniku ali na drugem od zgoraj glede na obliko. Raven določa položaj v verigi (štetje od spodaj), ne širina pravokotnika."
+     "mistake": "Pri piramidi B kdo žabe označi na najširšem pravokotniku, ker gleda obliko. Raven določa položaj v verigi (štetje od spodaj), ne širina pravokotnika."
     },
     {
      "id": "h",

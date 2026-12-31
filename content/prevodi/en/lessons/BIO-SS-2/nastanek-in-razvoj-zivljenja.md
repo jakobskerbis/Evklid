@@ -1,5 +1,5 @@
 ---
-izvirnik: 44d17de3c293
+izvirnik: 29a0165e92e5
 stanje: preverjeno
 avtor: AI
 ---
@@ -78,7 +78,7 @@ This is **photosynthesis**: oxygen is a by-product. The reverse path is **aerobi
 
 $$\mathrm{C_6H_{12}O_6} + 6\,\mathrm{O_2} \to 6\,\mathrm{CO_2} + 6\,\mathrm{H_2O}$$
 
-In this process one molecule of glucose yields approximately $36$ molecules of ATP. Without oxygen (fermentation) it yields only $2$.
+In this process one molecule of glucose yields about $30$ molecules of ATP (older textbooks give $36$ to $38$). Without oxygen (fermentation) it yields only $2$.
 
 ## Rešeni primeri
 
@@ -119,9 +119,9 @@ $t = \dfrac{\text{time since the formation of the Earth}}{T} \cdot t_\mathrm{p}$
 
 ### Example 3: the drummer and oxygen
 
-During a fast solo, a drummer needs $720$ molecules of ATP in a muscle cell. In aerobic respiration he gets $36$ ATP from one glucose, but in lactic acid fermentation (without oxygen) only $2$ ATP. How much glucose does the cell use in each case, and how many times more does it need without oxygen?
+During a fast solo, a drummer needs $720$ molecules of ATP in a muscle cell. In aerobic respiration he gets $30$ ATP from one glucose, but in lactic acid fermentation (without oxygen) only $2$ ATP. How much glucose does the cell use in each case, and how many times more does it need without oxygen?
 
-**Podatki:** requirement $720$ ATP, aerobic $36$ ATP per glucose, without oxygen $2$ ATP per glucose
+**Podatki:** requirement $720$ ATP, aerobic $30$ ATP per glucose, without oxygen $2$ ATP per glucose
 **Iščemo:** the number of glucose molecules for both ways and their ratio
 
 :::formula
@@ -130,13 +130,13 @@ $\text{no. of glucoses} = \dfrac{\text{ATP needed}}{\text{ATP per glucose}}$
 
 **Rešitev:**
 
-1. Aerobic: $\dfrac{720}{36} = 20$ molecules of glucose.
+1. Aerobic: $\dfrac{720}{30} = 24$ molecules of glucose.
 2. Without oxygen, use the same rule, only with $2$ ATP per glucose. Then calculate the ratio as well.
 
 :::premisli
 How much glucose does the cell use without oxygen, and how many times more is this?
 ---
-$\dfrac{720}{2} = 360$ molecules of glucose. Ratio $\dfrac{360}{20} = 18$: without oxygen it uses $18$ times as much glucose. That is why organisms with aerobic respiration had a big advantage once oxygen had built up.
+$\dfrac{720}{2} = 360$ molecules of glucose. Ratio $\dfrac{360}{24} = 15$: without oxygen it uses $15$ times as much glucose. That is why organisms with aerobic respiration had a big advantage once oxygen had built up.
 :::
 
 ## Pogoste napake
@@ -151,7 +151,7 @@ $\dfrac{720}{2} = 360$ molecules of glucose. Ratio $\dfrac{360}{20} = 18$: witho
 - The Earth is about $4.6$ billion years old; the primitive atmosphere had no oxygen.
 - Chemical evolution: with energy, gases form organic molecules (Miller's experiment), then chains, RNA that replicates, and protobionts with an envelope.
 - The first organisms (about $3.8$ billion years ago) were anaerobic heterotrophic prokaryotes.
-- Cyanobacteria release oxygen by photosynthesis; it makes the ozone layer and aerobic respiration possible (about $36$ ATP per glucose instead of $2$).
+- Cyanobacteria release oxygen by photosynthesis; it makes the ozone layer and aerobic respiration possible (about $30$ ATP per glucose instead of $2$).
 - Endosymbiotic theory: the mitochondrion was an aerobic bacterium, the chloroplast a cyanobacterium; the evidence is the double membrane, their own circular DNA, bacterial ribosomes and binary fission.
 - The move onto land is made possible by the ozone layer; adaptations are needed against drying out, for support, for breathing air and for reproducing without water.
 
@@ -207,13 +207,13 @@ Imagine an orchestra that takes billions of years to form.
 ~ Years are not seconds; you have to convert the time using the fraction of the whole history.
 > Since the formation of the Earth, $4.6 - 2.4 = 2.2$ bn years have passed, $\dfrac{2.2}{4.6} \cdot 276\,\mathrm{s} = 132\,\mathrm{s}$.
 
-? A cell needs $540$ molecules of ATP. How much glucose does it use in aerobic respiration, which gives $36$ ATP per glucose?
+? A cell needs $540$ molecules of ATP. How much glucose does it use in aerobic respiration, which gives $30$ ATP per glucose?
 - $270$
 ~ This is the number for fermentation without oxygen ($2$ ATP per glucose). Aerobic respiration gives more ATP, so there is less glucose.
-- $19\,440$
-~ This is the product $540 \cdot 36$. You get the number of glucoses by dividing the ATP needed by the ATP per glucose.
-+ $15$
-> $\dfrac{540}{36} = 15$ molecules of glucose. Without oxygen it would need $270$, which is $18$ times as many.
+- $16\,200$
+~ This is the product $540 \cdot 30$. You get the number of glucoses by dividing the ATP needed by the ATP per glucose.
++ $18$
+> $\dfrac{540}{30} = 18$ molecules of glucose. Without oxygen it would need $270$, which is $15$ times as many.
 
 :::simboli
 T | age of the Earth | | year | 4.6 billion years

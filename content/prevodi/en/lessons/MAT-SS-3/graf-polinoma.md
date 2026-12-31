@@ -1,5 +1,5 @@
 ---
-izvirnik: 8cac40e4f664
+izvirnik: 540039a14353
 stanje: preverjeno
 avtor: AI
 ---

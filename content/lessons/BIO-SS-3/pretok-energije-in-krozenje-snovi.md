@@ -73,7 +73,7 @@ Energija se pri tem ne uniči, ampak se spremeni v toploto, ki odteče v okolje.
 :::premisli
 Napovej brez slike: kolikšen del energije proizvajalcev dobi 4. raven in kolikšen bi dobil plenilec na 5. ravni, ki bi lovil končne plenilce? Kaj to pove o tem, kako dolga je lahko prehranjevalna veriga?
 ---
-4. raven: $0{,}1 \cdot 0{,}1 \cdot 0{,}1 = 0{,}001$, to je $0{,}1\,\%$. Peta raven bi dobila le $0{,}01\,\%$, kar je premalo za stalno populacijo. Zato so verige redko daljše od štirih ali petih členov in zato so veliki plenilci redki.
+Četrta raven: $0{,}1 \cdot 0{,}1 \cdot 0{,}1 = 0{,}001$, to je $0{,}1\,\%$. Peta raven bi dobila le $0{,}01\,\%$, kar je premalo za stalno populacijo. Zato so verige redko daljše od štirih ali petih členov in zato so veliki plenilci redki.
 :::
 
 V simulaciji spodaj (Energijska piramida) premakni drsnik »prenos na višjo raven« z $10\,\%$ na $5\,\%$. Opazuj, kolikokrat se zmanjša energija končnih plenilcev: ne dvakrat, ampak osemkrat, ker se manjši delež pomnoži trikrat.

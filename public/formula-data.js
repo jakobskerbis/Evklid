@@ -641,7 +641,7 @@ export function parseSymbolsBlock(body) {
     if (!texs.length || keys.some((k) => !k)) { errors.push(`oznake ne razberem: »${f[0]}«`); continue; }
     if (!f[1]) { errors.push(`oznaka »${f[0]}« nima imena`); continue; }
     const strip = (x) => (x || "").replace(/^\$|\$$/g, "").trim();
-    list.push({ keys, tex: texs, n: f[1], r: strip(f[2]), u: strip(f[3]), note: f.slice(4).join(" | ").trim() });
+    list.push({ keys, tex: texs, n: f[1], r: strip(f[2]), u: strip(f[3]), note: line.split("|").slice(4).join("|").trim() }); // »|« v opombi (|q| < 1) ostane, kot je zapisan
   }
   return { list, errors };
 }

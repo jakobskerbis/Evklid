@@ -56,7 +56,7 @@ Prafaktorji so v srednjem stolpcu: $84 = 2 \cdot 2 \cdot 3 \cdot 7$. Enake fakto
 
 V simulaciji spodaj »Razcep na prafaktorje« nastavi $360$ in večkrat pritisni »Razcepi drugače«. Opazuj: drevo je vsakič drugačno, obarvani krogi na koncu vej pa so vedno ista praštevila.
 
-**Kaj Tjaši pove razcep.** Vsak delitelj števila $84$ je zmnožek nekaterih njegovih prafaktorjev. Iz $2, 2, 3, 7$ sestavi velikosti med $5$ in $15$: $2 \cdot 3 = 6$, $7$, $2 \cdot 2 \cdot 3 = 12$ in $2 \cdot 7 = 14$. Število $89$ pa je praštevilo, zato ima samo delitelja $1$ in $89$.
+**Kaj Tjaši pove razcep.** Vsak delitelj števila $84$, ki je večji od $1$, je zmnožek nekaterih njegovih prafaktorjev (lahko tudi enega samega). Iz $2, 2, 3, 7$ sestavi velikosti med $5$ in $15$: $2 \cdot 3 = 6$, $7$, $2 \cdot 2 \cdot 3 = 12$ in $2 \cdot 7 = 14$. Število $89$ pa je praštevilo, zato ima samo delitelja $1$ in $89$.
 
 ## Rešeni primeri
 
@@ -109,7 +109,7 @@ Trener ima $126$ teniških žog. Spraviti jih želi v mreže tako, da je v vsaki
 **Iščemo:** možna števila žog v eni mreži
 
 :::formula
-Število žog v mreži mora biti delitelj števila $126$. Vsak delitelj je zmnožek nekaterih prafaktorjev števila.
+Število žog v mreži mora biti delitelj števila $126$. Vsak delitelj, večji od $1$, je zmnožek nekaterih prafaktorjev števila.
 :::
 
 **Rešitev:**
@@ -159,7 +159,7 @@ $21 : 3 = 7$ in $7 : 7 = 1$. Delili smo trikrat z $2$, enkrat s $3$ in enkrat s 
 - Ali je število praštevilo: deli s praštevili $p$, dokler je $p \cdot p$ največ toliko kot število.
 - Razcep na prafaktorje: deli z najmanjšim možnim praštevilom, dokler ne dobiš $1$. Razcep je en sam (do vrstnega reda).
 - Enake faktorje zapišemo s potenco: $84 = 2^2 \cdot 3 \cdot 7$. Rezultat preveri z množenjem.
-- Vsak delitelj števila je zmnožek nekaterih njegovih prafaktorjev.
+- Vsak delitelj števila, večji od $1$, je zmnožek nekaterih njegovih prafaktorjev.
 
 ## Drugače: Kot zgodba
 

@@ -1008,7 +1008,7 @@
        "text": "Ugodni so izbori z $1$, $2$ ali $3$ čokoladnimi:\n- $1$ čokoladni in $2$ sadna: $\\binom{6}{1}\\binom{9}{2} = 6\\cdot 36 = 216$,\n- $2$ čokoladna in $1$ sadni: $\\binom{6}{2}\\binom{9}{1} = 15\\cdot 9 = 135$,\n- $3$ čokoladni: $\\binom{6}{3} = 20$.\n\nSkupaj $216 + 135 + 20 = 371$ ugodnih, $P = \\frac{371}{455} = \\frac{53}{65}$. Pot je daljša, a da isti rezultat."
       }
      ],
-     "scoring": "1 t. za nasprotni dogodek (ali razdelitev na primere), 1 t. za pravilno število vseh in ugodnih izidov ($455$ in $84$), 1 t. za rezultat $\\frac{53}{65}$.",
+     "scoring": "1 t. za nasprotni dogodek (ali razdelitev na primere), 1 t. za pravilno število vseh izidov ($455$) in izidov nasprotnega dogodka ($84$) oziroma ugodnih izidov ($371$), 1 t. za rezultat $\\frac{53}{65}$.",
      "mistake": "Napačno je računati, kot da jemljemo z vračanjem: $1 - \\left(\\frac{9}{15}\\right)^{3} = \\frac{98}{125}$. Bonbone vzamemo hkrati, zato se po vsaki izbiri število bonbonov zmanjša."
     },
     {

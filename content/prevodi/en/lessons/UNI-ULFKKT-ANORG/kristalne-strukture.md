@@ -1,5 +1,5 @@
 ---
-izvirnik: 759c8b5911f4
+izvirnik: ed4879edbc85
 stanje: preverjeno
 avtor: AI
 ---
@@ -314,7 +314,7 @@ Derivation of the packing density: into $f = Z \cdot \tfrac43\pi r^3 / a^3$ we i
 > $a\sqrt2 = 4r$, so $r = \dfrac{361.5\,\mathrm{pm} \cdot \sqrt2}{4} \approx 127.8\,\mathrm{pm}$.
 
 ? Minerals have been found on the surface of Mars, oxides among them. $\mathrm{MgO}$ has the NaCl structure. How many $\mathrm{Mg^{2+}}$ ions and how many $\mathrm{O^{2-}}$ ions belong to one unit cell?
-- 14 and 13
+- 13 and 14
 ~ These are all the spheres drawn. The cell shares its corners, edges and faces with neighbouring cells.
 - 6 and 6
 ~ 6 is the coordination number (the neighbours of one ion), not the number of ions in the cell.

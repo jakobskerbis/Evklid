@@ -1,5 +1,5 @@
 ---
-izvirnik: 5c59c7d9d9a6
+izvirnik: fa9e4ea9578a
 stanje: preverjeno
 avtor: AI
 ---
@@ -18,10 +18,10 @@ One word resolves the paradox: **polarity**. What matters is not how strong the 
 
 1. Oxygen is more electronegative than carbon, so it pulls the electrons of the C=O bond towards itself. The carbon has a partial positive charge ($\delta+$), the oxygen a partial negative one ($\delta-$).
 2. The cyanide ion has a lone pair of electrons and a negative charge on carbon. This pair attacks the $\delta+$ carbonyl carbon. A **nucleophile** is a species with a lone pair of electrons (a Lewis base) that donates this pair to an electron-poor atom and forms a new covalent bond with it. An **electrophile** is an electron-poor atom or species (a Lewis acid) that accepts the pair.
-3. At the same time the weaker $\pi$ bond between C and O breaks, and its electron pair moves to the oxygen. This gives an **alkoxide ion**, CH$_3$CH(O$^-$)CN.
+3. At the same time the $\pi$ bond between C and O breaks, and its electron pair moves to the oxygen. This gives an **alkoxide ion**, CH$_3$CH(O$^-$)CN.
 4. The alkoxide takes a proton from water or HCN. This gives a **cyanohydrin**: a compound with OH and CN groups on the same carbon.
 
-Important: the strong $\sigma$ bond between C and O remains. Only the $\pi$ bond breaks, and it is weaker than the $\sigma$ bond. This is the answer to the paradox in the introduction.
+Important: the $\sigma$ bond between C and O remains. Only the $\pi$ bond breaks: its electrons lie above and below the plane of the group and are already shifted towards the oxygen, so the nucleophile easily pushes them onto it. At the same time a new $\sigma$ bond to the carbon forms. This is the answer to the paradox in the introduction.
 
 :::premisli
 The carbonyl carbon in ethanal is planar (sp$^2$), while in the product it is tetrahedral. If we started with butanone, would we get a single enantiomer of the cyanohydrin?

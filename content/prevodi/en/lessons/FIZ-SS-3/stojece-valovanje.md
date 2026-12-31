@@ -1,5 +1,5 @@
 ---
-izvirnik: 3aecbd7e3313
+izvirnik: e92a7eb12c09
 stanje: preverjeno
 avtor: AI
 ---
@@ -270,7 +270,7 @@ If one end is free (a pipe open at one end, or a ring on a rod), there is an ant
 ~ The formula is right: more mass per length means a slower wave, so $m$ is in the denominator.
 + She entered the mass in grams; in kilograms it is $0.002\,\mathrm{kg}$ and $c \approx 112\,\mathrm{m/s}$.
 - There is no mistake, $3.5\,\mathrm{m/s}$ is a usual speed on a string.
-~ On taut strings, speeds range from tens to hundreds of metres per second. $3.5\,\mathrm{m/s}$ is walking speed.
+~ On taut strings, speeds range from tens to hundreds of metres per second. $3.5\,\mathrm{m/s}$ is the speed of an easy run.
 > $c = \sqrt{\frac{50\,\mathrm{N} \cdot 0.5\,\mathrm{m}}{0.002\,\mathrm{kg}}} = \sqrt{12\,500}\,\mathrm{m/s} \approx 112\,\mathrm{m/s}$.
 
 ? Strings A and B are equally long and oscillate at the same frequency, as the picture shows. How do the wave speeds on them compare?

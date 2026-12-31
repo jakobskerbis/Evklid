@@ -1,5 +1,5 @@
 ---
-izvirnik: 7f0f54f690bb
+izvirnik: 32434c5caaca
 stanje: preverjeno
 avtor: AI
 ---
@@ -64,7 +64,7 @@ Mainly the current. In the sun more photons fall on the cell every second, so mo
 
 **5. Nuclear power station: heat from nuclei.** In Krško, Slovenia, there is a nuclear power station with an electric power of about $700\,\mathrm{MW}$. The fuel is **uranium**. When a **neutron**, a tiny particle from an atomic nucleus, hits a uranium nucleus, the nucleus splits into two smaller parts. This **fission** releases a lot of heat and also two or three new neutrons. These split further nuclei: a **chain reaction** arises. **Control rods** absorb neutrons. The deeper they are in the reactor, the fewer nuclei split.
 
-The heat warms water and steam at high pressure is produced. The steam turns a **turbine**, and the turbine turns a **generator**. A generator works the opposite way to an electromagnet: in an electromagnet a current creates a magnetic field, while in a generator a rotating magnet next to coils drives a current. The cloud above the cooling tower is water vapour, not smoke.
+The heat warms water and steam at high pressure is produced. The steam turns a **turbine**, and the turbine turns a **generator**. A generator works the opposite way to an electromagnet: in an electromagnet a current creates a magnetic field, while in a generator a rotating magnet next to coils drives a current. The cloud above the cooling tower is not smoke but tiny droplets of water, into which the water vapour condenses in the cold air.
 
 Spent fuel contains **radioactive** substances: their nuclei decay by themselves and give off radiation. That is why they have to be stored safely for a long time; you can see how they decay in the simulation below, “Decay of nuclei (nuclear fuel and waste)”.
 

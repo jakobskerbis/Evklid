@@ -1,5 +1,5 @@
 ---
-izvirnik: 6dee097c2802
+izvirnik: 035f39d24d8a
 stanje: preverjeno
 avtor: AI
 ---
@@ -445,7 +445,7 @@ Z | factor $2.303\,RT/F$ | Z = \frac{2.303\,RT}{F} | mV | about 61.5 mV at 37 °
 R | universal gas constant | | J/(mol\,K) | 8{,}314
 F | Faraday constant | | C/mol
 T | temperature | | K
-E_\mathrm{H} | energy released by one proton | E_\mathrm{H} = e_0|\Delta p| | J
+E_\mathrm{H} | energy released by one proton | E_\mathrm{H} = e_0\lvert\Delta p\rvert | J
 e_0 | elementary charge | | C | 1{,}602·10⁻¹⁹ C
 \mathrm{Re} | Reynolds number | \mathrm{Re} = \frac{\rho v l}{\eta} | – | ratio of inertial to viscous forces
 \rho | density | | kg/m^3
@@ -458,7 +458,7 @@ m | mass of the cell | m = \rho\,\tfrac{4}{3}\pi r^3 | kg
 \tau | time constant of stopping | \tau = \frac{m}{6\pi\eta r} | s
 s | distance after the motor stops | s = v\tau | m
 P_\mathrm{u} | power needed to overcome drag | P_\mathrm{u} = F_\mathrm{u}v | W
-P_\mathrm{H} | power of the proton current through the motor | P_\mathrm{H} = N f e_0|\Delta p| | W
+P_\mathrm{H} | power of the proton current through the motor | P_\mathrm{H} = N f e_0\lvert\Delta p\rvert | W
 N | number of protons per revolution | | –
 f | rotation frequency of the flagellum | | Hz
 \sigma | tensile stress in the wall | \sigma = \frac{p r}{2d} | Pa | sphere; cylinder: ΔΠ·r/d

@@ -1,5 +1,5 @@
 ---
-izvirnik: fc3c8357c75e
+izvirnik: 3a44799c8c0b
 stanje: preverjeno
 avtor: AI
 ---
@@ -67,7 +67,7 @@ Standard potentials apply to pure metals in a solution of their own ions with a 
 
 *Preveri:* A copper pipe and a steel clamp are in contact. What corrodes? (Odgovor: the steel, because it has the more negative potential.)
 
-**Building block 5: how much metal the current carries away.** Every ion that leaves the anode corresponds to $z$ electrons given up. By **Faraday's law** the mass of dissolved metal is
+**Building block 5: how much metal the current carries away.** Every ion that leaves the anode leaves $z$ electrons behind in the metal. By **Faraday's law** the mass of dissolved metal is
 
 $$m = \frac{I\,t\,M}{z\,F}$$
 

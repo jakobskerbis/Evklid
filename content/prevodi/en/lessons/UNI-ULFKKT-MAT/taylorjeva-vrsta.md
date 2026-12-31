@@ -1,5 +1,5 @@
 ---
-izvirnik: 7596151e8fa1
+izvirnik: 1f273b0e5705
 stanje: preverjeno
 avtor: AI
 ---
@@ -413,7 +413,7 @@ N | index from which the terms are halved | | |
 \xi | intermediate point between $a$ and $x$ | | |
 t | variable of integration (time in Example 1) | | |
 M | bound for the absolute values of the derivatives | | |
-r | distance $|x - a|$ | | |
+r | distance $\lvert x - a \rvert$ | | |
 c_n | coefficient of the power series | c_n = \frac{f^{(n)}(a)}{n!} | |
 \alpha | exponent of the binomial series | | | a real number
 q | common ratio of the geometric series | | |

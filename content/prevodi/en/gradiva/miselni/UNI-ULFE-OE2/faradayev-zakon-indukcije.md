@@ -1,5 +1,5 @@
 ---
-izvirnik: 93457ec02724
+izvirnik: 0ab70b157691
 avtor: AI
 stanje: osnutek
 ---
@@ -22,6 +22,6 @@ stanje: osnutek
   - $\Phi = \frac{\mu_0 i b}{2\pi}\ln\frac{r_2}{r_1}$
   - mistake: $B$ from the middle of the loop
 - Measuring flux
-  - flux is the area under $u(t)$
+  - change in flux is the area under $u(t)$
   - a fluxmeter integrates the coil voltage
   - a Rogowski coil measures current

@@ -1,5 +1,5 @@
 ---
-izvirnik: 42cc061c9429
+izvirnik: 18ee326ce298
 stanje: preverjeno
 avtor: AI
 ---
@@ -337,7 +337,7 @@ Check: on the lateral surface $\vec q \cdot \vec n = 20 \cdot 0.10 = 2\,\mathrm{
 
 ## Povzetek
 
-- **Line integral** (work): we substitute the parametrisation into the field and take the dot product with the derivative,
+- **Line integral** (work): we substitute the parametrisation into the field and take the dot product with its derivative,
 $$\int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt.$$
 - **Potential field:** the work is $\varphi(B) - \varphi(A)$, along a closed curve zero.
 - **The flux** through a surface is calculated with the normal $\vec r_u \times \vec r_v$, for a graph $(-g_x, -g_y, 1)$.
@@ -486,7 +486,7 @@ C | oriented curve | |
 t | parameter of the curve | |
 a, b | initial and final values of the parameter | | | for the rectangle the limits for $x$
 c, d | limits of the rectangle for $y$ | |
-s | length of the curve | ds = |\dot{\vec r}|\,dt | m
+s | length of the curve | ds = \lvert\dot{\vec r}\rvert\,dt | m
 \varphi | potential of the field | \nabla\varphi = \vec F |
 A, B | start and end points of the path | |
 x, y, z | coordinates | | m

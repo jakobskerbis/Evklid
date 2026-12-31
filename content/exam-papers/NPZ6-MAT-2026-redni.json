@@ -485,7 +485,7 @@
      "ways": [
       {
        "title": "Preštejemo oglišča",
-       "text": "Lik ima $4$ oglišča ($A$, $B$, $C$, $D$) in $4$ stranice, zato je **štirikotnik**. Za odgovor zadošča »štirikotnik«. Ker je notranji kot pri oglišču $D$ izbočen (večji od iztegnjenega), tak štirikotnik imenujemo tudi nekonveksni."
+       "text": "Lik ima $4$ oglišča ($A$, $B$, $C$, $D$) in $4$ stranice, zato je **štirikotnik**. Za odgovor zadošča »štirikotnik«. Ker je notranji kot pri oglišču $D$ udrt (večji od iztegnjenega), tak štirikotnik imenujemo tudi nekonveksni."
       }
      ],
      "mistake": "Lik ni trikotnik, čeprav je na prvi pogled podoben puščici: pri oglišču D se stranici lomita, zato ima lik štiri oglišča."
@@ -513,7 +513,7 @@
      "ways": [
       {
        "title": "Izmerimo »drugi del« do polnega kota",
-       "text": "Kot $\\delta$ je izbočen (večji od $180^\\circ$), kotomer pa meri le do $180^\\circ$. Zato izmerimo kot med krakoma $DA$ in $DC$ **zunaj** lika (na strani, kjer ni loka): $152^\\circ$.\n\nOba kota skupaj tvorita polni kot $360^\\circ$, zato je $\\delta = 360^\\circ - 152^\\circ = 208^\\circ$."
+       "text": "Kot $\\delta$ je udrt (večji od $180^\\circ$), kotomer pa meri le do $180^\\circ$. Zato izmerimo kot med krakoma $DA$ in $DC$ **zunaj** lika (na strani, kjer ni loka): $152^\\circ$.\n\nOba kota skupaj tvorita polni kot $360^\\circ$, zato je $\\delta = 360^\\circ - 152^\\circ = 208^\\circ$."
       },
       {
        "title": "Drugače: s podaljškom kraka",

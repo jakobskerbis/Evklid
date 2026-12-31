@@ -1,5 +1,5 @@
 ---
-izvirnik: 148ddae14d52
+izvirnik: dcf576e4c4c5
 stanje: preverjeno
 avtor: AI
 ---
@@ -251,7 +251,7 @@ Imagine a landscape and a river.
 - **Heat conduction.** Fourier's law $\vec q = -\lambda\nabla T$ and the conservation of energy give the equation $\rho c\,T_t = \lambda\Delta T$. From the gradient an engineer judges where in a weld or a turbine blade the heat flux will be greatest.
 - **Deformations.** For small displacements $\vec u$, $\operatorname{div}\vec u$ is the volumetric strain and $\frac12\operatorname{curl}\vec u$ the rotation without a change of shape. Finite element programs separate exactly these parts.
 - **Equilibrium of stresses.** Inside a beam $\operatorname{div}\boldsymbol\sigma + \vec f = \vec 0$ holds (the divergence of the stress tensor by rows): the forces balance in every small piece.
-- **Conservative forces.** The weight and the spring force are gradients of the potential energy; that is why the work is independent of the path, which is exploited by the energy methods of statics.
+- **Conservative forces.** The weight and the spring force are the negative gradients of their potential energies ($\vec F = -\nabla W_p$); that is why the work is independent of the path, which is exploited by the energy methods of statics.
 
 ## Drugače: Bolj natančno
 
