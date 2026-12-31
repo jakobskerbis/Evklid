@@ -7,6 +7,23 @@ const ATRIBUT = /\s(aria-label|title|alt|placeholder|aria-valuetext|aria-descrip
 const VREDNOST = /^<b data-m="/;
 const BREZ_BESEDILA = /^<(style|script)\b/i;
 
+/**
+ * Besedilo in oznake izmenično: [besedilo, <oznaka>, besedilo, …], enako kot split(/(<[^>]*>)/), a v enem prehodu: regularni
+ * izraz je pri mnogih »<« brez »>« kvadratno počasen. »<« brez »>« ostane del besedila.
+ */
+export function deliOznak(s) {
+  const out = [];
+  let i = 0;
+  for (;;) {
+    const a = s.indexOf("<", i), b = a < 0 ? -1 : s.indexOf(">", a);
+    if (b < 0) return out.push(s.slice(i)), out;
+    out.push(s.slice(i, a), s.slice(a, b + 1));
+    i = b + 1;
+  }
+}
+/** Besedilo brez oznak; za zadnjo odstranjeno oznako ni več para »<…>«, zato nova oznaka ne more nastati. */
+export const brezOznak = (s) => deliOznak(s).filter((_, i) => i % 2 === 0).join("");
+
 /** Odseki predloge v vrstnem redu: { od, do, kljuc }. */
 export function odseki(html) {
   const out = [];
@@ -14,7 +31,7 @@ export function odseki(html) {
   const vrednost = (m) => (v ? m[0] === "</b>" && ((v = false), true) : (v = VREDNOST.test(m[0])));
   const besedilo = (konec) => {
     const s = html.slice(od, konec), jedro = s.trim();
-    if (jedro.replace(/<[^>]*>/g, "").trim()) {
+    if (brezOznak(jedro).trim()) {
       const a = od + s.indexOf(jedro);
       out.push({ od: a, do: a + jedro.length, kljuc: jedro });
     }

@@ -92,7 +92,7 @@ export function prevedeniModuliPot({ version, skrci = null, odvisnosti = null })
       return req.method === "HEAD" ? res.end() : res.end(m.body);
     } catch (e) {
       // Modul, ki ga ni mogoče prevesti: slovenski (stran dela, besedilo ostane slovensko).
-      console.error(`Prevod modula ${req.path}: ${e?.message || e}`);
+      console.error(`Prevod modula ${req.path}: ${e?.message || e}`.replace(/\n|\r/g, "")); // en zapis = ena vrstica dnevnika
       res.setHeader("Cache-Control", "no-store");
       return next();
     }

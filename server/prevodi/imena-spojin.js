@@ -33,12 +33,12 @@ const element = (b) => [b, b.replace(/[auo]$|[oe]m$/, ""), b.replace(/j[au]$|jem
 const Z_MASNIM = /(?<![\p{L}\\])(\p{L}{3,})-(\d{1,3}m?)(?![\p{L}\d-])/gu;
 
 // Del imena je preveden sam (propan → propane), končnica pa mu sledi v predlogi: »propaneal« → propanal.
-const ODVECNI_E = /(?<=(?:meth|eth|prop|but|pent|hex|hept|oct)an)e(?=(?:al|ol|one|oic|amine|amide|oate|oyl)(?!\p{L}))/gu;
+const ODVECNI_E = /((?:meth|eth|prop|but|pent|hex|hept|oct)an)e(?=(?:al|ol|one|oic|amine|amide|oate|oyl)(?!\p{L}))/gu;
 
 /** Angleška imena sestavljenih spojin in izotopov v besedilu naloge. */
 export function imenaSpojin(s) {
   return /[a-zčšž]{2}/i.test(s)
-    ? s.replace(IME, spojina).replace(ODVECNI_E, "").replace(Z_MASNIM, (vse, b, n) => {
+    ? s.replace(IME, spojina).replace(ODVECNI_E, "$1").replace(Z_MASNIM, (vse, b, n) => {
         const en = element(b.toLowerCase());
         return en ? `${zacetnica(b, en)}-${n}` : vse;
       })

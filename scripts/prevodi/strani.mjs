@@ -37,9 +37,18 @@ export function kljuci() {
   return vsi;
 }
 
+const beriSlovar = () => {
+  try {
+    return JSON.parse(fs.readFileSync(SLOVAR, "utf8"));
+  } catch (e) {
+    if (e.code === "ENOENT") return {};
+    throw e;
+  }
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , ukaz, a, b] = process.argv;
-  const slovar = fs.existsSync(SLOVAR) ? JSON.parse(fs.readFileSync(SLOVAR, "utf8")) : {};
+  const slovar = beriSlovar();
   const vsi = kljuci();
   const manjka = [...vsi.keys()].filter((k) => !(k in slovar));
   if (ukaz === "izloci") fs.writeFileSync(a, manjka.map((k, i) => `${i + 1}|${k}`).join("\n") + "\n");

@@ -56,8 +56,8 @@ function pretvorjeno(datoteka, moznosti, sol) {
   } catch {}
   const out = nalozi().pretvori(src, s, moznosti);
   if (mapaVarna()) try {
-    const zacasno = `${ime}.${process.pid}.${Math.random().toString(36).slice(2)}`;
-    fs.writeFileSync(zacasno, out);
+    const zacasno = `${ime}.${process.pid}.${crypto.randomBytes(8).toString("hex")}`;
+    fs.writeFileSync(zacasno, out, { flag: "wx", mode: 0o600 });
     fs.renameSync(zacasno, ime);
   } catch {} // brez predpomnilnika na disku deluje enako, le počasneje
   return out;

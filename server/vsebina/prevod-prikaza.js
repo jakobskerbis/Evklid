@@ -10,7 +10,14 @@ import { imeEn } from "../prevodi/imena.js";
 export { contentLanguage };
 export const PREVODI_DIR = process.env.EVKLID_PREVODI || path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "content", "prevodi");
 /** Datoteka prevoda: vrsta je "lessons", "gradiva" ali "formulas", rel pot v njej. null za slovenščino. */
-export const potPrevoda = (vrsta, rel, lang) => (lang === "en" ? path.join(PREVODI_DIR, "en", vrsta, rel) : null);
+export const potPrevoda = (vrsta, rel, lang) => (lang === "en" ? vMapi(path.join(PREVODI_DIR, "en", vrsta), rel) : null);
+/** Polna pot datoteke rel v mapi; null, če bi kazala iz mape (oznaka teme ali učbenika pride iz naslova zahteve). */
+export function vMapi(mapa, rel) {
+  const koren = path.resolve(mapa);
+  const pot = path.resolve(koren, rel);
+  if (!pot.startsWith(koren + path.sep)) return null;
+  return pot;
+}
 export const jezikLekcije = (lesson) => (lesson?.lang === "en" ? "en" : "sl");
 /** Glava prevoda (»--- izvirnik: … ---«) pri listih, ki v slovenščini glave nimajo. */
 export const brezGlave = (md) => String(md).replace(/^---\n[\s\S]*?\n---\n+/, "");
@@ -84,7 +91,7 @@ const GUMBI = {
   "Skrij rešitev": "Hide solution",
   "Pokaži odgovor": "Show answer",
 };
-const rx = (o) => Object.keys(o).sort((a, b) => b.length - a.length).map((k) => k.replace(/[()]/g, "\\$&")).join("|");
+const rx = (o) => Object.keys(o).sort((a, b) => b.length - a.length).map((k) => k.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")).join("|");
 const HITRA_RE = new RegExp(`^([ \\t]*(?:\\*\\*|\\*)?)(${rx(HITRA)}):`, "gm");
 const OZNAKE_RE = new RegExp(`(^|[\\s(*_>])(${rx(OZNAKE)}):`, "gm");
 const GUMBI_RE = new RegExp(`(<summary>)(${rx(GUMBI)})(?=</summary>)`, "g");
