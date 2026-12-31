@@ -40,15 +40,21 @@ async function doUspeha(p, base) {
   await p.goto(base + "/");
   await p.waitForSelector(".iq-wrap [data-iq=skip]", { timeout: 15000 }).then((b) => b.click()).catch(() => {});
   await p.waitForSelector("#xp-card .next-row[data-open]", { timeout: 20000 });
+  // Nova tema se začne s testom predznanja, ki pride s svojo zahtevo šele za glavo teme. Kdor ga na počasnem strežniku ne
+  // počaka, odgovori na njegovo nalogo namesto na vajo in napisa o osvojeni temi ni (CI, 30. 12. 2026).
+  const pretest = p.waitForResponse((r) => r.request().method() === "POST" && /\/pretest$/.test(new URL(r.url()).pathname), { timeout: 20000 });
   await p.click("#xp-card .next-row[data-open]");
-  await p.waitForSelector("#view-topic .topic-head, #view-topic #practice .task", { timeout: 15000 });
-  for (let i = 0; i < 6 && (await p.locator("#p-skip").isVisible()); i++) {
-    await p.click("#p-skip");
-    await p.waitForTimeout(400);
-  }
-  if (await p.locator("#pt-practice").isVisible()) await p.click("#pt-practice");
-  else await p.click("#t-practice");
-  await p.waitForTimeout(400);
+  const pt = await (await pretest).json();
+  if (pt?.task && !pt.skip && !pt.finished) {
+    await p.waitForSelector("#p-skip", { timeout: 15000 });
+    for (let i = 0; i < 6 && !(await p.locator("#pt-practice").count()); i++) {
+      const prej = await p.locator("#practice").innerHTML();
+      await p.click("#p-skip");
+      await p.waitForFunction((h) => document.querySelector("#practice").innerHTML !== h && document.querySelector("#pt-practice, #p-skip:not([disabled])"), prej, { timeout: 15000 });
+    }
+    await p.click("#pt-practice");
+  } else await p.click("#t-practice");
+  await p.waitForSelector("#ex-next, #practice .task .task-text", { timeout: 15000 });
   if (await p.locator("#ex-next").isVisible()) await p.click("#ex-next");
   await p.waitForSelector("#practice .task .task-text", { timeout: 15000 });
   const choice = p.locator("#practice .task .choices .choice");
