@@ -113,6 +113,12 @@ podnapis: Črtkano oscilator (ε = ħω), polno dva nivoja z g = {g}
 
 Obe krivulji se začneta pri nič: ko je $k_BT$ mnogo manjši od razmika, se sistem ne more vzbuditi. Pri oscilatorju je na voljo vedno nov nivo, zato se $C$ bliža klasični vrednosti $k_B$. Dva nivoja se nasitita in $C$ spet pade; vrhu pravimo **Schottkyjeva anomalija**. V aplikaciji povečaj $g$ in opazuj, kaj se zgodi z višino in lego vrha.
 
+Dva nivoja z zelo velikim $g$ so tudi model lasnice DNA z začetka lekcije. Preden računamo, ugibajmo. Pri kateri temperaturi je odprta polovica verig? Napovej in segrevaj ter hkrati glej skupno višino stolpcev $z$ in vrh $C$. Nato naj bo odprtih stanj desetkrat več: za koliko se premakne ta temperatura? Po segrevanju povleci gumb še na $310\,\mathrm K$ in preberi delež odprtih. Račun je v Primeru 3.
+
+:::skica taljenje-lasnice/lasnica
+opis: Interaktivna skica. Lasnica DNA ima eno zaprto stanje z energijo 0 in g odprtih z energijo 120 kJ/mol, podatki so izmišljeni. Učenec napove, pri kateri temperaturi je odprta polovica verig, in segreva od 290 do 370 K. Pri g = 10 na 19 je to pri 329,9 K: en odprti stolpec je visok 10 na minus 19, vsi skupaj 1, zato je skupna višina z = 2. Skoraj tam je tudi vrh toplotne kapacitete, 3,98 kJ/(mol K). Pri 310 K je odprtih 5,7 % verig. Desetkrat več odprtih stanj temperaturo zniža na 313,4 K, desetkrat manj jo zviša na 348,2 K.
+:::
+
 ### Enoatomni plin
 
 Atom naj ima eno samo osnovno stanje in premalo toplotne energije za vzbujena, tako kot argon v sobi. Stanja njegovega gibanja v škatli so tako gosta, da vsoto nadomesti integral po legah in gibalnih količinah, deljen s $h^3$ (eno stanje na prostornino $h^3$ faznega prostora):
