@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1743,
-   "title": "Angleščina: 6 novih lekcij fizike z miselnimi vzorci",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-kz8mvz"
-   }
-  },
-  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -233,7 +225,7 @@
   "1740": "združen 31. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
@@ -246,6 +238,7 @@
   "Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)",
   "Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390) (#1740)",
   "Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en) (#1741)",
-  "Kalkulator: ostanki AUDIT-273, 301, 322, 324, 325, 329 (#1742)"
+  "Kalkulator: ostanki AUDIT-273, 301, 322, 324, 325, 329 (#1742)",
+  "Angleščina: 6 novih lekcij fizike; dokazi Lean po popravkih lekcij; ci-stanje loči poteke (#1743)"
  ]
 }
