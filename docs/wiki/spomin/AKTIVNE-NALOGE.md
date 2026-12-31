@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b97775ecda`. Vsebina nazadnje spremenjena: 2026-12-31 11:25 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b97775ecda`. Vsebina nazadnje spremenjena: 2026-12-31 12:10 UTC.
+
+## Popravi nezanesljive teste v CI
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
+- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
+- **Naslednji korak:** Ko je zelen: squash #1740, SHA sporoči niti revizijskega PR. 6. 1. 2027 ponovi meritev ponovitev testov na PR-jih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %)
+- **Veja:** `claude/project-thread-vz5jiw` na `532274239cf6`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (odprt, CI teče)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
 
 ## Prevedi cel Evklid v angleščino
 
@@ -70,14 +78,6 @@
 - **Naslednji korak:** AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
 - **Veja:** `claude/fakultetne-lekcije-4` na `457908737045`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026)
 
-## Popravi nezanesljive teste v CI
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
-- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
-- **Naslednji korak:** 6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (skripte v kopiji mape; cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %); poglej tudi anketa-teden-splet, varnost in jedro/sw-mesanje
-- **Veja:** `claude/project-thread-vz5jiw` na `150a88506b37`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-31 01:42Z: jedro/sw-mesanje »nov zavihek in osvežitev« je 30. 12. enkrat potekel (page.reload 10 s), vzrok neznan; ob ponovitvi išči pravo obvisenje service workerja 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
-
 ## Naredi wiki za razvoj Evklida
 
 - **Stanje:** PREMOR; **profil:** A; **področje:** wiki; [Naredi wiki za razvoj Evklida](niti/naredi-wiki-za-razvoj-evklida.md)
@@ -104,6 +104,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390) · veja `claude/project-thread-vz5jiw`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`

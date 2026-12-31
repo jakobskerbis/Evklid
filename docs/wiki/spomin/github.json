@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1740,
+   "title": "Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-vz5jiw"
+   }
+  },
+  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -228,7 +236,8 @@
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
-  "1471": "CI zelen"
+  "1471": "CI zelen",
+  "1740": "CI teče"
  },
  "objavljeno": "cb25f15c5a92",
  "neobjavljeno": [
