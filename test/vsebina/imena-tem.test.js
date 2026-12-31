@@ -69,12 +69,16 @@ test("veriga jezikov: srbščina dobi hrvaška imena, francoščina angleška; s
   assert.equal(localTopic(si, "de").name, "Wurzelgleichungen");
   assert.equal(localTopic(si, "sl").name, si.name);
   assert.equal(localUnitTitle(getPath("MAT-SS-2").units[0], "hu"), "Hatványok és gyökök");
-  // Indijska pot ima svoja angleška imena; fakultetne teme ostanejo, kot so (tudi sklop).
+  // Indijska pot ima svoja angleška imena; fakultetne teme zunaj angleščine ostanejo, kot so (tudi sklop).
   const ind = getTopic("MAT-IN-8/squares-and-their-patterns");
   assert.equal(localTopic(ind, "de").name, ind.name);
   const uni = getTopic("UNI-ULFKKT-MAT/odvod-funkcije");
   assert.ok(uni, "fakultetna tema");
-  for (const l of LIVE_UI_LANGUAGES) assert.deepEqual(localTopic(uni, l), uni, l);
+  for (const l of LIVE_UI_LANGUAGES.filter((x) => x !== "en")) assert.deepEqual(localTopic(uni, l), uni, l);
+  // Angleščina (ADR-000164): sklop fakultete ima angleško ime (imena-tem/en-faks.json), id in pot ostaneta.
+  const en = localTopic(uni, "en");
+  assert.equal(en.unit, "Differentiation");
+  assert.deepEqual([en.id, en.path, en.unitIndex], [uni.id, uni.path, uni.unitIndex]);
 });
 
 test("učna pot nemškega učenca: imena tem in sklopov v nemščini", () => {
