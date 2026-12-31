@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 11:04 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 11:06 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
@@ -15,6 +15,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih: #1732, #1734, #1735, #1736. V register so vpisane kot PRIPRAVLJENO. AUDIT-390 je znova odprt, … | 1. 1. po nočni objavi preveri 387, 389, 391 in 393–400 na evklid.app in jih zaključi v registru; preberi nove komentarje na #539 (po 8244037604) in #934 (po 8232332390). Nova, … | 2026-12-31 11:06Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | Tedenski pregled 31. 12.: PR #1738 (ADR-163, 166, 167, --pr samo številke) čaka CI | Ko je CI zelen: združi #1738, objavi spletni wiki; nato četrtek 7. 1. 2027 tedenski in mesečni pregled s preizkusom izgube konteksta | 2026-12-31 09:58Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | Odprtega dela ni; popravki pretvornika enot iz revizije so združeni | Čaka novo najdbo ali naročilo j | 2026-12-31 09:55Z |
 | [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md) | DEJAVNA | #1698 (manj kartic) je združen; odprtega dela ni | Ob novem trajnem navodilu j ga zapiši z ukazom odlocitev (velja takoj za oba profila); 6. 1. ob 9.00 naslednji tedenski krog 3D kosti (#587, NE ZDRUŽI) | 2026-12-31 09:55Z |
@@ -24,7 +25,6 @@
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | #1717 (AUDIT-387) združen 31. 12. 2026; #1714 je v živo. | 1. 1. po 5. uri preveri #1717 na evklid.app, izid v enem stavku pošlji niti revizije ChatGPT (AUDIT-387), sporoči j in zapri nit. | 2026-12-31 06:17Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | pravilnost za kvantni-plini, kristalne-strukture, linearna-vezja, izmenicni-tok; #1726 (8 dokazov Lean) čaka CI in kartico j | AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11 | 2026-12-31 05:18Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | #1702 in #1723 združena (a515457cd) | 6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (skripte v kopiji mape; cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %); poglej tudi … | 2026-12-31 02:05Z |
-| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | 31. 12. zjutraj preveri na evklid.app popravke 330–388 in zapri najdbe po glavi registra; čaka SHA za 384–386 (kalkulator) in 387 (#1717) | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 20:59Z |
 | [Naredi wiki za razvoj Evklida](niti/naredi-wiki-za-razvoj-evklida.md) | PREMOR | Do združitve PR projektnega spomina ne spreminja docs/wiki in scripts/wiki* | Ponedeljkov pregled izboljšav; po združitvi prevzame objavo spletnega wikija ob spremembah | 2026-12-30 05:20Z |
 | [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md) | PREMOR | Pet odprtih PR (#1422, #1423, #1426, #1427, #1471) miruje; ali so še združljivi z main: NEPREVERJENO | Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti | 2026-12-30 05:09Z |
 | [Priklopi ChatGPT-jevo jedro k sodbi SymPy](niti/priklopi-chatgpt-jevo-jedro-k-sodbi-sympy.md) | PREMOR | Premor zaradi dnevne meje porabe. 16 od 36 novih lekcij ima dokaze na veji (ed584848a), brez PR in brez pregledov | Ko koordinator sprosti porabo: dva neodvisna pregleda teh 16 lekcij, nato drugih 12 (mehanika, elektromagnetizem, optimizacija, organska kemija) | 2026-12-30 05:09Z |
