@@ -6,7 +6,7 @@ veja: claude/project-thread-fkdbjx
 commit: a9e747637501
 pr: ["1714", "1717"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T06:16Z
+posodobljeno: 2026-12-31T06:17Z
 prebral: 2026-12-31T06:03Z
 ---
 # Prenovi vizualne elemente Evklida
@@ -21,7 +21,7 @@ Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 
 ## Naslednji korak
 
-1. 1. po 5. uri preveri #1717 na evklid.app in zapri nit.
+1. 1. po 5. uri preveri #1717 na evklid.app, izid v enem stavku pošlji niti revizije ChatGPT (AUDIT-387), sporoči j in zapri nit.
 
 ## Navodila j v tej niti
 
