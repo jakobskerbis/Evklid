@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1729,
+   "title": "[nujno] Evklid v angleščini, prvi del: lekcije OŠ in SŠ, naloge, simulacije, 3D, strani",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-kz8mvz"
+   }
+  },
+  {
    "number": 1728,
    "title": "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja",
    "draft": false,
