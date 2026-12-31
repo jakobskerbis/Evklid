@@ -3,11 +3,11 @@ nit: Izboljšaj 3D modele laboratorija in atlasa
 stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: lab-izbira
-commit: "627126ef7c63"
+veja: (ločen HEAD)
+commit: "5a8450f96f17"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T01:41Z
+posodobljeno: 2026-12-31T06:04Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-PR #1724 združen (samo test), CI zelen v prvem poskusu; čakam nočno objavo
+Vse združeno in preverjeno v živo 31. 12. ob 7:03 (atlas #1677, laboratorij #1669, gumb #1720: datoteke na evklid.app enake main)
 
 ## Naslednji korak
 
-31. 12. ob 5:20 preveri atlas, laboratorij in gumb pri magneziju v živo, sporoči j in zaključi nit
+7. korak načrta (tretji krog črevesa, želodec, uho; veja atlas-organi f41acd1fe, varnostne kopije v 3d-atlas/{crevo,zelodec,uho}-24dec), ko koordinator potrdi prostor v dnevni meji
 
 ## Neizvedeno in znane napake
 
@@ -50,4 +50,4 @@ PR #1724 združen (samo test), CI zelen v prvem poskusu; čakam nočno objavo
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
