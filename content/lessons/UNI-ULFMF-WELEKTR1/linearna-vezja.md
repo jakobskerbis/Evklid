@@ -135,7 +135,17 @@ $$t = \tau\ln\frac{x_0 - x_\infty}{x - x_\infty}$$
 
 *Preizkus:* polovica poti traja $\tau\ln 2 \approx 0{,}69\,\tau$, pot do $1\,\%$ razlike $\tau\ln 100 \approx 4{,}6\,\tau$.
 
-**Nazaj h kablu.** Modelirajmo ga čim bolj grobo, z enim uporom $R$ in enim kondenzatorjem $C$. V $\tau = RC$ napetosti vira ni. Dvakrat večja napetost vse vrednosti podvoji, *oblike* odziva pa ne spremeni. Pri dvakrat daljšem kablu sta dvakrat večja $R$ in $C$, zato je $\tau$ štirikrat večji. Pomagajo debelejša žica pri enako debeli izolaciji, debelejša izolacija ali krajši kabel. Višja napetost oblike odziva ne spremeni.
+Preizkusi pravilo na filmu iz prvega zgleda ($6{,}0\,\mathrm V$, $3{,}0\,\mathrm{ms}$). Kabel naj ima $100\,\mathrm{pF}$ na meter, $250\,\mathrm{pF}$ torej pomeni $2{,}5\,\mathrm m$. Vsakič spremenimo eno samo stvar. Preden skleneš stikalo, napovej končno napetost in $\tau$, čas do $63\,\%$ končne:
+
+- Vir ima $20\,\mathrm V$ namesto $10\,\mathrm V$.
+- Film ima $80\,\mathrm{M\Omega}$ namesto $30\,\mathrm{M\Omega}$.
+- Kabel je dolg $5{,}0\,\mathrm m$ namesto $2{,}5\,\mathrm m$.
+
+:::skica film-na-kablu/kabel
+opis: Interaktivna skica. Vir, upor 20 megaohmov, film in kabel s 100 pF na meter; graf kaže napetost na kablu po sklenitvi stikala. Izhodišče je 10 V, film 30 megaohmov in 2,5 m kabla: končna napetost 6,0 V, časovna konstanta 3,0 ms. Učenec napove obe števili. Pri viru 20 V dobimo 12 V in spet 3,0 ms, pri filmu 80 megaohmov 8,0 V in 4,0 ms, pri 5 m kabla 6,0 V in 6,0 ms. Kabel je en kondenzator brez upornosti žice, zato je časovna konstanta premo sorazmerna z dolžino.
+:::
+
+**Nazaj h kablu čez Atlantik.** V skici upornost žice v kablu nič ne pomeni, ker so ob njej megaohmi. Pri telegrafskem kablu šteje prav ona. Modelirajmo ga čim bolj grobo, z enim uporom $R$ in enim kondenzatorjem $C$. V $\tau = RC$ napetosti vira ni. Dvakrat večja napetost vse vrednosti podvoji, *oblike* odziva pa ne spremeni. Pri dvakrat daljšem kablu sta dvakrat večja $R$ in $C$, zato je $\tau$ štirikrat večji. Pomagajo debelejša žica pri enako debeli izolaciji, debelejša izolacija ali krajši kabel. Višja napetost oblike odziva ne spremeni.
 
 :::premisli
 Zakaj velika upornost odziv kondenzatorja upočasni, odziv tuljave pa pospeši?

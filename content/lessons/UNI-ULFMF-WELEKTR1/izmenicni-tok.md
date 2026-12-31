@@ -115,6 +115,16 @@ $$H = H_n\,\frac{Z_b}{Z_\mathrm{Th} + Z_b}, \qquad Z_\mathrm{Th} = \frac{R}{1 + 
 
 Množiti prenosni funkciji $H_1H_2$ smemo (približno) le, če je vhodna impedanca druge stopnje mnogo večja od izhodne impedance prve. V uganki sta enakega reda velikosti. Pogosti rešitvi sta druga stopnja z mnogo večjim $R$ in manjšim $C$ ali vmesni ojačevalnik z veliko vhodno impedanco.
 
+Vrnimo se k uganki. Posamezen filter prepusti $0{,}71$ amplitude. V skici najprej dela prvi, nato mu priključimo drugega. Pred vsakim poskusom napovej izid:
+
+- Filtra sta enaka. Kolikšen del pride do izhoda? Opazuj tudi napetost *med* filtroma.
+- Drugi stopnji $k$-krat povečamo $R$ in $k$-krat zmanjšamo $C$. Kolikšen mora biti $k$, da izhod zaokroženo doseže $0{,}50$?
+- Med enaka filtra vstavimo ojačevalnik z ojačenjem $1$.
+
+:::skica dva-filtra/filtra
+opis: Interaktivna skica. Dva filtra RC zapored pri omega RC enako 1; graf kaže osem period vhoda, napetosti med filtroma in izhoda. Prvi filter sam prepusti 0,71 amplitude. Ko mu priključimo enakega, napetost med njima pade na 0,47, na izhodu ostane 0,33 in ne 0,50. Učenec veča impedanco druge stopnje: pri desetkratni je izhod 0,48, pri petdesetkratni se zaokroži na 0,50. Z idealnim vmesnim ojačevalnikom je izhod 0,50.
+:::
+
 ### Resonanca: ozek filter
 
 Vežimo zaporedno $L$, $C$ in $R$, izhod naj bo na uporu. Tuljavina $\mathrm j\omega L$ in kondenzatorjeva $-\frac{\mathrm j}{\omega C}$ imata nasprotna predznaka in se pri eni frekvenci izničita:
