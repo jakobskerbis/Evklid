@@ -3,10 +3,9 @@ nit: Prevedi cel Evklid v angleščino
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-kz8mvz
-commit: d84413e1adac
-pr: [""]
+commit: "781cfb0bbf09"
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T20:08Z
+posodobljeno: 2026-12-31T02:08Z
 ---
 # Prevedi cel Evklid v angleščino
 
@@ -16,11 +15,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-popis in orodje za prevod
+Pregled lekcij OŠ/SŠ končan (najdbe popravljene), besedila nalog, simulacij in 3D prevedena (312 od 40223 ostane). Varnostni pregled kode: 7 najdb, popravki v teku, prej se ne združi. Veja claude/project-thread-kz8mvz 781cfb0.
 
 ## Naslednji korak
 
-orodje za izločanje besedil, nato vzporedni prevod po sklopih
+Popravki najdb, PR 1, CI, združitev in takojšnja objava ([nujno]); nato tekmovalne in fakultetne lekcije, imena, gradiva.
 
 ## Navodila j v tej niti
 
@@ -28,4 +27,4 @@ orodje za izločanje besedil, nato vzporedni prevod po sklopih
 
 ## Neshranjene spremembe
 
-6 datotek ni v commitu in jih izguba vsebnika izbriše: `docs/wiki/Navodila.md`, `docs/wiki/Odlocitve.md`, `docs/wiki/samodejno/register-odlocitev.md`, `docs/wiki/spomin/ZAVRNJENE-RESITVE.md`, `docs/wiki/odlocitve/ADR-000164.md`, `docs/wiki/odlocitve/ADR-000165.md` Veja nima oddaljene veje: commiti so samo lokalni.
+Delovna mapa je čista.
