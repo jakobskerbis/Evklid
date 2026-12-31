@@ -171,10 +171,15 @@ export function jeNicla(f, x) {
       if (fin(f(c))) u = c;
       else v = c;
     }
+    // F na robu je le šum zaokrožitve, kadar je primerljiv s spremembo F v 4 ulp proti notranjosti (√(x² − 2) pri √2:
+    // 2·10⁻⁸ ob spremembi 3·10⁻⁸). √x = −10⁻⁸ ima na robu 10⁻⁸ ob spremembi 10⁻¹⁶², √(1 − x²) = −10⁻¹² pri točnem robu 1
+    // pa 10⁻¹² ob spremembi 4·10⁻⁸: ni rešitve (AUDIT-324)
+    const fu = f(u);
+    const w = u + (fin(a) ? 4 : -4) * (u === 0 ? Number.MIN_VALUE : 2 ** (Math.floor(Math.log2(Math.abs(u))) - 52));
     return (
       y === 0 ||
-      Math.sign(f(u)) * Math.sign(fin(a) ? a : b) < 0 ||
-      Math.abs(f(u)) <= Math.abs(y)
+      Math.sign(fu) * Math.sign(fin(a) ? a : b) < 0 ||
+      (Math.abs(fu) <= Math.abs(y) && (fu === 0 || (Math.abs(f(w) - fu) >= Math.abs(fu) && Math.abs(fu) >= 0.01 * Math.abs(f(w) - fu))))
     );
   }
   if (!fin(a) || !fin(b)) return true;
