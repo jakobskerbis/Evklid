@@ -1,0 +1,33 @@
+---
+izvirnik: dc1a36a28eb8
+avtor: AI
+stanje: osnutek
+---
+- Oxonium ions
+  - a strong acid gives away its proton completely
+  - $[\mathrm{H_3O^+}] = c$ for $\mathrm{HCl}$, $\mathrm{HNO_3}$
+- Definition of pH
+  - $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$
+  - calculator: $-\log 0.0020 \approx 2.70$
+  - mistake: a lost minus
+- pH scale
+  - below $7$ acidic, above $7$ basic ($25\,^\circ\mathrm{C}$)
+  - one unit means a factor of $10$
+  - pH $2 \to 4$: $100$-fold dilution
+- Water and pOH
+  - ionic product of water $K_w = [\mathrm{H_3O^+}] \cdot [\mathrm{OH^-}] = 10^{-14}$
+  - $\mathrm{pH} + \mathrm{pOH} = 14$ at $25\,^\circ\mathrm{C}$
+- Strong bases
+  - $[\mathrm{OH^-}] = c$, for $\mathrm{Ba(OH)_2}$ $2c$ (a second $\mathrm{OH^-}$)
+  - first pOH, then $14 - \mathrm{pOH}$
+  - mistake: pOH written as pH
+- Reverse calculation
+  - $[\mathrm{H_3O^+}] = 10^{-\mathrm{pH}}$
+  - then $n = c \cdot V$, $m = n \cdot M$
+- Dilution
+  - $c_1 \cdot V_1 = c_2 \cdot V_2$
+  - halving: the pH rises by $0.30$
+  - a diluted acid only approaches pH $7$
+- Limits
+  - pH below $0$ for $c$ above $1\,\text{mol/L}$
+  - $\mathrm{H_2SO_4}$: $[\mathrm{H_3O^+}]$ is not $2c$

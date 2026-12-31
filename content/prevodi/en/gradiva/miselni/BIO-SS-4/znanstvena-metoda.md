@@ -1,0 +1,31 @@
+---
+izvirnik: c7196bd37995
+avtor: AI
+stanje: osnutek
+---
+- Observation
+  - we change nothing, we only record
+  - shows an association, not a cause
+  - mistake: a survey “proves” the cause
+- Experiment
+  - independent variable: what we change
+  - dependent variable: what we measure
+  - control group, random assignment
+- Types of data
+  - qualitative: description, category
+  - quantitative: measured or counted, a mean makes sense
+  - “A54” is a name, not a quantity
+- Hypothesis and theory
+  - hypothesis: a testable proposal
+  - an experiment supports or refutes it
+  - theory: an explanation with a lot of evidence
+- Changing explanations
+  - new evidence that others confirm
+  - example: *Helicobacter pylori* and ulcers
+- Peer review
+  - independent experts before publication
+  - does not guarantee the truth; repeatability strengthens the result
+- Credibility of a source
+  - author, peer review, methods and data
+  - the author's interests, original or summary
+  - mistake: many views = true

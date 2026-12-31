@@ -1,0 +1,33 @@
+---
+izvirnik: 7cb6e72699f5
+avtor: AI
+stanje: osnutek
+---
+- Chromosome sets
+  - homologues: from the mother and the father
+  - human: $2n = 46$, gamete $n = 23$
+- Phases of the cycle
+  - G1 → S → G2 → M
+  - S: DNA $2c \to 4c$, the same number of chromosomes
+  - sister chromatids are held together by cohesin
+- Counting chromosomes
+  - we count by the centromeres
+  - G2: $46$ chromosomes, $92$ chromatids
+  - mistake: “counting chromatids as chromosomes”
+- Mitosis
+  - separase cuts cohesin in anaphase
+  - two identical cells, $2n$
+- Meiosis
+  - one S phase, two divisions
+  - I separates homologues, II sister chromatids
+  - bivalent, crossing over, chiasma
+- Independent assortment
+  - $2^n$ gametes, human $2^{23} = 8\,388\,608$
+  - non-disjunction: a gamete with $n \pm 1$
+- Checkpoints
+  - G1/S: p53 → p21 inhibits CDK
+  - G2/M: CDK1 with cyclin B
+  - spindle: APC/C, securin, separase
+- Duration of the phases
+  - $t_{\mathrm{phase}} \approx \dfrac{N_{\mathrm{phase}}}{N} \cdot T$
+  - mitotic index $N_{\mathrm{M}}/N$

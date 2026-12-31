@@ -1,0 +1,18 @@
+{
+"Skica: Kje se klasična napoved zlomi":"Sketch: Where the classical prediction breaks down",
+"<b class=\"ime\">Kje se klasična napoved zlomi</b>":"<b class=\"ime\">Where the classical prediction breaks down</b>",
+"Črno telo segrejemo s 500 K na 1000 K, približno od pekovske peči do žarečega jekla. <b>Napovej:</b> kam se premakne vrh in kolikokrat večja je ploščina pod krivuljo?":"We heat a black body from 500 K to 1000 K, roughly from a baking oven to glowing steel. <b>Predict:</b> where does the peak move, and how many times larger is the area under the curve?",
+"Preveri z zgornjim drsnikom, nato s spodnjim poišči, kje se klasična krivulja odlepi od prave.":"Check with the upper slider, then use the lower one to find where the classical curve departs from the true one.",
+"Planck":"Planck",
+"klasično":"classical",
+"Planck pri 500 K":"Planck at 500 K",
+"Temperatura <i>T</i>":"Temperature <i>T</i>",
+"Opazovana valovna dolžina <i>λ</i>":"Observed wavelength <i>λ</i>",
+"λ v vrh":"λ to the peak",
+"Vrh <i>λ</i><sub>m</sub>":"Peak <i>λ</i><sub>m</sub>",
+"Ves tok <i>j</i> (ploščina)":"Total flux <i>j</i> (area)",
+"Energija fotona pri <i>λ</i>":"Photon energy at <i>λ</i>",
+"Klasično : Planck pri <i>λ</i>":"Classical : Planck at <i>λ</i>",
+"<b>Opazi:</b> dvojna temperatura prepolovi <i>λ</i><sub>m</sub>, ploščina pa se poveča 16-krat. Napaka klasične napovedi je odvisna le od tega, koliko <i>kT</i> stane en foton: v vrhu vedno skoraj 5 <i>kT</i>, zato je tam napoved pri vsaki temperaturi približno 29-krat prevelika.":"<b>Notice:</b> doubling the temperature halves <i>λ</i><sub>m</sub>, while the area grows 16 times. The error of the classical prediction depends only on how many <i>kT</i> one photon costs: at the peak always almost 5 <i>kT</i>, so there the prediction is about 29 times too large at every temperature.",
+"Planck: enačba iz lekcije. Klasično (Rayleigh in Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; pod to krivuljo je ploščina neskončna.":"Planck: the equation from the lesson. Classical (Rayleigh and Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; the area under this curve is infinite."
+}

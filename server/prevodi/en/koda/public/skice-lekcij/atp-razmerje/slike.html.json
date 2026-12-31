@@ -1,0 +1,15 @@
+{
+"Skica: Kdaj ATP še poganja črpalko":"Sketch: When does ATP still drive the pump",
+"<b class=\"ime\">Kdaj ATP še poganja črpalko?</b>":"<b class=\"ime\">When does ATP still drive the pump?</b>",
+"<b>Napovej:</b> v mišici ostane le desetina ATP, ADP in P<sub>i</sub> pa se ne spremenita. Se kalcijeva črpalka ustavi?":"<b>Predict:</b> only a tenth of the ATP is left in a muscle, while ADP and P<sub>i</sub> do not change. Does the calcium pump stop?",
+"Preizkusi, nato se vrni v mirovanje in črpalko ustavi, ne da bi se dotaknil ATP.":"Try it, then go back to rest and stop the pump without touching ATP.",
+"[ATP]":"[ATP]",
+"[ADP]":"[ADP]",
+"Mišica v mirovanju":"Muscle at rest",
+"Standardni pogoji: vse 1 mol/L":"Standard conditions: everything 1 mol/L",
+"<i>Q</i> = [ADP][P<sub>i</sub>]/[ATP]":"<i>Q</i> = [ADP][P<sub>i</sub>]/[ATP]",
+"Δ<i>G</i> hidrolize ATP v kJ/mol":"Δ<i>G</i> of ATP hydrolysis in kJ/mol",
+"Rezerva črpalke v kJ/mol":"Reserve of the pump in kJ/mol",
+"<b>Opazi:</b> desetkrat manj ATP, desetkrat več ADP ali desetkrat več P<sub>i</sub> naredi isto: Δ<i>G</i> se premakne za 5,9 kJ/mol proti ničli. Vez v ATP je ves čas enaka. Delo omogoča razdalja med <i>Q</i> in ravnotežjem <i>K</i>′.":"<b>Notice:</b> ten times less ATP, ten times more ADP or ten times more P<sub>i</sub> all do the same: Δ<i>G</i> moves by 5.9 kJ/mol towards zero. The bond in ATP is the same all the time. The work is made possible by the distance between <i>Q</i> and the equilibrium <i>K</i>′.",
+"Računano pri 37 °C z Δ<i>G</i>°′ = −30,5 kJ/mol; <i>K</i>′ je pri tej temperaturi okoli 1,4 · 10⁵. Črpalka z enim ATP prenese dva iona Ca²⁺ proti 10 000-krat večji koncentraciji, za kar potrebuje najmanj 47,5 kJ/mol. Skica presoja samo energijo, ne hitrosti črpalke. Začetne vrednosti so zaokrožene za mišico v mirovanju. Koncentracij nad nekaj deset mmol/L v celici ni; dodane so, da prideš do standardnih pogojev.":"Calculated at 37 °C with Δ<i>G</i>°′ = −30.5 kJ/mol; at this temperature <i>K</i>′ is about 1.4 · 10⁵. With one ATP the pump moves two Ca²⁺ ions towards a 10 000 times higher concentration, for which it needs at least 47.5 kJ/mol. The sketch judges only the energy, not the speed of the pump. The initial values are rounded for a muscle at rest. Concentrations above a few tens of mmol/L do not occur in a cell; they are included so that you can reach standard conditions."
+}

@@ -1,0 +1,32 @@
+---
+izvirnik: a24dcb0992ed
+avtor: AI
+stanje: osnutek
+---
+- Boundary crossings
+  - the lumen of the digestive tract is the outside world
+  - thin epithelium with a large surface area
+  - Fick's law $J = k \cdot \dfrac{A \cdot \Delta p}{d}$
+- Digestive system
+  - a cavity with one opening or a complete tract
+  - folds, villi and microvilli increase the surface area
+  - rumen: microorganisms break down cellulose
+- Respiratory system
+  - tracheae bring air to the cells
+  - gills: countercurrent flow maintains the concentration difference
+  - birds: air sacs, one-way flow
+- Circulatory system
+  - open: haemolymph bathes the organs
+  - artery away from the heart, vein towards the heart
+  - circulation time $t = \dfrac{V}{Q}$, about $66\,\mathrm{s}$
+- Blood circuits
+  - fish: one circuit, pressure drops in the gills
+  - birds, mammals: two circuits, four-chambered heart
+- Nitrogenous waste
+  - ammonia: aquatic animals, toxic, soluble
+  - urea: mammals, amphibians
+  - uric acid: birds, reptiles, insects
+- Excretory system
+  - protonephridia, metanephridia, Malpighian tubules, kidneys
+  - nephron: filtration, reabsorption, secretion
+  - $180\,\mathrm{L}$ of filtrate, $1.5\,\mathrm{L}$ of urine per day

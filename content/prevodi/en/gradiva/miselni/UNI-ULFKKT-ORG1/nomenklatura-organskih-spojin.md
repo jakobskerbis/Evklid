@@ -1,0 +1,32 @@
+---
+izvirnik: 07105ea8b574
+avtor: AI
+stanje: osnutek
+---
+- Structure of a name
+  - prefixes + stem + suffix
+  - 4-hydroxy-4-methylpentan-2-one
+  - locant: the number of an atom of the main chain
+- Stems of names
+  - meth, eth, prop, but, pent … dec
+  - *-ane*, *-ene*, *-yne*; ring *cyclo-*
+  - alkyl groups *-yl*: methyl, isopropyl
+- Rules for alkanes
+  - longest chain, more substituents
+  - lowest locants (first difference), alphabetical order ignoring *di-*, *tri-*
+  - careful: 2-ethylpropane is 2-methylbutane
+- Priority of groups
+  - acid, ester, amide, nitrile
+  - aldehyde, ketone, alcohol, amine
+  - halogens, nitro, alkoxy: prefixes only
+- General procedure
+  - principal group, chain, numbering, name
+  - locants: group, multiple bonds, prefixes
+  - *pent-3-en-2-ol*, *butanal* without a locant
+- Stereodescriptors
+  - *(E)*, *(Z)* at a double bond
+  - *(R)*, *(S)* at a chiral centre
+- Degree of unsaturation
+  - alkane $\mathrm{C}_n\mathrm{H}_{2n+2}$
+  - $U = \dfrac{2c + 2 + d - h - x}{2}$
+  - $\mathrm{C_6H_{10}O}$: $U = 2$

@@ -1,0 +1,22 @@
+{
+"limita":"limit",
+"vrednost":"value",
+"enote":"units",
+"sklep":"conclusion",
+"korak":"step",
+"napaka":"error",
+"trditev ni predmet":"the claim is not an object",
+"id manjka":"the id is missing",
+"besedilo manjka":"the text is missing",
+"neznana vrsta: ⟨1⟩":"unknown type: ⟨1⟩",
+"zapis manjka (samo trditev z besedami je brez zapisa)":"the notation is missing (only a claim in words has none)",
+"predpostavke niso seznam":"the assumptions are not a list",
+"dokazi niso seznam":"the proofs are not a list",
+"dokaz ⟨1⟩: neznan motor":"proof ⟨1⟩: unknown engine",
+"dokaz ⟨1⟩: holds ni true, false ali null":"proof ⟨1⟩: holds is not true, false or null",
+"dokaz ⟨1⟩: motor ⟨2⟩ ne sme navesti načina ⟨3⟩":"proof ⟨1⟩: engine ⟨2⟩ must not state the method ⟨3⟩",
+"dokaz ⟨1⟩: pri vrsti ⟨2⟩ je popolnost del trditve (ne »na«)":"proof ⟨1⟩: for type ⟨2⟩, completeness is part of the claim (not “n/a”)",
+"dokaz ⟨1⟩: Lean brez imena izreka":"proof ⟨1⟩: Lean without a theorem name",
+"dokaz brez imena izreka":"proof without a theorem name",
+"izid ⟨1⟩ se ne ujema z dokazi (⟨2⟩)":"outcome ⟨1⟩ does not match the proofs (⟨2⟩)"
+}

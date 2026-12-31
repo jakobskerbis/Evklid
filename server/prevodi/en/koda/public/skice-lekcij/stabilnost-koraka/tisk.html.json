@@ -1,0 +1,4 @@
+{
+"Koncentracija v 30 urah pri koraku 1,0 ure. Prava rešitev pojema od 8 proti 0. Eulerjevi približki: pojemajo; Heunovi približki: pojemajo; RK4 približki: pojemajo.":"Concentration over 30 hours with a step of 1.0 hour. The true solution decays from 8 towards 0. Euler approximations: decay; Heun approximations: decay; RK4 approximations: decay.",
+"pojemajo":"decay"
+}

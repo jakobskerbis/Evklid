@@ -1,0 +1,13 @@
+{
+"Povleci oglišča A, B in C.":"Drag the vertices A, B and C.",
+"Točke v ravnini: razdalja, razpolovišče in ploščina trikotnika":"Points in the plane: distance, midpoint and area of a triangle",
+"lik":"shape",
+"izbor":"selection",
+"druga":"the second",
+"\\text{ploščina } \\triangle ABC":"\\text{area of } \\triangle ABC",
+"\\text{orientacija}":"\\text{orientation}",
+"pozitivna ↺ (nasprotno urinemu kazalcu)":"positive ↺ (anticlockwise)",
+"negativna ↻ (v smeri urinega kazalca)":"negative ↻ (clockwise)",
+"točke ležijo na isti premici":"the points lie on the same line",
+"Oglišče ⟨1⟩: premikaj ga po mreži":"Vertex ⟨1⟩: move it on the grid"
+}

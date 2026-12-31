@@ -1,0 +1,8 @@
+{
+"<b>Napovej:</b> argon se razširi z 10 na 1&nbsp;bar in ga nato po istih stopnicah stisneš nazaj. Ali dobiš vloženo delo povrnjeno?":"<b>Predict:</b> argon expands from 10 to 1 bar, and then you compress it back by the same steps. Do you get back the work you put in?",
+"tlak (bar)":"pressure (bar)",
+"prostornina (L)":"volume (L)",
+"začetek":"start",
+"konec":"end",
+"izoterma: tlak plina":"isotherm: gas pressure"
+}

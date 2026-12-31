@@ -1,0 +1,32 @@
+---
+izvirnik: eda7b9113bb4
+avtor: AI
+stanje: osnutek
+---
+- Definition of the derivative
+  - $f'(x_0) = \lim_{h\to 0}\frac{f(x_0+h)-f(x_0)}{h}$
+  - gradient of the tangent, instantaneous rate of change
+  - unit: unit of the function per unit of the variable
+- Differentiability and continuity
+  - a differentiable function is continuous
+  - the converse does not hold: $|x|$ at $0$
+- Table of derivatives
+  - $(x^r)' = rx^{r-1}$, $(e^x)' = e^x$, $(\ln x)' = \frac1x$
+  - $(\sin x)' = \cos x$ only in radians
+  - mistake: “$(a^x)' = xa^{x-1}$”; correct is $a^x\ln a$
+- Rules of differentiation
+  - $(fg)' = f'g + fg'$
+  - $\left(\frac fg\right)' = \frac{f'g - fg'}{g^2}$, $g \neq 0$
+- Chain rule
+  - $(f(g(x)))' = f'(g(x))\,g'(x)$
+  - example: $(\sin 3x)' = 3\cos 3x$
+  - implicit: $x^2+y^2=25$ gives $y' = -\frac xy$
+- Derivative of the inverse function
+  - $(f^{-1})'(y) = \frac{1}{f'(x)}$, condition $f'(x) \neq 0$
+  - $(\arctan x)' = \frac{1}{1+x^2}$
+- Tangent and normal
+  - $y = f(x_0) + f'(x_0)(x - x_0)$
+  - normal: gradient $-\frac{1}{f'(x_0)}$
+- Linear approximation
+  - $f(x_0+h) \approx f(x_0) + f'(x_0)h$
+  - differential $df = f'(x_0)\,dx$, propagation of errors

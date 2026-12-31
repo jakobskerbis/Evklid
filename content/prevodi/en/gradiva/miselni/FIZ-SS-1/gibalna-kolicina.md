@@ -1,0 +1,31 @@
+---
+izvirnik: 01f7477b42e1
+avtor: AI
+stanje: osnutek
+---
+- Momentum
+  - $\vec p = m\,\vec v$, a vector in the direction of the velocity
+  - unit $\mathrm{kg\,m/s} = \mathrm{N\,s}$
+  - hailstone $20\,\mathrm{g}$ at $25\,\mathrm{m/s}$: $0.5\,\mathrm{kg\,m/s}$
+- Signs
+  - choose the positive direction first
+  - mistake: $8 + 2$ instead of $8 - 2$
+- Impulse–momentum theorem
+  - $F\,\Delta t = \Delta p$
+  - impulse is the area under the graph $F(t)$
+- Longer time, smaller force
+  - bent knees, snow, helmet
+  - $\Delta p$ stays the same, $\Delta t$ grows
+- Bouncing back
+  - $\Delta p = m\,(v' - v)$ with signs
+  - bouncing gives a larger $\Delta p$ than stopping
+- Conservation in collisions
+  - $p_1 + p_2 = p_1' + p_2'$
+  - holds when the sum of the external forces is zero
+  - the impulses on the two bodies are equal and opposite
+- Perfectly inelastic collision
+  - the bodies stick together
+  - $m_1 v_1 + m_2 v_2 = (m_1 + m_2)\,v'$
+- Elastic collision
+  - the bodies bounce off each other
+  - they move apart as fast as they approached each other

@@ -1,0 +1,32 @@
+---
+izvirnik: cebee7d56e9a
+avtor: AI
+stanje: osnutek
+---
+- Prokaryotes
+  - bacteria: nucleoid, plasmids, peptidoglycan
+  - archaea: different lipids, extreme environments
+  - careful: archaea are not old bacteria
+- Protozoa and viruses
+  - protozoa: single-celled eukaryotes, e.g. paramecium
+  - virus: DNA or RNA in a capsid
+  - an antibiotic does not work on viruses
+- Metabolism
+  - autotroph from $\mathrm{CO_2}$, heterotroph from organic substances
+  - phototroph from light, chemotroph from reactions
+  - nitrifying bacteria: autotrophs without light
+- Fermentation
+  - alcoholic: glucose into ethanol and $\mathrm{CO_2}$
+  - lactic acid: no gas, yoghurt
+- Bacterial growth
+  - $N = N_0 \cdot 2^{n}$
+  - $n = \frac{t}{g}$, generation time in min
+  - we multiply by $2$, we do not add
+- Ecosystem
+  - decomposers return substances to plants
+  - nitrogen cycle: nitrogen fixers, nitrification, denitrification
+  - cyanobacteria produce oxygen
+- Biotechnology
+  - bread, yoghurt, vinegar
+  - insulin from a bacterium with a plasmid
+  - Taq polymerase for PCR

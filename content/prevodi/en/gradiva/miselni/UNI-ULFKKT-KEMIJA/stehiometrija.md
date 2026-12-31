@@ -1,0 +1,32 @@
+---
+izvirnik: e64eb6c07854
+avtor: AI
+stanje: osnutek
+---
+- Amount of substance
+  - $N = n\,N_\mathrm{A}$, unit mol
+  - $N_\mathrm{A} = 6.022 \cdot 10^{23}\,\mathrm{mol^{-1}}$
+- Molar mass
+  - $n = m/M$, unit $\mathrm{g/mol}$
+  - $M(\mathrm{H_2O}) = 18.02\,\mathrm{g/mol}$
+- Mass fraction of an element
+  - $w(\mathrm{X}) = N(\mathrm{X})\,A_\mathrm{r}(\mathrm{X})/M_\mathrm{r}$
+  - water: $w(\mathrm{H}) \approx 0.112$
+- Stoichiometric coefficients
+  - $n(\mathrm{A})/\nu_\mathrm{A} = n(\mathrm{B})/\nu_\mathrm{B}$
+  - extent of reaction: $n_i = n_{i,0} + \nu_i\,\xi$
+  - mistake: “coefficients as a ratio of masses”
+- Path of the calculation
+  - mass → amount → amount → mass
+  - gases $n = pV/(RT)$, solutions $n = cV$
+- Limiting reactant
+  - smallest $n/\nu$, the others are in excess
+  - $\xi_\text{max} = \min n_{i,0}/|\nu_i|$
+- Yield
+  - $\eta = m_\text{actual}/m_\text{theoretical} \cdot 100\,\%$
+  - steps multiply: $0.8^3 \approx 51\,\%$
+  - above $100\,\%$: damp or impure product
+- Empirical formula
+  - divide the amounts of the elements by the smallest
+  - molecular: $k = M/M_\text{emp}$
+  - combustion: oxygen from the difference in mass

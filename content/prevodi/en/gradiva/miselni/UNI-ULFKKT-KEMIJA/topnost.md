@@ -1,0 +1,34 @@
+---
+izvirnik: 88ff5afb14e0
+avtor: AI
+stanje: osnutek
+---
+- Solubility
+  - $s$ in $\mathrm{mol/L}$, saturated solution
+  - sparingly soluble: below $0.01\,\mathrm{mol/L}$
+- Solubility product
+  - $K_\mathrm{sp} = [\mathrm{A}]^m[\mathrm{B}]^n$, no solids in it
+  - depends only on temperature
+  - $\mathrm{AgCl}$: $K_\mathrm{sp} = 1.8 \cdot 10^{-10}$
+- Link with solubility
+  - $K_\mathrm{sp} = m^m n^n\,s^{m+n}$
+  - $\mathrm{AB}$: $s^2$, $\mathrm{AB_2}$: $4s^3$, $\mathrm{A_3B_2}$: $108\,s^5$
+  - do not compare different types by $K_\mathrm{sp}$
+- Ion product
+  - $Q > K_\mathrm{sp}$: a precipitate forms
+  - $Q < K_\mathrm{sp}$: unsaturated, no precipitate
+  - mistake: “$Q$ without the dilution on mixing”
+- Common ion
+  - solubility decreases, for $\mathrm{AB}_n$: $s \approx K_\mathrm{sp}/c^n$
+  - $\mathrm{CaF_2}$ in $\mathrm{NaF}$: about $550$ times less
+  - $K_\mathrm{sp}$ stays the same
+- pH and complexes
+  - basic anion: more soluble in acid
+  - $\mathrm{AgCl}$ in ammonia: $\mathrm{[Ag(NH_3)_2]^+}$
+- Selective precipitation
+  - the first salt to reach $K_\mathrm{sp}$
+  - quantitative: less than $0.1\,\%$ remains
+- Gravimetry
+  - precipitation, ageing, filtering, washing, ignition, weighing
+  - factor: $a\,M(\text{substance sought})/(b\,M(\text{weighing form}))$
+  - wash with the common ion, not with water

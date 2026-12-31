@@ -1,0 +1,31 @@
+---
+izvirnik: 3a313a25fd18
+avtor: AI
+stanje: osnutek
+---
+- Sarcomere
+  - unit of contraction between two Z lines, about $2.5\,\mu\mathrm{m}$
+  - actin slides in between the myosin, the filaments do not shorten
+  - $N = \dfrac{L_1}{l_1}$: thousands of sarcomeres in series
+- Myosin head cycle
+  - ATP cocks the head, the head grips actin
+  - the power stroke pulls actin towards the middle
+  - new ATP detaches the head; without ATP rigor mortis
+- Calcium as a switch
+  - the sarcoplasmic reticulum releases $\mathrm{Ca^{2+}}$
+  - troponin moves tropomyosin, actin is free
+  - careful: calcium is not a fuel
+- Aerobic pathway
+  - glycolysis, then mitochondrion and oxygen
+  - about $30$ ATP per glucose
+- Anaerobic pathway
+  - pyruvate to lactate, $\mathrm{NAD^+}$ is regenerated
+  - $2$ ATP per glucose, fast but wasteful
+  - $\mathrm{H^+}$ reduce muscle power
+- Heart during exercise
+  - $Q = f \cdot V_u$
+  - sympathetic nerves and adrenaline: faster and stronger
+- Breathing during exercise
+  - $V_E = f_d \cdot V_d$
+  - more $\mathrm{CO_2}$, lower pH, faster breathing
+  - oxygen debt after exercise

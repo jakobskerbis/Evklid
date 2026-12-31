@@ -1,0 +1,33 @@
+---
+izvirnik: 3e76a0605ab7
+avtor: AI
+stanje: osnutek
+---
+- State of a gas
+  - $p$ in Pa, $V$ in $\mathrm{m^3}$, $T$ in K, $n$ in mol
+  - $1\,\mathrm{L} = 10^{-3}\,\mathrm{m^3}$
+- Constant temperature (isothermal)
+  - $p_1 V_1 = p_2 V_2$
+  - a bubble from the bottom of a lake swells
+- Constant pressure (isobaric)
+  - $\dfrac{V_1}{T_1} = \dfrac{V_2}{T_2}$
+  - a balloon shrinks in the cold
+- Constant volume (isochoric)
+  - $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$
+  - a tyre is softer in the morning
+  - true pressure = gauge pressure + outside pressure
+- Combined law
+  - $\dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}$
+  - a weather balloon at altitude
+- Ideal gas equation
+  - $pV = nRT$, $R = 8.31\,\mathrm{J/(mol\,K)}$
+  - $n = \dfrac{m}{M} = \dfrac{N}{N_A}$
+  - formula sheet in kmol: $R = 8.31 \cdot 10^3\,\mathrm{J/(kmol\,K)}$
+  - in $pV = nRT$: Pa and $\mathrm{m^3}$
+- Ideal gas
+  - molecules as points, only collisions
+  - deviates close to liquefaction
+- Absolute temperature
+  - $0\,^\circ\mathrm{C} = 273\,\mathrm{K}$
+  - absolute zero: $-273\,^\circ\mathrm{C}$
+  - doubling the °C does not double the temperature

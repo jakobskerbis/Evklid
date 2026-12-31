@@ -1,0 +1,21 @@
+{
+"Skica: Zakaj tekočina pod trojno točko izgine":"Sketch: Why the liquid disappears below the triple point",
+"<b class=\"ime\">Zakaj tekočina pod trojno točko izgine</b>":"<b class=\"ime\">Why the liquid disappears below the triple point</b>",
+"<b>Napovej:</b> katera od treh črt <i>μ</i> se premakne, ko znižaš tlak?":"<b>Predict:</b> which of the three <i>μ</i> lines moves when you lower the pressure?",
+"Točko na spodnjem diagramu vleci gor in dol (tlak) ter levo in desno (temperatura).":"Drag the point on the lower diagram up and down (pressure) and left and right (temperature).",
+"<b>Kemijski potencial <i>μ</i></b> pri izbranem tlaku (kJ/mol)":"<b>Chemical potential <i>μ</i></b> at the chosen pressure (kJ/mol)",
+"<b>Fazni diagram vode</b> (tlak v kPa, logaritemsko)":"<b>Phase diagram of water</b> (pressure in kPa, logarithmic)",
+"Fazni diagram vode":"Phase diagram of water",
+"Izbrana točka: puščici gor in dol spreminjata tlak, levo in desno temperaturo":"Chosen point: the up and down arrow keys change the pressure, left and right the temperature",
+"Tlak":"Pressure",
+"Temperatura":"Temperature",
+"Avtoklav, 205 kPa":"Autoclave, 205 kPa",
+"Zrak, 101 kPa":"Air, 101 kPa",
+"Trojna točka":"Triple point",
+"Vakuum, 0,1 kPa":"Vacuum, 0.1 kPa",
+"Stabilno v izbrani točki":"Stable at the chosen point",
+"Prostostne stopnje <i>F</i>":"Degrees of freedom <i>F</i>",
+"Prehodi pri tem tlaku":"Transitions at this pressure",
+"<b>Opazi:</b> tlak premika skoraj samo črto pare. Vsako presečišče zgoraj leži natanko nad mejo spodaj, debela črta pa je vedno najnižja.":"<b>Notice:</b> pressure moves almost only the vapour line. Every intersection above lies exactly over a boundary below, and the thick line is always the lowest one.",
+"Črti ledu in vode se s tlakom tudi premakneta, a za manj kot debelino črte. Izhodišče za <i>μ</i> je voda v trojni točki. Izziv: pri −40 °C poišči največji tlak, pri katerem led še sublimira.":"The ice and water lines also move with pressure, but by less than the thickness of a line. The reference for <i>μ</i> is water at the triple point. Challenge: at −40 °C find the highest pressure at which ice still sublimes."
+}

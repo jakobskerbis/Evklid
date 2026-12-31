@@ -1,0 +1,31 @@
+---
+izvirnik: e806fd6a1c48
+avtor: AI
+stanje: osnutek
+---
+- Strong or weak
+  - strong: $[\mathrm{H_3O^+}] = c$
+  - weak: an equilibrium, only a few per cent give away a proton
+  - weak does not mean dilute
+- Acid dissociation constant
+  - $K_\mathrm{a} = \dfrac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}$
+  - acetic acid $1.8 \cdot 10^{-5}\,\mathrm{mol/L}$
+  - depends only on temperature
+- The pKa value
+  - $\mathrm{p}K_\mathrm{a} = -\log K_\mathrm{a}$
+  - smaller $\mathrm{p}K_\mathrm{a}$, stronger acid
+- pH of a weak acid
+  - $[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$
+  - mistake: forgotten square root
+  - valid if fewer than about $5\,\%$ of the molecules give away a proton
+- Weak bases
+  - $\mathrm{NH_3}$, $K_\mathrm{b} = 1.8 \cdot 10^{-5}\,\mathrm{mol/L}$
+  - $[\mathrm{OH^-}] \approx \sqrt{K_\mathrm{b} \cdot c}$, then pOH
+- Buffer
+  - a weak acid and its conjugate base
+  - acetate intercepts an acid, acetic acid a base
+  - careful: $\mathrm{HCl}$ and $\mathrm{NaCl}$ are not a buffer
+- pH of a buffer
+  - $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot \dfrac{[\mathrm{HA}]}{[\mathrm{A^-}]}$
+  - equal concentrations: $\mathrm{pH} = \mathrm{p}K_\mathrm{a}$
+  - dilution hardly changes the pH

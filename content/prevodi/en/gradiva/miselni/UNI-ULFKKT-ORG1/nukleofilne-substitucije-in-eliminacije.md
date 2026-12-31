@@ -1,0 +1,31 @@
+---
+izvirnik: 6e402bef5535
+avtor: AI
+stanje: osnutek
+---
+- The players
+  - the $\alpha$ carbon is $\delta+$, the hydrogen is on the $\beta$ carbon
+  - a nucleophile attacks the carbon, a base the $\beta$ hydrogen
+  - the number in the name: molecularity of the slow step
+- Leaving group
+  - weak base: $\mathrm{I^-} > \mathrm{Br^-} > \mathrm{Cl^-} \gg \mathrm{F^-}$
+  - an alcohol only when protonated: $\mathrm{H_2O}$ leaves
+- The $\mathrm{S_N2}$ mechanism
+  - one step, backside attack, inversion
+  - $v = k[\mathrm{RX}][\mathrm{Nu}]$, in excess $k' = k[\mathrm{Nu}]_0$
+  - methyl $>$ 1° $>$ 2°, not 3°; aprotic solvent
+- The $\mathrm{S_N1}$ mechanism
+  - slow ionisation, planar carbocation, racemate
+  - $v = k[\mathrm{RX}]$, $t_{1/2} = \ln 2/k$
+  - 3° $>$ 2°; protic solvent, solvolysis, rearrangements
+- E2 elimination
+  - $v = k[\mathrm{RX}][\mathrm{B}]$, strong base, heat
+  - $\mathrm{H}$ and $\mathrm{X}$ antiperiplanar
+  - Zaitsev; a bulky base gives the Hofmann product
+- E1 elimination
+  - the same carbocation as $\mathrm{S_N1}$, $v = k[\mathrm{RX}]$
+  - higher temperature: more alkene, $\Delta S > 0$
+- Deciding
+  - first the substrate, then the reagent, solvent, temperature
+  - 1° with $\mathrm{OH^-}$: $\mathrm{S_N2}$; 3° with $\mathrm{OH^-}$: E2
+  - careful: a stronger nucleophile does not speed up $\mathrm{S_N1}$

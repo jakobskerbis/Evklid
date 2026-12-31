@@ -1,0 +1,31 @@
+---
+izvirnik: 3b0817235079
+avtor: AI
+stanje: osnutek
+---
+- Probability of an event
+  - $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+  - conditional: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$
+  - independence: $P(A \cap B) = P(A)P(B)$
+- Random variable
+  - discrete: $p_i = P(X = x_i)$, $\sum p_i = 1$
+  - continuous: density $f$, $P(X = a) = 0$
+- Expected value, variance
+  - $E(X) = \sum x_ip_i$, $D(X) = E(X^2) - \mu^2$
+  - $D(aX + b) = a^2D(X)$
+  - $\sigma$ has the same unit as $X$
+- Distributions
+  - binomial: $\binom{n}{k}p^k(1 - p)^{n - k}$, $E = np$
+  - Poisson: $\frac{\lambda^ke^{-\lambda}}{k!}$, $E = \sigma^2 = \lambda$
+  - normal: $Z = \frac{X - \mu}{\sigma}$, the $68$–$95$–$99.7$ rule
+- Central limit theorem
+  - the mean of many independent influences is approximately normal
+  - $D(\bar X) = \frac{\sigma^2}{n}$
+- Sample
+  - $s^2 = \frac{1}{n - 1}\sum (x_i - \bar x)^2$
+  - standard error $s_{\bar x} = \frac{s}{\sqrt n}$
+  - mistake: dividing by $n$ instead of $n - 1$
+- Linear regression
+  - $k = \frac{S_{xy}}{S_{xx}}$, $n = \bar y - k\bar x$
+  - the line passes through $(\bar x, \bar y)$
+  - $r^2$: explained proportion, correlation is not causation

@@ -1,0 +1,10 @@
+{
+"Temperatura od zmesi pri 80 °C skozi jeklo do hladila pri 20 °C. Površini stene imata 53,9&nbsp;°C in 49,0&nbsp;°C. Delež upora: zmes 44&nbsp;%, jeklo 8&nbsp;%, voda 48&nbsp;%.":"Temperature from the mixture at 80 °C through the steel to the coolant at 20 °C. The wall surfaces are at 53.9 °C and 49.0 °C. Share of the resistance: mixture 44 %, steel 8 %, water 48 %.",
+"zmes":"mixture",
+"jeklo":"steel",
+"voda":"water",
+"film 1,00&nbsp;mm":"film 1.00&nbsp;mm",
+"film 1,11&nbsp;mm":"film 1.11&nbsp;mm",
+"Upor na 1 m²: krajši trak pomeni večjo U":"Resistance per 1 m²: a shorter bar means a larger U",
+"<tspan class=\"t-top k\">zmes 44&nbsp;%</tspan>  ·  jeklo 8&nbsp;%  ·  <tspan class=\"t-hla k\">voda 48&nbsp;%</tspan>":"<tspan class=\"t-top k\">mixture 44 %</tspan>  ·  steel 8 %  ·  <tspan class=\"t-hla k\">water 48 %</tspan>"
+}

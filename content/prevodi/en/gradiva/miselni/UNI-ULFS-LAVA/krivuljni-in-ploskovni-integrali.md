@@ -1,0 +1,31 @@
+---
+izvirnik: 170a79b16453
+avtor: AI
+stanje: osnutek
+---
+- Line integral
+  - $\int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt$
+  - work of a force; along a closed curve the circulation
+  - the opposite direction changes the sign
+- Path independence
+  - potential field: $\varphi(B) - \varphi(A)$
+  - zero along every closed curve
+  - zero curl is sufficient on a simply connected region
+- Flux through a surface
+  - $\iint_D \vec F \cdot (\vec r_u \times \vec r_v)\,du\,dv$
+  - normal of a graph: $(-g_x, -g_y, 1)$
+  - slanted grating in a channel: the same flux
+- Green's formula
+  - $\oint P\,dx + Q\,dy = \iint_D (Q_x - P_y)\,dx\,dy$
+  - area of a plot of land from the coordinates of its boundary
+- Stokes' theorem
+  - the circulation along the edge is the flux of the curl
+  - right-hand rule
+  - a current clamp measures the enclosed current
+- Gauss's theorem
+  - the outward flux is $\iiint_V \operatorname{div}\vec F\,dV$
+  - only a closed surface, outward normal
+  - we close an open surface with a lid
+- Conditions of the theorems
+  - a $C^1$ field on the whole surface or solid
+  - exceptions: a wire, a point charge

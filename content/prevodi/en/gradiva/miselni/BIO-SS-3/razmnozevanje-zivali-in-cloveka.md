@@ -1,0 +1,33 @@
+---
+izvirnik: c7f17d8282ea
+avtor: AI
+stanje: osnutek
+---
+- Asexual reproduction
+  - budding, division, parthenogenesis
+  - the offspring are clones
+- Sexual reproduction
+  - gametes $n$, zygote $2n$
+  - external or internal fertilisation
+- Meiosis
+  - $46 \to 23$ chromosomes in humans
+  - $K = 2^{n}$ different gametes
+  - mistake: gametes by mitosis
+- Formation of gametes
+  - spermatogenesis: one cell, four sperm
+  - oogenesis: one egg cell, polar bodies
+- Reproductive organs
+  - testes, epididymis, sperm duct, prostate
+  - ovaries, fallopian tube, uterus, vagina
+- Hormones
+  - pituitary gland: FSH and LH
+  - negative feedback
+  - added testosterone silences the pituitary gland and the testes
+- Menstrual cycle
+  - follicle, ovulation, corpus luteum, menstruation
+  - $d_\mathrm{o} = L - 14$
+  - fertile from $d_\mathrm{o} - 5$ to $d_\mathrm{o} + 1$
+- Contraception
+  - the pill prevents ovulation
+  - a condom also protects against infections
+  - $P = \dfrac{N \cdot 1200}{M}$

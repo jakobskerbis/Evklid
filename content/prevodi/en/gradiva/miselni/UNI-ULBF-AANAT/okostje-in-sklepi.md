@@ -1,0 +1,31 @@
+---
+izvirnik: 9b99bea636c8
+avtor: AI
+stanje: osnutek
+---
+- Living tissue
+  - osteoblasts build, osteocytes maintain, osteoclasts break down
+  - hydroxyapatite: strength; collagen: flexibility
+  - mistake: “bone is a dead rod”
+- Long bone
+  - diaphysis, metaphysis, epiphysis
+  - compact bone with osteons, spongy bone with red marrow
+  - periosteum on the outside, articular cartilage on the joint surfaces
+- Growth
+  - epiphyseal plate: growth in length
+  - it ossifies after puberty, then the bone only thickens
+- Axial skeleton
+  - $22 + 6 + 1 + 26 + 25 = 80$ bones
+  - the sacrum is part of the spine
+- Appendicular skeleton
+  - $4 + 60 + 2 + 60 = 126$ bones
+  - one limb: $30$ bones
+  - in total $80 + 126 = 206$
+- Joints between bones
+  - fibrous: sutures; cartilaginous: intervertebral disc, symphysis
+  - synovial: cavity, capsule, synovial fluid
+  - bony fusion: sacrum
+- Axes of synovial joints
+  - ball-and-socket $3$: shoulder, hip
+  - ellipsoid, saddle $2$; hinge, pivot $1$
+  - arm down to the wrist: $3 + 1 + 1 + 2 = 7$

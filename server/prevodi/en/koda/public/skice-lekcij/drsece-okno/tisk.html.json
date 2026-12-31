@@ -1,0 +1,9 @@
+{
+"Brum in okno od −5,00 do 5,00 ms. Povprečje niha s faktorjem 0,637.":"The hum and the window from −5.00 to 5.00 ms. The average oscillates with a factor of 0.637.",
+"brum":"hum",
+"povprečje":"mean",
+"Odziv okna po frekvenci od 0 do 150 Hz; prva ničla je pri 100,0 Hz, pri 50 Hz je faktor 0,637.":"The frequency response of the window from 0 to 150 Hz; the first zero is at 100.0 Hz, at 50 Hz the factor is 0.637.",
+"brum: 50 Hz":"hum: 50 Hz",
+"frekvenca (Hz)":"frequency (Hz)",
+"faktor H":"factor H"
+}

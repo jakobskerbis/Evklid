@@ -1,0 +1,9 @@
+{
+"Ena perioda napetosti stikala in vsota: vklopljenih harmonikov je 3, najvišja vrednost 26,3 V.":"One period of the switch voltage and the sum: 3 harmonics are switched on, the highest value is 26.3 V.",
+"sredina skoka":"middle of the jump",
+"samo 2500 Hz":"only 2500 Hz",
+"napetost stikala":"switch voltage",
+"Vrh vsote je 0,167 ms po preklopu, visok 26,3 V; meja višine je 26,1 V.":"The peak of the sum is 0.167 ms after switching and 26.3 V high; the limit of the height is 26.1 V.",
+"višina, ki ostane: 26,1 V":"height that remains: 26.1 V",
+"napetost stikala: 24 V":"switch voltage: 24 V"
+}

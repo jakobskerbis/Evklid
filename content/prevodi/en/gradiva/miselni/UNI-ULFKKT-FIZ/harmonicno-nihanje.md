@@ -1,0 +1,32 @@
+---
+izvirnik: 9a1bfc0f460c
+avtor: AI
+stanje: osnutek
+---
+- Basic concepts
+  - amplitude $x_0$, period $t_0$
+  - $\nu = 1/t_0$ in $\mathrm{Hz}$, $\omega = 2\pi\nu$
+- Harmonic force
+  - $F = -kx$, $\ddot{x} + \omega_0^2x = 0$, $\omega_0 = \sqrt{k/m}$
+  - solution $x = x_0\cos(\omega_0t + \delta)$
+  - $x_0$ and $\delta$ from $x(0)$ and $v(0)$
+- Velocity and acceleration
+  - $v_{\max} = \omega_0x_0$ at the equilibrium position
+  - $a_{\max} = \omega_0^2x_0$ at the extreme position
+  - $t_0$ does not depend on the amplitude
+- Mass on a spring
+  - $t_0 = 2\pi\sqrt{m/k}$
+  - in parallel $k = k_1 + k_2$, in series $1/k = 1/k_1 + 1/k_2$
+- Simple pendulum
+  - $t_0 = 2\pi\sqrt{l/g}$, independent of the mass
+  - holds for small displacements, $\sin\varphi \approx \varphi$
+- Energy
+  - $W = \tfrac{1}{2}kx_0^2 = \tfrac{1}{2}mv_{\max}^2$
+  - $v = \pm\omega_0\sqrt{x_0^2 - x^2}$
+- Damped oscillation
+  - $\ddot{x} + 2\beta\dot{x} + \omega_0^2x = 0$, $\beta = b/(2m)$
+  - weak: amplitude $\propto e^{-\beta t}$, $t_{1/2} = \ln 2/\beta$
+  - critical at $\beta = \omega_0$
+- Resonance
+  - greatest amplitude at $\omega_v = \sqrt{\omega_0^2 - 2\beta^2}$
+  - weaker damping, higher peak

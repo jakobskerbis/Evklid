@@ -1,0 +1,31 @@
+---
+izvirnik: 1bba074d8425
+avtor: AI
+stanje: osnutek
+---
+- Name and value
+  - `name = expression`: the right side first
+  - `=` assigns, `==` compares
+  - `Age` and `age` are two different names
+- Data type
+  - a set of values with operations
+  - `int`, `float`, `str`, `bool`
+  - `type(x)` tells you the type
+- Numbers
+  - `/` always returns a `float`
+  - `a == b * (a // b) + a % b`
+  - `-7 // 2` is `-4`, not `-3`
+- Approximate float
+  - exact only with a denominator $2^k$
+  - `0.1 + 0.2` is `0.30000000000000004`
+- Strings
+  - `+` joins, `*` repeats
+  - `"4" + "2"` is `'42'`
+  - a string and a number: `TypeError`
+- Logical values
+  - `True`, `False` from comparisons
+  - `bool("0")` is `True`
+- Conversions
+  - `int(3.9)` is `3`, it cuts off towards $0$
+  - `int("3.5")` raises `ValueError`
+  - `round` rounds, `int` does not

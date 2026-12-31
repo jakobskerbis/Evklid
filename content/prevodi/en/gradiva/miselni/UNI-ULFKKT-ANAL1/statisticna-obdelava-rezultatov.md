@@ -1,0 +1,31 @@
+---
+izvirnik: 366d5548bf88
+avtor: AI
+stanje: osnutek
+---
+- Mean
+  - $\bar x = \frac{1}{n}\sum x_i$
+  - the sum of the deviations from $\bar x$ is $0$
+  - smallest sum of squared deviations
+- Standard deviation
+  - $s = \sqrt{\frac{\sum (x_i - \bar x)^2}{n-1}}$
+  - $\mathrm{RSD} = \frac{s}{\bar x} \cdot 100\,\%$
+  - mistake: dividing by $n$
+- Uncertainty of the mean
+  - $s/\sqrt n$ falls with more measurements
+  - $s$ stays a property of the method
+- Confidence interval
+  - $\mu = \bar x \pm \frac{t\,s}{\sqrt n}$
+  - $t$ for $n-1$ degrees of freedom
+  - 95 %: $n=3$ $4.303$, $n=5$ $2.776$
+- Precision and trueness
+  - precision: spread $s$, random errors
+  - trueness: deviation of $\bar x$ from the true value
+  - repeats do not remove a systematic error
+- Significant figures
+  - leading zeros do not count
+  - addition: decimal places; multiplication: significant figures
+  - uncertainty to one figure, round at the end
+- t-test
+  - $t_\mathrm{calc} = \frac{|\bar x - \mu_0|\sqrt n}{s}$
+  - $t_\mathrm{calc} > t$: systematic error

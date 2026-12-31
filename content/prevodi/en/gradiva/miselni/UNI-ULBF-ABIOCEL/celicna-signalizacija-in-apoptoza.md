@@ -1,0 +1,31 @@
+---
+izvirnik: 189b8f1373ed
+avtor: AI
+stanje: osnutek
+---
+- Ligand and receptor
+  - information crosses the membrane, not the molecule
+  - endocrine, paracrine, autocrine, synaptic
+- Location of the receptor
+  - lipophilic ligand: intracellular receptor, genes, hours
+  - hydrophilic ligand: membrane receptor, seconds
+- Membrane receptors
+  - ionotropic: channel, acetylcholine, milliseconds
+  - G-protein-coupled: GDP is exchanged for GTP
+  - receptor tyrosine kinases: insulin
+- Second messengers
+  - $\mathrm{G_s}$ → adenylate cyclase → cAMP → PKA
+  - $\mathrm{G_q}$ → phospholipase C → IP₃, DAG
+  - IP₃ releases $\mathrm{Ca^{2+}}$ from the ER
+- Amplification and switching off
+  - the numbers multiply: $N = 5 \cdot 10^6$
+  - mistake: adding the steps
+  - GTPase, phosphodiesterase, phosphatases
+- Apoptosis and necrosis
+  - apoptosis: shrinkage, apoptotic bodies, no inflammation
+  - necrosis: the cell bursts, inflammation
+  - $6 \cdot 10^{10}$ cells per day
+- Pathways of apoptosis
+  - intrinsic: p53, Bax, cytochrome c, caspase 9
+  - extrinsic: Fas, caspase 8
+  - Bcl-2 inhibits, caspase 3 executes

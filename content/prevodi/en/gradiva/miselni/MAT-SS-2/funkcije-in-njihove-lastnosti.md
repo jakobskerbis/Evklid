@@ -1,0 +1,31 @@
+---
+izvirnik: 3b761d7af510
+avtor: AI
+stanje: osnutek
+---
+- Function
+  - for every $x$ exactly one value $f(x)$
+  - pancakes: $f(x) = 50x + 100$ ml of milk
+- Domain
+  - allowed inputs $D_f$
+  - even root: expression $\ge 0$; denominator $\ne 0$
+- Range
+  - the values reached $Z_f$
+  - $x^2$: $Z_f = [0, \infty)$
+- Zeros
+  - solutions of the equation $f(x) = 0$
+  - the graph crosses the $x$-axis
+- Increasing and decreasing
+  - increasing: $x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$
+  - soup cooling: the temperature decreases
+- Even and odd
+  - even: symmetry about the $y$-axis
+  - odd: symmetry about the origin
+  - mistake: “not even, therefore odd”
+- Injectivity
+  - different $x$, different values
+  - a horizontal line crosses the graph at most once
+- Composite and inverse
+  - $(g \circ f)(x) = g(f(x))$, first $f$
+  - $f^{-1}$ only for an injective $f$
+  - careful: $f^{-1}(x) \ne \frac{1}{f(x)}$

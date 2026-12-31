@@ -1,0 +1,31 @@
+---
+izvirnik: b257ab470afd
+avtor: AI
+stanje: osnutek
+---
+- Estimator and estimate
+  - $\hat\theta = T(X_1, \dots, X_n)$ is a random variable
+  - estimate: one value, e.g. $61$
+- Bias
+  - $b(\hat\theta) = E(\hat\theta) - \theta$
+  - unbiased: $E(\hat\theta) = \theta$ for every $\theta$
+  - careful: unbiased is not the same as accurate
+- Sample mean
+  - $E(\bar X) = \mu$, $D(\bar X) = \sigma^2/n$
+  - independence is needed only for the variance
+- Maximum likelihood
+  - $L(\theta) = \prod f(x_i,\theta)$, $\ell = \ln L$
+  - solve $\ell'(\theta) = 0$, check the boundaries
+  - $L$ is not the probability of the parameter
+- Well-known MLE estimators
+  - Bernoulli $\hat p = k/n$, Poisson $\hat\lambda = \bar x$
+  - invariance: $e^{-\hat\lambda}$ estimates $P(X = 0)$
+- Sample variance
+  - the MLE divides by $n$: $E(\hat\sigma^2) = \frac{n-1}{n}\sigma^2$
+  - the unbiased $s^2$ divides by $n-1$
+- Raffle
+  - the MLE is the largest number $M$, it underestimates
+  - unbiased $\hat N = M\frac{k+1}{k} - 1$
+- Quality of an estimator
+  - $\mathrm{MSE} = D(\hat\theta) + b(\hat\theta)^2$
+  - consistent if $\mathrm{MSE} \to 0$

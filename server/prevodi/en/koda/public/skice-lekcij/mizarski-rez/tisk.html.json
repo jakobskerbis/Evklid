@@ -1,0 +1,5 @@
+{
+"Območje podproblema P₀. P₀: optimum sprostitve je (1,5; 4,5), meja 13,5. x in y nista cela: izberi, po čem vejiš.":"Region of subproblem P₀. P₀: the optimum of the relaxation is (1.5, 4.5), the bound is 13.5. x and y are not integers: choose what to branch on.",
+"x (omare)":"x (wardrobes)",
+"y (mize)":"y (tables)"
+}

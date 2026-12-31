@@ -1,0 +1,31 @@
+---
+izvirnik: 365646462960
+avtor: AI
+stanje: osnutek
+---
+- Expected value
+  - $E(X) = \sum x_k P(X = x_k)$
+  - the centre of mass of the distribution, not necessarily a possible outcome
+- Linearity
+  - $E(aX + bY + c) = a\,E(X) + b\,E(Y) + c$
+  - also holds for dependent variables
+- Variance
+  - $D(X) = E(X^2) - (E(X))^2$
+  - $\sigma = \sqrt{D}$ has the unit of the variable
+- Shift and factor
+  - $D(aX + b) = a^2 D(X)$
+  - mistake: the factor without the square
+- Covariance
+  - $K(X,Y) = E(XY) - E(X)E(Y)$
+  - negative: the quantities vary in opposite directions
+  - without a unit: $\rho = \frac{K(X,Y)}{\sigma(X)\,\sigma(Y)}$
+- Variance of a sum
+  - $D(X+Y) = D(X) + D(Y) + 2K(X,Y)$
+  - example: a diversified investment reduces risk
+- Independence
+  - gives a covariance of 0, the variances add up
+  - the converse does not hold: $Y = X^2$
+- Well-known distributions
+  - binomial: $np$ and $np(1-p)$
+  - Poisson: $\lambda$ and $\lambda$
+  - exponential: $\frac{1}{\lambda}$ and $\frac{1}{\lambda^2}$

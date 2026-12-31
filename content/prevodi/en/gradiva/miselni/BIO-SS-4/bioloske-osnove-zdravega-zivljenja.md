@@ -1,0 +1,34 @@
+---
+izvirnik: f04c5e0d3328
+avtor: AI
+stanje: osnutek
+---
+- Essential nutrients
+  - the body cannot make them
+  - $9$ amino acids, omega-3 and omega-6
+  - careful: essential does not mean most important
+- Energy in food
+  - carbohydrates and proteins $17\,\mathrm{kJ/g}$
+  - fats $37\,\mathrm{kJ/g}$
+  - $1\,\mathrm{kcal} \approx 4.2\,\mathrm{kJ}$
+- Balanced plate
+  - half vegetables and fruit
+  - fats up to $30\,\%$ of the energy
+- Vitamins
+  - B and C: soluble in water
+  - A, D, E, K: are stored
+  - D forms in the skin in sunlight
+- Fats
+  - saturated solid, unsaturated liquid
+  - trans fats are the worst
+- Cholesterol
+  - essential for membranes and hormones
+  - LDL delivers to tissues, atherosclerosis
+  - HDL returns it to the liver
+- Exercise
+  - $E = 4.2 \cdot \mathrm{MET} \cdot m \cdot t$
+  - aerobic long, anaerobic short
+  - young people at least $60$ minutes a day
+- Healthy lifestyle
+  - $8$ to $10$ hours of sleep
+  - no smoking and no alcohol

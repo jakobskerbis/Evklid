@@ -1,0 +1,31 @@
+---
+izvirnik: ea3984f03712
+avtor: AI
+stanje: osnutek
+---
+- Comparisons
+  - `<`, `>`, `<=`, `>=`, `==`, `!=` return `bool`
+  - `=` assigns, `==` compares
+  - `float` with a tolerance: `abs(x - y) < 1e-9`
+- The if statement
+  - the block is executed when `bool(P)` is `True`
+  - falsy: `False`, `None`, `0`, `""`, `[]`
+  - a colon and an indent of four spaces
+- The else statement
+  - exactly one of the two blocks is executed
+- The elif chain
+  - the first block with a true condition is executed
+  - the narrower condition before the wider one
+  - separate `if` statements are all checked
+- Nesting
+  - the indent shows which `if` the `else` belongs to
+  - one outcome: `is_night and cloud_cover < 30`
+- Logical operators
+  - `and`, `or` use short-circuit evaluation
+  - safe condition: `n != 0 and x / n > 2`
+- De Morgan's laws
+  - `not (A and B)` is `not A or not B`
+  - `not (A or B)` is `not A and not B`
+- Keyboard input
+  - `input()` returns a string, convert it with `float()`
+  - `"12" < 15` raises `TypeError`

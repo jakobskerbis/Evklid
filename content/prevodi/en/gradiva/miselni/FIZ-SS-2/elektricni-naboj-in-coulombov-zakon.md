@@ -1,0 +1,32 @@
+---
+izvirnik: 58d9abcf298d
+avtor: AI
+stanje: osnutek
+---
+- Two kinds of charge
+  - like charges repel
+  - unlike charges attract
+- Conservation of charge
+  - rubbing only transfers electrons
+  - balloon negative, hair positive
+  - separated sticky tapes: one $+$, the other $-$
+- Elementary charge
+  - $e_0 = 1.6 \cdot 10^{-19}\,\mathrm{As}$
+  - $e = N e_0$, unit $\mathrm{As}$
+- Coulomb's law
+  - $F = \dfrac{e_1 e_2}{4\pi\varepsilon_0 r^2}$
+  - $\dfrac{1}{4\pi\varepsilon_0} \approx 9.0 \cdot 10^9\,\mathrm{N\,m^2/(As)^2}$, $r$ in metres
+  - use: levitation, electric force equal to weight
+- How the force varies
+  - twice as far, four times weaker
+  - twice the charge, twice the force
+  - mistake: forgotten square
+- Why the square of the distance
+  - the lines thin out over the surface of a sphere
+  - a sphere of $2r$: four times the surface area
+- Direction of the force
+  - along the line joining the charges
+  - equally large on both charges
+- Comparison with gravitation
+  - both fall off with $r^2$
+  - the electric force also repels, and is stronger

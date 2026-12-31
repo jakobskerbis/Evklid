@@ -1,0 +1,34 @@
+---
+izvirnik: d7b3d9f5df43
+avtor: AI
+stanje: osnutek
+---
+- Chain of causes
+  - activity → environmental change → consequence → action
+  - Luka: burning firewood → PM₁₀ → asthma attack
+- Pollution
+  - air: particles, acid rain
+  - water: fertilisers → eutrophication → fish die
+  - soil: heavy metals, microplastics
+  - excess over the limit $p = \dfrac{c - c_m}{c_m} \cdot 100\,\%$
+- Build-up of toxins
+  - DDT and mercury stay in fat
+  - highest in predators at the top of the chain
+  - careful: the $10\,\%$ rule applies to energy
+- Ozone hole
+  - ozone in the stratosphere absorbs UV-B
+  - CFCs break it down; banned in 1987
+  - consequence: sunburn, skin cancer
+- Global warming
+  - $\mathrm{CO_2}$ and methane trap heat
+  - natural effect: $15\,^\circ\mathrm{C}$ instead of $-18\,^\circ\mathrm{C}$
+  - mistake: confusing it with the ozone hole
+- Endangered species
+  - main cause: habitat destruction
+  - Red List; invasive alien species
+- Protection
+  - of nature: species (olm, lynx), parks, Natura 2000
+  - of the environment: treatment plants, filters, waste sorting
+- Sustainable development
+  - today's needs without harm to future generations
+  - bike instead of car, less waste

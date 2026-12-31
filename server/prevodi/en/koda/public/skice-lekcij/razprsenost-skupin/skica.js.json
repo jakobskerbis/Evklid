@@ -1,0 +1,14 @@
+{
+"slika":"picture",
+"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-valuemin=\"⟨1⟩\" aria-valuemax=\"⟨2⟩\" aria-label=\"Povprečje skupine ⟨3⟩\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-valuemin=\"⟨1⟩\" aria-valuemax=\"⟨2⟩\" aria-label=\"Mean of group ⟨3⟩\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/></g>",
+"Vsa povprečja so enaka, zato je F = 0 in p = 1. Domneve H₀ ne zavrnemo, naj bodo odkloni še tako majhni.":"All the means are equal, so F = 0 and p = 1. We do not reject the hypothesis H₀, however small the deviations are.",
+"Domnevo H₀ zavrnemo: razlike med povprečji so velike v primerjavi z nihanjem znotraj skupin.":"We reject the hypothesis H₀: the differences between the means are large compared with the variation within the groups.",
+"⟨1⟩ H₀ ne zavrnemo: tudi če velja, dobimo vsaj tolikšen F v ⟨2⟩ % poskusov.":"⟨1⟩ H₀ is not rejected: even if it is true, we get an F at least this large in ⟨2⟩ % of experiments.",
+"Povprečja so ista kot v tabeli, a domneve":"The means are the same as in the table, but the hypothesis",
+"Domneve":"The hypothesis",
+"Vsota kvadratov, med skupinami ⟨1⟩ %":"Sum of squares, between groups ⟨1⟩ %",
+"več kot 99":"more than 99",
+"meja ⟨1⟩":"critical ⟨1⟩",
+"enaka":"equal to",
+"⟨1⟩-krat":"⟨1⟩ times"
+}

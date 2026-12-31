@@ -1,0 +1,35 @@
+---
+izvirnik: a1e662479caa
+avtor: AI
+stanje: osnutek
+---
+- Reversible reaction
+  - $\mathrm{H_2 + I_2 \rightleftharpoons 2\,HI}$
+  - runs to the right and to the left at the same time
+- Dynamic equilibrium
+  - the rates of both reactions are equal
+  - concentrations are constant but not equal
+  - mistake: “the reaction stops”
+- Equilibrium constant
+  - $K = \dfrac{[\mathrm{C}]^x[\mathrm{D}]^y}{[\mathrm{A}]^a[\mathrm{B}]^b}$
+  - products on top, coefficients are exponents
+  - changed only by temperature
+- Size of K
+  - large $K$: products predominate
+  - small $K$: reactants predominate
+  - says nothing about the rate
+- Disturbing the equilibrium
+  - quotient $Q$: current concentrations
+  - we add $\mathrm{H_2}$: quotient $32 < K = 64$
+  - the reaction runs to the right until $K$
+- Le Chatelier's principle
+  - a shift in the direction that partly cancels the disturbance
+  - pressure: the side with fewer gas molecules
+  - heating: endothermic direction
+- Catalyst
+  - does not shift the equilibrium
+  - equilibrium is reached sooner
+- Lime kiln
+  - $\mathrm{CaCO_3 \rightleftharpoons CaO + CO_2}$
+  - open kiln: $\mathrm{CO_2}$ escapes, decomposition goes to completion
+  - we do not write solids in $K$

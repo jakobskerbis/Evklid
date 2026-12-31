@@ -1,0 +1,31 @@
+---
+izvirnik: 61c88c367b36
+avtor: AI
+stanje: osnutek
+---
+- Force on a surface
+  - a brick on its end sinks in deeper than one lying flat
+  - mistake: same weight, same imprint
+- Pressure
+  - $p = \dfrac{F}{S}$
+  - force perpendicular to the surface
+- Units
+  - $1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}$
+  - $1\,\mathrm{m^2} = 10\,000\,\mathrm{cm^2}$
+  - mistake: leaving the area in $\mathrm{cm^2}$
+- Low and high pressure
+  - chisel, nail: small area
+  - board, foundation: large area
+- Pressure in liquids
+  - acts in all directions, perpendicular to the surface
+  - equal at the same depth
+- Hydrostatic pressure
+  - $p = \rho \cdot g \cdot h$
+  - $h$ measured down from the surface
+  - water: $10\,000\,\mathrm{Pa}$ per metre
+- Shape of the container
+  - narrow pipe and swimming pool: equal pressure
+  - mistake: more water, more pressure
+- Force from pressure
+  - $F = p \cdot S$
+  - a plug at the bottom of a tank

@@ -1,0 +1,33 @@
+---
+izvirnik: 7b40f9dd53a3
+avtor: AI
+stanje: osnutek
+---
+- Proposition
+  - true ($1$) or false ($0$)
+  - $x > 3$ is a propositional form, not a proposition
+- Connectives
+  - $\neg$, $\wedge$, $\vee$, $\Rightarrow$, $\Leftrightarrow$
+  - $p \vee q$ is the inclusive or
+  - precedence: $\neg$, $\wedge$, $\vee$, $\Rightarrow$, $\Leftrightarrow$
+- Implication
+  - false only when $p = 1$, $q = 0$
+  - $p \Rightarrow q \sim \neg p \vee q \sim \neg q \Rightarrow \neg p$
+  - careful: the converse $q \Rightarrow p$ is not equivalent
+- Truth table
+  - $n$ variables, $2^n$ rows
+  - columns from the inner subformulas outwards
+- Tautology and equivalence
+  - tautology $p \vee \neg p$, contradiction $p \wedge \neg p$
+  - $A \sim B$: $A \Leftrightarrow B$ is a tautology
+- Laws
+  - De Morgan: $\neg(p \wedge q) \sim \neg p \vee \neg q$
+  - $\neg(p \Rightarrow q) \sim p \wedge \neg q$
+  - distributivity, absorption, double negation
+- Valid inference
+  - $A_1, \dots, A_n \models B$
+  - $(A_1 \wedge \dots \wedge A_n) \Rightarrow B$ is a tautology
+  - modus ponens, modus tollens, syllogisms
+- Two invalid inferences
+  - affirming the consequent, denying the antecedent
+  - counterexample $p = 0$, $q = 1$

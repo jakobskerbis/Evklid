@@ -1,0 +1,32 @@
+---
+izvirnik: 850c672df4b5
+avtor: AI
+stanje: osnutek
+---
+- Arteries and veins
+  - an artery leads from the heart, a vein to the heart
+  - mistake: an artery always carries oxygen
+  - the pulmonary artery carries blood low in oxygen
+- Heart
+  - 2 atria receive, 2 ventricles push
+  - valves prevent backflow
+  - the sinus node sets the rhythm
+- Double circulation
+  - pulmonary: right ventricle, lungs, left atrium
+  - systemic: left ventricle, aorta, body, right atrium
+- Cardiac output
+  - $Q = f \cdot V_\mathrm{u}$
+  - at rest about $5\,\mathrm{L/min}$
+- Blood vessels and speed
+  - capillaries: largest total cross-section, slowest flow
+  - veins have valves, muscles help
+- Composition of blood
+  - plasma about $55\,\%$
+  - erythrocytes with haemoglobin, leucocytes, platelets
+  - clot: fibrinogen into fibrin
+- Vascular diseases
+  - atherosclerosis, heart attack, stroke
+  - thrombosis from sitting for a long time
+- Circulation in animals
+  - open in arthropods, closed in the earthworm
+  - fish single circulation, mammals a four-chambered heart

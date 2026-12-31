@@ -1,0 +1,32 @@
+---
+izvirnik: 097ad68a14e5
+avtor: AI
+stanje: osnutek
+---
+- Integral along a curve
+  - $\oint \frac{dz}{z - a} = 2\pi i$
+  - the other integer powers of $z - a$ give $0$
+  - holomorphic in the interior: integral $0$
+- Laurent series
+  - negative powers too, on an annulus
+  - tool: the geometric series
+  - a different annulus, possibly a different series
+- Types of singularities
+  - removable: $\frac{\sin z}{z}$
+  - pole of order $m$: $\frac{\cos z}{z^2}$, $m = 2$
+  - essential: $e^{1/z}$
+- Residue
+  - the coefficient $c_{-1}$ close around $a$
+  - pole of order 1: $\frac{p(a)}{q'(a)}$
+  - essential singularity: read it from the series
+- Residue theorem
+  - $\oint_C f\,dz = 2\pi i\sum \operatorname{Res}(f, a_k)$
+  - only the singularities inside $C$ count
+  - mistake: forgetting the factor $2\pi i$
+- Integrals along the axis
+  - semicircle, poles with $\operatorname{Im} z > 0$
+  - condition $\deg Q \ge \deg P + 2$
+  - cosine: calculate with $e^{iz}$
+- Integrals over an angle
+  - $z = e^{i\theta}$, $d\theta = \frac{dz}{iz}$
+  - the poles with $|z| < 1$ count

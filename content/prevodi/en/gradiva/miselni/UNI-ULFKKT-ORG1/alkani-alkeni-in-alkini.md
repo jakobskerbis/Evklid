@@ -1,0 +1,36 @@
+---
+izvirnik: 087f0ae0f412
+avtor: AI
+stanje: osnutek
+---
+- σ bond and π bond
+  - alkane: only σ, reacts with radicals
+  - alkene: $\pi$ electrons, a nucleophile
+  - homolysis gives radicals, heterolysis ions
+- Electrophilic addition of HX
+  - slowly the carbocation, then quickly $\mathrm{Br^-}$
+  - stability $3^\circ > 2^\circ > 1^\circ > \text{methyl}$
+  - propene and $\mathrm{HBr}$: 2-bromopropane
+- Markovnikov's rule
+  - H to the carbon with more hydrogens
+  - Hammond: more stable cation, lower $E_a$
+  - mistake: “the halogen to the carbon with more hydrogens”
+- Other additions
+  - $\mathrm{Br_2}$: bromonium ion, anti
+  - $\mathrm{H_2}$ on Pt, Pd, Ni: syn
+  - $\mathrm{H_2O}/\mathrm{H^+}$: Markovnikov alcohol
+- Alkynes
+  - they add twice
+  - Lindlar: *cis*-alkene; $\mathrm{Na}/\mathrm{NH_3}$: *trans*-alkene
+  - hydration: an enol, then a ketone
+- Radical halogenation
+  - initiation, propagation, termination
+  - $\Delta H \approx \sum E(\text{broken}) - \sum E(\text{formed})$
+  - methane and chlorine: $-100\,\mathrm{kJ/mol}$
+- Selectivity
+  - $\text{fraction}_i = \dfrac{n_i r_i}{\sum_j n_j r_j}$
+  - chlorine $1 : 3.8 : 5$, bromine $1 : 82 : 1600$
+  - propane: $56\,\%$ 2-chloro, $96.5\,\%$ 2-bromo
+- HBr with peroxides
+  - $\mathrm{Br\cdot}$ binds first
+  - anti-Markovnikov product, only $\mathrm{HBr}$

@@ -1,0 +1,16 @@
+{
+"Skica: Kaj prinese polovični korak":"Sketch: What half a step brings",
+"<b class=\"ime\">Kaj prinese polovični korak</b>":"<b class=\"ime\">What half a step brings</b>",
+"<b>Napovej:</b> ob polovičnem koraku je napaka trapezov približno 4-krat manjša, napaka parabol 16-krat. Bo tako tudi pri funkciji √x?":"<b>Predict:</b> with half the step, the error of the trapezia is about 4 times smaller and the error of the parabolas 16 times smaller. Will this also be true for the function √x?",
+"Razpolavljaj korak najprej pri gorenju zaboja, nato pri korenu.":"Keep halving the step, first for the burning crate and then for the root.",
+"Gorenje: t · e⁻ᵗ":"Burning: t · e⁻ᵗ",
+"Koren: √x":"Root: √x",
+"Število pasov <i>n</i> =":"Number of strips <i>n</i> =",
+"Razpolovi korak":"Halve the step",
+"<b>Trapezi in parabole</b> nad istimi pasovi":"<b>Trapezia and parabolas</b> above the same strips",
+"<b>Napaka</b> za že preizkušena števila pasov":"<b>Error</b> for the numbers of strips tried so far",
+"Trapezno pravilo":"Trapezium rule",
+"Simpsonovo pravilo":"Simpson's rule",
+"Napaka trapeznega":"Error of the trapezium rule",
+"Napaka Simpsonovega":"Error of Simpson's rule"
+}

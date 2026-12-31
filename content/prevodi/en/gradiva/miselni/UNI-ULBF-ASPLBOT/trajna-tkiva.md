@@ -1,0 +1,32 @@
+---
+izvirnik: 22acfdeb7f49
+avtor: AI
+stanje: osnutek
+---
+- Permanent tissue
+  - differentiated cells, mostly not dividing
+  - formed from a meristem
+  - careful: “permanent” does not mean “never divides again”
+- Dermal tissue
+  - epidermis: cuticle, stomata, hairs
+  - periderm with cork from the cork cambium
+  - stomata: $N = (g_\mathrm{low} + g_\mathrm{up}) \cdot S$
+- Parenchyma
+  - living cells, thin wall, large vacuole
+  - assimilatory, storage, air-storing, water-storing
+  - can dedifferentiate
+- Mechanical tissue
+  - collenchyma: living, extensible, no lignin
+  - sclerenchyma: lignified, mostly dead
+  - fibres (flax), sclereids (pear)
+- Xylem
+  - water and minerals upwards
+  - dead lignified tracheids and vessels
+  - $Q \propto r^4$, cross-section $\propto r^2$
+- Phloem
+  - sucrose from source to sink
+  - living sieve tubes without a nucleus
+  - companion cell, sieve plates
+- Transport time
+  - $t = \dfrac{h}{v}$, unit $\mathrm{h}$
+  - phloem flow slower than xylem flow

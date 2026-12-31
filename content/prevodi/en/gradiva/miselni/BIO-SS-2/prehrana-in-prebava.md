@@ -1,0 +1,31 @@
+---
+izvirnik: 2ec428f156cf
+avtor: AI
+stanje: osnutek
+---
+- Digestion
+  - large molecules break down into building blocks
+  - starch into glucose, proteins into amino acids
+  - mistake: protein goes straight into the muscle
+- Substances we need
+  - energy: carbohydrates, fats, proteins
+  - vitamins, minerals, water, fibre
+- Alimentary canal
+  - mouth, stomach, small and large intestine
+  - stomach: acid and pepsin
+- Digestive glands
+  - pancreas: amylase, trypsin, lipase
+  - bile is not an enzyme, it breaks fats into droplets
+- Absorption
+  - in the small intestine
+  - villi and microvilli increase the surface area
+- Balanced diet
+  - $17\,\mathrm{kJ/g}$ carbohydrates and proteins, $37\,\mathrm{kJ/g}$ fats
+  - $\mathrm{BMI} = \dfrac{m}{h^2}$, normal from $18.5$ to $25$
+- Eating disorders
+  - anorexia, bulimia, binge eating
+  - mental illnesses, professional help is needed
+- Other animals
+  - sponges: digestion inside cells
+  - hydra: a cavity with one opening
+  - ruminants: microorganisms break down cellulose
