@@ -3,6 +3,13 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5a8450f96f`. Vsebina nazadnje spremenjena: 2026-12-31 06:06 UTC.
 
+## Prenovi vizualne elemente Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
+- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
+- **Naslednji korak:** Ko je CI zelen: squash #1717 (j odobril), SHA v nit revizije. Nato 1. 1. po 5. uri preveri #1717 na evklid.app in zapri nit.
+- **Veja:** `claude/project-thread-fkdbjx` na `a9e747637501`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (odprt, CI teče)
+
 ## Izboljšaj 3D modele laboratorija in atlasa
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
@@ -40,13 +47,6 @@
 - **Naslednji korak:** AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 - **Veja:** `claude/project-thread-nlvj2s-a384` na `c3b63d6ddd07`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče), [#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče](https://github.com/jakobskerbis/Evklid/pull/1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče)
 - **Neizvedeno in znane napake:** 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
-
-## Prenovi vizualne elemente Evklida
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
-- **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** Ko j odgovori na kartico in je CI zelen: squash #1717, SHA v nit revizije; 31. 12. po 5. uri preveri evklid.app (#1714, #1717).
-- **Veja:** `claude/project-thread-fkdbjx` na `35c27f5450d3`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (odprt, CI teče)
 
 ## Vzpostavi revizijski PR za ChatGPT
 
