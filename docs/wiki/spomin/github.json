@@ -9,14 +9,6 @@
    }
   },
   {
-   "number": 1742,
-   "title": "Kalkulator: ostanki AUDIT-273, 301, 322, 324, 325, 329",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-nlvj2s-ostanki"
-   }
-  },
-  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -241,7 +233,7 @@
   "1740": "združen 31. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
@@ -253,6 +245,7 @@
   "Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami (#1738)",
   "Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)",
   "Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390) (#1740)",
-  "Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en) (#1741)"
+  "Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en) (#1741)",
+  "Kalkulator: ostanki AUDIT-273, 301, 322, 324, 325, 329 (#1742)"
  ]
 }
