@@ -1,4 +1,5 @@
 import { exactPiecewiseEquation, exactCompound, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { brezPozitivnihFaktorjev, koncniPodizrazi } from "./pozitivni-faktorji.js";
 import { blizjaNicla, blizjiKandidat, jeNicla, sredinaDotika, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
@@ -1055,6 +1056,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = [], dom = null) {
         const a = L(x);
         const b = R(x);
         if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || (point && poles.includes(x))) return false;
+        if (point && ((L.koncna && !L.koncna(x)) || (R.koncna && !R.koncna(x)))) return false;
         let d = a - b;
         if (!point && d === 0) d = znakRepa(Fs[i], x); // a = b le zaradi zaokrožitve (x/√(x² + 1) ≥ 1 pri 10⁸)
         if (point && zeros[i].includes(x)) d = 0;
@@ -1572,12 +1574,15 @@ export function analyze(text, env = {}) {
   const U = unknownsOf(line.rw(ast), vars).sort((a, b) => (a === "x" ? -1 : b === "x" ? 1 : a.localeCompare(b)));
   const fnOf = (node, v) => {
     const f = run(node);
-    return (x) => {
+    const g = (x) => {
       const s = Object.create(scope);
       s[v] = x;
       const y = f(s);
       return Array.isArray(y) ? (y.length === 1 ? y[0] : NaN) : y;
     };
+    // vsi podizrazi končni: exp(ln x) je pri 0 enak 0, a ln 0 ni definiran (krajišče ni rešitev; AUDIT-329)
+    g.koncna = (x) => koncniPodizrazi(node, run, scope, v, x);
+    return g;
   };
 
   try {
@@ -1601,25 +1606,26 @@ export function analyze(text, env = {}) {
           if (op === "=") return holds ? { kind: "solve", v, all: true, roots: [], complex: [], ...cond, tex, plot } : { kind: "solve", v, none: true, roots: [], complex: [], tex, plot };
           return { kind: "ineq", v, ...istovetnaNeenacba(holds, holds ? poliImenovalcev(ast.terms, v, scope)?.poli : null, cond), tex, plot }; // a ≤ a velja povsod v območju, a < a nikjer
         }
+        const T = brezPozitivnihFaktorjev(ast.terms, ast.ops, v, scope) ?? ast.terms; // e^(−x²) > 0 (AUDIT-273)
         if (ast.ops.length === 1 && ast.ops[0] === "=") {
-          const L = fnOf(ast.terms[0], v);
-          const R = fnOf(ast.terms[1], v);
+          const L = fnOf(T[0], v);
+          const R = fnOf(T[1], v);
           const F = (x) => L(x) - R(x);
-          const piece = exactPiecewiseEquation(ast.terms, v, scope);
+          const piece = exactPiecewiseEquation(T, v, scope);
           if (piece) return { ...piece, tex, plot };
-          const pr = polyRootsOf(ast.terms[0], ast.terms[1], v, scope, run, unitOf(env), { rational: true });
+          const pr = polyRootsOf(T[0], T[1], v, scope, run, unitOf(env), { rational: true });
           // AUDIT-053: točen preizkus številske rešitve, kadar je enačba v racionalnih številih in π
-          const vf = (x) => verifiedForm(ast.terms[0], ast.terms[1], scope, v, x, 0, true, unitOf(env));
-          const res = solveOne(F, v, { comma, unit: unitOf(env), src: raw, pr, vf, constant: pr ? null : exactPolyIn(ast.terms[0], ast.terms[1], scope, v) });
+          const vf = (x) => verifiedForm(T[0], T[1], scope, v, x, 0, true, unitOf(env));
+          const res = solveOne(F, v, { comma, unit: unitOf(env), src: raw, pr, vf, constant: pr ? null : exactPolyIn(T[0], T[1], scope, v) });
           return { ...res, tex, plot };
         }
         const pairs = [];
-        for (let i = 0; i + 1 < ast.terms.length; i++) pairs.push([fnOf(ast.terms[i], v), fnOf(ast.terms[i + 1], v)]);
+        for (let i = 0; i + 1 < T.length; i++) pairs.push([fnOf(T[i], v), fnOf(T[i + 1], v)]);
         // periodična neenačba (sin x > 0): rešitve na eni periodi kota, kot pri enačbah
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
-        const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = (!periodic && ((ast.ops.length === 1 && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || exactCompound(ast.terms, ast.ops, v, scope))) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists, periodic ? null : poliImenovalcev(ast.terms, v, scope));
+        const lists = periodic ? [] : T.slice(0, -1).map((t, i) => polyRootsOf(t, T[i + 1], v, scope, run));
+        const res = (!periodic && ((ast.ops.length === 1 && exactPiecewiseEquation(T, v, scope, ast.ops[0])) || exactCompound(T, ast.ops, v, scope))) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists, periodic ? null : poliImenovalcev(T, v, scope));
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }

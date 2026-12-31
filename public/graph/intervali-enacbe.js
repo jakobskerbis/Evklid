@@ -25,9 +25,11 @@ function absolutePieces(terms, v, scope, op = "=") {
   const ends = new Set();
   const byNum = new Map();
   for (const term of terms) walk(term, (node) => {
-    if (node.k !== "call" || node.f !== "abs") return;
+    // max(u; w), min(u; w): prelom, kjer je u − w = 0 (max(x; 0) = 0 velja za vse x ≤ 0; AUDIT-322)
+    const mm = (node.f === "max" || node.f === "min") && node.args?.length === 2;
+    if (node.k !== "call" || !(node.f === "abs" || mm)) return;
     if (signs.size >= 12) throw new RangeError();
-    const cs = exactPolyIn(node.args[0], ZERO, scope, v);
+    const cs = exactPolyIn(node.args[0], mm ? node.args[1] : ZERO, scope, v);
     if (cs?.length !== 2) throw new RangeError();
     const [slope, intercept] = cs.map((c) => new Q(c.n, c.d));
     const at = rationalEndpoint(intercept.neg().div(slope), byNum);
@@ -38,7 +40,10 @@ function absolutePieces(terms, v, scope, op = "=") {
   const branch = (n, lo) => {
     if (signs.has(n)) {
       const { at, sign } = signs.get(n);
-      return (lo >= at ? sign : -sign) > 0 ? n.args[0] : { k: "neg", a: n.args[0] };
+      const vecji = (lo >= at ? sign : -sign) > 0; // abs: argument ≥ 0; max/min: u ≥ w
+      if (n.f === "max") return { k: "grp", a: vecji ? n.args[0] : n.args[1] };
+      if (n.f === "min") return { k: "grp", a: vecji ? n.args[1] : n.args[0] };
+      return vecji ? n.args[0] : { k: "neg", a: n.args[0] };
     }
     if (n.k === "grp" || n.k === "neg") return { ...n, a: branch(n.a, lo) };
     if (["+", "-", "*", "/", "^"].includes(n.k)) return { ...n, a: branch(n.a, lo), b: branch(n.b, lo) };
