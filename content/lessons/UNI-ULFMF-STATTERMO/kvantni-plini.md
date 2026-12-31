@@ -154,6 +154,20 @@ Tekoči helij $\mathrm{^4He}$ postane supertekoč pri $2{,}18\,\mathrm K$. Atomi
 Atom $\mathrm{^4He}$ ima sodo število delcev s spinom $\frac{1}{2}$ (dva protona, dva nevtrona, dva elektrona) in je bozon. $\mathrm{^3He}$ jih ima pet in je fermion: v istem stanju je lahko le en atom, zato se tak plin ne more kondenzirati. Tekočina postane supertekoča šele pri nekaj tisočinkah kelvina, ko se atomi povežejo v pare, ki se obnašajo podobno kot bozoni.
 :::
 
+### Lestvica s 57 delci
+
+Izrek velja za zelo velik plin. V skici je delcev le $57$, zato lahko vsakega narišemo. So v kocki z robom $L$, valovanje se na nasprotnih stenah ujema. Stanja imajo energije $\varepsilon_1(n_x^2 + n_y^2 + n_z^2)$ s celimi $n_x$, $n_y$, $n_z$, kjer je $\varepsilon_1 = \frac{h^2}{2mL^2}$. Na najnižji prečki je eno stanje, na naslednjih $6$, $12$, $8$, $6$ in $24$.
+
+Preden vsako nalogo poženeš, napovej izid:
+
+- Bozone ohladi na polovico $T_c$. Koliko jih bo v najnižjem stanju? Primerjaj z enačbo iz izreka.
+- Fermione ohladi skoraj do absolutne ničle. Do katere prečke segajo?
+- Bozone pri stalni temperaturi stisni. Kaj se zgodi s $T_c$?
+
+:::skica lestvica-delcev/lestvica
+opis: Interaktivna skica. Lestvica stanj v kocki s 57 delci; učenec izbere bozone ali fermione, napove razporeditev in jih ohladi ali stisne. Pri polovici kritične temperature je v najnižjem stanju povprečno 47,7 od 57 bozonov, to je 84 %; zelo velik plin bi jih imel 65 %. Pri 57 delcih delež raste postopno in je pri kritični temperaturi že 43 %, pri zelo velikem plinu se rast začne ostro. Fermioni pri absolutni ničli napolnijo vsa stanja do energije 5 enot, energija na delec je 3,47 enote. Pri stiskanju se prečke razmaknejo in točka potuje po isti krivulji kot pri ohlajanju.
+:::
+
 ### Fotoni: bozoni brez stalnega števila
 
 Stene votline fotone vpijajo in sevajo, zato njihovo število ni predpisano. Ravnovesje ga izbere tako, da je prosta energija najmanjša: $\mu = \frac{\partial F}{\partial N} = 0$. Povprečna energija načina s krožno frekvenco $\omega$ je tedaj $\hbar\omega\,\bar n$, brez ničelne energije:

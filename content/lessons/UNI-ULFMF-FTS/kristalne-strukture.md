@@ -209,6 +209,20 @@ $$\cos\alpha = \frac{h_1h_2 + k_1k_2 + l_1l_2}{\sqrt{h_1^2 + k_1^2 + l_1^2}\,\sq
 
 V centriranih mrežah so lahko med temi ravninami še druge, enako zasedene z atomi; v fcc so plasti $(100)$ razmaknjene $\frac{a}{2}$. V drugih sistemih izrek o pravokotnosti v splošnem ne velja. V heksagonalnem pogosto pišemo štiri indekse $(hkil)$ z $i = -(h + k)$, da se enakovredne ravnine tudi po številkah prepoznajo.
 
+### Zasuči ravnino
+
+Izberi, kje ravnina seka osi kocke, in napovej njene indekse. Začni s tremi končnimi odseki, nato enega prestavi v neskončnost in nazadnje enega na negativno stran osi. Po vsaki napovedi primerjaj odseke, njihove obratne vrednosti in indekse.
+
+:::skica ravnine-in-odseki/odseki
+opis: Interaktivna skica. Kocka z osmi x, y in z; učenec premika odseke ravnine na oseh in napove Millerjeve indekse. Pri odsekih 1, ena polovica in 1 so indeksi 1, 2, 1. Pri odsekih 1, neskončno in ena polovica so 1, 0, 2. Pri odsekih 1, minus 1 in 2 so 2, minus 2, 1, razmik med sosednjima ravninama družine je tretjina roba. V kocki se pokažejo še vzporedne ravnine z istimi indeksi in smer, pravokotna nanje.
+:::
+
+Koti med ravninami odločajo o obliki vdolbin v siliciju. Raztopina $\mathrm{KOH}$ ravnine $\{111\}$ raztaplja mnogo počasneje od drugih, zato ostanejo kot stene. Najprej poišči kot med $\{111\}$ in površino, šele nato napovej globino. Odprtina v maski je široka $160\,\mathrm{\mu m}$, račun za drugo širino je v Primeru 2.
+
+:::skica ravnine-in-odseki/jedkanje
+opis: Interaktivna skica. Prerez silicijeve rezine z odprtino v maski, široko 160 mikrometrov. Na rezini s površino (100) so stene nagnjene za 54,7 stopinje in se srečajo 113 mikrometrov globoko; tam se jedkanje skoraj ustavi. Na rezini (110) sta steni primerno obrnjenega žleba navpični, dno gre naprej do 150 mikrometrov. Učenec globino najprej napove.
+:::
+
 :::premisli
 Atomi v ravnini $(111)$ mreže fcc so gosteje posejani kot v ravnini $(100)$. Kaj lahko brez računa poveš o razmikih med plastmi in zakaj?
 ---
