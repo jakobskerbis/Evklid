@@ -158,6 +158,8 @@ test("Trojna točka: drsnik gre v obe smeri, na meji faz velja prava temperatura
     obiskana ||= l === L3;
   }
   assert.ok(obiskana);
+  // Med vlečenjem isto mesto vedno pomeni isti tlak, sicer bi številka pod prstom nihala.
+  for (const prej of [L3, -0.18, -0.24]) assert.equal(trojna.poDrsniku(-0.2, prej, true), L3);
   // Vakuum 0,1 kPa: meja je −20,34 °C; dve fazi le tam, ne pri −20 °C.
   const r = trojna.ravnotezje(-1, -20);
   assert.deepEqual(r.faze, ["led", "para"]);
@@ -251,6 +253,20 @@ test("AUDIT-371 v brskalniku: skice uporabljajo popravljene funkcije", { skip: c
   assert.match(await m("p"), /^0,66/);
   await page.locator('[data-d="p"]').press("ArrowLeft");
   assert.match(await m("p"), /^0,61/);
+  // Drhtenje miške tik desno od trojne točke: tlak ne niha.
+  const drsnik = await page.locator('[data-d="p"]').boundingBox();
+  const priLegi = (l) => drsnik.x + 8 + ((l + 3) / 6) * (drsnik.width - 16);
+  await page.mouse.move(priLegi(-0.22), drsnik.y + drsnik.height / 2);
+  await page.mouse.down();
+  await page.locator('[data-d="p"]').evaluate((x) => {
+    window.tlaki = new Set();
+    x.addEventListener("input", () => window.tlaki.add(x.getRootNode().querySelector('[data-m="p"]').textContent));
+  });
+  for (let i = 0; i < 8; i++) await page.mouse.move(priLegi(-0.2) + (i % 2) / 10, drsnik.y + drsnik.height / 2);
+  assert.ok((await page.evaluate(() => window.tlaki.size)) <= 1);
+  await page.mouse.up();
+  await page.locator('[data-d="p"]').press("ArrowRight");
+  assert.match(await m("p"), /^0,66/);
   await page.locator('[data-g="0.1"]').click();
   assert.match(await m("t"), /^−20,3/);
   assert.equal(await m("F"), "1");
@@ -286,6 +302,10 @@ test("AUDIT-371 v brskalniku: skice uporabljajo popravljene funkcije", { skip: c
   await odpri("gumica-in-poli/gumica");
   for (let i = 0; i < 11; i++) await page.locator('[data-r="s"]').press("ArrowUp");
   assert.match(await stanje(), /samo pol 1: integral je 4π.*Tik ob polu 1/);
+  // Obe legi hkrati tik ob gumici: središče (−0,2; 1,5), desni ročaj 3,5.
+  await page.locator('[data-g]').first().evaluate((b) => (b.dataset.g = "-0.2;1.5;3.5;0.9;0.9;0.9"));
+  await page.locator('[data-g]').first().click();
+  assert.match(await stanje(), /Tik ob polih 1 in 2 gre, a ne skoznju\./);
 
   await odpri("polinom-in-premica/napaka");
   assert.ok((await page.locator(".oder svg").first().textContent()).includes("polinom največ 4. stopnje"));

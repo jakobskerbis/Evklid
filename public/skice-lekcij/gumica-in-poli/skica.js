@@ -82,7 +82,7 @@ SKICE.gumica = (root) => {
 
     const { tocke, dolzina } = potGumice(g);
     const tik = POLA.filter((p, i) => lege[i] !== null && Math.abs(odmik(g, p.z)) < 0.02);
-    const mimo = tik.length ? ` Tik ob polu ${tik.map((p) => p.z).join(" in ")} gre, a ne skozenj.` : "";
+    const mimo = tik.length > 1 ? " Tik ob polih 1 in 2 gre, a ne skoznju." : tik.length ? ` Tik ob polu ${tik[0].z} gre, a ne skozenj.` : "";
 
     const objame = objeti.length === 2 ? "oba pola" : objeti.length ? `samo pol ${objeti[0].z}` : "";
     const opis = naPolu.length

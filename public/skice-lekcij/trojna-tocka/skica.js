@@ -38,8 +38,11 @@ const naLestvico = (l) => {
   l = max(-3, min(3, round(l * 50) / 50));
   return abs(l - L3) < 0.0199 ? L3 : l;
 };
-/** Tlak po premiku drsnika. Iz trojne točke gre v desno na prvo višjo lego, sicer bi se vedno znova pripel nanjo. */
-export const poDrsniku = (l, prej) => (prej === L3 && l > L3 && naLestvico(l) === L3 ? naLestvico(l + 0.02) : naLestvico(l));
+/**
+ * Tlak po premiku drsnika. S tipko gre iz trojne točke v desno na prvo višjo lego, sicer bi se vedno znova pripel nanjo.
+ * Med vlečenjem velja lega prsta: s preskakovanjem bi tlak na istem mestu nihal med 0,61 in 0,66 kPa.
+ */
+export const poDrsniku = (l, prej, vlece = false) => (!vlece && prej === L3 && l > L3 && naLestvico(l) === L3 ? naLestvico(l + 0.02) : naLestvico(l));
 /**
  * Ravnotežje pri log₁₀ p in celi temperaturi t (°C). Meja le redko pade na celo stopinjo, zato najbližja lega pomeni
  * natanko temperaturo prehoda; `tt` je temperatura, ki res velja in jo skica nariše in izpiše.
@@ -204,8 +207,11 @@ SKICE.voda = (root) => {
 
   const nastaviP = (l) => (lp = naLestvico(l));
   const nastaviT = (c) => (t = max(T0, min(T1, round(c))) + 0);
+  let vlece = false; // drsnik tlaka vleče prst ali miška
+  vnos.p.addEventListener("pointerdown", () => (vlece = true));
+  for (const k of ["pointerup", "pointercancel", "keydown", "change"]) vnos.p.addEventListener(k, () => (vlece = false));
   vnos.p.addEventListener("input", () => {
-    lp = poDrsniku(+vnos.p.value, lp);
+    lp = poDrsniku(+vnos.p.value, lp, vlece);
     slika();
   });
   vnos.t.addEventListener("input", () => {

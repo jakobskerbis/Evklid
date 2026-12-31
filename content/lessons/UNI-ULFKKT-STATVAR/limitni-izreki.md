@@ -103,7 +103,7 @@ $$S_n \approx N(n\mu,\ \sigma\sqrt{n})$$
 
 $$\bar X_n \approx N\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)$$
 
-**Kdaj je $n$ dovolj velik?** Splošne meje ni. Pogosto vodilo je $n \ge 30$; pri simetričnih porazdelitvah zadošča manj, pri močno nesimetričnih potrebujemo več. Za binomsko porazdelitev (de Moivre–Laplaceov izrek) navadno zahtevamo $np \ge 10$ in $n(1-p) \ge 10$.
+**Kdaj je $n$ dovolj velik?** Splošne meje ni. Pogosto vodilo je $n \ge 30$; pri simetričnih porazdelitvah, ki ne dajejo redkih velikih odstopanj, pogosto zadošča manj, pri močno nesimetričnih navadno potrebujemo več. Za binomsko porazdelitev (de Moivre–Laplaceov izrek) navadno zahtevamo $np \ge 10$ in $n(1-p) \ge 10$.
 
 Močno nesimetričen je na primer čas, v katerem strežnik obdela en zahtevek: eksponenten, s pričakovano vrednostjo in odklonom 2 ms. V skici povečuj $n$ in primerjaj grafa. Prvi kaže, kam gre povprečje, drugi pa, kakšne oblike je njegovo nihanje.
 
