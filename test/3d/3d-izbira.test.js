@@ -83,8 +83,8 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
   // v CI (sličica celega telesa traja več sekund) en sam prelet traja več kot minuto – od tod občasni padci.
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   try {
-    // Kot šibkejša naprava (deviceMemory < 4): nižja kakovost in lažji nabor telo. S podrobnim je v CI ena sličica s kožo trajala nad 10 s.
-    // Izbiranje je v obeh naborih ista koda; lego delov v obeh preveri atlas-zaobljenost.test.js.
+    // Kot šibkejša naprava (deviceMemory < 4): nižja kakovost in lažji nabor telo. S podrobnim tipka Home po vklopu kože v CI
+    // ni prišla na vrsto niti v 10 s. Izbiranje je v obeh naborih ista koda; podrobni nabor naloži preizkus spodaj.
     await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "deviceMemory", { get: () => 3 }));
     const p = await ctx.newPage();
     const podrobni = [];
@@ -174,6 +174,40 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
     assert.deepEqual(podrobni, [], "preizkus nalaga podrobni nabor");
   } finally {
     await ctx.close();
+    await browser.close();
+    server.close();
+  }
+});
+
+test("atlas: podrobni nabor (telo-hd) se v brskalniku naloži brez napak, tudi koža", { skip: playwright ? false : "Playwright ni nameščen", timeout: 180000 }, async (t) => {
+  let browser;
+  try {
+    browser = await playwright.chromium.launch();
+  } catch {
+    return t.skip("Chromium ni nameščen");
+  }
+  const app = createApp(openDb(":memory:"), { accounts: true, scheduler: false, log: { error() {}, info() {}, warn() {} } });
+  const server = app.listen(0);
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "deviceMemory", { get: () => 8 }));
+    const p = await ctx.newPage();
+    const napake = [];
+    const nalozeni = new Set();
+    p.on("pageerror", (e) => napake.push(String(e)));
+    p.on("response", (r) => {
+      const m = r.url().match(/\/modeli\/(telo[^/]*)\/(\w+)\.glb/);
+      if (m) nalozeni.add(`${m[1]}/${m[2]} ${r.status()}`);
+    });
+    await p.goto(`http://127.0.0.1:${server.address().port}/3d?kakovost=visoka#atlas`, { waitUntil: "load" });
+    await p.waitForFunction(() => window.__atlas?.kit, null, { timeout: 60000 });
+    await p.evaluate(() => window.__atlas.preklopiSloj("koza", true));
+    for (const d of ["organi", "okostje", "koza"]) assert.ok(nalozeni.has(`telo-hd/${d} 200`), `${d}: ${[...nalozeni].join(", ")}`);
+    // Žarek skozi sredino kadra zadene del telesa.
+    const zadet = await p.evaluate(() => window.__atlas.zadetek({ x: 0, y: 0 }));
+    assert.ok(zadet?.id, `zadetek: ${JSON.stringify(zadet)}`);
+    assert.deepEqual(napake, []);
+  } finally {
     await browser.close();
     server.close();
   }
