@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Three properties
   - reflexive, symmetric, transitive
-  - mistake: reflexivity does not follow from the others
+  - careful: reflexivity does not follow from the others
 - Compared with an order
   - symmetric instead of antisymmetric
   - both at once: only equality

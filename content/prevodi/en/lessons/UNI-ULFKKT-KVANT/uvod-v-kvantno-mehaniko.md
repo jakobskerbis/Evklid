@@ -171,7 +171,7 @@ $$T = \left[1 + \frac{V_0^2\sinh^2\kappa d}{4E(V_0 - E)}\right]^{-1}$$
 
 Here $\sinh u = \frac{1}{2}(\mathrm e^u - \mathrm e^{-u})$.
 
-For a thick barrier ($\kappa d \gg 1$) we have $\sinh^2\kappa d \approx \frac{1}{4}\mathrm e^{2\kappa d}$, the one in the bracket is negligible, and
+For a thick barrier ($\kappa d \gg 1$) we have $\sinh^2\kappa d \approx \frac{1}{4}\mathrm e^{2\kappa d}$, the 1 in the bracket is negligible, and
 
 $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,\mathrm e^{-2\kappa d}$$
 
@@ -189,7 +189,7 @@ Let the particle be confined in a cuboid with sides $L_x$, $L_y$, $L_z$ and infi
 
 $$E = \frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}\right)$$
 
-**Definition.** A level is $g$-fold **degenerate** if at most $g$ linearly independent eigenfunctions belong to it.
+**Definition.** A level is $g$-fold **degenerate** if the largest number of linearly independent eigenfunctions belonging to it is $g$.
 
 In a one-dimensional well there is no degeneracy. In a cube with side $L$ and $E_1 = \frac{h^2}{8mL^2}$, however, triples that differ only in order give the same energy:
 
@@ -334,7 +334,7 @@ You must be able to explain:
 - the precise meaning of the uncertainty principle and what is *not* meant by it;
 - how tunnelling depends on the mass and on the height and thickness of the barrier.
 
-### Problem 1
+### Task 1
 
 We describe a gallium arsenide quantum dot as a cube with side $10.0\,\mathrm{nm}$ and infinitely high walls. An electron in the crystal behaves as if it had the mass $m^* = 0.067\,m_e$. The dimensions are made up. (a) Calculate the energies of the first three levels, measured from the bottom of the well, and their degeneracies. (b) What wavelength does the electron absorb in the transition from the lowest level to the next? (c) We lengthen one side to $11.0\,\mathrm{nm}$. How does the second level split, and what is now the longest wavelength of a transition from the ground state?
 
@@ -349,7 +349,7 @@ We describe a gallium arsenide quantum dot as a cube with side $10.0\,\mathrm{nm
 7. The smallest difference is $3r\varepsilon \approx 139.1\,\mathrm{meV}$, and the wavelength is about $8.91\,\mathrm{\mu m}$.
 8. Answer: the triply degenerate level splits into a single one at $297.8\,\mathrm{meV}$ and a double one at $327.0\,\mathrm{meV}$; the first absorption shifts from $7.36$ to $8.91\,\mathrm{\mu m}$.
 
-### Problem 2
+### Task 2
 
 A particle in an infinite well is in the state $\psi(x) = Ax(L - x)$ for $0 \le x \le L$ at $t = 0$. (a) Determine the positive constant $A$. (b) Calculate $\langle E\rangle$ and compare it with $E_1$. (c) With what probability does a measurement of energy give $E_1$? (d) Check the uncertainty principle. (e) A student calculates $\hat H\hat H\psi = 0$ and concludes that $\langle E^2\rangle = 0$. What is wrong, and what is $\langle E^2\rangle$?
 
@@ -368,7 +368,7 @@ A particle in an infinite well is in the state $\psi(x) = Ax(L - x)$ for $0 \le 
    $$\langle E^2\rangle = \int_0^L\lvert\hat H\psi\rvert^2\,\mathrm dx = \frac{\hbar^4A^2L}{m^2} = \frac{30\hbar^4}{m^2L^4}$$
 9. Answer: $A = \sqrt{30/L^5}$, $\langle E\rangle = 1.013E_1$, the probability of $E_1$ is $99.86\,\%$, and the product of the deviations is $0.598\,\hbar$. From $\langle E^2\rangle$ and $\langle E\rangle^2 = 25\hbar^4/(m^2L^4)$ it follows that $\sigma_E = \sqrt 5\,\hbar^2/(mL^2)$: the state is similar to $\psi_1$, but it is not an eigenstate.
 
-### Problem 3
+### Task 3
 
 a) Write down the definition of a Hermitian operator and prove that its eigenvalues are real. b) Show that the operator $\hat p = -\mathrm i\hbar\frac{\mathrm d}{\mathrm dx}$ is Hermitian on differentiable functions that are equal to zero at the edges of the well. c) Decide, with reasons, whether this is true: “In the state $\psi_1$ in the well $\langle p\rangle = 0$ and the density does not change with time, so the particle is at rest.”
 

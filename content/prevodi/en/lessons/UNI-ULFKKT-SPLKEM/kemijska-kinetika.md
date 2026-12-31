@@ -236,7 +236,7 @@ In the decomposition $2\,\mathrm{NO_2} \to 2\,\mathrm{NO} + \mathrm{O_2}$ at $60
 2. Test for second order: $1/[\mathrm{NO_2}]$ is $100$; $127$; $154$; $208\,\mathrm{L/mol}$. Increments per $50\,\mathrm{s}$: $27$, $27$, $27$ (the last interval $54$ per $100\,\mathrm{s}$). A straight line, so second order.
 3. (a) $k$ is the gradient: $k = (208 - 100)/200\,\mathrm{L\,mol^{-1}\,s^{-1}} = 0.54\,\mathrm{L\,mol^{-1}\,s^{-1}}$.
 4. (b) $t_{1/2} = \dfrac{1}{k[\mathrm{NO_2}]_0} = \dfrac{1}{0.54 \cdot 0.0100}\,\mathrm{s} \approx 185\,\mathrm{s}$.
-5. (c) With the same $A$, the ratio of the constants is $\dfrac{k_{kat}}{k} = e^{\Delta E_a/(RT)} = e^{20\,000/(8.314 \cdot 600)} = e^{4.01} \approx 55$.
+5. (c) With the same $A$, the ratio of the constants is $\dfrac{k_{cat}}{k} = e^{\Delta E_a/(RT)} = e^{20\,000/(8.314 \cdot 600)} = e^{4.01} \approx 55$.
 6. For second order, the same fall in concentration requires $\Delta(1/[\mathrm{NO_2}]) = 108\,\mathrm{L/mol}$; the time is inversely proportional to $k$: $200\,\mathrm{s}/55 \approx 3.6\,\mathrm{s}$.
 7. Answer: the reaction is second order, $k = 0.54\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $t_{1/2} \approx 185\,\mathrm{s}$; the catalyst speeds it up about $55$ times, and the fall to $0.00481\,\mathrm{mol/L}$ takes only about $3.6\,\mathrm{s}$.
 

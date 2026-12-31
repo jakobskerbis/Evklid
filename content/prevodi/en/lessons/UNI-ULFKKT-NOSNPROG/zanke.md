@@ -308,7 +308,7 @@ You must be able to state:
 - the concept of a measure of progress and why it guarantees that a loop ends;
 - how `break` and `continue` work, including in nested loops.
 
-### Problem 1
+### Task 1
 
 The sum $1 + \frac{1}{4} + \frac{1}{9} + \dots$ tends to $\pi^2/6 \approx 1.6449$. (a) Write a program that finds the smallest $n$ for which the partial sum $S_n = \sum_{k=1}^{n} 1/k^2$ exceeds $1.64$, and prints $n$ and $S_n$. (b) What happens if you change the limit to $1.65$? Correct the program so that in every case it ends after at most $10^6$ terms and says whether it has reached the limit.
 
@@ -347,7 +347,7 @@ print(k, S, reached)
 6. The measure of progress is now $10^6 - k$, which is non-negative and decreases by $1$ in each iteration, so the loop is guaranteed to end. For the limit $1.65$ it prints `1000000`, a sum of about $1.644933$ and `False`.
 7. Answer: (a) $n = 203$, $S_n \approx 1.64002$; (b) without a restriction, an infinite loop; with a counter and `break` the program ends and says that it has not reached the limit.
 
-### Problem 2
+### Task 2
 
 Describe precisely the meaning of the `while` loop. For the program that adds $1 + 2 + \dots + n$ with the loop `for k in range(1, n + 1)`, state the loop invariant and prove by induction that after the loop `s` $= n(n + 1)/2$ holds. Show how to write the same with `while`, and prove that this loop ends. Justify how many iterations `range(a, b, k)` makes for $k > 0$.
 
@@ -360,7 +360,7 @@ Describe precisely the meaning of the `while` loop. For the program that adds $1
 5. Measure of progress: $n + 1 - k$ is a non-negative integer before each iteration (because `k <= n`) and decreases by $1$ in the iteration; so there are at most $n$ iterations.
 6. Iterations of `range(a, b, k)`: the values are $a + ik$ for $i = 0, 1, \dots$, as long as $a + ik < b$, that is, $i < (b - a)/k$. The number of integers $i \geq 0$ with this property is $\lceil (b - a)/k\rceil$ (none for $a \geq b$).
 
-### Problem 3
+### Task 3
 
 What does the program print? Justify your answer by describing the iterations.
 
@@ -414,7 +414,7 @@ print(s)
 
 ## Drugače: Bolj natančno
 
-**`else` with a loop.** Python also allows `else` after a loop: the `else` block is executed when the loop ends **without** `break` (the `while` condition becomes false or `for` uses up the sequence). The flag `reached` from Problem 1 could be replaced by an `else:` after the loop that prints “limit not reached”.
+**`else` with a loop.** Python also allows `else` after a loop: the `else` block is executed when the loop ends **without** `break` (the `while` condition becomes false or `for` uses up the sequence). The flag `reached` from Task 1 could be replaced by an `else:` after the loop that prints “limit not reached”.
 
 **Floating point in loops.** Adding `0.1` ten times gives `0.9999999999999999`, not `1.0`, because $0.1$ is not exact in binary. The loop `while x != 1.0: x += 0.1` therefore never ends. Do not write loop conditions with `float` numbers using `==` or `!=`; use `<`, `<=` or an integer counter, and calculate the value as `x = k * 0.1`.
 

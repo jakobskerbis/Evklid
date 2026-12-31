@@ -65,7 +65,7 @@ n | amount | | mol | $n_i$: amount of substance $i$; $n_{\text{total}}$: amount 
 
 | | |
 |---|---|
-| Enthalpy of reaction | $\Delta H_r = \sum \Delta H_{tv}(\text{products}) - \sum \Delta H_{tv}(\text{reactants})$ |
+| Enthalpy of reaction | $\Delta H_r = \sum \Delta H_{f}(\text{products}) - \sum \Delta H_{f}(\text{reactants})$ |
 | From bond energies | $\Delta H_r = \sum E_{\text{bond}}(\text{broken}) - \sum E_{\text{bond}}(\text{formed})$ |
 | Heat | $Q = m c \Delta T$ |
 | Rate of reaction | $v = \dfrac{\Delta c}{\Delta t}$ |
@@ -74,7 +74,7 @@ n | amount | | mol | $n_i$: amount of substance $i$; $n_{\text{total}}$: amount 
 
 :::simboli
 \Delta H_r | enthalpy of reaction | | kJ/mol | negative for an exothermic reaction
-\Delta H_{tv} | standard enthalpy of formation | | kJ/mol | for elements in their standard state it is $0$
+\Delta H_{f} | standard enthalpy of formation | | kJ/mol | for elements in their standard state it is $0$
 E_{\text{bond}} | bond energy | | kJ/mol | the energy needed to break one mole of bonds
 Q | heat | Q = m c \Delta T | J |
 m | mass (e.g. of the water in a calorimeter) | | g |

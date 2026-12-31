@@ -61,7 +61,7 @@ $$\tau_{\max} = \frac{T\,d/2}{J} = \frac{16\,T}{\pi d^3}$$
 
 We obtain the angle of twist $\varphi$ in **radians**. We convert it to degrees with $180^\circ/\pi$. For a tube $\tau_{\max} = \frac{T\,D/2}{J_{\text{tube}}}$. The quotient of $J$ and the radius of the outer surface is called the **polar section modulus**: $W_\mathrm{p} = J/(d/2)$ for a solid shaft and $W_\mathrm{p} = J_{\text{tube}}/(D/2)$ for a tube. Then $\tau_{\max} = T/W_\mathrm{p}$.
 
-**Sizing.** A shaft must satisfy the **strength condition** $\tau_{\max} \le \tau_\mathrm{dop}$ and often also the **stiffness condition** $\varphi/L \le \theta_\mathrm{dop}$ (the allowable twist per metre, e.g. $0.25^\circ/\mathrm{m}$ for drive shafts). The torque is often not given directly but through the power $P$ and the rotational frequency $n$: from $P = T\omega$ and $\omega = 2\pi n$ it follows that $T = \frac{P}{2\pi n}$.
+**Sizing.** A shaft must satisfy the **strength condition** $\tau_{\max} \le \tau_\mathrm{allow}$ and often also the **stiffness condition** $\varphi/L \le \theta_\mathrm{allow}$ (the allowable twist per metre, e.g. $0.25^\circ/\mathrm{m}$ for drive shafts). The torque is often not given directly but through the power $P$ and the rotational frequency $n$: from $P = T\omega$ and $\omega = 2\pi n$ it follows that $T = \frac{P}{2\pi n}$.
 
 **A statically indeterminate shaft.** If a shaft is fixed at both ends and the torque $T$ acts in between, at distances $a$ and $b$ from the supports, equilibrium gives only $T_A + T_B = T$. The second equation comes from compatibility: the cross-section where $T$ acts has a single angle of twist, so $\frac{T_A a}{GJ} = \frac{T_B b}{GJ}$. It follows that $T_A = \frac{Tb}{a + b}$ and $T_B = \frac{Ta}{a + b}$: the nearer support takes the larger share.
 
@@ -139,16 +139,16 @@ $A = \dfrac{\pi (D^2 - d^2)}{4}$, $\quad J = \dfrac{\pi (D^4 - d^4)}{32}$, $\qua
 
 A drill bit that drills rock samples on Mars is driven by a solid titanium shaft. It transmits a torque of $40\,\mathrm{N\,m}$, and the allowable shear stress is $60\,\mathrm{MPa}$. What is the smallest diameter the shaft must have?
 
-**Podatki:** $T = 40\,\mathrm{N\,m} = 40\,000\,\mathrm{N\,mm}$, $\tau_{\text{dop}} = 60\,\mathrm{MPa}$
+**Podatki:** $T = 40\,\mathrm{N\,m} = 40\,000\,\mathrm{N\,mm}$, $\tau_{\text{allow}} = 60\,\mathrm{MPa}$
 **Iščemo:** the smallest diameter $d$
 
 :::formula
-$\tau_{\max} = \dfrac{16\,T}{\pi d^3} \le \tau_{\text{dop}}$ $\;\Rightarrow\;$ $d \ge \sqrt[3]{\dfrac{16\,T}{\pi\,\tau_{\text{dop}}}}$
+$\tau_{\max} = \dfrac{16\,T}{\pi d^3} \le \tau_{\text{allow}}$ $\;\Rightarrow\;$ $d \ge \sqrt[3]{\dfrac{16\,T}{\pi\,\tau_{\text{allow}}}}$
 :::
 
 **Rešitev:**
 
-1. The unknown is the diameter, so we rearrange the equation for $\tau_{\max}$: $d^3 = \dfrac{16\,T}{\pi\,\tau_{\text{dop}}}$.
+1. The unknown is the diameter, so we rearrange the equation for $\tau_{\max}$: $d^3 = \dfrac{16\,T}{\pi\,\tau_{\text{allow}}}$.
 2. Substitute: $d^3 = \dfrac{16 \cdot 40\,000\,\mathrm{N\,mm}}{\pi \cdot 60\,\mathrm{N/mm^2}}$. Calculate it yourself, then check:
 
 :::premisli
@@ -184,9 +184,9 @@ You must be able to state:
 - the strength and stiffness conditions, and $T = P/(2\pi n)$;
 - how to solve a shaft fixed at both ends (equilibrium + compatibility of the angles of twist) and why a brittle shaft cracks at $45^\circ$.
 
-### Problem 1
+### Task 1
 
-A solid steel shaft ($G = 80\,\mathrm{GPa}$) with a diameter of $40\,\mathrm{mm}$ and a length of $1.2\,\mathrm{m}$ is rigidly fixed at both ends. At a distance $a = 0.4\,\mathrm{m}$ from the left-hand support A a torque $T = 1.2\,\mathrm{kN\,m}$ acts on it. (a) Calculate the reaction torques at the supports. (b) Check the strength condition with $\tau_\mathrm{dop} = 60\,\mathrm{MPa}$ and find the smallest diameter required. (c) By how many degrees does the cross-section where the torque acts turn (for $d = 40\,\mathrm{mm}$)?
+A solid steel shaft ($G = 80\,\mathrm{GPa}$) with a diameter of $40\,\mathrm{mm}$ and a length of $1.2\,\mathrm{m}$ is rigidly fixed at both ends. At a distance $a = 0.4\,\mathrm{m}$ from the left-hand support A a torque $T = 1.2\,\mathrm{kN\,m}$ acts on it. (a) Calculate the reaction torques at the supports. (b) Check the strength condition with $\tau_\mathrm{allow} = 60\,\mathrm{MPa}$ and find the smallest diameter required. (c) By how many degrees does the cross-section where the torque acts turn (for $d = 40\,\mathrm{mm}$)?
 
 **Rešitev:**
 
@@ -199,7 +199,7 @@ A solid steel shaft ($G = 80\,\mathrm{GPa}$) with a diameter of $40\,\mathrm{mm}
 7. $\varphi_C = \dfrac{T_A a}{GJ} = \dfrac{800\,000 \cdot 400}{2.011 \cdot 10^{10}} \approx 0.0159\,\mathrm{rad} \approx 0.91^\circ$; a check from the right: $\frac{400\,000 \cdot 800}{2.011 \cdot 10^{10}}$ gives the same.
 8. Answer: $T_A = 800\,\mathrm{N\,m}$, $T_B = 400\,\mathrm{N\,m}$; at $40\,\mathrm{mm}$ we have $\tau_{\max} \approx 63.7\,\mathrm{MPa}$, which is too much, so a diameter of at least $40.8\,\mathrm{mm}$ is needed; cross-section C turns by about $0.91^\circ$.
 
-### Problem 2
+### Task 2
 
 State the assumptions of the torsion of a circular shaft and derive $\tau = T\rho/J$ and $\varphi = TL/(GJ)$. Derive $J$ for a tube. Explain, with justification, whether a hollow shaft with $d/D = 0.8$ can carry a larger torque than a solid shaft of the same material with the same mass and length, and by what factor.
 
@@ -210,7 +210,7 @@ State the assumptions of the torsion of a circular shaft and derive $\tau = T\rh
 3. Equilibrium: $T = \int_A \tau\rho\,\mathrm{d}A = \frac{G\varphi}{L} J$, so $\varphi = \frac{TL}{GJ}$ and $\tau = \frac{T\rho}{J}$.
 4. Tube: $J = \int_{d/2}^{D/2} 2\pi\rho^3\,\mathrm{d}\rho = \frac{\pi}{2}\Big[\big(\tfrac{D}{2}\big)^4 - \big(\tfrac{d}{2}\big)^4\Big] = \frac{\pi (D^4 - d^4)}{32}$.
 5. Equal mass means equal area: $D^2(1 - 0.8^2) = d_0^2$, so $D = d_0/0.6 \approx 1.667\,d_0$.
-6. The torque carried at $\tau_\mathrm{dop}$ is $T = \tau_\mathrm{dop} W_\mathrm{p}$, $W_\mathrm{p} = \frac{\pi D^3(1 - k^4)}{16}$ with $k = 0.8$, and for a solid shaft $\frac{\pi d_0^3}{16}$. Ratio: $\frac{D^3(1 - 0.8^4)}{d_0^3} = 4.630 \cdot 0.5904 \approx 2.73$.
+6. The torque carried at $\tau_\mathrm{allow}$ is $T = \tau_\mathrm{allow} W_\mathrm{p}$, $W_\mathrm{p} = \frac{\pi D^3(1 - k^4)}{16}$ with $k = 0.8$, and for a solid shaft $\frac{\pi d_0^3}{16}$. Ratio: $\frac{D^3(1 - 0.8^4)}{d_0^3} = 4.630 \cdot 0.5904 \approx 2.73$.
 7. Answer: yes, a hollow shaft of the same mass can carry a torque about $2.7$ times larger, because the material has been moved away from the axis to where it carries the most stress. The limit is local buckling of walls that are too thin.
 
 ## Drugače: Na sliki
@@ -298,13 +298,13 @@ L | length of the shaft | | m |
 \tau | shear stress | \tau = G\,\frac{\rho\,\varphi}{L} | Pa | proportional to ρ
 G | shear modulus | | Pa | steel 80 GPa
 J | polar second moment of area of the cross-section | J = \int_A \rho^2\,\mathrm{d}A | m^4 | for a solid circle J = πd⁴/32 = 2I
-d | diameter of the shaft (for a tube, the inner diameter) | | m | for sizing d ≥ ∛(16T/(π τ_dop))
+d | diameter of the shaft (for a tube, the inner diameter) | | m | for sizing d ≥ ∛(16T/(π τ_allow))
 J_{\text{tube}} | polar second moment of area of the tube | J_{\text{tube}} = \frac{\pi (D^4 - d^4)}{32} | m^4 |
 D | outer diameter of the tube | | m |
 \tau_{\max} | greatest shear stress (at the circumference) | \tau_{\max} = \frac{T\,d/2}{J} = \frac{16\,T}{\pi d^3} | Pa | for a tube τ_max = T·(D/2)/J
 T | torque | | N m | in the examples in N mm
 A | cross-sectional area | | m^2 | for a tube A = π(D² − d²)/4
-\tau_{\text{dop}} | allowable shear stress | | Pa | in the examples in MPa
+\tau_{\text{allow}} | allowable shear stress | | Pa | in the examples in MPa
 W_\mathrm{p} | polar section modulus | W_\mathrm{p} = \frac{J}{d/2} | m^3 | τ_max = T/W_p; for a tube W_p = J/(D/2)
 P | power | P = T\omega | W |
 n | rotational frequency | | s^{-1} | T = P/(2πn)

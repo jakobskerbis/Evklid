@@ -22,9 +22,9 @@ You need Lewis structures, electronegativity and a basic idea of the atomic orbi
 
 When an atom forms a different number of bonds, it carries a **formal charge**
 
-$$\mathrm{FN} = V - N - \tfrac{1}{2}B,$$
+$$\mathrm{FC} = V - N - \tfrac{1}{2}B,$$
 
-where $V$ is the number of valence electrons of the free atom, $N$ the number of non-bonding electrons and $B$ the number of electrons in the bonds of this atom. Oxygen with one bond and three lone pairs has $\mathrm{FN} = 6 - 6 - 1 = -1$, nitrogen with four bonds (as in the ammonium ion) has $\mathrm{FN} = 5 - 0 - 4 = +1$. The sum of the formal charges equals the charge of the particle. Derivation: we assign to the atom all of its non-bonding electrons and half of the electrons in each bond (the other half belongs to its neighbour); the formal charge is the difference between $V$ and this number, $V - (N + \tfrac{1}{2}B)$.
+where $V$ is the number of valence electrons of the free atom, $N$ the number of non-bonding electrons and $B$ the number of electrons in the bonds of this atom. Oxygen with one bond and three lone pairs has $\mathrm{FC} = 6 - 6 - 1 = -1$, nitrogen with four bonds (as in the ammonium ion) has $\mathrm{FC} = 5 - 0 - 4 = +1$. The sum of the formal charges equals the charge of the particle. Derivation: we assign to the atom all of its non-bonding electrons and half of the electrons in each bond (the other half belongs to its neighbour); the formal charge is the difference between $V$ and this number, $V - (N + \tfrac{1}{2}B)$.
 
 **2. Hybridisation.** Carbon in methane forms four equivalent bonds at angles of $109.5^\circ$, even though it has one $2s$ orbital and three $2p$ orbitals of different shapes available. The model of **hybridisation** explains this: atomic orbitals of the same atom combine into new, equivalent **hybrid orbitals** that point as far away from each other as possible. More precisely: one $s$ orbital and $m$ $p$ orbitals of the same atom give $m + 1$ equivalent $sp^m$ hybrids, which are mutually orthogonal; the remaining $3 - m$ $p$ orbitals stay unhybridised.
 
@@ -75,7 +75,7 @@ Rules for drawing and assessing them:
 3. Atoms of the second period have no more than an octet.
 4. A larger contribution comes from structures with more bonds, with full octets, with fewer formal charges and with the negative charge on the more electronegative atom.
 
-Delocalisation lowers the energy, so resonance-stabilised molecules are more stable than expected. We call this difference the **resonance energy**; we measure it as the difference between the expected and the measured enthalpy of hydrogenation (Exercise 1 in “For the exam”). Examples:
+Delocalisation lowers the energy, so resonance-stabilised molecules are more stable than expected. We call this difference the **resonance energy**; we measure it as the difference between the expected and the measured enthalpy of hydrogenation (Task 1 in “For the exam”). Examples:
 
 - **Benzene** $\mathrm{C_6H_6}$: two Kekulé structures. All the $\mathrm{C{-}C}$ bonds are equally long ($139\,\mathrm{pm}$, between a single and a double bond), the molecule is planar, and six $\pi$ electrons are delocalised around the ring.
 - **Carboxylate ion** $\mathrm{RCOO^-}$: the negative charge is spread over both oxygens.
@@ -151,13 +151,13 @@ Draw the resonance structures of the ethanoate (acetate) ion $\mathrm{CH_3COO^-}
 **Iščemo:** the two resonance structures, the formal charges on the oxygens and an explanation of the bond lengths
 
 :::formula
-$\mathrm{FN} = V - N - \tfrac{1}{2}B$. Resonance structures differ only in the positions of the $\pi$ electrons and lone pairs.
+$\mathrm{FC} = V - N - \tfrac{1}{2}B$. Resonance structures differ only in the positions of the $\pi$ electrons and lone pairs.
 :::
 
 **Rešitev:**
 
-1. Structure I: $\mathrm{CH_3{-}C({=}O){-}O^-}$. The doubly bonded oxygen has two lone pairs: $\mathrm{FN} = 6 - 4 - \frac{1}{2} \cdot 4 = 0$. The singly bonded oxygen has three lone pairs: $\mathrm{FN} = 6 - 6 - \frac{1}{2} \cdot 2 = -1$.
-2. The carboxyl carbon has four bonds and no lone pairs: $\mathrm{FN} = 4 - 0 - 4 = 0$. The sum of the charges is $-1$, which matches the charge of the ion.
+1. Structure I: $\mathrm{CH_3{-}C({=}O){-}O^-}$. The doubly bonded oxygen has two lone pairs: $\mathrm{FC} = 6 - 4 - \frac{1}{2} \cdot 4 = 0$. The singly bonded oxygen has three lone pairs: $\mathrm{FC} = 6 - 6 - \frac{1}{2} \cdot 2 = -1$.
+2. The carboxyl carbon has four bonds and no lone pairs: $\mathrm{FC} = 4 - 0 - 4 = 0$. The sum of the charges is $-1$, which matches the charge of the ion.
 3. Structure II is obtained when a lone pair of the negative oxygen forms a $\pi$ bond with C, and the $\pi$ bond of the original $\mathrm{C{=}O}$ group moves to the other oxygen as a lone pair. The two oxygens exchange roles: $\mathrm{CH_3{-}C(O^-){=}O}$.
 4. The two structures are **equivalent** (the same number of bonds, full octets, one negative charge on oxygen), so they contribute equally.
 5. The hybrid: each $\mathrm{C{-}O}$ bond is a “bond and a half” (bond order $1.5$), and each oxygen has a charge of $-\frac{1}{2}$. The carboxyl carbon is $sp^2$, and the $\mathrm{COO^-}$ group is planar.
@@ -199,7 +199,7 @@ $\mathrm{SN} = \frac{2c + 2 + n - h - x}{2}$ (number of rings + $\pi$ bonds). Th
 
 ## Povzetek
 
-- Carbon forms four bonds; formal charge $\mathrm{FN} = V - N - \frac{1}{2}B$.
+- Carbon forms four bonds; formal charge $\mathrm{FC} = V - N - \frac{1}{2}B$.
 - Steric numbers $4, 3, 2$ correspond to the hybridisations $sp^3, sp^2, sp$ with angles $109.5^\circ, 120^\circ, 180^\circ$.
 - A single bond is $\sigma$, a double bond $\sigma + \pi$, a triple bond $\sigma + 2\pi$; multiple bonds are shorter and stronger, and there is no free rotation about a double bond.
 - Resonance structures differ only in the positions of the $\pi$ electrons and lone pairs; the real molecule is a hybrid with delocalised electrons and lower energy (benzene, carboxylate, amide).
@@ -211,12 +211,12 @@ $\mathrm{SN} = \frac{2c + 2 + n - h - x}{2}$ (number of rings + $\pi$ bonds). Th
 You must be able to state:
 
 - the exact definitions: hybrid orbital, steric number, $\sigma$ bond and $\pi$ bond, resonance structures and resonance hybrid, functional group;
-- the derivation of the formal charge $\mathrm{FN} = V - N - \tfrac{1}{2}B$;
+- the derivation of the formal charge $\mathrm{FC} = V - N - \tfrac{1}{2}B$;
 - the derivation of $\cos\theta = -1/\lambda$ from the orthogonality of the hybrids, and the $s$ fraction in $sp^3$, $sp^2$, $sp$;
 - the derivation of the formula for the degree of unsaturation and why oxygen does not affect it;
 - Hückel's rule with all its conditions, and the resonance energy of benzene from enthalpies of hydrogenation.
 
-### Exercise 1
+### Task 1
 
 The enthalpies of hydrogenation to cyclohexane are: cyclohexene $-120\,\mathrm{kJ/mol}$, cyclohexa-1,3-diene $-232\,\mathrm{kJ/mol}$, benzene $-208\,\mathrm{kJ/mol}$. Calculate (a) the resonance energy of benzene relative to a “cyclohexatriene” with three independent double bonds, (b) the conjugation energy of cyclohexa-1,3-diene, (c) $\Delta H$ of the reaction benzene $+ \mathrm{H_2} \to$ cyclohexa-1,3-diene, and explain it, (d) the heat released in the complete hydrogenation of $3.91\,\mathrm{g}$ of benzene ($M = 78.11\,\mathrm{g/mol}$).
 
@@ -229,7 +229,7 @@ The enthalpies of hydrogenation to cyclohexane are: cyclohexene $-120\,\mathrm{k
 5. (d) $n = 3.91/78.11 = 0.0501\,\mathrm{mol}$, $Q = 0.0501 \cdot 208 = 10.4\,\mathrm{kJ}$.
 6. Answer: the resonance energy of benzene is $152\,\mathrm{kJ/mol}$, the conjugation energy of the diene is $8\,\mathrm{kJ/mol}$, the first step of the hydrogenation of benzene has $\Delta H = +24\,\mathrm{kJ/mol}$, and the hydrogenation of $3.91\,\mathrm{g}$ of benzene releases $10.4\,\mathrm{kJ}$.
 
-### Exercise 2
+### Task 2
 
 State Hückel's rule exactly and give reasons whether each species is aromatic, antiaromatic or non-aromatic: the cyclopentadienide anion $\mathrm{C_5H_5^-}$, cyclobutadiene $\mathrm{C_4H_4}$, pyridine $\mathrm{C_5H_5N}$, cycloocta-1,3,5,7-tetraene $\mathrm{C_8H_8}$ (the molecule is tub-shaped).
 
@@ -307,7 +307,7 @@ Acrylonitrile $\mathrm{CH_2{=}CH{-}C{\equiv}N}$, $\mathrm{C_3H_3N}$:
 > Benzene is a resonance hybrid; all the bonds are $139\,\mathrm{pm}$ long, the carbons are $sp^2$, and the molecule is planar. The Kekulé structures are not actual molecules.
 
 :::simboli
-\mathrm{FN} | formal charge | \mathrm{FN} = V - N - \tfrac{1}{2}B | – |
+\mathrm{FC} | formal charge | \mathrm{FC} = V - N - \tfrac{1}{2}B | – |
 V | number of valence electrons of the free atom | | – | in Example 3, $V$ is the volume of the gas (L)
 N | number of non-bonding electrons of the atom | | – |
 B | number of electrons in the bonds of the atom | | – |

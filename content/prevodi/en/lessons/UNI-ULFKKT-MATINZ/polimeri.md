@@ -233,7 +233,7 @@ You must be able to explain:
 - the differences between thermoplastics, thermosets and elastomers (structure, behaviour on heating, processing, examples);
 - the cause of viscoelasticity and of entropic elasticity, and the relation $G = \rho RT/M_c$.
 
-### Problem 1
+### Task 1
 
 A band of crosslinked natural rubber with density $920\,\mathrm{kg/m^3}$ has an average molar mass of the chain between crosslinks of $5.0\,\mathrm{kg/mol}$ and an initial cross-section of $4.0\,\mathrm{mm^2}$. a) Calculate the shear modulus and the tensile modulus at $20\,^\circ\mathrm{C}$. b) What force is needed to stretch the band to twice its length? c) What is the force at the same length at $60\,^\circ\mathrm{C}$? d) A steel wire of length $1.0\,\mathrm{m}$ (coefficient of thermal expansion $12 \cdot 10^{-6}\,\mathrm{K^{-1}}$) lengthens during this heating. By how much? Compare the behaviour of the two.
 
@@ -246,7 +246,7 @@ A band of crosslinked natural rubber with density $920\,\mathrm{kg/m^3}$ has an 
 5. d) $\Delta L = \alpha L\Delta T = 12 \cdot 10^{-6} \cdot 1.0 \cdot 40\,\mathrm{m} = 4.8 \cdot 10^{-4}\,\mathrm{m} = 0.48\,\mathrm{mm}$.
 6. Answer: $G \approx 0.45\,\mathrm{MPa}$, $E \approx 1.35\,\mathrm{MPa}$; for twice the length we need about $3.1\,\mathrm{N}$, and at $60\,^\circ\mathrm{C}$ it is $3.6\,\mathrm{N}$. On heating the steel lengthens by $0.48\,\mathrm{mm}$, whereas the stretched rubber would shrink under a constant force, because its force comes from entropy and increases with temperature.
 
-### Problem 2
+### Task 2
 
 Define the number-average and the mass-average molar mass precisely. Prove that $M_w \ge M_n$ and say when equality holds. Decide, with reasons, whether mixing two samples with the same $M_n$ can give a mixture with a different $M_n$ or a different $\mathrm{PDI}$.
 
@@ -258,7 +258,7 @@ Define the number-average and the mass-average molar mass precisely. Prove that 
 4. A mixture of samples with the same $M_n$: the total mass divided by the total number of chains is again $M_n$, because each sample contributed a mass of $M_n$ per chain. $M_n$ does not change.
 5. The $\mathrm{PDI}$, however, can change: a mixture of a narrow sample with $\mathrm{PDI} \approx 1$ and a broad sample has a variance that is a weighted average of the variances, so the $\mathrm{PDI}$ of the mixture lies between the two. If the $M_n$ of the samples differ, the spread between the averages is added to the variance, so the distribution of the mixture is broader than it would be from the samples alone.
 
-### Problem 3
+### Task 3
 
 Explain the difference between thermoplastics, thermosets and elastomers at the level of chain structure. For each group state what happens on heating, how it is processed, and two examples. Explain why a thermoset is suitable for the housing of a switch in electrical wiring, a thermoplastic for a bottle and an elastomer for a seal.
 

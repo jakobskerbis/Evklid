@@ -28,4 +28,4 @@ stanje: osnutek
   - convex: always a reduced virtual image
 - Optical instruments
   - camera, projector, magnifying glass
-  - telescope: $M = \frac{f_\mathrm{ob}}{f_\mathrm{ok}}$
+  - telescope: $M = \frac{f_\mathrm{obj}}{f_\mathrm{eye}}$

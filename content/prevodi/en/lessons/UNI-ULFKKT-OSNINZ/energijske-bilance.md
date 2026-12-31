@@ -152,9 +152,9 @@ That is why the mass balance is the first step of the energy balance, and why yo
 
 Reactants and products are different substances, so the constants do not cancel. Let $\bar h_i$ denote the molar enthalpy of substance $i$ relative to *the same substance* at $25\,^\circ\mathrm{C}$.
 
-We neglect the enthalpy of mixing. To make different substances comparable, we add to each $\bar h_i$ the **enthalpy of formation** $\Delta_\mathrm{tv}H_i$: the change in enthalpy when one mole of the substance at $25\,^\circ\mathrm{C}$ is formed from its elements.
+We neglect the enthalpy of mixing. To make different substances comparable, we add to each $\bar h_i$ the **enthalpy of formation** $\Delta_\mathrm{f}H_i$: the change in enthalpy when one mole of the substance at $25\,^\circ\mathrm{C}$ is formed from its elements.
 
-**Derivation.** The mass balance gives $\dot n_{i,\mathrm{izst}} - \dot n_{i,\mathrm{vst}} = \nu_i\dot\xi$, where $\dot\xi$ is the extent of reaction per unit time and $\nu_i$ the stoichiometric coefficient (negative for reactants). In the difference outlet − inlet the enthalpies of formation therefore give $\dot\xi\sum_i\nu_i\Delta_\mathrm{tv}H_i = \dot\xi\,\Delta_\mathrm{r}H$, where $\Delta_\mathrm{r}H$ is the enthalpy of reaction at $25\,^\circ\mathrm{C}$. We obtain
+**Derivation.** The mass balance gives $\dot n_{i,\mathrm{out}} - \dot n_{i,\mathrm{in}} = \nu_i\dot\xi$, where $\dot\xi$ is the extent of reaction per unit time and $\nu_i$ the stoichiometric coefficient (negative for reactants). In the difference outlet − inlet the enthalpies of formation therefore give $\dot\xi\sum_i\nu_i\Delta_\mathrm{f}H_i = \dot\xi\,\Delta_\mathrm{r}H$, where $\Delta_\mathrm{r}H$ is the enthalpy of reaction at $25\,^\circ\mathrm{C}$. We obtain
 
 $$\dot Q + \dot W_t = \sum_\mathrm{out}\dot n_i\bar h_i - \sum_\mathrm{in}\dot n_i\bar h_i + \dot\xi\,\Delta_\mathrm{r}H.$$
 
@@ -300,7 +300,7 @@ You must be able to state:
 - how to obtain from it the balances of a heater, a turbine, a throttling valve and a mixer, and with which assumptions;
 - why the choice of reference does not affect the result when there is no reaction (proof), and how we include the enthalpy of reaction.
 
-### Exercise 1
+### Task 1
 
 A continuous fermenter is fed with $1000\,\mathrm{kg/h}$ of glucose solution at $20\,^\circ\mathrm{C}$. At $32\,^\circ\mathrm{C}$, $135\,\mathrm{kg/h}$ of glucose ($M = 180.16\,\mathrm{g/mol}$) reacts according to the equation $\mathrm{C_6H_{12}O_6} \to 2\,\mathrm{C_2H_5OH} + 2\,\mathrm{CO_2}$. The enthalpies of formation at $25\,^\circ\mathrm{C}$ in $\mathrm{kJ/mol}$ are: glucose(aq) $-1262.2$; ethanol(aq) $-288.3$; $\mathrm{CO_2}$(g) $-393.5$. The stirrer delivers $2.0\,\mathrm{kW}$ to the contents. The specific heat capacity of the feed is $3.8\,\mathrm{kJ/(kg\,K)}$, and all the outlet streams are at $32\,^\circ\mathrm{C}$. Neglect biomass growth, evaporation, losses through the walls and the temperature dependence of the enthalpy of reaction. What cooling power does the fermenter need? What would it be at the same reaction rate in a batch fermenter at a constant $32\,^\circ\mathrm{C}$? To what temperature would the continuous feed warm in the steady state without cooling, if the yeast worked in the same way?
 
@@ -316,7 +316,7 @@ A continuous fermenter is fed with $1000\,\mathrm{kg/h}$ of glucose solution at 
 6. Without cooling, all the excess is used to heat the feed: $\Delta T = 23.11 \cdot 3600/(1000 \cdot 3.8) \approx 21.9\,\mathrm{K}$, so up to approximately $41.9\,^\circ\mathrm{C}$. Here the heat capacity of the products is estimated by the capacity of the feed.
 7. Answer: the continuous fermenter needs approximately $10\,\mathrm{kW}$ of cooling, the batch one approximately $23\,\mathrm{kW}$ at the same reaction rate. In the continuous fermenter the cold feed takes up more than half of the energy released; cooling is still needed to keep the temperature at $32\,^\circ\mathrm{C}$.
 
-### Exercise 2
+### Task 2
 
 a) Derive the energy balance of an open system from the first law; explain where the enthalpy comes from. b) Prove that enthalpy is conserved in throttling, and list the assumptions. c) Give reasons whether this is true: “In throttling there is neither heat nor technical work, so the internal energy and the temperature are conserved.”
 
@@ -328,7 +328,7 @@ a) Derive the energy balance of an open system from the first law; explain where
 4. c) In general it is not true. From $h_1 = h_2$ it follows that $u_2 - u_1 = p_1\hat V_1 - p_2\hat V_2$; the internal energy stays the same only if the product $p\hat V$ is equal before and after the valve.
 5. For an ideal gas $p\hat V = RT/M$ and $h$ depends only on $T$, so $h$, $T$ and $u$ are all unchanged. For a real gas the temperature can change: $\mathrm{CO_2}$ cools when throttled from room temperature, while hydrogen warms slightly at moderate pressures (the Joule–Thomson effect).
 
-### Exercise 3
+### Task 3
 
 A gas boiler is to deliver $30.0\,\mathrm{kW}$ to the heating water. Methane burns completely; per mole of methane the flue gases contain $1.00\,\mathrm{mol}$ of $\mathrm{CO_2}$; $2.00\,\mathrm{mol}$ of water vapour; $0.56\,\mathrm{mol}$ of $\mathrm{O_2}$ and $9.63\,\mathrm{mol}$ of $\mathrm{N_2}$. The gas and the air enter at $25\,^\circ\mathrm{C}$, the flue gases leave at $180\,^\circ\mathrm{C}$, and the water does not condense. The enthalpy of reaction at $25\,^\circ\mathrm{C}$ with water in the gaseous state is $-802.3\,\mathrm{kJ/mol}$. The average molar heat capacities in $\mathrm{J/(mol\,K)}$ are: $\mathrm{CO_2}$ $40$; $\mathrm{H_2O}$ $34$; $\mathrm{O_2}$ $30$; $\mathrm{N_2}$ $29$. Neglect losses through the casing. Calculate the methane consumption and the efficiency of the boiler relative to $802.3\,\mathrm{kJ/mol}$. Why can a condensing boiler exceed $100\,\%$ by this definition?
 
@@ -539,8 +539,8 @@ h' | specific enthalpy of saturated water | | kJ/kg
 \dot n | molar flow rate | | mol/s
 \dot\xi | extent of reaction per unit time | | mol/s
 \Delta_\mathrm{r} | change in a reaction | | | $\Delta_\mathrm{r}H$: enthalpy of reaction in kJ/mol
-H | enthalpy | | J | in $\Delta_\mathrm{r}H$ and $\Delta_\mathrm{tv}H$ molar, kJ/mol
-\Delta_\mathrm{tv} | change when a substance is formed from its elements | | | $\Delta_\mathrm{tv}H$: enthalpy of formation in kJ/mol
+H | enthalpy | | J | in $\Delta_\mathrm{r}H$ and $\Delta_\mathrm{f}H$ molar, kJ/mol
+\Delta_\mathrm{f} | change when a substance is formed from its elements | | | $\Delta_\mathrm{f}H$: enthalpy of formation in kJ/mol
 \nu_i | stoichiometric coefficient | | –
 T_v | temperature of the inlet gas or liquid | | K
 T_k | final temperature in the vessel | T_k = \frac{c_p}{c_V}T_v | K

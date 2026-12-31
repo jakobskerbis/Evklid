@@ -161,7 +161,7 @@ $S = xy + 2xz + 2yz$, condition $g = xyz - V = 0$. Lagrange: $\nabla S = \lambda
 5. Multiply the second equation by $y$ and the third by $z$: $xy + 2yz = \lambda xyz = 2xz + 2yz$, so $xy = 2xz$ and $y = 2z$. Therefore $x = y = 2z$.
 6. Substitute into the condition: $2z \cdot 2z \cdot z = 4z^3 = 32$, $z^3 = 8$, $z = 2\,\mathrm{dm}$, $x = y = 4\,\mathrm{dm}$.
 7. Surface area: $S = 4 \cdot 4 + 2 \cdot 4 \cdot 2 + 2 \cdot 4 \cdot 2 = 16 + 16 + 16 = 48\,\mathrm{dm^2}$.
-8. This really is a minimum: as any of the dimensions tends to $0$ or $\infty$, $S$ tends to $\infty$, so the continuous function attains a least value on this surface, and the only candidate is the point we found. For comparison: a cube with edge $\sqrt[3]{32} \approx 3.175\,\mathrm{dm}$ would use $5 \cdot 3.175^2 \approx 50.4\,\mathrm{dm^2}$.
+8. This really is a minimum: as any of the dimensions tends to $0$ or $\infty$, $S$ tends to $\infty$, so the continuous function attains a least value on the constraint surface, and the only candidate is the point we found. For comparison: a cube with edge $\sqrt[3]{32} \approx 3.175\,\mathrm{dm}$ would use $5 \cdot 3.175^2 \approx 50.4\,\mathrm{dm^2}$.
 9. The multiplier from the first equation: $4 + 2 \cdot 2 = \lambda \cdot 4 \cdot 2$, so $\lambda = 1\,\mathrm{dm^{-1}}$.
 10. Let us check its meaning: for any $V$ we have $x = y = 2z$ and $4z^3 = V$, so $S_{\min} = 12z^2 = 12\left(\frac{V}{4}\right)^{2/3}$ and $\frac{dS_{\min}}{dV} = \frac{2}{z}$, which at $z = 2\,\mathrm{dm}$ is exactly $1\,\mathrm{dm^{-1}} = \lambda$.
 11. Estimate: $\Delta S \approx \lambda\, \Delta V = 1\,\mathrm{dm^{-1}} \cdot 1\,\mathrm{dm^3} = 1\,\mathrm{dm^2}$. Exactly: $12 \cdot 8.25^{2/3} \approx 48.995\,\mathrm{dm^2}$, so $\Delta S = 0.995\,\mathrm{dm^2}$.

@@ -30,4 +30,4 @@ stanje: osnutek
 - Proof for $\chi$
   - lower bound: a subgraph ($K_r$, an odd cycle)
   - upper bound: an actual colouring
-  - mistake: without $K_4$ it is not necessarily $3$
+  - careful: without $K_4$ it is not necessarily $3$

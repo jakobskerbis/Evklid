@@ -137,7 +137,7 @@ With longer alkanes it matters **which hydrogen** is abstracted: primary, second
 
 | reagent | 1° H | 2° H | 3° H |
 |---|---|---|---|
-| $\mathrm{Cl_2}$ (25 °C) | 1 | 3,8 | 5 |
+| $\mathrm{Cl_2}$ (25 °C) | 1 | 3.8 | 5 |
 | $\mathrm{Br_2}$ (125 °C) | 1 | 82 | 1600 |
 
 The proportion of a product is proportional to the product **number of hydrogens $\times$ relative rate**. Chlorine is fast and not very selective, bromine is slow and very selective.
@@ -254,7 +254,7 @@ What are $\dfrac{9}{14}$ and $\dfrac{5}{14}$ as percentages? Which product predo
 - Alkanes (only $\sigma$ bonds) react by radical mechanisms; alkenes and alkynes ($\pi$ bonds) are nucleophiles and undergo electrophilic addition.
 - The addition of $\mathrm{HX}$ and $\mathrm{H_2O}/\mathrm{H^+}$ proceeds via the most stable carbocation ($3^\circ > 2^\circ > 1^\circ > \text{methyl}$): Markovnikov's rule, H to the carbon with more hydrogens.
 - $\mathrm{HBr}$ with peroxides: radical, anti-Markovnikov addition.
-- $\mathrm{Br_2}$: anti addition via the bromonium ion; $\mathrm{H_2}/\text{kat.}$: syn addition.
+- $\mathrm{Br_2}$: anti addition via the bromonium ion; $\mathrm{H_2}/\text{cat.}$: syn addition.
 - Alkynes undergo addition twice; Lindlar gives a *cis*-alkene, $\mathrm{Na}/\mathrm{NH_3}$ a *trans*-alkene; hydration gives a ketone via an enol.
 - Radical halogenation: initiation, propagation, termination. Proportion of product $\propto$ number of H $\times$ relative rate; bromine is much more selective than chlorine.
 
@@ -323,7 +323,7 @@ Cation A forms faster, and $\mathrm{Br^-}$ goes to where the charge is.
 
 ## Drugače: Bolj natančno
 
-**Rearrangements.** A carbocation can convert into a more stable one through a $1.2$-shift of a hydride or methyl group: 3-methylbut-1-ene with $\mathrm{HCl}$ gives 2-chloro-2-methylbutane via a tertiary cation. With the bromonium ion there are no rearrangements.
+**Rearrangements.** A carbocation can convert into a more stable one through a $1\text{,}2$-shift of a hydride or methyl group: 3-methylbut-1-ene with $\mathrm{HCl}$ gives 2-chloro-2-methylbutane via a tertiary cation. With the bromonium ion there are no rearrangements.
 
 **Stereochemistry.** The addition of $\mathrm{Br_2}$ to *cis*-but-2-ene gives a racemate of (2*R*,3*R*)- and (2*S*,3*S*)-2,3-dibromobutane, while *trans*-but-2-ene gives the meso compound. Anti addition is therefore **stereospecific**.
 

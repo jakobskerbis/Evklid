@@ -73,11 +73,11 @@ In the first year both earn interest on the same principal $G_0$, so the interes
 |---|---|---|
 | 0 | 1000 | 1000 |
 | 1 | 1050 | 1050 |
-| 2 | 1100 | 1102,50 |
-| 3 | 1150 | 1157,63 |
-| 5 | 1250 | 1276,28 |
-| 10 | 1500 | 1628,89 |
-| 20 | 2000 | 2653,30 |
+| 2 | 1100 | 1102.50 |
+| 3 | 1150 | 1157.63 |
+| 5 | 1250 | 1276.28 |
+| 10 | 1500 | 1628.89 |
+| 20 | 2000 | 2653.30 |
 
 If you plot the balances as points, with simple interest they lie on a straight line, since the same interest is added every year. With compound interest they lie on a curve that rises more and more steeply. After $2$ years the difference is only $2.50\,\text{€}$, after $20$ years more than $650\,\text{€}$.
 

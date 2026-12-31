@@ -22,7 +22,7 @@ stanje: osnutek
 - Positive control
   - little glucose: more cAMP, CAP–cAMP
   - strong transcription: lactose yes, glucose no
-  - model: repressor $1000$ times, CAP $50$ times
+  - model: repressor $1000$-fold, CAP $50$-fold
 - Repressible *trp*
   - tryptophan is the corepressor
   - a lot of tryptophan: the operon is off

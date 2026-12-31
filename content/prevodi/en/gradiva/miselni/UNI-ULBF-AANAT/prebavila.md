@@ -24,7 +24,7 @@ stanje: osnutek
   - inflow $75 : 25$, outflow into the inferior vena cava
 - Bile ducts
   - hepatic duct + cystic duct = bile duct
-  - mistake: the gallbladder does not make bile
+  - careful: the gallbladder does not make bile
 - Pancreas
   - head, neck, body, tail
   - acini and islets of Langerhans

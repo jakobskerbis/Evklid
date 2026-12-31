@@ -101,16 +101,16 @@ $V = V_1 - V_2$, then $V_d = \dfrac{V}{t}$
 We put three identical twigs with leaves into cylinders with water and oil as in Example 1. We leave twig A unchanged. On twig B we smear petroleum jelly on the upper side of all the leaves, on twig C on the underside. Petroleum jelly blocks the stomata beneath it. In $2$ days twig A loses $30\,\mathrm{mL}$ of water, B $27\,\mathrm{mL}$ and C $6\,\mathrm{mL}$. How much water evaporates through the upper side and how much through the underside of the leaves? Where are there more stomata?
 
 **Podatki:** $V_A = 30\,\mathrm{mL}$ (no petroleum jelly), $V_B = 27\,\mathrm{mL}$ (upper side blocked), $V_C = 6\,\mathrm{mL}$ (underside blocked), time $2$ days
-**Iščemo:** the water through the upper side $V_{up}$ and through the underside $V_{sp}$; the side with more stomata
+**Iščemo:** the water through the upper side $V_{up}$ and through the underside $V_{low}$; the side with more stomata
 
 :::formula
-Whatever we block is what is missing: $V_{up} = V_A - V_B$ and $V_{sp} = V_A - V_C$
+Whatever we block is what is missing: $V_{up} = V_A - V_B$ and $V_{low} = V_A - V_C$
 :::
 
 **Rešitev:**
 
 1. B differs from A only in its blocked upper side, so the difference tells us how much water leaves through the upper side: $V_{up} = 30\,\mathrm{mL} - 27\,\mathrm{mL} = 3\,\mathrm{mL}$.
-2. The same for the underside, which is blocked in C: $V_{sp} = 30\,\mathrm{mL} - 6\,\mathrm{mL} = 24\,\mathrm{mL}$.
+2. The same for the underside, which is blocked in C: $V_{low} = 30\,\mathrm{mL} - 6\,\mathrm{mL} = 24\,\mathrm{mL}$.
 3. We compare: $\dfrac{24\,\mathrm{mL}}{3\,\mathrm{mL}} = 8$, eight times as much water evaporates through the underside.
 4. The rest in A evaporated through the stem: $30 - 24 - 3 = 3$, that is $3\,\mathrm{mL}$.
 5. Answer: $3\,\mathrm{mL}$ of water evaporates through the upper side and $24\,\mathrm{mL}$ through the underside. There are more stomata on the underside of the leaf.
@@ -253,7 +253,7 @@ V_A | water loss of the twig without petroleum jelly | | mL
 V_B | water loss of the twig with the upper side blocked | | mL
 V_C | water loss of the twig with the underside blocked | | mL
 V_{up} | water that evaporates through the upper side of the leaves | V_{up} = V_A - V_B | mL
-V_{sp} | water that evaporates through the underside of the leaves | V_{sp} = V_A - V_C | mL
+V_{low} | water that evaporates through the underside of the leaves | V_{low} = V_A - V_C | mL
 N | number of trees | | –
 V_{tot} | water from all the trees in one day | V_{tot} = N \cdot V_d | L
 V_p | volume of one bottle | | L

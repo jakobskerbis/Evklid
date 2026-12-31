@@ -297,7 +297,7 @@ Below an abandoned mine the sediment of a stream is sampled:
 
 | Distance [km] | Lead [mg/kg] |
 |---|---|
-| 0,5 | 820 |
+| 0.5 | 820 |
 | 1 | 460 |
 | 2 | 250 |
 | 4 | 140 |

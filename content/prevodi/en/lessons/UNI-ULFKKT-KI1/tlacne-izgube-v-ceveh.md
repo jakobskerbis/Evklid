@@ -328,7 +328,7 @@ $f = \dfrac{0.316}{8064^{0.25}} \approx 0.0333$ and $\Delta p_\mathrm{fr} = 0.03
 - **“A pipe twice as wide, a loss twice as small.”** The equation does contain $L/D$, but at the same flow rate the velocity changes too. Through $v^2$ it brings in another $D^{-4}$. When the flow rate is prescribed, think in terms of $D^5$.
 - **The formula $64/\mathrm{Re}$ for every flow.** At $\mathrm{Re} = 60\,000$ it would give $f \approx 0.001$, almost twenty times too little. It holds only for laminar flow, so the first step is always to calculate Re.
 - **The wrong friction factor.** A Fanning $f$ from a foreign table, put into the Darcy-Weisbach equation, gives a loss four times too small. Check the laminar formula in the source: $64/\mathrm{Re}$ is Darcy, $16/\mathrm{Re}$ is Fanning.
-- **“The pressure difference is the same as the loss.”** This is true only in a horizontal pipe of constant diameter without a pump. In a rising pipe the pressure also falls because of the height, and in an expansion it can even rise despite the loss (Problem 3).
+- **“The pressure difference is the same as the loss.”** This is true only in a horizontal pipe of constant diameter without a pump. In a rising pipe the pressure also falls because of the height, and in an expansion it can even rise despite the loss (Task 3).
 - **Height in a closed circuit.** Anyone who adds $12\,\mathrm{m}$ in Example 2 chooses a pump that is far too powerful. What the water gains on the way down covers the climb.
 
 ## Povzetek
@@ -356,7 +356,7 @@ You must be able to state:
 - The definitions of the local loss coefficient and the equivalent length; the Borda-Carnot theorem with its proof.
 - The generalised Bernoulli equation with a pump, a turbine and losses; the meaning of each term.
 
-### Problem 1
+### Task 1
 
 A fire-water reservoir feeds an outlet for a fire engine through a galvanised pipeline with a length of $300\,\mathrm{m}$, a diameter of $150\,\mathrm{mm}$ and a roughness of $0.15\,\mathrm{mm}$. The water surface of the reservoir is $8.0\,\mathrm{m}$ above the outlet, where the water flows out freely into the air. The local loss coefficients are: entrance $0.5$, four bends at $0.9$ each, gate valve $0.2$. For water take $\rho = 998\,\mathrm{kg/m^3}$ and $\nu = 1.0 \cdot 10^{-6}\,\mathrm{m^2/s}$. (a) What flow rate does the pipeline give without a pump? (b) What head and what electrical power does a pump with an efficiency of $0.70$ need to double the flow rate?
 
@@ -380,7 +380,7 @@ $$\begin{aligned}P &= \dfrac{998 \cdot 9.81 \cdot 0.0646 \cdot 23.3}{0.70}\,\mat
 
 11. Answer: without a pump the flow rate is $32.3\,\mathrm{L/s}$. To double it we need a pump with a head of about $23.3\,\mathrm{m}$ and a power of about $21\,\mathrm{kW}$.
 
-### Problem 2
+### Task 2
 
 State the Darcy-Weisbach equation precisely, with its conditions, and derive it. Prove that in laminar flow $f = 64/\mathrm{Re}$. Then justify whether a site manager's claim is true: “If we pump twice as much out of the excavation, the loss in the pipe always doubles.” Consider water in a fully rough pipe and a thick bentonite slurry (a suspension of clay used to support the excavation), which for this problem you should treat as a Newtonian fluid in laminar flow.
 
@@ -394,7 +394,7 @@ State the Darcy-Weisbach equation precisely, with its conditions, and derive it.
 6. Laminar slurry: $\Delta p_\mathrm{fr} \propto \mu L v/D^2$, so when the flow rate doubles the loss **doubles**, as long as $\mathrm{Re} < 2100$ at the new flow rate as well.
 7. Answer: the claim is not true in general. It holds for laminar flow; in a rough turbulent pipe the factor is 4, and in the intermediate turbulent region it is slightly less than 4.
 
-### Problem 3
+### Task 3
 
 A solution with a density of $1000\,\mathrm{kg/m^3}$ flows into a tubular reactor (a pipe in which a chemical reaction takes place during the flow). The feed pipe with a diameter of $50\,\mathrm{mm}$ suddenly widens into the reactor tube with a diameter of $100\,\mathrm{mm}$; the velocity in the feed pipe is $3.0\,\mathrm{m/s}$ and the flow is turbulent. The pressure gauge after the expansion shows a higher pressure than before it, so a technician concludes that there is no loss. Calculate the loss and the change in pressure, and assess the conclusion.
 
@@ -450,7 +450,7 @@ Repeat with $D = 100\,\mathrm{mm}$: the velocity is four times smaller ($0.637\,
 
 ## Drugače: Bolj natančno
 
-**Three types of problem.** If $Q$ and $D$ are known, you calculate the loss directly. If you are looking for $Q$, you iterate with $f$ as in Problem 1. If you are looking for $D$, you guess a diameter, calculate the loss and correct the diameter; at the end you take the next larger standard diameter.
+**Three types of problem.** If $Q$ and $D$ are known, you calculate the loss directly. If you are looking for $Q$, you iterate with $f$ as in Task 1. If you are looking for $D$, you guess a diameter, calculate the loss and correct the diameter; at the end you take the next larger standard diameter.
 
 **The kinetic term.** The average of the cubes of the velocity is not equal to the cube of the average, so the exact equation contains $\alpha v^2/(2g)$. In turbulent flow $\alpha \approx 1.05$ and we leave it out; in laminar flow in a circular pipe $\alpha = 2$.
 
@@ -564,7 +564,7 @@ h_\mathrm{t} | head removed by the turbine | | m
 g | gravitational acceleration | | m/s^2
 Q | volumetric flow rate | Q = \frac{\pi D^2 v}{4} | m^3/s
 P | power of the pump or turbine | P = \frac{\rho g Q h_\mathrm{p}}{\eta} | W
-H, H_1, H_2 | total head at a point | H = \frac{p}{\rho g} + \frac{v^2}{2g} + z | m | in Problem 1 the height of the water surface
+H, H_1, H_2 | total head at a point | H = \frac{p}{\rho g} + \frac{v^2}{2g} + z | m | in Task 1 the height of the water surface
 p | pressure at a point | | Pa
 z | height of a point | | m
 \eta | efficiency | | –

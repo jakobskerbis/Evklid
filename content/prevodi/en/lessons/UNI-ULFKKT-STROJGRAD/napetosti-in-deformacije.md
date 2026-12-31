@@ -127,12 +127,12 @@ The stress $\sigma = F/A$ is the same in both, because the force and the cross-s
 
 A structure must not reach the yield strength (for brittle materials, the tensile strength); in addition, the loads, dimensions and material properties are uncertain. We therefore compare the stress with the **allowable stress**:
 
-$$\sigma_{dop} = \frac{R_e}{n} \ \text{(ductile materials)}, \qquad \sigma_{dop} = \frac{R_m}{n} \ \text{(brittle materials)},$$
+$$\sigma_{allow} = \frac{R_e}{n} \ \text{(ductile materials)}, \qquad \sigma_{allow} = \frac{R_m}{n} \ \text{(brittle materials)},$$
 
 where $n > 1$ is the **safety factor**. For brittle materials we choose a larger factor, because they give no warning. In axial loading there are two typical tasks:
 
-- **checking**: calculate $\sigma = F/A$ and verify that $|\sigma| \leq \sigma_{dop}$;
-- **sizing**: choose a cross-section $A \geq F/\sigma_{dop}$ and round it up to a standard size.
+- **checking**: calculate $\sigma = F/A$ and verify that $|\sigma| \leq \sigma_{allow}$;
+- **sizing**: choose a cross-section $A \geq F/\sigma_{allow}$ and round it up to a standard size.
 
 Slender bars in compression must also be checked for buckling, which can occur at a stress far lower than $R_e$; this is covered in a separate lesson.
 
@@ -165,13 +165,13 @@ In a biotechnology plant a bioreactor with a mass of $3200\,\mathrm{kg}$ (includ
 **Iščemo:** $d_{min}$, the chosen $d$, $\Delta L$
 
 :::formula
-$\sigma_{dop} = \dfrac{R_e}{n}$, $A \geq \dfrac{F}{\sigma_{dop}}$, $A = \dfrac{\pi d^2}{4}$, $\Delta L = \dfrac{F L_0}{E A}$
+$\sigma_{allow} = \dfrac{R_e}{n}$, $A \geq \dfrac{F}{\sigma_{allow}}$, $A = \dfrac{\pi d^2}{4}$, $\Delta L = \dfrac{F L_0}{E A}$
 :::
 
 **Rešitev:**
 
 1. The force in the rod is the weight of the reactor: $F = 3200 \cdot 9.81\,\mathrm{N} = 31\,392\,\mathrm{N}$.
-2. Allowable stress: $\sigma_{dop} = 235/1.5\,\mathrm{MPa} \approx 156.7\,\mathrm{MPa}$.
+2. Allowable stress: $\sigma_{allow} = 235/1.5\,\mathrm{MPa} \approx 156.7\,\mathrm{MPa}$.
 3. Required cross-section: $A \geq 31\,392/156.7\,\mathrm{mm^2} \approx 200.4\,\mathrm{mm^2}$.
 4. Diameter: $d \geq \sqrt{4 \cdot 200.4/\pi}\,\mathrm{mm} \approx 15.97\,\mathrm{mm}$; we choose $d = 16\,\mathrm{mm}$ with $A = \pi \cdot 16^2/4\,\mathrm{mm^2} \approx 201.1\,\mathrm{mm^2}$.
 5. Check: $\sigma = 31\,392/201.1\,\mathrm{MPa} \approx 156.1\,\mathrm{MPa} \leq 156.7\,\mathrm{MPa}$. ✓
@@ -194,7 +194,7 @@ axial force from the equilibrium of the lower part cut off by the section; $\sig
 1. Axial force in the lower part: we cut through it and consider the lower piece; only $F_2$ acts on it, so $N_2 = 30\,\mathrm{kN}$ (tension).
 2. Axial force in the upper part: the piece below the cut carries both forces, $N_1 = 20 + 30 = 50\,\mathrm{kN}$.
 3. Stresses: $\sigma_1 = 50\,000/400\,\mathrm{MPa} = 125\,\mathrm{MPa}$, $\sigma_2 = 30\,000/300\,\mathrm{MPa} = 100\,\mathrm{MPa}$.
-4. Check: for steel $\sigma_{dop} = 235/1.5 \approx 156.7\,\mathrm{MPa} \geq 125\,\mathrm{MPa}$ ✓; for aluminium $\sigma_{dop} = 160/1.5 \approx 106.7\,\mathrm{MPa} \geq 100\,\mathrm{MPa}$ ✓. The aluminium part is closer to the limit, although it has the smaller stress.
+4. Check: for steel $\sigma_{allow} = 235/1.5 \approx 156.7\,\mathrm{MPa} \geq 125\,\mathrm{MPa}$ ✓; for aluminium $\sigma_{allow} = 160/1.5 \approx 106.7\,\mathrm{MPa} \geq 100\,\mathrm{MPa}$ ✓. The aluminium part is closer to the limit, although it has the smaller stress.
 5. Extensions of the parts: $\Delta L_1 = 125 \cdot 1500/210\,000\,\mathrm{mm} \approx 0.893\,\mathrm{mm}$, $\Delta L_2 = 100 \cdot 1000/70\,000\,\mathrm{mm} \approx 1.429\,\mathrm{mm}$.
 6. Total extension: $\Delta L \approx 0.893 + 1.429 = 2.322\,\mathrm{mm}$. The shorter aluminium part contributes more, because its $E$ is three times smaller.
 7. Diameter of the lower part: $d_2 = \sqrt{4 \cdot 300/\pi}\,\mathrm{mm} \approx 19.54\,\mathrm{mm}$. Longitudinal strain $\varepsilon_2 = 100/70\,000 \approx 1.429 \cdot 10^{-3}$, transverse strain $\varepsilon_q = -0.33 \cdot 1.429 \cdot 10^{-3} \approx -4.71 \cdot 10^{-4}$.
@@ -228,7 +228,7 @@ $\varepsilon = -2500/(370 \cdot 17\,000) \approx -3.97 \cdot 10^{-4}$, $\Delta L
 - **Mixing up units.** $1\,\mathrm{MPa} = 1\,\mathrm{N/mm^2}$, not $\mathrm{N/m^2}$. A force in $\mathrm{N}$ divided by a cross-section in $\mathrm{mm^2}$ gives $\mathrm{MPa}$; if you convert the cross-section to $\mathrm{m^2}$, you get $\mathrm{Pa}$. The most common mistake is a factor of $10^6$.
 - **“A longer bar is weaker.”** In axial loading the stress $F/A$ does not depend on length; length affects only the extension (and, in compression, buckling).
 - **Hooke's law above the yield strength.** $\sigma = E\varepsilon$ holds only in the linear region. You cannot calculate stresses above $R_e$ from $E\varepsilon$, nor strains after yielding from $\sigma/E$.
-- **Allowable stress from the tensile strength for a ductile material.** For steel the criterion is the yield strength: $R_m/n$ would give too large a $\sigma_{dop}$, and the bar would yield permanently even below the allowable load.
+- **Allowable stress from the tensile strength for a ductile material.** For steel the criterion is the yield strength: $R_m/n$ would give too large a $\sigma_{allow}$, and the bar would yield permanently even below the allowable load.
 - **Diameter instead of radius.** $A = \pi d^2/4 = \pi r^2$. If in $\pi d^2$ you forget to divide by $4$, the cross-section is four times too large and the stress four times too small.
 
 ## Povzetek
@@ -238,7 +238,7 @@ $\varepsilon = -2500/(370 \cdot 17\,000) \approx -3.97 \cdot 10^{-4}$, $\Delta L
 - Hooke's law $\sigma = E\varepsilon$ (and $\tau = G\gamma$) holds up to the proportional limit; the extension of a bar is $\Delta L = FL_0/(EA)$.
 - Thermal strain: $\varepsilon_T = \alpha\,\Delta T$.
 - The tensile test gives $E$, $R_e$ (or $R_{p0.2}$), $R_m$, the elongation after fracture and the reduction of area.
-- Allowable stress $\sigma_{dop} = R_e/n$ (ductile) or $R_m/n$ (brittle); checking $|\sigma| \leq \sigma_{dop}$, sizing $A \geq F/\sigma_{dop}$.
+- Allowable stress $\sigma_{allow} = R_e/n$ (ductile) or $R_m/n$ (brittle); checking $|\sigma| \leq \sigma_{allow}$, sizing $A \geq F/\sigma_{allow}$.
 
 ## Za izpit
 
@@ -251,7 +251,7 @@ You must be able to state:
 - the definition of allowable stress, and why the criterion is $R_e$ for steel but $R_m$ for brittle materials;
 - how a force is shared between two bonded materials (equal strain, ratio of the stiffnesses $E_iA_i$).
 
-### Problem 1
+### Task 1
 
 A round steel specimen has an initial diameter of $d_0 = 10.0\,\mathrm{mm}$ and a gauge length of $L_0 = 50.0\,\mathrm{mm}$. At a force of $10.0\,\mathrm{kN}$ (still in the linear region) the extension of the gauge length is $0.0303\,\mathrm{mm}$. The material yields distinctly at a force of $F_e = 18.5\,\mathrm{kN}$, and the greatest force during the test is $F_m = 28.3\,\mathrm{kN}$. After fracture the gauge length is $L_u = 63.5\,\mathrm{mm}$ and the smallest diameter at the fracture is $d_u = 6.2\,\mathrm{mm}$. (a) Find $E$, $R_e$, $R_m$, the elongation after fracture $A$ and the reduction of area $Z$. (b) Is the material ductile? (c) With a safety factor of $1.5$, size a round tension rod made of this steel for a force of $50\,\mathrm{kN}$ (round the diameter to a whole millimetre).
 
@@ -263,11 +263,11 @@ A round steel specimen has an initial diameter of $d_0 = 10.0\,\mathrm{mm}$ and 
 4. Elongation after fracture: $A = (63.5 - 50.0)/50.0 = 0.27$, that is, $27\,\%$ (here $A$ is the standard symbol for the elongation, not the cross-section).
 5. Reduction of area: $A_u = \pi \cdot 6.2^2/4\,\mathrm{mm^2} \approx 30.19\,\mathrm{mm^2}$, $Z = (78.54 - 30.19)/78.54 \approx 0.616$, that is, about $62\,\%$.
 6. (b) A large elongation and a large reduction of area mean pronounced plastic deformation before fracture: the material is ductile (the values correspond to S235 structural steel).
-7. (c) For a ductile material the criterion is the yield strength: $\sigma_{dop} = 235.5/1.5\,\mathrm{MPa} \approx 157\,\mathrm{MPa}$.
+7. (c) For a ductile material the criterion is the yield strength: $\sigma_{allow} = 235.5/1.5\,\mathrm{MPa} \approx 157\,\mathrm{MPa}$.
 8. Required cross-section: $A \geq 50\,000/157\,\mathrm{mm^2} \approx 318.5\,\mathrm{mm^2}$, diameter $d \geq \sqrt{4 \cdot 318.5/\pi}\,\mathrm{mm} \approx 20.14\,\mathrm{mm}$; we choose $d = 21\,\mathrm{mm}$ ($20\,\mathrm{mm}$ would be too little).
 9. Answer: $E \approx 210\,\mathrm{GPa}$, $R_e \approx 236\,\mathrm{MPa}$, $R_m \approx 360\,\mathrm{MPa}$, $A = 27\,\%$, $Z \approx 62\,\%$; the material is ductile; the tension rod should have a diameter of $21\,\mathrm{mm}$.
 
-### Problem 2
+### Task 2
 
 Describe and sketch the stress–strain diagram for structural steel and for a brittle material (e.g. grey cast iron). Give precise definitions of the proportional limit, the yield strength $R_e$, the proof stress $R_{p0.2}$ and the tensile strength $R_m$. Explain why the engineering stress falls after $R_m$ is reached, although the material does not become weaker. Justify why the allowable stress is calculated from $R_e$ for steel but from $R_m$ for brittle materials, and why the safety factor is larger for brittle materials.
 
@@ -279,7 +279,7 @@ Describe and sketch the stress–strain diagram for structural steel and for a b
 4. Steel: permanent deformation above $R_e$ already means failure (the element is permanently bent or extended), even though it does not yet fracture; hence the criterion is $R_e$. A brittle material does not yield: the first failure is fracture, hence the criterion is $R_m$.
 5. A brittle material does not “warn” us by plastic deformation, while defects (pores, cracks) greatly reduce its strength and cause a large scatter. The safety factor for brittle materials is therefore larger (e.g. $3$ to $4$ instead of $1.5$).
 
-### Problem 3
+### Task 3
 
 A reinforced concrete column with a square cross-section $300\,\mathrm{mm} \times 300\,\mathrm{mm}$ has four steel bars with a diameter of $20\,\mathrm{mm}$. The column carries an axial compressive force of $1200\,\mathrm{kN}$. $E_b = 30\,\mathrm{GPa}$ (concrete), $E_s = 200\,\mathrm{GPa}$ (steel). What are the stresses in the concrete and the steel, and what fraction of the force does the steel carry?
 
@@ -389,7 +389,7 @@ x | position of the cross-section along the bar | | m
 \Delta T | change in temperature | | K
 R_e | yield strength | | MPa
 R_m | tensile strength | | MPa
-\sigma_{dop} | allowable stress | \sigma_{dop} = \frac{R_e}{n} | MPa
+\sigma_{allow} | allowable stress | \sigma_{allow} = \frac{R_e}{n} | MPa
 n | safety factor | | –
 d | diameter | | mm
 m | mass | | kg

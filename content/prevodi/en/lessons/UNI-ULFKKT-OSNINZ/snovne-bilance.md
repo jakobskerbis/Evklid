@@ -113,11 +113,11 @@ We add masses, not volumes. Ethanol and water contract when mixed, so the volume
 
 For a reaction with stoichiometric coefficients $\nu_i$ (reactants negative, products positive), all the amounts are described by a single unknown, the **extent of reaction** $\dot\xi$ (mol/s):
 
-$$\dot n_{i,\mathrm{izst}} = \dot n_{i,\mathrm{vst}} + \nu_i\,\dot\xi.$$
+$$\dot n_{i,\mathrm{out}} = \dot n_{i,\mathrm{in}} + \nu_i\,\dot\xi.$$
 
 **Definition.** The **conversion** of reactant A is the fraction of the entering reactant that has reacted:
 
-$$X = \frac{\dot n_{A,\mathrm{vst}} - \dot n_{A,\mathrm{izst}}}{\dot n_{A,\mathrm{vst}}}.$$
+$$X = \frac{\dot n_{A,\mathrm{in}} - \dot n_{A,\mathrm{out}}}{\dot n_{A,\mathrm{in}}}.$$
 
 It is usually given for the **limiting reactant**, that is, the one that would run out first if the reaction went to completion. The conversion does not tell us what A has turned into. If side reactions take place, we also need the **yield**: the amount of the desired product divided by the amount that would form if all the limiting reactant supplied reacted by the desired reaction.
 
@@ -245,7 +245,7 @@ An ammonia synthesis loop, $\mathrm{N_2} + 3\,\mathrm{H_2} \to 2\,\mathrm{NH_3}$
 **Iščemo:** $\dot n_{\mathrm{purge}}$, $\dot n(\mathrm{NH_3})$, $X_\mathrm{tot}$, the recycle stream $\dot n_R$
 
 :::formula
-$\dot n_0y_0 = \dot n_{\mathrm{purge}}y_\mathrm{purge}$, $\dot n_{i,\mathrm{izst}} = \dot n_{i,\mathrm{vst}} + \nu_i\dot\xi$, $X = \dfrac{\dot\xi}{\dot n_1(\mathrm{N_2})}$
+$\dot n_0y_0 = \dot n_{\mathrm{purge}}y_\mathrm{purge}$, $\dot n_{i,\mathrm{out}} = \dot n_{i,\mathrm{in}} + \nu_i\dot\xi$, $X = \dfrac{\dot\xi}{\dot n_1(\mathrm{N_2})}$
 :::
 
 **Rešitev:**
@@ -332,7 +332,7 @@ You must be able to state:
 - the definition of conversion and the difference between single-pass and overall conversion;
 - the derivation of the overall conversion with recycle, and why a purge is needed when an inert is present.
 
-### Exercise 1
+### Task 1
 
 Potassium nitrate is produced from $6000\,\mathrm{kg/h}$ of a solution with $18.0\,\%$ $\mathrm{KNO_3}$. The recycle is added to it and the mixture is concentrated to $55.0\,\%$ in an evaporator. The hot solution flows into a crystalliser, which is cooled to $20\,^\circ\mathrm{C}$. Leaving it are wet crystals with a total of $4.0\,\%$ water, and mother liquor with $24.0\,\%$ $\mathrm{KNO_3}$, all of which is returned. Calculate the stream of wet crystals, the water evaporated, the recycle and the $\mathrm{KNO_3}$ fraction at the evaporator inlet. By what percentage is the production larger than without recycle, if the mother liquor is discarded?
 
@@ -350,20 +350,20 @@ Potassium nitrate is produced from $6000\,\mathrm{kg/h}$ of a solution with $18.
 7. Ratio: $1125/845.5 \approx 1.33$.
 8. Answer: there is $1125\,\mathrm{kg/h}$ of crystals, $4875\,\mathrm{kg/h}$ of water is evaporated, the recycle is about $1490\,\mathrm{kg/h}$, and a $19.2$ per cent solution enters the evaporator. The recycle increases production by about $33\,\%$. If the feed contained soluble impurities, the loop would also need a purge.
 
-### Exercise 2
+### Task 2
 
 a) Prove that the total mass balance brings no new information if the balances of all the components have been written. b) Decide, with reasons, whether this is true: “In a steady-state reactor, the total molar flow rate at the outlet is the same as at the inlet.” c) Derive the overall conversion with recycle and explain what happens in the loop if the recycle is complete and the fresh feed contains an inert.
 
 **Rešitev:**
 
 1. a) We add up $\mathrm{d}m_i/\mathrm{d}t = \sum_\mathrm{in}\dot m_i - \sum_\mathrm{out}\dot m_i + r_i$ over all $i$. The sum of the component masses is the total mass, in every stream and in the system. Since reactions conserve mass, $\sum_i r_i = 0$. We obtain the total mass balance, which is therefore a linear combination of the others.
-2. b) In general it is not true. Summing the relations $\dot n_{i,\mathrm{izst}} = \dot n_{i,\mathrm{vst}} + \nu_i\dot\xi$ gives
+2. b) In general it is not true. Summing the relations $\dot n_{i,\mathrm{out}} = \dot n_{i,\mathrm{in}} + \nu_i\dot\xi$ gives
    $$\dot n_{\mathrm{out}} = \dot n_{\mathrm{in}} + \dot\xi\sum_i\nu_i.$$
    For a single reaction with $\dot\xi \neq 0$ the two flow rates are equal if and only if $\sum\nu_i = 0$, for example in $\mathrm{CO} + \mathrm{H_2O} \to \mathrm{CO_2} + \mathrm{H_2}$. In ammonia synthesis $\sum\nu_i = -2$, so the molar flow rate decreases. Steady state only means that the quantities in the reactor do not change with time.
 3. c) Reactant balance at the mixing point: $\dot n_1 = \dot n_0 + \varphi(1 - X)\dot n_1$. Hence $\dot n_1 = \dot n_0/[1 - \varphi(1 - X)]$ and $X_\mathrm{tot} = X\dot n_1/\dot n_0 = X/[1 - \varphi(1 - X)]$. For $\varphi = 1$ and $X > 0$ we have $X_\mathrm{tot} = 1$.
 4. For the inert, with complete recycle and no other outflow, what remains is $\mathrm{d}n_I/\mathrm{d}t = \dot n_0y_0 > 0$. The amount of inert in the loop increases steadily, so there is no steady state. A purge is needed, so $\varphi < 1$ and the overall conversion is less than $1$.
 
-### Exercise 3
+### Task 3
 
 An industrial burner burns methane with air ($21\,\%$ $\mathrm{O_2}$, $79\,\%$ $\mathrm{N_2}$ by amount). Combustion is complete. An analyser measures $5.0\,\%$ $\mathrm{O_2}$ in the dry flue gas (without water vapour). Calculate the excess air and the mole fractions of $\mathrm{CO_2}$ and $\mathrm{N_2}$ in the dry gas. What is the fraction of water vapour in the wet gas if nothing condenses?
 
@@ -533,11 +533,11 @@ w_1, w_2 | mass fractions of the component in the inlet streams | | –
 m_1, m_2 | masses of the mixed solutions | | kg
 \dot m_1, \dot m_2 | mass flow rates into the mixer | | kg/s
 \nu_i | stoichiometric coefficient | | – | reactants negative, products positive
-\dot\xi | extent of reaction per unit time | \dot\xi = \frac{\dot n_{i,\mathrm{izst}} - \dot n_{i,\mathrm{vst}}}{\nu_i} | mol/s
-\dot n_{i,\mathrm{vst}}, \dot n_{i,\mathrm{izst}} | molar flow rate of component $i$ at the inlet and outlet | | mol/s
-\dot n_{A,\mathrm{vst}}, \dot n_{A,\mathrm{izst}} | molar flow rate of reactant A at the inlet and outlet | | mol/s
+\dot\xi | extent of reaction per unit time | \dot\xi = \frac{\dot n_{i,\mathrm{out}} - \dot n_{i,\mathrm{in}}}{\nu_i} | mol/s
+\dot n_{i,\mathrm{in}}, \dot n_{i,\mathrm{out}} | molar flow rate of component $i$ at the inlet and outlet | | mol/s
+\dot n_{A,\mathrm{in}}, \dot n_{A,\mathrm{out}} | molar flow rate of reactant A at the inlet and outlet | | mol/s
 \dot n_{\mathrm{in}}, \dot n_{\mathrm{out}} | total molar flow rate at the inlet and outlet | | mol/s
-X | conversion (single-pass) | X = \frac{\dot n_{A,\mathrm{vst}} - \dot n_{A,\mathrm{izst}}}{\dot n_{A,\mathrm{vst}}} | –
+X | conversion (single-pass) | X = \frac{\dot n_{A,\mathrm{in}} - \dot n_{A,\mathrm{out}}}{\dot n_{A,\mathrm{in}}} | –
 X_\mathrm{tot} | overall conversion relative to the fresh feed | X_\mathrm{tot} = \frac{X}{1 - \varphi(1 - X)} | –
 \varphi | fraction of the unreacted reactant that is returned | | –
 \dot n_0 | fresh feed | | mol/s

@@ -16,7 +16,7 @@ stanje: osnutek
 - Lagrange's theorem
   - the cosets $aH$ partition $G$
   - $\lvert H \rvert$ divides $\lvert G \rvert$
-  - mistake: the converse does not hold ($A_4$)
+  - careful: the converse does not hold ($A_4$)
 - Permutations
   - $S_n$ has $n!$ elements
   - the order is the $\operatorname{lcm}$ of the cycle lengths

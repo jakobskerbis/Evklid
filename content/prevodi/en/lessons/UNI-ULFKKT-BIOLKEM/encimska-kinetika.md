@@ -26,7 +26,7 @@ We give more and more substrate to an enzyme with the maximum rate $V_\mathrm{ma
 
 | $[S]$ [mM] | $[S]/(2\,\mathrm{mM})$ | $v_0$ [µmol/min] | fraction of $V_\mathrm{max}$ |
 |---|---|---|---|
-| 0,5 | 0,25 | 24 | 20 % |
+| 0.5 | 0.25 | 24 | 20 % |
 | 2 | 1 | 60 | 50 % |
 | 6 | 3 | 90 | 75 % |
 | 18 | 9 | 108 | 90 % |

@@ -222,7 +222,7 @@ You must be able to state:
 - the conditions of the Williamson synthesis, justified through $\mathrm{S_N2}$ and $\mathrm{E2}$, and the mechanism of the acid cleavage of an ether by $\mathrm{S_N1}$ or $\mathrm{S_N2}$;
 - why the alkylation of ammonia gives a mixture and which method replaces it.
 
-### Exercise 1
+### Task 1
 
 A plant produces methyl *tert*-butyl ether (MTBE, $M = 88.15\,\mathrm{g/mol}$) from 2-methylpropene ($M = 56.11\,\mathrm{g/mol}$) and methanol ($M = 32.04\,\mathrm{g/mol}$) on an acidic ion exchanger. (a) Write the equation and explain why this particular ether is formed and not the isomeric one. (b) How much MTBE is formed from $1.00\,\mathrm{t}$ of 2-methylpropene at $90\,\%$ conversion, and how much methanol is needed stoichiometrically? (c) Why do we not carry out this synthesis by the Williamson method from sodium methoxide and *tert*-butyl chloride? (d) As a fuel additive, MTBE breaks down very slowly in groundwater, yet in the laboratory it is cleaved with concentrated $\mathrm{HBr}$. Write the two products and the mechanism.
 
@@ -239,7 +239,7 @@ At $90\,\%$ conversion $0.514\,\mathrm{t}$ is consumed, and the excess is recycl
 5. (d) The oxygen is protonated, then the oxonium ion breaks up by $\mathrm{S_N1}$ into methanol and the stable tertiary carbocation, which is captured by bromide. Attack of bromide at the methyl carbon ($\mathrm{S_N2}$) is slower. With excess $\mathrm{HBr}$ the products are 2-bromo-2-methylpropane and methanol (which is converted by further $\mathrm{HBr}$ into bromomethane). None of this happens in groundwater: without a strong acid the ether is inert, so MTBE is a persistent pollutant.
 6. Answer: $1.00\,\mathrm{t}$ of the alkene gives $1.414\,\mathrm{t}$ of MTBE, and $0.571\,\mathrm{t}$ of methanol is needed; cleavage gives the tertiary bromide and methanol.
 
-### Exercise 2
+### Task 2
 
 Define exactly the basicity of an amine through the $\text{p}K_\text{a}$ of its conjugate acid, derive the expression for the fraction of the free base, and use it together with resonance arguments to explain why the fractions of the free base of an alkylamine ($\text{p}K_\text{a}(\mathrm{BH^+}) = 9.7$) and aniline ($4.6$) at physiological pH differ so much. How many times larger is the fraction for aniline if the pH is $7.4$? Also explain why an amide does not appear as a base in the same series.
 

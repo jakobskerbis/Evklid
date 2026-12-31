@@ -43,10 +43,10 @@ Maja gradually increases the voltage and writes down the current. She takes each
 
 | $U$ [V] | $I$ [A] | $U/I$ [V/A] |
 |---|---|---|
-| 3 | 0,15 | 20 |
-| 6 | 0,30 | 20 |
-| 9 | 0,45 | 20 |
-| 12 | 0,60 | 20 |
+| 3 | 0.15 | 20 |
+| 6 | 0.30 | 20 |
+| 9 | 0.45 | 20 |
+| 12 | 0.60 | 20 |
 
 When the voltage doubles, the current doubles too. The quotient $U/I$ is the same in every row, $20$. So at $12\,\text{V}$ in the car $0.60\,\text{A}$ flows. The $0.25\,\text{A}$ fuse is too weak: the current of $0.60\,\text{A}$ is more than twice its rated current, so it blew and would blow again. They put in the $1\,\text{A}$ one. While driving, the voltage in the socket is slightly higher, approximately $14\,\text{V}$, while the resistance of the heating wire changes only slightly when it heats up. The current is then about $0.7\,\text{A}$, still below $1\,\text{A}$.
 

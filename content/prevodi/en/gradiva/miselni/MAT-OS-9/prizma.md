@@ -17,8 +17,8 @@ stanje: osnutek
   - two bases and a row of rectangles
   - there are as many rectangles as sides of the base
 - Lateral surface
-  - $\mathrm{pl} = o \cdot v$
+  - $\mathrm{LSA} = o \cdot v$
   - mistake: $O \cdot v$ instead of $o \cdot v$
 - Surface area
-  - $P = 2O + \mathrm{pl}$
+  - $P = 2O + \mathrm{LSA}$
   - unit $\text{cm}^2$, volume $\text{cm}^3$

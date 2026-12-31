@@ -79,9 +79,9 @@ We replace the five sections with infinitely thin ones. We assume these conditio
 
 **Theorem.** Under these conditions
 
-$$\Phi = UA\,\Delta T_\mathrm{ln}, \qquad \Delta T_\mathrm{ln} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)},$$
+$$\Phi = UA\,\Delta T_\mathrm{lm}, \qquad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)},$$
 
-where $\Delta T_1$ and $\Delta T_2$ are the differences between the hot and the cold fluid at one and at the other **end of the heat exchanger**. The quantity $\Delta T_\mathrm{ln}$ is the **logarithmic mean temperature difference**. If $\Delta T_1 = \Delta T_2$, then $\Delta T_\mathrm{ln} = \Delta T_1$.
+where $\Delta T_1$ and $\Delta T_2$ are the differences between the hot and the cold fluid at one and at the other **end of the heat exchanger**. The quantity $\Delta T_\mathrm{lm}$ is the **logarithmic mean temperature difference**. If $\Delta T_1 = \Delta T_2$, then $\Delta T_\mathrm{lm} = \Delta T_1$.
 
 **Derivation.** Let $\varphi$ denote the heat flow transferred from the first end up to a chosen point; over the whole heat exchanger it grows from $0$ to $\Phi$.
 
@@ -99,7 +99,7 @@ $$\frac{\mathrm{d}(\Delta T)}{\Delta T} = \frac{\Delta T_2 - \Delta T_1}{\Phi}\,
 
 Nowhere in the derivation did we use the direction of flow. The reason is step 1: in parallel flow and in counterflow $\Delta T$ is linear in $\varphi$. The direction only determines **which temperatures meet at the same end**.
 
-For the laboratory pipe $\Delta T_\mathrm{ln} = (35 - 25)/\ln(35/25) \approx 29.72\,\mathrm{K}$ and $A = 4180/(1100 \cdot 29.72)\,\mathrm{m^2} \approx 0.128\,\mathrm{m^2}$. The five sections gave practically the same.
+For the laboratory pipe $\Delta T_\mathrm{lm} = (35 - 25)/\ln(35/25) \approx 29.72\,\mathrm{K}$ and $A = 4180/(1100 \cdot 29.72)\,\mathrm{m^2} \approx 0.128\,\mathrm{m^2}$. The five sections gave practically the same.
 
 :::premisli
 What does the formula give when the differences at both ends are equal, as in the regenerator from the introduction ($3.4\,\mathrm{K}$ and $3.4\,\mathrm{K}$)? Why is the answer clear all the same?
@@ -109,7 +109,7 @@ The formula gives $0/0$, so nothing. But the derivation tells us everything: the
 
 ### Parallel flow or counterflow
 
-We connect the same pipe so that both streams of water enter at the same end, and we require the same inlet and outlet temperatures. At the inlet the difference is $60 - 15 = 45\,\mathrm{K}$, at the outlet $40 - 25 = 15\,\mathrm{K}$. So $\Delta T_\mathrm{ln} = (45 - 15)/\ln(45/15) \approx 27.31\,\mathrm{K}$ and the required area is $0.139\,\mathrm{m^2}$, nine per cent more.
+We connect the same pipe so that both streams of water enter at the same end, and we require the same inlet and outlet temperatures. At the inlet the difference is $60 - 15 = 45\,\mathrm{K}$, at the outlet $40 - 25 = 15\,\mathrm{K}$. So $\Delta T_\mathrm{lm} = (45 - 15)/\ln(45/15) \approx 27.31\,\mathrm{K}$ and the required area is $0.139\,\mathrm{m^2}$, nine per cent more.
 
 :::risba graf
 opis: Parallel flow at the same temperatures. Both fluids enter on the left. The hot one cools from 60 °C to 40 °C, the cold one warms from 15 °C to 25 °C. The curves approach each other; the difference is 45 K on the left and 15 K on the right. The dashed horizontal line at 30 °C is the temperature that both would reach in an infinitely long pipe.
@@ -131,14 +131,14 @@ In parallel flow the temperatures approach a common value, so at the outlet the 
 opis: Interactive sketch. The laboratory double pipe with an area of 0.128 m² in counterflow: the hot water cools from 60 °C to 40 °C, the cold water warms from 15 °C to 25 °C. The student changes the area and switches between counterflow and parallel flow. In parallel flow the outlet temperatures approach 30 °C, in counterflow at 0.6 m² the cold water leaves at 34.9 °C and the hot water at 20.2 °C.
 :::
 
-**Theorem.** For the same inlet and outlet temperatures for which both arrangements are possible, $\Delta T_\mathrm{ln}$ is larger in counterflow than in parallel flow if the temperatures of both fluids change. If one of them does not change (condensation, boiling), they are equal. The proof is in the section “For the exam”.
+**Theorem.** For the same inlet and outlet temperatures for which both arrangements are possible, $\Delta T_\mathrm{lm}$ is larger in counterflow than in parallel flow if the temperatures of both fluids change. If one of them does not change (condensation, boiling), they are equal. The proof is in the section “For the exam”.
 
 Even so, parallel flow is not without its uses. In it the wall has the most uniform temperature, and nowhere does the cold fluid come into contact with a very hot wall. This is exploited with substances that burn on or decompose at a hot wall.
 
 :::premisli
 On one side of a heat exchanger steam condenses at $120\,^\circ\mathrm{C}$, on the other side water is heated. A colleague wants to swap the water connections to “get counterflow”. By how much will the heat flow increase? Justify your answer with the differences at both ends before and after the swap.
 ---
-Not at all. The steam has the same temperature along the whole area, so the differences at the ends are the same in both cases, only swapped. $\Delta T_\mathrm{ln}$ does not change when $\Delta T_1$ and $\Delta T_2$ are swapped.
+Not at all. The steam has the same temperature along the whole area, so the differences at the ends are the same in both cases, only swapped. $\Delta T_\mathrm{lm}$ does not change when $\Delta T_1$ and $\Delta T_2$ are swapped.
 :::
 
 ### Fouling and the correction for complicated flows
@@ -147,11 +147,11 @@ During operation limescale, sediment and microbial films build up on the wall. E
 
 $$\frac{1}{U} = \frac{1}{\alpha_\mathrm{t}} + R_{f,\mathrm{t}} + \frac{d}{\lambda_\mathrm{s}} + R_{f,\mathrm{h}} + \frac{1}{\alpha_\mathrm{h}}.$$
 
-In crossflow and in a shell-and-tube heat exchanger with several passes, the flow is neither pure parallel flow nor pure counterflow. In that case we calculate $\Delta T_\mathrm{ln}$ **for counterflow** and multiply it by a correction factor $F \le 1$ from charts: $\Phi = UAF\,\Delta T_\mathrm{ln}$. A well-chosen design has $F$ above $0.8$.
+In crossflow and in a shell-and-tube heat exchanger with several passes, the flow is neither pure parallel flow nor pure counterflow. In that case we calculate $\Delta T_\mathrm{lm}$ **for counterflow** and multiply it by a correction factor $F \le 1$ from charts: $\Phi = UAF\,\Delta T_\mathrm{lm}$. A well-chosen design has $F$ above $0.8$.
 
 ### Procedure
 
-(1) From the balance find $\Phi$ and the missing temperature or flow rate. (2) Sketch both streams and write both temperatures at each end of the heat exchanger. (3) Calculate $\Delta T_1$, $\Delta T_2$ and $\Delta T_\mathrm{ln}$. (4) Find $U$ from the heat transfer coefficients, the wall and the deposits. (5) Calculate $A = \Phi/(U\Delta T_\mathrm{ln})$. (6) Check: $\Delta T_\mathrm{ln}$ must lie between the two end differences and be below their arithmetic mean.
+(1) From the balance find $\Phi$ and the missing temperature or flow rate. (2) Sketch both streams and write both temperatures at each end of the heat exchanger. (3) Calculate $\Delta T_1$, $\Delta T_2$ and $\Delta T_\mathrm{lm}$. (4) Find $U$ from the heat transfer coefficients, the wall and the deposits. (5) Calculate $A = \Phi/(U\Delta T_\mathrm{lm})$. (6) Check: $\Delta T_\mathrm{lm}$ must lie between the two end differences and be below their arithmetic mean.
 
 ## Rešeni primeri
 
@@ -163,14 +163,14 @@ In a hardening shop glowing steel parts are immersed in oil, which heats up in t
 **Iščemo:** the area $A$
 
 :::formula
-$\Phi = \dot{m}_tc_p\,(T_\mathrm{t1} - T_\mathrm{t2})$, $\Delta T_\mathrm{ln} = \dfrac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{ln}}$
+$\Phi = \dot{m}_tc_p\,(T_\mathrm{t1} - T_\mathrm{t2})$, $\Delta T_\mathrm{lm} = \dfrac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{lm}}$
 :::
 
 **Rešitev:**
 
 1. The oil gives off $\Phi = 1.2 \cdot 2000 \cdot 40\,\mathrm{W} = 96\,000\,\mathrm{W}$.
 2. In counterflow the incoming oil meets the outgoing water: $\Delta T_1 = 90 - 40 = 50\,\mathrm{K}$. At the other end $\Delta T_2 = 50 - 20 = 30\,\mathrm{K}$.
-3. $\Delta T_\mathrm{ln} = (50 - 30)/\ln(50/30) \approx 39.2\,\mathrm{K}$, slightly below the arithmetic mean $40\,\mathrm{K}$.
+3. $\Delta T_\mathrm{lm} = (50 - 30)/\ln(50/30) \approx 39.2\,\mathrm{K}$, slightly below the arithmetic mean $40\,\mathrm{K}$.
 4. Answer: $A = 96\,000/(350 \cdot 39.15)\,\mathrm{m^2} \approx 7.0\,\mathrm{m^2}$.
 
 ### Example 2: heating water with steam
@@ -181,14 +181,14 @@ In a boiler house $0.50\,\mathrm{kg/s}$ of water is heated from $20\,^\circ\math
 **Iščemo:** the length of the tube $L$ and the steam consumption
 
 :::formula
-$\Phi = \dot{m}_hc_p\,(T_\mathrm{h2} - T_\mathrm{h1})$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{ln}}$, $L = \dfrac{A}{\pi D}$, $\dot{m}_p = \dfrac{\Phi}{q_i}$
+$\Phi = \dot{m}_hc_p\,(T_\mathrm{h2} - T_\mathrm{h1})$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{lm}}$, $L = \dfrac{A}{\pi D}$, $\dot{m}_p = \dfrac{\Phi}{q_i}$
 :::
 
 **Rešitev:**
 
 1. $\Phi = 0.50 \cdot 4180 \cdot 60\,\mathrm{W} = 125\,400\,\mathrm{W}$.
 2. The steam is at $120\,^\circ\mathrm{C}$ everywhere, so $\Delta T_1 = 120 - 20 = 100\,\mathrm{K}$ and $\Delta T_2 = 120 - 80 = 40\,\mathrm{K}$. The direction of the water flow does not matter.
-3. $\Delta T_\mathrm{ln} = (100 - 40)/\ln(100/40) \approx 65.5\,\mathrm{K}$. The arithmetic mean $70\,\mathrm{K}$ would give a tube that is too short.
+3. $\Delta T_\mathrm{lm} = (100 - 40)/\ln(100/40) \approx 65.5\,\mathrm{K}$. The arithmetic mean $70\,\mathrm{K}$ would give a tube that is too short.
 4. $A = 125\,400/(1500 \cdot 65.48)\,\mathrm{m^2} \approx 1.277\,\mathrm{m^2}$.
 5. $L = 1.277/(\pi \cdot 0.025)\,\mathrm{m} \approx 16.3\,\mathrm{m}$.
 6. Steam: $\dot{m}_p = 125\,400/(2.20 \cdot 10^6)\,\mathrm{kg/s} = 0.0570\,\mathrm{kg/s}$, which is approximately $205\,\mathrm{kg}$ per hour.
@@ -206,20 +206,20 @@ d) To save water, let it leave at $50\,^\circ\mathrm{C}$. Is this possible in pa
 **Iščemo:** $\dot{m}_h$, $U$, $A$, the number of tubes $N$, the areas for b), c) and d)
 
 :::formula
-$\dfrac{1}{U} = \dfrac{1}{\alpha_\mathrm{t}} + 2R_f + \dfrac{d}{\lambda_\mathrm{s}} + \dfrac{1}{\alpha_\mathrm{h}}$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{ln}}$, $N = \dfrac{A}{\pi DL}$
+$\dfrac{1}{U} = \dfrac{1}{\alpha_\mathrm{t}} + 2R_f + \dfrac{d}{\lambda_\mathrm{s}} + \dfrac{1}{\alpha_\mathrm{h}}$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{lm}}$, $N = \dfrac{A}{\pi DL}$
 :::
 
 **Rešitev:**
 
 1. a) $\Phi = 2.0 \cdot 1850 \cdot 50\,\mathrm{W} = 185\,000\,\mathrm{W}$. Flow rate of the water: $\dot{m}_h = 185\,000/(4180 \cdot 20)\,\mathrm{kg/s} \approx 2.21\,\mathrm{kg/s}$.
 2. Resistances per square metre: $1/900 + 2 \cdot 0.00020 + 0.0020/50 + 1/3000 \approx 0.001884\,\mathrm{m^2\,K/W}$, so $U \approx 531\,\mathrm{W/(m^2\,K)}$.
-3. The ends in counterflow: $\Delta T_1 = 95 - 38 = 57\,\mathrm{K}$, $\Delta T_2 = 45 - 18 = 27\,\mathrm{K}$; $\Delta T_\mathrm{ln} = (57 - 27)/\ln(57/27) \approx 40.15\,\mathrm{K}$.
+3. The ends in counterflow: $\Delta T_1 = 95 - 38 = 57\,\mathrm{K}$, $\Delta T_2 = 45 - 18 = 27\,\mathrm{K}$; $\Delta T_\mathrm{lm} = (57 - 27)/\ln(57/27) \approx 40.15\,\mathrm{K}$.
 4. $A = 185\,000/(530.7 \cdot 40.15)\,\mathrm{m^2} \approx 8.68\,\mathrm{m^2}$.
 5. One tube has $\pi \cdot 0.025 \cdot 4.0 \approx 0.3142\,\mathrm{m^2}$, so $N = 8.68/0.3142 \approx 27.6$. We round up to $28$ tubes.
 6. b) Without deposits the remaining resistance is $0.001884 - 0.00040 = 0.001484\,\mathrm{m^2\,K/W}$, the overall coefficient is $674\,\mathrm{W/(m^2\,K)}$ and the area $185\,000 \cdot 0.001484/40.15 \approx 6.84\,\mathrm{m^2}$. Fouling requires $27\,\%$ of additional area.
-7. c) In parallel flow: $\Delta T_1 = 95 - 18 = 77\,\mathrm{K}$, $\Delta T_2 = 45 - 38 = 7\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (77 - 7)/\ln(77/7) \approx 29.2\,\mathrm{K}$. The area is $A = 185\,000/(530.7 \cdot 29.19)\,\mathrm{m^2} \approx 11.9\,\mathrm{m^2}$.
+7. c) In parallel flow: $\Delta T_1 = 95 - 18 = 77\,\mathrm{K}$, $\Delta T_2 = 45 - 38 = 7\,\mathrm{K}$, $\Delta T_\mathrm{lm} = (77 - 7)/\ln(77/7) \approx 29.2\,\mathrm{K}$. The area is $A = 185\,000/(530.7 \cdot 29.19)\,\mathrm{m^2} \approx 11.9\,\mathrm{m^2}$.
 8. d) In parallel flow it is not possible: the water would leave at $50\,^\circ\mathrm{C}$, warmer than the toluene at $45\,^\circ\mathrm{C}$. In counterflow the differences are $95 - 50 = 45\,\mathrm{K}$ and $45 - 18 = 27\,\mathrm{K}$.
-9. $\Delta T_\mathrm{ln} = (45 - 27)/\ln(45/27) \approx 35.2\,\mathrm{K}$, so $A = 185\,000/(530.7 \cdot 35.24)\,\mathrm{m^2} \approx 9.89\,\mathrm{m^2}$. The flow rate of the water falls to $185\,000/(4180 \cdot 32)\,\mathrm{kg/s} \approx 1.38\,\mathrm{kg/s}$.
+9. $\Delta T_\mathrm{lm} = (45 - 27)/\ln(45/27) \approx 35.2\,\mathrm{K}$, so $A = 185\,000/(530.7 \cdot 35.24)\,\mathrm{m^2} \approx 9.89\,\mathrm{m^2}$. The flow rate of the water falls to $185\,000/(4180 \cdot 32)\,\mathrm{kg/s} \approx 1.38\,\mathrm{kg/s}$.
 10. Answer: we need $2.2\,\mathrm{kg/s}$ of water and $28$ tubes; a clean heat exchanger would have $6.8\,\mathrm{m^2}$, parallel flow $11.9\,\mathrm{m^2}$. For $14\,\%$ more area we save $37.5\,\%$ of the water, but only in counterflow. (With a smaller flow rate of water $U$ would decrease somewhat, so the last area is a lower estimate.)
 
 ### Example 4: your turn – a glass condenser in distillation
@@ -230,24 +230,24 @@ In a glass condenser used for distillation, ethanol vapour condenses at $78\,^\c
 **Iščemo:** the overall coefficient $U$
 
 :::formula
-$U = \dfrac{\Phi}{A\,\Delta T_\mathrm{ln}}$
+$U = \dfrac{\Phi}{A\,\Delta T_\mathrm{lm}}$
 :::
 
 **Rešitev:**
 
 1. $\Phi = 0.020 \cdot 4180 \cdot 5\,\mathrm{W} = 418\,\mathrm{W}$.
 2. Differences at the ends: $78 - 15 = 63\,\mathrm{K}$ and $78 - 20 = 58\,\mathrm{K}$.
-3. Your turn: calculate $\Delta T_\mathrm{ln}$ and $U$.
+3. Your turn: calculate $\Delta T_\mathrm{lm}$ and $U$.
 
 :::premisli
-What are $\Delta T_\mathrm{ln}$ and $U$? Would you be allowed to take the arithmetic mean here?
+What are $\Delta T_\mathrm{lm}$ and $U$? Would you be allowed to take the arithmetic mean here?
 ---
-$\Delta T_\mathrm{ln} = (63 - 58)/\ln(63/58) \approx 60.47\,\mathrm{K}$ and $U = 418/(0.020 \cdot 60.47) \approx 346\,\mathrm{W/(m^2\,K)}$. The arithmetic mean is $60.5\,\mathrm{K}$, and the difference is less than a tenth of a per cent. When the end differences are almost equal, the error is negligible; at a ratio of $2$ it is approximately $4\,\%$, at $10$ already $41\,\%$.
+$\Delta T_\mathrm{lm} = (63 - 58)/\ln(63/58) \approx 60.47\,\mathrm{K}$ and $U = 418/(0.020 \cdot 60.47) \approx 346\,\mathrm{W/(m^2\,K)}$. The arithmetic mean is $60.5\,\mathrm{K}$, and the difference is less than a tenth of a per cent. When the end differences are almost equal, the error is negligible; at a ratio of $2$ it is approximately $4\,\%$, at $10$ already $41\,\%$.
 :::
 
 ## Pogoste napake
 
-- **Inlet minus outlet of the same fluid.** Anyone who takes $T_\mathrm{t1} - T_\mathrm{t2}$ for $\Delta T_1$ is mixing up the balance and the heat transfer. The balance contains the change of **one** fluid, $\Delta T_\mathrm{ln}$ contains the difference **between the fluids** at the same place.
+- **Inlet minus outlet of the same fluid.** Anyone who takes $T_\mathrm{t1} - T_\mathrm{t2}$ for $\Delta T_1$ is mixing up the balance and the heat transfer. The balance contains the change of **one** fluid, $\Delta T_\mathrm{lm}$ contains the difference **between the fluids** at the same place.
 - **Counterflow calculated as parallel flow.** People usually subtract the inlet temperature of the cold fluid from the inlet temperature of the hot fluid, because they are written next to each other. In counterflow these are at opposite ends. A sketch with arrows helps.
 - **The arithmetic mean for every case.** It is always too large or equal, so it gives a heat exchanger that is too small. The error is not on the safe side.
 - **“The cold fluid cannot be warmer than the hot one.”** This is true for parallel flow and for mixing. In counterflow it is true only for the fluids at the same place in the pipe, but not for the outlets at opposite ends.
@@ -258,14 +258,14 @@ $\Delta T_\mathrm{ln} = (63 - 58)/\ln(63/58) \approx 60.47\,\mathrm{K}$ and $U =
 - **Balance** without losses and without phase changes, $C = \dot{m}c_p$: $\Phi = C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{t2}) = C_\mathrm{h}(T_\mathrm{h2} - T_\mathrm{h1})$.
 - **The heat transfer equation** with the logarithmic mean temperature difference:
 
-$$\Phi = UA\,\Delta T_\mathrm{ln}$$
+$$\Phi = UA\,\Delta T_\mathrm{lm}$$
 
-$$\Delta T_\mathrm{ln} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$$
+$$\Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$$
 
-- $\Delta T_1$ and $\Delta T_2$ are the differences **between the fluids** at the two ends of the heat exchanger; if they are equal, $\Delta T_\mathrm{ln}$ is simply this value.
+- $\Delta T_1$ and $\Delta T_2$ are the differences **between the fluids** at the two ends of the heat exchanger; if they are equal, $\Delta T_\mathrm{lm}$ is simply this value.
 - Conditions: steady state, no losses, constant $U$ and $c_p$, pure parallel flow or counterflow.
-- $\Delta T_\mathrm{ln}$ is never larger than the arithmetic mean.
-- For the same temperatures **counterflow** has a larger $\Delta T_\mathrm{ln}$ if both temperatures change. In it the cold fluid can leave warmer than the outgoing hot fluid, in parallel flow never.
+- $\Delta T_\mathrm{lm}$ is never larger than the arithmetic mean.
+- For the same temperatures **counterflow** has a larger $\Delta T_\mathrm{lm}$ if both temperatures change. In it the cold fluid can leave warmer than the outgoing hot fluid, in parallel flow never.
 - **Fouling** adds resistances $R_f$ in series and reduces $U$; complicated flows are corrected by the factor $F \le 1$.
 
 ## Za izpit
@@ -275,14 +275,14 @@ You must be able to state:
 - the definitions of a heat exchanger, parallel flow, counterflow and crossflow, and the temperature profiles in the first two;
 - the balance equations and the heat transfer equation, and the difference between them;
 - the derivation of the logarithmic mean temperature difference with all four conditions;
-- the value of $\Delta T_\mathrm{ln}$ for equal end differences, with justification;
+- the value of $\Delta T_\mathrm{lm}$ for equal end differences, with justification;
 - why counterflow is more favourable at the same temperatures and when the two arrangements are equivalent;
 - the meaning of the fouling factor $R_f$ and the correction factor $F$.
 
-### Problem 1: heat recovery from a washing line
+### Task 1: heat recovery from a washing line
 
 From a washing line in a factory, $0.50\,\mathrm{kg/s}$ of waste water flows out at $80\,^\circ\mathrm{C}$. In a counterflow heat exchanger with an area of $2.0\,\mathrm{m^2}$ we use it to heat $0.80\,\mathrm{kg/s}$ of fresh water at $12\,^\circ\mathrm{C}$. The overall coefficient of the clean heat exchanger is $1250\,\mathrm{W/(m^2\,K)}$, and for both streams of water $c_p = 4180\,\mathrm{J/(kg\,K)}$.
-a) Find the heat flow transferred and both outlet temperatures. Check the result with $\Delta T_\mathrm{ln}$.
+a) Find the heat flow transferred and both outlet temperatures. Check the result with $\Delta T_\mathrm{lm}$.
 b) Because of fouling $U$ falls to $900\,\mathrm{W/(m^2\,K)}$. What are the heat flow and the fouling factor?
 c) The line operates $4000$ hours a year, and heat costs $0.08\,€$ per kilowatt-hour. How much does the fouling cost per year?
 
@@ -290,19 +290,19 @@ c) The line operates $4000$ hours a year, and heat costs $0.08\,€$ per kilowat
 
 1. a) Heat capacity rates: $C_\mathrm{t} = 0.50 \cdot 4180 = 2090\,\mathrm{W/K}$, $C_\mathrm{h} = 0.80 \cdot 4180 = 3344\,\mathrm{W/K}$. We do not know the outlet temperatures, so we express them with $\Phi$.
 2. At the inlet of the hot water $\Delta T_1 = T_\mathrm{t1} - T_\mathrm{h2} = 68 - \Phi/C_\mathrm{h}$, at its outlet $\Delta T_2 = T_\mathrm{t2} - T_\mathrm{h1} = 68 - \Phi/C_\mathrm{t}$ (in kelvins).
-3. We subtract: $\Delta T_1 - \Delta T_2 = \Phi\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$. We substitute into $\Phi = UA\Delta T_\mathrm{ln}$; the heat flow $\Phi$ cancels and $\ln(\Delta T_1/\Delta T_2) = UA\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$ remains.
+3. We subtract: $\Delta T_1 - \Delta T_2 = \Phi\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$. We substitute into $\Phi = UA\Delta T_\mathrm{lm}$; the heat flow $\Phi$ cancels and $\ln(\Delta T_1/\Delta T_2) = UA\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$ remains.
 4. $UA = 1250 \cdot 2.0 = 2500\,\mathrm{W/K}$. The right-hand side is $2500 \cdot (1/2090 - 1/3344) \approx 0.4486$, so $\Delta T_2/\Delta T_1 = \mathrm{e}^{-0.4486} \approx 0.6385$; we denote the ratio by $E$.
 5. From $68 - \Phi/C_\mathrm{t} = E\,(68 - \Phi/C_\mathrm{h})$ it follows that $\Phi = \dfrac{68\,(1 - E)}{1/C_\mathrm{t} - E/C_\mathrm{h}}$. Numerically $\Phi \approx 85.5\,\mathrm{kW}$.
 6. Outlets: $T_\mathrm{t2} = 80 - 85\,490/2090 \approx 39.1\,^\circ\mathrm{C}$ and $T_\mathrm{h2} = 12 + 85\,490/3344 \approx 37.6\,^\circ\mathrm{C}$.
-7. Check: the differences are $42.4\,\mathrm{K}$ and $27.1\,\mathrm{K}$, $\Delta T_\mathrm{ln} \approx 34.2\,\mathrm{K}$, and the product $2500 \cdot 34.2 = 85\,500\,\mathrm{W}$ agrees.
+7. Check: the differences are $42.4\,\mathrm{K}$ and $27.1\,\mathrm{K}$, $\Delta T_\mathrm{lm} \approx 34.2\,\mathrm{K}$, and the product $2500 \cdot 34.2 = 85\,500\,\mathrm{W}$ agrees.
 8. b) $UA = 900 \cdot 2.0 = 1800\,\mathrm{W/K}$, $E = \mathrm{e}^{-0.3230} \approx 0.7240$ and by the same formula $\Phi \approx 71.6\,\mathrm{kW}$.
 9. Fouling factor (both sides together): $R_f = 1/900 - 1/1250 \approx 3.1 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
 10. c) The lost heat flow is $85.5 - 71.6 = 13.9\,\mathrm{kW}$, which is approximately $13.9 \cdot 4000 = 55\,600\,\mathrm{kWh}$ per year and costs about $4400\,€$.
-11. Answer: the clean heat exchanger recovers $85.5\,\mathrm{kW}$, and the water leaves at $37.6\,^\circ\mathrm{C}$. Because of fouling the overall coefficient has fallen by $28\,\%$ but the heat flow by only $16\,\%$, because $\Delta T_\mathrm{ln}$ has increased at the same time. Cleaning pays off if it costs less than $4400\,€$ a year.
+11. Answer: the clean heat exchanger recovers $85.5\,\mathrm{kW}$, and the water leaves at $37.6\,^\circ\mathrm{C}$. Because of fouling the overall coefficient has fallen by $28\,\%$ but the heat flow by only $16\,\%$, because $\Delta T_\mathrm{lm}$ has increased at the same time. Cleaning pays off if it costs less than $4400\,€$ a year.
 
-### Problem 2: derivation
+### Task 2: derivation
 
-State the conditions precisely and derive $\Phi = UA\,\Delta T_\mathrm{ln}$ for parallel flow, starting from the balances for both fluids on an area $\mathrm{d}A$. Show that for parallel flow in an infinitely large heat exchanger the outlet temperature of both fluids is equal to the temperature of the mixture.
+State the conditions precisely and derive $\Phi = UA\,\Delta T_\mathrm{lm}$ for parallel flow, starting from the balances for both fluids on an area $\mathrm{d}A$. Show that for parallel flow in an infinitely large heat exchanger the outlet temperature of both fluids is equal to the temperature of the mixture.
 
 **Rešitev:**
 
@@ -314,24 +314,24 @@ State the conditions precisely and derive $\Phi = UA\,\Delta T_\mathrm{ln}$ for 
 6. Infinite heat exchanger: $\Delta T_2 = \Delta T_1\,\mathrm{e}^{-KUA} \to 0$, so $T_\mathrm{t2} = T_\mathrm{h2} = T_\mathrm{m}$.
 7. The balance $C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{m}) = C_\mathrm{h}(T_\mathrm{m} - T_\mathrm{h1})$ gives $T_\mathrm{m} = \dfrac{C_\mathrm{t}T_\mathrm{t1} + C_\mathrm{h}T_\mathrm{h1}}{C_\mathrm{t} + C_\mathrm{h}}$, which is exactly the temperature of the mixture. So parallel flow cannot transfer more than mixing.
 
-### Problem 3: a safety inspection of a cooler
+### Task 3: a safety inspection of a cooler
 
 A reaction gives off heat, so the mixture circulates through an external cooler. In parallel flow it cools from $80\,^\circ\mathrm{C}$ to $45\,^\circ\mathrm{C}$, and the water warms from $10\,^\circ\mathrm{C}$ to $35\,^\circ\mathrm{C}$. The designer determined the area with the arithmetic mean of the differences.
-a) Prove that $\Delta T_\mathrm{ln}$ is always smaller than the arithmetic mean if the end differences are different and positive.
+a) Prove that $\Delta T_\mathrm{lm}$ is always smaller than the arithmetic mean if the end differences are different and positive.
 b) What fraction of the required area does the cooler have? Is the estimate on the safe side?
-c) Prove that for the same four temperatures $\Delta T_\mathrm{ln}$ would be larger in counterflow, and calculate it.
+c) Prove that for the same four temperatures $\Delta T_\mathrm{lm}$ would be larger in counterflow, and calculate it.
 
 **Rešitev:**
 
 1. a) Let $a > b > 0$ and $r = a/b > 1$. We are proving $\dfrac{a - b}{\ln(a/b)} < \dfrac{a + b}{2}$, which is equivalent to $\ln r > \dfrac{2(r - 1)}{r + 1}$.
 2. Take $f(r) = \ln r - \dfrac{2(r - 1)}{r + 1}$. Then $f(1) = 0$ and $f'(r) = \dfrac{1}{r} - \dfrac{4}{(r + 1)^2} = \dfrac{(r - 1)^2}{r(r + 1)^2}$.
 3. The derivative is positive for $r > 1$, so $f$ is increasing and $f(r) > 0$. ∎
-4. b) In parallel flow the differences are $80 - 10 = 70\,\mathrm{K}$ and $45 - 35 = 10\,\mathrm{K}$. The arithmetic mean is $40\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (70 - 10)/\ln(70/10) \approx 30.8\,\mathrm{K}$.
+4. b) In parallel flow the differences are $80 - 10 = 70\,\mathrm{K}$ and $45 - 35 = 10\,\mathrm{K}$. The arithmetic mean is $40\,\mathrm{K}$, $\Delta T_\mathrm{lm} = (70 - 10)/\ln(70/10) \approx 30.8\,\mathrm{K}$.
 5. The area is inversely proportional to the mean difference, so the cooler has only $30.8/40 \approx 77\,\%$ of the required area. The estimate is not on the safe side: the cooler could not remove the heat and the temperature of the mixture would rise.
 6. c) In parallel flow the differences are $a = T_\mathrm{t1} - T_\mathrm{h1}$ and $b = T_\mathrm{t2} - T_\mathrm{h2}$, in counterflow $a' = T_\mathrm{t1} - T_\mathrm{h2}$ and $b' = T_\mathrm{t2} - T_\mathrm{h1}$. The sums are equal: $a + b = a' + b'$.
 7. We denote the changes by $x = T_\mathrm{t1} - T_\mathrm{t2} > 0$ and $y = T_\mathrm{h2} - T_\mathrm{h1} > 0$. Then $a - b = x + y$ and $a' - b' = x - y$, so $|a' - b'| < a - b$. In counterflow the differences are less far apart.
-8. For a constant sum $S$ we write $a = S(1 + s)/2$, $b = S(1 - s)/2$, where $0 < s < 1$ (at $s = 0$ we have $\Delta T_\mathrm{ln} = S/2$, the largest possible). Then $\Delta T_\mathrm{ln} = \dfrac{Ss}{\ln\frac{1 + s}{1 - s}}$. Since $\dfrac{1}{s}\ln\dfrac{1 + s}{1 - s} = 2\left(1 + \dfrac{s^2}{3} + \dfrac{s^4}{5} + \dots\right)$ is an increasing function of $s$, $\Delta T_\mathrm{ln}$ decreases with the spread $s$. Counterflow has a smaller $s$ and therefore a larger $\Delta T_\mathrm{ln}$. ∎
-9. Numerically: $a' = 80 - 35 = 45\,\mathrm{K}$, $b' = 45 - 10 = 35\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (45 - 35)/\ln(45/35) \approx 39.8\,\mathrm{K}$.
+8. For a constant sum $S$ we write $a = S(1 + s)/2$, $b = S(1 - s)/2$, where $0 < s < 1$ (at $s = 0$ we have $\Delta T_\mathrm{lm} = S/2$, the largest possible). Then $\Delta T_\mathrm{lm} = \dfrac{Ss}{\ln\frac{1 + s}{1 - s}}$. Since $\dfrac{1}{s}\ln\dfrac{1 + s}{1 - s} = 2\left(1 + \dfrac{s^2}{3} + \dfrac{s^4}{5} + \dots\right)$ is an increasing function of $s$, $\Delta T_\mathrm{lm}$ decreases with the spread $s$. Counterflow has a smaller $s$ and therefore a larger $\Delta T_\mathrm{lm}$. ∎
+9. Numerically: $a' = 80 - 35 = 45\,\mathrm{K}$, $b' = 45 - 10 = 35\,\mathrm{K}$, $\Delta T_\mathrm{lm} = (45 - 35)/\ln(45/35) \approx 39.8\,\mathrm{K}$.
 10. Answer: the cooler is almost a quarter too small. The cheapest correction is to swap the water connections to counterflow; with the same $U$ the same area would then be only half a per cent short.
 
 ## Drugače: Z analogijo
@@ -356,7 +356,7 @@ $$\varepsilon = \frac{1 - \mathrm{e}^{-\mathrm{NTU}(1 - C_r)}}{1 - C_r\,\mathrm{
 
 For $C_r = 1$ the expression simplifies to $\varepsilon = \mathrm{NTU}/(1 + \mathrm{NTU})$. A regenerator with $95\,\%$ recovery has $\varepsilon = 0.95$, so it needs $\mathrm{NTU} = 0.95/0.05 = 19$. For $90\,\%$, $9$ would be enough: the last five per cent more than double the area.
 
-**Phase change inside the heat exchanger.** In an evaporator the liquid first heats up to its boiling point, then boils, and finally the vapour is superheated. The temperature profile has three different parts, so a single $\Delta T_\mathrm{ln}$ for the whole heat exchanger does not hold. We calculate each part separately. In this way we also discover the **smallest temperature difference** (the *pinch*), which likes to hide in the middle of the device.
+**Phase change inside the heat exchanger.** In an evaporator the liquid first heats up to its boiling point, then boils, and finally the vapour is superheated. The temperature profile has three different parts, so a single $\Delta T_\mathrm{lm}$ for the whole heat exchanger does not hold. We calculate each part separately. In this way we also discover the **smallest temperature difference** (the *pinch*), which likes to hide in the middle of the device.
 
 ## Drugače: Uporaba v stroki
 
@@ -370,32 +370,32 @@ For $C_r = 1$ the expression simplifies to $\varepsilon = \mathrm{NTU}/(1 + \mat
 
 ## Preveri se
 
-? A report on the inspection of a plate heat exchanger says: “$\Delta T_\mathrm{ln}$ has fallen from $12\,\mathrm{K}$ to $8\,\mathrm{K}$.” What does this quantity mean?
+? A report on the inspection of a plate heat exchanger says: “$\Delta T_\mathrm{lm}$ has fallen from $12\,\mathrm{K}$ to $8\,\mathrm{K}$.” What does this quantity mean?
 - That the hot fluid cooled by that many degrees less.
-~ The cooling of one fluid appears in the balance. $\Delta T_\mathrm{ln}$ compares the two fluids with each other.
+~ The cooling of one fluid appears in the balance. $\Delta T_\mathrm{lm}$ compares the two fluids with each other.
 - The difference between the inlet temperature of the hot fluid and the inlet temperature of the cold fluid.
 ~ That is the largest available difference. In counterflow the inlet temperatures do not even meet at the same end.
 + The mean difference between the hot and the cold fluid along the heat exchanger, which together with $U$ and $A$ gives the heat flow transferred.
 - The arithmetic mean of all four measured temperatures.
 ~ The mean of four temperatures is a temperature, not a difference, and does not tell you how much heat is transferred.
-> By definition $\Delta T_\mathrm{ln} = \Phi/(UA)$, and it is calculated from the differences between the fluids at the two ends.
+> By definition $\Delta T_\mathrm{lm} = \Phi/(UA)$, and it is calculated from the differences between the fluids at the two ends.
 
-? Four heat exchangers have the differences between the fluids at their ends as given. Put them in order from the smallest to the largest $\Delta T_\mathrm{ln}$.
+? Four heat exchangers have the differences between the fluids at their ends as given. Put them in order from the smallest to the largest $\Delta T_\mathrm{lm}$.
 1. $40\,\mathrm{K}$ and $10\,\mathrm{K}$
 2. $70\,\mathrm{K}$ and $10\,\mathrm{K}$
 3. $60\,\mathrm{K}$ and $20\,\mathrm{K}$
 4. $40\,\mathrm{K}$ and $40\,\mathrm{K}$
-> The values are $21.6$; $30.8$; $36.4$ and $40\,\mathrm{K}$. The last three have the same arithmetic mean $40\,\mathrm{K}$, but the further apart the differences are, the smaller $\Delta T_\mathrm{ln}$ is.
+> The values are $21.6$; $30.8$; $36.4$ and $40\,\mathrm{K}$. The last three have the same arithmetic mean $40\,\mathrm{K}$, but the further apart the differences are, the smaller $\Delta T_\mathrm{lm}$ is.
 
 ? In a counterflow cooler we always cool oil from $90\,^\circ\mathrm{C}$ to $50\,^\circ\mathrm{C}$; water enters at $20\,^\circ\mathrm{C}$ and leaves at $40\,^\circ\mathrm{C}$. What happens if we double the flow rate of the water and still cool the oil in the same way?
 - The water still leaves at $40\,^\circ\mathrm{C}$, so the required area does not change.
 ~ The heat flow is the same, but there is twice as much water. By the balance it warms by only half as much, so by $10\,\mathrm{K}$.
-+ The water leaves at $30\,^\circ\mathrm{C}$, $\Delta T_\mathrm{ln}$ increases, the required area decreases.
-- The water leaves at $30\,^\circ\mathrm{C}$, so $\Delta T_\mathrm{ln}$ falls and a larger area is needed.
++ The water leaves at $30\,^\circ\mathrm{C}$, $\Delta T_\mathrm{lm}$ increases, the required area decreases.
+- The water leaves at $30\,^\circ\mathrm{C}$, so $\Delta T_\mathrm{lm}$ falls and a larger area is needed.
 ~ Colder water means a larger difference from the oil at the hot end, not a smaller one: $90 - 30 = 60\,\mathrm{K}$ instead of $50\,\mathrm{K}$.
 - The required area is exactly halved, because there is twice as much water.
-~ The area is not inversely proportional to the flow rate. The flow rate has its effect through $\Delta T_\mathrm{ln}$ and $U$, and both change considerably less.
-> The differences at the ends are now $60$ and $30\,\mathrm{K}$, $\Delta T_\mathrm{ln} \approx 43.3\,\mathrm{K}$ instead of $39.2\,\mathrm{K}$. In addition, $U$ increases because the water flows faster.
+~ The area is not inversely proportional to the flow rate. The flow rate has its effect through $\Delta T_\mathrm{lm}$ and $U$, and both change considerably less.
+> The differences at the ends are now $60$ and $30\,\mathrm{K}$, $\Delta T_\mathrm{lm} \approx 43.3\,\mathrm{K}$ instead of $39.2\,\mathrm{K}$. In addition, $U$ increases because the water flows faster.
 
 ? Read the end temperatures from the graph and calculate the logarithmic mean temperature difference in kelvins to one decimal place.
 :::risba graf
@@ -411,23 +411,23 @@ puščica: 0,4; 25 -> 0,6; 29 | cold | pod | modra
 ~ 35.0 | You took the arithmetic mean of the differences 60 K and 10 K. It gives too small an area.
 ~ 34.8 | You calculated it as counterflow (differences 40 K and 30 K). The arrows point in the same direction.
 ~ 24.7 | You took the changes of each fluid separately (30 K and 20 K). You need the differences between the fluids at each end.
-> On the left $80 - 20 = 60\,\mathrm{K}$, on the right $50 - 40 = 10\,\mathrm{K}$. $\Delta T_\mathrm{ln} = 50/\ln 6 \approx 27.9\,\mathrm{K}$.
+> On the left $80 - 20 = 60\,\mathrm{K}$, on the right $50 - 40 = 10\,\mathrm{K}$. $\Delta T_\mathrm{lm} = 50/\ln 6 \approx 27.9\,\mathrm{K}$.
 
 ? Water for cleaning a food production line is heated from $20\,^\circ\mathrm{C}$ to $60\,^\circ\mathrm{C}$; the flow rate is $0.35\,\mathrm{kg/s}$, $c_p = 4180\,\mathrm{J/(kg\,K)}$. It is heated by steam that condenses at $100\,^\circ\mathrm{C}$, and the overall coefficient is $2000\,\mathrm{W/(m^2\,K)}$. What is the required area in $\mathrm{m^2}$ to two decimal places?
 = 0.51 m² | 0.01
 ~ 0.49 | You used the arithmetic mean 60 K instead of the logarithmic one.
 ~ 0.73 | You took the warming of the water (40 K) as the temperature difference. The heat transfer equation contains the difference between the steam and the water.
 ~ 0.37 | You took only the difference at the water inlet (80 K), but it falls along the pipe.
-> $\Phi = 0.35 \cdot 4180 \cdot 40\,\mathrm{W} = 58\,520\,\mathrm{W}$, $\Delta T_\mathrm{ln} = (80 - 40)/\ln 2 \approx 57.7\,\mathrm{K}$, $A = 58\,520/(2000 \cdot 57.7) \approx 0.51\,\mathrm{m^2}$.
+> $\Phi = 0.35 \cdot 4180 \cdot 40\,\mathrm{W} = 58\,520\,\mathrm{W}$, $\Delta T_\mathrm{lm} = (80 - 40)/\ln 2 \approx 57.7\,\mathrm{K}$, $A = 58\,520/(2000 \cdot 57.7) \approx 0.51\,\mathrm{m^2}$.
 
 :::simboli
-\Phi | heat flow in the heat exchanger | \Phi = UA\,\Delta T_\mathrm{ln} | W
+\Phi | heat flow in the heat exchanger | \Phi = UA\,\Delta T_\mathrm{lm} | W
 \varphi | heat flow transferred from the first end to the chosen point | | W | from 0 to $\Phi$
 U | overall heat transfer coefficient | | W/(m^2\,K)
-A | heat transfer area | A = \frac{\Phi}{U\Delta T_\mathrm{ln}} | m^2
+A | heat transfer area | A = \frac{\Phi}{U\Delta T_\mathrm{lm}} | m^2
 \Delta T | difference between the hot and the cold fluid | \Delta T = T_\mathrm{t} - T_\mathrm{h} | K | at the same place in the heat exchanger
 \Delta T_1, \Delta T_2 | differences between the fluids at the ends of the heat exchanger | | K
-\Delta T_\mathrm{ln} | logarithmic mean temperature difference | \Delta T_\mathrm{ln} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)} | K
+\Delta T_\mathrm{lm} | logarithmic mean temperature difference | \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)} | K
 T | temperature | | K
 T_\mathrm{t}, T_\mathrm{h} | temperatures of the hot and the cold fluid | | K | also in °C
 T_\mathrm{t1}, T_\mathrm{t2} | inlet and outlet temperature of the hot fluid | | K | also in °C

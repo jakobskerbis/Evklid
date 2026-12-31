@@ -8,9 +8,9 @@ stanje: osnutek
   - from the conservation of charge: $\nabla\cdot\vec j = -\frac{\partial\varrho}{\partial t}$
   - $\vec j_D = \varepsilon_0\frac{\partial\vec E}{\partial t}$, unit $\mathrm{A/m^2}$
 - Four equations
-  - sources: $\nabla\cdot\vec D = \varrho_{\mathrm{pr}}$, $\nabla\cdot\vec B = 0$
+  - sources: $\nabla\cdot\vec D = \varrho_{\mathrm{free}}$, $\nabla\cdot\vec B = 0$
   - $\nabla\times\vec E = -\frac{\partial\vec B}{\partial t}$
-  - $\nabla\times\vec H = \vec j_{\mathrm{pr}} + \frac{\partial\vec D}{\partial t}$
+  - $\nabla\times\vec H = \vec j_{\mathrm{free}} + \frac{\partial\vec D}{\partial t}$
 - Boundary conditions
   - continuous: tangential $\vec E$, normal $\vec B$
   - $\vec D$ jumps by the surface charge, $\vec H$ by the surface current

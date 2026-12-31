@@ -209,7 +209,7 @@ You must be able to state:
 - the differential equation of the RC circuit, its solution for charging and discharging, and the meaning of the time constant;
 - the energy balance of charging a capacitor.
 
-### Problem 1
+### Task 1
 
 A source with an e.m.f. of $12\,\mathrm{V}$ and negligible internal resistance is connected through a resistor $R_1 = 10\,\mathrm{k}\Omega$ to a parallel combination of a resistor $R_2 = 20\,\mathrm{k}\Omega$ and an empty capacitor of capacitance $100\,\mu\mathrm{F}$. At $t = 0$ we close the switch. Write the differential equation for the voltage $U_C$ across the capacitor and solve it. What are the final voltage and the time constant, what current flows through $R_1$ immediately after switching on and after a long time, and after what time does $U_C$ reach $90\,\%$ of its final value?
 
@@ -222,7 +222,7 @@ A source with an e.m.f. of $12\,\mathrm{V}$ and negligible internal resistance i
 5. $90\,\%$: $e^{-t/\tau} = 0.10$, so $t = \tau\ln 10 = 0.667\,\mathrm{s} \cdot 2.303 \approx 1.54\,\mathrm{s}$.
 6. Answer: $U_C(t) = 8.0\,\mathrm{V}\,(1 - e^{-t/0.667\,\mathrm{s}})$; the final voltage is $8.0\,\mathrm{V}$, $\tau \approx 0.67\,\mathrm{s}$; the current through $R_1$ falls from $1.2\,\mathrm{mA}$ to $0.40\,\mathrm{mA}$; $90\,\%$ of the final voltage is reached after approximately $1.5\,\mathrm{s}$.
 
-### Problem 2
+### Task 2
 
 Derive the differential equation for charging an empty capacitor of capacitance $C$ through a resistor $R$ from a source of e.m.f. $U_g$ and solve it. Prove that during charging exactly as much energy is converted to heat in the resistor as remains in the capacitor at the end, regardless of $R$.
 

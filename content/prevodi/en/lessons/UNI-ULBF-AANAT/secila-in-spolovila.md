@@ -176,7 +176,7 @@ $G = C_\mathrm{in} = \dfrac{U_\mathrm{in} Q_\mathrm{u}}{P_\mathrm{in}}$, $F = G 
 
 The following are measured in a patient: blood flow through the kidneys $1.1\,\mathrm{L/min}$, haematocrit $0.45$, creatinine in plasma $0.010\,\mathrm{mg/mL}$ and in urine $1.25\,\mathrm{mg/mL}$, daily urine $1.44\,\mathrm{L}$, glucose in plasma $4.0\,\mathrm{mg/mL}$. The maximum rate of glucose return is $375\,\mathrm{mg/min}$. Assume that the clearance of creatinine equals $G$. Calculate (a) $G$, (b) the filtration fraction, (c) how much glucose is excreted per minute and what its concentration in urine is, (d) the threshold of plasma glucose above which glucose appears in the urine.
 
-**Podatki:** $Q_\mathrm{k} = 1100\,\mathrm{mL/min}$, $H = 0.45$, $P_\mathrm{kr} = 0.010\,\mathrm{mg/mL}$, $U_\mathrm{kr} = 1.25\,\mathrm{mg/mL}$, $V_\mathrm{u} = 1.44\,\mathrm{L}$ per day, $P_\mathrm{g} = 4.0\,\mathrm{mg/mL}$, $T_\mathrm{m} = 375\,\mathrm{mg/min}$
+**Podatki:** $Q_\mathrm{k} = 1100\,\mathrm{mL/min}$, $H = 0.45$, $P_\mathrm{cr} = 0.010\,\mathrm{mg/mL}$, $U_\mathrm{cr} = 1.25\,\mathrm{mg/mL}$, $V_\mathrm{u} = 1.44\,\mathrm{L}$ per day, $P_\mathrm{g} = 4.0\,\mathrm{mg/mL}$, $T_\mathrm{m} = 375\,\mathrm{mg/min}$
 **Iščemo:** $G$, $f$, the glucose excreted, $U_\mathrm{g}$, the threshold
 
 :::formula
@@ -196,7 +196,7 @@ $C = \dfrac{U Q_\mathrm{u}}{P}$, $Q_\mathrm{p} = Q_\mathrm{k}(1 - H)$, $f = \dfr
 
 ### Example 4: your turn – the path of an infection
 
-A patient has an inflammation of the urethra. The female urethra is about $4\,\mathrm{cm}$ long, the male one about $20\,\mathrm{cm}$. If the infection is not treated, the bacteria travel towards the kidney. List the structures they pass through on the way to the nephron, and explain why the risk is greater in women.
+A female patient has an inflammation of the urethra. The female urethra is about $4\,\mathrm{cm}$ long, the male one about $20\,\mathrm{cm}$. If the infection is not treated, the bacteria travel towards the kidney. List the structures they pass through on the way to the nephron, and explain why the risk is greater in women.
 
 **Podatki:** length of the urethra in a woman $4\,\mathrm{cm}$, in a man $20\,\mathrm{cm}$; the infection spreads up the urinary tract
 **Iščemo:** the sequence of structures and an explanation
@@ -353,8 +353,8 @@ U_\mathrm{in} | inulin in urine | | mg/mL
 P_\mathrm{in} | inulin in plasma | | mg/mL
 U_\mathrm{g} | glucose in urine | | mg/mL
 P_\mathrm{g} | glucose in plasma | | mg/mL
-U_\mathrm{kr} | creatinine in urine | | mg/mL
-P_\mathrm{kr} | creatinine in plasma | | mg/mL
+U_\mathrm{cr} | creatinine in urine | | mg/mL
+P_\mathrm{cr} | creatinine in plasma | | mg/mL
 F | filtered amount of the substance | F = G \cdot P_\mathrm{g} | mg/min
 T_\mathrm{m} | maximum rate of return | | mg/min | for glucose about 375
 f | filtration fraction | f = \frac{G}{Q_\mathrm{p}} | –

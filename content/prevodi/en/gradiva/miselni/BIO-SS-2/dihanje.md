@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Dead space
   - air in the airways, about $0.15\,\mathrm{L}$
-  - $V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{mp})$
+  - $V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{dead})$
   - deep breathing is more efficient than shallow breathing
 - Ventilation
   - the diaphragm contracts, the pressure in the lungs drops

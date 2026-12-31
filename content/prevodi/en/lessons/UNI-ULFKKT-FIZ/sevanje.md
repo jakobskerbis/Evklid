@@ -327,7 +327,7 @@ You must be able to state:
 - Why the classical prediction fails at short wavelengths and what Planck's assumption changes.
 - The derivation of the Stefan-Boltzmann law and Wien's law from Planck's law.
 
-### Problem 1
+### Task 1
 
 Before freeze-drying (lyophilisation, in which ice sublimes in a vacuum) we have to cool a small ball of frozen yeast suspension. The radius of the ball is $5.0\,\mathrm{mm}$, its density $920\,\mathrm{kg/m^3}$ and its specific heat capacity $1900\,\mathrm{J/(kg\,K)}$. In a thin, close-fitting wrapping of emissivity $0.95$, which prevents sublimation during cooling, it is suspended in a vacuum between walls cooled with liquid nitrogen ($77\,\mathrm{K}$). (a) How fast does it begin to cool at $260\,\mathrm{K}$? (b) How long does it take to cool from $260\,\mathrm{K}$ to $200\,\mathrm{K}$ if you neglect the radiation of the walls, the mass of the wrapping and temperature differences within the ball? (c) Justify neglecting the radiation of the walls.
 
@@ -361,7 +361,7 @@ $$\begin{aligned}t &= \dfrac{8740 \cdot 6.81 \cdot 10^{-8}}{9 \cdot 0.95 \cdot 5
 8. (c) The ratio of the received flux to the emitted flux is $(77/T)^4$: at the beginning $0.8\,\%$, at the end $(77/200)^4 \approx 0.022$, that is, $2.2\,\%$. The time would lengthen by only one or two per cent.
 9. Answer: the ball begins to cool at $0.085\,\mathrm{K/s}$ and needs approximately $20\,\mathrm{min}$ to reach $200\,\mathrm{K}$; the radiation of the walls is negligible.
 
-### Problem 2
+### Task 2
 
 Write down Planck's law for $j_\lambda$ and derive the Stefan-Boltzmann law and Wien's law from it. Take $\int_0^\infty \dfrac{x^3}{e^x-1}\,\mathrm{d}x = \dfrac{\pi^4}{15}$ as given. Show also that at long wavelengths we obtain the classical prediction $j_\lambda = 2\pi ckT/\lambda^4$.
 
@@ -384,7 +384,7 @@ $$\begin{aligned}\lambda_\mathrm{m}T &= \dfrac{hc}{x_\mathrm{m}k} \\ &= \dfrac{6
 7. Long wavelengths mean $x \ll 1$ and $e^x - 1 \approx x$. Then $j_\lambda \approx \dfrac{2\pi hc^2}{\lambda^5}\cdot\dfrac{\lambda kT}{hc} = \dfrac{2\pi ckT}{\lambda^4}$. The Planck constant cancels, which is why classical physics is successful here.
 8. Answer: $j = \sigma T^4$ and $\lambda_\mathrm{m}T = 2.90 \cdot 10^{-3}\,\mathrm{m\,K}$ are consequences of Planck's law, and the classical prediction is its limit for $hc/\lambda \ll kT$.
 
-### Problem 3
+### Task 3
 
 In a vacuum furnace for the heat treatment of tool steels the hot wall is at $1200\,\mathrm{K}$ and the outer wall at $400\,\mathrm{K}$. Between the two large parallel plates we place $N$ thin radiation shields, without contact. Treat all surfaces as black. Prove that the shields reduce the net flux to $\dfrac{1}{N+1}$ of the original. Calculate the flux without shields, the flux with three shields and the temperature of the shield next to the hot wall.
 
@@ -540,7 +540,7 @@ T | absolute temperature of the surface | | K
 T_o | temperature of the surroundings | | K
 \bar T | average of the temperatures of the body and the surroundings | \bar T = \frac{T + T_o}{2} | K
 T_\odot | temperature of the Sun's surface | | K
-T_1, T_2 | initial and final temperature | | K | in Problem 3, $T_1$ is the temperature of the shield
+T_1, T_2 | initial and final temperature | | K | in Task 3, $T_1$ is the temperature of the shield
 \sigma | Stefan-Boltzmann constant | \sigma = \frac{2\pi^5k^4}{15h^3c^2} | W/(m^2\,K^4) | $5.67 \cdot 10^{-8}$
 \varepsilon | emissivity | \varepsilon = \frac{j}{\sigma T^4} | – | between 0 and 1
 \varepsilon_\lambda | emissivity at wavelength $\lambda$ | | –
@@ -551,12 +551,12 @@ a_\lambda | absorptivity at wavelength $\lambda$ | | –
 \lambda_\mathrm{m} | wavelength of the peak of the spectrum | \lambda_\mathrm{m} = \frac{k_\mathrm{W}}{T} | m
 k_\mathrm{W} | Wien's constant | k_\mathrm{W} = \lambda_\mathrm{m}T | m\,K | $2.898 \cdot 10^{-3}$
 h | Planck constant | | J\,s | $6.626 \cdot 10^{-34}$
-c | speed of light in a vacuum | | m/s | in Problem 1, specific heat capacity
+c | speed of light in a vacuum | | m/s | in Task 1, specific heat capacity
 k | Boltzmann constant | | J/K | $1.38 \cdot 10^{-23}$
 x | ratio of the photon energy to $kT$ | x = \frac{hc}{\lambda kT} | –
 e | base of the natural logarithm | | –
 R | radius of the Sun | | m
-r | Sun–Earth distance | | m | in Problem 1, radius of the ball
+r | Sun–Earth distance | | m | in Task 1, radius of the ball
 j_0 | solar flux density above the atmosphere | | W/m^2
 j_\mathrm{s} | solar flux density on the plate | | W/m^2
 \rho | density of the ball | | kg/m^3

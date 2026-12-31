@@ -194,7 +194,7 @@ You must be able to state:
 - the derivation of $P(T > t) = e^{-\lambda t}$ and the proof that the exponential distribution is memoryless;
 - the standardisation theorem with its proof and the relation $\Phi(-z) = 1 - \Phi(z)$.
 
-### Problem 1
+### Task 1
 
 In summer, the maximum daily temperature in a production hall is normally distributed with unknown $\mu$ and $\sigma$. From many years of measurements we know that $10\,\%$ of days are above $32\,^\circ\mathrm{C}$ and $5\,\%$ of days are below $20\,^\circ\mathrm{C}$. (a) Determine $\mu$ and $\sigma$. (b) Under the company's internal rules, working hours are shortened on a day above $32\,^\circ\mathrm{C}$. What is the probability that in a working week with $5$ independent days the working hours will be shortened at least twice? From the table: $\Phi(1.2816) = 0.90$, $\Phi(1.6449) = 0.95$.
 
@@ -209,7 +209,7 @@ In summer, the maximum daily temperature in a production hall is normally distri
 7. The complement: $P(Y \ge 2) = 1 - 0.59049 - 0.32805 = 0.08146$.
 8. Answer: $\mu \approx 26.7\,^\circ\mathrm{C}$, $\sigma \approx 4.1\,^\circ\mathrm{C}$; working hours will be shortened at least twice in a week with a probability of approximately $0.081$.
 
-### Problem 2
+### Task 2
 
 Give a precise definition of a continuous random variable and of the exponential distribution with parameter $\lambda$. Prove that its density really is a density, derive $P(T > t)$ and prove that the exponential distribution is memoryless. Explain, with justification, whether the uniform distribution on $[0, 10]$ is also memoryless.
 
@@ -229,12 +229,12 @@ Draw a bar chart for $\mathrm{Bin}(7, 0.3)$:
 
 | $k$ | $P(X = k)$ |
 |---|---|
-| 0 | 0,082 |
-| 1 | 0,247 |
-| 2 | 0,318 |
-| 3 | 0,227 |
-| 4 | 0,097 |
-| 5–7 | 0,029 |
+| 0 | 0.082 |
+| 1 | 0.247 |
+| 2 | 0.318 |
+| 3 | 0.227 |
+| 4 | 0.097 |
+| 5–7 | 0.029 |
 
 :::risba stolpci
 opis: Bar chart of the probabilities P(X = k) for Bin(7; 0.3). Vertical axis from 0 to 0.4 in steps of 0.1. Bars: k = 0 has 0.082, k = 1 has 0.247, k = 2 has 0.318 (the tallest), k = 3 has 0.227, k = 4 has 0.097, k from 5 to 7 together 0.029.

@@ -380,6 +380,6 @@ K | final amount | K = G\left(1 + \frac{p}{100}\right)^n | €
 G | principal | | €
 p | annual interest rate in per cent | | – | in Example 3
 F | fixed costs | | €
-c | selling price per piece | | €/kos
-v | variable cost per piece | | €/kos
+c | selling price per piece | | €/piece
+v | variable cost per piece | | €/piece
 :::

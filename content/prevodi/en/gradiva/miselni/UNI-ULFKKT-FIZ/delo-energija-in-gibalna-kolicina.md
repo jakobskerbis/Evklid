@@ -28,5 +28,5 @@ stanje: osnutek
   - elastic, $m_2$ at rest: $v_2' = \dfrac{2m_1}{m_1 + m_2}\,v_1$
   - perfectly inelastic, $m_2$ at rest: loss $\dfrac{m_2}{m_1 + m_2}$
 - Centre of mass
-  - $\vec{r}_{ms} = \sum m_i\vec{r}_i/\sum m_i$
-  - $m_{\text{tot}}\vec{a}_{ms} = \sum\vec{F}^{\text{zun}}$
+  - $\vec{r}_{cm} = \sum m_i\vec{r}_i/\sum m_i$
+  - $m_{\text{tot}}\vec{a}_{cm} = \sum\vec{F}^{\text{ext}}$

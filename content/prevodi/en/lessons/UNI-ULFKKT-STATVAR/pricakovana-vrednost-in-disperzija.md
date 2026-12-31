@@ -217,8 +217,8 @@ An investor is choosing between two funds. Their annual returns $X$ and $Y$ (in 
 
 | | $Y=0$ | $Y=2$ | $Y=4$ |
 |---|---|---|---|
-| $X=1$ | 0,1 | 0,1 | 0,3 |
-| $X=3$ | 0,2 | 0,2 | 0,1 |
+| $X=1$ | 0.1 | 0.1 | 0.3 |
+| $X=3$ | 0.2 | 0.2 | 0.1 |
 
 Calculate the covariance and the correlation coefficient. What fraction $w$ of the money should be invested in $X$ (the rest in $Y$) for the variance of the return to be smallest?
 

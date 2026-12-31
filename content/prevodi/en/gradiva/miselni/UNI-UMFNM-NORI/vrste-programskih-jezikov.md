@@ -24,4 +24,4 @@ stanje: osnutek
 - Choosing a language
   - control and speed: lower
   - quick writing, portability: higher
-  - mistake: a higher generation is not always better
+  - careful: a higher generation is not always better

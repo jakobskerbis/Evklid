@@ -27,4 +27,4 @@ stanje: osnutek
   - harmonic oscillator: $K = \omega P$
 - Charge in a field
   - $\mathbf p = m\mathbf v + e\mathbf A$
-  - mistake: a constant $p_y$ does not mean a constant $\dot y$
+  - careful: a constant $p_y$ does not mean a constant $\dot y$

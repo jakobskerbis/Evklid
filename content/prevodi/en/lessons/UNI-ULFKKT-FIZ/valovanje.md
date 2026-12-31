@@ -203,7 +203,7 @@ You must be able to state:
 - the derivation of the speed of sound in a gas $c = \sqrt{\kappa RT/M}$ and why the compression is adiabatic;
 - the Doppler formula with its conditions and derivation.
 
-### Problem 1
+### Task 1
 
 A steel string of length $0.60\,\mathrm{m}$ and mass $3.0\,\mathrm{g}$ is fixed at both ends. At $20\,^\circ\mathrm{C}$ its second normal mode is in resonance with the fundamental note of a pipe that is $0.25\,\mathrm{m}$ long and closed at one end; the speed of sound at $20\,^\circ\mathrm{C}$ is $343\,\mathrm{m/s}$. With what force is the string stretched? The hall warms up to $30\,^\circ\mathrm{C}$, but the string does not change. How many beats per second do we hear when the string (second note) and the pipe sound together?
 
@@ -217,7 +217,7 @@ A steel string of length $0.60\,\mathrm{m}$ and mass $3.0\,\mathrm{g}$ is fixed 
 6. The frequency of the string depends only on $F$, $\mu$ and $l_s$, so it remains $343\,\mathrm{Hz}$. The beat frequency is the difference of the frequencies: $348.8 - 343 \approx 5.8\,\mathrm{Hz}$.
 7. Answer: the string is stretched with a force of approximately $212\,\mathrm{N}$; in the warm hall we hear about $5.8$ beats per second.
 
-### Problem 2
+### Task 2
 
 State the assumptions and derive the wave equation for a stretched string. Prove that $s = f(x - ct)$ is its solution, and from the boundary conditions derive the natural frequencies of a string fixed at both ends.
 
@@ -231,7 +231,7 @@ State the assumptions and derive the wave equation for a stretched string. Prove
 6. $X(0) = 0$ gives $B = 0$; $X(l) = 0$ with $A \neq 0$ requires $\sin kl = 0$, so $k_n = n\pi/l$, $n = 1, 2, \dots$
 7. Answer: $\nu_n = \dfrac{\omega_n}{2\pi} = \dfrac{ck_n}{2\pi} = n\,\dfrac{c}{2l}$.
 
-### Problem 3
+### Task 3
 
 Justify whether an observer hears the same frequency if the source approaches an observer at rest with speed $v$ or if the observer approaches a source at rest with the same speed (the air is still). Support your answer with a calculation for $v = 34\,\mathrm{m/s}$, $c = 340\,\mathrm{m/s}$.
 
@@ -346,7 +346,7 @@ A loudspeaker radiates uniformly in all directions with a sound power of $0.10\,
 
 **D'Alembert's solution.** With the new variables $\xi = x - ct$ and $\eta = x + ct$ the wave equation becomes $\partial^2s/\partial\xi\,\partial\eta = 0$, whose general solution is $s = f(\xi) + g(\eta)$. The functions are determined by the initial shape and the initial velocity of the string.
 
-**Normal modes and timbre.** The boundary value problem for the normal modes is solved in Problem 2. A general vibration of the string is a sum (Fourier series) of normal modes; the ratio of the amplitudes of the higher harmonics determines the timbre.
+**Normal modes and timbre.** The boundary value problem for the normal modes is solved in Task 2. A general vibration of the string is a sum (Fourier series) of normal modes; the ratio of the amplitudes of the higher harmonics determines the timbre.
 
 **Newton's error.** For air, Newton took the isothermal bulk modulus $K = p$ instead of the adiabatic one $K = \kappa p$ and obtained a speed $\sqrt{1.4} \approx 1.18$ times too small, that is, approximately $15\,\%$ too small.
 

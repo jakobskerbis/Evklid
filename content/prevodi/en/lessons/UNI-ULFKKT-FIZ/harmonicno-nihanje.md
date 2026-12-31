@@ -221,7 +221,7 @@ You must be able to state:
 - the proof of the conservation of energy of an undamped oscillator and the derivation of $v = \pm\omega_0\sqrt{x_0^2 - x^2}$;
 - the equation of damped oscillation, the characteristic equation, the three kinds of damping with their conditions, and the decay of the amplitude ($e^{-\beta t}$) and of the energy ($e^{-2\beta t}$).
 
-### Problem 1
+### Task 1
 
 Two springs with spring constants $k_1 = 60\,\mathrm{N/m}$ and $k_2 = 30\,\mathrm{N/m}$ are connected in series; the upper one is fixed to the ceiling, and on the lower one we hang a weight of mass $0.40\,\mathrm{kg}$. (a) By how much is each spring extended when the weight is at rest? (b) We displace the weight so that at $t = 0$ it is $3.0\,\mathrm{cm}$ below the equilibrium position and moving upwards with a speed of $0.25\,\mathrm{m/s}$. What are the period and the amplitude, and at what time is the weight at its highest position for the first time? (c) What are the largest and the smallest force in the upper spring, and are the springs under tension the whole time? Neglect the masses of the springs and drag, $g = 9.81\,\mathrm{m/s^2}$.
 
@@ -236,7 +236,7 @@ Two springs with spring constants $k_1 = 60\,\mathrm{N/m}$ and $k_2 = 30\,\mathr
 7. The force in the springs is $F = k(mg/k + x) = mg + kx$: largest at the lowest position, $F_{\max} = 3.924 + 20 \cdot 0.04637 \approx 4.85\,\mathrm{N}$, and smallest at the highest, $F_{\min} = 3.924 - 0.927 \approx 3.00\,\mathrm{N}$.
 8. Answer: at rest the springs are extended by $6.5\,\mathrm{cm}$ and $13.1\,\mathrm{cm}$; the weight oscillates with $t_0 \approx 0.89\,\mathrm{s}$ and an amplitude of $4.6\,\mathrm{cm}$ and is at its highest position for the first time at $t \approx 0.32\,\mathrm{s}$. The force in the springs varies between $3.0\,\mathrm{N}$ and $4.9\,\mathrm{N}$; since it is positive the whole time, the springs are under tension the whole time and the model holds.
 
-### Problem 2
+### Task 2
 
 State precisely when an oscillation is harmonic, and for an undamped oscillator on a spring prove that the sum of the kinetic and elastic energies is constant; from this derive the velocity as a function of the displacement. Justify whether a simple pendulum is a harmonic oscillator at an arbitrary angular displacement, and derive its period at small angular displacements.
 

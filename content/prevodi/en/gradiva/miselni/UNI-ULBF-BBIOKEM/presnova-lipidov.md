@@ -11,7 +11,7 @@ stanje: osnutek
   - cycle: $4$ ATP and one acetyl-CoA
 - ATP balance
   - $N_\text{ATP} = 7n - 6$, palmitate $106$
-  - mistake: the number of cycles is $\frac{n}{2} - 1$, not $\frac{n}{2}$
+  - careful: the number of cycles is $\frac{n}{2} - 1$, not $\frac{n}{2}$
 - Special chains
   - double bond at an odd carbon: $-1.5$ ATP
   - at an even carbon: $-2.5$ ATP (NADPH)

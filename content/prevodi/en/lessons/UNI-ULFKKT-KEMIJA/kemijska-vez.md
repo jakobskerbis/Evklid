@@ -26,19 +26,19 @@ The boundaries are not sharp: the transition from a covalent to an ionic bond is
 
 ### The ionic bond
 
-An atom with a low ionisation energy (a metal) gives up electrons, and an atom with a high electron affinity (a non-metal) accepts them. The resulting cations and anions attract each other electrically in all directions, so they do not form molecules but an **ionic crystal lattice**. The strength of the lattice is described by the **lattice enthalpy** $\Delta H_{\mathrm{mr}}$: the enthalpy change when one mole of the crystal is formed from gaseous ions, e.g. $\mathrm{Na^+(g) + Cl^-(g) \to NaCl(s)}$. It is negative; its absolute value is the **lattice energy**. From Coulomb's law $E = \frac{z_+ z_- e^2}{4\pi\varepsilon_0 r}$ ($z_+$, $z_-$: charge numbers of the ions, $r$: distance, $e$: elementary charge) it follows that, for the same type of lattice, $|\Delta H_{\mathrm{mr}}|$ is approximately proportional to $\frac{|z_+ z_-|}{r_+ + r_-}$: larger charges and smaller ions give a stronger lattice (and a higher melting point). Ionic substances are hard and brittle, and conduct electricity when molten and in solution.
+An atom with a low ionisation energy (a metal) gives up electrons, and an atom with a high electron affinity (a non-metal) accepts them. The resulting cations and anions attract each other electrically in all directions, so they do not form molecules but an **ionic crystal lattice**. The strength of the lattice is described by the **lattice enthalpy** $\Delta H_{\mathrm{latt}}$: the enthalpy change when one mole of the crystal is formed from gaseous ions, e.g. $\mathrm{Na^+(g) + Cl^-(g) \to NaCl(s)}$. It is negative; its absolute value is the **lattice energy**. From Coulomb's law $E = \frac{z_+ z_- e^2}{4\pi\varepsilon_0 r}$ ($z_+$, $z_-$: charge numbers of the ions, $r$: distance, $e$: elementary charge) it follows that, for the same type of lattice, $|\Delta H_{\mathrm{latt}}|$ is approximately proportional to $\frac{|z_+ z_-|}{r_+ + r_-}$: larger charges and smaller ions give a stronger lattice (and a higher melting point). Ionic substances are hard and brittle, and conduct electricity when molten and in solution.
 
 **The Born-Haber cycle.** We cannot measure the lattice enthalpy directly. Since enthalpy is a state function, by **Hess's law** the enthalpy of formation equals the sum of the enthalpies along the path via the gaseous ions. For a compound $\mathrm{MX}$ formed from the metal $\mathrm{M(s)}$ and diatomic $\mathrm{X_2(g)}$:
 
-$$\Delta H_f^\circ = \Delta H_{\mathrm{sub}}(\mathrm{M}) + I(\mathrm{M}) + \tfrac{1}{2}D(\mathrm{X_2}) + \Delta H_{\mathrm{ea}}(\mathrm{X}) + \Delta H_{\mathrm{mr}},$$
+$$\Delta H_f^\circ = \Delta H_{\mathrm{sub}}(\mathrm{M}) + I(\mathrm{M}) + \tfrac{1}{2}D(\mathrm{X_2}) + \Delta H_{\mathrm{ea}}(\mathrm{X}) + \Delta H_{\mathrm{latt}},$$
 
-where $I$ is the ionisation energy, $D$ the bond dissociation energy and $\Delta H_{\mathrm{ea}}$ the electron gain enthalpy. From the known terms we express $\Delta H_{\mathrm{mr}}$.
+where $I$ is the ionisation energy, $D$ the bond dissociation energy and $\Delta H_{\mathrm{ea}}$ the electron gain enthalpy. From the known terms we express $\Delta H_{\mathrm{latt}}$.
 
 ### The covalent bond
 
 Two atoms share an electron pair. A **Lewis structure** shows the bonding and non-bonding (lone) electron pairs. Procedure: (1) count the valence electrons (for ions add or subtract the charge), (2) connect the atoms with single bonds, (3) complete the octets of the outer atoms, (4) place what is left on the central atom, (5) if necessary, form double or triple bonds. The **formal charge** of an atom is
 
-$$\mathrm{FN} = (\text{valence } e^-) - (\text{non-bonding } e^-) - \tfrac{1}{2}(\text{bonding } e^-),$$
+$$\mathrm{FC} = (\text{valence } e^-) - (\text{non-bonding } e^-) - \tfrac{1}{2}(\text{bonding } e^-),$$
 
 we assign to an atom all its non-bonding electrons and half of its bonding ones. The sum of the formal charges equals the charge of the species. The best structure has formal charges as close to zero as possible, with negative ones on the more electronegative atoms. Atoms of period 3 and beyond ($\mathrm{P}$, $\mathrm{S}$, $\mathrm{Cl}$, $\mathrm{Xe}$) can have an **expanded octet** ($\mathrm{PCl_5}$, $\mathrm{SF_6}$).
 
@@ -153,19 +153,19 @@ Number of electron groups $=$ bonded atoms $+$ lone pairs; $\mathrm{AX}_m\mathrm
 Use the Born-Haber cycle to calculate the lattice enthalpy of sodium chloride. Then calculate the enthalpy of formation of the gaseous ions $\mathrm{Na^+}$ and $\mathrm{Cl^-}$ from the gaseous atoms and explain why the formation of $\mathrm{NaCl(s)}$ from its elements is nevertheless exothermic. Data in $\mathrm{kJ/mol}$: enthalpy of sublimation of sodium $107$, first ionisation energy of sodium $496$, dissociation energy of $\mathrm{Cl_2}$ $242$, electron gain enthalpy of chlorine $-349$, standard enthalpy of formation of $\mathrm{NaCl(s)}$ $-411$.
 
 **Podatki:** $\Delta H_{\mathrm{sub}}(\mathrm{Na}) = 107\,\mathrm{kJ/mol}$, $I(\mathrm{Na}) = 496\,\mathrm{kJ/mol}$, $D(\mathrm{Cl_2}) = 242\,\mathrm{kJ/mol}$, $\Delta H_{\mathrm{ea}}(\mathrm{Cl}) = -349\,\mathrm{kJ/mol}$, $\Delta H_f^\circ(\mathrm{NaCl}) = -411\,\mathrm{kJ/mol}$
-**Iščemo:** $\Delta H_{\mathrm{mr}}(\mathrm{NaCl})$, the enthalpy of $\mathrm{Na(g) + Cl(g) \to Na^+(g) + Cl^-(g)}$ and an explanation
+**Iščemo:** $\Delta H_{\mathrm{latt}}(\mathrm{NaCl})$, the enthalpy of $\mathrm{Na(g) + Cl(g) \to Na^+(g) + Cl^-(g)}$ and an explanation
 
 :::formula
-$\Delta H_f^\circ = \Delta H_{\mathrm{sub}}(\mathrm{M}) + I(\mathrm{M}) + \tfrac{1}{2}D(\mathrm{X_2}) + \Delta H_{\mathrm{ea}}(\mathrm{X}) + \Delta H_{\mathrm{mr}}$ (Hess's law)
+$\Delta H_f^\circ = \Delta H_{\mathrm{sub}}(\mathrm{M}) + I(\mathrm{M}) + \tfrac{1}{2}D(\mathrm{X_2}) + \Delta H_{\mathrm{ea}}(\mathrm{X}) + \Delta H_{\mathrm{latt}}$ (Hess's law)
 :::
 
 **Rešitev:**
 
-1. The path via the gaseous ions: $\mathrm{Na(s) \to Na(g)}$ ($+107$), $\mathrm{Na(g) \to Na^+(g) + e^-}$ ($+496$), $\mathrm{\tfrac{1}{2}Cl_2(g) \to Cl(g)}$ ($\tfrac{1}{2} \cdot 242 = +121$; we split only half a mole of $\mathrm{Cl_2}$, because we need one mole of atoms), $\mathrm{Cl(g) + e^- \to Cl^-(g)}$ ($-349$), $\mathrm{Na^+(g) + Cl^-(g) \to NaCl(s)}$ ($\Delta H_{\mathrm{mr}}$).
+1. The path via the gaseous ions: $\mathrm{Na(s) \to Na(g)}$ ($+107$), $\mathrm{Na(g) \to Na^+(g) + e^-}$ ($+496$), $\mathrm{\tfrac{1}{2}Cl_2(g) \to Cl(g)}$ ($\tfrac{1}{2} \cdot 242 = +121$; we split only half a mole of $\mathrm{Cl_2}$, because we need one mole of atoms), $\mathrm{Cl(g) + e^- \to Cl^-(g)}$ ($-349$), $\mathrm{Na^+(g) + Cl^-(g) \to NaCl(s)}$ ($\Delta H_{\mathrm{latt}}$).
 2. The sum of the known steps: $107 + 496 + 121 - 349 = 375\,\mathrm{kJ/mol}$.
-3. From Hess's law: $\Delta H_{\mathrm{mr}} = -411 - 375 = -786\,\mathrm{kJ/mol}$.
+3. From Hess's law: $\Delta H_{\mathrm{latt}} = -411 - 375 = -786\,\mathrm{kJ/mol}$.
 4. Formation of the ions from the gaseous atoms: $I + \Delta H_{\mathrm{ea}} = 496 - 349 = +147\,\mathrm{kJ/mol}$. The transfer of an electron between isolated atoms is therefore endothermic, even for a pair as favourable as sodium and chlorine.
-5. The sum of all the endothermic steps is $107 + 496 + 121 = 724\,\mathrm{kJ/mol}$, and electron gain returns only $349\,\mathrm{kJ/mol}$. The overall process becomes exothermic only because of the attraction of the ions in the lattice: $|\Delta H_{\mathrm{mr}}| = 786\,\mathrm{kJ/mol}$ exceeds the net cost $375\,\mathrm{kJ/mol}$ by $411\,\mathrm{kJ/mol}$.
+5. The sum of all the endothermic steps is $107 + 496 + 121 = 724\,\mathrm{kJ/mol}$, and electron gain returns only $349\,\mathrm{kJ/mol}$. The overall process becomes exothermic only because of the attraction of the ions in the lattice: $|\Delta H_{\mathrm{latt}}| = 786\,\mathrm{kJ/mol}$ exceeds the net cost $375\,\mathrm{kJ/mol}$ by $411\,\mathrm{kJ/mol}$.
 6. Answer: the lattice enthalpy of $\mathrm{NaCl}$ is $-786\,\mathrm{kJ/mol}$; forming the gaseous ions from the atoms costs $+147\,\mathrm{kJ/mol}$, and the ionic compound is stable because of the large lattice enthalpy.
 
 ### Example 4: your turn
@@ -219,9 +219,9 @@ You must be able to state:
 - the condition for a polar molecule (vector sum of the dipole moments, $\mu = q d$) and the influence of intermolecular forces on boiling point and solubility;
 - the bond order in MO theory, the order of the orbitals for diatomic molecules of period 2 and the conclusion about paramagnetism.
 
-### Problem 1
+### Task 1
 
-The second electron gain enthalpy of oxygen, $\mathrm{O^-(g) + e^- \to O^{2-}(g)}$, cannot be measured. Calculate it using the Born-Haber cycle for $\mathrm{MgO}$ and explain its sign. Then justify why $\mathrm{Mg^{2+}O^{2-}}$ is formed and not $\mathrm{Mg^+O^-}$. Data in $\mathrm{kJ/mol}$: $\Delta H_f^\circ(\mathrm{MgO}) = -602$, $\Delta H_{\mathrm{sub}}(\mathrm{Mg}) = 148$, $I_1(\mathrm{Mg}) = 738$, $I_2(\mathrm{Mg}) = 1451$, $D(\mathrm{O_2}) = 498$, $\Delta H_{\mathrm{ea},1}(\mathrm{O}) = -141$, $\Delta H_{\mathrm{mr}}(\mathrm{MgO}) = -3850$.
+The second electron gain enthalpy of oxygen, $\mathrm{O^-(g) + e^- \to O^{2-}(g)}$, cannot be measured. Calculate it using the Born-Haber cycle for $\mathrm{MgO}$ and explain its sign. Then justify why $\mathrm{Mg^{2+}O^{2-}}$ is formed and not $\mathrm{Mg^+O^-}$. Data in $\mathrm{kJ/mol}$: $\Delta H_f^\circ(\mathrm{MgO}) = -602$, $\Delta H_{\mathrm{sub}}(\mathrm{Mg}) = 148$, $I_1(\mathrm{Mg}) = 738$, $I_2(\mathrm{Mg}) = 1451$, $D(\mathrm{O_2}) = 498$, $\Delta H_{\mathrm{ea},1}(\mathrm{O}) = -141$, $\Delta H_{\mathrm{latt}}(\mathrm{MgO}) = -3850$.
 
 **Rešitev:**
 
@@ -233,7 +233,7 @@ The second electron gain enthalpy of oxygen, $\mathrm{O^-(g) + e^- \to O^{2-}(g)
 6. The additional cost of $\mathrm{Mg^{2+}O^{2-}}$ compared with $\mathrm{Mg^+O^-}$ is $I_2 + \Delta H_{\mathrm{ea},2} = 1451 + 803 = 2254\,\mathrm{kJ/mol}$. But the product of the charges is $4$ instead of $1$, so by Coulomb's law the lattice enthalpy is roughly $4$ times larger: for $\mathrm{Mg^+O^-}$ it would be about $-3850/4 \approx -963\,\mathrm{kJ/mol}$, and the gain $3850 - 963 = 2887\,\mathrm{kJ/mol}$ exceeds the cost.
 7. Answer: $\Delta H_{\mathrm{ea},2}(\mathrm{O}) \approx +803\,\mathrm{kJ/mol}$; nevertheless $\mathrm{Mg^{2+}O^{2-}}$ is formed, because the lattice of doubly charged ions releases much more energy than the second electron costs.
 
-### Problem 2
+### Task 2
 
 Use a molecular orbital diagram to derive the valence electron configuration and bond order of $\mathrm{O_2^+}$, $\mathrm{O_2}$, $\mathrm{O_2^-}$ and $\mathrm{O_2^{2-}}$. Rank the species by bond length, justify which ones are paramagnetic and explain why the Lewis structure does not predict the paramagnetism of $\mathrm{O_2}$.
 
@@ -314,12 +314,12 @@ Use a molecular orbital diagram to derive the valence electron configuration and
 I | ionisation energy | | kJ/mol | I₁, I₂: first and second
 D | bond dissociation energy | | kJ/mol | for X₂ we use ½D
 \Delta H_{\mathrm{ea}} | electron gain enthalpy | | kJ/mol | first gain usually negative, second positive
-\Delta H_{\mathrm{mr}} | lattice enthalpy | \Delta H_f^\circ = \Delta H_{\mathrm{sub}} + I + \tfrac{1}{2}D + \Delta H_{\mathrm{ea}} + \Delta H_{\mathrm{mr}} | kJ/mol | negative
+\Delta H_{\mathrm{latt}} | lattice enthalpy | \Delta H_f^\circ = \Delta H_{\mathrm{sub}} + I + \tfrac{1}{2}D + \Delta H_{\mathrm{ea}} + \Delta H_{\mathrm{latt}} | kJ/mol | negative
 \mu | dipole moment | \mu = q d | C m | 1 D = 3{,}336·10⁻³⁰ C m
 \sigma | sigma bond (overlap along the axis) | | |
 \sigma_{2s}, \sigma_{2p} | bonding sigma molecular orbitals | | | antibonding with *
 \pi_{2p} | bonding pi molecular orbitals | | | antibonding with *
-\mathrm{FN} | formal charge of an atom | \mathrm{FN} = (\text{valence } e^-) - (\text{non-bonding } e^-) - \tfrac{1}{2}(\text{bonding } e^-) | – | the best structure has charges as close to zero as possible
+\mathrm{FC} | formal charge of an atom | \mathrm{FC} = (\text{valence } e^-) - (\text{non-bonding } e^-) - \tfrac{1}{2}(\text{bonding } e^-) | – | the best structure has charges as close to zero as possible
 e | electron | | | in Coulomb's law e is the elementary charge, in Pauling's estimate the base of the natural logarithm
 n_{\text{bonding}} | number of electrons in bonding orbitals | | –
 n_{\text{antibonding}} | number of electrons in antibonding orbitals | | –

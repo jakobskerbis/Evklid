@@ -222,7 +222,7 @@ You must be able to state:
 - the proof of $K_aK_b = K_w$ for a conjugate pair;
 - the derivation of the Henderson-Hasselbalch equation with its conditions of validity, and why a buffer is most effective at $\mathrm{pH} = \mathrm{p}K_a$.
 
-### Problem 1
+### Task 1
 
 $25.0\,\mathrm{mL}$ of a solution of acetic acid with a concentration of $0.100\,\mathrm{mol/L}$ is titrated with a solution of $\mathrm{NaOH}$ with a concentration of $0.100\,\mathrm{mol/L}$ at $25\,^\circ\mathrm{C}$. Calculate the pH after adding $10.0\,\mathrm{mL}$, $12.5\,\mathrm{mL}$ and $25.0\,\mathrm{mL}$ of the $\mathrm{NaOH}$ solution ($K_a = 1.8 \cdot 10^{-5}$, $K_w = 1.0 \cdot 10^{-14}$). Which indicator (a dye that changes colour in the stated pH range) is suitable for determining the equivalence point (the amount of $\mathrm{OH^-}$ added equals the initial amount of acid): methyl orange (transition at $\mathrm{pH}$ $3.1$ to $4.4$) or phenolphthalein ($8.2$ to $10.0$)?
 
@@ -238,7 +238,7 @@ $25.0\,\mathrm{mL}$ of a solution of acetic acid with a concentration of $0.100\
 8. The equivalence point is in the basic range, because the conjugate base of a weak acid is basic. Methyl orange would change colour already in the buffer region (around $\mathrm{pH} \approx 4$), whereas phenolphthalein changes at $8.2$ to $10.0$, where the pH rises steeply at the equivalence point.
 9. Answer: the pH is $4.57$, $4.74$ and $8.72$. The suitable indicator is phenolphthalein.
 
-### Problem 2
+### Task 2
 
 Let $\mathrm{HA}$ be a weak monoprotic acid with constant $K_a$ and initial concentration $c$ (neglect the autoprotolysis of water). Derive an exact expression for the degree of protolysis $\alpha$ without the approximation $x \ll c$, prove that $\alpha$ increases on dilution, and determine the limit of $\alpha$ as $c \to 0$. Justify whether the pH of an acid solution may exceed $7$ at very high dilution (at $25\,^\circ\mathrm{C}$).
 
@@ -279,7 +279,7 @@ Picture a buffer as a vessel with two reservoirs: in one there is the acid $\mat
 
 ## Drugače: Uporaba v stroki
 
-**Titrations in analytical chemistry.** In the titration of a weak acid with a strong base the equivalence point is in the basic range (for acetic acid at $\mathrm{pH} \approx 8.7$, Problem 1), so the analyst chooses phenolphthalein. At half-neutralisation $\mathrm{pH} = \mathrm{p}K_a$; in this way we determine the $\mathrm{p}K_a$ of a new compound from the titration curve.
+**Titrations in analytical chemistry.** In the titration of a weak acid with a strong base the equivalence point is in the basic range (for acetic acid at $\mathrm{pH} \approx 8.7$, Task 1), so the analyst chooses phenolphthalein. At half-neutralisation $\mathrm{pH} = \mathrm{p}K_a$; in this way we determine the $\mathrm{p}K_a$ of a new compound from the titration curve.
 
 **Buffers in the biochemistry laboratory.** Enzyme reactions, cell culture and electrophoresis are carried out in buffers chosen so that $\mathrm{p}K_a$ is within $\pm 1$ of the desired pH: for $\mathrm{pH} = 7.4$ a phosphate buffer ($\mathrm{H_2PO_4^-/HPO_4^{2-}}$, $\mathrm{p}K_a \approx 7.2$) or HEPES ($\mathrm{p}K_a \approx 7.5$). For Tris ($\mathrm{p}K_a \approx 8.1$ at $25\,^\circ\mathrm{C}$) $\mathrm{p}K_a$ falls by about $0.03$ per degree, so a buffer adjusted at room temperature has a noticeably lower pH at $37\,^\circ\mathrm{C}$.
 

@@ -27,7 +27,7 @@ We name a prism after its base: triangular, quadrilateral, pentagonal, hexagonal
 - $O$ is the area of the base,
 - $o$ is the perimeter of the base,
 - $v$ is the height of the prism,
-- $\mathrm{pl}$ is the lateral surface area,
+- $\mathrm{LSA}$ is the lateral surface area,
 - $P$ is the surface area,
 - $V$ is the volume.
 
@@ -65,13 +65,13 @@ napis: 6; -1,8 | o = 3 + 4 + 5 = 12 | desno
 
 **7. The second temptation: “the lateral surface area is $O \cdot v$”.** Because the volume is $O \cdot v$, it seems that the lateral surface area is something similar. The net shows that it is not. All the rectangles of the lateral surface have the same height $v$, and their widths are the sides of the base. If we put them side by side, we get one large rectangle with width $o$ (the perimeter of the base) and height $v$:
 
-$$\mathrm{pl} = o \cdot v$$
+$$\mathrm{LSA} = o \cdot v$$
 
-In the drawing $\mathrm{pl} = 12 \cdot 6 = 72$, which really is $18 + 24 + 30$. The base is a triangle with area $O = \dfrac{3 \cdot 4}{2} = 6$. The product $O \cdot v = 6 \cdot 6 = 36$ is the volume of this prism, not its lateral surface area.
+In the drawing $\mathrm{LSA} = 12 \cdot 6 = 72$, which really is $18 + 24 + 30$. The base is a triangle with area $O = \dfrac{3 \cdot 4}{2} = 6$. The product $O \cdot v = 6 \cdot 6 = 36$ is the volume of this prism, not its lateral surface area.
 
 **8. Surface area.** The surface area is the area of all the faces, that is the area of the net:
 
-$$P = 2O + \mathrm{pl}$$
+$$P = 2O + \mathrm{LSA}$$
 
 In the drawing $P = 2 \cdot 6 + 72 = 84$.
 
@@ -93,14 +93,14 @@ A suitcase has the shape of a cuboid. The bottom measures $5\,\text{dm} \times 3
 **Iščemo:** the surface area $P$ and the volume $V$
 
 :::formula
-$O = a \cdot b$, $o = 2(a + b)$, $\mathrm{pl} = o \cdot v$, $P = 2O + \mathrm{pl}$, $V = O \cdot v$
+$O = a \cdot b$, $o = 2(a + b)$, $\mathrm{LSA} = o \cdot v$, $P = 2O + \mathrm{LSA}$, $V = O \cdot v$
 :::
 
 **Rešitev:**
 
 1. Area of the base: $O = 5 \cdot 3 = 15\,\text{dm}^2$.
 2. Perimeter of the base: $o = 2 \cdot (5 + 3) = 16\,\text{dm}$, because we need it for the lateral surface.
-3. The lateral surface is a rectangle with base $o$ and height $v$: $\mathrm{pl} = 16 \cdot 4 = 64\,\text{dm}^2$.
+3. The lateral surface is a rectangle with base $o$ and height $v$: $\mathrm{LSA} = 16 \cdot 4 = 64\,\text{dm}^2$.
 4. The surface area is two bases and the lateral surface: $P = 2 \cdot 15 + 64 = 94\,\text{dm}^2$.
 5. Volume: $V = O \cdot v = 15 \cdot 4 = 60\,\text{dm}^3$, which is $60\,\text{l}$.
 6. We check with the formula for the surface area of a cuboid: $P = 2(5 \cdot 3 + 5 \cdot 4 + 3 \cdot 4) = 2 \cdot 47 = 94\,\text{dm}^2$. ✓
@@ -114,7 +114,7 @@ The base of a right prism is a right-angled triangle with shorter sides $6\,\tex
 **Iščemo:** the surface area $P$ and the volume $V$
 
 :::formula
-$c = \sqrt{a^2 + b^2}$, $O = \dfrac{a \cdot b}{2}$, $\mathrm{pl} = o \cdot v$, $P = 2O + \mathrm{pl}$, $V = O \cdot v$
+$c = \sqrt{a^2 + b^2}$, $O = \dfrac{a \cdot b}{2}$, $\mathrm{LSA} = o \cdot v$, $P = 2O + \mathrm{LSA}$, $V = O \cdot v$
 :::
 
 **Rešitev:**
@@ -122,7 +122,7 @@ $c = \sqrt{a^2 + b^2}$, $O = \dfrac{a \cdot b}{2}$, $\mathrm{pl} = o \cdot v$, $
 1. For the perimeter we need all three sides, so we calculate the hypotenuse with Pythagoras' theorem: $c = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\,\text{cm}$.
 2. Perimeter: $o = 6 + 8 + 10 = 24\,\text{cm}$.
 3. Area of the base (the two shorter sides are perpendicular, so one is the height on the other): $O = \dfrac{6 \cdot 8}{2} = 24\,\text{cm}^2$.
-4. Lateral surface area: $\mathrm{pl} = o \cdot v = 24 \cdot 12 = 288\,\text{cm}^2$. These are three rectangles $6 \times 12$, $8 \times 12$ and $10 \times 12$; we check: $72 + 96 + 120 = 288$. ✓
+4. Lateral surface area: $\mathrm{LSA} = o \cdot v = 24 \cdot 12 = 288\,\text{cm}^2$. These are three rectangles $6 \times 12$, $8 \times 12$ and $10 \times 12$; we check: $72 + 96 + 120 = 288$. ✓
 5. Surface area: $P = 2 \cdot 24 + 288 = 336\,\text{cm}^2$.
 6. Volume: $V = 24 \cdot 12 = 288\,\text{cm}^3$.
 7. Answer: the surface area of the prism is $336\,\text{cm}^2$, the volume $288\,\text{cm}^3$. It is a coincidence that the numbers for the lateral surface area and the volume are equal; the units are different.
@@ -155,7 +155,7 @@ Roof: $2 \cdot 5 \cdot 8 = 80\,\text{m}^2$. Gables: $2 \cdot 12 = 24\,\text{m}^2
 ## Pogoste napake
 
 - **The slanted edge instead of the height.** “A leaning stack of maps has longer edges, so it has more volume.” When the stack leans the layers only shift, so the volume stays the same. In $V = O \cdot v$ always substitute the height, that is the distance between the bases, not the length of the slanted edge.
-- **One base too few.** “The surface area is the base and the lateral surface.” A prism has a bottom *and* a top base. Correct is $P = 2O + \mathrm{pl}$.
+- **One base too few.** “The surface area is the base and the lateral surface.” A prism has a bottom *and* a top base. Correct is $P = 2O + \mathrm{LSA}$.
 - **Area instead of perimeter for the lateral surface.** “The lateral surface area is $O \cdot v$, like the volume.” The widths of the rectangles of the lateral surface are the sides of the base, so the lateral surface area is $o \cdot v$. You need the area $O$ for the volume and the perimeter $o$ for the lateral surface.
 - **Always four rectangles in the lateral surface.** If you are used to cuboids, you draw four lateral faces for a triangular prism as well. There are as many rectangles as the base has sides.
 - **Surface area and volume mixed up.** You calculate both from the same data, so it is easy to confuse them. Check the unit: surface area is in square units ($\text{cm}^2$), volume in cubic units ($\text{cm}^3$). With a triangular base do not forget to divide by $2$: $O = \dfrac{a \cdot h}{2}$.
@@ -165,7 +165,7 @@ Roof: $2 \cdot 5 \cdot 8 = 80\,\text{m}^2$. Gables: $2 \cdot 12 = 24\,\text{m}^2
 - A prism has two congruent, parallel bases; the lateral faces together form the lateral surface. In a right prism the lateral faces are rectangles.
 - The height of the prism $v$ is the distance between the bases, not the length of a slanted edge.
 - The net of a right prism: two bases and the lateral surface (as many rectangles as the base has sides).
-- Lateral surface area: $\mathrm{pl} = o \cdot v$. Surface area: $P = 2O + \mathrm{pl}$.
+- Lateral surface area: $\mathrm{LSA} = o \cdot v$. Surface area: $P = 2O + \mathrm{LSA}$.
 - Volume: $V = O \cdot v$ (also holds for an oblique prism).
 - In problems, first calculate $O$ and $o$ of the base, then the lateral surface area, the surface area and the volume.
 
@@ -185,7 +185,7 @@ A recipe for every right prism. Example: the base is an isosceles trapezium with
 |---|---|---|---|
 | 1 | Area of the trapezium | $O = \dfrac{(10 + 4) \cdot 4}{2}$ | $28\,\text{cm}^2$ |
 | 2 | Perimeter of the trapezium | $o = 10 + 4 + 5 + 5$ | $24\,\text{cm}$ |
-| 3 | Lateral surface area | $\mathrm{pl} = 24 \cdot 10$ | $240\,\text{cm}^2$ |
+| 3 | Lateral surface area | $\mathrm{LSA} = 24 \cdot 10$ | $240\,\text{cm}^2$ |
 | 4 | Surface area | $P = 2 \cdot 28 + 240$ | $296\,\text{cm}^2$ |
 | 5 | Volume | $V = 28 \cdot 10$ | $280\,\text{cm}^3$ |
 
@@ -252,12 +252,12 @@ $$a_1 v + a_2 v + \dots + a_n v = (a_1 + a_2 + \dots + a_n)\, v = o \cdot v.$$
 - $200\,\text{cm}^2$
 ~ You calculated with four lateral faces, as for a cuboid. A triangle has three sides, so the lateral surface has three rectangles.
 + $150\,\text{cm}^2$
-> The perimeter of the base is $3 \cdot 5 = 15\,\text{cm}$, so $\mathrm{pl} = o \cdot v = 15 \cdot 10 = 150\,\text{cm}^2$.
+> The perimeter of the base is $3 \cdot 5 = 15\,\text{cm}$, so $\mathrm{LSA} = o \cdot v = 15 \cdot 10 = 150\,\text{cm}^2$.
 
 :::simboli
-P | surface area of the prism | P = 2O + \mathrm{pl} | |
+P | surface area of the prism | P = 2O + \mathrm{LSA} | |
 O | area of the base | | |
-\mathrm{pl} | lateral surface area | \mathrm{pl} = o \cdot v | | holds for a right prism
+\mathrm{LSA} | lateral surface area | \mathrm{LSA} = o \cdot v | | holds for a right prism
 o | perimeter of the base | | |
 v | height of the prism | | | distance between the bases
 V | volume of the prism | V = O \cdot v | |

@@ -15,10 +15,10 @@ stanje: osnutek
   - height from the chosen zero level
   - only the change in height counts
 - Elastic potential energy
-  - $W_{pr} = \dfrac{kx^2}{2}$
+  - $W_{el} = \dfrac{kx^2}{2}$
   - $x$ is the extension, not the length of the spring
 - Conservation of mechanical energy
-  - without friction: $W_k + W_p + W_{pr}$ is constant
+  - without friction: $W_k + W_p + W_{el}$ is constant
   - work of the weight: $W_k$ gains as much as $W_p$ loses
   - falling branch: the sum is always $19.6\,\mathrm{J}$
 - Friction and drag

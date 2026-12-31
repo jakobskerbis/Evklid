@@ -260,7 +260,7 @@ You must be able to state:
 - the prediction for the Meselson–Stahl experiment after $n$ generations for both models;
 - the requirements of DNA polymerase (template, primer with a 3'-OH, dNTPs, $\mathrm{Mg^{2+}}$), why the strand grows only $5' \to 3'$, the leading and lagging strands, and the roles of the enzymes in the fork.
 
-### Problem 1
+### Task 1
 
 A linear double-stranded DNA fragment has $1200$ base pairs. One of its strands contains $18\,\%$ A, $26\,\%$ T, $34\,\%$ G and $22\,\%$ C. (a) What is the composition of the complementary strand? (b) What is the composition of the whole double-stranded fragment? (c) How many hydrogen bonds hold the strands together? (d) What is the length of the fragment in the B form and how many turns does it have? (e) How many molecules of each dNTP does the cell use to replicate the fragment completely once?
 
@@ -276,7 +276,7 @@ A linear double-stranded DNA fragment has $1200$ base pairs. One of its strands 
 8. dATP and dTTP: $0.22 \cdot 2400 = 528$ each; dGTP and dCTP: $0.28 \cdot 2400 = 672$ each. In the process $2400$ pyrophosphates are released.
 9. Answer: (a) $26\,\%$ A, $18\,\%$ T, $22\,\%$ G, $34\,\%$ C; (b) $22\,\%$ each of A and T, $28\,\%$ each of G and C; (c) $3072$ hydrogen bonds; (d) $408\,\text{nm}$, about $114$ turns; (e) $528$ each of dATP and dTTP, $672$ each of dGTP and dCTP.
 
-### Problem 2
+### Task 2
 
 State Chargaff's rules precisely and prove them from complementary pairing. Justify whether they hold for single-stranded RNA. Then derive what bands are obtained after $1$, $2$ and $3$ generations in a medium with $\mathrm{^{14}N}$ when DNA that was initially fully labelled with $\mathrm{^{15}N}$ is ultracentrifuged, for the semiconservative and for the conservative model.
 

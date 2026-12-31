@@ -283,9 +283,9 @@ V | volume of the solid of revolution | | | rotation about the $x$ axis
 
 | Solid | Surface area | Volume |
 |---|---|---|
-| Prism | $P = 2 O + S_{pl}$ | $V = O v$ |
-| Pyramid | $P = O + S_{pl}$ | $V = \dfrac{O v}{3}$ |
-| Truncated pyramid | $P = O_1 + O_2 + S_{pl}$ | $V = \dfrac{v}{3} \left(O_1 + \sqrt{O_1 O_2} + O_2\right)$ |
+| Prism | $P = 2 O + S_{lat}$ | $V = O v$ |
+| Pyramid | $P = O + S_{lat}$ | $V = \dfrac{O v}{3}$ |
+| Truncated pyramid | $P = O_1 + O_2 + S_{lat}$ | $V = \dfrac{v}{3} \left(O_1 + \sqrt{O_1 O_2} + O_2\right)$ |
 | Cylinder | $P = 2 \pi r (r + v)$ | $V = \pi r^2 v$ |
 | Cone | $P = \pi r (r + s)$ | $V = \dfrac{\pi r^2 v}{3}$ |
 | Sphere | $P = 4 \pi r^2$ | $V = \dfrac{4 \pi r^3}{3}$ |
@@ -298,7 +298,7 @@ V | volume of the solid of revolution | | | rotation about the $x$ axis
 P | surface area of the solid | | |
 O | area of the base | | |
 O_1, O_2 | areas of the lower and the upper base of the truncated pyramid | | |
-S_{pl} | lateral surface area | | |
+S_{lat} | lateral surface area | | |
 V | volume of the solid | | |
 v | height of the solid | | |
 r | radius (of the base or of the sphere) | | |

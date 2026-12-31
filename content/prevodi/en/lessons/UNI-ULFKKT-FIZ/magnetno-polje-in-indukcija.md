@@ -206,7 +206,7 @@ You must be able to state:
 - the definition of magnetic flux, Faraday's law and Lenz's law, justified by conservation of energy;
 - the derivation of $U_i = Blv$ in two ways and the derivation of $L = \mu_0N^2S/l$ and $W = \tfrac{1}{2}LI^2$.
 
-### Problem 1
+### Task 1
 
 Two parallel rails with a separation of $0.40\,\mathrm{m}$ are inclined at $30^\circ$ to the horizontal and connected at the lower end by a resistor of $0.50\,\Omega$. The system is in a **vertical** uniform field of $0.60\,\mathrm{T}$. A horizontal rod of mass $50\,\mathrm{g}$, perpendicular to the rails, slides along them from rest without friction. Neglect the resistance of the rod and rails, $g = 9.81\,\mathrm{m/s^2}$. Derive an expression for the terminal velocity of the rod and calculate it. What is the current at this velocity? Show that the power of the weight equals the thermal power in the resistor.
 
@@ -220,7 +220,7 @@ Two parallel rails with a separation of $0.40\,\mathrm{m}$ are inclined at $30^\
 6. Power of the weight: $mg\sin\alpha \cdot v_k = 0.050 \cdot 9.81 \cdot 0.50 \cdot 2.839\,\mathrm{W} \approx 0.696\,\mathrm{W}$; thermal power $I^2R = 1.18^2 \cdot 0.50\,\mathrm{W} \approx 0.696\,\mathrm{W}$. In general: for $a = 0$ we have $mg\sin\alpha = B^2l^2v_k\cos^2\alpha/R$, and multiplying by $v_k$ gives $mg\sin\alpha\,v_k = (Blv_k\cos\alpha)^2/R = I^2R$.
 7. Answer: $v_k = mgR\sin\alpha/(B^2l^2\cos^2\alpha) \approx 2.84\,\mathrm{m/s}$, the current is about $1.18\,\mathrm{A}$; at the terminal velocity all the potential energy released is converted into heat in the resistor.
 
-### Problem 2
+### Task 2
 
 State Ampère's law precisely, with all its conditions, and use it to derive the flux density of a long straight conductor and of a long solenoid. Justify whether you can use Ampère's law to calculate the field at the centre of a circular loop.
 

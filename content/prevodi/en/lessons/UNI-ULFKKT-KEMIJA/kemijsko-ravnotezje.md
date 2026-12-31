@@ -239,7 +239,7 @@ You must be able to state:
 - the rules for the constant of a reversed, a multiplied and a summed reaction, with justification;
 - Le Chatelier's principle and the derivation of the van 't Hoff equation with the assumption of constant $\Delta_\mathrm{r}H^\circ$.
 
-### Problem 1
+### Task 1
 
 For the reaction $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$ at $298\,\mathrm{K}$ the constant is $K_p = 0.148$ (pressures in bars), and $\Delta_\mathrm{r}H^\circ = +57.2\,\mathrm{kJ/mol}$. We put $0.0200\,\mathrm{mol}$ of $\mathrm{N_2O_4}$ into an empty vessel of volume $1.00\,\mathrm{L}$ and heat it to $350\,\mathrm{K}$. Calculate the degree of dissociation of $\mathrm{N_2O_4}$ and the total pressure at equilibrium. $\Delta_\mathrm{r}H^\circ$ is constant in this interval, $R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}} = 0.083\,14\,\mathrm{L\,bar\,mol^{-1}\,K^{-1}}$.
 
@@ -255,7 +255,7 @@ For the reaction $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$ at $298\,\ma
 8. Check with partial pressures: $p(\mathrm{NO_2}) = 0.029\,16 \cdot 29.10 = 0.849\,\mathrm{bar}$; $p(\mathrm{N_2O_4}) = 0.005\,42 \cdot 29.10 = 0.158\,\mathrm{bar}$; $0.849^2/0.158 \approx 4.56 \approx K_p$.
 9. Answer: at $350\,\mathrm{K}$, $72.9\,\%$ of the $\mathrm{N_2O_4}$ dissociates, and the total pressure at equilibrium is approximately $1.01\,\mathrm{bar}$.
 
-### Problem 2
+### Task 2
 
 From the relation $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$ derive the connection between $\Delta_\mathrm{r}G^\circ$ and $K$ and use it to justify the rule for the direction of a reaction and the rule $K = K_1 K_2$ for the sum of two reactions. Then derive the van 't Hoff equation and justify whether a higher temperature always increases the equilibrium yield.
 

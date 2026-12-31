@@ -13,7 +13,7 @@ stanje: osnutek
 - Brittleness
   - dislocations do not move
   - $\sigma_\mathrm{c} = \dfrac{K_\mathrm{Ic}}{Y\sqrt{\pi a}}$
-  - mistake: hardness is not toughness
+  - careful: hardness is not toughness
 - Compression and porosity
   - compressive strength about ten times higher
   - pores lower the strength, hence sintering

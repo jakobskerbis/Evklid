@@ -162,9 +162,9 @@ You must be able to state:
 - the differential relations $\mathrm{d}T/\mathrm{d}x = -q$ and $\mathrm{d}M/\mathrm{d}x = T$ with their condition (a section without point loads) and the proof from the equilibrium of an element; what happens under a point force;
 - Navier's equation $\sigma = My/I$ with all its assumptions, and the proof that the neutral axis passes through the centroid;
 - the derivation of $I = bh^3/12$ and $W = bh^2/6$ for a rectangle, and $W$ for a circle and a tube;
-- the sizing procedure: reactions, the variation of $T$ and $M$, the critical cross-section, the condition $M_\mathrm{max}/W \le \sigma_\mathrm{dop}$.
+- the sizing procedure: reactions, the variation of $T$ and $M$, the critical cross-section, the condition $M_\mathrm{max}/W \le \sigma_\mathrm{allow}$.
 
-### Problem 1
+### Task 1
 
 A simply supported wooden beam with a span of $4\,\mathrm{m}$ (supports $A$ on the left and $B$ on the right) carries a uniform load of $3\,\mathrm{kN/m}$ along its whole length and a point force of $6\,\mathrm{kN}$ at a distance of $1\,\mathrm{m}$ from support $A$. The cross-section is rectangular with a height equal to twice the width. (a) Calculate the reactions. (b) Determine the variation of the shear force and find the critical cross-section. (c) What is the greatest bending moment? (d) What are the smallest width and height if the allowable stress of the wood is $10\,\mathrm{MPa}$?
 
@@ -174,11 +174,11 @@ A simply supported wooden beam with a span of $4\,\mathrm{m}$ (supports $A$ on t
 2. On $0 < x < 1\,\mathrm{m}$: $T = 10.5 - 3x$, just to the left of the force $T = 7.5\,\mathrm{kN}$. Under the force $T$ jumps by $6\,\mathrm{kN}$ to $1.5\,\mathrm{kN}$.
 3. On $x > 1\,\mathrm{m}$: $T = 1.5 - 3(x - 1)$, which is zero at $x = 1.5\,\mathrm{m}$. Since $\mathrm{d}M/\mathrm{d}x = T$, the moment has a maximum there: this is the critical cross-section (not under the force).
 4. $M(1.5) = 10.5 \cdot 1.5 - 3 \cdot 1.5^2/2 - 6 \cdot 0.5 = 9.375\,\mathrm{kN\,m}$. For comparison, under the force: $M(1) = 10.5 - 1.5 = 9\,\mathrm{kN\,m}$.
-5. Required section modulus: $W \ge M_\mathrm{max}/\sigma_\mathrm{dop} = 9.375 \cdot 10^6/10\,\mathrm{mm^3} = 937\,500\,\mathrm{mm^3}$.
+5. Required section modulus: $W \ge M_\mathrm{max}/\sigma_\mathrm{allow} = 9.375 \cdot 10^6/10\,\mathrm{mm^3} = 937\,500\,\mathrm{mm^3}$.
 6. For $h = 2b$ we have $W = b(2b)^2/6 = 2b^3/3$, so $b^3 \ge 1.406 \cdot 10^6\,\mathrm{mm^3}$ and $b \ge 112.04\,\mathrm{mm}$, $h \ge 224.07\,\mathrm{mm}$.
 7. Answer: $A = 10.5\,\mathrm{kN}$, $B = 7.5\,\mathrm{kN}$; the critical cross-section is $1.5\,\mathrm{m}$ from $A$, where $M_\mathrm{max} = 9.375\,\mathrm{kN\,m}$; the cross-section must be slightly larger than $112 \times 224\,\mathrm{mm}$ (e.g. $120 \times 240\,\mathrm{mm}$).
 
-### Problem 2
+### Task 2
 
 State the assumptions of Navier's equation precisely and derive it. Prove that the neutral axis passes through the centroid. Then explain, with justification, whether for the same cross-sectional area a tube (outer diameter $D$, inner $d > 0$) always has a larger section modulus than a solid cylinder.
 
@@ -304,5 +304,5 @@ d_\mathrm{v} | diameter of the solid cylinder | d_\mathrm{v}^2 = D^2 - d^2 | mm 
 d_2 | diameter of the solid cylinder with the same W as the tube | d_2 = \sqrt[3]{\frac{32\,W_\mathrm{tube}}{\pi}} | mm
 x | position of the cross-section along the beam | | m
 q | continuously distributed transverse load (force per unit length) | q = -\frac{\mathrm{d}T}{\mathrm{d}x} | N/m | uniform: M_max = qL²/8
-\sigma_\mathrm{dop} | allowable stress | | MPa | condition σ_max ≤ σ_dop
+\sigma_\mathrm{allow} | allowable stress | | MPa | condition σ_max ≤ σ_allow
 :::

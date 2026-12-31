@@ -97,9 +97,9 @@ price = number of kilograms · price of 1 kg
 
 | mass (kg) | price (€) |
 |---|---|
-| 3 | 4,20 |
+| 3 | 4.20 |
 | 1 | ? |
-| 2,5 | ? |
+| 2.5 | ? |
 
 1. The price of 1 kg: $4.2 : 3 = 1.4$ euros. We divide, because three kilograms cost three times as much as one.
 2. The price of $2.5$ kg: $2.5 \cdot 1.4 = 3.5$ euros. We multiply by a decimal number in the same way as by a natural number.
@@ -152,9 +152,9 @@ mass = money : price of 1 kg
 
 | mass (kg) | price (€) |
 |---|---|
-| 1,5 | 2,70 |
+| 1.5 | 2.70 |
 | 1 | ? |
-| ? | 4,50 |
+| ? | 4.50 |
 
 1. The price of 1 kg: $2.7 : 1.5 = 1.8$ euros.
 2. Now find out how many times €$1.80$ goes into €$4.50$, and check whether the answer is greater than $1.5$ kg.

@@ -23,8 +23,8 @@ Each following section is a tenth of the previous one. So Achilles' sections are
 | 1 | 100 | 100 |
 | 2 | 10 | 110 |
 | 3 | 1 | 111 |
-| 4 | 0,1 | 111,1 |
-| 5 | 0,01 | 111,11 |
+| 4 | 0.1 | 111.1 |
+| 5 | 0.01 | 111.11 |
 
 The total distance grows, but by less each time.
 

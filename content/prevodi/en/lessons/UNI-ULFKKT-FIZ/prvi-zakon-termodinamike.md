@@ -199,7 +199,7 @@ You must be able to state:
 - the derivation of the adiabat equations $TV^{\kappa-1} = \text{const.}$ and $pV^\kappa = \text{const.}$ with all the conditions (ideal gas, reversible, $Q = 0$, constant $C_V$);
 - the definition of enthalpy and the proof of $\Delta H = Q_p$ with its conditions.
 
-### Problem 1
+### Task 1
 
 $0.10\,\mathrm{mol}$ of a diatomic ideal gas ($C_V = \tfrac52R$, $C_p = \tfrac72R$) is in state 1 at $T_1 = 300\,\mathrm{K}$ and $V_1 = 3.0\,\mathrm{L}$. We first compress the gas reversibly and isothermally to $V_2 = 1.0\,\mathrm{L}$, then let it expand at constant pressure back to $3.0\,\mathrm{L}$, and finally cool it at constant volume to state 1. For each step calculate the work and heat received, then the work done by the gas in one cycle and the efficiency $\eta = A'_\text{tot}/Q_\text{received}$, where $Q_\text{received}$ is the sum of the positive heats. $R = 8.314\,\mathrm{J/(mol\,K)}$.
 
@@ -214,7 +214,7 @@ $0.10\,\mathrm{mol}$ of a diatomic ideal gas ($C_V = \tfrac52R$, $C_p = \tfrac72
 7. The heat is positive only in the step $2 \to 3$: $\eta = 224.8/1745.9 \approx 0.129$.
 8. Answer: in one cycle the gas does approximately $225\,\mathrm{J}$ of work, and the efficiency is approximately $12.9\,\%$.
 
-### Problem 2
+### Task 2
 
 State the first law of thermodynamics precisely and prove that for a reversible adiabatic process of an ideal gas with constant $C_V$, $pV^\kappa = \text{const.}$ Justify why an adiabat in the $p(V)$ diagram is steeper than the isotherm through the same point.
 
@@ -228,7 +228,7 @@ State the first law of thermodynamics precisely and prove that for a reversible 
 6. Gradient: from step 4, for the adiabat $\frac{\mathrm{d}p}{\mathrm{d}V} = -\kappa\frac{p}{V}$; from $pV = \text{const.}$, for the isotherm $-\frac{p}{V}$. Since $\kappa = C_p/C_V > 1$, the adiabat is $\kappa$ times steeper at the same point.
 7. Physically: in adiabatic expansion the gas does work at the expense of its internal energy and cools down, so the pressure falls faster than at constant temperature.
 
-### Problem 3
+### Task 3
 
 An ideal gas goes from the state $(p_1, V_1) = (2.0\,\mathrm{bar}, 1.0\,\mathrm{L})$ to the state $(p_2, V_2) = (1.0\,\mathrm{bar}, 2.0\,\mathrm{L})$ along two paths: (a) first isobarically at $2.0\,\mathrm{bar}$ to $2.0\,\mathrm{L}$, then isochorically to $1.0\,\mathrm{bar}$; (b) first isochorically to $1.0\,\mathrm{bar}$, then isobarically to $2.0\,\mathrm{L}$. Calculate the heat received by the gas along each path and justify whether heat is a state function.
 
@@ -281,7 +281,7 @@ An ideal gas undergoes a cyclic process that is a rectangle in the $p(V)$ diagra
 
 ## Drugače: Bolj natančno
 
-**Work and heat are not state functions.** In the language of differentials $\mathrm{d}W_n = \delta Q + \delta A$, where $\delta Q$ and $\delta A$ are “inexact” differentials: the integral $\int\delta A = -\int p\,\mathrm{d}V$ depends on the path in the $(V, p)$ plane. A numerical example is Problem 3 in the section “For the exam”.
+**Work and heat are not state functions.** In the language of differentials $\mathrm{d}W_n = \delta Q + \delta A$, where $\delta Q$ and $\delta A$ are “inexact” differentials: the integral $\int\delta A = -\int p\,\mathrm{d}V$ depends on the path in the $(V, p)$ plane. A numerical example is Task 3 in the section “For the exam”.
 
 **Derivation of the adiabat.** For $\delta Q = 0$ we have $nC_V\,\mathrm{d}T = -p\,\mathrm{d}V = -\frac{nRT}{V}\mathrm{d}V$. We separate the variables: $\frac{C_V}{R}\frac{\mathrm{d}T}{T} = -\frac{\mathrm{d}V}{V}$. We integrate and use $R/C_V = (C_p - C_V)/C_V = \kappa - 1$:
 

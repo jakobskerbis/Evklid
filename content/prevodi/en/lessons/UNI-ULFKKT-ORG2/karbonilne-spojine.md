@@ -228,7 +228,7 @@ You must be able to state:
 - the mechanism of aldol addition and condensation (E1cB), and the condition for a clean crossed aldol reaction;
 - which alcohol a Grignard reagent gives with methanal, with other aldehydes and with ketones.
 
-### Exercise 1
+### Task 1
 
 2-ethylhexan-1-ol, a raw material for plasticisers in PVC, is prepared industrially from butanal: an aldol condensation gives 2-ethylhex-2-enal, which is converted into the alcohol by catalytic hydrogenation (H$_2$, Ni). (a) Write the structures of the intermediates and explain why the ethyl group is on C2. (b) From $14.42\,\text{g}$ of butanal ($M = 72.11\,\text{g/mol}$), with a yield of $85.0\,\%$ for the condensation and $90.0\,\%$ for the hydrogenation: how many grams of 2-ethylhexan-1-ol ($M = 130.23\,\text{g/mol}$) do we obtain? (c) How many litres of hydrogen at $0\,°\text{C}$ and $101.3\,\text{kPa}$ ($V_\text{m} = 22.41\,\text{L/mol}$) do we need at least for the complete hydrogenation of all the enal formed?
 
@@ -244,7 +244,7 @@ You must be able to state:
 8. (c) Each molecule of the enal takes two molecules of H$_2$ (C=C and C=O): $n(\text{H}_2) = 2 \cdot 0.0850 = 0.170\,\text{mol}$, $V = 0.170\,\text{mol} \cdot 22.41\,\text{L/mol} \approx 3.81\,\text{L}$.
 9. Answer: butanal → 2-ethyl-3-hydroxyhexanal → 2-ethylhex-2-enal → 2-ethylhexan-1-ol; we obtain around $9.96\,\text{g}$ of the alcohol, and the hydrogenation needs at least $3.81\,\text{L}$ of hydrogen.
 
-### Exercise 2
+### Task 2
 
 Define a hemiacetal and an acetal exactly. Write the mechanism of the acid-catalysed reaction of ethanal with excess methanol to the acetal and explain: (a) why the acid is needed, (b) how we shift the equilibrium towards the product, (c) why we protect an aldehyde group as an acetal when we want to reduce an ester group in the same molecule with LiAlH$_4$.
 

@@ -109,7 +109,9 @@ const ENOTE = {
 };
 export const enotaPrikaza = (u, lang) => (lang === "en" && u ? String(u).replace(/a\.\s?e\./g, "AU").replace(/(?<![\p{L}\\])(\p{Ll}+)(\.?)(?!\p{L})/gu, (m, b, pika) => (ENOTE[b] ? ENOTE[b] : m)) : u);
 /** Oznake lekcije (parseSymbolsBlock) v jeziku prikaza. */
-export const oznakePrikaza = (list, lang) => (lang === "en" && list ? list.map((g) => ({ ...g, u: enotaPrikaza(g.u, lang) })) : list);
+// Decimalna vejica v formuli ali opombi oznake; »x_{1{,}2}« je seznam indeksov in ostane.
+const decimalke = (s) => (s ? s.replace(/(?<=\d)\{,\}(?=\d)/g, ".").replace(/(_\{\d)\.(?=\d\})/g, "$1{,}") : s);
+export const oznakePrikaza = (list, lang) => (lang === "en" && list ? list.map((g) => ({ ...g, u: enotaPrikaza(g.u, lang), r: decimalke(g.r), note: decimalke(g.note) })) : list);
 
 const brezVejice = (a) => String(a).replace(/\{,\}|,/, ".");
 /**

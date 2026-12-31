@@ -15,7 +15,7 @@ stanje: osnutek
 - Bounded quantifiers
   - $\forall x \in A$: $x \in A \Rightarrow P(x)$
   - $\exists x \in A$: $x \in A \wedge P(x)$
-  - mistake: “an implication with $\exists$”
+  - mistake: using an implication with $\exists$
 - Negation
   - $\neg\, \forall x\, P \sim \exists x\, \neg P$
   - $\neg\, \forall x\,(P \Rightarrow Q) \sim \exists x\,(P \wedge \neg Q)$

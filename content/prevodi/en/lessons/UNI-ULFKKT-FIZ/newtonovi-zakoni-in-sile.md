@@ -198,7 +198,7 @@ You must be able to state:
 - the derivation of the radial acceleration $a_r = \omega^2 r = v^2/r$ from the position vector;
 - the law of gravitation with its conditions (point-like or spherically symmetric bodies) and the derivations of $g = GM/R^2$, $v = \sqrt{GM/r}$ and Kepler's third law.
 
-### Problem 1
+### Task 1
 
 A bend of radius $80\,\mathrm{m}$ on a racing circuit is banked at $15^\circ$ towards the centre. The coefficient of static friction between the tyres and the road is $0.60$, $g = 9.81\,\mathrm{m/s^2}$. (a) At what speed does a car go round the bend without the help of static friction? (b) Derive an expression for the maximum speed without skidding and calculate it. (c) Justify whether a car can stand still on the bend without sliding down.
 
@@ -213,7 +213,7 @@ A bend of radius $80\,\mathrm{m}$ on a racing circuit is banked at $15^\circ$ to
 7. (c) At $v = 0$ this is equilibrium on a slope: the car stays at rest exactly when $\tan\alpha \le k_l$. Since $\tan 15^\circ \approx 0.268 \le 0.60$, the car does not slide.
 8. Answer: without static friction the car travels at about $52\,\mathrm{km/h}$, the maximum speed is $v_{\max} = \sqrt{rg(\sin\alpha + k_l\cos\alpha)/(\cos\alpha - k_l\sin\alpha)} \approx 103\,\mathrm{km/h}$, and a stationary car does not slide.
 
-### Problem 2
+### Task 2
 
 State Newton's law of gravitation precisely, with its conditions, and from it derive the speed of a satellite in a circular orbit and Kepler's third law. Justify whether the speed and the period depend on the mass of the satellite. Calculate the speed and the period of a satellite at a height of $400\,\mathrm{km}$ ($GM_Z = 3.986 \cdot 10^{14}\,\mathrm{m^3/s^2}$, $R_Z = 6371\,\mathrm{km}$).
 

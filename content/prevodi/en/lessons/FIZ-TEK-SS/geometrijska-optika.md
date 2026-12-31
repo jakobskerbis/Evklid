@@ -113,9 +113,9 @@ The whole image is left, only dimmer. Each point of the object sends rays throug
 - **Camera:** $a \gg f$, so $b$ is only slightly larger than $f$.
 - **Projector:** $a$ slightly larger than $f$; the image is far away and strongly magnified.
 - **Magnifying glass:** the object is just inside the focus. The magnification is approximately $\frac{25\,\mathrm{cm}}{f}$, where $25\,\mathrm{cm}$ is the normal viewing distance: the smallest distance at which the eye can still focus without strain.
-- **Keplerian telescope:** an objective with a large $f_\mathrm{ob}$ makes a real image of a distant object, and an eyepiece with a small $f_\mathrm{ok}$ views it like a magnifying glass. The lenses are $f_\mathrm{ob} + f_\mathrm{ok}$ apart. The **angular magnification** tells you how many times larger the angle is at which you see the object through the telescope than without it:
+- **Keplerian telescope:** an objective with a large $f_\mathrm{obj}$ makes a real image of a distant object, and an eyepiece with a small $f_\mathrm{eye}$ views it like a magnifying glass. The lenses are $f_\mathrm{obj} + f_\mathrm{eye}$ apart. The **angular magnification** tells you how many times larger the angle is at which you see the object through the telescope than without it:
 
-$$M = \frac{f_\mathrm{ob}}{f_\mathrm{ok}}$$
+$$M = \frac{f_\mathrm{obj}}{f_\mathrm{eye}}$$
 
 **A strategy for competition problems.** First draw a sketch of the rays, and only then calculate. The sketch shows whether the image is real or virtual and catches a wrong sign. With two lenses, the image of the first lens is the object for the second. The path of light is reversible: if the image is sharp at the distances $a$ and $b$, it is also sharp when you swap them.
 
@@ -182,11 +182,11 @@ $M = \frac{S}{P} = \frac{b}{a}$, then $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$
 
 From the last balcony of the opera house you watch a violinist $50\,\mathrm{m}$ away. The violin is $0.60\,\mathrm{m}$ long. Your Keplerian telescope has an objective with a focal length of $60\,\mathrm{cm}$ and an eyepiece with $2.0\,\mathrm{cm}$. At what angle do you see the violin through the telescope, and how long is the tube?
 
-**Podatki:** distance $50\,\mathrm{m}$, length of the violin $0.60\,\mathrm{m}$, $f_\mathrm{ob} = 60\,\mathrm{cm}$, $f_\mathrm{ok} = 2.0\,\mathrm{cm}$
+**Podatki:** distance $50\,\mathrm{m}$, length of the violin $0.60\,\mathrm{m}$, $f_\mathrm{obj} = 60\,\mathrm{cm}$, $f_\mathrm{eye} = 2.0\,\mathrm{cm}$
 **Iščemo:** the angle $\varepsilon$ through the telescope, the length of the tube $L$
 
 :::formula
-$M = \frac{f_\mathrm{ob}}{f_\mathrm{ok}}$, $\varepsilon = M \varepsilon_0$, $L = f_\mathrm{ob} + f_\mathrm{ok}$
+$M = \frac{f_\mathrm{obj}}{f_\mathrm{eye}}$, $\varepsilon = M \varepsilon_0$, $L = f_\mathrm{obj} + f_\mathrm{eye}$
 :::
 
 **Rešitev:**
@@ -216,7 +216,7 @@ $\varepsilon = 30 \cdot 0.012 = 0.36$ radians (the small-angle approximation), w
 - You construct an image with the parallel ray, the ray through the centre and the ray through the focus.
 - The lens and mirror equation: $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$; magnification $\frac{S}{P} = \frac{b}{a}$; for a mirror $f = \frac{r}{2}$.
 - $a > 2f$: diminished real image; $f < a < 2f$: magnified real; $a < f$: virtual upright.
-- Keplerian telescope: $M = \frac{f_\mathrm{ob}}{f_\mathrm{ok}}$, length $f_\mathrm{ob} + f_\mathrm{ok}$.
+- Keplerian telescope: $M = \frac{f_\mathrm{obj}}{f_\mathrm{eye}}$, length $f_\mathrm{obj} + f_\mathrm{eye}$.
 
 ## Drugače: Z analogijo
 
@@ -338,9 +338,9 @@ P | size of the object | | m
 S | size of the image | S = P\,\frac{b}{a} | m
 M | magnification | | – | for a telescope, the angular magnification
 r | radius of curvature of the mirror | r = 2f | m
-f_\mathrm{ob} | focal length of the objective | | m
-f_\mathrm{ok} | focal length of the eyepiece | | m
+f_\mathrm{obj} | focal length of the objective | | m
+f_\mathrm{eye} | focal length of the eyepiece | | m
 \varepsilon_0 | angle at which you see the object without the telescope | | rad
 \varepsilon | angle at which you see the object through the telescope | \varepsilon = M\varepsilon_0 | rad
-L | length of the telescope tube | L = f_\mathrm{ob} + f_\mathrm{ok} | m
+L | length of the telescope tube | L = f_\mathrm{obj} + f_\mathrm{eye} | m
 :::

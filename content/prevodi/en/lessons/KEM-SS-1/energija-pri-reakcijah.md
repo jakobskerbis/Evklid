@@ -92,21 +92,21 @@ In the simulation below, “Enthalpy of reaction and activation energy”, choos
 
 **7. Standard enthalpy of formation.** $\Delta H$ depends somewhat on pressure and temperature, so tables give values at **standard conditions**: $100\,\mathrm{kPa}$ and usually $25\,^\circ\mathrm{C}$. The sign $^\circ$ on $\Delta H$ means “standard”. The **standard state** of a substance is its pure, most stable form at these conditions: oxygen as $\mathrm{O_2(g)}$, carbon as graphite $\mathrm{C(s)}$, bromine as $\mathrm{Br_2(l)}$, water as $\mathrm{H_2O(l)}$.
 
-The **standard enthalpy of formation** $\Delta H_\mathrm{tv}^\circ$ is the enthalpy of reaction for the formation of **$1\,\mathrm{mol}$ of a compound from its elements** in their standard states (in international sources $\Delta H_\mathrm{f}^\circ$). The unit is $\mathrm{kJ/mol}$, per mole of the compound formed. The thermochemical equation for the formation of water is:
+The **standard enthalpy of formation** $\Delta H_\mathrm{f}^\circ$ is the enthalpy of reaction for the formation of **$1\,\mathrm{mol}$ of a compound from its elements** in their standard states (in international sources $\Delta H_\mathrm{f}^\circ$). The unit is $\mathrm{kJ/mol}$, per mole of the compound formed. The thermochemical equation for the formation of water is:
 
 $$\mathrm{H_2(g) + \tfrac{1}{2}\,O_2(g) \rightarrow H_2O(l)}$$
 
-with $\Delta H_\mathrm{tv}^\circ(\mathrm{H_2O, l}) = -285.8\,\mathrm{kJ/mol}$. The fractional coefficient is correct here: there must be exactly $1\,\mathrm{mol}$ of the product, and the reactants must be only elements in their standard states.
+with $\Delta H_\mathrm{f}^\circ(\mathrm{H_2O, l}) = -285.8\,\mathrm{kJ/mol}$. The fractional coefficient is correct here: there must be exactly $1\,\mathrm{mol}$ of the product, and the reactants must be only elements in their standard states.
 
-For an **element in its standard state** $\Delta H_\mathrm{tv}^\circ = 0$: $\mathrm{O_2(g)}$ forms from $\mathrm{O_2(g)}$, so nothing changes. Other forms of the same element have a value different from zero, for example ozone $\mathrm{O_3(g)}$ or diamond.
+For an **element in its standard state** $\Delta H_\mathrm{f}^\circ = 0$: $\mathrm{O_2(g)}$ forms from $\mathrm{O_2(g)}$, so nothing changes. Other forms of the same element have a value different from zero, for example ozone $\mathrm{O_3(g)}$ or diamond.
 
-**Preveri:** What is $\Delta H_\mathrm{tv}^\circ$ for $\mathrm{N_2(g)}$? *Odgovor: $0$, because nitrogen is an element in its standard state.*
+**Preveri:** What is $\Delta H_\mathrm{f}^\circ$ for $\mathrm{N_2(g)}$? *Odgovor: $0$, because nitrogen is an element in its standard state.*
 
 The **standard enthalpy of reaction** $\Delta H_\mathrm{r}^\circ$ applies to any reaction at standard conditions, exactly as it is written, with all the coefficients. The enthalpy of formation is a special case of it: a single product, $1\,\mathrm{mol}$, from elements. The equation $\mathrm{2\,H_2(g) + O_2(g) \rightarrow 2\,H_2O(l)}$ is therefore not a formation equation, because $2\,\mathrm{mol}$ of water form. Its enthalpy of reaction is twice the enthalpy of formation: $2 \cdot (-285.8) = -571.6$, so $-571.6\,\mathrm{kJ}$, rounded to $-572\,\mathrm{kJ}$ as above. The combustion of methane is not a formation reaction either, because methane is among the reactants, and these may only be elements.
 
 The enthalpies of formation of all substances are measured from the same starting point, from the elements with the value $0$. So you can calculate the enthalpy of any reaction from a table: the sum for the products minus the sum for the reactants, with each value multiplied by the coefficient $\nu$ from the equation.
 
-$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{products}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reactants}) \end{aligned}$$
+$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{products}) \\ & - \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{reactants}) \end{aligned}$$
 
 This is the same idea as the formula for $\Delta H$ in point 4: the enthalpy of formation is the “height” of a substance on the energy diagram, measured from the elements. Read the coefficient as an amount in moles, so the result is in $\mathrm{kJ}$.
 
@@ -200,11 +200,11 @@ From the standard enthalpies of formation, calculate the standard enthalpy of re
 
 $$\begin{aligned} &\mathrm{CH_4(g) + 2\,O_2(g)} \\ &\rightarrow \mathrm{CO_2(g) + 2\,H_2O(l)} \end{aligned}$$
 
-**Podatki:** $\Delta H_\mathrm{tv}^\circ(\mathrm{CH_4, g}) = -74.8\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{tv}^\circ(\mathrm{CO_2, g}) = -393.5\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{tv}^\circ(\mathrm{H_2O, l}) = -285.8\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{tv}^\circ(\mathrm{O_2, g}) = 0$ (element in its standard state)
+**Podatki:** $\Delta H_\mathrm{f}^\circ(\mathrm{CH_4, g}) = -74.8\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{f}^\circ(\mathrm{CO_2, g}) = -393.5\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{f}^\circ(\mathrm{H_2O, l}) = -285.8\,\mathrm{kJ/mol}$, $\Delta H_\mathrm{f}^\circ(\mathrm{O_2, g}) = 0$ (element in its standard state)
 **Iščemo:** standard enthalpy of reaction $\Delta H_\mathrm{r}^\circ$
 
 :::formula
-$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{products}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reactants}) \end{aligned}$$
+$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{products}) \\ & - \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{reactants}) \end{aligned}$$
 :::
 
 **Rešitev:**
@@ -231,9 +231,9 @@ $$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv
 - The reverse reaction has the opposite sign of $\Delta H$.
 - Breaking bonds uses energy, forming bonds releases it; the sign of $\Delta H$ depends on the difference.
 - The activation energy is needed to start a reaction and is not the same as $\Delta H$.
-- The **standard enthalpy of formation** $\Delta H_\mathrm{tv}^\circ$ is for the formation of $1\,\mathrm{mol}$ of a compound from its elements in their standard states; for an element in its standard state it is $0$. From a table:
+- The **standard enthalpy of formation** $\Delta H_\mathrm{f}^\circ$ is for the formation of $1\,\mathrm{mol}$ of a compound from its elements in their standard states; for an element in its standard state it is $0$. From a table:
 
-$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{products}) \\ & - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reactants}) \end{aligned}$$
+$$\begin{aligned} \Delta H_\mathrm{r}^\circ = {} & \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{products}) \\ & - \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{reactants}) \end{aligned}$$
 
 ## Drugače: Na sliki
 
@@ -347,6 +347,6 @@ n | amount of substance | n = \frac{m}{M} | mol
 \nu | coefficient of a substance in the equation | | – | e.g. $2$ for $\mathrm{2\,H_2}$
 m | mass | m = n \cdot M | g
 M | molar mass | M = \frac{m}{n} | g/mol
-\Delta H_\mathrm{tv} | standard enthalpy of formation $\Delta H_\mathrm{tv}^\circ$ | | kJ/mol | formation of $1\,\mathrm{mol}$ of a compound from its elements; for an element in its standard state $0$
-\Delta H_\mathrm{r} | standard enthalpy of reaction $\Delta H_\mathrm{r}^\circ$ | \Delta H_\mathrm{r}^\circ = \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{products}) - \sum \nu\,\Delta H_\mathrm{tv}^\circ(\text{reactants}) | kJ | for the equation as written
+\Delta H_\mathrm{f} | standard enthalpy of formation $\Delta H_\mathrm{f}^\circ$ | | kJ/mol | formation of $1\,\mathrm{mol}$ of a compound from its elements; for an element in its standard state $0$
+\Delta H_\mathrm{r} | standard enthalpy of reaction $\Delta H_\mathrm{r}^\circ$ | \Delta H_\mathrm{r}^\circ = \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{products}) - \sum \nu\,\Delta H_\mathrm{f}^\circ(\text{reactants}) | kJ | for the equation as written
 :::

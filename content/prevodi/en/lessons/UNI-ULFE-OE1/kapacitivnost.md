@@ -126,9 +126,9 @@ $C' = \frac{2\pi\varepsilon_0}{\ln(b/a)}$ (air); the parts of the probe are in p
 
 ### Example 3: a cable with two-layer insulation
 
-A coaxial cable has an inner conductor of radius $a = 1.0\,\mathrm{mm}$ and an outer conductor with an inner radius of $b = 8.0\,\mathrm{mm}$. Up to the radius $r_1 = 3.0\,\mathrm{mm}$ there is a layer with $\varepsilon_{r1} = 4.0$, and beyond it a layer with $\varepsilon_{r2} = 2.5$. Both materials withstand at most $E_{\text{dop}} = 10\,\mathrm{MV/m}$. What is the greatest permissible voltage? Calculate the capacitance per metre, the field on both sides of the boundary between the layers and the energy per metre at this voltage.
+A coaxial cable has an inner conductor of radius $a = 1.0\,\mathrm{mm}$ and an outer conductor with an inner radius of $b = 8.0\,\mathrm{mm}$. Up to the radius $r_1 = 3.0\,\mathrm{mm}$ there is a layer with $\varepsilon_{r1} = 4.0$, and beyond it a layer with $\varepsilon_{r2} = 2.5$. Both materials withstand at most $E_{\text{allow}} = 10\,\mathrm{MV/m}$. What is the greatest permissible voltage? Calculate the capacitance per metre, the field on both sides of the boundary between the layers and the energy per metre at this voltage.
 
-**Podatki:** $a = 1.0\,\mathrm{mm}$, $r_1 = 3.0\,\mathrm{mm}$, $b = 8.0\,\mathrm{mm}$, $\varepsilon_{r1} = 4.0$, $\varepsilon_{r2} = 2.5$, $E_{\text{dop}} = 10\,\mathrm{MV/m}$
+**Podatki:** $a = 1.0\,\mathrm{mm}$, $r_1 = 3.0\,\mathrm{mm}$, $b = 8.0\,\mathrm{mm}$, $\varepsilon_{r1} = 4.0$, $\varepsilon_{r2} = 2.5$, $E_{\text{allow}} = 10\,\mathrm{MV/m}$
 **Iščemo:** $U_{\max}$, $C'$, $E$ at the boundary in both layers, $W'$
 
 :::formula
@@ -139,7 +139,7 @@ $E = \frac{Q'}{2\pi\varepsilon_0\varepsilon_r r}$; $\quad U = \frac{Q'}{2\pi\var
 
 1. $D = Q'/(2\pi r)$ is continuous across the boundary (the layers are perpendicular to the field, a series connection). In each layer $E$ falls as $1/r$, so it is greatest at the layer's inner edge.
 2. Let us write $k = Q'/(2\pi\varepsilon_0)$ (unit $\mathrm{V}$). The inner layer has its maximum at $r = a$: $E = k/(\varepsilon_{r1}a)$. The outer one at $r = r_1$: $E = k/(\varepsilon_{r2}r_1)$.
-3. The condition $E \le E_{\text{dop}}$ gives $k \le E_{\text{dop}}\varepsilon_{r1}a = 4.0 \cdot 10^4\,\mathrm{V}$ (inner) and $k \le E_{\text{dop}}\varepsilon_{r2}r_1 = 7.5 \cdot 10^4\,\mathrm{V}$ (outer). The smaller value decides: $k = 4.0 \cdot 10^4\,\mathrm{V}$.
+3. The condition $E \le E_{\text{allow}}$ gives $k \le E_{\text{allow}}\varepsilon_{r1}a = 4.0 \cdot 10^4\,\mathrm{V}$ (inner) and $k \le E_{\text{allow}}\varepsilon_{r2}r_1 = 7.5 \cdot 10^4\,\mathrm{V}$ (outer). The smaller value decides: $k = 4.0 \cdot 10^4\,\mathrm{V}$.
 4. The square bracket: $\frac{\ln 3}{4.0} + \frac{\ln(8/3)}{2.5} \approx 0.2747 + 0.3923 = 0.6670$.
 5. $U_{\max} = 4.0 \cdot 10^4 \cdot 0.6670\,\mathrm{V} \approx 26.7\,\mathrm{kV}$.
 6. $C' = \frac{2\pi\varepsilon_0}{0.6670} \approx 83.4\,\mathrm{pF/m}$.
@@ -199,14 +199,14 @@ You must be able to state:
 
 ### Task 1
 
-Answer the question from the introduction: a cable with an inner radius of the outer conductor of $b = 8.0\,\mathrm{mm}$, polyethylene with $\varepsilon_r = 2.3$ and a permissible field of $E_{\text{dop}} = 10\,\mathrm{MV/m}$. (a) At which $a$ is the permissible voltage greatest, and what is it? (b) Compare with $a = 1.0\,\mathrm{mm}$ and $a = 2.0\,\mathrm{mm}$. (c) At the optimal $a$, what are the capacitance per metre and the energy per metre at the greatest voltage?
+Answer the question from the introduction: a cable with an inner radius of the outer conductor of $b = 8.0\,\mathrm{mm}$, polyethylene with $\varepsilon_r = 2.3$ and a permissible field of $E_{\text{allow}} = 10\,\mathrm{MV/m}$. (a) At which $a$ is the permissible voltage greatest, and what is it? (b) Compare with $a = 1.0\,\mathrm{mm}$ and $a = 2.0\,\mathrm{mm}$. (c) At the optimal $a$, what are the capacitance per metre and the energy per metre at the greatest voltage?
 
 **Rešitev:**
 
-1. The greatest field is next to the inner conductor: $E(a) = \frac{U}{a\ln(b/a)}$. The condition $E(a) = E_{\text{dop}}$ gives $U_{\max}(a) = E_{\text{dop}}\,a\ln(b/a)$. The permittivity cancels.
-2. The derivative with respect to $a$: $\frac{\mathrm{d}U_{\max}}{\mathrm{d}a} = E_{\text{dop}}\left[\ln(b/a) - 1\right]$. It is zero at $\ln(b/a) = 1$, so $a = b/e$.
+1. The greatest field is next to the inner conductor: $E(a) = \frac{U}{a\ln(b/a)}$. The condition $E(a) = E_{\text{allow}}$ gives $U_{\max}(a) = E_{\text{allow}}\,a\ln(b/a)$. The permittivity cancels.
+2. The derivative with respect to $a$: $\frac{\mathrm{d}U_{\max}}{\mathrm{d}a} = E_{\text{allow}}\left[\ln(b/a) - 1\right]$. It is zero at $\ln(b/a) = 1$, so $a = b/e$.
 3. For $a < b/e$ the derivative is positive, for $a > b/e$ negative, so this is a maximum.
-4. $a = 8.0/e\,\mathrm{mm} \approx 2.94\,\mathrm{mm}$; since $\ln(b/a) = 1$, we have $U_{\max} = E_{\text{dop}}\,a \approx 10^7 \cdot 2.943 \cdot 10^{-3}\,\mathrm{V} \approx 29.4\,\mathrm{kV}$.
+4. $a = 8.0/e\,\mathrm{mm} \approx 2.94\,\mathrm{mm}$; since $\ln(b/a) = 1$, we have $U_{\max} = E_{\text{allow}}\,a \approx 10^7 \cdot 2.943 \cdot 10^{-3}\,\mathrm{V} \approx 29.4\,\mathrm{kV}$.
 5. (b) $a = 1.0\,\mathrm{mm}$: $U = 10^7 \cdot 10^{-3}\ln 8\,\mathrm{V} \approx 20.8\,\mathrm{kV}$; $a = 2.0\,\mathrm{mm}$: $U = 10^7 \cdot 2 \cdot 10^{-3}\ln 4\,\mathrm{V} \approx 27.7\,\mathrm{kV}$. The optimum is shallow: $\pm 30\,\%$ around $b/e$ loses only a few per cent.
 6. (c) At $\ln(b/a) = 1$ we have $C' = 2\pi\varepsilon_0\varepsilon_r \approx 2\pi \cdot 8.854 \cdot 10^{-12} \cdot 2.3\,\mathrm{F/m} \approx 128\,\mathrm{pF/m}$.
 7. $W' = \frac{1}{2} \cdot 128 \cdot 10^{-12} \cdot (29.43 \cdot 10^3)^2\,\mathrm{J/m} \approx 0.055\,\mathrm{J/m}$.
@@ -380,7 +380,7 @@ U | voltage between the conductors | | V
 \varepsilon_{r1}, \varepsilon_{r2} | relative permittivities of the layers | | –
 D | electric flux density | D = \varepsilon E | C/m^2
 E | electric field strength | E = \frac{D}{\varepsilon} | V/m
-E_{\text{dop}}, E_p | permissible or breakdown field strength | | V/m
+E_{\text{allow}}, E_p | permissible or breakdown field strength | | V/m
 a | radius of the inner conductor | | m
 b | inner radius of the outer conductor | | m
 r | distance from the axis or centre | | m

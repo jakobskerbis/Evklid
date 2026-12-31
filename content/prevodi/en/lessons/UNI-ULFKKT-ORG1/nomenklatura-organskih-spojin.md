@@ -32,7 +32,7 @@ Example: *4-hydroxy-4-methylpentan-2-one*: prefixes *4-hydroxy* and *4-methyl*, 
 
 A saturated chain has the ending **-ane**, a double bond **-ene**, a triple bond **-yne**: ethane, ethene, ethyne; propane, propene, propyne. We mark the position of the bond with a locant before the ending: *but-1-ene* ($\mathrm{CH_2{=}CH{-}CH_2{-}CH_3}$), *but-2-yne*. With two double bonds we write *-diene*: *buta-1,3-diene*. In older textbooks you will also find the form *1-butene*; the meaning is the same.
 
-We mark a ring with the prefix **cyclo-**: cyclopropane, cyclohexane, cyclohexene. Benzene has its own name; we mark substituents on benzene with the locants $1$ to $6$ (with two substituents also *ortho* $= 1.2$, *meta* $= 1.3$, *para* $= 1.4$).
+We mark a ring with the prefix **cyclo-**: cyclopropane, cyclohexane, cyclohexene. Benzene has its own name; we mark substituents on benzene with the locants $1$ to $6$ (with two substituents also *ortho* $= 1\text{,}2$, *meta* $= 1\text{,}3$, *para* $= 1\text{,}4$).
 
 **3. Alkyl groups.** A group formed by removing one hydrogen from an alkane is named with the ending **-yl**: methyl $\mathrm{{-}CH_3}$, ethyl $\mathrm{{-}CH_2CH_3}$, propyl $\mathrm{{-}CH_2CH_2CH_3}$, butyl. Common branched groups: *isopropyl* (propan-2-yl, $\mathrm{{-}CH(CH_3)_2}$) and *tert-butyl* ($\mathrm{{-}C(CH_3)_3}$). Halogens as substituents are called *fluoro*, *chloro*, *bromo*, *iodo*; the group $\mathrm{{-}NO_2}$ is *nitro*, and $\mathrm{{-}OCH_3}$ is *methoxy*.
 

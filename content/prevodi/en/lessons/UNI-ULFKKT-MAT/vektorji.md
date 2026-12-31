@@ -82,7 +82,7 @@ $(\vec{b}, \vec{a}, \vec{c}) = (\vec{b} \times \vec{a}) \cdot \vec{c} = -(\vec{a
 
 $$\vec{r} = \vec{r}_0 + t\,\vec{s}, \quad t \in \mathbb{R}, \qquad \text{or} \qquad \frac{x - x_0}{s_1} = \frac{y - y_0}{s_2} = \frac{z - z_0}{s_3}.$$
 
-The first form is **parametric** (vector form), the second is **canonical** (if some $s_i = 0$, the corresponding numerator must be equal to $0$). The line through points $A$ and $B$ has direction vector $\overrightarrow{AB}$.
+The first form is **parametric** (vector form), the second is the **symmetric** (canonical) form (if some $s_i = 0$, the corresponding numerator must be equal to $0$). The line through points $A$ and $B$ has direction vector $\overrightarrow{AB}$.
 
 **6. The plane.** A plane is determined by a point $T_0$ and a **normal** $\vec{n} = (a, b, c)$, perpendicular to the plane. For every point $T$ of the plane $\vec{n} \cdot (\vec{r} - \vec{r}_0) = 0$, which gives
 
@@ -327,7 +327,7 @@ So the line pierces the plane at the point $(-2, 4, -5)$ at an angle of approxim
 > The coefficients of $x$, $y$ and $z$ are the components of the normal; the right-hand side $7$ only shifts the plane.
 
 :::simboli
-\vec{a} | vector a | | | |a| je njegova dolžina
+\vec{a} | vector a | | | |a| is its length
 a_1, a_2, a_3 | components of vector a | | |
 \vec{b} | vector b | | |
 b_1, b_2, b_3 | components of vector b | | |

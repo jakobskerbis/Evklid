@@ -20,7 +20,7 @@ stanje: osnutek
 - Condensation polymerisation
   - two functional groups per monomer
   - a small molecule splits off, usually water: PET, nylon
-  - mistake: the unit is not the sum of the monomers
+  - careful: the unit is not the sum of the monomers
 - Molar mass
   - $M_n = \sum x_i M_i$
   - $M_w = \sum w_i M_i$, always $M_w \geq M_n$

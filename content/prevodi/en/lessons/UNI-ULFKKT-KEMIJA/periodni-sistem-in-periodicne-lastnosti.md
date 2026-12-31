@@ -213,7 +213,7 @@ You must be able to state:
 - the precise definitions of $I_1$ and $I_k$, the justification of $I_{k+1} > I_k$ and of the exceptions Be/B and N/O;
 - the definition of electron affinity and Pauling's definition of electronegativity, and the difference between them.
 
-### Problem 1
+### Task 1
 
 The bond dissociation energies are $D(\mathrm{H{-}H}) = 436\,\mathrm{kJ/mol}$, $D(\mathrm{Cl{-}Cl}) = 243\,\mathrm{kJ/mol}$, $D(\mathrm{H{-}Cl}) = 432\,\mathrm{kJ/mol}$ and $D(\mathrm{F{-}F}) = 158\,\mathrm{kJ/mol}$; $1\,\mathrm{eV}$ per molecule corresponds to $96.49\,\mathrm{kJ/mol}$. (a) Using Pauling's definition and $\chi(\mathrm{H}) = 2.20$, calculate the electronegativity of chlorine, estimate the fraction of ionic character of the $\mathrm{H{-}Cl}$ bond with $1 - \mathrm{e}^{-(\Delta\chi)^2/4}$ and classify the bond. (b) Using the reverse calculation, estimate $D(\mathrm{Cl{-}F})$ if $\chi(\mathrm{F}) = 3.98$ and $\chi(\mathrm{Cl}) = 3.16$, and compare the estimate with the measured value of about $251\,\mathrm{kJ/mol}$.
 
@@ -228,7 +228,7 @@ The bond dissociation energies are $D(\mathrm{H{-}H}) = 436\,\mathrm{kJ/mol}$, $
 7. The estimate is too high by a factor of $265/251 \approx 1.06$, that is, by about $6\,\%$: Pauling's relation is empirical.
 8. Answer: $\chi(\mathrm{Cl}) \approx 3.18$, the $\mathrm{H{-}Cl}$ bond is polar covalent with about $21\,\%$ ionic character; the estimate $D(\mathrm{Cl{-}F}) \approx 265\,\mathrm{kJ/mol}$ is about $6\,\%$ above the measured value.
 
-### Problem 2
+### Task 2
 
 Define the first and second ionisation energies precisely. Justify why $I_2 > I_1$ for every atom. Using Slater's rule, derive by how much $Z_\mathrm{eff}$ for an outer electron increases between neighbouring elements from B to Ne, and justify why nevertheless $I_1(\mathrm{B}) < I_1(\mathrm{Be})$ and $I_1(\mathrm{O}) < I_1(\mathrm{N})$.
 

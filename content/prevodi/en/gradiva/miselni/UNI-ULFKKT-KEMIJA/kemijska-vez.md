@@ -10,7 +10,7 @@ stanje: osnutek
   - lattice enthalpy: larger charges, smaller ions
   - Born–Haber cycle by Hess's law
 - Lewis structures
-  - $\mathrm{FN}$ = valence − non-bonding − $\tfrac{1}{2}$ bonding
+  - $\mathrm{FC}$ = valence − non-bonding − $\tfrac{1}{2}$ bonding
   - resonance: delocalised $\pi$, average bond order
 - VSEPR model
   - $2$, $3$, $4$ groups: $180^\circ$; $120^\circ$; $109.5^\circ$

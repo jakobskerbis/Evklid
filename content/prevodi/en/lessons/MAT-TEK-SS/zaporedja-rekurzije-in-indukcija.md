@@ -21,8 +21,8 @@ The body and the tank have nothing in common, but the calculation is the same bo
 | 1 | 100 | 100 |
 | 2 | 150 | 50 |
 | 3 | 175 | 25 |
-| 4 | 187,5 | 12,5 |
-| 5 | 193,75 | 6,25 |
+| 4 | 187.5 | 12.5 |
+| 5 | 193.75 | 6.25 |
 
 The right-hand column tells us everything: the distance to $200$ halves every day. On a number line these are jumps that get shorter and shorter:
 
@@ -63,11 +63,11 @@ The same trick solves the Towers of Hanoi, where we move a tower of discs to ano
 | $n$ | $a_n$ | $a_n : a_{n-1}$ |
 |---|---|---|
 | 2 | 3 | 3 |
-| 3 | 5 | 1,667 |
-| 4 | 11 | 2,2 |
-| 5 | 21 | 1,909 |
-| 6 | 43 | 2,048 |
-| 7 | 85 | 1,977 |
+| 3 | 5 | 1.667 |
+| 4 | 11 | 2.2 |
+| 5 | 21 | 1.909 |
+| 6 | 43 | 2.048 |
+| 7 | 85 | 1.977 |
 
 The ratio jumps around $2$: once above, once below. The growth is almost geometric with the ratio $2$, with a small correction that changes sign.
 

@@ -121,9 +121,9 @@ k | scale factor of similarity | | | how many times longer a side of the larger 
 |---|---|---|
 | Cube | $P = 6 a^2$ | $V = a^3$, $\; D = a\sqrt{3}$ |
 | Cuboid | $P = 2 (a b + a c + b c)$ | $V = a b c$, $\; D = \sqrt{a^2 + b^2 + c^2}$ |
-| Prism | $P = 2 O + S_{pl}$ | $V = O \cdot v$ |
+| Prism | $P = 2 O + S_{lat}$ | $V = O \cdot v$ |
 | Cylinder | $P = 2 \pi r^2 + 2 \pi r v$ | $V = \pi r^2 v$ |
-| Pyramid | $P = O + S_{pl}$ | $V = \dfrac{O \cdot v}{3}$ |
+| Pyramid | $P = O + S_{lat}$ | $V = \dfrac{O \cdot v}{3}$ |
 | Cone | $P = \pi r^2 + \pi r s$ | $V = \dfrac{\pi r^2 v}{3}$, $\; s^2 = r^2 + v^2$ |
 | Sphere | $P = 4 \pi r^2$ | $V = \dfrac{4 \pi r^3}{3}$ |
 
@@ -134,7 +134,7 @@ a | edge of the cube (for a cuboid: length) | | |
 b, c | edges of the cuboid (width and height) | | |
 D | space diagonal | | | the line segment through the inside of the solid that joins opposite vertices
 O | area of the base | | |
-S_{pl} | lateral surface area | | | the sum of the areas of the side faces
+S_{lat} | lateral surface area | | | the sum of the areas of the side faces
 v | height of the solid | | |
 r | radius | | | for a cylinder and a cone the radius of the base, for a sphere the radius of the sphere
 s | slant height of the cone | s^2 = r^2 + v^2 | | the line segment from the apex to the edge of the base

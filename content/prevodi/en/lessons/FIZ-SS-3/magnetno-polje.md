@@ -136,8 +136,8 @@ $B = \dfrac{\mu_0\, I}{2\pi\, r}$
 
 In a simplified model, the plate for deactivating security tags contains a coil with $200$ turns, $5\,\mathrm{cm}$ long. When a button is pressed, a current of $4\,\mathrm{A}$ flows. What is the magnetic flux density in the coil? How many times larger is it than the field of a fridge magnet ($5\,\mathrm{mT}$)?
 
-**Podatki:** $N = 200$, $l = 5\,\mathrm{cm}$, $I = 4\,\mathrm{A}$, $B_\mathrm{hl} = 5\,\mathrm{mT}$, $\mu_0 = 4\pi\cdot10^{-7}\,\mathrm{V\,s/(A\,m)}$
-**Iščemo:** $B$ in the coil and the ratio $B / B_\mathrm{hl}$
+**Podatki:** $N = 200$, $l = 5\,\mathrm{cm}$, $I = 4\,\mathrm{A}$, $B_\mathrm{fridge} = 5\,\mathrm{mT}$, $\mu_0 = 4\pi\cdot10^{-7}\,\mathrm{V\,s/(A\,m)}$
+**Iščemo:** $B$ in the coil and the ratio $B / B_\mathrm{fridge}$
 
 :::formula
 $B = \dfrac{\mu_0\, N\, I}{l}$

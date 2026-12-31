@@ -23,10 +23,10 @@ You can already add, subtract, multiply and divide natural numbers with written 
 **1. Addition and subtraction.** With natural numbers we write one number under the other lined up on the right, because that is where the ones are. In decimal numbers the ones are just before the decimal point. So we write the numbers **point under point**. We fill the missing places with zeros, which do not change the value. You put $2.5\,\text{kg}$ of potatoes in a bowl and then another $0.75\,\text{kg}$:
 
 ```
-  2,50
-+ 0,75
+  2.50
++ 0.75
 ------
-  3,25
+  3.25
 ```
 
 Then we calculate as with natural numbers and write the decimal point under the decimal points. There are $3.25\,\text{kg}$ of potatoes in the bowl.

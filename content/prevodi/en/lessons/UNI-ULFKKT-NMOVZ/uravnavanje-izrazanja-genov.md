@@ -209,7 +209,7 @@ You must be able to state:
 - reasoning with a partial diploid: why $lacI^-$ is recessive and acts in trans, $O^c$ is cis-dominant and $lacI^s$ is dominant;
 - eukaryotic control: general and specific transcription factors, enhancers and silencers, combinatorial control.
 
-### Problem 1
+### Task 1
 
 In a model, full transcription of one *lac* copy is $1$, a bound repressor reduces it $1000$-fold, the absence of CAP–cAMP $50$-fold, and the effects multiply. A partial diploid has $lacI^-\,O^+\,lacZ^+$ on the chromosome and $lacI^+\,O^c\,lacZ^+$ on the plasmid F' (each copy is present once in the cell). (a) Calculate the total *lacZ* transcription for all four combinations of glucose and lactose. (b) What is the induction ratio (with lactose versus without it, both without glucose) for this diploid and for the wild type? (c) At full induction the wild type has $3000$ molecules of β-galactosidase. How many does the diploid have without glucose and without lactose, if the number of molecules is proportional to transcription?
 
@@ -225,7 +225,7 @@ In a model, full transcription of one *lac* copy is $1$, a bound repressor reduc
 8. Molecules without lactose: $3000 \cdot 1.001 = 3003$.
 9. Answer: (a) $2$; $0.04$; $1.001$; $0.02002$. (b) The diploid is induced only about $2$-fold, the wild type $1000$-fold: because of the cis-dominant $O^c$ the diploid is practically constitutive. (c) $3003$ molecules, practically as many as the wild type at full induction.
 
-### Problem 2
+### Task 2
 
 Define precisely negative control and the inducible and repressible operon. Justify why the mutation $O^c$ is cis-dominant while the mutation $lacI^-$ is recessive. Then derive the phenotype, without glucose and both with and without lactose, of the partial diploid $lacI^s\,O^+\,lacZ^+ / \mathrm{F'}\,lacI^+\,O^+\,lacZ^+$, where the repressor $lacI^s$ does not bind the inducer.
 

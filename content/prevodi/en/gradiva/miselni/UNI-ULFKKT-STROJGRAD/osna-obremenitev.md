@@ -11,7 +11,7 @@ stanje: osnutek
   - $\sigma = N/A$, $N$ by the method of sections
   - plane cross-sections, Saint-Venant's principle
 - Strength condition
-  - $|\sigma| \le \sigma_\mathrm{dop} = R_\mathrm{e}/S$
+  - $|\sigma| \le \sigma_\mathrm{allow} = R_\mathrm{e}/S$
   - a slender bar in compression: buckling as well
 - Thermal expansion
   - $\Delta L_T = \alpha\,\Delta T\,L$, without the cross-section

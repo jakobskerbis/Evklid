@@ -19,7 +19,7 @@ stanje: osnutek
 - Mathematical induction
   - base case $P(0)$ and step $P(n) \Rightarrow P(n+1)$
   - equivalent: strong induction, well-ordering
-  - mistake: the step fails for a small $n$
+  - careful: the step can fail for a small $n$
 - Axiom of choice
   - a choice function for a family of non-empty sets
   - finite families: ZF is enough

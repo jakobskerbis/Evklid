@@ -350,7 +350,7 @@ You must be able to state:
 - $\langle x^2\rangle$, $\langle p^2\rangle$ and the uncertainty product in the state $\psi_n$;
 - the selection rule, the isotope shift and three signs of anharmonicity.
 
-### Problem 1
+### Task 1
 
 A $\mathrm{^{40}Ca^+}$ ion with mass $6.636 \cdot 10^{-26}\,\mathrm{kg}$ and charge $q = 1.602 \cdot 10^{-19}\,\mathrm C$ is in the ground state of a trap which along the $x$ axis is a harmonic oscillator with frequency $1.000\,\mathrm{MHz}$. We suddenly switch on a weak uniform electric field $\mathcal E = 0.100\,\mathrm{V/m}$ in the direction of the axis (the data for the trap are invented). (a) Find the new energy levels. (b) With what probability is the ion in the *new* ground state immediately after the field is switched on? (c) What is the expectation value of the energy above the new ground state?
 
@@ -369,7 +369,7 @@ A $\mathrm{^{40}Ca^+}$ ion with mass $6.636 \cdot 10^{-26}\,\mathrm{kg}$ and cha
 7. (c) The kinetic part does not change, and the new potential part $\frac{1}{2}m\omega^2\langle(x - d)^2\rangle$ is larger by $\frac{1}{2}m\omega^2d^2$. The excess is $\frac{1}{2}m\omega^2d^2 = \hbar\omega\,\dfrac{d^2}{2b^2} \approx 0.074\,\hbar\omega$.
 8. Answer: all the levels are lowered by $0.074\,\hbar\omega$, the ion is in the new ground state with probability $92.9\,\%$, and on average it is $0.074\,\hbar\omega$ above it.
 
-### Problem 2
+### Task 2
 
 (a) A particle of mass $m$ experiences $V = \frac{1}{2}m\omega^2x^2$ for $x > 0$ and an infinite wall at $x = 0$. Find the energies and $\langle x\rangle$ in the ground state. (b) A particle moves in a plane with $V = \frac{1}{2}m\omega^2(x^2 + y^2)$. Find the energies and the degeneracies. (c) In the $y$ direction we increase the spring constant to four times its value. What happens to the degeneracies?
 
@@ -384,7 +384,7 @@ A $\mathrm{^{40}Ca^+}$ ion with mass $6.636 \cdot 10^{-26}\,\mathrm{kg}$ and cha
 5. (c) The frequency in the $y$ direction doubles: $E = \hbar\omega\left(n_x + 2n_y + \frac{3}{2}\right)$. For $n = n_x + 2n_y$, $n_y = 0, 1, \dots$ up to $n/2$, rounded down, are possible.
 6. Answer: the degeneracies are $1, 1, 2, 2, 3, 3, \dots$ instead of $1, 2, 3, 4, \dots$ They do not disappear completely, because the ratio of the frequencies is an integer; with an irrational ratio all the levels would be non-degenerate.
 
-### Problem 3
+### Task 3
 
 a) From the definitions of $\hat a$ and $\hat a^\dagger$ calculate the commutator and prove that the operator $\hat a^\dagger\hat a$ has no non-integer and no negative eigenvalues. b) Derive $\sigma_x\sigma_p$ in the state $\psi_n$. c) Justify whether this is true: “A molecule in the vibrational ground state cannot absorb infrared light, because its zero-point energy cannot be used up.”
 
@@ -448,7 +448,7 @@ $$\frac{\mathrm d\langle x\rangle}{\mathrm dt} = \frac{\langle p\rangle}{\mu}$$
 
 $$\frac{\mathrm d\langle p\rangle}{\mathrm dt} = -k\langle x\rangle$$
 
-so $\langle x\rangle$ either oscillates with exactly the angular frequency $\omega$ or is at rest. In stationary states it is at rest. The shifted ground state from Problem 1 oscillates as a whole without changing its width; such states are called **coherent**.
+so $\langle x\rangle$ either oscillates with exactly the angular frequency $\omega$ or is at rest. In stationary states it is at rest. The shifted ground state from Task 1 oscillates as a whole without changing its width; such states are called **coherent**.
 
 **Completeness.** The functions $\psi_n$ form a complete orthonormal system: every square-integrable function can be expanded in them, with the series converging in the mean square. The ladder therefore covers all the states of the oscillator, not only the stationary ones.
 

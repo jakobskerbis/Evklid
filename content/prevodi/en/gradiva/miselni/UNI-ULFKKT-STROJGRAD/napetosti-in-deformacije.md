@@ -20,5 +20,5 @@ stanje: osnutek
   - ductile yields, brittle breaks
   - elongation $A$ and reduction of area $Z$
 - Allowable stress
-  - $\sigma_{dop} = R_e/n$ for steel
-  - sizing $A \geq F/\sigma_{dop}$
+  - $\sigma_{allow} = R_e/n$ for steel
+  - sizing $A \geq F/\sigma_{allow}$

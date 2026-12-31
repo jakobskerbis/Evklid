@@ -31,7 +31,7 @@ The sections below explain the right-hand column step by step.
 - **The Clausius statement:** heat does not pass by itself from a colder body to a hotter one. (A refrigerator can do this only if we supply work to it.)
 - **The Kelvin–Planck statement:** it is impossible to build an engine that, in a cyclic change, receives heat from a single reservoir and converts it entirely into work.
 
-The two forms are equivalent: from a violation of one we could build a device that violates the other. *Proof of one direction.* Suppose that engine K violates the Kelvin–Planck statement: it receives heat $Q$ from the hot reservoir and converts it entirely into work $A' = Q$. With this work we drive a refrigerator that takes $Q_2$ from the cold reservoir and gives $Q_2 + Q$ to the hot one. In total the hot reservoir receives $Q_2 + Q - Q = Q_2$, so the combined device transfers heat $Q_2$ from the cold to the hot reservoir without any work supplied, which violates the Clausius statement. You prove the other direction in Problem 2.
+The two forms are equivalent: from a violation of one we could build a device that violates the other. *Proof of one direction.* Suppose that engine K violates the Kelvin–Planck statement: it receives heat $Q$ from the hot reservoir and converts it entirely into work $A' = Q$. With this work we drive a refrigerator that takes $Q_2$ from the cold reservoir and gives $Q_2 + Q$ to the hot one. In total the hot reservoir receives $Q_2 + Q - Q = Q_2$, so the combined device transfers heat $Q_2$ from the cold to the hot reservoir without any work supplied, which violates the Clausius statement. You prove the other direction in Task 2.
 
 ### Engines between two reservoirs
 
@@ -202,7 +202,7 @@ You must be able to state:
 - the highest coefficients of performance for cooling and heating, and their derivation;
 - the definition of entropy, the derivation of $\Delta S$ for heating and for an ideal gas, and the principle of increase of entropy with its condition (isolated system).
 
-### Problem 1
+### Task 1
 
 A reversible heat engine works between two bodies, $1.0\,\mathrm{kg}$ of water at $80\,^\circ\mathrm{C}$ and $1.0\,\mathrm{kg}$ of water at $20\,^\circ\mathrm{C}$, until their temperatures become equal. Calculate the final temperature and the maximum work the engine can do. Compare with direct mixing of the two amounts of water in an insulated vessel. $c = 4186\,\mathrm{J/(kg\,K)}$; neglect the heat capacity of the engine.
 
@@ -216,7 +216,7 @@ A reversible heat engine works between two bodies, $1.0\,\mathrm{kg}$ of water a
 6. In direct mixing there is no work, the final temperature is $50\,^\circ\mathrm{C}$, and the entropy increases by $4186 \cdot \ln(323.15/353.15) + 4186 \cdot \ln(323.15/293.15) \approx 36.2\,\mathrm{J/K}$. The unused $11.7\,\mathrm{kJ}$ stays in the water as internal energy: $2 \cdot 4186 \cdot (323.15 - 321.75)\,\mathrm{J} \approx 11.7\,\mathrm{kJ}$.
 7. Answer: with a reversible engine the final temperature is $48.6\,^\circ\mathrm{C}$ and the maximum work about $11.7\,\mathrm{kJ}$; with mixing the final temperature is $50\,^\circ\mathrm{C}$, there is no work, and the entropy increases by $36\,\mathrm{J/K}$.
 
-### Problem 2
+### Task 2
 
 State precisely the Clausius and Kelvin–Planck statements of the second law and prove that a violation of the Clausius statement implies a violation of the Kelvin–Planck statement. Then state Carnot's theorem precisely and justify why the Carnot efficiency, derived for an ideal gas, holds for every working substance.
 

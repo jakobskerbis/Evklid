@@ -36,7 +36,7 @@ Soils become acidic because of rain (dissolved $\mathrm{CO_2}$), organic acids f
 
 **Block 2: particle charge and cation exchange.** Clay minerals and humus have a negative charge on their surface. It attracts cations from the soil solution: $\mathrm{Ca^{2+}}$, $\mathrm{Mg^{2+}}$, $\mathrm{K^+}$, $\mathrm{Na^+}$, $\mathrm{NH_4^+}$, $\mathrm{H^+}$ and $\mathrm{Al^{3+}}$. They are bound in such a way that other cations can replace them. A root, for example, releases $\mathrm{H^+}$, which displaces $\mathrm{Ca^{2+}}$, and the root takes it up. This is called **cation exchange**.
 
-**Cation exchange capacity (CEC, symbol KIK)** is the total amount of exchangeably bound cations that the soil can hold, per kilogram of dry soil. The unit is $\text{cmol(+)/kg}$. It counts charges, not ions: $1\,\mathrm{mol}$ of $\mathrm{Ca^{2+}}$ is $2\,\mathrm{mol(+)}$.
+**Cation exchange capacity (CEC)** is the total amount of exchangeably bound cations that the soil can hold, per kilogram of dry soil. The unit is $\text{cmol(+)/kg}$. It counts charges, not ions: $1\,\mathrm{mol}$ of $\mathrm{Ca^{2+}}$ is $2\,\mathrm{mol(+)}$.
 
 | Substance | CEC [cmol(+)/kg] | Reason |
 |---|---|---|
@@ -46,9 +46,9 @@ Soils become acidic because of rain (dissolved $\mathrm{CO_2}$), organic acids f
 | smectite | 80–120 | large internal surface |
 | humus | 150–300 | carboxyl groups |
 
-Soil is a mixture, so we estimate the CEC from the mass fractions of clay $w_\mathrm{g}$ and organic matter $w_\mathrm{OS}$:
+Soil is a mixture, so we estimate the CEC from the mass fractions of clay $w_\mathrm{g}$ and organic matter $w_\mathrm{OM}$:
 
-$$\mathrm{KIK} \approx w_\mathrm{g}\,\mathrm{KIK_g} + w_\mathrm{OS}\,\mathrm{KIK_{OS}}$$
+$$\mathrm{CEC} \approx w_\mathrm{g}\,\mathrm{CEC_g} + w_\mathrm{OM}\,\mathrm{CEC_{OM}}$$
 
 :::premisli
 Which soil has the greater CEC: a sandy soil with $3\,\%$ humus or a loamy soil with $25\,\%$ kaolinite and $1\,\%$ humus? Take $10$ for kaolinite and $200\,\text{cmol(+)/kg}$ for humus. Predict, then calculate.
@@ -58,7 +58,7 @@ Sandy soil: $0.03 \cdot 200 = 6$. Loamy soil: $0.25 \cdot 10 + 0.01 \cdot 200 = 
 
 **Block 3: who sits on the exchange sites.** A large CEC does not in itself mean fertile soil. What matters is which cations occupy the sites. $\mathrm{Ca^{2+}}$, $\mathrm{Mg^{2+}}$, $\mathrm{K^+}$ and $\mathrm{Na^+}$ are called **base cations**, while $\mathrm{H^+}$ and $\mathrm{Al^{3+}}$ are acid cations. **Base saturation** is the proportion of base cations:
 
-$$V = \frac{\mathrm{Ca + Mg + K + Na}}{\mathrm{KIK}} \cdot 100\,\%$$
+$$V = \frac{\mathrm{Ca + Mg + K + Na}}{\mathrm{CEC}} \cdot 100\,\%$$
 
 Cations are bound with different strengths, approximately $\mathrm{Al^{3+} > H^+ > Ca^{2+} > Mg^{2+} > K^+ \approx NH_4^+ > Na^+}$. A greater charge and a smaller hydrated ion mean a stronger bond. So, on acidification, $\mathrm{H^+}$ and $\mathrm{Al^{3+}}$ displace calcium and magnesium, which are leached. Below a pH of about $5$ aluminium dissolves from minerals, and it is toxic to roots.
 
@@ -66,7 +66,7 @@ Cations are bound with different strengths, approximately $\mathrm{Al^{3+} > H^+
 
 **Block 4: organic matter.** Soil organic matter consists of the remains of plants, animals and microorganisms at all stages of decomposition. Its stable, dark part is **humus**. The laboratory measures organic carbon $C_\mathrm{org}$ and converts it:
 
-$$w_\mathrm{OS} \approx 1.724 \cdot w_{C_\mathrm{org}}$$
+$$w_\mathrm{OM} \approx 1.724 \cdot w_{C_\mathrm{org}}$$
 
 The factor comes from the assumption that humus contains about $58\,\%$ carbon. Organic matter provides a large part of the CEC, stores a supply of nitrogen, phosphorus and sulfur, buffers changes in pH and glues particles into structural aggregates. The ratio $\mathrm{C : N}$ tells us how fast it decomposes. At values of about $10$ to $15$ microorganisms release nitrogen; above about $25$, as in conifer litter, they use it up themselves and decomposition is slow.
 
@@ -110,9 +110,9 @@ The report for a brown soil lists the exchangeable cations in $\text{cmol(+)/kg}
 **Iščemo:** the CEC, $V$ and the soil designation
 
 :::formula
-$\mathrm{KIK} = \text{sum of all exchangeable cations}$
+$\mathrm{CEC} = \text{sum of all exchangeable cations}$
 
-$V = \dfrac{\text{base cations}}{\mathrm{KIK}} \cdot 100\,\%$
+$V = \dfrac{\text{base cations}}{\mathrm{CEC}} \cdot 100\,\%$
 :::
 
 **Rešitev:**
@@ -127,11 +127,11 @@ $V = \dfrac{\text{base cations}}{\mathrm{KIK}} \cdot 100\,\%$
 
 The regolith the astronauts intend to use has a CEC of about $5\,\text{cmol(+)/kg}$ and almost no organic matter. To grow lettuce they want a CEC of $15\,\text{cmol(+)/kg}$. What mass fraction of organic matter with a CEC of $200\,\text{cmol(+)/kg}$ must they mix in? Assume that the contributions add up.
 
-**Podatki:** $\mathrm{KIK_{reg}} = 5$, $\mathrm{KIK_{OS}} = 200$, target $\mathrm{KIK} = 15$, all in $\text{cmol(+)/kg}$
+**Podatki:** $\mathrm{CEC_{reg}} = 5$, $\mathrm{CEC_{OM}} = 200$, target $\mathrm{CEC} = 15$, all in $\text{cmol(+)/kg}$
 **Iščemo:** the mass fraction of organic matter $w$
 
 :::formula
-$\mathrm{KIK} = (1 - w)\,\mathrm{KIK_{reg}} + w\,\mathrm{KIK_{OS}}$
+$\mathrm{CEC} = (1 - w)\,\mathrm{CEC_{reg}} + w\,\mathrm{CEC_{OM}}$
 :::
 
 **Rešitev:**
@@ -150,7 +150,7 @@ A topsoil (the upper $20\,\mathrm{cm}$) has $8\,\text{cmol(+)/kg}$ of exchangeab
 **Iščemo:** the mass of exchangeable Ca per hectare
 
 :::formula
-$n_\mathrm{Ca} = \dfrac{n(+)}{2}$, $m_\mathrm{Ca} = n_\mathrm{Ca} \cdot M$, $m_\mathrm{fus} = A \cdot h \cdot \rho$
+$n_\mathrm{Ca} = \dfrac{n(+)}{2}$, $m_\mathrm{Ca} = n_\mathrm{Ca} \cdot M$, $m_\mathrm{soil} = A \cdot h \cdot \rho$
 :::
 
 **Rešitev:**
@@ -190,7 +190,7 @@ You must be able to state:
 - the definition of CEC with its unit $\text{cmol(+)/kg}$ (it counts charges, not ions) and the order of magnitude of the CEC of sand, kaolinite, illite, smectite and humus;
 - the definition of base saturation $V$, the base and acid cations and the $50\,\%$ limit between eutric and dystric soils;
 - the order of binding strength of cations and why acidification leads to the leaching of Ca and Mg and, below a pH of about $5$, to aluminium toxicity;
-- the conversion $w_\mathrm{OS} \approx 1.724 \cdot w_{C_\mathrm{org}}$ with the origin of the factor, the roles of organic matter and the meaning of the ratio $\mathrm{C : N}$;
+- the conversion $w_\mathrm{OM} \approx 1.724 \cdot w_{C_\mathrm{org}}$ with the origin of the factor, the roles of organic matter and the meaning of the ratio $\mathrm{C : N}$;
 - the three nutrient pools and the effect of pH on the availability of P, Fe, Mn and Mo.
 
 ### Task 1
@@ -216,7 +216,7 @@ A soil contains $18\,\%$ clay, which is predominantly illite (CEC $30\,\text{cmo
 
 **Rešitev:**
 
-1. Organic matter: $1.724 \cdot 2.32 \approx 4.0$, that is $w_\mathrm{OS} \approx 4.0\,\% = 0.040$.
+1. Organic matter: $1.724 \cdot 2.32 \approx 4.0$, that is $w_\mathrm{OM} \approx 4.0\,\% = 0.040$.
 2. Contribution of clay: $0.18 \cdot 30 = 5.4$ (in $\text{cmol(+)/kg}$).
 3. Contribution of organic matter: $0.040 \cdot 200 = 8.0$.
 4. CEC: $5.4 + 8.0 = 13.4$.
@@ -357,17 +357,17 @@ The column at pH $6$ to $7$ is the “fullest”. That is why soils in horticult
 
 :::simboli
 \mathrm{pH} | soil pH (acidity) | \mathrm{pH} = -\log [\mathrm{H^+}] | – | a lower pH means a more acidic soil
-\mathrm{KIK} | cation exchange capacity | \mathrm{KIK} \approx w_\mathrm{g}\,\mathrm{KIK_g} + w_\mathrm{OS}\,\mathrm{KIK_{OS}} | cmol(+)/kg | the sum of all exchangeable cations
+\mathrm{CEC} | cation exchange capacity | \mathrm{CEC} \approx w_\mathrm{g}\,\mathrm{CEC_g} + w_\mathrm{OM}\,\mathrm{CEC_{OM}} | cmol(+)/kg | the sum of all exchangeable cations
 w_\mathrm{g} | mass fraction of clay | | –
-w_\mathrm{OS} | mass fraction of organic matter | w_\mathrm{OS} \approx 1.724 \cdot w_{C_\mathrm{org}} | –
+w_\mathrm{OM} | mass fraction of organic matter | w_\mathrm{OM} \approx 1.724 \cdot w_{C_\mathrm{org}} | –
 w_{C_\mathrm{org}} | mass fraction of organic carbon | | –
-w | mass fraction of the organic matter mixed in | | – | KIK = (1 − w) KIK_reg + w KIK_OS
-V | base saturation | V = \dfrac{\text{base cations}}{\mathrm{KIK}} \cdot 100\,\% | \% | above 50 % eutric, below 50 % dystric soil
+w | mass fraction of the organic matter mixed in | | – | CEC = (1 − w) CEC_reg + w CEC_OM
+V | base saturation | V = \dfrac{\text{base cations}}{\mathrm{CEC}} \cdot 100\,\% | \% | above 50 % eutric, below 50 % dystric soil
 n | amount of charge of the exchangeable cations | | cmol(+)/kg | n(+), per kilogram of soil
 n_\mathrm{Ca} | amount of exchangeable calcium | n_\mathrm{Ca} = \dfrac{n(+)}{2} | cmol/kg | Ca²⁺ carries two charges
 m_\mathrm{Ca} | mass of exchangeable calcium per kilogram of soil | m_\mathrm{Ca} = n_\mathrm{Ca} \cdot M | g/kg | multiply by the mass of soil for the mass per hectare
 M | molar mass of calcium | | g/mol | 40.08 g/mol
-m_\mathrm{fus} | mass of soil | m_\mathrm{fus} = A \cdot h \cdot \rho | kg
+m_\mathrm{soil} | mass of soil | m_\mathrm{soil} = A \cdot h \cdot \rho | kg
 A | area | | m^2 | 1 ha = 10 000 m²
 h | thickness of the soil layer | | m
 \rho | soil density | | kg/m^3 | 1.3 g/cm³ = 1300 kg/m³

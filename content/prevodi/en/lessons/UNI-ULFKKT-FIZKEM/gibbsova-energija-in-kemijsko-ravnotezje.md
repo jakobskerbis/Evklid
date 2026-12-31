@@ -16,7 +16,7 @@ You meet the same question in other guises everywhere: an engineer chooses the t
 
 ### 1. From the entropy of the universe to a property of the system
 
-The second law requires $\mathrm{d}S_\mathrm{sis} + \mathrm{d}S_\mathrm{ok} \ge 0$. Let the surroundings be large and have a constant temperature $T$. At constant pressure and with only pressure–volume work, the heat received by the system equals $\mathrm{d}H$; the surroundings give it out, so $\mathrm{d}S_\mathrm{ok} = -\mathrm{d}H/T$. We have thus expressed the entropy of the surroundings by a property of the system. We substitute and multiply by $-T$ (the inequality sign reverses):
+The second law requires $\mathrm{d}S_\mathrm{sys} + \mathrm{d}S_\mathrm{surr} \ge 0$. Let the surroundings be large and have a constant temperature $T$. At constant pressure and with only pressure–volume work, the heat received by the system equals $\mathrm{d}H$; the surroundings give it out, so $\mathrm{d}S_\mathrm{surr} = -\mathrm{d}H/T$. We have thus expressed the entropy of the surroundings by a property of the system. We substitute and multiply by $-T$ (the inequality sign reverses):
 
 $$\mathrm{d}H - T\,\mathrm{d}S \le 0$$
 
@@ -333,7 +333,7 @@ You must be able to state:
 - the derivation of $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$ from chemical potentials;
 - the Gibbs–Helmholtz and van 't Hoff equations with their assumptions.
 
-### Problem 1
+### Task 1
 
 In drug development the constant for the **binding** of a drug L to a receptor R, $\mathrm{R + L \rightleftharpoons RL}$, is measured: $4.2 \cdot 10^{6}$ at $15\,^\circ\mathrm{C}$ and $1.0 \cdot 10^{6}$ at $35\,^\circ\mathrm{C}$ ($c^\circ = 1\,\mathrm{mol/L}$). Determine $\Delta_\mathrm{r}H^\circ$ and assume that it is constant. Calculate $K$, $\Delta_\mathrm{r}G^\circ$ and $\Delta_\mathrm{r}S^\circ$ at $37\,^\circ\mathrm{C}$. What fraction of the receptors is occupied at this temperature if the concentration of free drug is $5.0\,\mathrm{\mu mol/L}$? What drives the binding, enthalpy or entropy?
 
@@ -362,7 +362,7 @@ $$\theta = \frac{[\mathrm{RL}]}{[\mathrm{R}] + [\mathrm{RL}]} = \frac{K[\mathrm{
 
 7. Answer: the binding is driven by enthalpy; entropy opposes it. At $37\,^\circ\mathrm{C}$ we have $K = 8.8 \cdot 10^{5}$, $\Delta_\mathrm{r}G^\circ = -35.3\,\mathrm{kJ/mol}$, and $81\,\%$ of the receptors are occupied.
 
-### Problem 2
+### Task 2
 
 Copper parts are annealed at $1000\,^\circ\mathrm{C}$ in argon at a pressure of $1.00\,\mathrm{bar}$ that contains $5.0\,\mathrm{ppm}$ of oxygen (mole fraction $5.0 \cdot 10^{-6}$). For $\mathrm{4\,Cu(s) + O_2(g) \rightleftharpoons 2\,Cu_2O(s)}$ we have $\Delta_\mathrm{r}H^\circ = -337.2\,\mathrm{kJ/mol}$; the standard entropies in $\mathrm{J\,mol^{-1}\,K^{-1}}$ are $33.15$ (Cu), $205.15$ ($\mathrm{O_2}$) and $93.14$ ($\mathrm{Cu_2O}$). Does the surface oxidise? Down to what oxygen pressure would the argon have to be purified? Above what temperature would the present gas already be good enough? Assume that the enthalpy and entropy of reaction are constant.
 
@@ -390,7 +390,7 @@ $$T = \frac{337\,200}{151.5 + 101.5} = 1333\,\mathrm{K}$$
 
 6. Answer: the copper oxidises. The oxygen pressure must be below $1.2 \cdot 10^{-6}\,\mathrm{bar}$, while the present gas would be good enough only above $1060\,^\circ\mathrm{C}$, just below the melting point of copper ($1085\,^\circ\mathrm{C}$).
 
-### Problem 3
+### Task 3
 
 (a) State the conditions precisely and derive the relation $\Delta_\mathrm{r}G^\circ = -RT\ln K$ from chemical potentials. (b) Derive the van 't Hoff equation in differential form. (c) A laboratory technician claims: “The enzyme in the diagnostic test increases $K$, so we get more dye.” Justify whether the technician is right.
 

@@ -42,7 +42,7 @@ No. With the zero at the top, the stone has $W_p = 0$ at the start and a negativ
 
 **4. Elastic potential energy** is the energy of a stretched or compressed spring. If a spring has a spring constant $k$ and is stretched or compressed by $x$ from its equilibrium position, then:
 
-$$W_{pr} = \frac{kx^2}{2}$$
+$$W_{el} = \frac{kx^2}{2}$$
 
 The unit of $k$ is $\mathrm{N/m}$, and of $x$ it is $\mathrm{m}$. Where does the half come from? The force of a spring is not constant: from the lesson on elasticity you know that it grows with the extension, $F = kx$. The work is therefore the area under the graph of the force, which is a triangle with base $x$ and height $kx$.
 
@@ -53,7 +53,7 @@ y: 0 .. 25 | 5 | F (N)
 lik: 0; 0 -> 0,1; 0 -> 0,1; 20 | oranžna
 f: 200*x | modra | 0 .. 0,12
 točka: 0,1; 20 | (0,10 m; 20 N) | nad levo
-napis: 0,075; 5 | W_{pr} = 1,0 J | sredina
+napis: 0,075; 5 | W_{el} = 1,0 J | sredina
 podnapis: The area of the triangle under the graph F = kx is the work done in stretching or compressing.
 :::
 
@@ -97,13 +97,13 @@ podnapis: h = {h} m: Wₚ = {0,98*h:.1} J, Wₖ = {19,6-0,98*h:.1} J
 
 So the pattern from the table holds in general. Energy cannot be created or destroyed, it can only be converted from one form into another or transferred between bodies. In a system without friction or air resistance, **mechanical energy** is conserved:
 
-$$W_k + W_p + W_{pr} = \text{const.}$$
+$$W_k + W_p + W_{el} = \text{const.}$$
 
 For the initial state (1) and the final state (2):
 
-$$W_{k1} + W_{p1} + W_{pr1} = W_{k2} + W_{p2} + W_{pr2}$$
+$$W_{k1} + W_{p1} + W_{el1} = W_{k2} + W_{p2} + W_{el2}$$
 
-**7. What about friction?** If friction or air resistance acts, the mechanical energy decreases. The work of the weight and of the spring force is already included in $W_p$ and $W_{pr}$. The work of all other forces, for example friction, equals the change in mechanical energy $W = W_k + W_p + W_{pr}$:
+**7. What about friction?** If friction or air resistance acts, the mechanical energy decreases. The work of the weight and of the spring force is already included in $W_p$ and $W_{el}$. The work of all other forces, for example friction, equals the change in mechanical energy $W = W_k + W_p + W_{el}$:
 
 $$A_{fr} = W_2 - W_1$$
 
@@ -189,12 +189,12 @@ puščica: 12; 0,5 -> 12; 3 | h | desno
 **Iščemo:** a) the velocity $v$ at which the body leaves the spring; b) the height $h$ to which it rises
 
 :::formula
-Conservation of mechanical energy: $W_{pr} = \dfrac{kx^2}{2}$, $\dfrac{kx^2}{2} = \dfrac{mv^2}{2}$ (a) and $\dfrac{mv^2}{2} = mgh$ (b)
+Conservation of mechanical energy: $W_{el} = \dfrac{kx^2}{2}$, $\dfrac{kx^2}{2} = \dfrac{mv^2}{2}$ (a) and $\dfrac{mv^2}{2} = mgh$ (b)
 :::
 
 **Rešitev:**
 
-1. **Initial energy (compressed spring):** $W_{pr} = \dfrac{kx^2}{2} = \dfrac{200 \cdot 0.10^2}{2} = \dfrac{200 \cdot 0.01}{2} = 1.0\,\mathrm{J}$.
+1. **Initial energy (compressed spring):** $W_{el} = \dfrac{kx^2}{2} = \dfrac{200 \cdot 0.10^2}{2} = \dfrac{200 \cdot 0.01}{2} = 1.0\,\mathrm{J}$.
 2. **a) All the elastic potential energy is converted into kinetic energy:** $\dfrac{mv^2}{2} = 1.0\,\mathrm{J}$.
 3. $v^2 = \dfrac{2 \cdot 1.0}{0.050} = 40\,\mathrm{m^2/s^2}$, so $v = \sqrt{40} \approx 6.3\,\mathrm{m/s}$.
 4. **b) At the top the body stops for a moment;** all the kinetic energy has become potential energy: $mgh = 1.0\,\mathrm{J}$.
@@ -228,7 +228,7 @@ $v_1 = \sqrt{960.4} \approx 31.0\,\mathrm{m/s}$. The ratio $31.0 : 17.1 \approx 
 ## Pogoste napake
 
 - **“Three times higher, three times faster.”** This is how Nika reasoned. What grows in proportion to the height is the energy, while the velocity grows only with the square root of the height: $v = \sqrt{2gh}$. At twice the height the velocity is only $\sqrt{2} \approx 1.41$ times larger. On the graph below, point A is at a height of $15\,\mathrm{m}$ ($17.1\,\mathrm{m/s}$), point B at twice the height $30\,\mathrm{m}$ ($24.2\,\mathrm{m/s}$). In the app, move the height slider: B is always twice as high as A, but the ratio of the velocities stays $1.41$. Correction: first compare the energies, and only then calculate the velocities from them.
-- **Forgotten square or factor $\tfrac12$.** For $m = 2\,\mathrm{kg}$ and $v = 3\,\mathrm{m/s}$ we have $W_k = 9\,\mathrm{J}$. Anyone who calculates $mv$ gets $6\,\mathrm{kg\,m/s}$: that is momentum, not energy. Anyone who forgets the $2$ and calculates $mv^2$ gets $18\,\mathrm{J}$. In $W_k$ and $W_{pr}$ the square is only on $v$ or $x$ respectively, and we divide the whole expression by $2$. Correction: write down the formula before you substitute numbers. Watch the units too: first divide $\mathrm{km/h}$ by $3.6$.
+- **Forgotten square or factor $\tfrac12$.** For $m = 2\,\mathrm{kg}$ and $v = 3\,\mathrm{m/s}$ we have $W_k = 9\,\mathrm{J}$. Anyone who calculates $mv$ gets $6\,\mathrm{kg\,m/s}$: that is momentum, not energy. Anyone who forgets the $2$ and calculates $mv^2$ gets $18\,\mathrm{J}$. In $W_k$ and $W_{el}$ the square is only on $v$ or $x$ respectively, and we divide the whole expression by $2$. Correction: write down the formula before you substitute numbers. Watch the units too: first divide $\mathrm{km/h}$ by $3.6$.
 - **Confusing the extension $x$ with the length of the spring.** A spring is $15\,\mathrm{cm}$ long and you compress it to $10\,\mathrm{cm}$; what belongs in the formula is $x = 0.05\,\mathrm{m}$, not $0.15\,\mathrm{m}$ or $0.10\,\mathrm{m}$. The energy depends on the change in length from the equilibrium position.
 - **“Energy gets lost.”** A sledge on soft snow arrives at the bottom more slowly, so it seems that energy has disappeared. In fact part of the mechanical energy was converted into internal energy: the snow and the runners warm up slightly. Correction: say “the mechanical energy decreases”; the total is conserved.
 - **“A heavier stone falls faster.”** A heavier stone does have more potential energy, but also more mass that has to be accelerated. In $mgh = \dfrac{mv^2}{2}$ the mass cancels. Without air resistance a heavier and a lighter stone fall with the same velocity.
@@ -251,15 +251,15 @@ podnapis: A: {h} m, {sqrt(196*h/10):.1} m/s; B: {2*h} m, {sqrt(392*h/10):.1} m/s
 - The unit of energy is the joule ($\mathrm{J}$). The work of the resultant equals the change in kinetic energy.
 - Kinetic energy: $W_k = \dfrac{mv^2}{2}$.
 - (Gravitational) potential energy: $W_p = mgh$; we measure the height from the chosen zero level.
-- Elastic potential energy: $W_{pr} = \dfrac{kx^2}{2}$.
-- Without friction and air resistance, mechanical energy is conserved: $W_k + W_p + W_{pr} = \text{const.}$ The work of friction equals the change in mechanical energy, $A_{fr} = W_2 - W_1 < 0$; this part becomes internal energy, and the total is conserved.
+- Elastic potential energy: $W_{el} = \dfrac{kx^2}{2}$.
+- Without friction and air resistance, mechanical energy is conserved: $W_k + W_p + W_{el} = \text{const.}$ The work of friction equals the change in mechanical energy, $A_{fr} = W_2 - W_1 < 0$; this part becomes internal energy, and the total is conserved.
 - In problems: identify the states, choose the zero level, write down the energies and set them equal.
 
 ## Drugače: Korak za korakom s številkami
 
 Let us follow the body from Example 3 ($m = 0.050\,\mathrm{kg}$, $k = 200\,\mathrm{N/m}$) from the compressed spring to the top of the slope. In every row the sum of all three energies is $1.0\,\mathrm{J}$.
 
-| State | $W_{pr}$ | $W_k$ | $W_p$ |
+| State | $W_{el}$ | $W_k$ | $W_p$ |
 |---|---|---|---|
 | compression $0.10\,\mathrm{m}$, at rest | $1.0\,\mathrm{J}$ | $0$ | $0$ |
 | compression still $0.05\,\mathrm{m}$ | $0.25\,\mathrm{J}$ | $0.75\,\mathrm{J}$ | $0$ |
@@ -292,7 +292,7 @@ In the pool the splashing calms down. The kinetic energy has not disappeared: th
 ~ 0.51 | You did not square the velocity: $h = \dfrac{v^2}{2g}$.
 > $36\,\mathrm{km/h} = 36 : 3.6 = 10\,\mathrm{m/s}$. From $mgh = \dfrac{mv^2}{2}$ we get $h = \dfrac{v^2}{2g} = \dfrac{100}{19.6} \approx 5.1\,\mathrm{m}$. The mass cancels, so we do not need it.
 
-? Maja calculated the elastic potential energy of a spring with $k = 100\,\mathrm{N/m}$ compressed by $0.20\,\mathrm{m}$: “$W_{pr} = k x^2 = 100 \cdot 0.04 = 4\,\mathrm{J}$.” Where is the mistake?
+? Maja calculated the elastic potential energy of a spring with $k = 100\,\mathrm{N/m}$ compressed by $0.20\,\mathrm{m}$: “$W_{el} = k x^2 = 100 \cdot 0.04 = 4\,\mathrm{J}$.” Where is the mistake?
 - There is no mistake, the result is correct.
 ~ The calculation $100 \cdot 0.04$ does give $4$, but the formula is wrong: the division by $2$ is missing.
 + She forgot to divide by $2$; the correct value is $2\,\mathrm{J}$.
@@ -300,7 +300,7 @@ In the pool the splashing calms down. The kinetic energy has not disappeared: th
 ~ The formula uses base units: $k$ in $\mathrm{N/m}$, so $x$ in metres. With centimetres her formula would give $100 \cdot 20^2 = 40\,000\,\mathrm{J}$.
 - She should have squared $k$, not $x$.
 ~ The square is on the extension: the energy grows with the square of the compression, but in proportion to $k$.
-> $W_{pr} = \dfrac{kx^2}{2} = \dfrac{100 \cdot 0.04}{2} = 2\,\mathrm{J}$. The half comes from the fact that the spring force grows from $0$ to $kx$ during compression: the work is the area of a triangle.
+> $W_{el} = \dfrac{kx^2}{2} = \dfrac{100 \cdot 0.04}{2} = 2\,\mathrm{J}$. The half comes from the fact that the spring force grows from $0$ to $kx$ during compression: the work is the area of a triangle.
 
 ? You throw a stone obliquely upwards along a slope. The bars show its potential and kinetic energy at point A and its potential energy at the higher point B. Neglect air resistance. How much kinetic energy does the stone have at point B?
 :::risba stolpci
@@ -378,9 +378,9 @@ vrednost: 100*0.20^2/2 | 2
 :::simboli
 W_k | kinetic energy | W_k = \dfrac{mv^2}{2} | J | substitute the velocity in m/s
 W_p | potential energy | W_p = mgh | J | we measure the height from the chosen zero level
-W_{pr} | elastic potential energy | W_{pr} = \dfrac{kx^2}{2} | J
-W_{k1}, W_{p1}, W_{pr1} | kinetic, potential and elastic potential energy in state 1 | | J
-W_{k2}, W_{p2}, W_{pr2} | kinetic, potential and elastic potential energy in state 2 | | J
+W_{el} | elastic potential energy | W_{el} = \dfrac{kx^2}{2} | J
+W_{k1}, W_{p1}, W_{el1} | kinetic, potential and elastic potential energy in state 1 | | J
+W_{k2}, W_{p2}, W_{el2} | kinetic, potential and elastic potential energy in state 2 | | J
 m | mass | | kg
 v | velocity | | m/s
 g | gravitational acceleration | | m/s^2 | 9{,}8 m/s²
@@ -388,7 +388,7 @@ h | height above the zero level | | m
 h_1, h_2 | height in state 1 and 2; for the waterfalls $49\,\mathrm{m}$ and $15\,\mathrm{m}$ | | m
 v_1, v_2 | velocity in state 1 and 2; for the waterfalls the velocity of the water at the bottom | | m/s
 v_0 | initial velocity | | m/s
-W | mechanical energy | W = W_k + W_p + W_{pr} | J
+W | mechanical energy | W = W_k + W_p + W_{el} | J
 W_1, W_2 | mechanical energy in state 1 and 2 | | J
 A_{fr} | work of friction | A_{fr} = W_2 - W_1 | J | negative, because friction opposes the sliding
 F_g | weight | F_g = mg | N

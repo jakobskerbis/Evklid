@@ -39,7 +39,7 @@ A whole circle with radius $25\,\text{cm}$ has circumference $50\pi\,\text{cm}$ 
 
 Now in general. The arc of the sector is $2\pi r$ and the circumference of the whole circle is $2\pi s$. So the sector is always $\frac{r}{s}$ of the whole circle with radius $s$. The lateral surface area is therefore $\frac{r}{s} \cdot \pi s^2$, which simplifies to
 
-$$\mathrm{pl} = \pi r s$$
+$$\mathrm{LSA} = \pi r s$$
 
 The central angle of the sector is
 
@@ -86,16 +86,16 @@ In the simulation below, “3D: Cone (circular sector and sections)”, drag “
 The diaphragm of a loudspeaker has the shape of the lateral surface of a cone without a base. Its radius is $8\,\text{cm}$ and its depth (height) $6\,\text{cm}$. How much paper is in the diaphragm? What circular sector has to be cut out for it?
 
 **Podatki:** $r = 8\,\text{cm}$, $v = 6\,\text{cm}$, the diaphragm has no base
-**Iščemo:** the slant height $s$, the lateral surface area $\mathrm{pl}$ and the central angle $\alpha$
+**Iščemo:** the slant height $s$, the lateral surface area $\mathrm{LSA}$ and the central angle $\alpha$
 
 :::formula
-$s^2 = r^2 + v^2$, $\mathrm{pl} = \pi r s$, $\alpha = \dfrac{r}{s} \cdot 360^\circ$
+$s^2 = r^2 + v^2$, $\mathrm{LSA} = \pi r s$, $\alpha = \dfrac{r}{s} \cdot 360^\circ$
 :::
 
 **Rešitev:**
 
 1. The lateral surface area needs the slant height, so we calculate that first: $s = \sqrt{8^2 + 6^2} = \sqrt{100} = 10\,\text{cm}$.
-2. Lateral surface area: $\mathrm{pl} = \pi \cdot 8 \cdot 10 = 80\pi \approx 251.33\,\text{cm}^2$.
+2. Lateral surface area: $\mathrm{LSA} = \pi \cdot 8 \cdot 10 = 80\pi \approx 251.33\,\text{cm}^2$.
 3. Central angle: $\alpha = \dfrac{8}{10} \cdot 360^\circ = 288^\circ$.
 4. Answer: there is approximately $251\,\text{cm}^2$ of paper in the diaphragm. We cut out a sector with radius $10\,\text{cm}$ and angle $288^\circ$. The angle is large because the diaphragm is shallow.
 
@@ -156,7 +156,7 @@ $v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a shorter
 - A right cone has a base (a circle with radius $r$), a lateral surface and an apex. The height $v$ is perpendicular to the base, the slant height $s$ lies on the lateral surface.
 - $s^2 = r^2 + v^2$, so $s = \sqrt{r^2 + v^2}$.
 - The unrolled lateral surface is a circular sector with radius $s$ and arc $2\pi r$; the central angle is $\alpha = \frac{r}{s} \cdot 360^\circ$.
-- Lateral surface area: $\mathrm{pl} = \pi r s$. Surface area: $P = \pi r^2 + \pi r s$.
+- Lateral surface area: $\mathrm{LSA} = \pi r s$. Surface area: $P = \pi r^2 + \pi r s$.
 - Volume: $V = \dfrac{\pi r^2 v}{3}$, a third of the cylinder with the same base and height.
 - A cone is a solid of revolution: we rotate a right-angled triangle about one of its shorter sides. The side along the axis is $v$, the other shorter side $r$, the hypotenuse $s$.
 - The axial section is an isosceles triangle; an equilateral cone has $s = 2r$.
@@ -197,7 +197,7 @@ $v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a shorter
 + $216^\circ$
 > $s = \sqrt{9^2 + 12^2} = 15\,\text{cm}$, $\alpha = \frac{9}{15} \cdot 360^\circ = 216^\circ$.
 
-? A cone has $r = 5\,\text{cm}$ and $v = 12\,\text{cm}$. A pupil calculated: (1) $s = \sqrt{25 + 144} = 13\,\text{cm}$; (2) $O = 25\pi\,\text{cm}^2$; (3) $\mathrm{pl} = \pi \cdot 5 \cdot 13 = 65\pi\,\text{cm}^2$; (4) $V = \frac{\pi \cdot 25 \cdot 13}{3}\,\text{cm}^3$. In which step did he make a mistake?
+? A cone has $r = 5\,\text{cm}$ and $v = 12\,\text{cm}$. A pupil calculated: (1) $s = \sqrt{25 + 144} = 13\,\text{cm}$; (2) $O = 25\pi\,\text{cm}^2$; (3) $\mathrm{LSA} = \pi \cdot 5 \cdot 13 = 65\pi\,\text{cm}^2$; (4) $V = \frac{\pi \cdot 25 \cdot 13}{3}\,\text{cm}^3$. In which step did he make a mistake?
 - step (1)
 ~ The slant height really is the hypotenuse: $\sqrt{5^2 + 12^2} = 13$.
 - step (2)
@@ -231,7 +231,7 @@ $v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a shorter
 r | radius of the base | | |
 v | height of the cone | | | perpendicular to the base
 s | slant height of the cone | s = \sqrt{r^2 + v^2} | | hypotenuse of the triangle with $v$ and $r$
-\mathrm{pl} | lateral surface area | \mathrm{pl} = \pi r s | | the unrolled lateral surface is a circular sector
+\mathrm{LSA} | lateral surface area | \mathrm{LSA} = \pi r s | | the unrolled lateral surface is a circular sector
 \alpha | central angle of the unrolled lateral surface | \alpha = \frac{r}{s} \cdot 360^\circ | ° |
 P | surface area of the cone | P = \pi r^2 + \pi r s | | base and lateral surface
 V | volume of the cone | V = \frac{\pi r^2 v}{3} | |

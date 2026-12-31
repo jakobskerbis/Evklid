@@ -18,13 +18,13 @@ Start with the table. It tells you how much water vapour air can hold at most at
 
 | $t$ [°C] | $p_s$ [Pa] | $\rho_s$ [g/m³] | $x_s$ [g/kg] |
 |---|---|---|---|
-| 0 | 611 | 4,85 | 3,77 |
-| 5 | 872 | 6,80 | 5,40 |
-| 10 | 1228 | 9,40 | 7,63 |
-| 20 | 2339 | 17,3 | 14,7 |
-| 22 | 2645 | 19,4 | 16,7 |
-| 25 | 3169 | 23,0 | 20,1 |
-| 30 | 4246 | 30,4 | 27,2 |
+| 0 | 611 | 4.85 | 3.77 |
+| 5 | 872 | 6.80 | 5.40 |
+| 10 | 1228 | 9.40 | 7.63 |
+| 20 | 2339 | 17.3 | 14.7 |
+| 22 | 2645 | 19.4 | 16.7 |
+| 25 | 3169 | 23.0 | 20.1 |
+| 30 | 4246 | 30.4 | 27.2 |
 
 Read the columns from top to bottom. For every $10\,^\circ\mathrm{C}$ the maximum amount of vapour approximately doubles. So warm air is like a larger container.
 

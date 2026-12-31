@@ -27,4 +27,4 @@ stanje: osnutek
   - the energy stays the same, the probability is smaller
 - Degeneracy
   - several states with the same energy
-  - cube: the level $(2, 1, 1)$ is threefold
+  - cube: the level $(2, 1, 1)$ is threefold degenerate

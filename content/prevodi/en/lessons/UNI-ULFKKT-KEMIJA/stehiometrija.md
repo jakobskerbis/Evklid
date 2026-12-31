@@ -205,7 +205,7 @@ Acetylsalicylic acid ($\mathrm{C_9H_8O_4}$, $M = 180.16\,\mathrm{g/mol}$) is pre
 1. Amounts: $n(\text{salicylic acid}) = 5.00/138.12\,\mathrm{mol} = 0.036\,20\,\mathrm{mol}$; the acetic anhydride has a mass of $7.00\,\mathrm{mL} \cdot 1.08\,\mathrm{g/mL} = 7.56\,\mathrm{g}$, so $n = 7.56/102.09\,\mathrm{mol} = 0.074\,05\,\mathrm{mol}$.
 2. Both coefficients are $1$, so $n/\nu$ is smaller for salicylic acid: it is the **limiting reactant**, $\xi_\text{max} = 0.036\,20\,\mathrm{mol}$.
 3. Excess: $0.074\,05 - 0.036\,20 = 0.037\,85\,\mathrm{mol}$ of acetic anhydride, which is $0.037\,85 \cdot 102.09\,\mathrm{g} \approx 3.86\,\mathrm{g}$.
-4. Theoretical mass: $m_\text{theor} = 0.036\,20 \cdot 180.16\,\mathrm{g} = 6.522\,\mathrm{g}$.
+4. Theoretical mass: $m_\text{theoretical} = 0.036\,20 \cdot 180.16\,\mathrm{g} = 6.522\,\mathrm{g}$.
 5. Actual mass of pure product (we do not count the impurities): $5.20 \cdot 0.950\,\mathrm{g} = 4.94\,\mathrm{g}$; $\eta = 4.94/6.522 \cdot 100\,\% \approx 75.7\,\%$.
 6. c) For $100\,\mathrm{g}$ of product we need $100/180.16\,\mathrm{mol} = 0.5551\,\mathrm{mol}$ in theory; at a yield of $\eta = 0.7574$ we must take $0.5551/0.7574\,\mathrm{mol} = 0.7329\,\mathrm{mol}$ of salicylic acid, which is $0.7329 \cdot 138.12\,\mathrm{g} \approx 101\,\mathrm{g}$.
 7. Answer: salicylic acid is limiting, about $3.86\,\mathrm{g}$ of acetic anhydride is left, the yield is about $75.7\,\%$, and for $100\,\mathrm{g}$ of product we need about $101\,\mathrm{g}$ of salicylic acid.

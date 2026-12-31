@@ -173,7 +173,7 @@ where $z$ is the number of electrons transferred and $F = 96\,485\,\mathrm{C/mol
 **Derivation.** The electrical work in transferring a charge $q$ across a voltage $\Delta E$ is $q\,\Delta E$. One mole of conversion transfers $z$ moles of electrons, i.e. a charge of magnitude $zF$. The maximum useful work equals $-\Delta G$, so $-\Delta G = zF\,\Delta E$.
 
 **8. Potential in the cell.** Here too the actual concentrations are decisive. We insert $\Delta G = -zF\,\Delta E$ into $\Delta G = \Delta G^{\circ\prime} + RT\ln Q$ and for an individual couple obtain the **Nernst equation**:
-$$E = E^{\circ\prime} + \frac{RT}{zF}\ln\frac{[\mathrm{oks}]}{[\mathrm{red}]}$$
+$$E = E^{\circ\prime} + \frac{RT}{zF}\ln\frac{[\mathrm{ox}]}{[\mathrm{red}]}$$
 
 At $z = 2$ and $298\,\mathrm{K}$ a tenfold change in the ratio shifts the potential by $0.030\,\mathrm{V}$.
 
@@ -485,7 +485,7 @@ R | universal gas constant | | J/(mol\,K)
 T | temperature | | K
 c_1 | concentration of the ion in the cytosol | | mol/L
 c_2 | concentration of the ion in the sarcoplasmic reticulum | | mol/L
-E | reduction potential (with $^{\circ\prime}$: standard at pH 7) | E = E^{\circ\prime} + \frac{RT}{zF}\ln\frac{[\mathrm{oks}]}{[\mathrm{red}]} | V
+E | reduction potential (with $^{\circ\prime}$: standard at pH 7) | E = E^{\circ\prime} + \frac{RT}{zF}\ln\frac{[\mathrm{ox}]}{[\mathrm{red}]} | V
 \Delta E | difference between the potentials of the acceptor and the donor | | V | acceptor minus donor
 z | number of electrons transferred | | –
 F | Faraday constant | | C/mol

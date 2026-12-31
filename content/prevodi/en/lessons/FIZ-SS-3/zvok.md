@@ -20,10 +20,10 @@ The pitch of a note is determined by the frequency. Humans hear from about $20\,
 
 | $r$ [m] | $S$ [m²] | power per m² [W/m²] | relative to $1\,\mathrm{m}$ |
 |---|---|---|---|
-| 1 | 12,6 | 0,080 | 1 |
-| 2 | 50,3 | 0,020 | $\frac{1}{4}$ |
-| 3 | 113 | 0,0088 | $\frac{1}{9}$ |
-| 4 | 201 | 0,0050 | $\frac{1}{16}$ |
+| 1 | 12.6 | 0.080 | 1 |
+| 2 | 50.3 | 0.020 | $\frac{1}{4}$ |
+| 3 | 113 | 0.0088 | $\frac{1}{9}$ |
+| 4 | 201 | 0.0050 | $\frac{1}{16}$ |
 
 Do you see the pattern in the last column? Twice as far means four times less, three times as far nine times less. The power per square metre decreases with the square of the distance.
 
@@ -57,7 +57,7 @@ Now the answer to the question about the phone: $90\,\mathrm{dB} - 30\,\mathrm{d
 
 | $v$ [m/s] | distance between crests [m] | you hear [Hz] |
 |---|---|---|
-| 0 | 0,68 | 500 |
+| 0 | 0.68 | 500 |
 | 34 (towards you) | 0.612 | 556 |
 | 68 (towards you) | 0.544 | 625 |
 | 34 (away from you) | 0.748 | 455 |

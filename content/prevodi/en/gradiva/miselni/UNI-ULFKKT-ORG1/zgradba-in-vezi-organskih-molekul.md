@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Formal charge
   - carbon forms four bonds
-  - $\mathrm{FN} = V - N - \tfrac{1}{2}B$
+  - $\mathrm{FC} = V - N - \tfrac{1}{2}B$
   - the sum equals the charge of the particle
 - Hybridisation
   - steric number: neighbours and lone pairs

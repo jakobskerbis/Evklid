@@ -203,7 +203,7 @@ R | universal gas constant | | J/(mol\,K) |
 | Photon energy | $E = h\nu = \dfrac{h c}{\lambda}$ |
 | Hydrogen atom | $E_n = -\dfrac{2.18 \cdot 10^{-18}\,\mathrm{J}}{n^2}$ |
 | Quantum numbers | $n = 1, 2, \dots$; $\; l = 0, \dots, n-1$; $\; m_l = -l, \dots, l$; $\; m_s = \pm\tfrac{1}{2}$ |
-| Formal charge | $\mathrm{FN} = \text{valence } e^- - \text{non-bonding } e^- - \tfrac{1}{2}\,\text{bonding } e^-$ |
+| Formal charge | $\mathrm{FC} = \text{valence } e^- - \text{non-bonding } e^- - \tfrac{1}{2}\,\text{bonding } e^-$ |
 | Bond order (MO) | $\dfrac{1}{2}(\text{bonding } e^- - \text{antibonding } e^-)$ |
 | Dipole moment | $\mu = q\,d$ |
 | Beer–Lambert | $A = \log\dfrac{I_0}{I} = \varepsilon\,l\,c$ |
@@ -218,7 +218,7 @@ n | principal quantum number | | – | $n = 1, 2, 3, \dots$
 l | azimuthal (orbital) quantum number (in the Beer–Lambert law: path length of the light through the sample) | | – | the path length is measured in cm
 m_l | magnetic quantum number | | – |
 m_s | spin quantum number | | – |
-\mathrm{FN} | formal charge of an atom in a molecule or ion | \mathrm{FN} = \text{valence } e^- - \text{non-bonding } e^- - \tfrac{1}{2}\,\text{bonding } e^- | – | an integer; the sum of the formal charges equals the charge of the particle
+\mathrm{FC} | formal charge of an atom in a molecule or ion | \mathrm{FC} = \text{valence } e^- - \text{non-bonding } e^- - \tfrac{1}{2}\,\text{bonding } e^- | – | an integer; the sum of the formal charges equals the charge of the particle
 e | electron (in $e^-$) | | |
 \mu | dipole moment | \mu = q\,d | C\,m | often in debyes (D)
 q | partial charge at the ends of the dipole | | C |

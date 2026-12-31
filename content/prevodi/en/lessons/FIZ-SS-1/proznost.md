@@ -16,10 +16,10 @@ Is he right? The answer is not obvious, but by the end of the lesson you will be
 
 | $F$ [N] | $x$ [cm] | $F/x$ [N/cm] |
 |---|---|---|
-| 1 | 1,25 | 0,8 |
-| 2 | 2,5 | 0,8 |
-| 3 | 3,75 | 0,8 |
-| 4 | 5 | 0,8 |
+| 1 | 1.25 | 0.8 |
+| 2 | 2.5 | 0.8 |
+| 3 | 3.75 | 0.8 |
+| 4 | 5 | 0.8 |
 
 Look at the second column. When the force doubles, the extension doubles too. For three times the force the extension is three times as large. The quotient in the third column is the same all the time.
 

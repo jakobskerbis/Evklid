@@ -232,7 +232,7 @@ You must be able to state:
 - the theorem on series and parallel connection of thermal resistances with its proof;
 - the derivation of the thermal resistance of a cylindrical and a spherical layer, and why the profile in a cylindrical wall is logarithmic.
 
-### Problem 1
+### Task 1
 
 An incubator for cell cultures has the inner surface of its walls at $37\,^\circ\mathrm{C}$ and the outer surface at $22\,^\circ\mathrm{C}$. The walls, with an area of $1.30\,\mathrm{m^2}$, are made of two steel sheets of $1.0\,\mathrm{mm}$ each ($\lambda = 16\,\mathrm{W/(m\,K)}$) and foam $40\,\mathrm{mm}$ thick ($\lambda = 0.030\,\mathrm{W/(m\,K)}$). The door, with an area of $0.20\,\mathrm{m^2}$, is double glazing: two panes of $4.0\,\mathrm{mm}$ each ($\lambda = 1.0\,\mathrm{W/(m\,K)}$) and $10\,\mathrm{mm}$ of still air ($\lambda = 0.026\,\mathrm{W/(m\,K)}$). Calculate the power of the heater that covers the losses, the equivalent thermal resistance and the share of the losses through the door. How thick would the foam have to be for the total losses to be $18\,\mathrm{W}$? Neglect edges and thermal bridges.
 
@@ -248,7 +248,7 @@ An incubator for cell cultures has the inner surface of its walls at $37\,^\circ
 8. Foam: $d = (1.882 - 0.000125) \cdot 0.030\,\mathrm{m} \approx 0.0565\,\mathrm{m}$.
 9. Answer: the heater must supply about $22\,\mathrm{W}$, the equivalent resistance is $0.67\,\mathrm{K/W}$, and the door carries a third of the losses; for $18\,\mathrm{W}$ about $56\,\mathrm{mm}$ of foam would be needed. It would be more effective to improve the door, which is the weakest path.
 
-### Problem 2
+### Task 2
 
 State precisely Fourier's law and the conditions under which the temperature profile in a plane wall is linear. Prove that for layers in series the total thermal resistance is the sum of the resistances, and justify whether this statement is true: “In a two-layer wall the temperature gradient is larger in the layer with the smaller thermal conductivity.”
 
@@ -260,7 +260,7 @@ State precisely Fourier's law and the conditions under which the temperature pro
 4. The statement is true: the heat flux $q$ is the same in both layers (same area, same heat flow), so $|\mathrm{d}T/\mathrm{d}x| = q/\lambda$ is inversely proportional to $\lambda$. The layer with the smaller $\lambda$ has the steeper profile.
 5. Be careful: this is about the gradient, not the drop. The drop $q\,d_i/\lambda_i$ also depends on the thickness; a thin, poorly conducting layer can have a smaller drop than a thick, well-conducting one.
 
-### Problem 3
+### Task 3
 
 Derive the thermal resistance of a spherical layer with radii $r_1 < r_2$ and constant $\lambda$. Show that it is equal to the resistance of a plane wall of thickness $r_2 - r_1$ with area $4\pi r_1r_2$. Calculate the heat flow into a spherical vessel with a frozen preparation ($r_1 = 0.20\,\mathrm{m}$, $r_2 = 0.30\,\mathrm{m}$, polyurethane $\lambda = 0.025\,\mathrm{W/(m\,K)}$, surfaces at $-20\,^\circ\mathrm{C}$ and $25\,^\circ\mathrm{C}$) and compare it with the plane approximation using the areas of the inner and the outer surface.
 

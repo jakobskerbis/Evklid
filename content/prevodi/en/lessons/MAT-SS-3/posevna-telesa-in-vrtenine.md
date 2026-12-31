@@ -108,10 +108,10 @@ $V = O\,v = \pi r^2 v$, $\sin\alpha = \dfrac{v}{s}$
 An ice cream cone is formed by rotating a right-angled triangle whose shorter sides are $3\,\mathrm{cm}$ and $12\,\mathrm{cm}$ about the longer of these two sides. How much ice cream fits into the cone up to the rim, and how much wafer is needed for its curved surface?
 
 **Podatki:** perpendicular sides $3\,\mathrm{cm}$ and $12\,\mathrm{cm}$, the axis is the side of length $12\,\mathrm{cm}$
-**Iščemo:** the volume $V$ and the curved surface area $P_{pl}$
+**Iščemo:** the volume $V$ and the curved surface area $P_{lat}$
 
 :::formula
-$V = \dfrac{\pi r^2 v}{3}$, $s = \sqrt{r^2 + v^2}$, $P_{pl} = \pi r s$
+$V = \dfrac{\pi r^2 v}{3}$, $s = \sqrt{r^2 + v^2}$, $P_{lat} = \pi r s$
 :::
 
 **Rešitev:**
@@ -119,7 +119,7 @@ $V = \dfrac{\pi r^2 v}{3}$, $s = \sqrt{r^2 + v^2}$, $P_{pl} = \pi r s$
 1. The side on the axis is the height, the other perpendicular side is the radius: $v = 12\,\mathrm{cm}$, $r = 3\,\mathrm{cm}$. The hypotenuse traces the curved surface, so it is the slant height of the cone $s$.
 2. $V = \dfrac{\pi \cdot 9 \cdot 12}{3} = 36\pi \approx 113.1\,\mathrm{cm^3}$.
 3. $s = \sqrt{9 + 144} = \sqrt{153} \approx 12.37\,\mathrm{cm}$.
-4. $P_{pl} = \pi \cdot 3 \cdot 12.37 \approx 116.6\,\mathrm{cm^2}$.
+4. $P_{lat} = \pi \cdot 3 \cdot 12.37 \approx 116.6\,\mathrm{cm^2}$.
 5. Answer: approximately $113\,\mathrm{cm^3}$ of ice cream fits into the cone, and the wafer surface measures approximately $116.6\,\mathrm{cm^2}$.
 
 ### Example 3 (harder): a chocolate mould
@@ -223,7 +223,7 @@ $$V = \frac{O\,v}{3}$$
 - prism and cylinder: $V = O\,v$ (learn by heart)
 - pyramid and cone: $V = \dfrac{O\,v}{3}$ (learn by heart)
 - height of an oblique solid: $v = s\sin\alpha$ ($s$ lateral edge, $\alpha$ its angle with the base) (learn by heart)
-- curved surface of a cone: $P_{pl} = \pi r s$, $s = \sqrt{r^2 + v^2}$ (learn by heart)
+- curved surface of a cone: $P_{lat} = \pi r s$, $s = \sqrt{r^2 + v^2}$ (learn by heart)
 - double cone (triangle about the hypotenuse $c$): $r = \dfrac{a\,b}{c}$ (learn by heart)
 
 **Postopek**
@@ -412,7 +412,7 @@ v | height of the solid | v = s\sin\alpha | cm | distance between the bases
 s | lateral edge or slant height of a cone | s = \sqrt{r^2 + v^2} | cm
 \alpha | angle between the lateral edge and the base | \sin\alpha = \frac{v}{s} | °
 r | radius | | cm | distance of a vertex from the axis
-P_{pl} | lateral (curved) surface area | P_{pl} = \pi r s | cm^2
+P_{lat} | lateral (curved) surface area | P_{lat} = \pi r s | cm^2
 P | surface area | | cm^2
 a, b | the two shorter sides | | cm
 c | hypotenuse | c = \sqrt{a^2 + b^2} | cm

@@ -16,10 +16,10 @@ Is he right? We see the flash almost instantly, because light travels extremely 
 
 | time $t$ (s) | distance $s$ (m) | $s : t$ (m/s) |
 |---|---|---|
-| 5 | 4 | 0,8 |
-| 10 | 8 | 0,8 |
-| 15 | 12 | 0,8 |
-| 20 | 16 | 0,8 |
+| 5 | 4 | 0.8 |
+| 10 | 8 | 0.8 |
+| 15 | 12 | 0.8 |
+| 20 | 16 | 0.8 |
 
 Look at the second column. In every $5\,\mathrm{s}$ the distance increases by the same amount, by $4\,\mathrm{m}$. Look at the third column. The quotient of distance and time is the same in every row.
 

@@ -17,14 +17,14 @@ stanje: osnutek
   - $\vec m$ in $\mathrm{A\,m^2}$, the field falls as $1/r^3$
   - torque $\vec m\times\vec B$, force $\nabla(\vec m\cdot\vec B)$
 - Field in matter
-  - $\vec H = \vec B/\mu_0 - \vec M$, $\nabla\times\vec H = \vec j_{\mathrm{pr}}$
+  - $\vec H = \vec B/\mu_0 - \vec M$, $\nabla\times\vec H = \vec j_{\mathrm{free}}$
   - bound current on the surface: $\vec M\times\hat n$
 - Boundary of two substances
   - the normal component of $\vec B$ is continuous
   - the tangential $\vec H$ is continuous without a surface current
 - Demagnetisation
   - $H = H_0 - NM$, sphere $N = \frac{1}{3}$
-  - mistake: a large $\mu_r$ does not mean a large $M$
+  - careful: a large $\mu_r$ does not mean a large $M$
 - Energy of the field
   - $w = \frac{B^2}{2\mu_0}$ in empty space
   - pull of an electromagnet $\frac{B^2S}{2\mu_0}$

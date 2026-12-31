@@ -86,11 +86,11 @@ For the telescope ($a = 1128.05$ euros every year, amounts in euros), the row fo
 
 | $k$ | $o_k$ | $R_k$ | $D_k$ |
 |---|---|---|---|
-| 0 | – | – | 4000,00 |
-| 1 | 200,00 | 928,05 | 3071,95 |
-| 2 | 153,60 | 974,45 | 2097,50 |
-| 3 | 104,88 | 1023,17 | 1074,33 |
-| 4 | 53,72 | 1074,33 | 0,00 |
+| 0 | – | – | 4000.00 |
+| 1 | 200.00 | 928.05 | 3071.95 |
+| 2 | 153.60 | 974.45 | 2097.50 |
+| 3 | 104.88 | 1023.17 | 1074.33 |
+| 4 | 53.72 | 1074.33 | 0.00 |
 
 The interest falls and the principal repayments grow. Each principal repayment is larger than the previous one by a factor of $r$: $928.05 \cdot 1.05 = 974.4525$. The sum of the principal repayments is exactly the loan: $928.05 + 974.45 + 1023.17 + 1074.33 = 4000$. The last principal repayment equals the debt remaining before the last year, so the schedule closes with $0$.
 
@@ -141,9 +141,9 @@ $o_k = D_{k-1} \cdot \dfrac{p}{100}$, $R_k = a - o_k$, $D_k = D_{k-1} - R_k$
 
 | $o_k$ | $R_k$ | $D_k$ |
 |---|---|---|
-| 108,00 | 864,94 | 1835,06 |
-| 73,40 | 899,54 | 935,52 |
-| 37,42 | 935,52 | 0,00 |
+| 108.00 | 864.94 | 1835.06 |
+| 73.40 | 899.54 | 935.52 |
+| 37.42 | 935.52 | 0.00 |
 
 ### Example 3 (harder): how much can the society borrow
 
@@ -276,9 +276,9 @@ The first two years of the schedule (here each year is one column; at the start 
 
 | | year 1 | year 2 |
 |---|---|---|
-| $o_k$ | 675,00 | 551,62 |
-| $R_k$ | 2741,87 | 2865,25 |
-| $D_k$ | 12 258,13 | 9392,88 |
+| $o_k$ | 675.00 | 551.62 |
+| $R_k$ | 2741.87 | 2865.25 |
+| $D_k$ | 12 258.13 | 9392.88 |
 
 5. c) Until the end of year 1 the loan only earns interest and grows to $15\,000 \cdot 1.045 = 15\,675$ euros. From that moment on the situation is the same as for a loan of €$15\,675$ with five annuity payments that start a year later.
 6. c) By the principle of equivalence of capital $a' = 15\,675 \cdot \dfrac{1.24618194 \cdot 0.045}{0.24618194} \approx 3570.63$, that is €$3570.63$ (this is $a \cdot 1.045$).

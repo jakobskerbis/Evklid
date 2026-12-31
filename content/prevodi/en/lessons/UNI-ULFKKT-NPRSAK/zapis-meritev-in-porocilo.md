@@ -81,10 +81,10 @@ The relative uncertainty determines the number of significant figures, so in mul
 
 | $t$ / °C | $m(\text{KNO}_3)$ / g per $100\,\text{g}$ of water |
 |---|---|
-| 20 | 31,6 |
-| 30 | 45,8 |
-| 40 | 63,9 |
-| 50 | 85,5 |
+| 20 | 31.6 |
+| 30 | 45.8 |
+| 40 | 63.9 |
+| 50 | 85.5 |
 
 Rules: a table has a number and a title **above** it (“Table 1: Solubility of KNO$_3$ in water”). The column heading contains the quantity and its unit, separated by a slash ($t$ / °C), so that the cells contain only numbers. Each number has as many digits as the measurement gave.
 
@@ -309,8 +309,8 @@ m_\text{beaker + crystals} | mass of the beaker with crystals | | g |
 m_\text{beaker} | mass of the empty beaker | | g |
 \eta | yield | \eta = \dfrac{m}{m_\text{theor}} \cdot 100\,\% | \% |
 m_\text{theor} | theoretical mass of the product | | g |
-x | measured value | | enota meritve | also y
-\Delta x | absolute uncertainty of the measurement x | | enota meritve | the relative uncertainty is Δx/x
+x | measured value | | unit of measurement | also y
+\Delta x | absolute uncertainty of the measurement x | | unit of measurement | the relative uncertainty is Δx/x
 \Delta\eta | uncertainty of the yield | | \% |
 M | molar mass | | g/mol |
 c | amount concentration | c = \dfrac{n}{V} | mol/L |

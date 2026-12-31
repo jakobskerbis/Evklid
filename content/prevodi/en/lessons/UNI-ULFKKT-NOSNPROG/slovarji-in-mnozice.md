@@ -208,7 +208,7 @@ You must be able to state:
 - the proposition on the correctness of counting occurrences with a proof by induction, and the consequence that the sum of the values is the length of the list;
 - why a list cannot be a key and why `x in my_set` is faster than `x in my_list`.
 
-### Problem 1
+### Task 1
 
 A laboratory records which ions were detected in which sample:
 
@@ -238,9 +238,9 @@ for v in ions:
 6. (c) The sum of the values is $3 + 1 + 1 + 1 = 6$, which is the sum of the sizes of the sets $2 + 2 + 2 = 6$. There are $7$ measurements but the sum is only $6$, because `("V1", "Na")` is repeated and a set does not store repetitions.
 7. Answer: `ions` and `number` as above; intersection {Na}, symmetric difference {K, Ca}, the union has $3$ elements; the sum of the values is $6$, not $7$, because of the duplicated measurement.
 
-### Problem 2
+### Task 2
 
-State precisely the inclusion–exclusion principle for two finite sets and prove it. Then derive a formula for $|a \cup b \cup c|$ and check it on the sets `ions["V1"]`, `ions["V2"]`, `ions["V3"]` from Problem 1.
+State precisely the inclusion–exclusion principle for two finite sets and prove it. Then derive a formula for $|a \cup b \cup c|$ and check it on the sets `ions["V1"]`, `ions["V2"]`, `ions["V3"]` from Task 1.
 
 **Rešitev:**
 

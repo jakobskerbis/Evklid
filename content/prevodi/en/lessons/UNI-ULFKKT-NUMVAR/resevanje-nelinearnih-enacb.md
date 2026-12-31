@@ -312,7 +312,7 @@ The master craftsman advises them: “Let Bara narrow down the region first, the
 ~ You mixed up adding and subtracting: $2 + \frac{-1}{4}$. The correct rule is $x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}$.
 + $2.25$
 - $2.5$
-~ You took $f'(x) = x$ instead of $2x$, so the correction is twice too large.
+~ You took $f'(x) = x$ instead of $2x$, so the correction is twice as large as it should be.
 > $f(2) = -1$, $f'(2) = 4$, $x_1 = 2 - \frac{-1}{4} = 2.25$. The true zero is $\sqrt{5} \approx 2.236$.
 
 ? Find the mistake. “I am solving $x^3 - 20 = 0$ on $[2,\ 3]$. $f(2) = -12$, $f(2.5) = -4.375$. Since both values are negative, the zero is in $[2,\ 2.5]$.”

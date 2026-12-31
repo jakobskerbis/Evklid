@@ -281,7 +281,7 @@ You must be able to state:
 - The limits of the regimes in a circular pipe and why the limit $2100$ is a convention.
 - The derivation of the Hagen-Poiseuille law: the parabolic profile, $\bar v = v_\mathrm{max}/2$ and $\Delta p = \dfrac{32\mu L\bar v}{D^2}$, with the conditions for its validity.
 
-### Problem 1
+### Task 1
 
 We measure the viscosity of an oil with a density of $880\,\mathrm{kg/m^3}$ by pumping it through a horizontal straight pipe with an inner diameter of $12\,\mathrm{mm}$. Over a distance of $3.0\,\mathrm{m}$ between the pressure gauge connections, the pressure drop at a flow rate of $0.30\,\mathrm{L/min}$ is $1.2\,\mathrm{kPa}$. (a) Assuming laminar flow, find the dynamic and the kinematic viscosity of the oil. (b) Check the assumption. (c) At what flow rate would Re reach $2100$, and what would the pressure drop over the same distance then be?
 
@@ -297,7 +297,7 @@ We measure the viscosity of an oil with a density of $880\,\mathrm{kg/m^3}$ by p
 8. In laminar flow $\Delta p$ is proportional to $\bar v$, so $\Delta p = 1200\,\mathrm{Pa} \cdot \dfrac{8.097}{0.04421} \approx 2.2 \cdot 10^5\,\mathrm{Pa}$.
 9. Answer: $\mu \approx 0.041\,\mathrm{Pa \cdot s}$, $\nu \approx 4.6 \cdot 10^{-5}\,\mathrm{m^2/s}$; the flow during the measurement is laminar ($\mathrm{Re} \approx 11$); the laminar limit is at about $55\,\mathrm{L/min}$, when the pressure drop is about $220\,\mathrm{kPa}$.
 
-### Problem 2
+### Task 2
 
 State the conditions precisely and derive the velocity profile of laminar flow in a straight circular pipe. Prove that the average velocity is half the maximum, and derive $\Delta p = \dfrac{32\mu L\bar v}{D^2}$. Justify whether we may use the law for water ($\rho = 998\,\mathrm{kg/m^3}$, $\mu = 1.0\,\mathrm{mPa\cdot s}$) with a flow rate of $10\,\mathrm{L/min}$ in a pipe with a diameter of $2.0\,\mathrm{cm}$.
 

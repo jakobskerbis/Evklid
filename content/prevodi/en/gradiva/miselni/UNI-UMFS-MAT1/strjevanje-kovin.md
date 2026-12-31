@@ -8,13 +8,13 @@ stanje: osnutek
   - exactly at $T_m$ nothing solidifies
 - Nucleation
   - the saving $\tfrac{4}{3}\pi r^3\,\Delta G_v$ against the cost $4\pi r^2\gamma$
-  - stable nucleus: $r > r_{kr}$
+  - stable nucleus: $r > r_{cr}$
 - Critical radius
-  - $r_{kr} = \dfrac{2\gamma\,T_m}{\Delta H_f\,\Delta T}$
-  - greater undercooling, smaller $r_{kr}$ and more nuclei
+  - $r_{cr} = \dfrac{2\gamma\,T_m}{\Delta H_f\,\Delta T}$
+  - greater undercooling, smaller $r_{cr}$ and more nuclei
 - Heterogeneous nucleation
   - mould wall, inoculants, e.g. $\mathrm{TiB_2}$
-  - $\Delta G_{het} = S\,\Delta G_{kr}$, $S$ between $0$ and $1$
+  - $\Delta G_{het} = S\,\Delta G_{cr}$, $S$ between $0$ and $1$
 - Grain growth
   - dendrites in the $\langle 100 \rangle$ directions
   - a grain boundary where grains meet

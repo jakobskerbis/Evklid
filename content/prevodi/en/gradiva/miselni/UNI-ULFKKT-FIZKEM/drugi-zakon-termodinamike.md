@@ -14,7 +14,7 @@ stanje: osnutek
 - Calculating along a path
   - choose a reversible substitute path
   - phase transition: $\Delta S = \frac{\Delta H}{T}$
-  - surroundings: $\Delta S_\mathrm{ok} = -\frac{Q}{T_\mathrm{ok}}$
+  - surroundings: $\Delta S_\mathrm{surr} = -\frac{Q}{T_\mathrm{surr}}$
 - Heat engine
   - $\eta = \frac{-W}{Q_\mathrm{H}}$
   - it must give up entropy to the cold reservoir

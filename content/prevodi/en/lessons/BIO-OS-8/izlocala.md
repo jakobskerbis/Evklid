@@ -140,13 +140,13 @@ On a summer day a cook gets water from three sources: he drinks $2.0\,\mathrm{L}
 **Iščemo:** the urine $V_\mathrm{s}$
 
 :::formula
-$V_\mathrm{s} = V_\mathrm{pre} - V_\mathrm{dr}$ (water received minus water that leaves by other routes)
+$V_\mathrm{s} = V_\mathrm{in} - V_\mathrm{other}$ (water received minus water that leaves by other routes)
 :::
 
 **Rešitev:**
 
-1. We add up all the water received: $V_\mathrm{pre} = 2.0\,\mathrm{L} + 0.8\,\mathrm{L} + 0.3\,\mathrm{L} = 3.1\,\mathrm{L}$.
-2. We add up the water that leaves without passing through the kidneys: $V_\mathrm{dr} = 0.4\,\mathrm{L} + 1.6\,\mathrm{L} + 0.1\,\mathrm{L} = 2.1\,\mathrm{L}$.
+1. We add up all the water received: $V_\mathrm{in} = 2.0\,\mathrm{L} + 0.8\,\mathrm{L} + 0.3\,\mathrm{L} = 3.1\,\mathrm{L}$.
+2. We add up the water that leaves without passing through the kidneys: $V_\mathrm{other} = 0.4\,\mathrm{L} + 1.6\,\mathrm{L} + 0.1\,\mathrm{L} = 2.1\,\mathrm{L}$.
 3. Work out for yourself how much is left for urine, and think about what colour it will be. Then check:
 
 :::premisli
@@ -289,7 +289,7 @@ V_\mathrm{p} | primary urine in one day | V_\mathrm{p} = n \cdot V_1 | L
 V_\mathrm{k} | final urine in one day | | L
 V_\mathrm{v} | liquid that returns to the blood | V_\mathrm{v} = V_\mathrm{p} - V_\mathrm{k} | L
 d | proportion of liquid returned | d = \dfrac{V_\mathrm{v}}{V_\mathrm{p}} \cdot 100\,\% | \%
-V_\mathrm{pre} | water the body receives in one day | | L
-V_\mathrm{dr} | water that leaves by other routes | | L
-V_\mathrm{s} | water that leaves in the urine | V_\mathrm{s} = V_\mathrm{pre} - V_\mathrm{dr} | L
+V_\mathrm{in} | water the body receives in one day | | L
+V_\mathrm{other} | water that leaves by other routes | | L
+V_\mathrm{s} | water that leaves in the urine | V_\mathrm{s} = V_\mathrm{in} - V_\mathrm{other} | L
 :::

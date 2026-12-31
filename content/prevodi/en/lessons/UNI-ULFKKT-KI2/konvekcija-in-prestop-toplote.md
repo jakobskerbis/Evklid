@@ -213,7 +213,7 @@ b) Calculate the loss per metre of pipe, the overall coefficient based on the ou
 c) How is the loss changed by twice the water velocity, and how by twice the outer heat transfer coefficient?
 d) The pipe is covered with $30\,\mathrm{mm}$ of insulation ($0.040\,\mathrm{W/(m\,K)}$); on its surface the heat transfer coefficient is $10\,\mathrm{W/(m^2\,K)}$. What is the loss now?
 
-**Podatki:** $d_1 = 0.040\,\mathrm{m}$, $d_2 = 0.048\,\mathrm{m}$, $d_3 = 0.108\,\mathrm{m}$, $\lambda_\mathrm{s} = 45\,\mathrm{W/(m\,K)}$, $\lambda_\mathrm{iz} = 0.040\,\mathrm{W/(m\,K)}$, $v = 0.80\,\mathrm{m/s}$, $T_1 = 60\,^\circ\mathrm{C}$, $T_2 = 20\,^\circ\mathrm{C}$, $\alpha_2 = 15\,\mathrm{W/(m^2\,K)}$, with insulation $10\,\mathrm{W/(m^2\,K)}$, properties of water as in the text, length $l = 1\,\mathrm{m}$
+**Podatki:** $d_1 = 0.040\,\mathrm{m}$, $d_2 = 0.048\,\mathrm{m}$, $d_3 = 0.108\,\mathrm{m}$, $\lambda_\mathrm{s} = 45\,\mathrm{W/(m\,K)}$, $\lambda_\mathrm{ins} = 0.040\,\mathrm{W/(m\,K)}$, $v = 0.80\,\mathrm{m/s}$, $T_1 = 60\,^\circ\mathrm{C}$, $T_2 = 20\,^\circ\mathrm{C}$, $\alpha_2 = 15\,\mathrm{W/(m^2\,K)}$, with insulation $10\,\mathrm{W/(m^2\,K)}$, properties of water as in the text, length $l = 1\,\mathrm{m}$
 **Iščemo:** $\alpha_1$, $\Phi$ per metre, $U$, the surface temperature, the effect of the changes, the loss with insulation
 
 :::formula
@@ -291,7 +291,7 @@ You must be able to state:
 - the Buckingham theorem and the derivation of $\mathrm{Nu} = f(\mathrm{Re}, \mathrm{Pr})$;
 - the definitions and physical meaning of the numbers $\mathrm{Nu}$, $\mathrm{Re}$, $\mathrm{Pr}$, $\mathrm{Gr}$, and the conditions for the Dittus–Boelter correlation.
 
-### Problem 1: the condenser of a steam power plant
+### Task 1: the condenser of a steam power plant
 
 Steam from the turbine condenses on the outside of the tubes, and cooling water with an average temperature of $40\,^\circ\mathrm{C}$ flows through them. The inner diameter is $20\,\mathrm{mm}$. With constant conditions on the steam side, the overall coefficient based on the inner area was measured:
 
@@ -320,7 +320,7 @@ d) After half a year the overall coefficient at $1.0\,\mathrm{m/s}$ is only $160
 9. d) The deposit is an additional resistance in series: $1/1600 - 1/2222 \approx 1.75 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
 10. Answer: $R_0 \approx 2.5 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$, $\alpha_0 \approx 5.0\,\mathrm{kW/(m^2\,K)}$, the limit is $4.0\,\mathrm{kW/(m^2\,K)}$, the deposit adds $1.75 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$. The graph of $1/U$ against $v^{-0.8}$ is called a Wilson plot; it separates the heat transfer coefficients without the wall temperature having to be measured.
 
-### Problem 2: theory and a model experiment
+### Task 2: theory and a model experiment
 
 The heat transfer coefficient in forced flow depends on $v$, $L$, $\rho$, $\eta$, $\lambda$ and $c_p$. State the Buckingham theorem precisely and derive that $\mathrm{Nu} = f(\mathrm{Re}, \mathrm{Pr})$. Then justify whether these statements are true:
 a) “We test a model of a blade on a scale of $1 : 4$ in the same fluid at four times the velocity. The heat transfer coefficient of the model is equal to that of the real blade.”
@@ -335,7 +335,7 @@ b) “If there is a fluid at rest between two parallel plates a distance $L$ apa
 5. a) Not true. The product $vL$ is the same and the fluid is the same, so $\mathrm{Re}$ and $\mathrm{Pr}$ are equal, and therefore $\mathrm{Nu}$ too. But the heat transfer coefficient $\alpha = \mathrm{Nu}\,\lambda/L$ is **four times larger** on the model, because $L$ is four times smaller. The numbers are equal, not the heat transfer coefficients.
 6. b) True. Heat passes through a layer at rest by pure conduction: $q = \lambda\Delta T/L$. From $q = \alpha\Delta T$ it follows that $\alpha = \lambda/L$ and $\mathrm{Nu} = 1$. In such a gap $\mathrm{Nu}$ therefore tells you how many times the motion increases the transfer compared with conduction alone. For bodies in an unbounded fluid the value $1$ does not have this meaning.
 
-### Problem 3: a safe wall temperature for an annealing furnace
+### Task 3: a safe wall temperature for an annealing furnace
 
 The vertical wall of a small furnace for the heat treatment of steel is $0.50\,\mathrm{m}$ high and $0.80\,\mathrm{m}$ wide. Its outer surface is at $70\,^\circ\mathrm{C}$, the air in the workshop is at $20\,^\circ\mathrm{C}$ and is still. Properties of air at $45\,^\circ\mathrm{C}$ ($318\,\mathrm{K}$): $\nu = 1.75 \cdot 10^{-5}\,\mathrm{m^2/s}$, $\lambda = 0.0276\,\mathrm{W/(m\,K)}$, $\mathrm{Pr} = 0.705$; take $g = 9.81\,\mathrm{m/s^2}$.
 a) Calculate the convective loss through the wall.
@@ -447,7 +447,7 @@ T_1, T_2 | temperatures of the fluids on the two sides of the wall | | K | also 
 \Delta T | temperature difference | | K
 \lambda | thermal conductivity of the fluid | | W/(m\,K)
 \lambda_\mathrm{s} | thermal conductivity of the wall | | W/(m\,K)
-\lambda_\mathrm{iz} | thermal conductivity of the insulation | | W/(m\,K)
+\lambda_\mathrm{ins} | thermal conductivity of the insulation | | W/(m\,K)
 y | distance from the wall | | m
 \delta | thickness of the equivalent film | \delta = \frac{\lambda}{\alpha} | m
 U | overall heat transfer coefficient | | W/(m^2\,K) | smaller than the smallest heat transfer coefficient

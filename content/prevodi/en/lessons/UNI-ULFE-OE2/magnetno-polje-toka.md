@@ -86,13 +86,13 @@ The Biot–Savart law can do everything, but the integrals quickly become diffic
 
 **Theorem (Ampère's law).** Let the currents be steady and the surroundings vacuum or air. Then for every closed path
 
-$$\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I_{obj},$$
+$$\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I_{enc},$$
 
-where $I_{obj}$ is the sum of the currents through the surface enclosed by the path. A current counts as positive if it has the direction of the thumb of the right hand when the fingers show the direction of travel. Currents outside the path contribute nothing, although they do create a field on the path itself.
+where $I_{enc}$ is the sum of the currents through the surface enclosed by the path. A current counts as positive if it has the direction of the thumb of the right hand when the fingers show the direction of travel. Currents outside the path contribute nothing, although they do create a field on the path itself.
 
 *Proof for a straight conductor.* The field is $\mu_0 I/(2\pi r)$ and points along the tangent to the circle. For a piece of the path we therefore have $\vec{B} \cdot \mathrm{d}\vec{s} = \frac{\mu_0 I}{2\pi r}\,r\,\mathrm{d}\phi = \frac{\mu_0 I}{2\pi}\,\mathrm{d}\phi$, where $\mathrm{d}\phi$ is the angle at which the piece is seen from the conductor. A path that encloses the conductor makes a full turn ($2\pi$), so the integral is $\mu_0 I$. A path that does not enclose the conductor returns to the same angle, so the integral is zero.
 
-In electrical engineering we often write the law with the **magnetic field strength** $\vec{H} = \vec{B}/\mu_0$ (in vacuum, unit $\mathrm{A/m}$): $\oint \vec{H} \cdot \mathrm{d}\vec{s} = I_{obj}$. What changes in iron is explained in the lesson on magnetic materials.
+In electrical engineering we often write the law with the **magnetic field strength** $\vec{H} = \vec{B}/\mu_0$ (in vacuum, unit $\mathrm{A/m}$): $\oint \vec{H} \cdot \mathrm{d}\vec{s} = I_{enc}$. What changes in iron is explained in the lesson on magnetic materials.
 
 **How we use the law.** We choose a path on which, because of symmetry, $B$ has the same magnitude everywhere and is parallel to the path (or else perpendicular to it, so that the piece contributes nothing). The integral is then $B$ times the length of the path.
 
@@ -234,7 +234,7 @@ $r_1$ is inside; the circle has a third of the radius, so it encloses $1/9$ of t
 - A current creates a magnetic field; the field lines of a straight conductor are circles, and the direction is given by the right-hand rule.
 - Biot–Savart: $\mathrm{d}\vec{B} = \frac{\mu_0 I}{4\pi}\,\frac{\mathrm{d}\vec{l} \times \hat{r}}{r^2}$; the total field is the vector sum of the contributions.
 - Segment: $B = \frac{\mu_0 I}{4\pi a}(\sin\beta_1 + \sin\beta_2)$; long conductor $\mu_0 I/(2\pi a)$; loop, on the axis $\mu_0 I R^2/(2(R^2 + z^2)^{3/2})$, at the centre $\mu_0 I/(2R)$.
-- Ampère: $\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I_{obj}$ for steady currents; useful when there is symmetry.
+- Ampère: $\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I_{enc}$ for steady currents; useful when there is symmetry.
 - Thick conductor: inside $\mu_0 I r/(2\pi R^2)$; toroid $\mu_0 N I/(2\pi r)$; coaxial cable zero outside.
 - A pair of opposite currents: from far away $B \approx \mu_0 I d/(2\pi h^2)$.
 
@@ -254,12 +254,12 @@ A coaxial cable has an inner conductor of radius $a = 1.0\,\mathrm{mm}$ and an o
 
 **Rešitev:**
 
-1. The symmetry is axial: the path is a circle of radius $r$, $\oint \vec{B} \cdot \mathrm{d}\vec{s} = B \cdot 2\pi r = \mu_0 I_{obj}(r)$.
-2. $r \le a$: $I_{obj} = I r^2/a^2$, so $B = \mu_0 I r/(2\pi a^2)$. At $0.50\,\mathrm{mm}$: $B = 2 \cdot 10^{-7} \cdot 10 \cdot 0.0005/0.001^2\,\mathrm{T} = 1.0\,\mathrm{mT}$.
-3. $a \le r \le b$: $I_{obj} = I$, $B = \mu_0 I/(2\pi r)$. At $2.0\,\mathrm{mm}$: $B = 2 \cdot 10^{-7} \cdot 10/0.002\,\mathrm{T} = 1.0\,\mathrm{mT}$.
-4. $b \le r \le c$: in the tube the fraction $(r^2 - b^2)/(c^2 - b^2)$ of the return current is enclosed, so $I_{obj} = I\left(1 - \frac{r^2 - b^2}{c^2 - b^2}\right) = I\,\frac{c^2 - r^2}{c^2 - b^2}$ and $B = \frac{\mu_0 I}{2\pi r} \cdot \frac{c^2 - r^2}{c^2 - b^2}$.
-5. At $3.8\,\mathrm{mm}$: $\frac{16 - 14.44}{16 - 12.25} = 0.416$, so $I_{obj} = 4.16\,\mathrm{A}$ and $B = 2 \cdot 10^{-7} \cdot 4.16/0.0038\,\mathrm{T} \approx 0.219\,\mathrm{mT}$.
-6. $r \ge c$: $I_{obj} = I - I = 0$, so $B = 0$; also at $5.0\,\mathrm{mm}$.
+1. The symmetry is axial: the path is a circle of radius $r$, $\oint \vec{B} \cdot \mathrm{d}\vec{s} = B \cdot 2\pi r = \mu_0 I_{enc}(r)$.
+2. $r \le a$: $I_{enc} = I r^2/a^2$, so $B = \mu_0 I r/(2\pi a^2)$. At $0.50\,\mathrm{mm}$: $B = 2 \cdot 10^{-7} \cdot 10 \cdot 0.0005/0.001^2\,\mathrm{T} = 1.0\,\mathrm{mT}$.
+3. $a \le r \le b$: $I_{enc} = I$, $B = \mu_0 I/(2\pi r)$. At $2.0\,\mathrm{mm}$: $B = 2 \cdot 10^{-7} \cdot 10/0.002\,\mathrm{T} = 1.0\,\mathrm{mT}$.
+4. $b \le r \le c$: in the tube the fraction $(r^2 - b^2)/(c^2 - b^2)$ of the return current is enclosed, so $I_{enc} = I\left(1 - \frac{r^2 - b^2}{c^2 - b^2}\right) = I\,\frac{c^2 - r^2}{c^2 - b^2}$ and $B = \frac{\mu_0 I}{2\pi r} \cdot \frac{c^2 - r^2}{c^2 - b^2}$.
+5. At $3.8\,\mathrm{mm}$: $\frac{16 - 14.44}{16 - 12.25} = 0.416$, so $I_{enc} = 4.16\,\mathrm{A}$ and $B = 2 \cdot 10^{-7} \cdot 4.16/0.0038\,\mathrm{T} \approx 0.219\,\mathrm{mT}$.
+6. $r \ge c$: $I_{enc} = I - I = 0$, so $B = 0$; also at $5.0\,\mathrm{mm}$.
 7. The field increases inside and decreases for $r > a$. It is greatest at the surface of the inner conductor: $B(a) = 2 \cdot 10^{-7} \cdot 10/0.001\,\mathrm{T} = 2.0\,\mathrm{mT}$.
 8. Answer: $B$ is $1.0\,\mathrm{mT}$, $1.0\,\mathrm{mT}$, $0.22\,\mathrm{mT}$ and $0$. The greatest field, $2.0\,\mathrm{mT}$, is at the surface of the inner conductor; there is no field outside the cable.
 
@@ -365,7 +365,7 @@ B_s | contribution of one side of the square | | T
 r | distance from the piece or the axis to the point | | m
 \varphi | angle between the piece of conductor and the direction towards the point | | °
 I | electric current | | A
-I_{obj} | enclosed current (with its sign) | | A
+I_{enc} | enclosed current (with its sign) | | A
 \mu_0 | permeability of free space | | V\,s/(A\,m) | 4π · 10⁻⁷ V s/(A m)
 a | distance of the point from the line of the conductor | | m | for a coaxial cable the radius of the inner conductor
 a_1, a_2 | distances from the cable | | m

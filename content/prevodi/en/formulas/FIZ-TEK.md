@@ -266,9 +266,9 @@ n | number of the normal mode | | – | $n = 1$: fundamental mode
 |---|---|
 | Gas equation | $p V = n R T$, $\; \dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}$, $\; T = t + 273$ |
 | Pressure | $p = p_{gauge} + p_0$ (a pressure gauge shows the gauge pressure) |
-| Work of a gas | $A_{pl} = p \Delta V = n R \Delta T$ (isobaric) |
+| Work of a gas | $A_{gas} = p \Delta V = n R \Delta T$ (isobaric) |
 | Internal energy | $W_n = \dfrac{3}{2} n R T$ (monatomic gas), $\; \Delta W_n = \dfrac{3}{2} n R \Delta T$ |
-| First law | $Q = \Delta W_n + A_{pl}$; isothermal $\Delta W_n = 0$, in a cyclic process $\Delta W_n = 0$ |
+| First law | $Q = \Delta W_n + A_{gas}$; isothermal $\Delta W_n = 0$, in a cyclic process $\Delta W_n = 0$ |
 
 :::simboli
 p | absolute pressure of the gas | | Pa | $p_1$, $p_2$: in the initial and the final state
@@ -279,7 +279,7 @@ T | absolute temperature | | K | $T_1$, $T_2$: in the initial and the final stat
 t | temperature in degrees Celsius | | ^\circ C |
 p_{gauge} | gauge pressure | | Pa |
 p_0 | external air pressure | | Pa |
-A_{pl} | work done by the gas | | J |
+A_{gas} | work done by the gas | | J |
 \Delta V | change in volume | | m^3 |
 \Delta T | change in temperature | | K |
 W_n | internal energy | | J |
@@ -295,7 +295,7 @@ Q | heat gained by the gas | | J |
 | Law of refraction | $n_1 \sin \alpha = n_2 \sin \beta$, $\; n = \dfrac{c_0}{c}$, critical angle $\sin \alpha_m = \dfrac{n_2}{n_1}$ ($n_1 > n_2$) |
 | Lens and mirror equation | $\dfrac{1}{f} = \dfrac{1}{a} + \dfrac{1}{b}$, $\; M = \dfrac{S}{P} = \dfrac{b}{a}$, mirror $f = \dfrac{r}{2}$ |
 | Signs | diverging lens and convex mirror $f < 0$; virtual image $b < 0$ |
-| Telescope | $M = \dfrac{f_{ob}}{f_{ok}}$, $\; L = f_{ob} + f_{ok}$ |
+| Telescope | $M = \dfrac{f_{obj}}{f_{eye}}$, $\; L = f_{obj} + f_{eye}$ |
 
 :::simboli
 H | height of the person | | m |
@@ -306,7 +306,7 @@ n | refractive index | n = \dfrac{c_0}{c} | – |
 \alpha_m | critical angle for total internal reflection | | ^\circ |
 c_0 | speed of light in a vacuum | | m/s |
 c | speed of light in the medium | | m/s |
-f | focal length | | m | $f_{ob}$, $f_{ok}$: focal lengths of the objective and the eyepiece
+f | focal length | | m | $f_{obj}$, $f_{eye}$: focal lengths of the objective and the eyepiece
 a | object distance | | m |
 b | image distance | | m |
 M | magnification | | – |

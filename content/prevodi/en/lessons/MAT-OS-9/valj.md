@@ -38,7 +38,7 @@ Nine times more. The diameter is three times larger, so the radius is also three
 
 **A second tempting idea: “The lateral surface is curved, so we cannot calculate it.”** Think of the label on a can of tennis balls. When you cut it along the height and peel it off, it lies on the table as a flat **rectangle**. One side is the height $v$. The other side was wrapped exactly once around the edge of the base, so it is as long as the circumference of the circle, $2\pi r$. The lateral surface area is therefore
 
-$$\mathrm{pl} = 2\pi r v$$
+$$\mathrm{LSA} = 2\pi r v$$
 
 If we cut the cylinder and unfold it onto a plane, we get its **net**: the lateral surface and two circles.
 
@@ -59,7 +59,7 @@ napis: 6; 3 | 2πr | nad
 
 The **surface area** of a cylinder is the sum of the areas of all the parts of the net: the two bases and the lateral surface.
 
-$$P = 2O + \mathrm{pl}$$
+$$P = 2O + \mathrm{LSA}$$
 
 $$P = 2\pi r^2 + 2\pi r v$$
 
@@ -68,7 +68,7 @@ Both terms have the common factor $2\pi r$, so we can also write $P = 2\pi r (r 
 :::premisli
 We double the radius of a cylinder while the height stays the same. The volume becomes four times larger. Does the lateral surface area also become four times larger? And the surface area?
 ---
-No, the lateral surface area only doubles. In the formula $\mathrm{pl} = 2\pi r v$ the radius is not squared: the rectangle of the lateral surface becomes twice as long but stays the same height. So the surface area neither doubles nor becomes four times larger: the bases become four times larger, while the lateral surface area only doubles.
+No, the lateral surface area only doubles. In the formula $\mathrm{LSA} = 2\pi r v$ the radius is not squared: the rectangle of the lateral surface becomes twice as long but stays the same height. So the surface area neither doubles nor becomes four times larger: the bases become four times larger, while the lateral surface area only doubles.
 :::
 
 **The cylinder as a solid of revolution.** A **solid of revolution** is a solid traced out by a plane figure when we rotate it through a full turn about a line. We rotate a rectangle about one of its sides. This side lies on the axis of the cylinder and is its height $v$. The adjacent side is perpendicular to the axis. As it turns it traces out a circle, so its length is the radius $r$, not the diameter.
@@ -95,7 +95,7 @@ $P = 2\pi r^2 + 2\pi r v$ and $V = \pi r^2 v$
 **Rešitev:**
 
 1. The base area, which we need in both calculations: $O = \pi \cdot 7^2 = 49\pi \approx 153.94\,\text{cm}^2$.
-2. The lateral surface is a rectangle $2\pi r$ by $v$: $\mathrm{pl} = 2\pi \cdot 7 \cdot 30 = 420\pi \approx 1319.47\,\text{cm}^2$.
+2. The lateral surface is a rectangle $2\pi r$ by $v$: $\mathrm{LSA} = 2\pi \cdot 7 \cdot 30 = 420\pi \approx 1319.47\,\text{cm}^2$.
 3. The cover covers both bases and the lateral surface: $P = 2 \cdot 49\pi + 420\pi = 518\pi \approx 1627.34\,\text{cm}^2$.
 4. The volume is the base area times the height: $V = 49\pi \cdot 30 = 1470\pi \approx 4618.14\,\text{cm}^3$.
 5. Answer: for the cover we need approximately $1627\,\text{cm}^2$ of fabric, and the roller takes up approximately $4618\,\text{cm}^3$, so about $4.6\,\text{l}$.
@@ -128,13 +128,13 @@ A clay tennis court with its surroundings measures $36\,\text{m}$ by $18\,\text{
 **Iščemo:** the smallest number of turns $n$
 
 :::formula
-$r = \dfrac{d}{2}$, $\mathrm{pl} = 2\pi r v$, $n = \dfrac{S}{\mathrm{pl}}$
+$r = \dfrac{d}{2}$, $\mathrm{LSA} = 2\pi r v$, $n = \dfrac{S}{\mathrm{LSA}}$
 :::
 
 **Rešitev:**
 
 1. Radius: $r = 60\,\text{cm} : 2 = 30\,\text{cm} = 0.3\,\text{m}$. We write all the lengths in metres, because the court is in metres.
-2. In one turn the whole lateral surface rolls over the ground once. So the rolled area is equal to the lateral surface area: $\mathrm{pl} = 2\pi \cdot 0.3 \cdot 1.2 = 0.72\pi \approx 2.26\,\text{m}^2$.
+2. In one turn the whole lateral surface rolls over the ground once. So the rolled area is equal to the lateral surface area: $\mathrm{LSA} = 2\pi \cdot 0.3 \cdot 1.2 = 0.72\pi \approx 2.26\,\text{m}^2$.
 3. Area of the court: $S = 36 \cdot 18 = 648\,\text{m}^2$.
 4. Your turn: calculate $n$ and think about how to round.
 
@@ -148,7 +148,7 @@ $n \approx 286.7$ (with the exact value $0.72\pi$ you get $286.5$). We round **u
 
 - **“A cylinder twice as wide holds twice as much.”** A pupil thinks that the radius has the same effect as the height. In $V = \pi r^2 v$ the radius is squared, so twice the radius gives four times the volume. When comparing cylinders, first look at whether $r$ or $v$ changes.
 - **Diameter instead of radius.** You substitute $d$ into the formula, because that is what is given. With $\pi r^2 v$ you then get a volume that is four times too large. First write down $r = d : 2$.
-- **One base too few.** A pupil calculates $P = O + \mathrm{pl}$ and counts only the bottom. A cylinder has a bottom *and* a lid, so $P = 2O + \mathrm{pl}$. Only for an open container, for example a bucket, do we deliberately leave out one base.
+- **One base too few.** A pupil calculates $P = O + \mathrm{LSA}$ and counts only the bottom. A cylinder has a bottom *and* a lid, so $P = 2O + \mathrm{LSA}$. Only for an open container, for example a bucket, do we deliberately leave out one base.
 - **$\pi r^2$ and $2\pi r$ swapped.** $\pi r^2$ is the area of a circle, $2\pi r$ is its circumference. The volume needs the area ($r^2$), the lateral surface needs the circumference ($2\pi r$), because the circumference is the length of the rectangle.
 - **Wrong conversion to litres.** A pupil divides $\text{cm}^3$ by $100$. A litre is a cubic decimetre, $1\,\text{l} = 1000\,\text{cm}^3$, so you divide by $1000$.
 
@@ -156,8 +156,8 @@ $n \approx 286.7$ (with the exact value $0.72\pi$ you get $286.5$). We round **u
 
 - A right cylinder has two congruent circular bases with radius $r$ and a lateral surface. The height $v$ is the distance between the bases.
 - Volume: $V = O \cdot v = \pi r^2 v$. Twice the radius gives four times the volume.
-- The unrolled lateral surface is a rectangle $2\pi r$ by $v$: $\mathrm{pl} = 2\pi r v$.
-- Surface area: $P = 2O + \mathrm{pl} = 2\pi r^2 + 2\pi r v = 2\pi r (r + v)$.
+- The unrolled lateral surface is a rectangle $2\pi r$ by $v$: $\mathrm{LSA} = 2\pi r v$.
+- Surface area: $P = 2O + \mathrm{LSA} = 2\pi r^2 + 2\pi r v = 2\pi r (r + v)$.
 - A cylinder is a solid of revolution: it is formed by rotating a rectangle about one side. This side is the height, the adjacent one is the radius.
 - The axial section is a rectangle $2r$ by $v$. An equilateral cylinder has $v = 2r$.
 - $1\,\text{l} = 1\,\text{dm}^3 = 1000\,\text{cm}^3$.
@@ -187,8 +187,8 @@ An example with numbers: $r = 2\,\text{cm}$, $v = 10\,\text{cm}$.
 | Looking for | Formula | Calculation |
 |---|---|---|
 | base area | $O = \pi r^2$ | $\pi \cdot 2^2 = 4\pi\,\text{cm}^2$ |
-| lateral surface area | $\mathrm{pl} = 2\pi r v$ | $2\pi \cdot 2 \cdot 10 = 40\pi\,\text{cm}^2$ |
-| surface area | $P = 2O + \mathrm{pl}$ | $2 \cdot 4\pi + 40\pi = 48\pi\,\text{cm}^2$ |
+| lateral surface area | $\mathrm{LSA} = 2\pi r v$ | $2\pi \cdot 2 \cdot 10 = 40\pi\,\text{cm}^2$ |
+| surface area | $P = 2O + \mathrm{LSA}$ | $2 \cdot 4\pi + 40\pi = 48\pi\,\text{cm}^2$ |
 | volume | $V = O \cdot v$ | $4\pi \cdot 10 = 40\pi\,\text{cm}^3$ |
 
 4. At the end check the units: surface area in $\text{cm}^2$, volume in $\text{cm}^3$. Calculate the approximation $48\pi \approx 150.8\,\text{cm}^2$ only at the end.
@@ -215,7 +215,7 @@ An example with numbers: $r = 2\,\text{cm}$, $v = 10\,\text{cm}$.
 ~ The height does stay the same, but the base becomes larger, and with it the volume.
 > The new base area is $\pi (2r)^2 = 4\pi r^2$, so four times larger. With the same height the volume is therefore also four times larger.
 
-? A cylinder has diameter $10\,\text{cm}$ and height $6\,\text{cm}$. A pupil calculated the surface area: (1) $r = 5\,\text{cm}$; (2) $O = \pi \cdot 5^2 = 25\pi$; (3) $\mathrm{pl} = 2\pi \cdot 5 \cdot 6 = 60\pi$; (4) $P = O + \mathrm{pl} = 85\pi\,\text{cm}^2$. Which step is wrong?
+? A cylinder has diameter $10\,\text{cm}$ and height $6\,\text{cm}$. A pupil calculated the surface area: (1) $r = 5\,\text{cm}$; (2) $O = \pi \cdot 5^2 = 25\pi$; (3) $\mathrm{LSA} = 2\pi \cdot 5 \cdot 6 = 60\pi$; (4) $P = O + \mathrm{LSA} = 85\pi\,\text{cm}^2$. Which step is wrong?
 - step (1)
 ~ The radius really is half of the diameter, $10 : 2 = 5$.
 - step (2)
@@ -223,7 +223,7 @@ An example with numbers: $r = 2\,\text{cm}$, $v = 10\,\text{cm}$.
 - step (3)
 ~ The lateral surface area really is $2\pi r v = 60\pi$.
 + step (4)
-> A cylinder has two bases: $P = 2O + \mathrm{pl} = 50\pi + 60\pi = 110\pi\,\text{cm}^2$.
+> A cylinder has two bases: $P = 2O + \mathrm{LSA} = 50\pi + 60\pi = 110\pi\,\text{cm}^2$.
 
 ? We rotate a rectangle with sides $3\,\text{cm}$ and $5\,\text{cm}$ about the side of length $5\,\text{cm}$. What is the volume of the resulting cylinder?
 - $75\pi\,\text{cm}^3$
@@ -250,9 +250,9 @@ V | volume of the cylinder | V = \pi r^2 v | |
 r | radius of the base | r = \frac{d}{2} | |
 v | height of the cylinder | | | distance between the bases
 O | area of the base | O = \pi r^2 | |
-\mathrm{pl} | lateral surface area | \mathrm{pl} = 2\pi r v | | the unrolled lateral surface is a rectangle
-P | surface area of the cylinder | P = 2O + \mathrm{pl} | |
+\mathrm{LSA} | lateral surface area | \mathrm{LSA} = 2\pi r v | | the unrolled lateral surface is a rectangle
+P | surface area of the cylinder | P = 2O + \mathrm{LSA} | |
 d | diameter of the base | | |
 S | area of the court | | m^2 | Example 3
-n | number of turns of the roller | n = \frac{S}{\mathrm{pl}} | – | we round up
+n | number of turns of the roller | n = \frac{S}{\mathrm{LSA}} | – | we round up
 :::

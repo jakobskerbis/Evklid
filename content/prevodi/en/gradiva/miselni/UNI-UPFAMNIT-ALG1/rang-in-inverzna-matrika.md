@@ -11,10 +11,10 @@ stanje: osnutek
   - Gauss-Jordan: pivots $1$, zeros above them
 - Rank
   - number of non-zero rows in echelon form
-  - $\operatorname{rang} A \le \min(m, n)$
+  - $\operatorname{rank} A \le \min(m, n)$
   - mistake: “no equal rows, so full rank”
 - Invertibility
-  - $\operatorname{rang} A = n \iff \det A \neq 0$
+  - $\operatorname{rank} A = n \iff \det A \neq 0$
   - a zero row on the left: there is no inverse
 - Gaussian method for the inverse
   - $[A \mid I] \sim [I \mid A^{-1}]$

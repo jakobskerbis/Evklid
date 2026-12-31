@@ -187,7 +187,7 @@ You must be able to state:
 - the endosymbiotic theory and the evidence for it;
 - the fluid mosaic model and the selective permeability of the membrane.
 
-### Problem 1
+### Task 1
 
 In a simplified model, a cell uses $q = 1.2 \cdot 10^5$ molecules of oxygen per $\mu\mathrm{m}^3$ of cytoplasm per second, and through its membrane it takes up at most $j = 2 \cdot 10^5$ molecules per $\mu\mathrm{m}^2$ per second. (a) Derive the condition for the cell to be supplied through its surface alone, and calculate the largest radius of a spherical cell. (b) What is the largest edge of a cubic cell, and what are the volumes of the two limiting cells? (c) A cell whose membrane is folded into microvilli (finger-like projections) has $20$ times the surface area of a smooth sphere of the same radius and practically the same volume. What is the largest radius for it?
 
@@ -200,7 +200,7 @@ In a simplified model, a cell uses $q = 1.2 \cdot 10^5$ molecules of oxygen per 
 5. Microvilli: $S = 20 \cdot 4\pi r^2$, the volume is almost the same, so $\dfrac{S}{V} = \dfrac{60}{r} \ge 0.6\,\mu\mathrm{m}^{-1}$ and $r \le 100\,\mu\mathrm{m}$.
 6. Answer: (a) $S/V \ge q/j$, $r_\mathrm{max} = 5\,\mu\mathrm{m}$; (b) $a_\mathrm{max} = 10\,\mu\mathrm{m}$, volumes $\approx 524\,\mu\mathrm{m}^3$ and $1000\,\mu\mathrm{m}^3$; (c) $r_\mathrm{max} = 100\,\mu\mathrm{m}$, $20$ times more: increasing the surface area pushes back the size limit.
 
-### Problem 2
+### Task 2
 
 Derive the ratio $S/V$ for a sphere of radius $r$. State precisely and prove how $S/V$ changes when all the lengths of a body are increased by a factor of $k$. Justify whether a bacterium without internal membranes and with a radius of $1\,\mu\mathrm{m}$ could grow to a radius of $25\,\mu\mathrm{m}$ and live the same way as before.
 

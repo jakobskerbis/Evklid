@@ -226,7 +226,7 @@ A glued timber T-beam has a flange $200\,\mathrm{mm} \times 40\,\mathrm{mm}$ and
 5. The width of the cut in the glue is $60\,\mathrm{mm}$: $\tau_l = 15\,000 \cdot 576\,000/(1.102 \cdot 10^8 \cdot 60)\,\mathrm{MPa} \approx 1.31\,\mathrm{MPa}$.
 6. The neutral axis lies $52\,\mathrm{mm}$ below the joint, in the web. First moment of area above it: $S_{max} = 576\,000 + 60 \cdot 52^2/2 = 657\,120\,\mathrm{mm^3}$ (check from below: $60 \cdot 148^2/2 = 657\,120\,\mathrm{mm^3}$).
 7. $\tau_{max} = 15\,000 \cdot 657\,120/(1.102 \cdot 10^8 \cdot 60)\,\mathrm{MPa} \approx 1.49\,\mathrm{MPa}$.
-8. c) $1.31\,\mathrm{MPa} > 1.0\,\mathrm{MPa}$: the glue does not hold. The stress is proportional to $T$, so $T_{dop} = 15\,\mathrm{kN} \cdot 1.0/1.307 \approx 11.5\,\mathrm{kN}$.
+8. c) $1.31\,\mathrm{MPa} > 1.0\,\mathrm{MPa}$: the glue does not hold. The stress is proportional to $T$, so $T_{allow} = 15\,\mathrm{kN} \cdot 1.0/1.307 \approx 11.5\,\mathrm{kN}$.
 9. Answer: the neutral axis is $92\,\mathrm{mm}$ below the top, $I_y \approx 1.10 \cdot 10^8\,\mathrm{mm^4}$; in the glue there is $1.31\,\mathrm{MPa}$, and the greatest stress is $1.49\,\mathrm{MPa}$ in the web on the neutral axis; the glue does not hold, and the allowable force is about $11.5\,\mathrm{kN}$ (or a wider joint). Notice that the average $T/A_s$ over the web ($15\,000/12\,000 = 1.25\,\mathrm{MPa}$) underestimates the danger.
 
 ### Task 2
@@ -335,7 +335,7 @@ At the junction the flow from both halves of the flange pours into the web, like
 \tau_z | stress in the welds | \tau_z = \frac{q}{2a} | MPa
 M | bending moment | | N\,mm
 T | shear force | T = \frac{\mathrm{d}M}{\mathrm{d}x} | N
-T_{dop} | allowable shear force | | N
+T_{allow} | allowable shear force | | N
 I_y | second moment of area of the cross-section | | mm^4
 S_y | first moment of area of the cut-off part | | mm^3 | about the neutral axis
 S_p | first moment of area of the flange | | mm^3

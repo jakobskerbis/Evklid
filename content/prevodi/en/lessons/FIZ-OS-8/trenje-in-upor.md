@@ -25,9 +25,9 @@ The two surfaces are never perfectly smooth. Under a magnifying glass each has t
 
 | weight of the crate $F_g$ [N] | friction force $F_{fr}$ [N] | $F_{fr} : F_g$ |
 |---|---|---|
-| 20 | 8 | 0,4 |
-| 40 | 16 | 0,4 |
-| 60 | 24 | 0,4 |
+| 20 | 8 | 0.4 |
+| 40 | 16 | 0.4 |
+| 60 | 24 | 0.4 |
 
 A crate twice as heavy, twice the friction. Three times as heavy, three times the friction. The ratio in the last column is the same all the time.
 
@@ -106,11 +106,11 @@ Forces in opposite directions: $R = F - F_{fr}$, in the direction of the larger 
 
 You push a cardboard box with a weight of $50\,\mathrm{N}$ along a counter. When it slides at a constant speed, the newton meter shows $15\,\mathrm{N}$. Then you put another $3\,\mathrm{kg}$ of flour into it. What is the friction force now?
 
-**Podatki:** $F_{g1} = 50\,\mathrm{N}$, $F_{tr1} = 15\,\mathrm{N}$, added mass $m = 3\,\mathrm{kg}$, $g = 9.81\,\mathrm{N/kg}$
-**Iščemo:** the new friction force $F_{tr2}$
+**Podatki:** $F_{g1} = 50\,\mathrm{N}$, $F_{fr1} = 15\,\mathrm{N}$, added mass $m = 3\,\mathrm{kg}$, $g = 9.81\,\mathrm{N/kg}$
+**Iščemo:** the new friction force $F_{fr2}$
 
 :::formula
-$k_{fr} = \dfrac{F_{fr}}{F_N}$, then $F_{tr2} = k_{fr} \cdot F_{N2}$
+$k_{fr} = \dfrac{F_{fr}}{F_N}$, then $F_{fr2} = k_{fr} \cdot F_{N2}$
 :::
 
 **Rešitev:**
@@ -118,7 +118,7 @@ $k_{fr} = \dfrac{F_{fr}}{F_N}$, then $F_{tr2} = k_{fr} \cdot F_{N2}$
 1. We get the coefficient from the first measurement, since the counter and the cardboard have not changed: $k_{fr} = \dfrac{15\,\mathrm{N}}{50\,\mathrm{N}} = 0.3$.
 2. The weight of the flour, because the friction formula needs a force, not a mass: $F_g = 3\,\mathrm{kg} \cdot 9.81\,\mathrm{N/kg} = 29.43\,\mathrm{N}$.
 3. The new normal force: $F_{N2} = 50\,\mathrm{N} + 29.43\,\mathrm{N} = 79.43\,\mathrm{N}$.
-4. $F_{tr2} = 0.3 \cdot 79.43\,\mathrm{N} \approx 23.8\,\mathrm{N}$.
+4. $F_{fr2} = 0.3 \cdot 79.43\,\mathrm{N} \approx 23.8\,\mathrm{N}$.
 5. Answer: the friction force increases to about $23.8\,\mathrm{N}$.
 
 ### Example 4: your turn
@@ -232,7 +232,7 @@ g | gravitational acceleration | | N/kg | on the Earth $9.81\,\mathrm{N/kg}$
 F | force with which you push | | N
 R | resultant force | R = F - F_{fr} | N | forces in opposite directions
 F_{g1} | weight of the box without flour | | N
-F_{tr1} | friction force on the box without flour | | N
+F_{fr1} | friction force on the box without flour | | N
 F_{N2} | normal force of the box with flour | | N
-F_{tr2} | friction force on the box with flour | F_{tr2} = k_{fr} \cdot F_{N2} | N
+F_{fr2} | friction force on the box with flour | F_{fr2} = k_{fr} \cdot F_{N2} | N
 :::

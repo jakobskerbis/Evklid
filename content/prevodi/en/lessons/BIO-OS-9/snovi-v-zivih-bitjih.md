@@ -116,8 +116,8 @@ $E = m \cdot k$
 
 A warbler weighing about $20\,\mathrm{g}$ uses $185\,\mathrm{kJ}$ of energy to fly across the Mediterranean Sea. How much fat must it carry with it? How many grams of carbohydrates would it need instead, and how much heavier would it be?
 
-**Podatki:** energy needed $E = 185\,\mathrm{kJ}$, $k_\mathrm{m} = 37\,\mathrm{kJ/g}$ (fats), $k_\mathrm{oh} = 17\,\mathrm{kJ/g}$ (carbohydrates), mass of the bird about $20\,\mathrm{g}$
-**Iščemo:** the mass of fat $m_\mathrm{m}$, the mass of carbohydrates $m_\mathrm{oh}$ and the difference
+**Podatki:** energy needed $E = 185\,\mathrm{kJ}$, $k_\mathrm{m} = 37\,\mathrm{kJ/g}$ (fats), $k_\mathrm{carb} = 17\,\mathrm{kJ/g}$ (carbohydrates), mass of the bird about $20\,\mathrm{g}$
+**Iščemo:** the mass of fat $m_\mathrm{m}$, the mass of carbohydrates $m_\mathrm{carb}$ and the difference
 
 :::formula
 From $E = m \cdot k$ it follows that $m = \dfrac{E}{k}$.
@@ -126,7 +126,7 @@ From $E = m \cdot k$ it follows that $m = \dfrac{E}{k}$.
 **Rešitev:**
 
 1. We are looking for the mass, so we divide the energy by the energy value: $m_\mathrm{m} = \dfrac{185\,\mathrm{kJ}}{37\,\mathrm{kJ/g}} = 5\,\mathrm{g}$.
-2. The same for carbohydrates: $m_\mathrm{oh} = \dfrac{185\,\mathrm{kJ}}{17\,\mathrm{kJ/g}} \approx 10.9\,\mathrm{g}$.
+2. The same for carbohydrates: $m_\mathrm{carb} = \dfrac{185\,\mathrm{kJ}}{17\,\mathrm{kJ/g}} \approx 10.9\,\mathrm{g}$.
 3. The difference: $10.9\,\mathrm{g} - 5\,\mathrm{g} = 5.9\,\mathrm{g}$.
 4. Answer: the warbler needs $5\,\mathrm{g}$ of fat. With carbohydrates it would carry about $10.9\,\mathrm{g}$, which is more than half its own mass and almost $6\,\mathrm{g}$ more. That is why migratory birds build up fat before their journey.
 

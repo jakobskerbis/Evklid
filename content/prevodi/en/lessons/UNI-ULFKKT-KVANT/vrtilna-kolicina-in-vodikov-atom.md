@@ -395,7 +395,7 @@ You must be able to explain:
 - the degeneracy, the most probable and the average distance, the effect of $Z$ and $\mu$;
 - the two selection rules and the reason for them.
 
-### Problem 1
+### Task 1
 
 A tritium atom is in the ground state. The nucleus undergoes $\beta^-$ decay into $\mathrm{^3He}$, and the emitted electron leaves the atom so quickly that the wave function of the remaining electron does not change in the meantime. Neglect the recoil and the mass of the nucleus. (a) With what probability is the resulting $\mathrm{He^+}$ ion in the ground state? (b) With what probability is it in $2\mathrm s$, and with what probability in $2\mathrm p$? (c) Calculate the expectation value of the electron energy just after the decay and compare it with the ground state of $\mathrm{He^+}$.
 
@@ -412,7 +412,7 @@ A tritium atom is in the ground state. The nucleus undergoes $\beta^-$ decay int
 6. (c) The kinetic energy remains $+13.6\,\mathrm{eV}$. The potential energy was $-27.2\,\mathrm{eV}$; with twice the charge it is $-54.4\,\mathrm{eV}$. The sum is $-40.8\,\mathrm{eV}$.
 7. Answer: $70.2\,\%$ of the ions are in the ground state, $25\,\%$ in $2\mathrm s$, none in $2\mathrm p$; the remaining $4.8\,\%$ are in higher $\mathrm s$ states or ionised. The average energy is $13.6\,\mathrm{eV}$ above the ground state of $\mathrm{He^+}$ ($-54.4\,\mathrm{eV}$).
 
-### Problem 2
+### Task 2
 
 A hydrogen atom is in the $2\mathrm p$ state with $m = 1$. (a) Using the ladder operators, write down the matrix of $\hat L_x$ in the basis $Y_{11}, Y_{10}, Y_{1,-1}$ and find its eigenvalues. (b) With what probabilities do we obtain the individual outcomes when measuring $L_x$? (c) Check that the inequality $\sigma_{L_x}\sigma_{L_y} \ge \frac{\hbar}{2}\lvert\langle L_z\rangle\rvert$ holds. (d) A measurement of $L_x$ gave $0$. Immediately afterwards we measure $L_z$. What do we get?
 
@@ -427,7 +427,7 @@ A hydrogen atom is in the $2\mathrm p$ state with $m = 1$. (a) Using the ladder 
 6. (d) After the measurement the state is $\frac{1}{\sqrt 2}(1, 0, -1)$. A measurement of $L_z$ gives $+\hbar$ or $-\hbar$, each with probability $\frac{1}{2}$, but never the value $0$.
 7. Answer: the outcomes for $L_x$ are $\hbar, 0, -\hbar$ with probabilities $\frac{1}{4}, \frac{1}{2}, \frac{1}{4}$. The original value $L_z = \hbar$ is lost after the measurement of $L_x$.
 
-### Problem 3
+### Task 3
 
 a) From $[\hat x, \hat p_x] = \mathrm i\hbar$ derive $[\hat L_x, \hat L_y]$. b) Prove that for an eigenvalue $\hbar^2\lambda$ of the operator $\hat L^2$ the number $m$ is bounded and that $\lambda = l(l + 1)$, where $l$ is the largest $m$. c) Why must the power series in the radial equation of hydrogen terminate? d) Decide, with reasons, whether this is true: “In a central potential the energy depends only on $n$.”
 

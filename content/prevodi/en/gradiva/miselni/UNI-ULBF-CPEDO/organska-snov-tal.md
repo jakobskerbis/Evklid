@@ -3,10 +3,10 @@ izvirnik: 5c7fd498a205
 avtor: AI
 stanje: osnutek
 ---
-- Soil organic matter
+- Soil organic matter (SOM)
   - dead residues; plough layer $1$–$5\,\%$, peat above $30\,\%$
-  - $\mathrm{OST} \approx 1.72 \cdot C_\mathrm{org}$
-  - careful: $C_\mathrm{org}$ is not yet OST
+  - $\mathrm{SOM} \approx 1.72 \cdot C_\mathrm{org}$
+  - careful: $C_\mathrm{org}$ is not yet SOM
 - Humus next to clay
   - a dark, amorphous, persistent substance
   - CEC $150$–$300\,\mathrm{cmol(+)/kg}$, charge depends on pH

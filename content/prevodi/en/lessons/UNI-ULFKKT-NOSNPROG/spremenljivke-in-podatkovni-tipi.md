@@ -272,7 +272,7 @@ You must be able to state:
 - the proposition on when a fraction has a finite binary representation, with its proof, and why `0.1 + 0.2 != 0.3`;
 - the exact behaviour of `int()`, `float()`, `str()` and `bool()`, including cutting off towards $0$ and `ValueError`.
 
-### Problem 1
+### Task 1
 
 Determine the value and type of all the variables after the program has run:
 
@@ -301,7 +301,7 @@ g = b == "1212" and len(a) > 2
 8. `g`: `b == "1212"` is `True`, `len("123") > 2` is `True`; `and` gives `True` only if both parts are true, so `g` is `True`.
 9. Answer: `a = "123"`, `b = "1212"` (`str`); `c = 242`, `d = 2`, `e = -3`, `r = 3`, `f = 235` (`int`); `h = False`, `g = True` (`bool`).
 
-### Problem 2
+### Task 2
 
 State precisely when a fraction in lowest terms $m/n$ has a finite binary representation, and prove the proposition. Then justify whether `0.5 + 0.25 == 0.75` returns `True`.
 

@@ -229,7 +229,7 @@ You must be able to state:
 - the structural explanation of the properties of the amide bond (planarity, hindered rotation, non-basic nitrogen, stability);
 - the explanation of the acidity of carboxylic acids by resonance and the effect of substituents.
 
-### Exercise 1
+### Task 1
 
 The insecticide from Example 2 ($k_{\mathrm{OH}} = 0.11\,\mathrm{L\,mol^{-1}\,s^{-1}}$ at $25\,^\circ\mathrm{C}$, activation energy $E_\text{a} = 47\,\mathrm{kJ/mol}$) reaches a lake with pH $8.2$ in late autumn, when the water has cooled to $5\,^\circ\mathrm{C}$ (at this temperature $\text{p}K_\text{w} = 14.73$, and at $25\,^\circ\mathrm{C}$ it is $14.00$). (a) Calculate the half-life at $5\,^\circ\mathrm{C}$. (b) What fraction of the substance is still in the lake after $90$ days? (c) In summer an algal bloom raises the pH to $9.0$ and the water warms to $25\,^\circ\mathrm{C}$; what is the half-life then? (d) Explain why an estimate of the persistence of a pollutant is worthless without information on pH and temperature.
 
@@ -252,7 +252,7 @@ $$t_{1/2} = \dfrac{46.0\,\mathrm{days}}{6.31} = 7.29\,\mathrm{days}$$
 6. (d) The pseudo-first-order rate constant is the product of $k_{\mathrm{OH}}$ and $[\mathrm{OH^-}]$, and both factors vary greatly in nature. From winter to summer $k_{\mathrm{OH}}$ increases by a factor of approximately $4$ ($1/0.2558$), and $[\mathrm{OH^-}]$ by a factor of approximately $34$ ($6.31/0.1862$). The half-life therefore falls from $966$ to $7.3$ days, that is, by a factor of approximately $130$. An estimate of “persistent/not persistent” without pH and temperature therefore means nothing.
 7. Answer: $966$ days at $5\,^\circ\mathrm{C}$, $94\,\%$ remains after $90$ days, and in summer the half-life is only $7.3$ days.
 
-### Exercise 2
+### Task 2
 
 State exactly the theorem on the order of reactivity of carboxylic acid derivatives with all its conditions, and prove it. Then explain whether it is possible: (a) to obtain ethanamide directly from ethyl ethanoate with ammonia, (b) to obtain ethyl ethanoate directly from ethanamide with ethanol. For each answer say which part of the proof is decisive.
 

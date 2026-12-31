@@ -14,7 +14,7 @@ stanje: osnutek
   - $\frac{C_x - C_0}{C_s - C_0} = 1 - \mathrm{erf}(z)$
 - Diffusion depth
   - $x \approx \sqrt{Dt}$
-  - mistake: twice as long is not twice as deep
+  - careful: twice as long is not twice as deep
 - Activation energy
   - $D = D_0\, e^{-Q/(RT)}$
   - $T$ in K, $Q$ in $\mathrm{J/mol}$

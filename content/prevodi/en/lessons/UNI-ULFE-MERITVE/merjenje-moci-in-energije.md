@@ -221,7 +221,7 @@ This is how the readings change with the phase angle (in units of $U_L I$):
 | $\varphi$ | $P_1$ | $P_3$ | note |
 |---|---|---|---|
 | $0^\circ$ | 0.866 | 0.866 | equal |
-| $30^\circ$ | 0,5 | 1 | 1 : 2 |
+| $30^\circ$ | 0.5 | 1 | 1 : 2 |
 | $60^\circ$ | 0 | 0.866 | one is zero |
 | $90^\circ$ | −0.5 | 0.5 | sum zero |
 

@@ -182,7 +182,7 @@ Examples in which one quantity changes at a time:
 | 10 | 2 | 20 |
 | 10 | 4 | 40 |
 | 20 | 4 | 80 |
-| 40 | 0,5 | 20 |
+| 40 | 0.5 | 20 |
 
 From the first row to the second the distance doubles and the work doubles. From the second to the third the force doubles and so does the work again. In the last row the force is four times larger than in the first, but the distance is four times shorter, so the work is the same as in the first.
 

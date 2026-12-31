@@ -340,7 +340,7 @@ n | index (position number) of the term | | |
 a_n | general term of the series | | | necessary condition for convergence: aₙ → 0
 a_1, a_2, a_3 | first, second and third terms of the series | | |
 a | first term of the geometric series | | | a ≠ 0
-q | common ratio of the geometric series | | | the series converges for |q| < 1; v Uporabi v stroki particijska funkcija
+q | common ratio of the geometric series | | | the series converges for |q| < 1; in Applications in the field: the partition function
 p | exponent in the series Σ 1/nᵖ | | | converges exactly for p > 1
 c_n | coefficients of the power series | | |
 x | variable of the power series | | |

@@ -259,14 +259,14 @@ The table `measurement` (`area` in $\mathrm{m^2}$, `yield` in $\mathrm{kg}$; `va
 
 | plot | variety_id | area | yield |
 |---|---|---|---|
-| P1 | 1 | 10 | 7,2 |
-| P2 | 1 | 10 | 6,8 |
-| P3 | 2 | 12 | 9,0 |
-| P4 | 2 | 12 | 8,4 |
-| P5 | 2 | 10 | 7,5 |
-| P6 | 3 | 10 | 5,9 |
-| P7 | 3 | 10 | 6,3 |
-| P8 | 4 | 10 | 6,1 |
+| P1 | 1 | 10 | 7.2 |
+| P2 | 1 | 10 | 6.8 |
+| P3 | 2 | 12 | 9.0 |
+| P4 | 2 | 12 | 8.4 |
+| P5 | 2 | 10 | 7.5 |
+| P6 | 3 | 10 | 5.9 |
+| P7 | 3 | 10 | 6.3 |
+| P8 | 4 | 10 | 6.1 |
 
 (a) Write a query that, for each wheat variety with at least two plots, lists the name, the number of plots and the yield in tonnes per hectare ($1\,\mathrm{kg/m^2} = 10\,\mathrm{t/ha}$), sorted from the largest yield downwards. (b) Determine the result and say how many rows or groups are left after each step. (c) How many rows does `variety AS v LEFT JOIN measurement AS m ON m.variety_id = v.id` return, and what do `COUNT(*)` and `COUNT(m.yield)` return in the group of the variety Noni?
 

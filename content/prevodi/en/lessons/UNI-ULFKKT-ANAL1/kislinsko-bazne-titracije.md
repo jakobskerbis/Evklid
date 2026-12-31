@@ -18,7 +18,7 @@ So the number of drops measures how much acid was in the glass. This is a **titr
 
 | $V(\mathrm{NaOH})$ [mL] | pH | change in pH |
 |---|---|---|
-| 0 | 1,00 | |
+| 0 | 1.00 | |
 | 20.00 | 1.95 | $+0.95$ over 20 mL |
 | 24.00 | 2.69 | $+0.74$ over 4 mL |
 | 24.90 | 3.70 | $+1.01$ over 0.9 mL |
@@ -52,11 +52,11 @@ This is the **equivalence point** (EP). Precisely: let the analyte A and the tit
 
 | $V(\mathrm{NaOH})$ [mL] | pH (HCl) | pH ($\mathrm{CH_3COOH}$) |
 |---|---|---|
-| 0 | 1,00 | 2,88 |
+| 0 | 1.00 | 2.88 |
 | 12.50 (half-EP) | 1.48 | 4.76 |
-| 24,00 | 2,69 | 6,14 |
+| 24.00 | 2.69 | 6.14 |
 | 25.00 (EP) | 7.00 | 8.73 |
-| 26,00 | 11,29 | 11,29 |
+| 26.00 | 11.29 | 11.29 |
 
 There are three differences, but the volume at the EP is the same because the amount of acid is the same.
 

@@ -15,10 +15,10 @@ stanje: osnutek
   - $v_s$ along a lateral face
   - $v_s^2 = v^2 + \left(\frac{a}{2}\right)^2$
 - Lateral surface
-  - $\mathrm{pl} = n \cdot \frac{a \cdot v_s}{2}$
+  - $\mathrm{LSA} = n \cdot \frac{a \cdot v_s}{2}$
   - mistake: $v$ instead of $v_s$
 - Surface area
-  - $P = O + \mathrm{pl}$
+  - $P = O + \mathrm{LSA}$
   - a roof or a paper lantern: only the lateral surface
 - Volume
   - $V = \frac{O \cdot v}{3}$

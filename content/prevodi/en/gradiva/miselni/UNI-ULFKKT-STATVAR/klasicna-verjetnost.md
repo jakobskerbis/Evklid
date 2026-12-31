@@ -16,7 +16,7 @@ stanje: osnutek
   - $P(A) = \sum P(H_i)P(A \mid H_i)$
 - Bayes' formula
   - reverses the condition: $P(H_k \mid A)$
-  - 99% test, yet only 2% ill
+  - 99% test, yet only a 2% chance of illness after a positive result
 - Independence
   - $P(A \cap B) = P(A)P(B)$
   - mutually exclusive is not independent

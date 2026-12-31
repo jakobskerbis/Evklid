@@ -11,15 +11,15 @@ stanje: osnutek
   - changes from one end to the other
   - a small difference requires more area
 - Logarithmic mean difference
-  - $\Phi = UA\,\Delta T_\mathrm{ln}$
-  - $\Delta T_\mathrm{ln} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$
-  - mistake: the arithmetic mean gives too small an area
+  - $\Phi = UA\,\Delta T_\mathrm{lm}$
+  - $\Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$
+  - careful: the arithmetic mean gives too small an area
 - Conditions of the derivation
   - steady state, no losses
   - constant $U$ and $c_p$
 - Parallel flow and counterflow
-  - counterflow has a larger $\Delta T_\mathrm{ln}$
-  - in counterflow the cold stream can leave the hotter of the two, in parallel flow never
+  - counterflow has a larger $\Delta T_\mathrm{lm}$
+  - in counterflow the cold stream can leave hotter than the hot stream does, in parallel flow never
   - when steam condenses the direction does not matter
 - Deposits and corrections
   - the fouling factor $R_f$ lowers $U$

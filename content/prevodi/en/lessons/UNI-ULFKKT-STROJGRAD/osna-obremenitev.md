@@ -52,7 +52,7 @@ The product $EA$ is called the **axial stiffness of the cross-section**. The bar
 
 A bar in tension also narrows transversely: the transverse strain is $\varepsilon_\mathrm{q} = -\nu\,\varepsilon$, where $\nu$ is Poisson's ratio (steel $\nu \approx 0.3$).
 
-**Strength condition.** A bar is sized correctly if $|\sigma| = |N|/A \le \sigma_\mathrm{dop} = R_\mathrm{e}/S$, where $R_\mathrm{e}$ is the yield strength and $S > 1$ the safety factor. For a slender bar in compression we also check **buckling**: a slender compressed bar can bow out sideways before it reaches the yield strength.
+**Strength condition.** A bar is sized correctly if $|\sigma| = |N|/A \le \sigma_\mathrm{allow} = R_\mathrm{e}/S$, where $R_\mathrm{e}$ is the yield strength and $S > 1$ the safety factor. For a slender bar in compression we also check **buckling**: a slender compressed bar can bow out sideways before it reaches the yield strength.
 
 Be careful with units. It is easiest to calculate in $\mathrm{N}$ and $\mathrm{mm}$, since $1\,\mathrm{MPa} = 1\,\mathrm{N/mm^2}$ and $200\,\mathrm{GPa} = 200\,000\,\mathrm{MPa}$.
 
@@ -192,7 +192,7 @@ You must be able to state:
 - the strength condition $|\sigma| \le R_\mathrm{e}/S$ and the transverse strain $\varepsilon_\mathrm{q} = -\nu\varepsilon$;
 - how to solve statically indeterminate cases (equilibrium, compatibility, $\varepsilon = \sigma/E + \alpha\,\Delta T$) and the derivation of $\sigma_T = -E\alpha\,\Delta T$.
 
-### Problem 1
+### Task 1
 
 A steel bar ($L_1 = 300\,\mathrm{mm}$, $A_1 = 400\,\mathrm{mm^2}$, $E_1 = 200\,\mathrm{GPa}$, $\alpha_1 = 12 \cdot 10^{-6}\,\mathrm{K^{-1}}$) and an aluminium bar ($L_2 = 200\,\mathrm{mm}$, $A_2 = 800\,\mathrm{mm^2}$, $E_2 = 70\,\mathrm{GPa}$, $\alpha_2 = 23 \cdot 10^{-6}\,\mathrm{K^{-1}}$) are placed in series between rigid walls, with the steel bar attached to the left-hand wall. At assembly there is a gap $\delta = 0.1\,\mathrm{mm}$ between the aluminium bar and the right-hand wall. The assembly is heated uniformly by $\Delta T = 50\,\mathrm{K}$. (a) At what temperature rise does the gap close? (b) Calculate the stresses in both bars. (c) By how much and in which direction does the joint between the bars move?
 
@@ -208,7 +208,7 @@ A steel bar ($L_1 = 300\,\mathrm{mm}$, $A_1 = 400\,\mathrm{mm^2}$, $E_1 = 200\,\
 8. (c) Overall, the steel extends by $0.18 - 42\,340 \cdot 3.75 \cdot 10^{-6} \approx 0.18 - 0.159 = 0.021\,\mathrm{mm}$; as a check, the aluminium by $0.23 - 0.151 = 0.079\,\mathrm{mm}$, and the sum is $0.1\,\mathrm{mm} = \delta$.
 9. Answer: the gap closes at a temperature rise of about $12\,\mathrm{K}$; at $50\,\mathrm{K}$ the steel is compressed with about $106\,\mathrm{MPa}$ and the aluminium with about $53\,\mathrm{MPa}$; the joint moves by about $0.021\,\mathrm{mm}$ towards the right-hand wall.
 
-### Problem 2
+### Task 2
 
 State the assumptions under which the normal stress in an axially loaded bar is uniform. Derive $\Delta L = \int_0^L \frac{N(x)}{E A(x)}\,\mathrm{d}x$ and, from it, the extension of a prismatic bar hanging under its own weight. Explain, with justification, whether this extension decreases if we increase the cross-section of the bar, and calculate it for a steel bar of length $100\,\mathrm{m}$ ($\rho = 7850\,\mathrm{kg/m^3}$, $E = 200\,\mathrm{GPa}$, $g = 9.81\,\mathrm{m/s^2}$).
 
@@ -323,5 +323,5 @@ g | gravitational acceleration | | m/s^2 | 9{,}81 m/s²
 d | diameter of the bar | | m |
 \nu | Poisson's ratio | \varepsilon_\mathrm{q} = -\nu\,\varepsilon | – | steel ≈ 0.3
 R_\mathrm{e} | yield strength | | Pa |
-S | safety factor | \sigma_\mathrm{dop} = R_\mathrm{e}/S | – | S > 1
+S | safety factor | \sigma_\mathrm{allow} = R_\mathrm{e}/S | – | S > 1
 :::

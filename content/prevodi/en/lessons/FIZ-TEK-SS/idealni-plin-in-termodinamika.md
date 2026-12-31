@@ -50,7 +50,7 @@ When one of the three quantities does not change, you get special cases:
 
 **4. The third temptation: “the work done by a gas is $pV$”.** The gas in a cylinder pushes a piston of area $S$ with a force $F = pS$. If the piston moves by $\Delta s$ at constant pressure, the gas does work $F\,\Delta s = pS\,\Delta s$. Because $S\,\Delta s = \Delta V$, the **work done by the gas** at constant pressure is
 
-$$A_\mathrm{pl} = p\,\Delta V$$
+$$A_\mathrm{gas} = p\,\Delta V$$
 
 What matters is the *change* in volume, not the volume itself. A gas that does not expand does no work, no matter how high its pressure is. When the pressure changes, the work done by the gas is equal to the **area under the curve in the $p$–$V$ diagram**.
 
@@ -67,9 +67,9 @@ napis: 2; 50 | work done by the gas 200 J | sredina
 podnapis: The work done by the gas is the area under the curve: the isobar (solid) gives more work than the isotherm (dashed)
 :::
 
-In an isothermal process the work is $A_\mathrm{pl} = nRT\ln\frac{V_2}{V_1}$, in an isochoric one it is zero. When we compress a gas, $\Delta V < 0$ and the work done by the gas is negative: then the surroundings do work on the gas.
+In an isothermal process the work is $A_\mathrm{gas} = nRT\ln\frac{V_2}{V_1}$, in an isochoric one it is zero. When we compress a gas, $\Delta V < 0$ and the work done by the gas is negative: then the surroundings do work on the gas.
 
-In the simulation below, “Processes in the p–V diagram”, choose an isobaric process and move the progress to $100\,\%$, then do the same with an isothermal one. Observe the shaded area: the gas reaches the same final volume, but in the isobaric process it does approximately $200\,\mathrm{J}$ of work, in the isothermal one only about $110\,\mathrm{J}$. The readout in the simulation uses the form from the formula sheet, $A + Q = \Delta W_n$, where $A = -A_\mathrm{pl}$ is the work done on the gas, so there you see $A \approx -200\,\mathrm{J}$.
+In the simulation below, “Processes in the p–V diagram”, choose an isobaric process and move the progress to $100\,\%$, then do the same with an isothermal one. Observe the shaded area: the gas reaches the same final volume, but in the isobaric process it does approximately $200\,\mathrm{J}$ of work, in the isothermal one only about $110\,\mathrm{J}$. The readout in the simulation uses the form from the formula sheet, $A + Q = \Delta W_n$, where $A = -A_\mathrm{gas}$ is the work done on the gas, so there you see $A \approx -200\,\mathrm{J}$.
 
 **5. The fourth temptation: “heat warms the gas, and that is that”.** The molecules of a gas move. The sum of their kinetic energies is the **internal energy** $W_n$. For an ideal gas it depends only on the temperature; for a **monatomic** gas (helium, argon),
 
@@ -79,17 +79,17 @@ while for a diatomic gas (air) the factor is $\frac{5}{2}$ instead of $\frac{3}{
 
 The heat $Q$ taken in by a gas does not necessarily all go into warming. Part of it can go into work when the gas pushes a piston. This is stated by the **first law of thermodynamics**, which is the law of conservation of energy:
 
-$$Q = \Delta W_n + A_\mathrm{pl}$$
+$$Q = \Delta W_n + A_\mathrm{gas}$$
 
-Some textbooks write $\Delta W_n = Q + A$, where $A = -A_\mathrm{pl}$ is the work done on the gas by the surroundings. The content is the same, just mind the sign.
+Some textbooks write $\Delta W_n = Q + A$, where $A = -A_\mathrm{gas}$ is the work done on the gas by the surroundings. The content is the same, just mind the sign.
 
 :::premisli
 A gas expands isothermally. Its temperature does not change. Does the gas take in any heat in the process?
 ---
-Yes. Because $T$ is constant, $\Delta W_n = 0$, so $Q = A_\mathrm{pl} > 0$. All the heat taken in goes into work; “the temperature does not change” does not mean “there is no heat”.
+Yes. Because $T$ is constant, $\Delta W_n = 0$, so $Q = A_\mathrm{gas} > 0$. All the heat taken in goes into work; “the temperature does not change” does not mean “there is no heat”.
 :::
 
-One more special case: in rapid compression the heat has no time to escape, $Q = 0$. Then $\Delta W_n = -A_\mathrm{pl}$. In compression $A_\mathrm{pl} < 0$, so $\Delta W_n > 0$ and the gas warms up. That is why a bicycle pump gets warm when you pump.
+One more special case: in rapid compression the heat has no time to escape, $Q = 0$. Then $\Delta W_n = -A_\mathrm{gas}$. In compression $A_\mathrm{gas} < 0$, so $\Delta W_n > 0$ and the gas warms up. That is why a bicycle pump gets warm when you pump.
 
 ## Rešeni primeri
 
@@ -97,8 +97,8 @@ One more special case: in rapid compression the heat has no time to escape, $Q =
 
 At $20\,°\mathrm{C}$ the ball has a gauge pressure of $0.90\,\mathrm{bar}$. What gauge pressure does it have at $-5\,°\mathrm{C}$? The volume of the ball does not change, and the air pressure is $1.00\,\mathrm{bar}$. The referee requires a gauge pressure of at least $0.60\,\mathrm{bar}$.
 
-**Podatki:** $p_\mathrm{nad,1} = 0.90\,\mathrm{bar}$, $t_1 = 20\,°\mathrm{C}$, $t_2 = -5\,°\mathrm{C}$, $p_0 = 1.00\,\mathrm{bar}$, $V$ constant, lowest permitted gauge pressure $0.60\,\mathrm{bar}$
-**Iščemo:** the gauge pressure $p_\mathrm{nad,2}$
+**Podatki:** $p_\mathrm{gauge,1} = 0.90\,\mathrm{bar}$, $t_1 = 20\,°\mathrm{C}$, $t_2 = -5\,°\mathrm{C}$, $p_0 = 1.00\,\mathrm{bar}$, $V$ constant, lowest permitted gauge pressure $0.60\,\mathrm{bar}$
+**Iščemo:** the gauge pressure $p_\mathrm{gauge,2}$
 
 :::formula
 $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$ (isochoric process), $p = p_\mathrm{gauge} + p_0$
@@ -109,7 +109,7 @@ $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$ (isochoric process), $p = p_\mathrm{gauge}
 1. Absolute pressure: $p_1 = 0.90\,\mathrm{bar} + 1.00\,\mathrm{bar} = 1.90\,\mathrm{bar}$.
 2. Absolute temperatures: $T_1 = 293\,\mathrm{K}$, $T_2 = 268\,\mathrm{K}$.
 3. $p_2 = p_1 \dfrac{T_2}{T_1} = 1.90 \cdot \dfrac{268}{293}\,\mathrm{bar} \approx 1.74\,\mathrm{bar}$.
-4. Back to gauge pressure: $p_\mathrm{nad,2} = 1.74\,\mathrm{bar} - 1.00\,\mathrm{bar} = 0.74\,\mathrm{bar}$.
+4. Back to gauge pressure: $p_\mathrm{gauge,2} = 1.74\,\mathrm{bar} - 1.00\,\mathrm{bar} = 0.74\,\mathrm{bar}$.
 5. Answer: at $-5\,°\mathrm{C}$ the ball has a gauge pressure of $0.74\,\mathrm{bar}$, which is more than $0.60\,\mathrm{bar}$. The referee will accept it.
 
 ### Example 2: where the heat goes
@@ -117,15 +117,15 @@ $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$ (isochoric process), $p = p_\mathrm{gauge}
 A cylinder with a light movable piston contains $0.10\,\mathrm{mol}$ of helium at a pressure of $100\,\mathrm{kPa}$. We heat the helium from $300\,\mathrm{K}$ to $400\,\mathrm{K}$ while the pressure stays constant. How much work does the gas do, by how much does its internal energy increase, and how much heat does it take in?
 
 **Podatki:** $n = 0.10\,\mathrm{mol}$, $p = 100\,\mathrm{kPa}$, $T_1 = 300\,\mathrm{K}$, $T_2 = 400\,\mathrm{K}$, helium is monatomic, $R = 8.314\,\mathrm{J/(mol\,K)}$
-**Iščemo:** $A_\mathrm{pl}$, $\Delta W_n$, $Q$
+**Iščemo:** $A_\mathrm{gas}$, $\Delta W_n$, $Q$
 
 :::formula
-$A_\mathrm{pl} = p\,\Delta V = nR\,\Delta T$ (isobaric), $\Delta W_n = \dfrac{3}{2}nR\,\Delta T$, $Q = \Delta W_n + A_\mathrm{pl}$
+$A_\mathrm{gas} = p\,\Delta V = nR\,\Delta T$ (isobaric), $\Delta W_n = \dfrac{3}{2}nR\,\Delta T$, $Q = \Delta W_n + A_\mathrm{gas}$
 :::
 
 **Rešitev:**
 
-1. From the gas equation at constant pressure, $p\,\Delta V = nR\,\Delta T$, so we do not need the volume at all: $A_\mathrm{pl} = 0.10 \cdot 8.314 \cdot 100\,\mathrm{J} = 83.14\,\mathrm{J}$.
+1. From the gas equation at constant pressure, $p\,\Delta V = nR\,\Delta T$, so we do not need the volume at all: $A_\mathrm{gas} = 0.10 \cdot 8.314 \cdot 100\,\mathrm{J} = 83.14\,\mathrm{J}$.
 2. To get a feeling for it: $\Delta V = \dfrac{83.1\,\mathrm{J}}{100\,000\,\mathrm{Pa}} \approx 8.3 \cdot 10^{-4}\,\mathrm{m^3}$, that is, $0.83\,\mathrm{L}$.
 3. Internal energy of a monatomic gas: $\Delta W_n = \dfrac{3}{2}nR\,\Delta T = \dfrac{3}{2} \cdot 83.14\,\mathrm{J} \approx 124.7\,\mathrm{J}$.
 4. First law: $Q = 124.7\,\mathrm{J} + 83.1\,\mathrm{J} = 207.8\,\mathrm{J}$.
@@ -166,11 +166,11 @@ puščica: 3; 100 -> 1; 100 | | | modra
 puščica: 1; 100 -> 1; 300 | | | modra
 :::
 
-**Podatki:** $p_\mathrm{up} = 300\,\mathrm{kPa}$, $p_\mathrm{sp} = 100\,\mathrm{kPa}$, $V_1 = 1.0\,\mathrm{L}$, $V_2 = 3.0\,\mathrm{L}$
-**Iščemo:** the work done by the gas in one cycle $A_\mathrm{pl}$ and the heat $Q$
+**Podatki:** $p_\mathrm{up} = 300\,\mathrm{kPa}$, $p_\mathrm{low} = 100\,\mathrm{kPa}$, $V_1 = 1.0\,\mathrm{L}$, $V_2 = 3.0\,\mathrm{L}$
+**Iščemo:** the work done by the gas in one cycle $A_\mathrm{gas}$ and the heat $Q$
 
 :::formula
-$A_\mathrm{pl} = p\,\Delta V$ for each isobar; over the whole cycle $\Delta W_n = 0$, so $Q = A_\mathrm{pl}$
+$A_\mathrm{gas} = p\,\Delta V$ for each isobar; over the whole cycle $\Delta W_n = 0$, so $Q = A_\mathrm{gas}$
 :::
 
 **Rešitev:**
@@ -183,7 +183,7 @@ $A_\mathrm{pl} = p\,\Delta V$ for each isobar; over the whole cycle $\Delta W_n 
 :::premisli
 What is the work over the whole cycle, and how much heat does the gas take in net?
 ---
-$A_\mathrm{pl} = 600\,\mathrm{J} + 0 - 200\,\mathrm{J} = 400\,\mathrm{J}$, which is the area of the rectangle $200\,\mathrm{kPa} \cdot 2.0\,\mathrm{L}$. The gas returns to its initial state, so $\Delta W_n = 0$ and $Q = 400\,\mathrm{J}$.
+$A_\mathrm{gas} = 600\,\mathrm{J} + 0 - 200\,\mathrm{J} = 400\,\mathrm{J}$, which is the area of the rectangle $200\,\mathrm{kPa} \cdot 2.0\,\mathrm{L}$. The gas returns to its initial state, so $\Delta W_n = 0$ and $Q = 400\,\mathrm{J}$.
 :::
 
 ## Pogoste napake
@@ -198,9 +198,9 @@ $A_\mathrm{pl} = 600\,\mathrm{J} + 0 - 200\,\mathrm{J} = 400\,\mathrm{J}$, which
 
 - Always the absolute temperature $T = t + 273\,\mathrm{K}$ and the absolute pressure $p = p_\mathrm{gauge} + p_0$.
 - The gas equation $pV = nRT$, $R = 8.314\,\mathrm{J/(mol\,K)}$; for an enclosed gas $\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$.
-- The work done by a gas is the area under the curve in the $p$–$V$ diagram; isobaric $A_\mathrm{pl} = p\,\Delta V = nR\,\Delta T$, isochoric $0$, isothermal $nRT\ln\frac{V_2}{V_1}$.
+- The work done by a gas is the area under the curve in the $p$–$V$ diagram; isobaric $A_\mathrm{gas} = p\,\Delta V = nR\,\Delta T$, isochoric $0$, isothermal $nRT\ln\frac{V_2}{V_1}$.
 - The internal energy of an ideal gas depends only on $T$: monatomic $\frac{3}{2}nRT$, diatomic $\frac{5}{2}nRT$.
-- First law: $Q = \Delta W_n + A_\mathrm{pl}$. Isothermal $Q = A_\mathrm{pl}$; isochoric $Q = \Delta W_n$; without exchange of heat $\Delta W_n = -A_\mathrm{pl}$.
+- First law: $Q = \Delta W_n + A_\mathrm{gas}$. Isothermal $Q = A_\mathrm{gas}$; isochoric $Q = \Delta W_n$; without exchange of heat $\Delta W_n = -A_\mathrm{gas}$.
 - In a cyclic process $\Delta W_n = 0$, and the work is the area enclosed by the curve.
 
 ## Drugače: Kot zgodba
@@ -218,14 +218,14 @@ In the cold morning the story is reversed. The molecules in the ball slow down b
 The procedure for every problem with the first law, shown on an example: we heat $2.0\,\mathrm{mol}$ of air (a diatomic gas) isobarically by $10\,\mathrm{K}$.
 
 1. **Which process?** Isobaric: $p$ constant, the gas expands.
-2. **Work done by the gas:** $A_\mathrm{pl} = nR\,\Delta T = 2.0 \cdot 8.314 \cdot 10\,\mathrm{J} \approx 166.3\,\mathrm{J}$.
+2. **Work done by the gas:** $A_\mathrm{gas} = nR\,\Delta T = 2.0 \cdot 8.314 \cdot 10\,\mathrm{J} \approx 166.3\,\mathrm{J}$.
 3. **Change in internal energy** (diatomic, factor $\frac{5}{2}$): $\Delta W_n = \frac{5}{2} \cdot 166.28\,\mathrm{J} = 415.7\,\mathrm{J}$.
 4. **Heat:** $Q = 415.7\,\mathrm{J} + 166.3\,\mathrm{J} = 582.0\,\mathrm{J}$.
 5. **Check that it makes sense:** $Q$ is greater than $\Delta W_n$, because the gas expands and gives out part of the energy as work. For isochoric heating by the same $10\,\mathrm{K}$, $415.7\,\mathrm{J}$ would be enough.
 
 | quantity | value |
 |---|---|
-| $A_\mathrm{pl}$ | $166.3\,\mathrm{J}$ |
+| $A_\mathrm{gas}$ | $166.3\,\mathrm{J}$ |
 | $\Delta W_n$ | $415.7\,\mathrm{J}$ |
 | $Q$ | $582.0\,\mathrm{J}$ |
 
@@ -247,7 +247,7 @@ The procedure for every problem with the first law, shown on an example: we heat
 + It rises, because the work you do on the air increases its internal energy.
 - It falls, because the volume decreases.
 ~ A smaller volume by itself does not mean a lower temperature. In compression the gas receives energy.
-> $Q = 0$, so $\Delta W_n = -A_\mathrm{pl}$. In compression $A_\mathrm{pl} < 0$, so $\Delta W_n > 0$ and the temperature rises.
+> $Q = 0$, so $\Delta W_n = -A_\mathrm{gas}$. In compression $A_\mathrm{gas} < 0$, so $\Delta W_n > 0$ and the temperature rises.
 
 ? At $25\,°\mathrm{C}$ a tennis ball has an absolute pressure of $1.8\,\mathrm{bar}$. Jure calculates the pressure at $5\,°\mathrm{C}$:
 (1) The volume is constant, so $p/T$ is constant.
@@ -278,7 +278,7 @@ točka: 5; 150 | 2 | nad
 ~ 450 | This is only the work done by the gas. The gas also warms up, so it needs $\Delta W_n$ as well.
 ~ 675 | This is only the change in internal energy. You forgot the work the gas does when it pushes the piston.
 ~ 750 | This is $p V_2$. Work is linked to the change in volume, $p\,\Delta V$.
-> $A_\mathrm{pl} = 150\,\mathrm{kPa} \cdot 3.0\,\mathrm{L} = 450\,\mathrm{J}$, $\Delta W_n = \frac{3}{2} p\,\Delta V = 675\,\mathrm{J}$, $Q = 675\,\mathrm{J} + 450\,\mathrm{J} = 1125\,\mathrm{J}$.
+> $A_\mathrm{gas} = 150\,\mathrm{kPa} \cdot 3.0\,\mathrm{L} = 450\,\mathrm{J}$, $\Delta W_n = \frac{3}{2} p\,\Delta V = 675\,\mathrm{J}$, $Q = 675\,\mathrm{J} + 450\,\mathrm{J} = 1125\,\mathrm{J}$.
 
 ? Put in order the steps for solving the problem about a ball that cools down (we are looking for the gauge pressure).
 1. Write down the data for the initial and final state.
@@ -322,13 +322,13 @@ V_1, V_2 | volume in the initial and final state | | m^3
 \Delta V | change in volume | \Delta V = V_2 - V_1 | m^3
 n | amount of substance | | mol
 R | molar gas constant | | J/(mol\,K) | $8.314\,\mathrm{J/(mol\,K)}$
-A_\mathrm{pl} | work done by the gas | A_\mathrm{pl} = p\,\Delta V | J | at constant pressure
-A | work done on the gas by the surroundings | A = -A_\mathrm{pl} | J
+A_\mathrm{gas} | work done by the gas | A_\mathrm{gas} = p\,\Delta V | J | at constant pressure
+A | work done on the gas by the surroundings | A = -A_\mathrm{gas} | J
 F | force of the gas on the piston | F = pS | N
 S | area of the piston | | m^2
 \Delta s | displacement of the piston | | m
 W_n | internal energy | W_n = \frac{3}{2}nRT | J | monatomic gas
-\Delta W_n | change in internal energy | \Delta W_n = Q - A_\mathrm{pl} | J
-Q | heat taken in | Q = \Delta W_n + A_\mathrm{pl} | J
+\Delta W_n | change in internal energy | \Delta W_n = Q - A_\mathrm{gas} | J
+Q | heat taken in | Q = \Delta W_n + A_\mathrm{gas} | J
 \Delta T | change in temperature | \Delta T = T_2 - T_1 | K
 :::

@@ -44,7 +44,7 @@ In FCC. More touching neighbours mean closer packing. The fraction of filled spa
 
 *Hitri preizkus:* an atom has $6$ neighbours in its own layer. How many nearest neighbours does it have when you add the layers above and below it? *(Twelve: six in the layer and three each above and below.)*
 
-The **packing fraction** (atomic packing factor) is the ratio of the volume of the atoms in the cell, treated as hard spheres, to the volume of the cell: $\mathrm{FZ} = \dfrac{n \cdot \tfrac43\pi R^3}{V_\mathrm{c}}$. *Proof for FCC:* $n = 4$, $a = 2\sqrt2 R$, $V_\mathrm{c} = a^3 = 16\sqrt2 R^3$, so $\mathrm{FZ} = \dfrac{\tfrac{16}{3}\pi R^3}{16\sqrt2 R^3} = \dfrac{\pi}{3\sqrt2} \approx 0.740$. *For BCC:* $n = 2$, $a = \dfrac{4R}{\sqrt3}$, $a^3 = \dfrac{64R^3}{3\sqrt3}$, so $\mathrm{FZ} = \dfrac{\tfrac83\pi R^3 \cdot 3\sqrt3}{64R^3} = \dfrac{\pi\sqrt3}{8} \approx 0.680$. The result does not depend on $R$, so it holds for all metals with the same lattice.
+The **packing fraction** (atomic packing factor) is the ratio of the volume of the atoms in the cell, treated as hard spheres, to the volume of the cell: $\mathrm{APF} = \dfrac{n \cdot \tfrac43\pi R^3}{V_\mathrm{c}}$. *Proof for FCC:* $n = 4$, $a = 2\sqrt2 R$, $V_\mathrm{c} = a^3 = 16\sqrt2 R^3$, so $\mathrm{APF} = \dfrac{\tfrac{16}{3}\pi R^3}{16\sqrt2 R^3} = \dfrac{\pi}{3\sqrt2} \approx 0.740$. *For BCC:* $n = 2$, $a = \dfrac{4R}{\sqrt3}$, $a^3 = \dfrac{64R^3}{3\sqrt3}$, so $\mathrm{APF} = \dfrac{\tfrac83\pi R^3 \cdot 3\sqrt3}{64R^3} = \dfrac{\pi\sqrt3}{8} \approx 0.680$. The result does not depend on $R$, so it holds for all metals with the same lattice.
 
 | Lattice | atoms per cell | CN | packing fraction |
 |---|---|---|---|
@@ -194,7 +194,7 @@ You must be able to explain:
 - The derivation of $\rho = \dfrac{nM}{a^3N_\mathrm{A}}$ with its conditions (perfect crystal) and its reverse use to determine the lattice.
 - The classification of defects by dimension, the equilibrium fraction of vacancies with its conditions, the definition of the Burgers vector by means of the Burgers circuit, and the difference between an edge and a screw dislocation.
 
-### Problem 1
+### Task 1
 
 At $912\,^\circ\mathrm{C}$ iron transforms from BCC to FCC. At this temperature the radius of the atom is $0.1258\,\mathrm{nm}$ in the BCC lattice and $0.1289\,\mathrm{nm}$ in the FCC lattice; $M = 55.85\,\mathrm{g/mol}$. (a) Calculate the lattice parameters of both lattices. (b) By what percentage does the volume of a piece of iron change in the transformation? (c) Calculate the densities of the two phases at $912\,^\circ\mathrm{C}$.
 
@@ -209,20 +209,20 @@ At $912\,^\circ\mathrm{C}$ iron transforms from BCC to FCC. At this temperature 
 7. $\rho_\mathrm{F} = \dfrac{55.85}{6.022\cdot10^{23} \cdot 1.2115\cdot10^{-23}}\,\mathrm{g/cm^3} \approx 7.66\,\mathrm{g/cm^3}$.
 8. Answer: $a_\mathrm{BCC} \approx 0.2905\,\mathrm{nm}$, $a_\mathrm{FCC} \approx 0.3646\,\mathrm{nm}$; on heating through $912\,^\circ\mathrm{C}$ iron shrinks by about $1.2\,\%$ in volume, and the density increases from $7.56$ to $7.66\,\mathrm{g/cm^3}$. The shrinkage is smaller than the ratio $0.74/0.68$ alone would give, because the radius of the atom is larger in FCC.
 
-### Problem 2
+### Task 2
 
 Define the packing fraction precisely and prove that it equals $\dfrac{\pi}{6}$ for the simple cubic lattice (atoms only at the corners) and $\dfrac{\pi}{3\sqrt2}$ for FCC. Decide, with reasons, whether the packing fraction depends on the radius of the atom and whether a higher packing fraction implies a higher density of the metal.
 
 **Rešitev:**
 
-1. Definition: $\mathrm{FZ} = \dfrac{n \cdot \tfrac43\pi R^3}{V_\mathrm{c}}$, where $n$ is the number of atoms in the cell, the atoms are hard spheres of radius $R$, and $V_\mathrm{c}$ is the volume of the cell.
+1. Definition: $\mathrm{APF} = \dfrac{n \cdot \tfrac43\pi R^3}{V_\mathrm{c}}$, where $n$ is the number of atoms in the cell, the atoms are hard spheres of radius $R$, and $V_\mathrm{c}$ is the volume of the cell.
 2. Simple cubic: $n = 8 \cdot \tfrac18 = 1$, the atoms touch along the edge, $a = 2R$, $V_\mathrm{c} = 8R^3$.
-3. $\mathrm{FZ} = \dfrac{\tfrac43\pi R^3}{8R^3} = \dfrac{\pi}{6} \approx 0.524$.
+3. $\mathrm{APF} = \dfrac{\tfrac43\pi R^3}{8R^3} = \dfrac{\pi}{6} \approx 0.524$.
 4. FCC: $n = 4$, contact along the face diagonal, $a = 2\sqrt2R$, $V_\mathrm{c} = 16\sqrt2R^3$.
-5. $\mathrm{FZ} = \dfrac{4 \cdot \tfrac43\pi R^3}{16\sqrt2R^3} = \dfrac{\pi}{3\sqrt2} \approx 0.740$.
+5. $\mathrm{APF} = \dfrac{4 \cdot \tfrac43\pi R^3}{16\sqrt2R^3} = \dfrac{\pi}{3\sqrt2} \approx 0.740$.
 6. In both expressions $R^3$ cancels, so the fraction depends only on the geometry of the lattice, not on the size of the atom.
 7. The density $\rho = \dfrac{nM}{a^3N_\mathrm{A}}$ also depends on the molar mass and the radius, so a higher packing fraction does not mean a higher density: aluminium (FCC) has $2.70\,\mathrm{g/cm^3}$, iron (BCC) $7.87\,\mathrm{g/cm^3}$.
-8. Answer: the simple cubic lattice fills $\pi/6 \approx 52\,\%$ of space, FCC $\pi/(3\sqrt2) \approx 74\,\%$; the fraction does not depend on $R$, and a higher fraction does not imply a higher density, except for the same metal in two lattices with almost the same atomic radius (as with iron in Problem 1).
+8. Answer: the simple cubic lattice fills $\pi/6 \approx 52\,\%$ of space, FCC $\pi/(3\sqrt2) \approx 74\,\%$; the fraction does not depend on $R$, and a higher fraction does not imply a higher density, except for the same metal in two lattices with almost the same atomic radius (as with iron in Task 1).
 
 ## Drugače: Na sliki
 
@@ -259,7 +259,7 @@ Draw an edge dislocation as a grid of vertical lines in which one line ends in t
 
 ## Drugače: Bolj natančno
 
-**Hexagonal packing.** For ideal HCP the ratio of the height to the base edge of the cell is $c/a = \sqrt{8/3} \approx 1.633$, and the packing fraction is the same as for FCC. That $\pi/(3\sqrt2)$ is the greatest possible packing density of equal spheres is the Kepler conjecture, which was proved only by T. Hales.
+**Hexagonal packing.** For ideal HCP the ratio of the height to the base edge of the cell is $c/a = \sqrt{8/3} \approx 1.633$, and the packing fraction is the same as for FCC. That $\pi/(3\sqrt2)$ is the greatest possible packing density of equal spheres is the Kepler conjecture, which was first proved by T. Hales.
 
 **Slip systems.** Dislocations glide on the most densely packed planes in the most densely packed directions. FCC has $12$ such slip systems, so Al, Cu and Ni are ductile even at low temperatures. HCP has few of them at room temperature, so Mg and Zn are less formable. In FCC the shortest Burgers vector is along the face diagonal, $|\vec b| = \tfrac{a\sqrt2}{2}$, which is exactly the distance between neighbouring atoms.
 
@@ -322,6 +322,6 @@ Q_\mathrm{v} | vacancy formation energy | | eV |
 k | Boltzmann constant | | eV/K | 8.617 · 10⁻⁵ eV/K
 T | temperature | | K | we convert °C to kelvins
 R | radius of the atom | | nm |
-\mathrm{FZ} | packing fraction | \mathrm{FZ} = \dfrac{n \cdot \tfrac43\pi R^3}{V_\mathrm{c}} | – | BCC 0.68, FCC and HCP 0.74
+\mathrm{APF} | packing fraction | \mathrm{APF} = \dfrac{n \cdot \tfrac43\pi R^3}{V_\mathrm{c}} | – | BCC 0.68, FCC and HCP 0.74
 V_\mathrm{c} | volume of the unit cell | V_\mathrm{c} = a^3 | nm^3 | cubic cell
 :::

@@ -14,11 +14,11 @@ The reason lies in what microorganisms do with organic matter: they **mineralise
 
 ## Razlaga
 
-**1. What soil organic matter is.** Soil organic matter (OST) is all the dead plant and animal residues in the soil, from fresh leaves to completely transformed dark matter. Living roots and soil organisms (the edaphon) are usually counted separately. In the plough layer of mineral soils OST is usually $1$ to $5\,\%$ of the mass. Peat (organic) soils contain more than $30\,\%$ of it.
+**1. What soil organic matter is.** Soil organic matter (SOM) is all the dead plant and animal residues in the soil, from fresh leaves to completely transformed dark matter. Living roots and soil organisms (the edaphon) are usually counted separately. In the plough layer of mineral soils SOM is usually $1$ to $5\,\%$ of the mass. Peat (organic) soils contain more than $30\,\%$ of it.
 
-A laboratory rarely measures OST directly. It determines the **organic carbon** $C_\mathrm{org}$ and converts it, since OST contains on average about $58\,\%$ carbon:
+A laboratory rarely measures SOM directly. It determines the **organic carbon** $C_\mathrm{org}$ and converts it, since SOM contains on average about $58\,\%$ carbon:
 
-$$\mathrm{OST} \approx 1.72 \cdot C_\mathrm{org}$$
+$$\mathrm{SOM} \approx 1.72 \cdot C_\mathrm{org}$$
 
 The factor $1.72$ is the reciprocal of $0.58$. A soil with $2.3\,\%$ $C_\mathrm{org}$ therefore has approximately $4.0\,\%$ organic matter.
 
@@ -157,11 +157,11 @@ $5 - 0.25 = 0.55\,x - 0.44\,x$, so $4.75 = 0.11\,x$ and $x \approx 43.2\,\mathrm
 - **“More organic matter, more nitrogen for the plants.”** Material with a high C/N (sawdust, straw, wood chips) binds nitrogen at first. Only compost or material with a C/N below about $25$ acts as a fertiliser; compost fresh wood first or add nitrogen.
 - **Humus is all organic matter.** Fresh litter, leaves and sawdust are not humus. Humus is transformed, dark, persistent matter with a C/N of about $10$. The “humus” on a bag from the shop is also usually a mixture of soil and compost.
 - **Mineralisation and humification are the same.** Mineralisation breaks matter down to $\mathrm{CO_2}$ and ions and releases nutrients. Humification builds persistent substances and retains nutrients. The first feeds the plants today, the second builds up a reserve.
-- **Organic carbon is organic matter.** $2.3\,\%$ $C_\mathrm{org}$ is not $2.3\,\%$ OST. Multiply by $1.72$.
+- **Organic carbon is organic matter.** $2.3\,\%$ $C_\mathrm{org}$ is not $2.3\,\%$ SOM. Multiply by $1.72$.
 
 ## Povzetek
 
-- Soil organic matter: all the dead organic residues in the soil; $\mathrm{OST} \approx 1.72 \cdot C_\mathrm{org}$; in the plough layer of mineral soils usually $1$–$5\,\%$.
+- Soil organic matter: all the dead organic residues in the soil; $\mathrm{SOM} \approx 1.72 \cdot C_\mathrm{org}$; in the plough layer of mineral soils usually $1$–$5\,\%$.
 - Humus is dark, amorphous, persistent organic matter (fulvic acids, humic acids, humin). Compared with clay it has a higher CEC ($150$–$300\,\mathrm{cmol(+)/kg}$), which increases with pH, and it breaks down over years to centuries.
 - Mineralisation: breakdown to $\mathrm{CO_2}$, $\mathrm{NH_4^+}$, $\mathrm{NO_3^-}$, phosphate and other ions; it releases nutrients.
 - Humification: conversion of residues into persistent humic substances; it retains carbon and nutrients.
@@ -171,7 +171,7 @@ $5 - 0.25 = 0.55\,x - 0.44\,x$, so $4.75 = 0.11\,x$ and $x \approx 43.2\,\mathrm
 ## Za izpit
 
 You should be able to state:
-- the definition of soil organic matter and of humus, and the conversion $\mathrm{OST} \approx 1.72 \cdot C_\mathrm{org}$ with an explanation of where the factor comes from;
+- the definition of soil organic matter and of humus, and the conversion $\mathrm{SOM} \approx 1.72 \cdot C_\mathrm{org}$ with an explanation of where the factor comes from;
 - the differences between humus and clay minerals (building blocks, source of the charge, CEC, persistence) and why the CEC of humus increases with pH;
 - the division of humic substances by solubility: fulvic acids, humic acids, humin;
 - the definitions of mineralisation (with ammonification and nitrification), humification and immobilisation;
@@ -201,7 +201,7 @@ A plough layer is $25\,\mathrm{cm}$ deep, the bulk density of the soil is $1.4\,
 
 **Rešitev:**
 
-1. (a) $\mathrm{OST} \approx 1.72 \cdot 1.8 = 3.096\,\%$, that is about $3.1\,\%$.
+1. (a) $\mathrm{SOM} \approx 1.72 \cdot 1.8 = 3.096\,\%$, that is about $3.1\,\%$.
 2. Mass of the plough layer per hectare: $10\,000 \cdot 0.25 \cdot 1.4 = 3500$ t.
 3. (b) Organic carbon: $3500 \cdot 0.018 = 63$ t/ha.
 4. Organic nitrogen: $63 / 10 = 6.3$ t/ha, because humus has C/N $10$.
@@ -315,7 +315,7 @@ The left branch is mineralisation, the right one humification. The middle branch
 > Drainage brings in oxygen and mineralisation gets going quickly. The mass of organic matter leaves as $\mathrm{CO_2}$, so the soil surface drops, which endangers foundations and roads.
 
 :::simboli
-\mathrm{OST} | proportion of soil organic matter | \mathrm{OST} \approx 1.72 \cdot C_\mathrm{org} | \% | OST contains about 58% carbon
+\mathrm{SOM} | proportion of soil organic matter | \mathrm{SOM} \approx 1.72 \cdot C_\mathrm{org} | \% | SOM contains about 58% carbon
 C_\mathrm{org} | proportion of organic carbon in the soil | | \%
 \mathrm{C/N} | ratio of carbon to nitrogen | \mathrm{C/N} = \dfrac{m_\mathrm{C}}{m_\mathrm{N}} = \dfrac{w_\mathrm{C}}{w_\mathrm{N}} | – | at a high C/N microbes take nitrogen from the soil
 m_\mathrm{C} | mass of carbon | | kg

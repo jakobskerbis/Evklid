@@ -241,7 +241,7 @@ You must be able to state:
 - the derivation of the P/O ratios and of the balance of $30$ to $32$ ATP;
 - how inhibitors and uncouplers act.
 
-### Problem 1
+### Task 1
 
 Heart muscle uses lactate from the blood as a fuel. (a) How many ATP are made in the complete oxidation of one lactate (lactate dehydrogenase in the cytosol, malate–aspartate shuttle)? (b) How many protons are pumped in the process? (c) With a drug that acts as a weak uncoupler, $30\,\%$ of the pumped protons return without passing through ATP synthase. How many ATP does one lactate then give, and by what percentage must the heart increase its lactate consumption to maintain the same ATP production? Use $4\,\mathrm{H^+}$/ATP, NADH $10\,\mathrm{H^+}$, $\mathrm{FADH_2}$ $6\,\mathrm{H^+}$.
 
@@ -255,7 +255,7 @@ Heart muscle uses lactate from the blood as a fuel. (a) How many ATP are made in
 6. For the same ATP the heart must use $15 : 10.8 \approx 1.39$ times more lactate.
 7. Answer: lactate gives $15$ ATP and pumps $56\,\mathrm{H^+}$; with $30\,\%$ leakage only $10.8$ ATP, so the consumption of lactate (and oxygen) must rise by about $39\,\%$. The difference is released as heat. Because of fatal cases of overheating, 2,4-dinitrophenol, which was sold in the 1930s as a slimming aid, was banned as a drug.
 
-### Problem 2
+### Task 2
 
 State the chemiosmotic theory precisely, together with the equation for the proton-motive force. Give two experiments that support it. Justify why PFK-1 and not phosphoglucose isomerase is the main control point of glycolysis.
 
@@ -268,7 +268,7 @@ State the chemiosmotic theory precisely, together with the equation for the prot
 5. Control point: in the cell phosphoglucose isomerase is close to equilibrium ($\Delta G \approx 0$), so its flux is determined by the concentrations, not by the enzyme; regulation would only change how fast equilibrium is reached.
 6. PFK-1 is far from equilibrium ($\Delta G$ strongly negative) and is the first step that is *specific* to glycolysis (glucose-6-phosphate can also go into glycogen or the pentose phosphate pathway). It therefore makes sense to regulate precisely this enzyme, with the allosteric effectors ATP, AMP, citrate and fructose-2,6-bisphosphate.
 
-### Problem 3
+### Task 3
 
 Arsenate ($\mathrm{AsO_4^{3-}}$) is similar to phosphate. GAP dehydrogenase accepts it instead of $\mathrm{P_i}$ and 1-arseno-3-phosphoglycerate forms, which immediately breaks down in water to 3-phosphoglycerate. How many ATP does glycolysis give per glucose in the presence of arsenate? Does glycolysis stop?
 

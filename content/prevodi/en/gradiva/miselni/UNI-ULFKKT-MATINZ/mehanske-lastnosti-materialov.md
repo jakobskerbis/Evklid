@@ -11,7 +11,7 @@ stanje: osnutek
   - steels $E \approx 210\,\mathrm{GPa}$, treatment does not change it
   - $\Delta L = \frac{F L_0}{E S_0}$, $U_\mathrm{p} = \frac{R_e^2}{2E}$
 - Yielding and strength
-  - $R_e$ or $R_{p0{,}2}$: start of permanent deformation
+  - $R_e$ or $R_{p0.2}$: start of permanent deformation
   - $R_m = \frac{F_{\max}}{S_0}$, always the original cross-section
 - Ductility
   - $A = \frac{L_u - L_0}{L_0}$

@@ -21,7 +21,7 @@ stanje: osnutek
   - secondary: SGLT1 with the $\mathrm{Na^+}$ gradient
 - Osmosis
   - $c_\mathrm{osm} = i\,c$, $\Pi = c_\mathrm{osm} R T$
-  - mistake: iso-osmotic is not always isotonic
+  - careful: iso-osmotic is not always isotonic
 - Cell volume
   - $V = b + (V_0 - b)\,\frac{c_0}{c}$
   - haemolysis at about $0.4\,\%$ NaCl

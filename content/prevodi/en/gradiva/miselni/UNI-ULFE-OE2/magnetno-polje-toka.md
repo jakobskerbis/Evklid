@@ -18,7 +18,7 @@ stanje: osnutek
   - at the centre $B = \mu_0 I/(2R)$
   - far away on the axis it falls as $1/z^3$
 - Ampère's law
-  - $\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I_{obj}$
+  - $\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I_{enc}$
   - only the enclosed current counts, with its sign
   - useful only with symmetry
 - Symmetric cases

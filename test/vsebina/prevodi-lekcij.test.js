@@ -17,6 +17,13 @@ const EN = path.join(CONTENT, "prevodi", "en");
 const datoteke = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".md")).map((e) => path.join(e.parentPath, e.name)) : []);
 const VSE = datoteke(EN);
 
+// Formule, ki so v prevodu namenoma drugačne (vse drugo mora biti enako izvirniku).
+const DRUGACNE = {
+  "lessons/UNI-ULFKKT-STATVAR/klasicna-verjetnost.md": /[$({, ][CG]+[$}, \\]/, // kovanec: C in G sta v angleščini T in H
+  "lessons/UNI-ULFKKT-ORG1/alkani-alkeni-in-alkini.md": /\$1\{,\}2\$/, // lokanta 1,2, ne decimalno število
+  "lessons/UNI-ULFKKT-ORG1/nomenklatura-organskih-spojin.md": /\$= 1\{,\}[234]\$/,
+  "lessons/UNI-UPFAMNIT-MATPRAK1/osnove-latex-a.md": /\d\{,\}\d|\$v je hitrost\$/, // decimalna vejica je tam učna snov
+};
 test("vsak prevod ima izvirnik in enako zgradbo, odgovore, formule in risbe", () => {
   assert.ok(VSE.length > 0);
   const napake = [];
@@ -28,7 +35,8 @@ test("vsak prevod ima izvirnik in enako zgradbo, odgovore, formule in risbe", ()
       continue;
     }
     const r = primerjajPrevod(fs.readFileSync(izvor, "utf8"), fs.readFileSync(f, "utf8"));
-    for (const n of r.napake) napake.push(`${rel}: ${n}`);
+    const drugace = DRUGACNE[rel.split(path.sep).join("/")];
+    for (const n of r.napake) if (!(n.startsWith("formule ni v prevodu: ") && drugace?.test(n))) napake.push(`${rel}: ${n}`);
   }
   assert.deepEqual(napake.slice(0, 40), []);
 });
@@ -36,6 +44,9 @@ test("vsak prevod ima izvirnik in enako zgradbo, odgovore, formule in risbe", ()
 // Besede, ki so v angleškem besedilu upravičeno slovenske: { "lessons/…/….md": ["beseda"] }.
 const DOVOLJENE = {
   "lessons/BIO-OS-8/dna-in-dedna-informacija.md": ["oče"], // razloži oznako O na risbi
+  "lessons/MAT-TEK-SS/dirichletovo-nacelo.md": ["žep"], // razloži oznako Ž na risbi
+  "lessons/UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji.md": ["ker"], // \\ker, jedro preslikave
+  "lessons/UNI-UPFAMNIT-MATPRAK1/osnove-latex-a.md": ["č", "š", "ž"], // vnos šumnikov
   "lessons/UNI-ULBF-CBTINF/poizvedbe-sql.md": ["količina"], // zgled imena stolpca s šumnikom
 };
 test("v prevodih ni slovenskih ostankov", () => {
@@ -77,6 +88,14 @@ test("sestavi: vrstni števnik z »!«, rimski števnik v tabeli, črka v risbi 
   assert.deepEqual(primerjajPrevod(izvor, md).napake, []);
   assert.match(primerjajPrevod(izvor, md.replace("trillion", "billion")).napake.join(), /formule ni v prevodu/);
   assert.match(sestavi(izvor, vrstice.join("\n").replace("5!|", "5|")).napake.join(), /5!\|/);
+});
+
+test("sestavi: vrstica tabele s samimi števili dobi decimalno piko, seznam ostane", () => {
+  const izvor = ["## Razlaga", "", "| $x$ | $y$ |", "|---|---|", "| $30^\\circ$ | 0,5 | 12 258,13 |", "| 1, 2 | 1,2,3 | (1,2) |", ""].join("\n");
+  const { md, napake } = sestavi(izvor, "");
+  assert.deepEqual(napake, []);
+  assert.match(md, /^\| \$30\^\\circ\$ \| 0\.5 \| 12 258\.13 \|$/m);
+  assert.match(md, /^\| 1, 2 \| 1,2,3 \| \(1,2\) \|$/m);
 });
 
 test("prevedena lekcija: angleški naslovi in gumbi, decimalna pika, slovenska ostane enaka", () => {

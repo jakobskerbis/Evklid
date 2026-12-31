@@ -12,7 +12,7 @@ stanje: osnutek
   - 1xxx, 3xxx, 5xxx work hardening
   - tempers O, H, T4, T6
 - Precipitation hardening
-  - solution annealing, quenching, ageing
+  - solution treatment, quenching, ageing
   - GP zones, $\theta''$, $\theta'$, $\theta$
 - Compared with hardening steel
   - soft after quenching

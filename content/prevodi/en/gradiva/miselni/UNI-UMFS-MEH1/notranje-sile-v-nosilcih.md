@@ -11,7 +11,7 @@ stanje: osnutek
   - shear force $T$ in N
   - bending moment $M$ in N·m
 - Sign convention
-  - $T > 0$: sum of the forces on the left is upwards
+  - $T > 0$: the resultant of the forces on the left acts upwards
   - $M > 0$: the lower fibres are stretched
 - Diagrams
   - point force: a jump in $T$, a kink in $M$

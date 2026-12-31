@@ -201,7 +201,7 @@ You must be able to state:
 - the conditions for interference, the derivation of $d\sin\theta = m\lambda$, $\Delta y = \lambda L/d$ and $m_{\max} \le d/\lambda$, and the condition for a thin film with a phase jump;
 - diffraction at a slit (the first minimum) and the Rayleigh criterion $\sin\theta \approx 1.22\,\lambda/D$.
 
-### Problem 1
+### Task 1
 
 An optical fibre has a core with a refractive index of $1.48$ and a cladding with a refractive index of $1.46$. What is the critical angle at the core–cladding boundary? What is the largest angle to the axis at which a ray from air may fall on the flat end face of the fibre and remain trapped in the core? In a fibre $1.00\,\mathrm{km}$ long, how much later than a ray along the axis does the most oblique trapped ray arrive? $c_0 = 3.00 \cdot 10^8\,\mathrm{m/s}$.
 
@@ -216,7 +216,7 @@ An optical fibre has a core with a refractive index of $1.48$ and a cladding wit
 7. Delay: $\Delta t = t_0(n_1/n_2 - 1) = 4.933 \cdot 10^{-6} \cdot 0.0137\,\mathrm{s} \approx 6.8 \cdot 10^{-8}\,\mathrm{s}$.
 8. Answer: the critical angle is about $80.6^\circ$, the ray must fall at an angle of at most about $14.0^\circ$ to the axis, and after $1\,\mathrm{km}$ the most oblique trapped ray lags by about $68\,\mathrm{ns}$; this is why a short pulse spreads out along the fibre.
 
-### Problem 2
+### Task 2
 
 State the thin lens equation precisely with all its conditions and sign convention, and derive it for a converging lens and a real image. Derive the magnification. Justify whether a diverging lens can give a real image of a real object.
 
@@ -256,7 +256,7 @@ The image formed by a lens is at the intersection of the ray parallel to the axi
 
 **Refractometry.** A refractometer measures the critical angle of total internal reflection between a prism and the sample; since the refractive index increases with concentration, it shows the mass fraction of sugar directly.
 
-**Optical fibres.** Total internal reflection guides light for kilometres and carries the image in endoscopes; the delay from Problem 1 limits the transmission speed.
+**Optical fibres.** Total internal reflection guides light for kilometres and carries the image in endoscopes; the delay from Task 1 limits the transmission speed.
 
 **Anti-reflection coatings.** A coating of $\mathrm{MgF_2}$ ($n = 1.38$) with a thickness of $h = \lambda_0/(4n) \approx 550\,\mathrm{nm}/(4 \cdot 1.38) \approx 100\,\mathrm{nm}$ on lenses almost eliminates the reflection of green light.
 

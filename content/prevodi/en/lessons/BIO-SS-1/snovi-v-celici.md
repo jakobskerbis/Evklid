@@ -177,7 +177,7 @@ $N = n - 1$ (one bond fewer than building blocks), $Z = 20^n$ (each place can be
 
 An astronaut uses about $12\,000\,\mathrm{kJ}$ of energy per day. One gram of fat gives $37\,\mathrm{kJ}$, one gram of carbohydrates $17\,\mathrm{kJ}$. How many grams of fat, or of carbohydrates, would cover the daily use? Round to whole grams.
 
-**Podatki:** $E = 12\,000\,\mathrm{kJ}$, $k_{\mathrm{m}} = 37\,\mathrm{kJ/g}$, $k_{\mathrm{oh}} = 17\,\mathrm{kJ/g}$
+**Podatki:** $E = 12\,000\,\mathrm{kJ}$, $k_{\mathrm{m}} = 37\,\mathrm{kJ/g}$, $k_{\mathrm{carb}} = 17\,\mathrm{kJ/g}$
 **Iščemo:** the mass of fat and the mass of carbohydrates
 
 :::formula
@@ -187,7 +187,7 @@ $m = \dfrac{E}{k}$
 **Rešitev:**
 
 1. From $E = m \cdot k$ we express the mass: $m = \dfrac{E}{k}$.
-2. For fat we substitute $k_{\mathrm{m}} = 37\,\mathrm{kJ/g}$, for carbohydrates $k_{\mathrm{oh}} = 17\,\mathrm{kJ/g}$.
+2. For fat we substitute $k_{\mathrm{m}} = 37\,\mathrm{kJ/g}$, for carbohydrates $k_{\mathrm{carb}} = 17\,\mathrm{kJ/g}$.
 3. Work it out yourself, then check:
 
 :::premisli
@@ -297,7 +297,7 @@ n | number of building blocks in the chain | | –
 Z | number of possible sequences | Z = 20^n | – | $20$ kinds of amino acids
 E | energy | E = m \cdot k | kJ
 k | energy value of food | k = \dfrac{E}{m} | kJ/g | fat $37$, carbohydrates $17$
-k_{\mathrm{m}}, k_{\mathrm{oh}} | energy value of fat and of carbohydrates | | kJ/g | $37$ and $17$
+k_{\mathrm{m}}, k_{\mathrm{carb}} | energy value of fat and of carbohydrates | | kJ/g | $37$ and $17$
 M_r | relative molecular mass | | – | sum of the $A_r$ of all the atoms in the molecule
 A_r | relative atomic mass | | – | from the periodic table
 :::

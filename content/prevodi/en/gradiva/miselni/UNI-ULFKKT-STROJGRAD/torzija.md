@@ -21,7 +21,7 @@ stanje: osnutek
   - $\varphi = \dfrac{TL}{GJ}$, stiffness $GJ$
   - to degrees with $180^\circ/\pi$
 - Sizing
-  - $\tau_{\max} \le \tau_\mathrm{dop}$ and $\varphi/L \le \theta_\mathrm{dop}$
+  - $\tau_{\max} \le \tau_\mathrm{allow}$ and $\varphi/L \le \theta_\mathrm{allow}$
   - torque from power: $T = \dfrac{P}{2\pi n}$
   - $\tau_{\max} \propto 1/d^3$, $\varphi \propto 1/d^4$
 - Hollow shaft

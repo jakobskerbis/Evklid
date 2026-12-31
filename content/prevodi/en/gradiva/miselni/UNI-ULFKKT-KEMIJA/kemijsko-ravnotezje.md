@@ -8,7 +8,7 @@ stanje: osnutek
   - composition constant, the reaction does not stop
 - Equilibrium constant
   - $K_c = \frac{[\mathrm{C}]^c[\mathrm{D}]^d}{[\mathrm{A}]^a[\mathrm{B}]^b}$, equilibrium concentrations
-  - we do not write solids and the solvent
+  - solids and the solvent are left out
   - $\Delta_\mathrm{r}G^\circ = -RT\ln K$
 - Equilibrium of gases
   - $K_p = K_c(RT)^{\Delta n}$

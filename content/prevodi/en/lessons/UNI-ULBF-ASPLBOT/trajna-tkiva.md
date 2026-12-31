@@ -121,11 +121,11 @@ $\quad \dfrac{S_\mathrm{t}}{S_\mathrm{d}} = \left(\dfrac{r_\mathrm{t}}{r_\mathrm
 
 A leaf of lettuce grown on the space station has an area of $24\,\mathrm{cm^2}$. The lower epidermis has $250$ stomata per $\mathrm{mm^2}$, the upper $80$ stomata per $\mathrm{mm^2}$. How many stomata does the leaf have?
 
-**Podatki:** $S = 24\,\mathrm{cm^2}$, $g_\mathrm{sp} = 250\,\mathrm{mm^{-2}}$, $g_\mathrm{up} = 80\,\mathrm{mm^{-2}}$
+**Podatki:** $S = 24\,\mathrm{cm^2}$, $g_\mathrm{low} = 250\,\mathrm{mm^{-2}}$, $g_\mathrm{up} = 80\,\mathrm{mm^{-2}}$
 **Iščemo:** the total number of stomata $N$
 
 :::formula
-$N = (g_\mathrm{sp} + g_\mathrm{up}) \cdot S$
+$N = (g_\mathrm{low} + g_\mathrm{up}) \cdot S$
 :::
 
 **Rešitev:**
@@ -288,8 +288,8 @@ r_\mathrm{t} | radius of a vessel | | µm
 r_\mathrm{d} | radius of a tracheid | | µm
 S_\mathrm{t} | cross-sectional area of a vessel | | µm^2
 S_\mathrm{d} | cross-sectional area of a tracheid | | µm^2
-N | number of stomata | N = (g_\mathrm{sp} + g_\mathrm{up}) \cdot S | –
-g_\mathrm{sp} | stomatal density on the lower epidermis | | mm^{-2}
+N | number of stomata | N = (g_\mathrm{low} + g_\mathrm{up}) \cdot S | –
+g_\mathrm{low} | stomatal density on the lower epidermis | | mm^{-2}
 g_\mathrm{up} | stomatal density on the upper epidermis | | mm^{-2}
 S | area of the leaf | | cm^2 | convert to mm² before multiplying
 :::

@@ -320,7 +320,7 @@ You must be able to state:
 - the derivation of the Clapeyron equation and the three assumptions that lead to the Clausius–Clapeyron equation;
 - why the ice–water boundary slopes to the left for water.
 
-### Problem 1
+### Task 1
 
 Nitrogen saturated with acetone vapour at $20\,^\circ\mathrm{C}$ flows out of a dryer. Every hour $1000\,\mathrm{mol}$ of nitrogen flows out; the total pressure is $101.3\,\mathrm{kPa}$. The vapour pressure of acetone is $24.6\,\mathrm{kPa}$ at $20\,^\circ\mathrm{C}$ and $56.2\,\mathrm{kPa}$ at $40\,^\circ\mathrm{C}$. (a) Determine $\Delta_\mathrm{vap}H$ and the normal boiling point. (b) What fraction of the acetone condenses in a condenser at $-20\,^\circ\mathrm{C}$ if the gas leaves saturated and at the same total pressure? (c) How many kilograms per hour is this ($M = 58.08\,\mathrm{g/mol}$), and how much heat does the condensation alone give out? Treat the vapour as an ideal gas and $\Delta_\mathrm{vap}H$ as constant.
 
@@ -345,7 +345,7 @@ $$n_2 = 1000 \cdot \frac{3.19}{101.3 - 3.19} = 32.5\,\mathrm{mol}$$
 6. (c) The mass is $288 \cdot 0.058\,08 = 16.7\,\mathrm{kg}$. The heat received by the system is $-288 \cdot 31.5 = -9.1 \cdot 10^{3}\,\mathrm{kJ}$.
 7. Answer: $\Delta_\mathrm{vap}H = 31.5\,\mathrm{kJ/mol}$, boiling point $56\,^\circ\mathrm{C}$; the condenser recovers $90\,\%$ of the acetone, $16.7\,\mathrm{kg}$ per hour, and must remove $9.1\,\mathrm{MJ}$ per hour for the condensation alone.
 
-### Problem 2
+### Task 2
 
 State precisely the condition for equilibrium between two phases of a pure substance and derive the Clapeyron equation from it. Then derive the Clausius–Clapeyron equation in integrated form and say at each step which assumption you use. How would you determine the enthalpy of sublimation of a drug from measurements of its vapour pressure at five temperatures?
 
@@ -359,7 +359,7 @@ State precisely the condition for equilibrium between two phases of a pure subst
 6. The enthalpy is constant, so we integrate $\int T^{-2}\,\mathrm{d}T = -1/T$: $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{fr}H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$.
 7. Measurements: we plot $\ln p$ against $1/T$ and draw a straight line through all five points. The enthalpy of sublimation is $-R$ times the gradient. If the points deviate systematically from the line, the enthalpy is not constant or another crystal form has appeared in between.
 
-### Problem 3
+### Task 3
 
 (a) Prove the Gibbs phase rule. (b) A cell for calibrating thermometers contains pure water, ice and vapour. Justify why its temperature is reproducible. (c) In the laboratory you prepare a cooling bath from ice and table salt at constant pressure. Justify whether the temperature changes as long as it contains only ice and solution, and what happens when the solid hydrate of the salt is present as well.
 

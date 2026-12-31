@@ -193,7 +193,7 @@ You must be able to state:
 - the continuity equation with its condition (steady flow) and its proof from conservation of mass;
 - Bernoulli's equation with all its conditions, its derivation using the work-energy theorem and, from it, Torricelli's theorem.
 
-### Problem 1
+### Task 1
 
 A cylindrical open tank with a diameter of $1.20\,\mathrm{m}$ is filled with water to a height of $2.00\,\mathrm{m}$. At the bottom we open a circular opening with a diameter of $2.0\,\mathrm{cm}$. Treat water as an ideal fluid, $g = 9.81\,\mathrm{m/s^2}$. (a) At what speed and with what flow rate does the water start to flow out? (b) Justify why you may use Torricelli's theorem at every instant, and calculate how long it takes for the surface to fall to half its initial height and how long it takes for the tank to empty.
 
@@ -209,7 +209,7 @@ A cylindrical open tank with a diameter of $1.20\,\mathrm{m}$ is filled with wat
 8. Until empty ($h = 0$): $t = 3600 \cdot 0.4515 \cdot \sqrt{2.00}\,\mathrm{s} \approx 2299\,\mathrm{s} \approx 38.3\,\mathrm{min}$.
 9. Answer: the water starts to flow out at a speed of $6.26\,\mathrm{m/s}$ and a flow rate of $1.97\,\mathrm{L/s}$; the surface falls to half its height in about $11\,\mathrm{min}$, and the tank empties in about $38\,\mathrm{min}$. The first half of the height flows out in less than a third of the total time, because the outflow speed is greater when the surface is higher.
 
-### Problem 2
+### Task 2
 
 State Bernoulli's equation precisely, with all its conditions, and derive it. Then derive the speed of outflow from a small opening at a depth $h$ below the surface of a large **closed** tank in which there is gas at a gauge pressure $\Delta p$ above the surface (the pressure outside is $p_0$). Justify whether Torricelli's theorem also holds here, and calculate the speed for $h = 1.0\,\mathrm{m}$, $\Delta p = 0.50\,\mathrm{bar}$, $\rho = 1000\,\mathrm{kg/m^3}$, $g = 9.81\,\mathrm{m/s^2}$.
 

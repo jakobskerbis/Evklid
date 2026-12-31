@@ -290,7 +290,7 @@ You must be able to state:
 - the derivations of Mayer's relation and of the equation of a reversible adiabat;
 - why the equations of the adiabat do not hold for an irreversible expansion.
 
-### Problem 1
+### Task 1
 
 One mole of a monatomic ideal gas ($C_V = \frac{3}{2}R$) goes through a reversible cycle. From state A ($300\,\mathrm{K}$; $1.00\,\mathrm{bar}$) we heat it isochorically to B ($600\,\mathrm{K}$), then expand it isothermally to C ($1.00\,\mathrm{bar}$) and cool it isobarically back to A. For each stage determine $Q$, $W$, $\Delta U$ and $\Delta H$. How much work does the gas deliver in one cycle?
 
@@ -310,7 +310,7 @@ $$Q = 3741\,\mathrm{J} + 3458\,\mathrm{J} - 6236\,\mathrm{J} = 963\,\mathrm{J}$$
 
 5. Answer: in one cycle the gas delivers approximately $964\,\mathrm{J}$ of work and receives the same net amount of heat.
 
-### Problem 2
+### Task 2
 
 Compressed $\mathrm{CO_2}$ is used in the extraction of active substances from plants. One mole of $\mathrm{CO_2}$ at $310\,\mathrm{K}$ expands isothermally and reversibly from $0.500\,\mathrm{L}$ to $10.0\,\mathrm{L}$. The van der Waals equation applies with $a = 0.364\,\mathrm{Pa\,m^6\,mol^{-2}}$ and $b = 4.27\cdot10^{-5}\,\mathrm{m^3/mol}$, and for it $\left(\frac{\partial U}{\partial V}\right)_T = \frac{n^2a}{V^2}$. Derive an expression for the work and calculate $W$, $\Delta U$ and $Q$. Compare with an ideal gas.
 
@@ -331,7 +331,7 @@ $$\Delta U = \int \frac{n^2a}{V^2}\,\mathrm{d}V = -n^2a\left(\frac{1}{V_2} - \fr
 7. An ideal gas would have $\Delta U = 0$ and $W = -8.314 \cdot 310 \cdot \ln 20.0\,\mathrm{J} \approx -7721\,\mathrm{J}$.
 8. Answer: $W \approx -7.25\,\mathrm{kJ}$, $\Delta U \approx 0.69\,\mathrm{kJ}$, $Q \approx 7.94\,\mathrm{kJ}$. The real gas delivers less work, because it uses part of the heat to move apart molecules that attract each other. For a real gas “isothermal” does not mean $\Delta U = 0$.
 
-### Problem 3
+### Task 3
 
 A biochemist burns glucose in a bomb calorimeter (a closed steel vessel with oxygen):
 
@@ -359,7 +359,7 @@ The comparison breaks down for temperature: you can see the level of a reservoir
 
 ## Drugače: Bolj natančno
 
-**Exact and inexact differentials.** Internal energy has an exact differential, so its integral over every closed path is zero: $\oint \mathrm{d}U = 0$. This is not true of work and heat; in Problem 1 $\oint \delta W = -964\,\mathrm{J}$. That is why we write $\delta$ instead of $\mathrm{d}$ and never $\Delta Q$ or $\Delta W$.
+**Exact and inexact differentials.** Internal energy has an exact differential, so its integral over every closed path is zero: $\oint \mathrm{d}U = 0$. This is not true of work and heat; in Task 1 $\oint \delta W = -964\,\mathrm{J}$. That is why we write $\delta$ instead of $\mathrm{d}$ and never $\Delta Q$ or $\Delta W$.
 
 **The difference between the heat capacities.** For any substance
 
@@ -367,7 +367,7 @@ $$C_p - C_V = \left[p + \left(\frac{\partial U_\mathrm{m}}{\partial V_\mathrm{m}
 
 For an ideal gas the first derivative is zero and the second $R/p$, which leaves Mayer's relation. For solids and for water near room temperature the difference is small, but for organic liquids it is not: for benzene it is about $30\,\%$ of the value of $C_p$. The expansion is small, but the first derivative is very large for liquids.
 
-**How do we know that $U$ of an ideal gas depends only on $T$?** Joule let a gas into an evacuated vessel immersed in water and detected no change in temperature. Since $Q = 0$ and $W = 0$, he concluded that $U$ does not change with volume. More precise experiments with real gases show slight cooling: the molecules move apart and overcome attraction as they do so, which in Problem 2 is described by the term with $a$.
+**How do we know that $U$ of an ideal gas depends only on $T$?** Joule let a gas into an evacuated vessel immersed in water and detected no change in temperature. Since $Q = 0$ and $W = 0$, he concluded that $U$ does not change with volume. More precise experiments with real gases show slight cooling: the molecules move apart and overcome attraction as they do so, which in Task 2 is described by the term with $a$.
 
 **Other work.** The first law includes every kind of work, including electrical work in a galvanic cell or the work of surface tension. The theorem $\Delta H = Q_p$ then no longer holds: at constant pressure $\Delta H = Q_p + W_\mathrm{other}$.
 
@@ -457,7 +457,7 @@ R | universal gas constant | | J\,mol^{-1}\,K^{-1} | $8.314$
 C_V | molar heat capacity at constant volume | C_V = \frac{1}{n}\left(\frac{\partial U}{\partial T}\right)_V | J\,mol^{-1}\,K^{-1}
 C_p | molar heat capacity at constant pressure | C_p = C_V + R | J\,mol^{-1}\,K^{-1} | relation for an ideal gas
 \gamma | ratio of the heat capacities | \gamma = \frac{C_p}{C_V} | –
-A | area of the piston | | m^2 | in Problem 1 the label of a state
+A | area of the piston | | m^2 | in Task 1 the label of a state
 x | displacement of the piston | | m
 a | van der Waals attraction constant | | Pa\,m^6\,mol^{-2}
 b | van der Waals excluded volume | | m^3/mol

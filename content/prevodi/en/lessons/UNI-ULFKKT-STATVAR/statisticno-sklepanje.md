@@ -250,7 +250,7 @@ You must be able to state:
 - the theorem on the duality between the test and the interval, with its proof;
 - how the sample size affects the width of the interval and the power of the test.
 
-### Problem 1
+### Task 1
 
 In measurements of the gravitational acceleration the standard deviation of a single measurement is known, $\sigma = 0.050\,\mathrm{m/s^2}$. We test $H_0\colon \mu = 9.81\,\mathrm{m/s^2}$ against the two-sided alternative at $\alpha = 0.05$. (a) What is the power of the test for $n = 25$ if the true value is $9.79\,\mathrm{m/s^2}$? (b) How many measurements do we need to detect such a deviation ($\delta = 0.020\,\mathrm{m/s^2}$) with power $0.90$? Use $z_{0.975} = 1.960$, $z_{0.90} = 1.2816$, $\Phi(0.04) \approx 0.516$.
 
@@ -265,7 +265,7 @@ In measurements of the gravitational acceleration the standard deviation of a si
 7. From $\Delta = \delta\sqrt n/\sigma$: $n = (\Delta\sigma/\delta)^2 = (3.2416 \cdot 0.050/0.020)^2 \approx 8.104^2 \approx 65.7$.
 8. Answer: (a) the power is about $0.52$; (b) we need at least $66$ measurements. The formula $n = \left((z_{1-\alpha/2} + z_{1-\beta})\,\sigma/\delta\right)^2$ holds in general.
 
-### Problem 2
+### Task 2
 
 Give a precise definition of a confidence interval with level $1 - \alpha$ and, using a pivot, derive the interval for the mean of a normal distribution with unknown $\sigma$. State all the assumptions. Then prove that the two-sided $t$-test at significance level $\alpha$ rejects $H_0\colon \mu = \mu_0$ if and only if $\mu_0$ is not in this interval. Explain, with justification, whether for the same data the $99\,\%$ interval is wider or narrower than the $95\,\%$ one.
 
@@ -279,7 +279,7 @@ Give a precise definition of a confidence interval with level $1 - \alpha$ and, 
 6. Duality: we do not reject $H_0$ when $|\bar x - \mu_0|/(s/\sqrt n) \leq t_{n-1,\,1-\alpha/2}$; this is equivalent to $\mu_0 \in [\bar x - t\,s/\sqrt n,\ \bar x + t\,s/\sqrt n]$.
 7. The $99\,\%$ interval uses $t_{n-1,\,0.995} > t_{n-1,\,0.975}$, so it is wider: we pay for greater certainty with a less precise statement.
 
-### Problem 3
+### Task 3
 
 We compare two thermometers on six samples; the differences (thermometer A minus thermometer B) are $0.3$; $0.1$; $0.4$; $0.2$; $0.5$ and $0.3\,\mathrm{K}$. Do the thermometers measure differently? Use $\alpha = 0.05$ and $t_{5,\,0.975} = 2.571$. Explain why this test is better than comparing the means of the two thermometers as independent samples.
 

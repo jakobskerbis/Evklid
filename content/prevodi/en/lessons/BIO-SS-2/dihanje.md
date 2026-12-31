@@ -21,9 +21,9 @@ Lara first tries both ways while swimming easily:
 - shallow and often: $f = 30$ per minute, $V_\mathrm{d} = 0.5\,\mathrm{L}$, so $V_\mathrm{min} = 30 \cdot 0.5 = 15\,\mathrm{L/min}$;
 - deep and less often: $f = 15$ per minute, $V_\mathrm{d} = 1\,\mathrm{L}$, so $V_\mathrm{min} = 15 \cdot 1 = 15\,\mathrm{L/min}$.
 
-Her friend would say: it's a draw. But the last part of every breath stays in the nose, pharynx, trachea and bronchi. No gas exchange takes place there. This volume is the **dead space** $V_\mathrm{mp}$, about $0.15\,\mathrm{L}$. Only the difference $V_\mathrm{d} - V_\mathrm{mp}$ reaches the alveoli (the tiny air sacs of the lungs) with each breath. This is the **alveolar ventilation**:
+Her friend would say: it's a draw. But the last part of every breath stays in the nose, pharynx, trachea and bronchi. No gas exchange takes place there. This volume is the **dead space** $V_\mathrm{dead}$, about $0.15\,\mathrm{L}$. Only the difference $V_\mathrm{d} - V_\mathrm{dead}$ reaches the alveoli (the tiny air sacs of the lungs) with each breath. This is the **alveolar ventilation**:
 
-$$V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{mp})$$
+$$V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{dead})$$
 
 - shallow: $V_\mathrm{A} = 30 \cdot 0.35 = 10.5\,\mathrm{L/min}$;
 - deep: $V_\mathrm{A} = 15 \cdot 0.85 = 12.75\,\mathrm{L/min}$.
@@ -143,13 +143,13 @@ A diver with a snorkel breathes $20$ times per minute, taking $0.6\,\mathrm{L}$ 
 **Iščemo:** $V_\mathrm{A}$ without the snorkel and with it
 
 :::formula
-$V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{mp})$
+$V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{dead})$
 :::
 
 **Rešitev:**
 
 1. Without the snorkel: $V_\mathrm{A} = 20 \cdot 0.45 = 9\,\mathrm{L/min}$.
-2. The snorkel is an extension of the airways, so it is added to the dead space: $V_\mathrm{mp} = 0.15 + 0.15 = 0.3\,\mathrm{L}$.
+2. The snorkel is an extension of the airways, so it is added to the dead space: $V_\mathrm{dead} = 0.15 + 0.15 = 0.3\,\mathrm{L}$.
 3. Work out $V_\mathrm{A}$ with the snorkel and think about how the diver should breathe.
 
 :::premisli
@@ -160,7 +160,7 @@ $V_\mathrm{A} = 20 \cdot 0.3 = 6\,\mathrm{L/min}$, a third less than without the
 
 ## Pogoste napake
 
-- **“Breathing more often is always better.”** With every breath about $0.15\,\mathrm{L}$ goes into the dead space. In shallow breathing this is a large part of the breath. Correct: what counts is $V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{mp})$, not just $f$.
+- **“Breathing more often is always better.”** With every breath about $0.15\,\mathrm{L}$ goes into the dead space. In shallow breathing this is a large part of the breath. Correct: what counts is $V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{dead})$, not just $f$.
 - **Subtracting the dead space only once.** Anyone who calculates $V_\mathrm{min}$ and subtracts $0.15\,\mathrm{L}$ from it forgets that the dead space fills with every breath. You subtract it from $V_\mathrm{d}$ and only then multiply by $f$.
 - **“The lungs suck in air by themselves.”** The lungs have no muscles to stretch them. The diaphragm and the intercostal muscles increase the volume of the chest cavity, the pressure falls, and air rushes in because of the pressure difference.
 - **“The blood actively pumps oxygen out of the alveoli.”** Oxygen crosses by diffusion, because its partial pressure is higher in the alveolus than in the blood. The cells use no energy for this.
@@ -169,7 +169,7 @@ $V_\mathrm{A} = 20 \cdot 0.3 = 6\,\mathrm{L/min}$, a third less than without the
 ## Povzetek
 
 - Ventilation: when we breathe in, the diaphragm and the external intercostal muscles contract, the volume of the chest cavity increases, the pressure falls, and air rushes in. Quiet breathing out is passive.
-- $V_\mathrm{min} = f \cdot V_\mathrm{d}$; $V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{mp})$ reaches the alveoli, and the dead space is about $0.15\,\mathrm{L}$. Deeper breathing is more efficient than shallow breathing.
+- $V_\mathrm{min} = f \cdot V_\mathrm{d}$; $V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{dead})$ reaches the alveoli, and the dead space is about $0.15\,\mathrm{L}$. Deeper breathing is more efficient than shallow breathing.
 - The path of the air: nose, pharynx, larynx, trachea, bronchi, bronchioles, alveoli.
 - Gases are exchanged by diffusion from a higher to a lower partial pressure. The rate: $J \propto \dfrac{A \cdot \Delta p}{d}$. The alveoli provide about $70\,\mathrm{m^2}$ of surface area and a thin, moist barrier.
 - Gills use the countercurrent flow of water and blood; the tracheae of insects lead air straight to the cells.
@@ -217,7 +217,7 @@ Besides lungs, birds have **air sacs**. Air flows through their lungs in one dir
 ~ The lungs have no muscles to stretch them. They stretch because the volume of the chest cavity increases.
 > When the diaphragm contracts it increases the volume, so the pressure in the lungs falls below the air pressure and air rushes in.
 
-? Jan and Maja are calculating the alveolar ventilation for $f = 16\,\mathrm{min^{-1}}$, $V_\mathrm{d} = 0.5\,\mathrm{L}$, $V_\mathrm{mp} = 0.15\,\mathrm{L}$. Jan gets $8 - 0.15 = 7.85\,\mathrm{L/min}$, Maja $16 \cdot 0.35 = 5.6\,\mathrm{L/min}$. Who is right, and why?
+? Jan and Maja are calculating the alveolar ventilation for $f = 16\,\mathrm{min^{-1}}$, $V_\mathrm{d} = 0.5\,\mathrm{L}$, $V_\mathrm{dead} = 0.15\,\mathrm{L}$. Jan gets $8 - 0.15 = 7.85\,\mathrm{L/min}$, Maja $16 \cdot 0.35 = 5.6\,\mathrm{L/min}$. Who is right, and why?
 - Jan, because there is only one dead space and we subtract it once.
 ~ There is indeed only one dead space, but it fills with air in each of the $16$ breaths.
 - Neither, since all $8\,\mathrm{L/min}$ reach the alveoli.
@@ -255,8 +255,8 @@ vrednost: 16*(0.5 - 0.15) | 5.6
 V_\mathrm{d} | tidal volume (the volume of one breath) | | L
 f | breathing rate | | min^{-1} | number of breaths per minute
 V_\mathrm{min} | minute ventilation | V_\mathrm{min} = f \cdot V_\mathrm{d} | L/min
-V_\mathrm{mp} | dead space | | L | about $0.15\,\mathrm{L}$
-V_\mathrm{A} | alveolar ventilation | V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{mp}) | L/min
+V_\mathrm{dead} | dead space | | L | about $0.15\,\mathrm{L}$
+V_\mathrm{A} | alveolar ventilation | V_\mathrm{A} = f \cdot (V_\mathrm{d} - V_\mathrm{dead}) | L/min
 J | rate of diffusion | J \propto \dfrac{A \cdot \Delta p}{d} | – | in this lesson only as a ratio
 A | area for gas exchange | | m^2
 \Delta p | difference in partial pressures | | kPa

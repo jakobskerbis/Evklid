@@ -13,7 +13,7 @@ stanje: osnutek
   - radius of the sector $s$, arc $2\pi r$
   - $\alpha = \frac{r}{s} \cdot 360^\circ$
 - Lateral surface and surface area
-  - $\mathrm{pl} = \pi r s$
+  - $\mathrm{LSA} = \pi r s$
   - $P = \pi r^2 + \pi r s$
   - a funnel or megaphone: only the lateral surface
 - Volume

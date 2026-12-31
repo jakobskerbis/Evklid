@@ -88,7 +88,7 @@ For ideal gases the mole fraction equals the volume fraction: air contains about
 
 **6. A gas collected over water.** When we collect a gas (e.g. $\mathrm{H_2}$ or $\mathrm{O_2}$) by displacing water, the vessel contains saturated water vapour as well as the gas. The measured pressure is the sum: $p = p(\text{gas}) + p(\mathrm{H_2O})$. The saturated vapour pressure of water depends only on temperature (at $25\,^\circ\mathrm{C}$ approximately $3.17\,\mathrm{kPa}$) and is read from tables.
 
-**7. The limits of the ideal gas.** The model assumes that the molecules have no volume of their own and do not attract each other. It is good at low pressures and high temperatures. From the same assumptions the **kinetic theory** (derivation in Problem 2) calculates the pressure from the collisions of the molecules with the wall. For $N$ molecules of mass $m$ and mean square speed $\langle v^2 \rangle$ it gives $pV = \tfrac13 Nm\langle v^2 \rangle$. Comparison with $pV = nRT$ gives the average kinetic energy of a molecule $\tfrac12 m\langle v^2 \rangle = \tfrac32 k_BT$ (Boltzmann constant $k_B = R/N_A$, $N_A$ is the Avogadro constant) and the root-mean-square speed $v_\mathrm{rms} = \sqrt{3RT/M}$. Temperature is therefore a measure of the kinetic energy of the molecules. At high pressures and low temperatures (close to liquefaction) we use models of real gases, e.g. the van der Waals equation (see “More precisely”).
+**7. The limits of the ideal gas.** The model assumes that the molecules have no volume of their own and do not attract each other. It is good at low pressures and high temperatures. From the same assumptions the **kinetic theory** (derivation in Task 2) calculates the pressure from the collisions of the molecules with the wall. For $N$ molecules of mass $m$ and mean square speed $\langle v^2 \rangle$ it gives $pV = \tfrac13 Nm\langle v^2 \rangle$. Comparison with $pV = nRT$ gives the average kinetic energy of a molecule $\tfrac12 m\langle v^2 \rangle = \tfrac32 k_BT$ (Boltzmann constant $k_B = R/N_A$, $N_A$ is the Avogadro constant) and the root-mean-square speed $v_\mathrm{rms} = \sqrt{3RT/M}$. Temperature is therefore a measure of the kinetic energy of the molecules. At high pressures and low temperatures (close to liquefaction) we use models of real gases, e.g. the van der Waals equation (see “More precisely”).
 
 ## Rešeni primeri
 
@@ -203,7 +203,7 @@ You must be able to state:
 - the derivation of $M = \rho RT/p$;
 - the derivation of the kinetic theory results $pV = \tfrac13 Nm\langle v^2 \rangle$, $\tfrac12 m\langle v^2 \rangle = \tfrac32 k_BT$ and $v_\mathrm{rms} = \sqrt{3RT/M}$.
 
-### Problem 1
+### Task 1
 
 A steel vessel of volume $2.00\,\mathrm{L}$ at $25\,^\circ\mathrm{C}$ contains a mixture of $0.0500\,\mathrm{mol}$ of $\mathrm{H_2}$ and $0.0200\,\mathrm{mol}$ of $\mathrm{O_2}$. We ignite the mixture, water is formed, and we cool the vessel back to $25\,^\circ\mathrm{C}$. Calculate the pressure before the reaction, the composition of the gas phase after the reaction and the final pressure. The saturated vapour pressure of water at $25\,^\circ\mathrm{C}$ is $3.17\,\mathrm{kPa}$, $R = 8.314\,\mathrm{J/(mol\,K)}$; neglect the volume of the liquid water.
 
@@ -217,7 +217,7 @@ A steel vessel of volume $2.00\,\mathrm{L}$ at $25\,^\circ\mathrm{C}$ contains a
 6. By Dalton: $p = 12.4\,\mathrm{kPa} + 3.17\,\mathrm{kPa} \approx 15.6\,\mathrm{kPa}$.
 7. Answer: before the reaction the pressure is $86.8\,\mathrm{kPa}$; after the reaction the gas phase contains $0.0100\,\mathrm{mol}$ of $\mathrm{H_2}$ and saturated water vapour, and the final pressure is about $15.6\,\mathrm{kPa}$.
 
-### Problem 2
+### Task 2
 
 State the assumptions of the kinetic theory of an ideal gas and derive $pV = \tfrac13 Nm\langle v^2 \rangle$ from them. By comparison with the ideal gas equation derive the average kinetic energy of a molecule and $v_\mathrm{rms} = \sqrt{3RT/M}$. Justify whether the helium and oxygen molecules in Example 3 ($27\,^\circ\mathrm{C}$) have the same average kinetic energy and the same $v_\mathrm{rms}$; calculate both speeds ($M(\mathrm{He}) = 4.003\,\mathrm{g/mol}$, $M(\mathrm{O_2}) = 32.00\,\mathrm{g/mol}$).
 

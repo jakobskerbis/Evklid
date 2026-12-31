@@ -50,9 +50,9 @@ It will decrease. The sum of squares stays $10\,\mathrm{mm^2}$, but we divide by
 
 | $n$ | $s$ [mm] | factor $t$ (95 %) | half-width [mm] |
 |---|---|---|---|
-| 3 | 1,58 | 4,303 | 3,9 |
-| 5 | 1,58 | 2,776 | 2,0 |
-| 10 | 1,58 | 2,262 | 1,1 |
+| 3 | 1.58 | 4.303 | 3.9 |
+| 5 | 1.58 | 2.776 | 2.0 |
+| 10 | 1.58 | 2.262 | 1.1 |
 
 Notice two things. The standard deviation does not change with more measurements: it is a property of the method and the care taken, not of the number of measurements. The interval, on the other hand, narrows quickly. So Matic is wrong. The errors of individual measurements do not add up in the mean; they partly cancel out.
 

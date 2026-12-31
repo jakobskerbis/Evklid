@@ -43,9 +43,9 @@ We interpolate when the values are reliable: values from a standard, a tabulated
 
 | temperature (°C) | $k_y$ |
 |---|---|
-| 500 | 0,78 |
-| 600 | 0,47 |
-| 700 | 0,23 |
+| 500 | 0.78 |
+| 600 | 0.47 |
+| 700 | 0.23 |
 
 At $550\,^\circ\mathrm{C}$, exactly halfway between the first two nodes, the straight line gives $k_y = \frac{0.78 + 0.47}{2} = 0.625$. The same calculation can be read differently: each of the two values contributes with its own **weight**, here $\frac{1}{2}$ and $\frac{1}{2}$. The closer we are to a node, the greater its weight. The straight line through $(x_0, y_0)$ and $(x_1, y_1)$ is therefore
 
@@ -97,9 +97,9 @@ For a table twice as dense, this error bound is four times smaller.
 
 | $n$ | polynomial | piecewise linear |
 |---|---|---|
-| 4 | 0,44 | 0,18 |
-| 8 | 1,05 | 0,064 |
-| 16 | 14,4 | 0,054 |
+| 4 | 0.44 | 0.18 |
+| 8 | 1.05 | 0.064 |
+| 16 | 14.4 | 0.054 |
 
 Here a high-degree polynomial oscillates wildly near the edges, even though the data are completely exact. In practice, therefore, we prefer to divide the range into pieces and use a low-degree polynomial on each: a piecewise linear function or a spline (cubic polynomials joined smoothly).
 
@@ -227,10 +227,10 @@ A capacitor discharges through a resistor $R = 100\,\mathrm{k\Omega}$. The volta
 
 | $t$ (s) | $U$ (V) |
 |---|---|
-| 0 | 10,1 |
-| 2 | 6,4 |
-| 4 | 4,3 |
-| 6 | 2,8 |
+| 0 | 10.1 |
+| 2 | 6.4 |
+| 4 | 4.3 |
+| 6 | 2.8 |
 
 Use linearisation and the method of least squares to determine $U_0$, $\tau$ and the capacitance $C$. Then predict the voltage at $t = 3\,\mathrm{s}$.
 
@@ -342,11 +342,11 @@ A camera films a ball thrown vertically. Its height is read off in five frames $
 
 | $x$ | height $y$ (m) |
 |---|---|
-| $-2$ | 0,99 |
-| $-1$ | 1,15 |
-| $0$ | 1,20 |
-| $1$ | 1,16 |
-| $2$ | 1,02 |
+| $-2$ | 0.99 |
+| $-1$ | 1.15 |
+| $0$ | 1.20 |
+| $1$ | 1.16 |
+| $2$ | 1.02 |
 
 (a) For the model $y = c_0 + c_1 x + c_2 x^2$ write down the normal equations and solve them. (b) From $c_2$ determine the acceleration of free fall. (c) Determine the sum of squares of the residuals and justify why a straight line is not suitable for these data.
 

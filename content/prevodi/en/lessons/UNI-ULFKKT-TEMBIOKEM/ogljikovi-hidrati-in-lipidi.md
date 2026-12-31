@@ -65,7 +65,7 @@ Carbohydrates are a quick source of energy (glucose in glycolysis), a store (sta
 Lipids are defined not by a common building block but by their solubility: they are poorly soluble in water and readily soluble in non-polar solvents. They are not polymers.
 
 - **Fatty acids**: a long hydrocarbon chain (usually $12$–$20$ carbons, an even number) with a carboxyl group. The notation $m{:}k$ means $m$ carbons and $k$ double bonds. **Saturated** ones (e.g. palmitic, $16{:}0$) have no double bonds; their chains are straight and pack closely. **Unsaturated** ones (e.g. oleic, $18{:}1$) have *cis* double bonds, which bend the chain by about $30^\circ$.
-- **Triacylglycerols** (TAG; fats and oils): glycerol esterified with three fatty acids. They are completely non-polar and serve as an energy store in adipose tissue. The **saponification value** (US) is the mass of KOH in mg needed to saponify $1\,\text{g}$ of fat; each ester bond uses up one $\text{OH}^-$, so $\text{US} = 3 \cdot 1000\,M(\text{KOH})/M(\text{TAG})$. The **iodine value** is the mass of $\text{I}_2$ in g that adds to $100\,\text{g}$ of fat; each $\text{C=C}$ bond takes up one $\text{I}_2$. A larger saponification value means shorter chains, a larger iodine value a more unsaturated fat.
+- **Triacylglycerols** (TAG; fats and oils): glycerol esterified with three fatty acids. They are completely non-polar and serve as an energy store in adipose tissue. The **saponification value** (SV) is the mass of KOH in mg needed to saponify $1\,\text{g}$ of fat; each ester bond uses up one $\text{OH}^-$, so $\text{SV} = 3 \cdot 1000\,M(\text{KOH})/M(\text{TAG})$. The **iodine value** is the mass of $\text{I}_2$ in g that adds to $100\,\text{g}$ of fat; each $\text{C=C}$ bond takes up one $\text{I}_2$. A larger saponification value means shorter chains, a larger iodine value a more unsaturated fat.
 - **Phospholipids**: glycerol with two fatty acids and a phosphate group to which a polar group (e.g. choline) is attached. They are **amphipathic**: they have a polar “head” and two non-polar “tails”.
 - **Steroids**: four fused rings. Cholesterol regulates the fluidity of the membrane and is the starting material for steroid hormones and bile acids.
 
@@ -245,7 +245,7 @@ You must be able to state:
 - the structure of triacylglycerols, phospholipids and steroids, the saponification and iodine values, and the effect of *cis* bonds on the melting point;
 - why phospholipids form a bilayer and why fat stores more energy per gram than glycogen.
 
-### Problem 1
+### Task 1
 
 A triacylglycerol in an oil has one palmitic acid residue ($16{:}0$) and two oleic acid residues ($18{:}1$, $M = 282.46\,\text{g/mol}$) on glycerol. (a) Calculate its molar mass. (b) Calculate the saponification value ($M(\text{KOH}) = 56.11\,\text{g/mol}$). (c) Calculate the iodine value ($M(\text{I}_2) = 253.81\,\text{g/mol}$). (d) Compare these with the saponification and iodine values of tripalmitin and explain which fat is liquid at room temperature. Use the molar masses from Example 2.
 
@@ -260,7 +260,7 @@ A triacylglycerol in an oil has one palmitic acid residue ($16{:}0$) and two ole
 7. Tripalmitin has shorter chains (a larger saponification value) and no double bonds; its straight chains pack closely, so it is solid. The two *cis* double bonds in our oil bend the chains, so it is liquid.
 8. Answer: $M = 859.38\,\text{g/mol}$, saponification value $\approx 196\,\text{mg KOH/g}$, iodine value $\approx 59\,\text{g I}_2/100\,\text{g}$; the oil with oleic acid is liquid, tripalmitin is solid.
 
-### Problem 2
+### Task 2
 
 Give a precise definition of a reducing sugar. Explain, with justification, whether maltose, lactose, sucrose and trehalose (glucose $\alpha 1 \leftrightarrow \alpha 1$ glucose) are reducing. How many reducing ends does an amylose molecule have? Then prove how many stereoisomers aldopentoses and 2-ketohexoses have, and how many of them are D.
 
@@ -348,5 +348,5 @@ K | equilibrium constant of the conversion α → β | K = \frac{x_\beta}{x_\alp
 \Delta G | standard Gibbs energy of the conversion | \Delta G^\circ = -RT \ln K | J/mol | negative: β is more stable
 R | molar gas constant | | J/(mol K) | 8.314 J/(mol K)
 T | thermodynamic temperature | | K
-\text{US} | saponification value | \text{US} = \frac{3 \cdot 1000\,M(\text{KOH})}{M(\text{TAG})} | mg/g | mg of KOH per g of fat; iodine value: g of I₂ per 100 g of fat
+\text{SV} | saponification value | \text{SV} = \frac{3 \cdot 1000\,M(\text{KOH})}{M(\text{TAG})} | mg/g | mg of KOH per g of fat; iodine value: g of I₂ per 100 g of fat
 :::

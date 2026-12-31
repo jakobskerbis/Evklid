@@ -28,7 +28,7 @@ A pyramid is a geometric solid with one **base** (a polygon) and **lateral faces
 | lateral faces | rectangles | triangles |
 | heights | $v$ | $v$ and $v_s$ |
 | lateral surface area | $o \cdot v$ | $n \cdot \dfrac{a \cdot v_s}{2}$ |
-| surface area | $2O + \mathrm{pl}$ | $O + \mathrm{pl}$ |
+| surface area | $2O + \mathrm{LSA}$ | $O + \mathrm{LSA}$ |
 | volume | $O \cdot v$ | $\dfrac{O \cdot v}{3}$ |
 
 Here $n$ is the number of lateral faces, and $v_s$ is the second height of the pyramid, which you will meet in point 4. We explain each row below.
@@ -65,18 +65,18 @@ The **lateral edge** $s$ is a hypotenuse too. In a lateral face, the slant heigh
 
 **5. Lateral surface and surface area.** In a prism the lateral faces are rectangles with height $v$. In a regular pyramid the lateral surface is made up of $n$ congruent triangles with base $a$ and height $v_s$:
 
-$$\mathrm{pl} = n \cdot \frac{a \cdot v_s}{2}$$
+$$\mathrm{LSA} = n \cdot \frac{a \cdot v_s}{2}$$
 
-For a square pyramid $n = 4$, so $\mathrm{pl} = 2 a v_s$. Because $n \cdot a$ is the perimeter of the base $o$, the lateral surface area is also $\dfrac{o \cdot v_s}{2}$: a triangle is half of a rectangle with the same base and height.
+For a square pyramid $n = 4$, so $\mathrm{LSA} = 2 a v_s$. Because $n \cdot a$ is the perimeter of the base $o$, the lateral surface area is also $\dfrac{o \cdot v_s}{2}$: a triangle is half of a rectangle with the same base and height.
 
 The second difference: there is only one base, so
 
-$$P = O + \mathrm{pl}$$
+$$P = O + \mathrm{LSA}$$
 
 :::premisli
 Go back to the shed from the introduction ($a = 4\,\text{m}$, $v = 1.5\,\text{m}$, roofing $15\,\text{€}$ per $\text{m}^2$). First predict: will the roof be larger or smaller than the $16\,\text{m}^2$ of floor? Then calculate the price of the roofing.
 ---
-Larger. We can divide the floor into four triangles with a vertex at the centre of the square and height $\dfrac{a}{2} = 2\,\text{m}$. The triangles of the roof have the same bases but height $v_s$, which as a hypotenuse is longer than $2\,\text{m}$. Calculation: $v_s = \sqrt{1.5^2 + 2^2} = \sqrt{6.25} = 2.5\,\text{m}$, $\mathrm{pl} = 4 \cdot \dfrac{4 \cdot 2.5}{2} = 20\,\text{m}^2$. The roofing costs $20 \cdot 15 = 300\,\text{€}$, not $240\,\text{€}$.
+Larger. We can divide the floor into four triangles with a vertex at the centre of the square and height $\dfrac{a}{2} = 2\,\text{m}$. The triangles of the roof have the same bases but height $v_s$, which as a hypotenuse is longer than $2\,\text{m}$. Calculation: $v_s = \sqrt{1.5^2 + 2^2} = \sqrt{6.25} = 2.5\,\text{m}$, $\mathrm{LSA} = 4 \cdot \dfrac{4 \cdot 2.5}{2} = 20\,\text{m}^2$. The roofing costs $20 \cdot 15 = 300\,\text{€}$, not $240\,\text{€}$.
 :::
 
 **6. Volume.** For a prism $V = O \cdot v$. A pyramid with the same base and height narrows towards the apex, so there is less space in it. How much less?
@@ -103,7 +103,7 @@ In a craft club you are casting candles in the shape of a regular square pyramid
 **Iščemo:** the volume $V$ and the surface area $P$
 
 :::formula
-$O = a^2$, $V = \dfrac{O \cdot v}{3}$, $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^2$, $\mathrm{pl} = 4 \cdot \dfrac{a \cdot v_s}{2}$, $P = O + \mathrm{pl}$
+$O = a^2$, $V = \dfrac{O \cdot v}{3}$, $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^2$, $\mathrm{LSA} = 4 \cdot \dfrac{a \cdot v_s}{2}$, $P = O + \mathrm{LSA}$
 :::
 
 **Rešitev:**
@@ -111,8 +111,8 @@ $O = a^2$, $V = \dfrac{O \cdot v}{3}$, $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^
 1. **Base:** $O = a^2 = 6^2 = 36\,\text{cm}^2$.
 2. **Volume:** $V = \dfrac{O \cdot v}{3} = \dfrac{36 \cdot 4}{3} = 48\,\text{cm}^3$.
 3. **For the lateral surface we need $v_s$**, which is not given. Pythagoras' theorem in the triangle with shorter sides $v = 4\,\text{cm}$ and $\dfrac{a}{2} = 3\,\text{cm}$: $v_s^2 = 16 + 9 = 25$, so $v_s = 5\,\text{cm}$.
-4. **Lateral surface:** $\mathrm{pl} = 4 \cdot \dfrac{6 \cdot 5}{2} = 60\,\text{cm}^2$.
-5. **Surface area:** $P = O + \mathrm{pl} = 36 + 60 = 96\,\text{cm}^2$.
+4. **Lateral surface:** $\mathrm{LSA} = 4 \cdot \dfrac{6 \cdot 5}{2} = 60\,\text{cm}^2$.
+5. **Surface area:** $P = O + \mathrm{LSA} = 36 + 60 = 96\,\text{cm}^2$.
 6. **Does it make sense:** $v_s = 5\,\text{cm} > v = 4\,\text{cm}$, as it must be.
 7. Answer: for the candle you need $48\,\text{cm}^3$ of wax, for the wrapping $96\,\text{cm}^2$ of paper.
 
@@ -156,7 +156,7 @@ $v = \dfrac{3V}{O}$, $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^2$, $P = O + 4 \cd
 :::premisli
 What are the lateral surface area and the surface area of the pyramid?
 ---
-$\mathrm{pl} = 4 \cdot \dfrac{8 \cdot 5}{2} = 80\,\text{cm}^2$, $P = 64 + 80 = 144\,\text{cm}^2$. The carpenter will varnish $144\,\text{cm}^2$.
+$\mathrm{LSA} = 4 \cdot \dfrac{8 \cdot 5}{2} = 80\,\text{cm}^2$, $P = 64 + 80 = 144\,\text{cm}^2$. The carpenter will varnish $144\,\text{cm}^2$.
 :::
 
 ## Pogoste napake
@@ -165,7 +165,7 @@ $\mathrm{pl} = 4 \cdot \dfrac{8 \cdot 5}{2} = 80\,\text{cm}^2$, $P = 64 + 80 = 1
 - **Half instead of a third.** “A triangle is half of a rectangle, so a pyramid is half of a prism.” A triangle narrows in one direction, a pyramid in two. Divide by $3$, not by $2$.
 - **Mixing up the heights.** If you use $v$ for the lateral surface, you get a lateral surface that is too small; if you use $v_s$ for the volume, you get a volume that is too large. The lateral triangles have height $v_s$, but the volume needs the height of the pyramid $v$.
 - **The whole edge, or adding, in Pythagoras' theorem.** The triangle $v$, $\dfrac{a}{2}$, $v_s$ contains **half** of the base edge, not the whole edge $a$. You do not add the sides either: $v_s \ne v + \dfrac{a}{2}$ (wrong), but $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^2$.
-- **Lateral surface as for a prism.** A lateral face is a triangle, so its area is $\dfrac{a \cdot v_s}{2}$, not $a \cdot v_s$. Also watch what the problem asks for: a roof or an open lantern is only the lateral surface, a wrapping for all the faces is the surface area $P = O + \mathrm{pl}$.
+- **Lateral surface as for a prism.** A lateral face is a triangle, so its area is $\dfrac{a \cdot v_s}{2}$, not $a \cdot v_s$. Also watch what the problem asks for: a roof or an open lantern is only the lateral surface, a wrapping for all the faces is the surface area $P = O + \mathrm{LSA}$.
 
 ## Povzetek
 
@@ -173,7 +173,7 @@ $\mathrm{pl} = 4 \cdot \dfrac{8 \cdot 5}{2} = 80\,\text{cm}^2$, $P = 64 + 80 = 1
 - In a regular pyramid the base is a regular polygon and the apex is above its centre; the lateral faces are congruent isosceles triangles.
 - The height of the pyramid $v$ is perpendicular to the base, and the slant height $v_s$ is the height of a lateral triangle.
 - For a regular square pyramid: $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^2$ and $s^2 = v_s^2 + \left(\dfrac{a}{2}\right)^2$.
-- Lateral surface area of a regular pyramid $\mathrm{pl} = n \cdot \dfrac{a \cdot v_s}{2}$, surface area $P = O + \mathrm{pl}$.
+- Lateral surface area of a regular pyramid $\mathrm{LSA} = n \cdot \dfrac{a \cdot v_s}{2}$, surface area $P = O + \mathrm{LSA}$.
 - Volume $V = \dfrac{O \cdot v}{3}$: a third of the prism with the same base and height.
 
 ## Drugače: Na sliki
@@ -275,12 +275,12 @@ It matches. This is a check for a special case. In general, the volume of every 
 + $260\,\text{cm}^2$
 - $520\,\text{cm}^2$
 ~ You forgot to divide by $2$: a lateral face is a triangle, not a rectangle.
-> $v_s = \sqrt{12^2 + 5^2} = 13\,\text{cm}$, $\mathrm{pl} = 4 \cdot \dfrac{10 \cdot 13}{2} = 260\,\text{cm}^2$.
+> $v_s = \sqrt{12^2 + 5^2} = 13\,\text{cm}$, $\mathrm{LSA} = 4 \cdot \dfrac{10 \cdot 13}{2} = 260\,\text{cm}^2$.
 
 :::simboli
-P | surface area of the pyramid | P = O + \mathrm{pl} | |
+P | surface area of the pyramid | P = O + \mathrm{LSA} | |
 O | area of the base | | | for a square pyramid $O = a^2$
-\mathrm{pl} | lateral surface area | \mathrm{pl} = n \cdot \frac{a \cdot v_s}{2} | | holds for a regular pyramid
+\mathrm{LSA} | lateral surface area | \mathrm{LSA} = n \cdot \frac{a \cdot v_s}{2} | | holds for a regular pyramid
 n | number of lateral faces | | | for a square pyramid $n = 4$
 a | base edge | | |
 v_s | slant height | v_s^2 = v^2 + \left(\frac{a}{2}\right)^2 | | always greater than the height of the pyramid

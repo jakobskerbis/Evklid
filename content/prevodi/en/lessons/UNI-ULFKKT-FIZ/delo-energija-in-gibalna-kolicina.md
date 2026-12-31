@@ -68,7 +68,7 @@ The integral on the right is the **impulse**. We can achieve the same impulse wi
 
 $$\sum_i m_i\vec{v}_i = \sum_i m_i\vec{v}_i\,'.$$
 
-*Proof.* $\dfrac{\mathrm{d}}{\mathrm{d}t}\sum_i\vec{G}_i = \sum_i\vec{F}_i^{\text{zun}} + \sum_i\sum_{j\neq i}\vec{F}_{ij}$. By Newton's third law $\vec{F}_{ij} = -\vec{F}_{ji}$, so the terms in the double sum cancel in pairs and we are left with $\mathrm{d}\vec{G}/\mathrm{d}t = \sum\vec{F}^{\text{zun}} = 0$. The equation is a vector equation: if only one component of the external forces is zero (for example the horizontal one), only that component of $\vec{G}$ is conserved.
+*Proof.* $\dfrac{\mathrm{d}}{\mathrm{d}t}\sum_i\vec{G}_i = \sum_i\vec{F}_i^{\text{ext}} + \sum_i\sum_{j\neq i}\vec{F}_{ij}$. By Newton's third law $\vec{F}_{ij} = -\vec{F}_{ji}$, so the terms in the double sum cancel in pairs and we are left with $\mathrm{d}\vec{G}/\mathrm{d}t = \sum\vec{F}^{\text{ext}} = 0$. The equation is a vector equation: if only one component of the external forces is zero (for example the horizontal one), only that component of $\vec{G}$ is conserved.
 
 **8. Collisions.** In every collision (when external forces are negligible) momentum is conserved. The kinds of collision differ in what happens to the kinetic energy:
 
@@ -94,7 +94,7 @@ Can **all** the kinetic energy be converted to internal energy in a collision of
 Only if the total momentum before the collision is zero, for example when two identical bodies with equal and opposite velocities crash into each other and stick together. Since momentum is conserved, the bodies must move after the collision if the momentum was different from zero before it, and some of the kinetic energy remains.
 :::
 
-**9. Centre of mass.** For a system of bodies we define the centre of mass $\vec{r}_{ms} = \sum m_i\vec{r}_i / \sum m_i$. By differentiating we get $\vec{G} = m_{\text{tot}}\vec{v}_{ms}$, and from the proof in point 7 $m_{\text{tot}}\vec{a}_{ms} = \sum\vec{F}^{\text{zun}}$. The centre of mass of a system without external forces therefore moves uniformly in a straight line, whatever goes on between the bodies.
+**9. Centre of mass.** For a system of bodies we define the centre of mass $\vec{r}_{cm} = \sum m_i\vec{r}_i / \sum m_i$. By differentiating we get $\vec{G} = m_{\text{tot}}\vec{v}_{cm}$, and from the proof in point 7 $m_{\text{tot}}\vec{a}_{cm} = \sum\vec{F}^{\text{ext}}$. The centre of mass of a system without external forces therefore moves uniformly in a straight line, whatever goes on between the bodies.
 
 ## Rešeni primeri
 
@@ -206,7 +206,7 @@ You must be able to state:
 - the impulse–momentum theorem and the theorem of conservation of momentum of a system (condition: the sum of the external forces is zero) with the proof from Newton's third law;
 - the derivation of the velocities after a head-on elastic collision and of the fraction of kinetic energy lost in a perfectly inelastic collision.
 
-### Problem 1
+### Task 1
 
 Block A of mass $0.40\,\mathrm{kg}$ slides from rest down a smooth curved ramp from a height of $0.80\,\mathrm{m}$ onto a horizontal surface. The first part of the surface is $1.0\,\mathrm{m}$ long and rough (coefficient of friction $0.20$), followed by a smooth part. At the beginning of the smooth part block B of mass $1.20\,\mathrm{kg}$ is at rest, and behind it is a horizontal spring with a spring constant of $480\,\mathrm{N/m}$. Block A collides with B head-on and elastically. Calculate the speed of A just before the collision, the velocities of both blocks after the collision, the maximum compression of the spring and where A stops. Take $g = 9.81\,\mathrm{m/s^2}$.
 
@@ -219,14 +219,14 @@ Block A of mass $0.40\,\mathrm{kg}$ slides from rest down a smooth curved ramp f
 5. Block A returns to the rough part and is stopped by friction: $\tfrac{1}{2}m_Av_A'^2 = \mu m_Agd$, so $d = \dfrac{v_A'^2}{2\mu g} = \dfrac{1.716^2}{2 \cdot 0.20 \cdot 9.81}\,\mathrm{m} \approx 0.75\,\mathrm{m}$. This is less than $1.0\,\mathrm{m}$, so A does not reach the ramp again.
 6. Answer: just before the collision A has a speed of $3.43\,\mathrm{m/s}$; after the collision A moves back at $1.72\,\mathrm{m/s}$ and B forwards at $1.72\,\mathrm{m/s}$; the spring is compressed by at most $8.6\,\mathrm{cm}$, and A stops $0.75\,\mathrm{m}$ before the place of the collision (that is, $0.25\,\mathrm{m}$ from the bottom of the ramp).
 
-### Problem 2
+### Task 2
 
 State precisely the theorem of conservation of momentum for a system of bodies and prove it. A body of mass $m_1$ and velocity $v_1$ collides head-on with a body of mass $m_2$ at rest. Derive the velocities after an elastic collision and the fraction of kinetic energy that is converted to internal energy in a perfectly inelastic collision. Justify whether all the kinetic energy can be converted to internal energy in this collision.
 
 **Rešitev:**
 
 1. Theorem: if the sum of the external forces on a system of bodies is zero, the total momentum $\vec{G} = \sum_i m_i\vec{v}_i$ is constant.
-2. Proof: $\dfrac{\mathrm{d}\vec{G}}{\mathrm{d}t} = \sum_i\vec{F}_i^{\text{zun}} + \sum_i\sum_{j\neq i}\vec{F}_{ij}$. By Newton's third law $\vec{F}_{ij} = -\vec{F}_{ji}$, so the double sum is zero, and when $\sum\vec{F}^{\text{zun}} = 0$ we have $\mathrm{d}\vec{G}/\mathrm{d}t = 0$.
+2. Proof: $\dfrac{\mathrm{d}\vec{G}}{\mathrm{d}t} = \sum_i\vec{F}_i^{\text{ext}} + \sum_i\sum_{j\neq i}\vec{F}_{ij}$. By Newton's third law $\vec{F}_{ij} = -\vec{F}_{ji}$, so the double sum is zero, and when $\sum\vec{F}^{\text{ext}} = 0$ we have $\mathrm{d}\vec{G}/\mathrm{d}t = 0$.
 3. Elastic collision: $m_1(v_1 - v_1') = m_2v_2'$ and $m_1(v_1^2 - v_1'^2) = m_2v_2'^2$. Dividing the second equation by the first gives $v_2' = v_1 + v_1'$.
 4. We substitute into the first: $m_1(v_1 - v_1') = m_2(v_1 + v_1')$, so $v_1' = \dfrac{m_1 - m_2}{m_1 + m_2}\,v_1$ and $v_2' = v_1 + v_1' = \dfrac{2m_1}{m_1 + m_2}\,v_1$.
 5. Perfectly inelastic collision: $v' = \dfrac{m_1v_1}{m_1 + m_2}$, $W_k' = \tfrac{1}{2}(m_1 + m_2)v'^2 = \dfrac{m_1}{m_1 + m_2} \cdot \tfrac{1}{2}m_1v_1^2$. The fraction converted to internal energy is $1 - \dfrac{m_1}{m_1 + m_2} = \dfrac{m_2}{m_1 + m_2}$.
@@ -265,7 +265,7 @@ A small ball of mass $1.0\,\mathrm{kg}$ and velocity $6.0\,\mathrm{m/s}$ collide
 
 **Conservative force and gradient.** If $\oint\vec{F}\cdot\mathrm{d}\vec{r} = 0$ around every closed path, there exists $W_p(\vec{r})$ such that $\vec{F} = -\nabla W_p$; in one dimension $F = -\mathrm{d}W_p/\mathrm{d}x$. Equilibrium positions are at the points where $\mathrm{d}W_p/\mathrm{d}x = 0$; a minimum is a stable equilibrium.
 
-**The centre-of-mass frame.** We have $W_k = \tfrac{1}{2}m_{\text{tot}}v_{ms}^2 + W_k'$, where $W_k'$ is the kinetic energy relative to the centre of mass. The first term is conserved in a collision (because $\vec{G}$ is conserved), so at most $W_k'$ is converted to internal energy, and all of it in a perfectly inelastic collision.
+**The centre-of-mass frame.** We have $W_k = \tfrac{1}{2}m_{\text{tot}}v_{cm}^2 + W_k'$, where $W_k'$ is the kinetic energy relative to the centre of mass. The first term is conserved in a collision (because $\vec{G}$ is conserved), so at most $W_k'$ is converted to internal energy, and all of it in a perfectly inelastic collision.
 
 ## Preveri se
 

@@ -243,7 +243,7 @@ State precisely what a catalyst changes and what it does not, and prove that it 
 1. A catalyst offers a path with a lower activation energy and is regenerated at the end. It does not change $\Delta H^\circ$, $\Delta G^\circ$ or $K$, but it increases the rate of both directions.
 2. Thermodynamic proof: $\Delta G^\circ$ is a state function, dependent only on the initial and final states, so $K = e^{-\Delta G^\circ/RT}$ is the same along every path.
 3. Kinetic proof: $K = k_+/k_-$. Both directions pass through the same transition state, so $E_{\mathrm{a},+} - E_{\mathrm{a},-} = \Delta H$ is the same for both paths, and both activation energies are lowered by the same $\delta$.
-4. $\dfrac{k_+^\text{kat}}{k_-^\text{kat}} = \dfrac{A_+ e^{-(E_{\mathrm{a},+} - \delta)/RT}}{A_- e^{-(E_{\mathrm{a},-} - \delta)/RT}} = \dfrac{k_+}{k_-} = K$.
+4. $\dfrac{k_+^\text{cat}}{k_-^\text{cat}} = \dfrac{A_+ e^{-(E_{\mathrm{a},+} - \delta)/RT}}{A_- e^{-(E_{\mathrm{a},-} - \delta)/RT}} = \dfrac{k_+}{k_-} = K$.
 5. Acceleration factor: $\dfrac{\delta}{RT} = \dfrac{50\,000\,\mathrm{J/mol}}{8.314\,\mathrm{J/(mol\,K)} \cdot 700\,\mathrm{K}} \approx 8.59$, $e^{8.59} \approx 5.4 \cdot 10^{3}$.
 6. Answer: both rate constants increase by a factor of approximately $5400$, while $K$ stays the same. A better catalyst does not increase the equilibrium fraction of ammonia; it only makes it possible to reach equilibrium faster or at a lower temperature, where $K$ is larger.
 

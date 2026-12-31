@@ -20,9 +20,9 @@ stanje: osnutek
   - $\operatorname{div}\vec u$ is the relative change in volume
 - Curl
   - $(R_y - Q_z,\; P_z - R_x,\; Q_x - P_y)$
-  - rigid rotation: $\operatorname{rot}\vec v = 2\vec\omega$
+  - rigid rotation: $\operatorname{curl}\vec v = 2\vec\omega$
 - Identities
-  - $\operatorname{rot}\nabla f = \vec 0$, $\operatorname{div}\operatorname{rot}\vec F = 0$
+  - $\operatorname{curl}\nabla f = \vec 0$, $\operatorname{div}\operatorname{curl}\vec F = 0$
   - condition $C^2$, Schwarz's theorem
 - Potential
   - $\vec F = \nabla\varphi$, on $\mathbb R^3$ exactly when the curl is zero

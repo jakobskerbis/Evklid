@@ -18,9 +18,9 @@ At first sight these are two different things. But they hide the same idea: **we
 
 | $e$ [nAs] | $F$ [mN] | $F/e$ [N/As] |
 |---|---|---|
-| 2 | 0,1 | $5 \cdot 10^4$ |
-| 4 | 0,2 | $5 \cdot 10^4$ |
-| 8 | 0,4 | $5 \cdot 10^4$ |
+| 2 | 0.1 | $5 \cdot 10^4$ |
+| 4 | 0.2 | $5 \cdot 10^4$ |
+| 8 | 0.4 | $5 \cdot 10^4$ |
 
 The force does increase. But the quotient $F/e$ stays the same. This quotient is a property of the **point**, not of the test charge. A slope is no steeper either if a heavier hiker walks on it.
 

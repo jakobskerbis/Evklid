@@ -50,9 +50,9 @@ The unit is $\mathrm{kg\,m^2}$. The moment of inertia depends not only on the ma
 
 An example of the calculation: for a thin rod of linear density $\lambda = m/l$ and an axis through its end, $J = \int_0^l x^2\lambda\,\mathrm{d}x = \lambda l^3/3 = \tfrac13 ml^2$.
 
-**Parallel axis theorem (Steiner's theorem).** Let a body of mass $m$ have moment of inertia $J_{ms}$ about an axis through its centre of mass, and let another axis be parallel to it at a distance $d$. Then the moment of inertia about the other axis is
+**Parallel axis theorem (Steiner's theorem).** Let a body of mass $m$ have moment of inertia $J_{cm}$ about an axis through its centre of mass, and let another axis be parallel to it at a distance $d$. Then the moment of inertia about the other axis is
 
-$$J = J_{ms} + md^2.$$
+$$J = J_{cm} + md^2.$$
 
 *Proof:* we measure distances in a plane perpendicular to the axes. Let $\vec{r}_i = \vec{d} + \vec{r}_i\,'$, where $\vec{r}_i\,'$ is measured from the axis through the centre of mass. Then $\sum m_ir_i^2 = md^2 + 2\vec{d}\cdot\sum m_i\vec{r}_i\,' + \sum m_ir_i'^2$; the middle term is zero, because by the definition of the centre of mass $\sum m_i\vec{r}_i\,' = 0$. Consequence: of all parallel axes, a body has the smallest $J$ about the axis through its centre of mass.
 
@@ -74,9 +74,9 @@ The disc. The ring has $J = mR^2$ and the disc only $\tfrac{1}{2}mR^2$, because 
 
 **5. Energy and work in rotation.** The kinetic energy of rotation is $W_k = \tfrac{1}{2}J\omega^2$. When a body turns through $\mathrm{d}\varphi$, the point of application of the force moves by $r\,\mathrm{d}\varphi$ and the force does work $F_tr\,\mathrm{d}\varphi = M\,\mathrm{d}\varphi$. So the work of a torque is $A = \int M\,\mathrm{d}\varphi$ (for constant torque $A = M\varphi$) and the power is $P = M\omega$; from $M = J\,\mathrm{d}\omega/\mathrm{d}t$ it follows that $M\,\mathrm{d}\varphi = J\omega\,\mathrm{d}\omega$ (because $\mathrm{d}\varphi/\mathrm{d}t = \omega$) and, after integration, $A = \Delta\left(\tfrac12 J\omega^2\right)$. A body that **rolls** without slipping (the point of contact is at rest) has both kinds of kinetic energy:
 
-$$W_k = \tfrac{1}{2}mv_{ms}^2 + \tfrac{1}{2}J_{ms}\omega^2, \qquad v_{ms} = \omega R.$$
+$$W_k = \tfrac{1}{2}mv_{cm}^2 + \tfrac{1}{2}J_{cm}\omega^2, \qquad v_{cm} = \omega R.$$
 
-Derivation: at a given instant the body rotates about the point of contact, for which by the parallel axis theorem $J = J_{ms} + mR^2$; so $W_k = \tfrac12(J_{ms} + mR^2)\omega^2$, and with $\omega R = v_{ms}$ we obtain the expression above.
+Derivation: at a given instant the body rotates about the point of contact, for which by the parallel axis theorem $J = J_{cm} + mR^2$; so $W_k = \tfrac12(J_{cm} + mR^2)\omega^2$, and with $\omega R = v_{cm}$ we obtain the expression above.
 
 **6. Angular momentum.** For a point particle the angular momentum is $\vec{\Gamma} = \vec{r} \times m\vec{v}$, and for a rigid body rotating about an axis of symmetry $\vec{\Gamma} = J\vec{\omega}$. The unit is $\mathrm{kg\,m^2/s}$. The general law of rotation is
 
@@ -201,7 +201,7 @@ $\alpha = \omega/t = 1.57\,\mathrm{s^{-1}}/2.0\,\mathrm{s} \approx 0.785\,\mathr
 ## Povzetek
 
 - Torque $\vec{M} = \vec{r}\times\vec{F}$, $M = r_\perp F$; unit $\mathrm{N\,m}$.
-- Moment of inertia $J = \sum m_ir_i^2 = \int r^2\,\mathrm{d}m$; ring $mR^2$, cylinder $\tfrac{1}{2}mR^2$, sphere $\tfrac{2}{5}mR^2$, rod $\tfrac{1}{12}ml^2$; parallel axis theorem $J = J_{ms} + md^2$.
+- Moment of inertia $J = \sum m_ir_i^2 = \int r^2\,\mathrm{d}m$; ring $mR^2$, cylinder $\tfrac{1}{2}mR^2$, sphere $\tfrac{2}{5}mR^2$, rod $\tfrac{1}{12}ml^2$; parallel axis theorem $J = J_{cm} + md^2$.
 - Law of rotation: $\sum M = J\alpha$, in general $\sum\vec{M} = \mathrm{d}\vec{\Gamma}/\mathrm{d}t$.
 - Rotational energy $\tfrac{1}{2}J\omega^2$, work $M\varphi$, power $M\omega$; rolling: $\tfrac{1}{2}mv^2 + \tfrac{1}{2}J\omega^2$.
 - Angular momentum $\Gamma = J\omega$ is conserved when there are no external torques: $J_1\omega_1 = J_2\omega_2$.
@@ -217,7 +217,7 @@ You must be able to state:
 - the law $\sum\vec{M} = \mathrm{d}\vec{\Gamma}/\mathrm{d}t$ with its proof, and the law of conservation of angular momentum with its condition;
 - the derivation of $A = \int M\,\mathrm{d}\varphi$, $P = M\omega$ and the kinetic energy of rolling.
 
-### Problem 1
+### Task 1
 
 A block of mass $m_1 = 2.0\,\mathrm{kg}$ lies on a horizontal table (coefficient of friction $k_\mathrm{fr} = 0.20$). A light string running over a pulley at the edge of the table connects it to a weight $m_2 = 1.5\,\mathrm{kg}$ that hangs vertically. The pulley is a solid homogeneous cylinder of mass $1.0\,\mathrm{kg}$ and radius $0.10\,\mathrm{m}$, the bearing is frictionless and the string does not slip on the pulley. We release the system from rest. Calculate the acceleration, the tensions in both parts of the string and the speed of the weight after it has descended $0.80\,\mathrm{m}$; check the result using energy. $g = 9.81\,\mathrm{m/s^2}$.
 
@@ -232,28 +232,28 @@ A block of mass $m_1 = 2.0\,\mathrm{kg}$ lies on a horizontal table (coefficient
 7. Energy: $m_2gh - k_\mathrm{fr}m_1gh = 10.791 \cdot 0.80\,\mathrm{J} \approx 8.63\,\mathrm{J}$ and $\tfrac12(m_1 + m_2 + J/R^2)v^2 = \tfrac12 \cdot 4.0 \cdot 4.316\,\mathrm{J} \approx 8.63\,\mathrm{J}$. ✓
 8. Answer: $a \approx 2.70\,\mathrm{m/s^2}$, the tension in the vertical part of the string is $10.7\,\mathrm{N}$ and in the horizontal part $9.32\,\mathrm{N}$, and the speed of the weight after $0.80\,\mathrm{m}$ is $2.08\,\mathrm{m/s}$.
 
-### Problem 2
+### Task 2
 
 State the parallel axis theorem precisely and prove it. Using an integral, calculate the moment of inertia of a thin rod about an axis through its centre perpendicular to the rod, and, using the parallel axis theorem, also about an axis through its end. Justify whether the rod has a smaller moment of inertia about any parallel axis than about the axis through its centre.
 
 **Rešitev:**
 
-1. Theorem: let a body of mass $m$ have moment of inertia $J_{ms}$ about an axis through its centre of mass; for a parallel axis at a distance $d$, $J = J_{ms} + md^2$.
+1. Theorem: let a body of mass $m$ have moment of inertia $J_{cm}$ about an axis through its centre of mass; for a parallel axis at a distance $d$, $J = J_{cm} + md^2$.
 2. Proof: in a plane perpendicular to the axes $\vec{r}_i = \vec{d} + \vec{r}_i\,'$, so $r_i^2 = d^2 + 2\vec{d}\cdot\vec{r}_i\,' + r_i'^2$.
-3. We multiply by $m_i$ and add: $J = md^2 + 2\vec{d}\cdot\sum m_i\vec{r}_i\,' + J_{ms}$; the middle term is zero, because the centre of mass is the origin for $\vec{r}_i\,'$.
-4. Rod about its centre: $J_{ms} = \int_{-l/2}^{l/2} x^2\frac{m}{l}\,\mathrm{d}x = \frac{m}{l}\cdot\frac{2}{3}\left(\frac{l}{2}\right)^3 = \tfrac{1}{12}ml^2$.
+3. We multiply by $m_i$ and add: $J = md^2 + 2\vec{d}\cdot\sum m_i\vec{r}_i\,' + J_{cm}$; the middle term is zero, because the centre of mass is the origin for $\vec{r}_i\,'$.
+4. Rod about its centre: $J_{cm} = \int_{-l/2}^{l/2} x^2\frac{m}{l}\,\mathrm{d}x = \frac{m}{l}\cdot\frac{2}{3}\left(\frac{l}{2}\right)^3 = \tfrac{1}{12}ml^2$.
 5. About its end: $d = l/2$, $J = \tfrac{1}{12}ml^2 + \tfrac14 ml^2 = \tfrac13 ml^2$.
-6. Since $md^2 \geq 0$ and it equals zero only for $d = 0$, $J_{ms}$ is the smallest among all parallel axes; there is no smaller one.
+6. Since $md^2 \geq 0$ and it equals zero only for $d = 0$, $J_{cm}$ is the smallest among all parallel axes; there is no smaller one.
 
-### Problem 3
+### Task 3
 
-Derive the speed that a body of mass $m$, radius $R$ and moment of inertia $J_{ms}$ has at the bottom of a slope of height $h$ if it rolls down from rest without slipping. Justify whether the order of arrival of a solid sphere, a solid cylinder and a ring depends on their mass and radius, and calculate the speeds for $h = 0.50\,\mathrm{m}$.
+Derive the speed that a body of mass $m$, radius $R$ and moment of inertia $J_{cm}$ has at the bottom of a slope of height $h$ if it rolls down from rest without slipping. Justify whether the order of arrival of a solid sphere, a solid cylinder and a ring depends on their mass and radius, and calculate the speeds for $h = 0.50\,\mathrm{m}$.
 
 **Rešitev:**
 
-1. In rolling without slipping the point of contact is at rest, so static friction does no work and mechanical energy is conserved: $mgh = \tfrac12 mv^2 + \tfrac12 J_{ms}\omega^2$.
-2. With $\omega = v/R$: $mgh = \tfrac12 mv^2\left(1 + \dfrac{J_{ms}}{mR^2}\right)$, so $v = \sqrt{\dfrac{2gh}{1 + J_{ms}/(mR^2)}}$.
-3. The ratio $J_{ms}/(mR^2)$ depends only on the shape: sphere $2/5$, cylinder $1/2$, ring $1$. Mass and radius cancel, so the order does not depend on them.
+1. In rolling without slipping the point of contact is at rest, so static friction does no work and mechanical energy is conserved: $mgh = \tfrac12 mv^2 + \tfrac12 J_{cm}\omega^2$.
+2. With $\omega = v/R$: $mgh = \tfrac12 mv^2\left(1 + \dfrac{J_{cm}}{mR^2}\right)$, so $v = \sqrt{\dfrac{2gh}{1 + J_{cm}/(mR^2)}}$.
+3. The ratio $J_{cm}/(mR^2)$ depends only on the shape: sphere $2/5$, cylinder $1/2$, ring $1$. Mass and radius cancel, so the order does not depend on them.
 4. For $h = 0.50\,\mathrm{m}$ ($2gh = 9.81\,\mathrm{m^2/s^2}$): sphere $v = \sqrt{9.81/1.4}\,\mathrm{m/s} \approx 2.65\,\mathrm{m/s}$, cylinder $\sqrt{9.81/1.5}\,\mathrm{m/s} \approx 2.56\,\mathrm{m/s}$, ring $\sqrt{9.81/2}\,\mathrm{m/s} \approx 2.21\,\mathrm{m/s}$.
 5. Answer: the sphere is the fastest, then the cylinder, then the ring, regardless of mass and radius.
 
@@ -293,9 +293,9 @@ Table of analogies: $x \leftrightarrow \varphi$, $v \leftrightarrow \omega$, $a 
 
 What is the moment of inertia of a rod of mass $1.2\,\mathrm{kg}$ and length $1.0\,\mathrm{m}$ about an axis through its end?
 
-1. **About the centre:** $J_{ms} = \tfrac{1}{12}ml^2 = \tfrac{1}{12} \cdot 1.2 \cdot 1.0^2\,\mathrm{kg\,m^2} = 0.10\,\mathrm{kg\,m^2}$.
+1. **About the centre:** $J_{cm} = \tfrac{1}{12}ml^2 = \tfrac{1}{12} \cdot 1.2 \cdot 1.0^2\,\mathrm{kg\,m^2} = 0.10\,\mathrm{kg\,m^2}$.
 2. **Distance between the axes:** $d = l/2 = 0.50\,\mathrm{m}$.
-3. **Parallel axis theorem:** $J = J_{ms} + md^2 = 0.10 + 1.2 \cdot 0.25 = 0.10 + 0.30 = 0.40\,\mathrm{kg\,m^2}$.
+3. **Parallel axis theorem:** $J = J_{cm} + md^2 = 0.10 + 1.2 \cdot 0.25 = 0.10 + 0.30 = 0.40\,\mathrm{kg\,m^2}$.
 4. **Check using the formula:** $\tfrac{1}{3}ml^2 = 0.40\,\mathrm{kg\,m^2}$. ✓
 5. **Meaning:** the same rod is four times harder to accelerate about its end than about its centre, because its mass is on average further from the axis.
 
@@ -357,7 +357,7 @@ r_\perp | lever arm | r_\perp = r\sin\varphi | m
 F | force | | N
 \varphi | angle between the position vector and the force | | rad | also the angle of rotation
 J | moment of inertia | J = \sum_i m_ir_i^2 | kg\,m^2 | depends on the distribution of mass and on the axis
-J_{ms} | moment of inertia about an axis through the centre of mass | | kg\,m^2
+J_{cm} | moment of inertia about an axis through the centre of mass | | kg\,m^2
 d | distance between the axis through the centre of mass and the parallel axis | | m | parallel axis theorem
 A | work of the torque (of the muscles) | A = \int M\,\mathrm{d}\varphi | J
 J_1, J_2 | moments of inertia before and after the change | | kg\,m^2
@@ -373,8 +373,8 @@ M_k | mass of the disc | | kg
 \omega | angular velocity | \omega = \frac{\mathrm{d}\varphi}{\mathrm{d}t} | s^{-1} | uniform rotation: ω = 2πν
 \omega_1, \omega_2 | angular velocity before and after the change | | s^{-1} | without external torques J₁ω₁ = J₂ω₂
 \nu | frequency of rotation (revolutions per second) | | s^{-1}
-W_k | kinetic energy | W_k = \tfrac{1}{2}mv_{ms}^2 + \tfrac{1}{2}J_{ms}\omega^2 | J
-v_{ms} | velocity of the centre of mass | | m/s | rolling without slipping: v_ms = ωR
+W_k | kinetic energy | W_k = \tfrac{1}{2}mv_{cm}^2 + \tfrac{1}{2}J_{cm}\omega^2 | J
+v_{cm} | velocity of the centre of mass | | m/s | rolling without slipping: v_cm = ωR
 v | speed | | m/s
 R | radius of the disc or cylinder | | m
 \vec{\Gamma} | angular momentum vector | \vec{\Gamma} = \vec{r} \times m\vec{v} | kg\,m^2/s

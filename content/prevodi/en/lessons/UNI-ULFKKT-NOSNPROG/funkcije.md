@@ -239,7 +239,7 @@ You must be able to state:
 - a justification of why a function cannot change an outer number by assignment, but can change a list with a method;
 - the difference between `print` and `return`, and what a function without `return` returns.
 
-### Problem 1
+### Task 1
 
 (a) What does the program print? (b) What happens if we delete the line `return len(lst)` in the function?
 
@@ -268,7 +268,7 @@ print(a, x, n, m)
 7. (b) Without `return` the first call returns `None`, so `n = None`. The second call adds `None` to `a`, and then `None * 2` raises a `TypeError`; `print` is not executed.
 8. Answer: (a) `[1, 5, 3] 5 3 4`; (b) the program stops with a `TypeError` in the second call.
 
-### Problem 2
+### Task 2
 
 Describe precisely what happens at a function call, and justify whether a function can change an outer variable holding an integer by assigning to a parameter. Then justify what happens when the program below is run, and correct it without the statement `global` so that `counter` in the main program increases.
 

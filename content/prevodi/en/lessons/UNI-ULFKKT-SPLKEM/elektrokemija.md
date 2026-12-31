@@ -14,7 +14,7 @@ The price of green hydrogen depends on these three numbers. The same calculation
 
 ### 1. One device, two directions
 
-The picture shows the same cell twice. Hydrogen is supplied to or removed from the left electrode, oxygen the right one, and between them is a membrane that lets $\mathrm{H^+}$ ions through but not electrons.
+The picture shows the same cell twice. Hydrogen is supplied to or removed from the left electrode, and oxygen to or from the right one; between them is a membrane that lets $\mathrm{H^+}$ ions through but not electrons.
 
 :::risba skica
 opis: Top, a fuel cell: at the left electrode hydrogen gives up electrons, this is the anode and the negative terminal. The electrons travel along the wire through the load to the right electrode, where oxygen accepts electrons, this is the cathode and the positive terminal. H⁺ ions pass through the membrane from left to right. Bottom, an electrolyser: the source pushes electrons from the right electrode to the left. Hydrogen forms on the left, this is the cathode and the negative terminal, oxygen forms on the right, this is the anode and the positive terminal. H⁺ ions pass through the membrane from right to left.
@@ -341,7 +341,7 @@ You must be able to state:
 - what the voltage in electrolysis is made up of, and what overpotential is;
 - Faraday's law with the current efficiency.
 
-### Exercise 1
+### Task 1
 
 A fuel cell in a home energy storage system works by the reaction $\mathrm{H_2(g) + \tfrac12\,O_2(g) \to H_2O(l)}$. At $25\,^\circ\mathrm{C}$, $\Delta_\mathrm{r}H^\circ = -285.83\,\mathrm{kJ/mol}$ and $\Delta_\mathrm{r}S^\circ = -163.34\,\mathrm{J\,mol^{-1}\,K^{-1}}$; assume that they do not change between $25$ and $80\,^\circ\mathrm{C}$. a) Calculate $E^\circ$ at $25$ and $80\,^\circ\mathrm{C}$. b) What is the voltage without current at $80\,^\circ\mathrm{C}$ if $p(\mathrm{H_2}) = 2.00\,\mathrm{bar}$ and $p(\mathrm{O_2}) = 0.42\,\mathrm{bar}$? c) Under load the cell delivers $100\,\mathrm{A}$ at $0.70\,\mathrm{V}$. How much hydrogen does it use per hour, and what are the electrical power and the heat that has to be removed?
 
@@ -358,7 +358,7 @@ A fuel cell in a home energy storage system works by the reaction $\mathrm{H_2(g
 8. Electrical power: $0.70 \cdot 100 = 70\,\mathrm{W}$. Total enthalpy released per second: $\dfrac{1.866 \cdot 285\,830}{3600} = 148\,\mathrm{W}$. Heat: $148 - 70 = 78\,\mathrm{W}$.
 9. Answer: $E^\circ$ is $1.229$ and $1.182\,\mathrm{V}$ respectively, the voltage without current is $1.186\,\mathrm{V}$; the cell uses $3.76\,\mathrm{g}$ of hydrogen per hour and gives off $70\,\mathrm{W}$ of electricity and about $78\,\mathrm{W}$ of heat, which can heat the water in the house.
 
-### Exercise 2
+### Task 2
 
 a) Derive the Nernst equation from $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q_\mathrm{r}$. b) Prove that the voltage $E$ does not change if we multiply the cell reaction by a number $k > 0$, even though $Q_\mathrm{r}$ changes. c) For the cell $\mathrm{M\,|\,M}^{z+}(c_1)\,||\,\mathrm{M}^{z+}(c_2)\,|\,\mathrm{M}$, derive the voltage and explain when the left electrode is the anode. d) Decide, with reasons, whether this is true: “A cell that has reached equilibrium has $E^\circ = 0$.”
 
@@ -371,7 +371,7 @@ a) Derive the Nernst equation from $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\cir
 5. The electrodes are the same, so $E^\circ = 0$ and $E = \dfrac{RT}{zF}\ln\dfrac{c_2}{c_1}$. The reaction runs spontaneously in the direction written when $E > 0$, that is, when $c_1 < c_2$: the anode is in the more dilute solution.
 6. d) It is not true. At equilibrium $\Delta_\mathrm{r}G = 0$, so $E = 0$ and $Q_\mathrm{r} = K$. It follows that $E^\circ = \frac{RT}{zF}\ln K$, which is zero only in the special case $K = 1$.
 
-### Exercise 3
+### Task 3
 
 A spent bath ($200\,\mathrm{L}$, $25\,^\circ\mathrm{C}$) contains $\mathrm{Cu^{2+}}$ and $\mathrm{Ni^{2+}}$, $0.050\,\mathrm{mol/L}$ of each, sulfate and acid; the pH is kept at $1.00$ throughout. Oxygen forms at an inert anode at $1\,\mathrm{bar}$. Take the potentials from the scale in section 2, and concentrations as activities. a) What is the minimum voltage at which copper starts to be deposited? b) What is the equilibrium potential of the copper electrode when $99.99\,\%$ of the copper has been deposited, and can nickel already be deposited at that point? c) At this pH, can nickel be deposited without hydrogen evolution ($1\,\mathrm{bar}$) being thermodynamically possible? d) How long does the deposition of copper take at $200\,\mathrm{A}$ and a current efficiency of $90\,\%$?
 

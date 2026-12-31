@@ -360,7 +360,7 @@ You must be able to explain:
 - the derivation of the triplet and the singlet and of the values of $\hat{\vec S}_1\cdot\hat{\vec S}_2$;
 - the Pauli principle and its consequence for two electrons.
 
-### Problem 1
+### Task 1
 
 In copper(II) acetate monohydrate there are two copper ions in the same molecule, each with one unpaired electron. The spins are coupled with the energy $\frac{\mathcal J}{\hbar^2}\,\hat{\vec S}_1\cdot\hat{\vec S}_2$, where $\mathcal J/(hc) = 293\,\mathrm{cm^{-1}}$ (a value from measurements of the magnetic susceptibility). Use $k_B/(hc) = 0.695035\,\mathrm{cm^{-1}/K}$. (a) Find the levels and their degeneracies. (b) What fraction of the molecules is in the triplet at $298.15\,\mathrm K$, and what fraction at $77\,\mathrm K$? (c) We add a uniform field $B$ in the $z$ direction. How do the levels change? (d) At what field would the lowest state of the triplet be as low as the singlet? For the estimate take $g = 2.00$ and $\mu_B/(hc) = 0.466864\,\mathrm{cm^{-1}/T}$.
 
@@ -374,7 +374,7 @@ In copper(II) acetate monohydrate there are two copper ions in the same molecule
 6. (d) The condition is $g\mu_BB = \mathcal J$, so $B = \dfrac{293}{2.00 \cdot 0.466864} \approx 314\,\mathrm T$.
 7. Answer: at room temperature $42\,\%$ of the molecules are in the triplet, at $77\,\mathrm K$ only $1.2\,\%$. On cooling the substance becomes almost non-magnetic, although it has unpaired electrons. The field $314\,\mathrm T$ is far beyond laboratory magnets with a constant field.
 
-### Problem 2
+### Task 2
 
 (a) A beam of atoms with spin $\frac{1}{2}$ leaves a $z$ analyser in the state $\uparrow$. It is followed by $N$ analysers, each rotated by $180^\circ/N$ relative to the previous one, so that the last one points in the direction $-z$. From each we let through only the upper beam. What fraction gets through for $N = 1$, $2$, $6$ and $18$, and for very large $N$? (b) An electron is in the state $\uparrow$ at $t = 0$. A field of $1.00\,\mathrm{mT}$ lies in the $xz$ plane at an angle of $45^\circ$ to the axes. What is the greatest probability of finding it in the state $\downarrow$, and when is it first reached? Use $\lvert\gamma_e\rvert/(2\pi) = 28.025\,\mathrm{GHz/T}$.
 
@@ -390,7 +390,7 @@ In copper(II) acetate monohydrate there are two copper ions in the same molecule
 6. A check with a picture: a rotation through $180^\circ$ about the axis midway between $z$ and $x$ maps $z$ to $x$. For a spin in the $x$ direction the probability of $\downarrow$ is indeed $\frac{1}{2}$.
 7. Answer: with a single analyser nothing gets through, with eighteen $87\,\%$ does. So a measurement does not just read the state, it also changes it: with sufficiently fine steps and selection of the outcome we rotate it from $+z$ to $-z$. In part (b) the greatest probability is $50\,\%$, first reached after $17.8\,\mathrm{ns}$.
 
-### Problem 3
+### Task 3
 
 a) Prove that $\sigma_n^2 = 1$ holds for any unit vector $\vec n$, and from this derive the eigenvalues of the spin projection. b) Derive the values of $\hat{\vec S}_1\cdot\hat{\vec S}_2$ in the triplet and the singlet. c) State the Pauli principle precisely and use it to show that two electrons in the same spatial state are in a singlet. d) Decide, with reasons, whether this is true: “A rotation through $360^\circ$ does not change the spin, so the negative sign has no measurable consequences.”
 

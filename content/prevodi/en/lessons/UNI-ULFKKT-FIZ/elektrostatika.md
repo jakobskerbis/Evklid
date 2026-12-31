@@ -228,7 +228,7 @@ You must be able to state:
 - the definition of capacitance, the derivation of $C = \varepsilon\varepsilon_0S/d$ and of the rules for parallel and series connections;
 - the derivation of $W = Q^2/(2C)$ and of the energy density $w = \tfrac{1}{2}\varepsilon\varepsilon_0E^2$.
 
-### Problem 1
+### Task 1
 
 We accelerate an electron from rest through a voltage $U_a = 1000\,\mathrm{V}$ and direct it parallel to the plates into the middle of a parallel-plate capacitor with plate length $l = 4.0\,\mathrm{cm}$ and separation $d = 1.0\,\mathrm{cm}$, across which the voltage is $U_p = 50\,\mathrm{V}$. What are the transverse displacement of the electron as it leaves the capacitor and the angle $\vartheta$ through which its path is deflected? Show that the result does not depend on the mass and the magnitude of the charge of the particle. Neglect the edges of the field and the weight; $m_e = 9.11 \cdot 10^{-31}\,\mathrm{kg}$, $e_0 = 1.602 \cdot 10^{-19}\,\mathrm{C}$.
 
@@ -243,7 +243,7 @@ We accelerate an electron from rest through a voltage $U_a = 1000\,\mathrm{V}$ a
 7. In general, for a particle of charge $q$ and mass $m$: $v_0^2 = 2qU_a/m$ and $a = qU_p/(md)$, so $y = \dfrac{a}{2}\,\dfrac{l^2}{v_0^2} = \dfrac{U_pl^2}{4U_ad}$ and $\tan\vartheta = \dfrac{U_pl}{2U_ad}$; $q$ and $m$ cancel. Check: $50 \cdot 0.040^2/(4 \cdot 1000 \cdot 0.010)\,\mathrm{m} = 2.0 \cdot 10^{-3}\,\mathrm{m}$ ✓.
 8. Answer: the electron is displaced by $2.0\,\mathrm{mm}$ and leaves at an angle of about $5.7^\circ$ to the direction of incidence; every particle with a charge of the same sign, accelerated through the same voltage, would have the same path.
 
-### Problem 2
+### Task 2
 
 State Gauss's law precisely. Use it to derive the field strength and the capacitance of a parallel-plate capacitor with a dielectric, and prove that the energy of the capacitor is stored in the field with density $w = \tfrac{1}{2}\varepsilon\varepsilon_0E^2$. Say where you use which assumption.
 

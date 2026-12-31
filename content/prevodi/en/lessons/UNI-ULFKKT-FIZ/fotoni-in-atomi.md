@@ -206,7 +206,7 @@ You must be able to state:
 - Bohr's postulates, the derivation of $r_n$ and $W_n$ for hydrogen and of the Rydberg formula;
 - why the spectrum of atoms is a line spectrum and why cold hydrogen absorbs only the Lyman series.
 
-### Problem 1
+### Task 1
 
 Light from a hydrogen spectral lamp falls on a potassium photocathode with a work function of $2.30\,\mathrm{eV}$. The lamp emits the Balmer lines from the transitions from $m = 3, 4, 5, 6$ to $n = 2$. Which lines eject electrons, what is the measured stopping voltage, and what is the de Broglie wavelength of the fastest electrons? What would the stopping voltage be if the lamp emitted all the way to the limit of the Balmer series? $hc = 1240\,\mathrm{eV\,nm}$, $h = 6.626 \cdot 10^{-34}\,\mathrm{J\,s}$, $m_e = 9.11 \cdot 10^{-31}\,\mathrm{kg}$, $e_0 = 1.602 \cdot 10^{-19}\,\mathrm{C}$.
 
@@ -221,7 +221,7 @@ Light from a hydrogen spectral lamp falls on a potassium photocathode with a wor
 7. Then we would have $W_{k,\max} = 3.40 - 2.30 = 1.10\,\mathrm{eV}$ and $U_z = 1.10\,\mathrm{V}$.
 8. Answer: electrons are ejected by the lines at $486$, $434$ and $410\,\mathrm{nm}$; the stopping voltage is $0.72\,\mathrm{V}$ and the wavelength of the fastest electrons about $1.45\,\mathrm{nm}$. With all the lines up to the series limit at $365\,\mathrm{nm}$ the stopping voltage would be $1.10\,\mathrm{V}$.
 
-### Problem 2
+### Task 2
 
 State Bohr's postulates precisely. From them derive the radii of the orbits and the energies of the levels of the hydrogen atom, calculate the energy of the ground state from the constants and derive the Rydberg formula. Justify why the ionisation energy of hydrogen from the ground state is $13.6\,\mathrm{eV}$. Use $m_e = 9.11 \cdot 10^{-31}\,\mathrm{kg}$, $e_0 = 1.602 \cdot 10^{-19}\,\mathrm{C}$, $\varepsilon_0 = 8.85 \cdot 10^{-12}\,\mathrm{A\,s/(V\,m)}$, $h = 6.626 \cdot 10^{-34}\,\mathrm{J\,s}$.
 

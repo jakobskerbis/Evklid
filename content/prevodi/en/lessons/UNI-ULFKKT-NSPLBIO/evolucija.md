@@ -320,7 +320,7 @@ N_\text{res} | number of surviving resistant cells | | – |
 N_\text{sus} | number of surviving susceptible cells | | – |
 p | proportion of resistant cells in this generation or the frequency of allele A | | – |
 p' | proportion of resistant cells in the next generation | p' = \dfrac{p \cdot w_R}{p \cdot w_R + (1 - p) \cdot w_S} | – |
-t_\text{ref} | known time since the split for the reference pair | | milijon years |
+t_\text{ref} | known time since the split for the reference pair | | million years |
 d | genetic distance between species | | – | number of differences in the sequence
 d_\text{ref} | genetic distance of the reference pair | | – |
 :::

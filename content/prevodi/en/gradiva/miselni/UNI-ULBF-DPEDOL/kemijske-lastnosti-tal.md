@@ -12,17 +12,17 @@ stanje: osnutek
   - the root gives off $\mathrm{H^+}$, takes up $\mathrm{Ca^{2+}}$
 - CEC
   - unit $\text{cmol(+)/kg}$, counts charges
-  - $\mathrm{KIK} \approx w_\mathrm{g}\,\mathrm{KIK_g} + w_\mathrm{OS}\,\mathrm{KIK_{OS}}$
+  - $\mathrm{CEC} \approx w_\mathrm{g}\,\mathrm{CEC_g} + w_\mathrm{OM}\,\mathrm{CEC_{OM}}$
   - humus $150$–$300$, smectite $80$–$120$, kaolinite $3$–$15$
 - Base saturation
-  - $V = \dfrac{\mathrm{Ca + Mg + K + Na}}{\mathrm{KIK}} \cdot 100\,\%$
+  - $V = \dfrac{\mathrm{Ca + Mg + K + Na}}{\mathrm{CEC}} \cdot 100\,\%$
   - above $50\,\%$ eutric, below it dystric soils
   - careful: a large CEC is not yet fertility
 - Acid cations
   - binding: $\mathrm{Al^{3+} > H^+ > Ca^{2+} > Mg^{2+} > K^+ > Na^+}$
   - below pH $5$ toxic aluminium
 - Organic matter
-  - $w_\mathrm{OS} \approx 1.724 \cdot w_{C_\mathrm{org}}$
+  - $w_\mathrm{OM} \approx 1.724 \cdot w_{C_\mathrm{org}}$
   - $\mathrm{C : N}$ above $25$: slow decomposition
 - Availability of nutrients
   - stores: minerals, exchange sites, solution

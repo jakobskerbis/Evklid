@@ -17,7 +17,7 @@ stanje: osnutek
 - Positive series
   - $\sum \frac{1}{n^p}$ converges exactly when $p > 1$
   - ratio, root: $L < 1$ converges
-  - mistake: “a conclusion when $L = 1$”
+  - mistake: drawing a conclusion when $L = 1$
 - Leibniz test
   - $b_n$ decreases to $0$
   - error estimate: $|S - S_n| \le b_{n+1}$

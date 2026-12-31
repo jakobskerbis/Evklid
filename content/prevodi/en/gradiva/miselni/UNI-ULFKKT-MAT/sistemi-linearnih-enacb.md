@@ -16,7 +16,7 @@ stanje: osnutek
   - Gauss–Jordan: pivots $1$, zeros above them
 - Rank
   - number of pivots in echelon form
-  - $\operatorname{rang} A \le \min(m, n)$
+  - $\operatorname{rank} A \le \min(m, n)$
 - Kronecker–Capelli
   - solvable $\iff \operatorname{rank}[A \mid \vec{b}] = \operatorname{rank} A$
   - $r = n$: one solution; $r < n$: $n - r$ parameters

@@ -17,7 +17,7 @@ stanje: osnutek
 - Equilibrium
   - bottom of the valley, $\Delta_\mathrm{r}G = 0$
   - $\Delta_\mathrm{r}G^\circ = -RT\ln K$
-  - mistake: at equilibrium it is not $\Delta_\mathrm{r}G^\circ = 0$
+  - careful: $\Delta_\mathrm{r}G^\circ = 0$ is not the condition for equilibrium
 - Coupled reactions
   - Gibbs energies add up, constants multiply
   - ATP drives the phosphorylation of glucose

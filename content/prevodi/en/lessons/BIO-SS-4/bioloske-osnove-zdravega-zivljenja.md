@@ -101,11 +101,11 @@ Regular exercise lowers blood pressure and LDL, raises HDL, improves the respons
 
 The label on a sandwich says: carbohydrates $40\,\mathrm{g}$, proteins $15\,\mathrm{g}$, fats $12\,\mathrm{g}$. How much energy does the sandwich provide?
 
-**Podatki:** $m_{\mathrm{OH}} = 40\,\mathrm{g}$, $m_{\mathrm{B}} = 15\,\mathrm{g}$, $m_{\mathrm{M}} = 12\,\mathrm{g}$; $17\,\mathrm{kJ/g}$ for carbohydrates and proteins, $37\,\mathrm{kJ/g}$ for fats
+**Podatki:** $m_{\mathrm{carb}} = 40\,\mathrm{g}$, $m_{\mathrm{B}} = 15\,\mathrm{g}$, $m_{\mathrm{M}} = 12\,\mathrm{g}$; $17\,\mathrm{kJ/g}$ for carbohydrates and proteins, $37\,\mathrm{kJ/g}$ for fats
 **Iščemo:** energy $E$
 
 :::formula
-$E = 17 \cdot m_{\mathrm{OH}} + 17 \cdot m_{\mathrm{B}} + 37 \cdot m_{\mathrm{M}}$ (masses in g, $E$ in kJ)
+$E = 17 \cdot m_{\mathrm{carb}} + 17 \cdot m_{\mathrm{B}} + 37 \cdot m_{\mathrm{M}}$ (masses in g, $E$ in kJ)
 :::
 
 **Rešitev:**
@@ -293,7 +293,7 @@ vrednost: 10*37 | 370
 
 :::simboli
 E | energy (taken in or used) | | kJ
-m_{\mathrm{OH}} | mass of carbohydrates | | g | gives $17\,\mathrm{kJ}$ per gram
+m_{\mathrm{carb}} | mass of carbohydrates | | g | gives $17\,\mathrm{kJ}$ per gram
 m_{\mathrm{B}} | mass of proteins | | g | gives $17\,\mathrm{kJ}$ per gram
 m_{\mathrm{M}} | mass of fats | m_{\mathrm{M}} = \frac{E}{37} | g | gives $37\,\mathrm{kJ}$ per gram; $E$ here is the energy from fats
 \mathrm{MET} | metabolic equivalent | | – | rest is $1$

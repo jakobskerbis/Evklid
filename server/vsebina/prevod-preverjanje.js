@@ -149,7 +149,7 @@ export function primerjajPrevod(izvor, prevod) {
     return x !== jedro(f) && ta.includes(`${f} milijard`) && trilijoni.has(x) ? x : "";
   };
   for (const f of fa) {
-    const k = [jedro(f), jedro(besedeFormule(f)), vTrilijonih(f)].find((x) => ostane.get(x)); // kratke besede v indeksih (F_tr → F_fr)
+    const k = [jedro(besedeFormule(f)), jedro(f), vTrilijonih(f)].find((x) => ostane.get(x)); // kratke besede v indeksih (F_tr → F_fr)
     if (k !== undefined) ostane.set(k, ostane.get(k) - 1);
     else (/^\$\d+\.?\$$/.test(f) ? opozorila.push.bind(opozorila) : n)(`formule ni v prevodu: ${f.slice(0, 90)}`);
   }

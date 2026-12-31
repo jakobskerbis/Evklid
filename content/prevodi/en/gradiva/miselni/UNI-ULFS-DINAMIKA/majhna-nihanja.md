@@ -10,7 +10,7 @@ stanje: osnutek
 - Coupled pendulums
   - together: the coupling is not deformed, $\omega_1^2 = k/m$
   - opposite: $\omega_2^2 = (k + 2k_v)/m$
-  - the oscillation passes across after a time $\pi/(\omega_2 - \omega_1)$
+  - the oscillation passes to the other pendulum after a time $\pi/(\omega_2 - \omega_1)$
 - Mass and stiffness matrices
   - $\mathbf M\ddot{\mathbf q} + \mathbf K\mathbf q = \mathbf 0$
   - both are symmetric

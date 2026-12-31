@@ -24,7 +24,7 @@ stanje: osnutek
   - a *cis* bond bends the chain, lower melting point
 - Triacylglycerols
   - glycerol and three acids, three ester bonds
-  - $\text{US} = 3 \cdot 1000\,M(\text{KOH})/M(\text{TAG})$, in mg/g
+  - $\text{SV} = 3 \cdot 1000\,M(\text{KOH})/M(\text{TAG})$, in mg/g
   - iodine value: g of $\text{I}_2$ per $100\,\text{g}$
 - Membrane
   - phospholipid: polar head, two tails

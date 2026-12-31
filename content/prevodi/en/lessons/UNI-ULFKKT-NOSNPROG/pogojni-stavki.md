@@ -262,7 +262,7 @@ You must be able to state:
 - De Morgan's laws with a truth-table proof, and the negation of a compound condition;
 - the derivation of the equivalence between a nested `if` and a condition with `and`, the meaning of a chained comparison, and why we compare `float` values with a tolerance.
 
-### Problem 1
+### Task 1
 
 The following function is given:
 
@@ -291,7 +291,7 @@ For the pairs $(x, n) = (6, 2)$, $(4, 3)$, $(-1, 2)$, $(-1, -1)$, $(12, 0)$ and 
 7. For $x > 0$, `x >= 0` is true, so “C” requires $n \le 0$. For $n = 0$ the second condition returns “B” (if $x > 10$) or raises an error. For $n < 0$ we have $x / n < 0$, so at the latest the second condition returns “B”. “C” cannot be reached.
 8. Answer: A, D, B, C, B and `ZeroDivisionError`; for $x > 0$ the function never returns “C”.
 
-### Problem 2
+### Task 2
 
 Justify whether programs B and C are equivalent to program A, i.e. whether for every real number `m` they give the same `r` at the end.
 

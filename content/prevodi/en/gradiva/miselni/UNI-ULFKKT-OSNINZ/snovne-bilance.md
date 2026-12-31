@@ -20,7 +20,7 @@ stanje: osnutek
   - add masses, not volumes
 - Conversion
   - the fraction of the reactant fed in that reacts
-  - $\dot n_{i,\mathrm{izst}} = \dot n_{i,\mathrm{vst}} + \nu_i\dot\xi$
+  - $\dot n_{i,\mathrm{out}} = \dot n_{i,\mathrm{in}} + \nu_i\dot\xi$
 - Recycle
   - $X_\mathrm{tot} = \frac{X}{1 - \varphi(1 - X)}$
   - the overall boundary does not cut the recycle

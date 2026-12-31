@@ -13,7 +13,7 @@ stanje: osnutek
 - Effective potential energy
   - $V_{\mathrm{eff}} = V + \frac{\Gamma^2}{2\mu r^2}$
   - the turning points are where $V_{\mathrm{eff}} = E$
-  - mistake: $\dot\varphi$ inserted into $L$ flips the sign
+  - careful: inserting $\dot\varphi$ into $L$ flips the sign
 - Shape of the orbit
   - $r = \frac{p}{1 + \varepsilon\cos\varphi}$ with $p = \frac{\Gamma^2}{\mu k}$
   - $E < 0$ ellipse, $E = 0$ parabola, $E > 0$ hyperbola

@@ -124,7 +124,7 @@ $F = \rho g h_\mathrm{T} A$, $\quad h_\mathrm{T} = h_1 + \dfrac{a}{2}$, $\quad A
 
 ### Example 3 (harder): a water polo ball under water
 
-A water polo ball has a diameter of $22\,\mathrm{cm}$ and a mass of $0.43\,\mathrm{kg}$. (a) With what force must a player hold it so that it stays completely under water and at rest? (b) What fraction of the volume of the ball is under water when it floats freely? (c) What is the smallest mass of a lead weight ($\rho_\mathrm{Pb} = 11\,340\,\mathrm{kg/m^3}$) that we must tie to the ball for it to stay completely under water without a hand?
+A water polo ball has a diameter of $22\,\mathrm{cm}$ and a mass of $0.43\,\mathrm{kg}$. (a) With what force must a player hold it so that it stays completely under water and at rest? (b) What fraction of the volume of the ball is under water when it floats freely? (c) What is the smallest mass of a lead weight ($\rho_\mathrm{Pb} = 11\,340\,\mathrm{kg/m^3}$) that we must tie to the ball for it to stay completely under water without being held?
 
 **Podatki:** $d = 22\,\mathrm{cm}$, $m = 0.43\,\mathrm{kg}$, $\rho = 1000\,\mathrm{kg/m^3}$, $\rho_\mathrm{Pb} = 11\,340\,\mathrm{kg/m^3}$, $g = 9.81\,\mathrm{m/s^2}$
 **Iščemo:** the force of the hand $F$, the fraction of the volume submerged $V_\mathrm{sub}/V$, the mass of the weight $m_\mathrm{Pb}$

@@ -225,7 +225,7 @@ You must be able to state:
 - the derivation of the equation of the trajectory, the time of flight, the maximum height and the range of a projectile, and the proof that the range is greatest at $45^\circ$;
 - the Galilean transformation with its conditions, and why the acceleration is the same in both frames.
 
-### Problem 1
+### Task 1
 
 From the edge of a flat roof at a height of $12\,\mathrm{m}$ we throw a ball with a speed of $15\,\mathrm{m/s}$ at an angle of $30^\circ$ above the horizontal. When and how far from the building does it hit the ground? With what speed and at what angle to the horizontal does it hit the ground? What are the tangential and radial accelerations and the radius of curvature of the trajectory at the highest point? Neglect air resistance, $g = 9.81\,\mathrm{m/s^2}$.
 
@@ -240,7 +240,7 @@ From the edge of a flat roof at a height of $12\,\mathrm{m}$ we throw a ball wit
 7. From $a_r = v^2/R$ it follows that $R = v_x^2/g = 12.99^2/9.81\,\mathrm{m} \approx 17.2\,\mathrm{m}$.
 8. Answer: after approximately $2.51\,\mathrm{s}$ the ball lands $32.5\,\mathrm{m}$ from the building, with a speed of $21.5\,\mathrm{m/s}$ at an angle of approximately $53^\circ$ below the horizontal; at the highest point all the acceleration is radial, and the radius of curvature of the trajectory is about $17\,\mathrm{m}$.
 
-### Problem 2
+### Task 2
 
 Give precise definitions of the instantaneous velocity and acceleration of a point particle. Prove that in uniform circular motion with radius $r$ and angular velocity $\omega$ the acceleration is directed towards the centre and has magnitude $\omega^2 r$. Justify whether a body can have (a) a constant speed and a non-zero acceleration, (b) zero velocity and a non-zero acceleration at some instant.
 

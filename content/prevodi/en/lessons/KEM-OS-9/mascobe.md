@@ -117,17 +117,17 @@ $M = M(\text{glycerol}) + 3 \cdot M(\text{acid}) - 3 \cdot M(\mathrm{H_2O})$
 
 An astronaut uses about $12\,000\,\text{kJ}$ of energy per day. By how many kilograms would the food cargo for $180$ days be lighter if all the energy came from fats instead of carbohydrates? (A thought experiment: a proper diet is mixed.)
 
-**Podatki:** $E = 12\,000\,\text{kJ}$ per day, $t = 180$ days, $e_{\text{m}} = 38\,\text{kJ/g}$, $e_{\text{oh}} = 17\,\text{kJ/g}$
+**Podatki:** $E = 12\,000\,\text{kJ}$ per day, $t = 180$ days, $e_{\text{m}} = 38\,\text{kJ/g}$, $e_{\text{carb}} = 17\,\text{kJ/g}$
 **Iščemo:** difference in the mass of food $\Delta m$ for all $180$ days
 
 :::formula
-$m = \dfrac{E}{e}$, $\Delta m = (m_{\text{oh}} - m_{\text{m}}) \cdot t$
+$m = \dfrac{E}{e}$, $\Delta m = (m_{\text{carb}} - m_{\text{m}}) \cdot t$
 :::
 
 **Rešitev:**
 
 1. From fats per day: $m_{\text{m}} = \dfrac{12\,000}{38} \approx 316$, in grams.
-2. From carbohydrates per day: $m_{\text{oh}} = \dfrac{12\,000}{17} \approx 706$, in grams.
+2. From carbohydrates per day: $m_{\text{carb}} = \dfrac{12\,000}{17} \approx 706$, in grams.
 3. Difference per day: $706 - 316 = 390$, so $390\,\text{g}$.
 4. For $180$ days: $390 \cdot 180 = 70\,200$, in grams, which is about $70\,\text{kg}$.
 5. Answer: the cargo would be lighter by about $70\,\text{kg}$, as much as an adult weighs.
@@ -136,11 +136,11 @@ $m = \dfrac{E}{e}$, $\Delta m = (m_{\text{oh}} - m_{\text{m}}) \cdot t$
 
 How many grams of fat give as much energy as $100\,\text{g}$ of sugar (a carbohydrate)?
 
-**Podatki:** $m_{\text{oh}} = 100\,\text{g}$, $e_{\text{oh}} = 17\,\text{kJ/g}$, $e_{\text{m}} = 38\,\text{kJ/g}$
+**Podatki:** $m_{\text{carb}} = 100\,\text{g}$, $e_{\text{carb}} = 17\,\text{kJ/g}$, $e_{\text{m}} = 38\,\text{kJ/g}$
 **Iščemo:** mass of fat $m_{\text{m}}$
 
 :::formula
-$E = m_{\text{oh}} \cdot e_{\text{oh}}$, then $m_{\text{m}} = \dfrac{E}{e_{\text{m}}}$
+$E = m_{\text{carb}} \cdot e_{\text{carb}}$, then $m_{\text{m}} = \dfrac{E}{e_{\text{m}}}$
 :::
 
 **Rešitev:**
@@ -247,9 +247,9 @@ m | mass | m = \frac{E}{e} | g
 e | energy value | e = \frac{E}{m} | kJ/g
 M | molar mass | | g/mol
 m_{\text{m}} | mass of fat | m_{\text{m}} = \frac{E}{e_{\text{m}}} | g
-m_{\text{oh}} | mass of carbohydrates | m_{\text{oh}} = \frac{E}{e_{\text{oh}}} | g
+m_{\text{carb}} | mass of carbohydrates | m_{\text{carb}} = \frac{E}{e_{\text{carb}}} | g
 e_{\text{m}} | energy value of fats | | kJ/g | about $38\,\text{kJ/g}$
-e_{\text{oh}} | energy value of carbohydrates | | kJ/g | about $17\,\text{kJ/g}$
-\Delta m | difference in the mass of food | \Delta m = (m_{\text{oh}} - m_{\text{m}}) \cdot t | g
+e_{\text{carb}} | energy value of carbohydrates | | kJ/g | about $17\,\text{kJ/g}$
+\Delta m | difference in the mass of food | \Delta m = (m_{\text{carb}} - m_{\text{m}}) \cdot t | g
 t | time (number of days) | | day
 :::

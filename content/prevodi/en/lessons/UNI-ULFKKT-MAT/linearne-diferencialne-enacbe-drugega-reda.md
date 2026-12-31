@@ -291,7 +291,7 @@ Solve $y'' + 2y' + y = 3x + 1$ with $y(0) = 0$, $y'(0) = 0$.
 
 **The solution space.** Let $p$, $q$ be continuous on the interval $I$. By the existence and uniqueness theorem for linear systems (we turn the equation into a first-order system for $(y, y')$), the initial value problem has exactly one solution on the whole of $I$. The map that assigns to a solution of the homogeneous equation the pair $(y(x_0), y'(x_0)) \in \mathbb R^2$ is linear and bijective, so the **solution space is a two-dimensional** vector space. Every basis of this space is a fundamental system.
 
-**The Wronskian determinant.** For solutions $y_1$, $y_2$ of the homogeneous equation we have $W' = y_1y_2'' - y_1''y_2 = -p\,W$, so by **Abel's formula** $W(x) = W(x_0)\, e^{-\int_{x_0}^x p(t)\, dt}$. The Wronskian determinant is therefore either zero everywhere or nowhere, and the solutions are independent if and only if $W(x_0) \neq 0$ at one or more points $x_0$.
+**The Wronskian determinant.** For solutions $y_1$, $y_2$ of the homogeneous equation we have $W' = y_1y_2'' - y_1''y_2 = -p\,W$, so by **Abel's formula** $W(x) = W(x_0)\, e^{-\int_{x_0}^x p(t)\, dt}$. The Wronskian determinant is therefore either zero everywhere or nowhere, and the solutions are independent if and only if $W(x_0) \neq 0$ for at least one point $x_0$.
 
 **The double root.** Let $L[y] = y'' + ay' + by$ and $\chi(\lambda) = \lambda^2 + a\lambda + b$. We have $L[e^{\lambda x}] = \chi(\lambda)e^{\lambda x}$. Let us differentiate with respect to $\lambda$: $L[xe^{\lambda x}] = \big(\chi'(\lambda) + x\chi(\lambda)\big)e^{\lambda x}$. For a double root $\chi(\lambda) = \chi'(\lambda) = 0$, so $xe^{\lambda x}$ is a solution. The same argument justifies the factor $x^k$ in the trial solution at resonance.
 

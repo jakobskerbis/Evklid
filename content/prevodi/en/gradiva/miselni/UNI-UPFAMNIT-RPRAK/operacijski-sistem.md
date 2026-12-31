@@ -9,7 +9,7 @@ stanje: osnutek
 - Process
   - a program being executed, PCB, PID
   - states: ready, running, waiting
-  - mistake: running straight after waiting
+  - mistake: going straight from waiting to running
 - Scheduling criteria
   - $t_\mathrm{o} = t_\mathrm{k} - t_\mathrm{p}$
   - $t_\mathrm{w} = t_\mathrm{o} - b$

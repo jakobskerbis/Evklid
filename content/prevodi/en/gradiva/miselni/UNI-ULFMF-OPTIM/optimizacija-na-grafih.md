@@ -14,7 +14,7 @@ stanje: osnutek
 - Minimum spanning tree
   - $n - 1$ edges, lowest total cost
   - Kruskal sorts the edges, Prim grows a tree
-  - mistake: paths in the tree are not necessarily the shortest
+  - careful: paths in the tree are not necessarily the shortest
 - Cut property
   - the lightest edge across a cut is safe
   - proof: the exchange $T - f + e$

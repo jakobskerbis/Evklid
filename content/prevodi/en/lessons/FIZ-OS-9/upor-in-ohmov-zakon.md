@@ -18,10 +18,10 @@ Why? Because every component **opposes** the current. We call this property **re
 | $U$ [V] | $I$ [A] |
 |---|---|
 | 0 | 0 |
-| 2 | 0,1 |
-| 4 | 0,2 |
-| 6 | 0,3 |
-| 8 | 0,4 |
+| 2 | 0.1 |
+| 4 | 0.2 |
+| 6 | 0.3 |
+| 8 | 0.4 |
 
 When we double the voltage, the current doubles too. **The current is directly proportional to the voltage.** The graph $I(U)$ is a line through the origin.
 

@@ -101,7 +101,8 @@ export function segmenti(src) {
     }
     if (blok === "simboli") {
       const deli = v.split(/(?<!\\)\|/);
-      const polja = [1, 4, 5].filter((k) => k < deli.length && /[A-Za-zčšžČŠŽ]{2}/.test(deli[k]) && deli[k].trim());
+      // 6 in več: neubežana »|« v opombi (»|J| pove …«) jo razbije na več delov
+      const polja = [1, ...deli.keys()].filter((k, i) => (!i || k > 3) && k < deli.length && (k > 5 ? /[a-zčšž]{2}/ : /[A-Za-zčšžČŠŽ]{2}/).test(deli[k]) && deli[k].trim());
       if (deli[2] && slovenskaFormula(deli[2])) polja.push(2);
       if (deli[0] && slovenskaFormula(`$${deli[0]}$`)) polja.push(0);
       polja.sort((a, b) => a - b);
@@ -282,7 +283,7 @@ export function sestavi(src, prevodTxt) {
     if (blok === null && t.startsWith("|")) out[i] = out[i].replace(/(\|\s*)([IVX]{1,4})\.(?=\s)/g, "$1$2"); // »II.« (drugi) → »II«
     if (!rabljene.has(i)) {
       if (blok === null && /^[=~] /.test(t)) out[i] = out[i].replace(/(\d),(?=\d)/g, "$1.");
-      else if (blok === null) out[i] = formulaVrstice(out[i], mnogovrstica(vrstice, i));
+      else if (blok === null) out[i] = formulaVrstice(t.startsWith("|") || /^[+\-−]?[\s\d,]+$/.test(t) ? decimalnePike(out[i]) : out[i], mnogovrstica(vrstice, i));
       else if (blok === "r" && /(?<!\\)\|/.test(t) && !/:/.test(t.split("|")[0])) out[i] = out[i].split(/(?<!\\)\|/).map((d, k) => (k === 2 || k > 3 ? formulaEn(d) : d)).join("|");
     } else if (blok === null && /^(?:= |~ [-−]?\d)/.test(t)) {
       const d = out[i].split("|");
@@ -298,7 +299,10 @@ export function sestavi(src, prevodTxt) {
   napake.push(...slovenskiOstanki(out, seg));
   return { md, napake };
 }
-// Je vrstica znotraj večvrstične $$ … $$?
+// Vrstica samih števil (tabela, pisno računanje), ki je prevajalec ne dobi: 0,5 → 0.5. Seznam »1, 2« ali »1,2,3«, par »(1,2)« in
+// formule ostanejo.
+const decimalnePike = (s) => s.split(/(\$[^$]*\$)/).map((d, k) => (k % 2 ? d : d.replace(/(?<![\d,([{])(\d+),(\d+)(?![\d,])/g, "$1.$2"))).join("");
+// Je vrstica znotraj večvrstične $ … $$?
 function mnogovrstica(v, i) {
   let n = 0;
   for (let k = 0; k <= i; k++) n += (v[k].match(/(?<!\\)\$\$/g) || []).length * (k < i ? 1 : 0);

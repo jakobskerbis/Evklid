@@ -44,11 +44,11 @@ In the simulation “Processing measurements” below, press “Measure 5 times�
 
 | $S$ [cm²] | $V$ [mL] | $V/S$ [cm] |
 |---|---|---|
-| 50 | 61 | 1,22 |
-| 100 | 118 | 1,18 |
-| 150 | 182 | 1,21 |
-| 200 | 236 | 1,18 |
-| 300 | 362 | 1,21 |
+| 50 | 61 | 1.22 |
+| 100 | 118 | 1.18 |
+| 150 | 182 | 1.21 |
+| 200 | 236 | 1.18 |
+| 300 | 362 | 1.21 |
 
 *Preizkus:* Why do we not write the units next to every number? *Because the unit is already in the heading; this makes the table clearer.*
 
@@ -156,10 +156,10 @@ A swing hangs from the branch of a tree. Luka changes the length of the rope $l$
 
 | $l$ [m] | $T$ [s] | $T^2$ [s²] |
 |---|---|---|
-| 0,50 | 1,42 | 2,02 |
-| 1,00 | 2,01 | 4,04 |
-| 1,50 | 2,46 | 6,05 |
-| 2,00 | 2,84 | 8,07 |
+| 0.50 | 1.42 | 2.02 |
+| 1.00 | 2.01 | 4.04 |
+| 1.50 | 2.46 | 6.05 |
+| 2.00 | 2.84 | 8.07 |
 
 Is the period directly proportional to the length of the rope? How long a rope does he need for one swing to take $3.00\,\mathrm{s}$?
 

@@ -92,12 +92,12 @@ Animals also have senses that we do not have. A bat gives out ultrasound and lis
 
 | Falling distance (cm) | Reaction time (s) |
 |---|---|
-| 5 | 0,10 |
-| 10 | 0,14 |
-| 15 | 0,17 |
-| 20 | 0,20 |
-| 25 | 0,23 |
-| 30 | 0,25 |
+| 5 | 0.10 |
+| 10 | 0.14 |
+| 15 | 0.17 |
+| 20 | 0.20 |
+| 25 | 0.23 |
+| 30 | 0.25 |
 
 :::risba graf
 opis: Graph of reaction time against the falling distance of the ruler. The curve goes from 0 through about 0.10 s at 5 cm, 0.14 s at 10 cm, 0.20 s at 20 cm and 0.25 s at 30 cm. It rises more and more slowly.

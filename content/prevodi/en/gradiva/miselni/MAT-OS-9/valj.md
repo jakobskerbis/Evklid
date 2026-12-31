@@ -12,9 +12,9 @@ stanje: osnutek
   - mistake: diameter instead of radius
 - Unrolled lateral surface
   - rectangle $2\pi r$ by $v$
-  - $\mathrm{pl} = 2\pi r v$
+  - $\mathrm{LSA} = 2\pi r v$
 - Surface area
-  - $P = 2O + \mathrm{pl}$
+  - $P = 2O + \mathrm{LSA}$
   - mistake: only one base
 - Solid of revolution
   - we rotate a rectangle about a side

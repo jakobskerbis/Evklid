@@ -256,10 +256,10 @@ Agronomists fertilised wheat with four doses of nitrogen, each on six randomly c
 
 | dose [kg/ha] | mean | st. deviation |
 |---|---|---|
-| 0 | 5,0 | 0,50 |
-| 60 | 6,4 | 0,60 |
-| 120 | 7,2 | 0,55 |
-| 180 | 7,4 | 0,45 |
+| 0 | 5.0 | 0.50 |
+| 60 | 6.4 | 0.60 |
+| 120 | 7.2 | 0.55 |
+| 180 | 7.4 | 0.45 |
 
 (a) Judge whether the assumption of equal variances is acceptable. (b) Carry out an ANOVA at $\alpha = 0.05$ ($F_{3,\,20,\,0.95} = 3.10$). (c) Use Tukey's test ($q_{4,\,20,\,0.95} = 3.96$) to find out which doses differ. (d) A tonne of wheat brings in $200\,€$, a kilogram of nitrogen costs $1.2\,€$. Which dose has the highest revenue after deducting the fertiliser, according to the sample means?
 

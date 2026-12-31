@@ -14,7 +14,7 @@ stanje: osnutek
 - The constant $K_\mathrm{M}$
   - $[S]$ at $v_0 = V_\mathrm{max}/2$, unit mM
   - $K_\mathrm{M} = (k_{-1} + k_2)/k_1$
-  - mistake: “a large $K_\mathrm{M}$ as strong binding”
+  - mistake: “a large $K_\mathrm{M}$ means strong binding”
 - Catalytic constant
   - $V_\mathrm{max} = k_\mathrm{cat}[E]_\mathrm{t}$, $k_\mathrm{cat}$ in $\mathrm{s^{-1}}$
   - efficiency $k_\mathrm{cat}/K_\mathrm{M}$

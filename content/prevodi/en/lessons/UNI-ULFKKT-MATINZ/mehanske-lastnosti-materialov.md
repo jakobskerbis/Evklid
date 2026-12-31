@@ -31,7 +31,7 @@ A designer wants a tension bar to stretch less under the same small load. So he 
 No. The extension in the elastic region is determined by $E$, and this is about $210\,\mathrm{GPa}$ for both. Heat treatment shifts the yield strength but hardly changes the stiffness.
 :::
 
-**Yield strength and tensile strength.** When **dislocations** (line defects in the crystal lattice) start to glide, the metal deforms permanently. The stress at which this happens is the **yield strength** $R_e = 28\,300\,\mathrm{N}/78.54\,\mathrm{mm^2} \approx 360\,\mathrm{MPa}$. For steels without a pronounced yield point we read off the **proof strength** $R_{p0{,}2}$ instead: the stress at which $0.2\,\%$ of permanent strain would remain after unloading. On the diagram we find it as the intersection of the curve with a line parallel to the elastic line and shifted by $\varepsilon = 0.002$. The maximum force gives the **tensile strength** $R_m = 41\,600\,\mathrm{N}/78.54\,\mathrm{mm^2} \approx 530\,\mathrm{MPa}$. We design structures according to $R_e$, since a permanently bent beam is no longer usable.
+**Yield strength and tensile strength.** When **dislocations** (line defects in the crystal lattice) start to glide, the metal deforms permanently. The stress at which this happens is the **yield strength** $R_e = 28\,300\,\mathrm{N}/78.54\,\mathrm{mm^2} \approx 360\,\mathrm{MPa}$. For steels without a pronounced yield point we read off the **proof strength** $R_{p0.2}$ instead: the stress at which $0.2\,\%$ of permanent strain would remain after unloading. On the diagram we find it as the intersection of the curve with a line parallel to the elastic line and shifted by $\varepsilon = 0.002$. The maximum force gives the **tensile strength** $R_m = 41\,600\,\mathrm{N}/78.54\,\mathrm{mm^2} \approx 530\,\mathrm{MPa}$. We design structures according to $R_e$, since a permanently bent beam is no longer usable.
 
 **Elastic energy.** If the curve is a straight line up to the yield strength (for steels the proportional limit is almost equal to $R_e$), then up to $R_e$ the material stores work per unit volume equal to the area of the triangle under the line: $U_\mathrm{p} = \tfrac12 R_e\,\varepsilon_e = \dfrac{R_e^2}{2E}$, since $\varepsilon_e = R_e/E$. The unit is $\mathrm{MPa} = \mathrm{MJ/m^3}$.
 
@@ -145,7 +145,7 @@ $A = \dfrac{12.0}{80.0} \cdot 100\,\% = 15.0\,\%$ and $Z = (1 - 0.64) \cdot 100\
 ## Povzetek
 
 - Tensile test: $\sigma = F/S_0$, $\varepsilon = \Delta L/L_0$; elastic region $\sigma = E\,\varepsilon$, for steels $E \approx 210\,\mathrm{GPa}$.
-- The yield strength $R_e$ (or $R_{p0{,}2}$) is the onset of permanent deformation, the tensile strength is $R_m = F_{\max}/S_0$; we design according to $R_e$.
+- The yield strength $R_e$ (or $R_{p0.2}$) is the onset of permanent deformation, the tensile strength is $R_m = F_{\max}/S_0$; we design according to $R_e$.
 - Ductility: elongation after fracture $A$ and reduction of area $Z$.
 - Hardness (Vickers, Brinell, Rockwell) is the resistance to indentation; for steels $R_m \approx 3.3 \cdot \mathrm{HV}$.
 - Impact toughness (Charpy) $\mathrm{KV} = m g (h_1 - h_2)$; ferritic steels have a ductile–brittle transition temperature, austenitic steels and other metals with a face-centred lattice do not.
@@ -155,30 +155,30 @@ $A = \dfrac{12.0}{80.0} \cdot 100\,\% = 15.0\,\%$ and $Z = (1 - 0.64) \cdot 100\
 
 You must be able to explain:
 
-- The definitions of engineering stress, strain, $R_e$, $R_{p0{,}2}$, $R_m$, $A$ and $Z$, and how to read them off the $\sigma$–$\varepsilon$ curve.
+- The definitions of engineering stress, strain, $R_e$, $R_{p0.2}$, $R_m$, $A$ and $Z$, and how to read them off the $\sigma$–$\varepsilon$ curve.
 - Hooke's law with its conditions (uniaxial, below the proportional limit), the derivation of $\Delta L = \dfrac{F L_0}{E S_0}$ and of the elastic energy $\dfrac{R_e^2}{2E}$; why heat treatment hardly changes $E$.
 - The proof of $\sigma_\mathrm{p} = \sigma(1 + \varepsilon)$ with its conditions, and the explanation of the drop of the engineering curve after $R_m$.
 - The principles of hardness measurement (Vickers, Brinell, Rockwell) and the derivation of $\mathrm{KV} = mg(h_1 - h_2)$ with the correction for losses.
 - The ductile–brittle transition temperature: for which lattices it occurs and why.
 
-### Problem 1
+### Task 1
 
-We carry out a tensile test on a steel test piece with $d_0 = 12.0\,\mathrm{mm}$ and $L_0 = 60.0\,\mathrm{mm}$. At a force of $15.0\,\mathrm{kN}$ (elastic region) the extension is $0.0379\,\mathrm{mm}$, the proof strength corresponds to a force of $39.6\,\mathrm{kN}$, and the maximum force is $56.5\,\mathrm{kN}$. After fracture $L_u = 73.2\,\mathrm{mm}$ and the diameter at the neck is $7.8\,\mathrm{mm}$. (a) Determine $E$, $R_{p0{,}2}$, $R_m$, $A$ and $Z$. (b) What is the true stress at the maximum force if the engineering strain at that moment is $0.15$? (c) From this steel we make a round tension bar of length $2.0\,\mathrm{m}$ that carries $80\,\mathrm{kN}$, with a safety factor of $1.5$ with respect to $R_{p0{,}2}$. Choose the smallest whole-number diameter in millimetres and calculate the extension of the bar.
+We carry out a tensile test on a steel test piece with $d_0 = 12.0\,\mathrm{mm}$ and $L_0 = 60.0\,\mathrm{mm}$. At a force of $15.0\,\mathrm{kN}$ (elastic region) the extension is $0.0379\,\mathrm{mm}$, the proof strength corresponds to a force of $39.6\,\mathrm{kN}$, and the maximum force is $56.5\,\mathrm{kN}$. After fracture $L_u = 73.2\,\mathrm{mm}$ and the diameter at the neck is $7.8\,\mathrm{mm}$. (a) Determine $E$, $R_{p0.2}$, $R_m$, $A$ and $Z$. (b) What is the true stress at the maximum force if the engineering strain at that moment is $0.15$? (c) From this steel we make a round tension bar of length $2.0\,\mathrm{m}$ that carries $80\,\mathrm{kN}$, with a safety factor of $1.5$ with respect to $R_{p0.2}$. Choose the smallest whole-number diameter in millimetres and calculate the extension of the bar.
 
 **Rešitev:**
 
 1. $S_0 = \dfrac{\pi \cdot 12.0^2}{4} \approx 113.1\,\mathrm{mm^2}$.
 2. $\sigma = \dfrac{15\,000}{113.1}\,\mathrm{MPa} \approx 132.6\,\mathrm{MPa}$, $\varepsilon = \dfrac{0.0379}{60.0} \approx 6.317 \cdot 10^{-4}$, $E = \dfrac{132.6}{6.317 \cdot 10^{-4}}\,\mathrm{MPa} \approx 2.10 \cdot 10^5\,\mathrm{MPa} = 210\,\mathrm{GPa}$.
-3. $R_{p0{,}2} = \dfrac{39\,600}{113.1}\,\mathrm{MPa} \approx 350\,\mathrm{MPa}$, $R_m = \dfrac{56\,500}{113.1}\,\mathrm{MPa} \approx 500\,\mathrm{MPa}$ (both with the original cross-section).
+3. $R_{p0.2} = \dfrac{39\,600}{113.1}\,\mathrm{MPa} \approx 350\,\mathrm{MPa}$, $R_m = \dfrac{56\,500}{113.1}\,\mathrm{MPa} \approx 500\,\mathrm{MPa}$ (both with the original cross-section).
 4. $A = \dfrac{73.2 - 60.0}{60.0} \cdot 100\,\% = 22.0\,\%$, $Z = \left(1 - \dfrac{7.8^2}{12.0^2}\right) \cdot 100\,\% = (1 - 0.4225) \cdot 100\,\% \approx 57.8\,\%$.
 5. Up to $R_m$ the deformation is uniform, so $\sigma_\mathrm{p} = R_m(1 + \varepsilon) = 499.6 \cdot 1.15\,\mathrm{MPa} \approx 575\,\mathrm{MPa}$.
-6. Permissible stress: $\sigma_\mathrm{dop} = \dfrac{350.1}{1.5}\,\mathrm{MPa} \approx 233.4\,\mathrm{MPa}$.
+6. Permissible stress: $\sigma_\mathrm{allow} = \dfrac{350.1}{1.5}\,\mathrm{MPa} \approx 233.4\,\mathrm{MPa}$.
 7. Required cross-section $S = \dfrac{80\,000}{233.4}\,\mathrm{mm^2} \approx 342.7\,\mathrm{mm^2}$, diameter $d = \sqrt{\dfrac{4S}{\pi}} \approx 20.9\,\mathrm{mm}$, so we choose $21\,\mathrm{mm}$.
 8. With $d = 21\,\mathrm{mm}$: $S = \dfrac{\pi \cdot 21^2}{4} \approx 346.4\,\mathrm{mm^2}$, the stress $\dfrac{80\,000}{346.4}\,\mathrm{MPa} \approx 231\,\mathrm{MPa}$ is below the yield strength, so Hooke's law holds.
 9. $\Delta L = \dfrac{F L_0}{E S} = \dfrac{80\,000 \cdot 2000}{210\,000 \cdot 346.4}\,\mathrm{mm} \approx 2.20\,\mathrm{mm}$.
-10. Answer: $E \approx 210\,\mathrm{GPa}$, $R_{p0{,}2} \approx 350\,\mathrm{MPa}$, $R_m \approx 500\,\mathrm{MPa}$, $A = 22\,\%$, $Z \approx 58\,\%$; the true stress at the maximum force is about $575\,\mathrm{MPa}$; the bar must have a diameter of $21\,\mathrm{mm}$ and extends by about $2.2\,\mathrm{mm}$.
+10. Answer: $E \approx 210\,\mathrm{GPa}$, $R_{p0.2} \approx 350\,\mathrm{MPa}$, $R_m \approx 500\,\mathrm{MPa}$, $A = 22\,\%$, $Z \approx 58\,\%$; the true stress at the maximum force is about $575\,\mathrm{MPa}$; the bar must have a diameter of $21\,\mathrm{mm}$ and extends by about $2.2\,\mathrm{mm}$.
 
-### Problem 2
+### Task 2
 
 Define engineering stress and true stress precisely. Prove that $\sigma_\mathrm{p} = \sigma(1 + \varepsilon)$ holds for uniform deformation at constant volume, and explain why the engineering curve drops after $R_m$ even though the material is still work hardening. Derive how much elastic energy per unit volume a material takes up to the yield strength, and calculate it for a steel with $R_e = 355\,\mathrm{MPa}$ and $E = 210\,\mathrm{GPa}$.
 

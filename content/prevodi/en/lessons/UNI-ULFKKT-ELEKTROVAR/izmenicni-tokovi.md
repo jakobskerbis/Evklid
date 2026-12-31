@@ -177,7 +177,7 @@ You must be able to state:
 - the derivation of $P = UI\cos\varphi$ from the instantaneous power, the definitions of $Q$, $S$ and the power factor, $S^2 = P^2 + Q^2$;
 - power factor correction: why a parallel capacitor does not change $P$ and how to calculate the required $C$.
 
-### Problem 1
+### Task 1
 
 A resistor $R = 40\,\Omega$, a coil $L = 0.20\,\mathrm{H}$ and a capacitor $C = 100\,\mu\mathrm{F}$ are connected in series to $230\,\mathrm{V}$, $50\,\mathrm{Hz}$. (a) Calculate the current and the phase angle; is the circuit inductive or capacitive? (b) Calculate $P$, $Q$ and $S$. (c) Calculate the voltages across the individual elements and explain why $U_L$ is greater than the source voltage. (d) At what frequency would the current be greatest, and how large would it then be, at the same r.m.s. voltage?
 
@@ -194,7 +194,7 @@ A resistor $R = 40\,\Omega$, a coil $L = 0.20\,\mathrm{H}$ and a capacitor $C = 
 9. Then $I_0 = \dfrac{230}{40}\,\mathrm{A} = 5.75\,\mathrm{A}$, $P = 230 \cdot 5.75\,\mathrm{W} \approx 1323\,\mathrm{W}$; at resonance $X_L = X_C = \omega_0 L = \sqrt{L/C}$, so the voltage across the coil and across the capacitor is $I_0\sqrt{L/C} \approx 5.75 \cdot 44.7\,\mathrm{V} \approx 257\,\mathrm{V}$ each.
 10. Answer: $I \approx 4.55\,\mathrm{A}$, $\varphi \approx 37.8^\circ$ (inductive); $P \approx 826\,\mathrm{W}$, $Q \approx 640\,\mathrm{var}$, $S \approx 1045\,\mathrm{VA}$; $U_R \approx 182\,\mathrm{V}$, $U_L \approx 286\,\mathrm{V}$, $U_C \approx 145\,\mathrm{V}$; the greatest current $5.75\,\mathrm{A}$ flows at $f_0 \approx 35.6\,\mathrm{Hz}$.
 
-### Problem 2
+### Task 2
 
 Let $u = \sqrt{2}\,U\sin\omega t$ be the voltage across a load and $i = \sqrt{2}\,I\sin(\omega t - \varphi)$ the current through it. Derive the instantaneous power $p(t)$ and prove that the average power is $P = UI\cos\varphi$. Justify whether an ideal coil consumes active power, and show that for $R$ and $L$ in series $P = I^2 R$.
 

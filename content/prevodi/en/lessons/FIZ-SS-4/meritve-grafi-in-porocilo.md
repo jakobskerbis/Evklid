@@ -17,11 +17,11 @@ Nika's previous report came back with comments: “A result without an error is 
 
 | $l$ [m] | $t_{10}$ [s] | $T$ [s] | $T^2$ [s²] |
 |---|---|---|---|
-| 0,20 | 9,0 | 0,90 | 0,81 |
-| 0,40 | 12,7 | 1,27 | 1,61 |
-| 0,60 | 15,5 | 1,55 | 2,40 |
-| 0,80 | 17,9 | 1,79 | 3,20 |
-| 1,00 | 20,1 | 2,01 | 4,04 |
+| 0.20 | 9.0 | 0.90 | 0.81 |
+| 0.40 | 12.7 | 1.27 | 1.61 |
+| 0.60 | 15.5 | 1.55 | 2.40 |
+| 0.80 | 17.9 | 1.79 | 3.20 |
+| 1.00 | 20.1 | 2.01 | 4.04 |
 
 The stopwatch is started and stopped by hand, so the error in the time is about $0.2\,\mathrm{s}$. Because this error is spread over ten oscillations, the error in the period is only $0.02\,\mathrm{s}$.
 

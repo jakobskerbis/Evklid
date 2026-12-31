@@ -47,13 +47,13 @@ The result contains only initial and final values, so $S$ is a state function (w
 | transfer with work | $W$ | none |
 | isolated system | is conserved | does not decrease |
 
-**Theorem (second law).** For every change in a closed system that receives heat at the temperature of the surroundings $T_\mathrm{ok}$, the **Clausius inequality** holds:
+**Theorem (second law).** For every change in a closed system that receives heat at the temperature of the surroundings $T_\mathrm{surr}$, the **Clausius inequality** holds:
 
-$$\mathrm{d}S \ge \frac{\delta Q}{T_\mathrm{ok}}$$
+$$\mathrm{d}S \ge \frac{\delta Q}{T_\mathrm{surr}}$$
 
 The equality holds for reversible changes, the strict inequality for irreversible ones. In an isolated system $\delta Q = 0$, so $\Delta S \ge 0$. The system and its surroundings together form an isolated system:
 
-$$\Delta S_\mathrm{tot} = \Delta S + \Delta S_\mathrm{ok} \ge 0 \qquad \Delta S_\mathrm{ok} = -\frac{Q}{T_\mathrm{ok}}$$
+$$\Delta S_\mathrm{tot} = \Delta S + \Delta S_\mathrm{surr} \ge 0 \qquad \Delta S_\mathrm{surr} = -\frac{Q}{T_\mathrm{surr}}$$
 
 The expression for the surroundings holds if they are large enough for their temperature not to change. The spontaneous changes are therefore those in which the **total** entropy increases.
 
@@ -91,7 +91,7 @@ Here $x_i$ is the mole fraction of component $i$, and $n$ the total amount of su
 1. Write down the initial and final states of the system and the temperature of the surroundings.
 2. Build a reversible path between the states from the steps in the table above and add up $\Delta S$.
 3. From the first law determine the **actual** heat $Q$; at constant pressure this is $\Delta H$.
-4. Calculate $\Delta S_\mathrm{ok} = -Q/T_\mathrm{ok}$ and add. A positive sum means a spontaneous change, zero means equilibrium, and a negative sum means that the reverse change is spontaneous.
+4. Calculate $\Delta S_\mathrm{surr} = -Q/T_\mathrm{surr}$ and add. A positive sum means a spontaneous change, zero means equilibrium, and a negative sum means that the reverse change is spontaneous.
 
 ### The heat engine: how much work we may expect
 
@@ -158,11 +158,11 @@ Lowering $T_\mathrm{C}$. What matters is the ratio $T_\mathrm{C}/T_\mathrm{H}$, 
 
 In a transport box for samples $500\,\mathrm{g}$ of ice melts at $273.15\,\mathrm{K}$. The heat comes from a room at $293.15\,\mathrm{K}$. The specific latent heat of fusion of ice is $334\,\mathrm{J/g}$. By how much do the entropies of the ice, of the room and of both together change?
 
-**Podatki:** $m = 500\,\mathrm{g}$, $q_\mathrm{t} = 334\,\mathrm{J/g}$, $T = 273.15\,\mathrm{K}$, $T_\mathrm{ok} = 293.15\,\mathrm{K}$
-**Iščemo:** $\Delta S$, $\Delta S_\mathrm{ok}$, $\Delta S_\mathrm{tot}$
+**Podatki:** $m = 500\,\mathrm{g}$, $q_\mathrm{t} = 334\,\mathrm{J/g}$, $T = 273.15\,\mathrm{K}$, $T_\mathrm{surr} = 293.15\,\mathrm{K}$
+**Iščemo:** $\Delta S$, $\Delta S_\mathrm{surr}$, $\Delta S_\mathrm{tot}$
 
 :::formula
-$\Delta S = \dfrac{Q}{T}$, $\quad\Delta S_\mathrm{ok} = -\dfrac{Q}{T_\mathrm{ok}}$, $\quad Q = m\,q_\mathrm{t}$
+$\Delta S = \dfrac{Q}{T}$, $\quad\Delta S_\mathrm{surr} = -\dfrac{Q}{T_\mathrm{surr}}$, $\quad Q = m\,q_\mathrm{t}$
 :::
 
 **Rešitev:**
@@ -171,7 +171,7 @@ $\Delta S = \dfrac{Q}{T}$, $\quad\Delta S_\mathrm{ok} = -\dfrac{Q}{T_\mathrm{ok}
 2. The ice melts at the equilibrium temperature, so $\Delta S = \frac{167\,000}{273.15}\,\mathrm{J/K} \approx 611.4\,\mathrm{J/K}$.
 3. The room gives out the same heat at a higher temperature:
 
-$$\Delta S_\mathrm{ok} = -\frac{167\,000}{293.15}\,\mathrm{J/K} \approx -569.7\,\mathrm{J/K}$$
+$$\Delta S_\mathrm{surr} = -\frac{167\,000}{293.15}\,\mathrm{J/K} \approx -569.7\,\mathrm{J/K}$$
 
 4. Total: $611.4\,\mathrm{J/K} - 569.7\,\mathrm{J/K} = 41.7\,\mathrm{J/K}$.
 5. Answer: the entropy of the ice increases by $611\,\mathrm{J/K}$, that of the room decreases by $570\,\mathrm{J/K}$, and the total increases by $42\,\mathrm{J/K}$. Melting in a warm room is spontaneous.
@@ -260,15 +260,15 @@ $$\Delta H = 509 + 6.3 \cdot (298 - 348) = 194\,\mathrm{kJ/mol}$$
 4. Add the surroundings as well and decide.
 
 :::premisli
-What are $\Delta S_\mathrm{ok}$ and $\Delta S_\mathrm{tot}$? Does lysozyme unfold by itself?
+What are $\Delta S_\mathrm{surr}$ and $\Delta S_\mathrm{tot}$? Does lysozyme unfold by itself?
 ---
-$\Delta S_\mathrm{ok} = -\frac{194}{298} \approx -0.651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, in total $0.486 - 0.651 = -0.165\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. The sum is negative, so unfolding at $25\,^\circ\mathrm{C}$ is not spontaneous, even though the entropy of the protein with its water increases.
+$\Delta S_\mathrm{surr} = -\frac{194}{298} \approx -0.651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, in total $0.486 - 0.651 = -0.165\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. The sum is negative, so unfolding at $25\,^\circ\mathrm{C}$ is not spontaneous, even though the entropy of the protein with its water increases.
 :::
 
 ## Pogoste napake
 
 - **“Entropy cannot decrease.”** This holds for an isolated system. Water in a freezer loses entropy because it gives it out to the surroundings at the same time. Always check the sum of the system and the surroundings.
-- **$\Delta S = Q/T$ with the actual heat.** For an irreversible change the actual $Q/T_\mathrm{ok}$ tells you what happens to the surroundings, but it is too small for the system. For the system, find a substitute reversible path.
+- **$\Delta S = Q/T$ with the actual heat.** For an irreversible change the actual $Q/T_\mathrm{surr}$ tells you what happens to the surroundings, but it is too small for the system. For the system, find a substitute reversible path.
 - **Degrees Celsius in the Carnot formula.** The expression $1 - 15/90 = 0.83$ is wrong, because a ratio of temperatures makes no sense on a scale with an arbitrary zero. Convert to kelvins: $0.207$.
 - **Attributing an efficiency below $100\,\%$ only to friction.** Even a completely reversible engine has to give out heat, otherwise it does not get rid of the entropy it has received. Friction only moves it further from the limit.
 - **Adiabatic means $\Delta S = 0$.** This is true only for a reversible adiabatic change. In a sudden adiabatic expansion the entropy of the gas increases.
@@ -281,7 +281,7 @@ $$\Delta S = \int \frac{\delta Q_\mathrm{rev}}{T}$$
 
 - **Second law:** the entropy of an isolated system does not decrease. In a spontaneous change the total entropy increases, in a reversible one it stays the same.
 
-$$\Delta S_\mathrm{tot} = \Delta S - \frac{Q}{T_\mathrm{ok}} \ge 0$$
+$$\Delta S_\mathrm{tot} = \Delta S - \frac{Q}{T_\mathrm{surr}} \ge 0$$
 
 - **Ideal gas:** $\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$.
 - **Phase transition** at the equilibrium temperature: $\Delta S = \Delta H/T$.
@@ -301,9 +301,9 @@ You must be able to state:
 - Carnot's theorem with its proof, and a description of the four steps of the Carnot cycle;
 - why we calculate an irreversible change along a substitute path.
 
-### Problem 1
+### Task 1
 
-When a vaccine is freeze-dried, the water in the vial supercools and freezes only at $-10\,^\circ\mathrm{C}$. For $1.00\,\mathrm{mol}$ of water calculate $\Delta S$, $\Delta S_\mathrm{ok}$ and $\Delta S_\mathrm{tot}$ if the shelf is at $263.15\,\mathrm{K}$. Data: $\Delta H_\mathrm{fus}(273.15\,\mathrm{K}) = 6010\,\mathrm{J/mol}$, $C_p(\mathrm{l}) = 75.3$ and $C_p(\mathrm{s}) = 37.7\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+When a vaccine is freeze-dried, the water in the vial supercools and freezes only at $-10\,^\circ\mathrm{C}$. For $1.00\,\mathrm{mol}$ of water calculate $\Delta S$, $\Delta S_\mathrm{surr}$ and $\Delta S_\mathrm{tot}$ if the shelf is at $263.15\,\mathrm{K}$. Data: $\Delta H_\mathrm{fus}(273.15\,\mathrm{K}) = 6010\,\mathrm{J/mol}$, $C_p(\mathrm{l}) = 75.3$ and $C_p(\mathrm{s}) = 37.7\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
 
 **Rešitev:**
 
@@ -319,14 +319,14 @@ $$\Delta S = 2.81 - 22.00 - 1.41 = -20.60\,\mathrm{J/K}$$
 
 $$\Delta H = 75.3 \cdot 10 - 6010 - 37.7 \cdot 10 = -5634\,\mathrm{J}$$
 
-7. The shelf receives this heat: $\Delta S_\mathrm{ok} = \frac{5634}{263.15}\,\mathrm{J/K} \approx 21.41\,\mathrm{J/K}$.
+7. The shelf receives this heat: $\Delta S_\mathrm{surr} = \frac{5634}{263.15}\,\mathrm{J/K} \approx 21.41\,\mathrm{J/K}$.
 8. We add:
 
 $$\Delta S_\mathrm{tot} = 21.41\,\mathrm{J/K} - 20.60\,\mathrm{J/K} = 0.81\,\mathrm{J/K}$$
 
 9. Answer: the total entropy increases by $0.81\,\mathrm{J/K}$. The freezing is spontaneous, even though the entropy of the water decreases.
 
-### Problem 2
+### Task 2
 
 After a batch reaction (we fill the reactor, empty it and start again) $1000\,\mathrm{kg}$ of water at $90\,^\circ\mathrm{C}$ is left; the surroundings are at $15\,^\circ\mathrm{C}$. The specific heat capacity of water is $c = 4180\,\mathrm{J\,kg^{-1}\,K^{-1}}$. Derive an expression for the maximum work obtainable from cooling the water to the temperature of the surroundings, calculate it, and explain why the Carnot formula with $T_\mathrm{H} = 363.15\,\mathrm{K}$ gives too much.
 
@@ -348,7 +348,7 @@ $$W_\mathrm{max} = 313.5\,\mathrm{MJ} - 278.6\,\mathrm{MJ} = 34.9\,\mathrm{MJ}$$
 
 6. Answer: we obtain at most $34.9\,\mathrm{MJ}$, that is, $11.1\,\%$ of the heat. The Carnot limit of $20.7\,\%$ holds only for the first joule; as the water cools, the hot temperature falls and every further joule is worth less.
 
-### Problem 3
+### Task 3
 
 (a) State Carnot's theorem precisely. (b) With an ideal gas as the working substance, derive the efficiency of the Carnot cycle without using entropy. (c) Justify whether the folding of a protein into an ordered form violates the second law.
 
@@ -439,13 +439,13 @@ puščica: 2; 300 -> 2; 450 | | levo | modra debelo
 + Crystallisation gives out heat, and the entropy of the surroundings increases by more than the entropy of the system decreases.
 - The change is reversible, because the two entropies cancel out.
 ~ In a spontaneous change they do not cancel: the sum is greater than zero.
-> Spontaneity requires $\Delta S - Q/T_\mathrm{ok} > 0$. With $\Delta S < 0$ we must have $Q < 0$, so in that case crystallisation is exothermic.
+> Spontaneity requires $\Delta S - Q/T_\mathrm{surr} > 0$. With $\Delta S < 0$ we must have $Q < 0$, so in that case crystallisation is exothermic.
 
 :::simboli
 S | entropy | \Delta S = \int \frac{\delta Q_\mathrm{rev}}{T} | J/K | state function
 \Delta S | entropy change of the system | \Delta S = \int \frac{\delta Q_\mathrm{rev}}{T} | J/K
-\Delta S_\mathrm{ok} | entropy change of the surroundings | \Delta S_\mathrm{ok} = -\frac{Q}{T_\mathrm{ok}} | J/K
-\Delta S_\mathrm{tot} | total entropy change | \Delta S_\mathrm{tot} = \Delta S + \Delta S_\mathrm{ok} | J/K | never negative
+\Delta S_\mathrm{surr} | entropy change of the surroundings | \Delta S_\mathrm{surr} = -\frac{Q}{T_\mathrm{surr}} | J/K
+\Delta S_\mathrm{tot} | total entropy change | \Delta S_\mathrm{tot} = \Delta S + \Delta S_\mathrm{surr} | J/K | never negative
 \delta | small contribution that depends on the path | | | $\delta Q$ is not an exact differential
 Q | heat received | | J | negative if the system gives it out
 Q_\mathrm{rev} | heat received in a reversible change | | J
@@ -462,7 +462,7 @@ W_\mathrm{loss} | lost work | W_\mathrm{loss} = T_\mathrm{C}\,\Delta S_\mathrm{t
 T | absolute temperature | | K
 T_1, T_2 | initial and final temperature | | K
 T_0 | temperature of the surroundings | | K
-T_\mathrm{ok} | temperature of the surroundings | | K
+T_\mathrm{surr} | temperature of the surroundings | | K
 T_\mathrm{H}, T_\mathrm{H}' | temperature of the hot reservoir | | K
 T_\mathrm{C} | temperature of the cold reservoir | | K
 T_\mathrm{m} | equilibrium temperature of the folded and unfolded forms | | K

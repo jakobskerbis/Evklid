@@ -229,7 +229,7 @@ You must be able to state:
 - the CIP rules and the procedure for R/S, also when group 4 points towards the observer;
 - the upper limit $2^n$ and how meso forms reduce the number of stereoisomers.
 
-### Exercise 1
+### Task 1
 
 A racemic acid ($10.0\,\mathrm{g}$) is resolved with a pure chiral amine: the diastereomeric salts have different solubilities, the crystals give $3.80\,\mathrm{g}$ of acid after acidification, and the rest remains in the mother liquor. A solution of the acid from the crystals with $c = 0.0500\,\mathrm{g/mL}$ in a $1.00\,\mathrm{dm}$ cell gives a rotation of $\alpha = -1.53^\circ$. The pure (S)-enantiomer has $[\alpha] = -34.0^\circ$. There are no losses. Calculate (a) $\mathrm{ee}$ and the mass of (S) in the acid from the crystals, (b) the yield of (S) relative to the maximum possible, (c) $\mathrm{ee}$ of the acid in the mother liquor and the angle $\alpha$ measured for its solution at the same $c$ and $l$.
 
@@ -244,7 +244,7 @@ A racemic acid ($10.0\,\mathrm{g}$) is resolved with a pure chiral amine: the di
 7. (R) has $[\alpha] = +34.0^\circ$ (the enantiomer, opposite sign), so $[\alpha] = 0.552 \cdot 34.0 = +18.8^\circ$ and $\alpha = 18.8 \cdot 1.00 \cdot 0.0500 = +0.94^\circ$.
 8. Answer: the acid from the crystals has $\mathrm{ee} = 90\,\%$ and contains $3.61\,\mathrm{g}$ of (S), which is $72.2\,\%$ of the maximum yield; the acid in the mother liquor has $\mathrm{ee} = 55.2\,\%$ (R) and gives a rotation of $+0.94^\circ$.
 
-### Exercise 2
+### Task 2
 
 State the exact definition of a chiral molecule and prove that swapping two groups on a stereocentre gives the enantiomer. Then give reasons whether these statements are correct: (i) every molecule with a stereocentre is chiral; (ii) every chiral molecule has a stereocentre.
 

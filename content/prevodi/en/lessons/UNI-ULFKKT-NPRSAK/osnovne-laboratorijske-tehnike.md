@@ -55,12 +55,12 @@ In a narrow tube the surface of water curves downwards. This curve is called the
 
 Glassware is calibrated at $20\,^\circ\mathrm{C}$; a hot liquid in a volumetric flask gives the wrong volume.
 
-**Filtration: coffee filter versus filter paper.** Filtration separates a solid from a liquid. The solid that stays on the filter is the **precipitate**; the liquid that runs through is the **filtrate**. As with coffee, dissolved substances pass through. That is why the filtrate from the puddle was clear but not pure: the white ring on the plate was dissolved salts. Soil does the same with rainwater. Sand holds back the particles, while dissolved minerals reach the groundwater and mineral water.
+**Filtration: coffee filter versus filter paper.** Filtration separates a solid from a liquid. The solid that stays on the filter is the **residue**; the liquid that runs through is the **filtrate**. As with coffee, dissolved substances pass through. That is why the filtrate from the puddle was clear but not pure: the white ring on the plate was dissolved salts. Soil does the same with rainwater. Sand holds back the particles, while dissolved minerals reach the groundwater and mineral water.
 
 In the laboratory we choose one of two ways:
 
-- **Gravity filtration.** A glass funnel, filter paper, the liquid flows because of its weight. Fluted paper has a larger area and filters faster; we use it when we need the filtrate. We use smoothly folded paper when we are collecting the precipitate.
-- **Suction (vacuum) filtration.** A Büchner funnel with a flat paper on a suction flask, which we connect to a water aspirator. The reduced pressure pulls the liquid through. It is fast, and the precipitate is left almost dry. This is how we collect crystals.
+- **Gravity filtration.** A glass funnel, filter paper, the liquid flows because of its weight. Fluted paper has a larger area and filters faster; we use it when we need the filtrate. We use smoothly folded paper when we are collecting the solid.
+- **Suction (vacuum) filtration.** A Büchner funnel with a flat paper on a suction flask, which we connect to a water aspirator. The reduced pressure pulls the liquid through. It is fast, and the solid is left almost dry. This is how we collect crystals.
 
 In gravity filtration the paper ends $1\,\mathrm{cm}$ below the rim of the funnel, and we moisten it so that it sticks. We pour the liquid down a glass rod, and its level stays below the edge of the paper. The tip of the funnel touches the wall of the beaker so that the filtrate does not splash. Filter papers differ in pore size: for a fine precipitate we need a denser one, which filters more slowly.
 
@@ -202,7 +202,7 @@ You must be able to state:
 - the definition of solubility and yield, the theorem $\eta_\mathrm{max} = 1 - S(T_2)/S(T_1)$ with its conditions and derivation, and the condition for an impurity to stay in the mother liquor;
 - the steps of recrystallisation and the reason for each (hot filtration, slow cooling, rinsing with cold solvent).
 
-### Problem 1
+### Task 1
 
 A sample contains $52.0\,\mathrm{g}$ of $\mathrm{KNO_3}$ and $8.0\,\mathrm{g}$ of $\mathrm{NaCl}$. At $80\,^\circ\mathrm{C}$ you dissolve it in water, using $10\,\%$ more than the smallest necessary amount (so that it does not crystallise during the hot filtration), and cool it to $20\,^\circ\mathrm{C}$. We rinse the crystals with $5.0\,\mathrm{g}$ of water at $0\,^\circ\mathrm{C}$, which becomes saturated with $\mathrm{KNO_3}$ in the process. Solubilities per $100\,\mathrm{g}$ of water: $\mathrm{KNO_3}$ $169\,\mathrm{g}$ ($80\,^\circ\mathrm{C}$), $31.6\,\mathrm{g}$ ($20\,^\circ\mathrm{C}$), $13.3\,\mathrm{g}$ ($0\,^\circ\mathrm{C}$); $\mathrm{NaCl}$ $35.9\,\mathrm{g}$ ($20\,^\circ\mathrm{C}$). The salts do not affect each other's solubility. (a) How much pure $\mathrm{KNO_3}$ do you get, and what is the yield? (b) You evaporate the mother liquor to half of its water and cool it to $20\,^\circ\mathrm{C}$ again. How much $\mathrm{KNO_3}$ crystallises in the second crop, and is this crop pure?
 
@@ -218,7 +218,7 @@ A sample contains $52.0\,\mathrm{g}$ of $\mathrm{KNO_3}$ and $8.0\,\mathrm{g}$ o
 8. $\mathrm{NaCl}$ dissolves only up to $0.359 \cdot 16.9 \approx 6.1\,\mathrm{g}$, so $8.0 - 6.1 \approx 1.9\,\mathrm{g}$ of $\mathrm{NaCl}$ crystallises as well.
 9. Answer: the first crop gives about $40.6\,\mathrm{g}$ of pure $\mathrm{KNO_3}$ with a yield of $78\,\%$. The second crop has about $5.3\,\mathrm{g}$ of $\mathrm{KNO_3}$, but about $1.9\,\mathrm{g}$ of $\mathrm{NaCl}$ crystallises with it, so it is not pure and has to be recrystallised again.
 
-### Problem 2
+### Task 2
 
 Define precisely the solubility and the yield of a recrystallisation. State the conditions and derive the expression for the maximum yield. Justify whether it makes sense to purify $\mathrm{NaCl}$ by recrystallisation from water if its solubility is $39.2\,\mathrm{g}$ per $100\,\mathrm{g}$ of water at $100\,^\circ\mathrm{C}$ and $35.9\,\mathrm{g}$ at $20\,^\circ\mathrm{C}$.
 
@@ -322,7 +322,7 @@ m_\mathrm{v} | mass of water for dissolving | | g | at 80 °C, 169 g of KNO₃ d
 m_\mathrm{crystals} | mass of the crystals formed | | g |
 d | resolution of the balance (last decimal place) | | g |
 \delta | relative uncertainty | \delta = \dfrac{\Delta m}{m} | – | minimum weight d/δ_max
-S | solubility at temperature T | | g na 100 g topila | S(T₁), S(T₂), S_n for an impurity
+S | solubility at temperature T | | g per 100 g of solvent | S(T₁), S(T₂), S_n for an impurity
 T_1 | temperature of dissolving | | °C |
 T_2 | final temperature of cooling | | °C |
 m_0 | mass of the pure substance in the sample | | g |

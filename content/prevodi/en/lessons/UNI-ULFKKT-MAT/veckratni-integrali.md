@@ -284,7 +284,7 @@ z | third coordinate (height) | | |
 V | volume of the solid (dV is the volume element) | V = \iiint_T 1\, dV | |
 g_1 | lower limit for z | | |
 g_2 | upper limit for z | | |
-J | Jacobian determinant | J = \frac{\partial(x, y)}{\partial(u, v)} | | |J| pove povečanje ploščine; polarno J = r
+J | Jacobian determinant | J = \frac{\partial(x, y)}{\partial(u, v)} | | |J| gives the enlargement of area; in polar coordinates J = r
 u, v | new variables in the change of variables | | | x = x(u, v), y = y(u, v)
 m | mass of the body | m = \iiint_T \rho\, dV | kg
 \varphi | polar angle in the xy-plane | | | φ ∈ [0, 2π)

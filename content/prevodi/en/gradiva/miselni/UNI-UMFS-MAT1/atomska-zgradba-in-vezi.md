@@ -19,7 +19,7 @@ stanje: osnutek
 - Properties from bonds
   - a metal is malleable, the cloud remains after slip
   - an ionic crystal cleaves, like charges meet
-  - mistake: a strong bond is not toughness
+  - careful: a strong bond is not toughness
 - Mixed bonds
   - $p_\mathrm{i} = 1 - e^{-0.25(\Delta\chi)^2}$
   - $\mathrm{Al_2O_3}$ about $57\,\%$ ionic

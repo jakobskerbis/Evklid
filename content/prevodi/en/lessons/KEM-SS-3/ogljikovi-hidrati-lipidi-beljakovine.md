@@ -185,7 +185,7 @@ $w(\mathrm{O}) = \dfrac{x \cdot A_\mathrm{r}(\mathrm{O})}{M_\mathrm{r}}$, where 
 An astronaut on the ISS needs about $12\,000\,\mathrm{kJ}$ of energy per day. How many grams of food would they need if they got all the energy from carbohydrates ($17\,\mathrm{kJ/g}$), and how many if they got it from fats ($37\,\mathrm{kJ/g}$)? How much cargo mass would be saved per day?
 
 **Podatki:** $E = 12\,000\,\mathrm{kJ}$, $e_\mathrm{OH} = 17\,\mathrm{kJ/g}$ (carbohydrates), $e_\mathrm{M} = 37\,\mathrm{kJ/g}$ (fats)
-**Iščemo:** the masses $m_\mathrm{OH}$ and $m_\mathrm{M}$ and the difference between them
+**Iščemo:** the masses $m_\mathrm{carb}$ and $m_\mathrm{M}$ and the difference between them
 
 :::formula
 $m = \dfrac{E}{e}$
@@ -193,7 +193,7 @@ $m = \dfrac{E}{e}$
 
 **Rešitev:**
 
-1. From carbohydrates: $m_\mathrm{OH} = \dfrac{12\,000\,\mathrm{kJ}}{17\,\mathrm{kJ/g}} \approx 705.9\,\mathrm{g}$. We divide because $e$ tells us how much energy one gram gives.
+1. From carbohydrates: $m_\mathrm{carb} = \dfrac{12\,000\,\mathrm{kJ}}{17\,\mathrm{kJ/g}} \approx 705.9\,\mathrm{g}$. We divide because $e$ tells us how much energy one gram gives.
 2. From fats: $m_\mathrm{M} = \dfrac{12\,000\,\mathrm{kJ}}{37\,\mathrm{kJ/g}} \approx 324.3\,\mathrm{g}$.
 3. Difference: $705.9\,\mathrm{g} - 324.3\,\mathrm{g} = 381.6\,\mathrm{g}$.
 4. Answer: with carbohydrates they would need around $706\,\mathrm{g}$ of food per day, with fats around $324\,\mathrm{g}$; the difference is almost $382\,\mathrm{g}$ per day. (Of course, astronauts also need proteins and vitamins.)

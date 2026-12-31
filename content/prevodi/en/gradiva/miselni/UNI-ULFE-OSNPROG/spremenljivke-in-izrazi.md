@@ -15,7 +15,7 @@ stanje: osnutek
 - Arithmetic
   - `/` always `float`
   - `a == b * (a // b) + a % b`
-  - mistake: `^` is not a power
+  - careful: `^` is not a power
   - rounding up: `(n + k - 1) // k`
 - Operator precedence
   - `**` from the right: `2 ** 3 ** 2` is 512

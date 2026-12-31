@@ -72,11 +72,11 @@ For a rough assessment of adult body mass we use the **body mass index** (BMI): 
 
 A bricklayer has a sandwich and a yoghurt for his snack. Together they contain $70\,\mathrm{g}$ of carbohydrates, $25\,\mathrm{g}$ of proteins and $18\,\mathrm{g}$ of fats. How much energy does the snack give him?
 
-**Podatki:** $m_\mathrm{OH} = 70\,\mathrm{g}$, $m_\mathrm{B} = 25\,\mathrm{g}$, $m_\mathrm{M} = 18\,\mathrm{g}$; $17\,\mathrm{kJ/g}$ for carbohydrates and proteins, $37\,\mathrm{kJ/g}$ for fats
+**Podatki:** $m_\mathrm{carb} = 70\,\mathrm{g}$, $m_\mathrm{B} = 25\,\mathrm{g}$, $m_\mathrm{M} = 18\,\mathrm{g}$; $17\,\mathrm{kJ/g}$ for carbohydrates and proteins, $37\,\mathrm{kJ/g}$ for fats
 **Iščemo:** the energy $E$
 
 :::formula
-$E = 17\,m_\mathrm{OH} + 17\,m_\mathrm{B} + 37\,m_\mathrm{M}$ (masses in g, $E$ in kJ)
+$E = 17\,m_\mathrm{carb} + 17\,m_\mathrm{B} + 37\,m_\mathrm{M}$ (masses in g, $E$ in kJ)
 :::
 
 **Rešitev:**
@@ -246,8 +246,8 @@ vrednost: 666/2281 | 0.292
 >>
 
 :::simboli
-E | energy of the food | E = 17\,m_\mathrm{OH} + 17\,m_\mathrm{B} + 37\,m_\mathrm{M} | kJ | we put in the masses in grams
-m_\mathrm{OH} | mass of carbohydrates | | g
+E | energy of the food | E = 17\,m_\mathrm{carb} + 17\,m_\mathrm{B} + 37\,m_\mathrm{M} | kJ | we put in the masses in grams
+m_\mathrm{carb} | mass of carbohydrates | | g
 m_\mathrm{B} | mass of proteins | | g
 m_\mathrm{M} | mass of fats | | g
 \Delta E | daily energy deficit | \Delta E = E_\mathrm{p} - E_\mathrm{v} | kJ

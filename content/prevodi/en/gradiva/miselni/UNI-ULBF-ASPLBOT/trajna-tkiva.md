@@ -10,7 +10,7 @@ stanje: osnutek
 - Dermal tissue
   - epidermis: cuticle, stomata, hairs
   - periderm with cork from the cork cambium
-  - stomata: $N = (g_\mathrm{sp} + g_\mathrm{up}) \cdot S$
+  - stomata: $N = (g_\mathrm{low} + g_\mathrm{up}) \cdot S$
 - Parenchyma
   - living cells, thin wall, large vacuole
   - assimilatory, storage, air-storing, water-storing

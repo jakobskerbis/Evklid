@@ -70,8 +70,8 @@ x | extension of the spring | | m |
 | | |
 |---|---|
 | Work | $A = F s \cos \varphi$ |
-| Energies | $W_k = \dfrac{m v^2}{2}$, $\; W_p = m g h$, $\; W_{pr} = \dfrac{k x^2}{2}$ |
-| Theorem | $A_{\text{ext}} = \Delta W_k + \Delta W_p + \Delta W_{pr}$ |
+| Energies | $W_k = \dfrac{m v^2}{2}$, $\; W_p = m g h$, $\; W_{el} = \dfrac{k x^2}{2}$ |
+| Theorem | $A_{\text{ext}} = \Delta W_k + \Delta W_p + \Delta W_{el}$ |
 | Power, efficiency | $P = \dfrac{A}{t} = F v$, $\; \eta = \dfrac{A_{\text{useful}}}{A_{\text{in}}}$ |
 | Pressure, upthrust | $p = \dfrac{F}{S}$, $\; p = \rho g h$, $\; F_{b} = \rho_t g V$ |
 
@@ -82,8 +82,8 @@ s | displacement | | m |
 \varphi | angle between the force and the displacement | | ^\circ |
 W_k | kinetic energy | W_k = \dfrac{m v^2}{2} | J |
 W_p | potential energy | W_p = m g h | J |
-W_{pr} | elastic potential energy | W_{pr} = \dfrac{k x^2}{2} | J |
-\Delta W_k, \Delta W_p, \Delta W_{pr} | change in kinetic, potential, elastic potential energy | | J |
+W_{el} | elastic potential energy | W_{el} = \dfrac{k x^2}{2} | J |
+\Delta W_k, \Delta W_p, \Delta W_{el} | change in kinetic, potential, elastic potential energy | | J |
 m | mass | | kg |
 v | velocity | | m/s | in $P = F v$ the velocity of the object pulled by the force
 g | acceleration due to gravity | | m/s^2 |

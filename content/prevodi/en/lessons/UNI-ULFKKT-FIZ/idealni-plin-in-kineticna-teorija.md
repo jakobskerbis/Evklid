@@ -207,7 +207,7 @@ You must be able to state:
 - the equipartition theorem with its conditions and $W_n = \tfrac{f}{2}nRT$ for monatomic, diatomic and non-linear molecules;
 - the definitions of $C_V$ and $C_p$, the proof of Mayer's relation and the justification of why $\Delta W_n = nC_V\Delta T$ for every process of an ideal gas.
 
-### Problem 1
+### Task 1
 
 Rigid containers A ($V_A = 2.0\,\mathrm{L}$) and B ($V_B = 3.0\,\mathrm{L}$) are connected by a thin tube with a closed valve; both are thermally insulated from the surroundings. A contains helium at $300\,\mathrm{K}$ and $2.0\,\mathrm{bar}$, and B contains helium at $450\,\mathrm{K}$ and $1.0\,\mathrm{bar}$. We open the valve and wait for equilibrium to be established. Calculate the final pressure, the final temperature and the final root-mean-square speed of the helium atoms. Justify whether the final pressure would change if both containers held nitrogen instead of helium. $R = 8.314\,\mathrm{J/(mol\,K)}$, $M(\mathrm{He}) = 4.0\,\mathrm{g/mol}$; neglect the volume of the tube.
 
@@ -221,7 +221,7 @@ Rigid containers A ($V_A = 2.0\,\mathrm{L}$) and B ($V_B = 3.0\,\mathrm{L}$) are
 6. For nitrogen $W_n = \tfrac{5}{2}pV$; the factor $\tfrac{f}{2}$ cancels in the equation from step 3, so the final pressure is again $1.4\,\mathrm{bar}$ (and $T$ is also the same), as long as the gas in both containers is the same.
 7. Answer: the final pressure is $1.4\,\mathrm{bar}$, the final temperature about $350\,\mathrm{K}$ and the root-mean-square speed of the helium atoms about $1480\,\mathrm{m/s}$; with nitrogen the pressure would be the same.
 
-### Problem 2
+### Task 2
 
 State the equipartition theorem precisely, with its conditions. Derive the molar heat capacities $C_V$ and $C_p$ for a monatomic and a diatomic ideal gas at room temperature, prove Mayer's relation and justify whether the adiabatic index of water vapour (a non-linear molecule) at moderate temperatures is greater or less than $1.40$.
 

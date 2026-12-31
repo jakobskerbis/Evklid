@@ -73,10 +73,10 @@ Bone. New cells and nutrients arrive through the blood vessels, osteoblasts buil
 The soup bone from the introduction has a mass of $400\,\mathrm{g}$. The mass fraction of mineral is $65\,\%$, of the organic part $25\,\%$ and of water $10\,\%$. The organic part is $90\,\%$ collagen. How much collagen is there in the bone?
 
 **Podatki:** $m = 400\,\mathrm{g}$, $w_\mathrm{min} = 65\,\%$, $w_\mathrm{org} = 25\,\%$, $w_\mathrm{water} = 10\,\%$, fraction of collagen in the organic part $90\,\%$
-**Iščemo:** the mass of collagen $m_\mathrm{kol}$
+**Iščemo:** the mass of collagen $m_\mathrm{col}$
 
 :::formula
-$m_\mathrm{org} = w_\mathrm{org} \cdot m$, then $m_\mathrm{kol} = 0.90 \cdot m_\mathrm{org}$
+$m_\mathrm{org} = w_\mathrm{org} \cdot m$, then $m_\mathrm{col} = 0.90 \cdot m_\mathrm{org}$
 :::
 
 **Rešitev:**
@@ -266,7 +266,7 @@ It is similar with collagen: in the helical part of a chain with $1014$ amino ac
 m | mass of the bone | | g
 w_\mathrm{org} | mass fraction of the organic part of bone | | – | in per cent
 m_\mathrm{org} | mass of the organic part of the bone | m_\mathrm{org} = w_\mathrm{org} \cdot m | g
-m_\mathrm{kol} | mass of collagen | m_\mathrm{kol} = 0.90 \cdot m_\mathrm{org} | g | collagen is 90 % of the organic part
+m_\mathrm{col} | mass of collagen | m_\mathrm{col} = 0.90 \cdot m_\mathrm{org} | g | collagen is 90 % of the organic part
 m_\mathrm{Ca} | mass of calcium in the skeleton | | g | about 1000 g in an adult
 m_\mathrm{day} | mass of calcium renewed in one day | m_\mathrm{day} = \dfrac{0.10 \cdot m_\mathrm{Ca}}{365} | mg
 c | mass concentration of calcium in milk | | mg/mL | 120 mg per 100 mL
