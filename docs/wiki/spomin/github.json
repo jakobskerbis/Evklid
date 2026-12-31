@@ -1,6 +1,30 @@
 {
  "pri": [
   {
+   "number": 1733,
+   "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a"
+   }
+  },
+  {
+   "number": 1732,
+   "title": "Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-fsvpsk"
+   }
+  },
+  {
+   "number": 1731,
+   "title": "Bump js-yaml from 4.3.2 to 4.3.3 in /mobile",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/mobile/js-yaml-4.3.3"
+   }
+  },
+  {
    "number": 1728,
    "title": "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja",
    "draft": false,
@@ -22,14 +46,6 @@
    "draft": false,
    "head": {
     "ref": "dependabot/npm_and_yarn/mobile/node-forge-1.5.0"
-   }
-  },
-  {
-   "number": 1686,
-   "title": "Bump the npm-minor-patch group across 1 directory with 15 updates",
-   "draft": false,
-   "head": {
-    "ref": "dependabot/npm_and_yarn/npm-minor-patch-e6bb692120"
    }
   },
   {

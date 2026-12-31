@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6f13cd5aa2`. Vsebina nazadnje spremenjena: 2026-12-31 08:50 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6f13cd5aa2`. Vsebina nazadnje spremenjena: 2026-12-31 08:52 UTC.
+
+## Izboljšaj 3D modele laboratorija in atlasa
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
+- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
+- **Naslednji korak:** po pregledu in zelenem CI združi, SHA pošlji revizijski niti; nato 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji
+- **Veja:** `lab-389` na `859bc78829d0`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Prevedi cel Evklid v angleščino
 
@@ -16,14 +24,6 @@
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 - **Naslednji korak:** 1. 1. po 5. uri preveri #1717 na evklid.app, izid v enem stavku pošlji niti revizije ChatGPT (AUDIT-387), sporoči j in zapri nit.
 - **Veja:** `claude/project-thread-fkdbjx` na `a9e747637501`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026), [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) (združen 31. 12. 2026)
-
-## Izboljšaj 3D modele laboratorija in atlasa
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
-- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
-- **Naslednji korak:** 7. korak načrta (tretji krog črevesa, želodec, uho; veja atlas-organi f41acd1fe, varnostne kopije v 3d-atlas/{crevo,zelodec,uho}-24dec), ko koordinator potrdi prostor v dnevni meji
-- **Veja:** `(ločen HEAD)` na `5a8450f96f17`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Koordinator profila B
 
@@ -120,10 +120,12 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
+- [#1732](https://github.com/jakobskerbis/Evklid/pull/1732) Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) · veja `claude/project-thread-fsvpsk`
+- [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
-- [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`
 - [#1579](https://github.com/jakobskerbis/Evklid/pull/1579) (osnutek) Zvezek: PDF neskončne table upošteva spremenljivke iz nenaloženih kosov · veja `chatgpt/zvezek-pdf-kontekst-539`
 - [#1495](https://github.com/jakobskerbis/Evklid/pull/1495) (osnutek) NE ZDRUŽI: Folio – celostni oblikovni poskus · veja `chatgpt/folio-test`
 - [#1494](https://github.com/jakobskerbis/Evklid/pull/1494) Bump the actions-minor-patch group across 1 directory with 2 updates · veja `dependabot/github_actions/actions-minor-patch-691d920fc0`
