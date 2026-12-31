@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `2bf2901ecc`. Vsebina nazadnje spremenjena: 2026-12-31 01:29 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `4dfde2e24e`. Vsebina nazadnje spremenjena: 2026-12-31 01:41 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 24.
 
 ## Združeno, a še ne objavljeno
 
+- Test izbire delov v atlasu: lažji nabor modelov, da ne poteče čas v CI (#1724)
 - Test AUDIT-388 ni več odvisen od hitrosti računalnika (#1722)
 - Znanstveni kalkulator: sistem ne zaokroži necele rešitve, zgodovina pokaže vneseno število, bralnik loči √(4·9) od √(4)·9 (AUDIT-384–386) (#1721)
 - AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto (#1718)
@@ -41,7 +42,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | PR #1724 na 627126ef7: obe najdbi pregleda popravljeni, CI teče | ko je CI zelen, združi #1724; 31. 12. ob 5:20 preveri atlas, laboratorij in gumb v živo ter sporoči j | 2026-12-31 01:29Z |
+| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | PR #1724 združen (samo test), CI zelen v prvem poskusu; čakam nočno objavo | 31. 12. ob 5:20 preveri atlas, laboratorij in gumb pri magneziju v živo, sporoči j in zaključi nit | 2026-12-31 01:41Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | nič ne teče | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 21:35Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | AUDIT-387, PR #1717: pregledan (2), CI na 28e3ab67 zelen, usklajen z main (#1718) in znova v CI. CodeQL opozorilo 347 (srednje) čaka karto j. | Ko j odgovori na kartico in je CI zelen: squash #1717, SHA v nit revizije; 31. 12. po 5. uri preveri evklid.app (#1714, #1717). | 2026-12-30 21:00Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | 31. 12. zjutraj preveri na evklid.app popravke 330–388 in zapri najdbe po glavi registra; čaka SHA za 384–386 (kalkulator) in 387 (#1717) | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 20:59Z |

@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1724,
-   "title": "Test izbire delov v atlasu: lažji nabor modelov, da ne poteče čas v CI",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-fsvpsk"
-   }
-  },
-  {
    "number": 1723,
    "title": "Nezanesljivi preizkusi: skrbnikova prijava, geslo računa in povabilo počakajo na dogodek",
    "draft": false,
@@ -228,12 +220,12 @@
   "1718": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "**spor z main**, CI zelen"
+  "1717": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -263,6 +255,7 @@
   "Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388) (#1720)",
   "AUDIT-382, 383: neizmerjene lekcije v meritvi natančnosti, kartice s fakulteto (#1718)",
   "Znanstveni kalkulator: sistem ne zaokroži necele rešitve, zgodovina pokaže vneseno število, bralnik loči √(4·9) od √(4)·9 (AUDIT-384–386) (#1721)",
-  "Test AUDIT-388 ni več odvisen od hitrosti računalnika (#1722)"
+  "Test AUDIT-388 ni več odvisen od hitrosti računalnika (#1722)",
+  "Test izbire delov v atlasu: lažji nabor modelov, da ne poteče čas v CI (#1724)"
  ]
 }
