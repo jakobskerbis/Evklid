@@ -5803,6 +5803,36 @@
    "o": "I",
    "r": "dolg seznam podatkov, brez skice omrežja ga na glas ni mogoče slediti"
   },
+  "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev#p0": {
+   "h": "8e553156db30",
+   "o": "D"
+  },
+  "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev#p1": {
+   "h": "7d2b5e1314c5",
+   "o": "D",
+   "k": [
+    "Ne. Kinetična energija nima zgornje meje, zato je z več energije dostopnih več stanj in $\\Omega$ z energijo vedno raste",
+    "Odvod entropije po energiji ostane pozitiven"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/particijska-funkcija#p0": {
+   "h": "ce87675aab4f",
+   "o": "D",
+   "k": [
+    "Odloča prosta energija oblike",
+    "Vsota po $g$ stanjih z energijo $\\varepsilon$ je $g\\,\\mathrm e^{-\\varepsilon/(k_BT)}$, zato je $F = \\varepsilon - k_BT\\ln g$",
+    "Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\\ln g$ povečuje s temperaturo"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/particijska-funkcija#p1": {
+   "h": "68eeb33b0b82",
+   "o": "D",
+   "k": [
+    "Rotacijski razmiki so navadno mnogo manjši od $k_BT$, zato vrtenje prispeva polni $k_B$ poleg $\\frac{3}{2}k_B$ gibanja",
+    "Nihajni kvant lahkih dvoatomnih molekul je pri sobni temperaturi mnogo večji od $k_BT$",
+    "Skoraj vse molekule so v najnižjem nihajnem stanju in toplota ga skoraj ne spremeni"
+   ]
+  },
   "UNI-ULFMF-WDM2/rodovne-funkcije#p0": {
    "h": "a8e77ae48805",
    "o": "I",
