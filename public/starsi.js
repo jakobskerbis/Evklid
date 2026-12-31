@@ -3,7 +3,7 @@
 // Prihranek letnega paketa glede na 12 mesečnih plačil, za pare [mesečno, letno] v najmanjši enoti valute.
 // Razpon od najmanjšega do največjega, oba navzdol na cel odstotek (nikoli preveč); brez prihranka prazen niz.
 // Zunaj samodejne funkcije, da ga test/placila/starsi-prihranek.test.js lahko preizkusi.
-// Angleška stran (server/prevodi/strani.js) ima <html lang="en">.
+// Angleška stran (server/jedro/strani-en.js) ima <html lang="en">.
 var EN = typeof document !== "undefined" && document.documentElement.lang === "en";
 function prihranekStarsi(pairs) {
   var lo = Infinity, hi = 0;

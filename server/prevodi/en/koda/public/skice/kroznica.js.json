@@ -1,1 +1,7 @@
-{}
+{
+"Povleci središče ali točko na krožnici.":"Drag the centre or the point on the circle.",
+"Krožnica s središčem in polmerom":"Circle with its centre and radius",
+"\\text{enačba}":"\\text{equation}",
+"Središče krožnice: premikaj ga po mreži":"Centre of the circle: move it on the grid",
+"Točka na krožnici: z njo spremeniš polmer":"Point on the circle: use it to change the radius"
+}

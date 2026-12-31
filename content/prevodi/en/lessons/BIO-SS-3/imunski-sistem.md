@@ -290,9 +290,9 @@ vrednost: 400/2^3 | 50
 :::simboli
 c_1 | highest amount of antibodies at the first contact | | – | relative units
 c_2 | highest amount of antibodies at the second contact | | – | relative units
-t_1, t_2 | day of the peak at the first and second contact respectively | | dan
+t_1, t_2 | day of the peak at the first and second contact respectively | | day
 r | ratio of the peaks | r = \dfrac{c_2}{c_1} | –
-\Delta t | how many days earlier the peak comes | \Delta t = t_1 - t_2 | dan
+\Delta t | how many days earlier the peak comes | \Delta t = t_1 - t_2 | day
 N_0 | initial number of bacteria or cells | | – | in Example 4 per microlitre of blood
 N | number of bacteria after time $t$ | N = N_0 \cdot 2^{k} | –
 k | number of divisions | k = \dfrac{t}{\tau} | –
@@ -301,7 +301,7 @@ t | time | | min | in weeks in Example 3, in years in Example 4
 c_0 | initial amount of antibodies | | – | relative units
 c | amount of antibodies after time $t$ | c = c_0 \cdot \left(\dfrac{1}{2}\right)^{n} | – | relative units
 n | number of half-lives | n = \dfrac{t}{t_{1/2}} | –
-t_{1/2} | half-life | | teden | in this time the amount halves
+t_{1/2} | half-life | | week | in this time the amount halves
 N_\mathrm{m} | limit for AIDS | | \mu L^{-1} | helper T cells per microlitre
 v | yearly decline in helper T cells | | \mu L^{-1} | per year
 :::

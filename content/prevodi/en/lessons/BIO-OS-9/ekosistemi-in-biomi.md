@@ -268,10 +268,10 @@ p | fraction of the energy that passes to the next level up | | – | approximat
 E | energy of the food | | kJ |
 E_{\mathrm{p}} | energy of the wheat | | kJ |
 E_{\mathrm{m}} | energy in the chicken meat | E_{\mathrm{m}} = p \cdot E_{\mathrm{p}} | kJ |
-D | daily energy requirement | | kJ/dan |
-t | number of days the food is enough for | t = \frac{E}{D} | dan |
-t_{\mathrm{k}} | number of days with bread | t_{\mathrm{k}} = \frac{E_{\mathrm{p}}}{D} | dan |
-t_{\mathrm{m}} | number of days with meat | t_{\mathrm{m}} = \frac{E_{\mathrm{m}}}{D} | dan |
+D | daily energy requirement | | kJ/day |
+t | number of days the food is enough for | t = \frac{E}{D} | day |
+t_{\mathrm{k}} | number of days with bread | t_{\mathrm{k}} = \frac{E_{\mathrm{p}}}{D} | day |
+t_{\mathrm{m}} | number of days with meat | t_{\mathrm{m}} = \frac{E_{\mathrm{m}}}{D} | day |
 :::
 
 <<RACUN

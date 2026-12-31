@@ -1,1 +1,13 @@
-{}
+{
+"povprečje (ms)":"mean (ms)",
+"pričakovana vrednost 2":"expected value 2",
+"standardizirano povprečje <tspan class=\"i\">z</tspan>":"standardised mean <tspan class=\"i\">z</tspan>",
+"en zahtevek":"one request",
+"povprečje ⟨1⟩ zahtevkov":"mean of ⟨1⟩ requests",
+"Gostota v milisekundah, ⟨1⟩: odklon od 2 ms je ⟨2⟩ ms.":"Density in milliseconds, ⟨1⟩: the deviation from 2 ms is ⟨2⟩ ms.",
+"Standardizirana gostota, ⟨1⟩, in normalna krivulja. Desno od 1,5 je ploščina ⟨2⟩, pri normalni ⟨3⟩.":"Standardised density, ⟨1⟩, and the normal curve. To the right of 1.5 the area is ⟨2⟩; for the normal curve it is ⟨3⟩.",
+"En sam čas: gostota pada od 0 naprej, normalni krivulji ni podobna.":"A single time: the density falls from 0 onwards and looks nothing like the normal curve.",
+"Nastal je hrib, vendar je nesimetričen: vrh je levo od sredine, desni rep pa je dolg.":"A hill has formed, but it is asymmetric: the peak is to the left of the middle and the right tail is long.",
+"Podobno normalni krivulji, vrh pa je še nekoliko levo od sredine.":"Similar to the normal curve, but the peak is still slightly to the left of the middle.",
+"Krivulji se skoraj prekrivata, čeprav posamezni časi ostanejo eksponentni.":"The curves almost coincide, although the individual times remain exponential."
+}

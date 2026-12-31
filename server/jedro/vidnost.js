@@ -16,7 +16,7 @@ import { PAPERS_SI } from "../izpiti/exam-papers-si.js";
 import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS, freeDailyQuestions } from "../accounts/plans.js";
 import { personalDailyQuestions } from "../placila/pravice.js";
 import { icon } from "../../public/icons.js";
-import { STRANI, angleskeStaticne } from "../prevodi/strani.js";
+import { STRANI, angleskeStaticne } from "./strani-en.js";
 import { storeAppRequest } from "../mobile/trgovina.js";
 import { latestMeasurement, measurementError, pctText, slDate } from "../../scripts/meritve/meritev-natancnosti.js";
 
@@ -181,7 +181,7 @@ export function robotsTxt() {
 }
 
 export function sitemapXml() {
-  // Strani z angleško različico (?l=en, server/prevodi/strani.js) imajo zapis za oba jezika.
+  // Strani z angleško različico (?l=en, server/jedro/strani-en.js) imajo zapis za oba jezika.
   const alt = (p) => `<xhtml:link rel="alternate" hreflang="sl" href="${ORIGIN}${p}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${p}?l=en"/>`;
   const urls = PUBLIC_PAGES.flatMap((p) => (STRANI.includes(p) ? [p, `${p}?l=en`].map((u) => `  <url><loc>${ORIGIN}${u}</loc>${alt(p)}</url>`) : [`  <url><loc>${ORIGIN}${p}</loc></url>`])).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;

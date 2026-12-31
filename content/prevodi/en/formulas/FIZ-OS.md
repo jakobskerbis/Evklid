@@ -35,14 +35,14 @@ h | height from which the object falls | h = \dfrac{g t^2}{2} | m |
 | Balanced lever | $F_1 r_1 = F_2 r_2$ |
 | Pressure | $p = \dfrac{F}{S}$ |
 | Hydrostatic pressure | $p = \rho g h$ |
-| Upthrust | $F_{b} = \rho_{\text{tek}}\, g\, V_{\text{izp}}$ |
+| Upthrust | $F_{b} = \rho_{\text{liq}}\, g\, V_{\text{disp}}$ |
 | An object floats | $\rho_{\text{object}} < \rho_{\text{liquid}}$ |
 
 :::simboli
-\rho | density | \rho = \dfrac{m}{V} | kg/m^3 | $\rho_{\text{tek}}$, $\rho_{\text{liquid}}$: density of the liquid; $\rho_{\text{object}}$: density of the object
+\rho | density | \rho = \dfrac{m}{V} | kg/m^3 | $\rho_{\text{liq}}$, $\rho_{\text{liquid}}$: density of the liquid; $\rho_{\text{object}}$: density of the object
 m | mass | | kg |
 V | volume | | m^3 |
-V_{\text{izp}} | volume of the displaced liquid | | m^3 | equal to the volume of the part of the object below the surface
+V_{\text{disp}} | volume of the displaced liquid | | m^3 | equal to the volume of the part of the object below the surface
 F_g | weight (force of gravity) | F_g = m g | N |
 g | acceleration due to gravity | | m/s^2 | approximately $10\,\mathrm{m/s^2}$
 F | force | | N | in $F = m a$ the sum of all forces on the object; in $F = k x$ the force of the spring; in $p = \dfrac{F}{S}$ the force pressing on the surface
@@ -54,7 +54,7 @@ r_1, r_2 | lever arms of the forces | | m | distance from the axis of rotation t
 p | pressure | p = \dfrac{F}{S} | Pa | in $p = \rho g h$ the pressure in a liquid at depth $h$
 S | area of the surface | | m^2 |
 h | depth below the surface | | m |
-F_{b} | upthrust | F_{b} = \rho_{\text{tek}}\, g\, V_{\text{izp}} | N | points upwards
+F_{b} | upthrust | F_{b} = \rho_{\text{liq}}\, g\, V_{\text{disp}} | N | points upwards
 :::
 
 ## Work, energy, power

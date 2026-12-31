@@ -48,7 +48,7 @@ The exponent can be negative (inverse proportion, gravitational force) or a frac
 $$\frac{L_2}{L_1} = \left(\frac{R_2}{R_1}\right)^{2} \cdot \left(\frac{T_2}{T_1}\right)^{4}$$
 
 :::premisli
-For planets around the Sun we may use $T^2 = a^3$ (in years and a.e.) without $G$ and the mass of the Sun. Why may we not do this when comparing the Earth with a moon of Jupiter?
+For planets around the Sun we may use $T^2 = a^3$ (in years and au) without $G$ and the mass of the Sun. Why may we not do this when comparing the Earth with a moon of Jupiter?
 ---
 Only what is the same in both cases cancels. The constant $\dfrac{4\pi^2}{GM}$ contains the mass of the central body, and Jupiter has a different mass from the Sun. The ratio would also have to contain $\dfrac{M_\mathrm{J}}{M_\mathrm{S}}$.
 :::
@@ -103,9 +103,9 @@ $T = 2\pi\sqrt{\dfrac{l}{g}}$, so $T \propto g^{-1/2}$ and $\dfrac{T_L}{T_Z} = \
 
 ### Example 3: where a planet would be as warm as the Earth
 
-A star has twice the surface temperature of the Sun but only half its radius. At what distance from it would a planet receive the same energy flux density as the Earth receives from the Sun at a distance of $1\,\mathrm{a.e.}$?
+A star has twice the surface temperature of the Sun but only half its radius. At what distance from it would a planet receive the same energy flux density as the Earth receives from the Sun at a distance of $1\,\mathrm{au}$?
 
-**Podatki:** $T_\mathrm{z} = 2\,T_S$, $R_\mathrm{z} = \tfrac12 R_S$, $d_Z = 1\,\mathrm{a.e.}$, the flux density $j$ is the same as at the Earth
+**Podatki:** $T_\mathrm{z} = 2\,T_S$, $R_\mathrm{z} = \tfrac12 R_S$, $d_Z = 1\,\mathrm{au}$, the flux density $j$ is the same as at the Earth
 **Iščemo:** the luminosity $L_\mathrm{z}$ compared with the Sun, then the distance $d$
 
 :::formula
@@ -115,19 +115,19 @@ $L = 4\pi R^2 \sigma T^4$ and $j = \dfrac{L}{4\pi d^2}$
 **Rešitev:**
 
 1. Ratio of the luminosities: $\dfrac{L_\mathrm{z}}{L_S} = \left(\tfrac12\right)^2 \cdot 2^4 = \tfrac14 \cdot 16 = 4$. The smaller radius reduces the luminosity, the higher temperature increases it greatly.
-2. The flux density will be the same if $\dfrac{L}{d^2}$ is the same as for the Sun and the Earth: $\dfrac{4\,L_S}{d^2} = \dfrac{L_S}{(1\,\mathrm{a.e.})^2}$.
-3. From this $d^2 = 4\,(\mathrm{a.e.})^2$, so $d = 2\,\mathrm{a.e.}$
-4. Answer: the star radiates four times more than the Sun, so the planet would have to be twice as far away, $2\,\mathrm{a.e.}$
+2. The flux density will be the same if $\dfrac{L}{d^2}$ is the same as for the Sun and the Earth: $\dfrac{4\,L_S}{d^2} = \dfrac{L_S}{(1\,\mathrm{au})^2}$.
+3. From this $d^2 = 4\,(\mathrm{au})^2$, so $d = 2\,\mathrm{au}$
+4. Answer: the star radiates four times more than the Sun, so the planet would have to be twice as far away, $2\,\mathrm{au}$
 
 ### Example 4 – your turn: a comet with an orbital period of 64 years
 
 A comet orbits the Sun in $64$ years. What is the semi-major axis of its orbit?
 
 **Podatki:** $T = 64\,\mathrm{years}$, the central body is the Sun
-**Iščemo:** the semi-major axis $a$ in a.e.
+**Iščemo:** the semi-major axis $a$ in au
 
 :::formula
-$T^2 = a^3$ (in years and a.e.), so $a = T^{2/3}$
+$T^2 = a^3$ (in years and au), so $a = T^{2/3}$
 :::
 
 **Rešitev:**
@@ -139,7 +139,7 @@ $T^2 = a^3$ (in years and a.e.), so $a = T^{2/3}$
 :::premisli
 What is the semi-major axis?
 ---
-$a = 16\,\mathrm{a.e.}$, because $16^3 = 4096$. The comet has a semi-major axis sixteen times larger than the Earth's, but an orbital period $64$ times longer, not $16$ times and not $4096$ times.
+$a = 16\,\mathrm{au}$, because $16^3 = 4096$. The comet has a semi-major axis sixteen times larger than the Earth's, but an orbital period $64$ times longer, not $16$ times and not $4096$ times.
 :::
 
 ## Pogoste napake
@@ -160,7 +160,7 @@ $a = 16\,\mathrm{a.e.}$, because $16^3 = 4096$. The comet has a semi-major axis 
 
 ## Drugače: Korak za korakom s številkami
 
-Does the method of ratios really give the same as the full calculation? Let us check for Mars, whose distance from the Sun is $1.52\,\mathrm{a.e.}$ Take $G = 6.67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$, $M_S = 1.99\cdot10^{30}\,\mathrm{kg}$ and $1\,\mathrm{a.e.} \approx 1.50\cdot10^{11}\,\mathrm{m}$.
+Does the method of ratios really give the same as the full calculation? Let us check for Mars, whose distance from the Sun is $1.52\,\mathrm{au}$ Take $G = 6.67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$, $M_S = 1.99\cdot10^{30}\,\mathrm{kg}$ and $1\,\mathrm{au} \approx 1.50\cdot10^{11}\,\mathrm{m}$.
 
 **Full calculation** with $T = 2\pi\sqrt{\dfrac{a^3}{G M_S}}$:
 
@@ -214,13 +214,13 @@ Because $T \propto g^{-1/2}$, $g$ is smaller by the square of this factor: $1.62
 > $t \propto g^{-1/2}$: $\sqrt{9.81/1.6} \approx 2.5$, so $2\,\mathrm{s} \cdot 2.5 \approx 5\,\mathrm{s}$.
 
 ? A planet orbits the Sun in $27$ years. What is the semi-major axis of its orbit?
-- $27\,\mathrm{a.e.}$
+- $27\,\mathrm{au}$
 ~ This is linear reasoning. According to Kepler, $a^3 = T^2$.
-- $3\,\mathrm{a.e.}$
+- $3\,\mathrm{au}$
 ~ This is only the cube root of $27$; you forgot to square the orbital period.
-- $140\,\mathrm{a.e.}$
+- $140\,\mathrm{au}$
 ~ This is $27^{3/2}$, the power inverted incorrectly. The correct one is $a = T^{2/3}$.
-+ $9\,\mathrm{a.e.}$
++ $9\,\mathrm{au}$
 > $a = T^{2/3} = 27^{2/3} = 9$. Check: $9^3 = 729 = 27^2$.
 
 ? A heater with a power of $P = \dfrac{U^2}{R}$ is connected to half the voltage. The resistance stays the same. What is the new power?
@@ -266,14 +266,14 @@ T_L | period on the Moon | | s |
 T_M | orbital period of Mars | | s |
 \sigma | Stefan constant | | W/(m^2\,K^4) | $5.67\cdot10^{-8}$
 j | energy flux density | j = \frac{L}{4\pi d^2} | W/m^2 |
-d | distance from the star | | m | often in a.e.
+d | distance from the star | | m | often in au
 l | length of the pendulum | | m |
 g | gravitational acceleration | | m/s^2 |
 g_Z | gravitational acceleration on the Earth | | m/s^2 | $9.81\,\mathrm{m/s^2}$
 g_L | gravitational acceleration on the Moon | | m/s^2 | $1.62\,\mathrm{m/s^2}$
 F, F_1, F_2 | gravitational force | F = \frac{G m M}{r^2} | N |
 r, r_1, r_2 | distance from the centre of the Earth | | m |
-a | semi-major axis of the orbit | | a.e. | in $T^2 = a^3$ in a.e., in the full calculation in m
+a | semi-major axis of the orbit | | au | in $T^2 = a^3$ in au, in the full calculation in m
 G | gravitational constant | | N\,m^2/kg^2 | $6.67\cdot10^{-11}$
 M_S | mass of the Sun | | kg | $1.99\cdot10^{30}\,\mathrm{kg}$
 :::

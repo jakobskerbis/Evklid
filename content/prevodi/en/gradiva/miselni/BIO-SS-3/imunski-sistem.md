@@ -1,0 +1,32 @@
+---
+izvirnik: e759d1e00d4d
+avtor: AI
+stanje: osnutek
+---
+- Barriers
+  - skin, mucous membranes, cilia
+  - lysozyme in tears, stomach acid
+- Non-specific defence
+  - inflammation: histamine widens blood vessels
+  - phagocytes engulf all foreign bodies
+  - fast, but without memory
+- Specific defence
+  - lymphocytes recognise one antigen
+  - first contact: response after 1–2 weeks
+  - memory cells: the second response is faster
+- Antibodies
+  - Y-shaped proteins from plasma cells
+  - they clump and mark, phagocytes kill
+- T cells
+  - killer cells destroy infected cells
+  - helper cells direct B and T lymphocytes
+- Immunisation
+  - active: vaccine, protection after weeks, for years
+  - passive: immunoglobulin, at once, for weeks
+  - $c = c_0 \cdot \left(\dfrac{1}{2}\right)^{n}$
+- Defence errors
+  - allergy: IgE, mast cells, only after sensitisation
+  - autoimmunity: attack on the body's own cells
+- AIDS
+  - HIV destroys helper T cells
+  - opportunistic infections, not the virus itself

@@ -1,0 +1,21 @@
+{
+"tretja":"third",
+"Zmnožek pod korenom moraš še koreniti.":"You still need to take the square root of the product under the root.",
+"leto":"year",
+"Pozabil si koreniti.":"You forgot to take the square root.",
+"realni":"real",
+"imaginarni":"imaginary",
+"pod":"below",
+"nad":"above",
+"Koliko realnih rešitev ima enačba $⟨1⟩$?":"How many real solutions does the equation $⟨1⟩$ have?",
+"\\text{število rešitev}":"\\text{number of solutions}",
+"To je manjša rešitev.":"This is the smaller solution.",
+"uro":"hour",
+"uri":"hours",
+"Reši enačbo $⟨1⟩$.":"Solve the equation $⟨1⟩$.",
+"Za kateri $x$ velja $⟨1⟩$?":"For which $x$ is $⟨1⟩$?",
+"Reši enačbo $⟨1⟩$. Rezultat zapiši kot okrajšan ulomek ali celo število.":"Solve the equation $⟨1⟩$. Give the result as a simplified fraction or an integer.",
+"Uvedi novo spremenljivko $t = ⟨1⟩^x$; tedaj je $⟨2⟩^x = t^2$.":"Introduce a new variable $t = ⟨1⟩^x$; then $⟨2⟩^x = t^2$.",
+"tretji":"third",
+"četrti":"fourth"
+}

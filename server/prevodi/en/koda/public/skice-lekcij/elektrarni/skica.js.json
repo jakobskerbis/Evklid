@@ -1,1 +1,12 @@
-{}
+{
+"Stolpci skupne energije za pet dni: spodaj sonce, na njem blok vetra, ki ga lahko prestaviš na drug dan":"Bars of the total energy for five days: solar at the bottom, on top of it a block of wind that you can move to another day",
+"Veter ⟨1⟩ MWh, na dan":"Wind ⟨1⟩ MWh, to day",
+"dan ⟨1⟩":"day ⟨1⟩",
+"energija (MWh)":"energy (MWh)",
+"produkt odmikov sonca in vetra:":"product of the solar and wind deviations:",
+"dan ⟨1⟩, sonce ⟨2⟩, skupaj ⟨3⟩ MWh":"day ⟨1⟩, solar ⟨2⟩, total ⟨3⟩ MWh",
+"Kovarianca je 0: disperzija vsote je natanko 8 + 2,8 = 10,8.":"The covariance is 0: the variance of the sum is exactly 8 + 2.8 = 10.8.",
+"Kovarianca je negativna: veter pretežno blaži nihanje sonca. Disperzija vsote je ⟨1⟩, vsota disperzij pa 10,8.":"The covariance is negative: the wind mostly smooths out the variation of solar. The variance of the sum is ⟨1⟩, while the sum of the variances is 10.8.",
+"Kovarianca je pozitivna: veter pretežno ojača nihanje sonca. Disperzija vsote je ⟨1⟩, vsota disperzij pa 10,8.":"The covariance is positive: the wind mostly amplifies the variation of solar. The variance of the sum is ⟨1⟩, while the sum of the variances is 10.8.",
+"tabela":"table"
+}

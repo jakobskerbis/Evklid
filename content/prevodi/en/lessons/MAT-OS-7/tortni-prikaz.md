@@ -239,7 +239,7 @@ When guests look at the table, they see at once which wood there is most of. Thi
 > $\dfrac{60^\circ}{360^\circ} = \dfrac{1}{6}$, so the cement cost $\dfrac{1}{6} \cdot 2400\,€ = 400\,€$.
 
 :::simboli
-\text{kot} | central angle of the sector | \text{angle} = \dfrac{\text{number in group}}{\text{total number}} \cdot 360^\circ | ^\circ | the full circle is $360^\circ$
+\text{angle} | central angle of the sector | \text{angle} = \dfrac{\text{number in group}}{\text{total number}} \cdot 360^\circ | ^\circ | the full circle is $360^\circ$
 \text{number in group} | how many data are in one group | \text{number in group} = \dfrac{\text{angle}}{360^\circ} \cdot \text{total number} |
 \text{total number} | the number of all data (the whole) | | | the sum of all groups
 \text{percentage} | the group's share as a percentage | \text{percentage} = \dfrac{\text{angle}}{3{,}6^\circ} | \% | $1\,\%$ of the whole is $3.6^\circ$

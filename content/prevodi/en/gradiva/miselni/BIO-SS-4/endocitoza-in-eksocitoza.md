@@ -1,0 +1,31 @@
+---
+izvirnik: ffd06a5f8520
+avtor: AI
+stanje: osnutek
+---
+- Vesicles
+  - small membrane bubbles for transporting substances
+  - the substance does not cross the lipid bilayer
+- Exocytosis
+  - the vesicle fuses with the cell membrane
+  - the membrane gets larger
+  - example: insulin, neurotransmitter
+- Endocytosis
+  - phagocytosis, pinocytosis, receptor-mediated (LDL)
+  - the membrane gets smaller, ATP is used
+- Endomembrane system
+  - nuclear envelope, ER, Golgi, lysosomes, vesicles
+  - pulse-chase experiment
+- Path of a secreted protein
+  - rough ER → Golgi (cis → trans) → granule
+  - mistake: the Golgi builds proteins
+- Lysosomes
+  - digestive enzymes at $\mathrm{pH} \approx 5$
+  - break down an engulfed bacterium
+- Types of secretion
+  - constitutive: membrane renewal
+  - regulated: on a $\mathrm{Ca^{2+}}$ signal
+- Membrane balance
+  - endocytosis returns the membrane that exocytosis adds
+  - $S = 4\pi r^2$, proportional to $d^2$
+  - three times the diameter: nine times more membrane

@@ -197,11 +197,11 @@ Why is the distance equal to $s = \dfrac{a t^2}{2}$?
 
 In motion from rest the speed increases from $0$ to $v = a t$. Because it increases uniformly, the **average speed** is the midpoint between the initial and the final speed:
 
-$$v_{\text{povp}} = \frac{0 + a t}{2} = \frac{a t}{2}$$
+$$v_{\text{avg}} = \frac{0 + a t}{2} = \frac{a t}{2}$$
 
 The distance equals the average speed multiplied by the time:
 
-$$s = v_{\text{povp}} \cdot t = \frac{a t}{2} \cdot t = \frac{a t^2}{2}$$
+$$s = v_{\text{avg}} \cdot t = \frac{a t}{2} \cdot t = \frac{a t^2}{2}$$
 
 This derivation holds only for uniformly accelerated motion, where the average speed lies exactly in the middle between the initial and the final speed. For motion with changing acceleration we cannot calculate this way.
 
@@ -263,7 +263,7 @@ v | speed | v = a \cdot t | m/s | when falling $v = g \cdot t$
 v_0 | initial speed | | m/s | from rest $v_0 = 0$
 \Delta v | change in speed | \Delta v = v - v_0 | m/s
 \Delta t | time in which the speed changes | | s
-v_{\text{povp}} | average speed | v_{\text{povp}} = \frac{a t}{2} | m/s | holds for motion from rest
+v_{\text{avg}} | average speed | v_{\text{avg}} = \frac{a t}{2} | m/s | holds for motion from rest
 t | time | | s
 s | distance | s = \dfrac{a \cdot t^2}{2} | m | holds for motion from rest
 g | gravitational acceleration | | m/s^2 | the same $g$ as for weight; Earth $9.81\,\mathrm{m/s^2}$, Moon $1.6\,\mathrm{m/s^2}$

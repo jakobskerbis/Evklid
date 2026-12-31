@@ -1,1 +1,6 @@
-{}
+{
+"Izberi funkcijo in povleci točko po zeleni krivulji.":"Choose a function and drag the point along the green curve.",
+"Krožna funkcija in njena osnovna kotna funkcija":"Inverse trigonometric function and its original trigonometric function",
+"Krožna funkcija":"Inverse trigonometric function",
+"Točka na osnovni funkciji: premikaj jo levo in desno":"Point on the original function: move it left and right"
+}

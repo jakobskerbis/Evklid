@@ -284,7 +284,7 @@ c_4 | poison per kilogram at the 4th link in the chain | c_4 = 10 \cdot c_3 | \m
 c_5 | poison per kilogram in the osprey | | \mu g/kg | fifth link in the chain in Example 4
 n | number of astronauts | | – |
 V_1 | daily water use of one astronaut | | L |
-t | time in days | | dan |
+t | time in days | | day |
 V | water use without purification | V = n \cdot V_1 \cdot t | L |
 V_\text{d} | water that has to be brought | V_\text{d} = \dfrac{2}{100} \cdot V | L | loss $2\,\%$
 :::

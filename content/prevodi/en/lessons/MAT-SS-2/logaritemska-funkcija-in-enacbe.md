@@ -491,7 +491,7 @@ t | new unknown | t = \log x | |
 k | number of semitones above the note A; for $\log_a (kx)$, the compression factor in the direction of the $x$-axis | k = 12 \log_2 \frac{\nu}{\nu_0} | – | negative below the note A; for $\log_a (kx)$, $k > 0$
 \nu | frequency of the note | | Hz | $\nu > 0$
 \nu_0 | frequency of the note A | | Hz | $440\,\mathrm{Hz}$
-h | typing speed after $x$ weeks of practice (For the Matura, question 3) | h(x) = r + s \log_2 (x + 1) | besed/min |
+h | typing speed after $x$ weeks of practice (For the Matura, question 3) | h(x) = r + s \log_2 (x + 1) | words/min |
 r, s | parameters of the typing speed model | | | $r = 20$, $s = 6$
 Z_{f^{-1}} | range of the inverse function | Z_{f^{-1}} = D_f | |
 y | value of the function (y-coordinate of a point on the graph) | | |

@@ -1,6 +1,9 @@
 {
+"grafit":"graphite",
 "magnezij":"magnesium",
 "cink":"zinc",
 "železo":"iron",
-"baker":"copper"
+"svinec":"lead",
+"baker":"copper",
+"srebro":"silver"
 }

@@ -1,0 +1,33 @@
+---
+izvirnik: eba5be1f8ad6
+avtor: AI
+stanje: osnutek
+---
+- Fossils
+  - deeper layers are older
+  - transitional forms: Archaeopteryx, Tiktaalik
+  - carbon-14: $t_{1/2} = 5730$ years
+- Homology
+  - same structure, common origin
+  - arm, whale flipper, bat wing
+  - divergence, vestigial organs (tailbone, appendix)
+- Analogy
+  - same function, different origin
+  - convergence: dolphin and shark
+  - mistake: a similar shape is not relatedness
+- Embryology
+  - pharyngeal arches and a tail in the embryo
+  - the embryo never breathes with gills
+- Biogeography
+  - marsupials in Australia
+  - island species resemble mainland ones
+- Molecular evidence
+  - the same genetic code, insulin from bacteria
+  - $d = \dfrac{r}{a} \cdot 100\,\%$
+  - pig insulin: $1$ difference out of $51$
+- Human evolution
+  - common ancestor with chimpanzees, $6$ to $7$ million years ago
+  - first upright walking, then a larger brain
+- Overall conclusion
+  - independent evidence shows the same family tree
+  - mistake: gaps in the fossil record are not counter-evidence

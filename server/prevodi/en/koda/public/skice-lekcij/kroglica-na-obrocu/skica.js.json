@@ -1,1 +1,21 @@
-{}
+{
+"⟨1⟩ na minuto":"⟨1⟩ per minute",
+"⟨1⟩-krat hitreje":"⟨1⟩ times faster",
+"Obroč z navpično osjo, kroglica je na dnu. Napoved je pri ⟨1⟩ stopinjah.":"A hoop with a vertical axis, the bead is at the bottom. The prediction is at ⟨1⟩ degrees.",
+"Obroč z navpično osjo, kroglica se umiri pri ⟨1⟩ stopinjah.":"A hoop with a vertical axis, the bead settles at ⟨1⟩ degrees.",
+"kot θ":"angle θ",
+"Krivulja se pokaže po napovedi.":"The curve appears after your prediction.",
+"Osi za efektivno potencialno energijo. Krivulja se pokaže po napovedi.":"Axes for the effective potential energy. The curve appears after your prediction.",
+"Krivulja ima grbino pri 0 in dolini pri ⟨1⟩ in ⟨2⟩ stopinjah.":"The curve has a hump at 0 and valleys at ⟨1⟩ and ⟨2⟩ degrees.",
+"Krivulja ima eno dolino pri 0 stopinjah.":"The curve has one valley at 0 degrees.",
+"⟨1⟩ vrtljajev na minuto":"⟨1⟩ revolutions per minute",
+"⟨1⟩ stopinj":"⟨1⟩ degrees",
+"Obroč se bo vrtel s hitrostjo ⟨1⟩ vrtljajev na minuto. Kje se kroglica umiri?":"The hoop will spin at ⟨1⟩ revolutions per minute. Where will the bead settle?",
+"Ustavljeno.":"Paused.",
+"Kroglica se umirja …":"The bead is settling …",
+"Dno je grbina, zato je kroglica v dolini pri ⟨1⟩°.":"The bottom is a hump, so the bead is in the valley at ⟨1⟩°.",
+"Dolina je ena sama, na dnu obroča. Kroglica se je vrnila vanjo.":"There is only one valley, at the bottom of the hoop. The bead has returned to it.",
+"Nadaljuj":"Continue",
+"Tvoja napoved: ⟨1⟩°. ":"Your prediction: ⟨1⟩°. ",
+"nova":"new"
+}

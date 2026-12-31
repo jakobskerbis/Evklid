@@ -132,7 +132,7 @@ $t = \dfrac{s}{v}$
 
 During an action potential the potential of a neurone rises from $-70\,\mathrm{mV}$ to $+30\,\mathrm{mV}$, then falls to $-80\,\mathrm{mV}$. By how much does it rise? By how much is the lowest value below the resting potential? Which ions cause the rise?
 
-**Podatki:** $U_{\mathrm{mir}} = -70\,\mathrm{mV}$, $U_{\mathrm{vrh}} = +30\,\mathrm{mV}$, $U_{\mathrm{min}} = -80\,\mathrm{mV}$
+**Podatki:** $U_{\mathrm{rest}} = -70\,\mathrm{mV}$, $U_{\mathrm{top}} = +30\,\mathrm{mV}$, $U_{\mathrm{min}} = -80\,\mathrm{mV}$
 **Iščemo:** the rise $\Delta U_1$, the difference $\Delta U_2$ and the ions
 
 :::formula

@@ -9,7 +9,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { jezikStrani, vrednostEn, zneski } from "./sporocila.js";
+import { jezikStrani, vrednostEn, zneski } from "../prevodi/sporocila.js";
 import { BRAND } from "../brand.js";
 
 export const STRANI = ["/o-evklidu", "/zakaj-evklid", "/starsi.html", "/sole", "/garancija.html", "/pogoji.html", "/zasebnost.html"];
@@ -112,7 +112,7 @@ export function prevediStran(html, prevod) {
 }
 
 let SLOVAR = null;
-const slovar = () => (SLOVAR ||= JSON.parse(fs.readFileSync(new URL("./en/strani.json", import.meta.url), "utf8")));
+const slovar = () => (SLOVAR ||= JSON.parse(fs.readFileSync(new URL("../prevodi/en/strani.json", import.meta.url), "utf8")));
 
 const OPOZORILO = `<p class="jezik-opomba" style="border:1px solid currentColor;border-radius:10px;padding:10px 14px;margin:0 0 16px">This is an English translation for your convenience. The Slovenian text is the binding one.</p>`;
 

@@ -1,15 +1,15 @@
-// Angleške javne strani (server/prevodi/strani.js): vsak odstavek preveden, slovenska stran nespremenjena, pravne z opombo.
+// Angleške javne strani (server/jedro/strani-en.js): vsak odstavek preveden, slovenska stran nespremenjena, pravne z opombo.
 import test from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
 import fs from "node:fs";
 import path from "node:path";
 import { kljuci, razlicice } from "../../scripts/prevodi/strani.mjs";
-import { angleskaStran, prevediStran } from "../../server/prevodi/strani.js";
+import { angleskaStran, prevediStran } from "../../server/jedro/strani-en.js";
 import { mountShortLinks } from "../../server/jedro/ni-strani.js";
 import { mountVidnost, sitemapXml } from "../../server/jedro/vidnost.js";
 
-const koren = path.join(import.meta.dirname, "../..");
+const koren = path.join(import.meta.dirname, "..", "..");
 const slovar = JSON.parse(fs.readFileSync(path.join(koren, "server/prevodi/en/strani.json"), "utf8"));
 
 test("vsak odstavek vseh različic strani ima prevod z istimi mesti (node scripts/prevodi/strani.mjs)", () => {

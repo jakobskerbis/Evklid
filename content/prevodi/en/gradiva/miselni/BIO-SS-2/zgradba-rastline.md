@@ -1,0 +1,32 @@
+---
+izvirnik: 1df2bb9e211e
+avtor: AI
+stanje: osnutek
+---
+- Structure suits function
+  - spruce wood: long tracheids along the trunk
+  - narrow annual rings, an evenly stiff guitar top
+- Plant cell
+  - cellulose wall, lignin in wood
+  - chloroplasts, large vacuole, plasmodesmata
+- Tissues
+  - growth: meristem, cambium
+  - dermal, ground, supporting
+  - mistake: wood is not living tissue
+- Xylem and phloem
+  - xylem: dead tubes, water upwards
+  - phloem: living sieve tubes, sugar
+  - phloem is in the bark, a stripped ring kills the tree
+- Root
+  - root cap, meristem, root hairs
+  - a hair is an extension of one cell
+- Stem
+  - dicots: vascular bundles in a ring, cambium, annual rings
+  - monocots: scattered bundles, no annual rings
+  - annual ring width $d = \dfrac{r}{n}$
+- Leaf
+  - palisade mesophyll: most photosynthesis
+  - spongy mesophyll, stomata on the underside
+- Microscope
+  - $l = \dfrac{l_s}{M}$, you divide by the magnification
+  - $1\,\mathrm{mm} = 1000\,\mathrm{\mu m}$

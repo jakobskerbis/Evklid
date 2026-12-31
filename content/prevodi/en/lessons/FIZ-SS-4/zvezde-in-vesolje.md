@@ -79,7 +79,7 @@ The mass of four hydrogen atoms is $4.031\,30\,\mathrm{u}$, and that of a helium
 
 | unit | in metres | what it means |
 |---|---|---|
-| a.e. | $1.50\cdot10^{11}$ | Earth–Sun distance |
+| au | $1.50\cdot10^{11}$ | Earth–Sun distance |
 | light year | $9.46\cdot10^{15}$ | the distance light travels in one year |
 | parsec (pc) | $3.09\cdot10^{16}$ | approximately $3.26$ light years |
 
@@ -186,7 +186,7 @@ $\Delta m \approx 4.28\cdot10^{9}\,\mathrm{kg}$, more than four million tonnes p
 - HR diagram: luminosity against temperature; main sequence, red giants, white dwarfs.
 - In order of size: star, **star cluster** (open or globular), **galaxy**, **galaxy cluster**.
 - Stars are heated by fusion: $4\,{}^{1}\mathrm{H} \rightarrow {}^{4}\mathrm{He}$, releasing $0.71\,\%$ of the mass, $26.7\,\mathrm{MeV}$ per helium nucleus; the Sun loses $4.3\cdot10^{9}\,\mathrm{kg}$ of mass per second.
-- Distances: $1\,\mathrm{a.e.} \approx 1.50\cdot10^{11}\,\mathrm{m}$, $1$ light year $\approx 9.46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} \approx 3.26$ light years; parallax $d = 1/p$.
+- Distances: $1\,\mathrm{au} \approx 1.50\cdot10^{11}\,\mathrm{m}$, $1$ light year $\approx 9.46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} \approx 3.26$ light years; parallax $d = 1/p$.
 
 ## Drugače: Korak za korakom s številkami
 

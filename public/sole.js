@@ -1,4 +1,4 @@
-// Stran za šole (/sole): obrazec za naročilo ali povpraševanje. Angleška stran: server/prevodi/strani.js (<html lang="en">).
+// Stran za šole (/sole): obrazec za naročilo ali povpraševanje. Angleška stran: server/jedro/strani-en.js (<html lang="en">).
   var EN = document.documentElement.lang === "en";
   // »Podari Evklid«: razdelek in števec podarjenih mesecev (/api/podari, samo z računi; brez njega ostane skrit).
   (function () {

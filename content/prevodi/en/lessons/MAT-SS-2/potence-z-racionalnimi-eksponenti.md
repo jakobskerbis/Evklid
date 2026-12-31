@@ -371,7 +371,7 @@ b | base of the second power | | |
 m | numerator of the exponent (the exponent of the power under the root) | | | an integer; in the rules from point 2, an integer exponent
 n | denominator of the exponent (the degree of the root) | | | a natural number, $n \ge 2$; in the rules from point 2, an integer exponent
 r, s | rational exponents | | |
-P | daily energy requirement at rest | P = 70 \cdot M^{\frac{3}{4}} | kcal/dan | an estimate for mammals
+P | daily energy requirement at rest | P = 70 \cdot M^{\frac{3}{4}} | kcal/day | an estimate for mammals
 M | mass (of an animal or a patient) | | kg |
 f | heart rate of a mammal at rest | f = 240 \cdot M^{-\frac{1}{4}} | 1/min | a model, beats per minute
 :::

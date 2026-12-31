@@ -1,1 +1,6 @@
-{}
+{
+"decimalke":"decimal places",
+"enote":"units",
+"podobnost":"similarity",
+"uvrsti":"puts"
+}

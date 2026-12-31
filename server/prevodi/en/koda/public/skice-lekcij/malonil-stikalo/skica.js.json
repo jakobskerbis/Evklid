@@ -1,1 +1,27 @@
-{}
+{
+"po obroku":"after a meal",
+"med obroki":"between meals",
+"ponoči":"at night",
+"2 dni brez hrane":"2 days without food",
+"citosol":"cytosol",
+"zavira":"inhibits",
+"ne zavira":"does not inhibit",
+"✕ prekinjeno":"✕ broken",
+"triacilgliceroli":"triacylglycerols",
+"citrat":"citrate",
+"citratni":"citric acid",
+"cikel":"cycle",
+"ketonska telesa":"ketone bodies",
+"⟨1⟩, v kri":"⟨1⟩, into the blood",
+"ne nastajajo":"none form",
+"⟨1⟩, aktivnost ACC ⟨2⟩ odstotkov":"⟨1⟩, ACC activity ⟨2⟩ per cent",
+"Jetrna celica, ⟨1⟩. Aktivnost ACC ⟨2⟩ %. Od 100 acil-CoA jih gre ⟨3⟩ skozi CPT1, drugi v triacilglicerole. Iz β-oksidacije nastane ⟨4⟩ acetil-CoA in iz njih ⟨5⟩ ketonskih teles.⟨6⟩":"Liver cell, ⟨1⟩. ACC activity ⟨2⟩ %. Out of 100 acyl-CoA, ⟨3⟩ go through CPT1, the others into triacylglycerols. β-oxidation produces ⟨4⟩ acetyl-CoA, and from these ⟨5⟩ ketone bodies form.⟨6⟩",
+" Malonil-CoA ne zavira CPT1.":" Malonyl-CoA does not inhibit CPT1.",
+"Sinteza in razgradnja tečeta hkrati: celica reže verige, ki jih je pravkar sestavila, in pri tem izgublja ATP.":"Synthesis and breakdown run at the same time: the cell cuts up chains it has only just built, and loses ATP in doing so.",
+"CPT1 je odprt ne glede na malonil-CoA. Manj ko je ACC aktivna, manj je krožnega toka.":"CPT1 is open regardless of malonyl-CoA. The less active ACC is, the less futile cycling there is.",
+"Malonil-CoA ni, zato je vseeno, ali zavora deluje. Slika je enaka kot z delujočo zavoro.":"There is no malonyl-CoA, so it makes no difference whether the brake works. The picture is the same as with a working brake.",
+"ACC dela, malonil-CoA je veliko: sinteza teče, CPT1 je skoraj zaprt.":"ACC is working, there is plenty of malonyl-CoA: synthesis is running, CPT1 is almost closed.",
+"Malonil-CoA ni, CPT1 je odprt. Acetil-CoA je preveč za citratni cikel, zato gre večina v ketonska telesa.":"There is no malonyl-CoA, CPT1 is open. There is too much acetyl-CoA for the citric acid cycle, so most of it goes into ketone bodies.",
+"Malonil-CoA je malo in CPT1 se odpira. Prvi presežek acetil-CoA že gre v ketonska telesa.":"There is little malonyl-CoA and CPT1 is opening. The first surplus of acetyl-CoA is already going into ketone bodies.",
+"Malonil-CoA pada, CPT1 se počasi odpira. Citratni cikel in sinteza še porabita ves acetil-CoA.":"Malonyl-CoA is falling, CPT1 is slowly opening. The citric acid cycle and synthesis still use up all the acetyl-CoA."
+}

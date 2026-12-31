@@ -1,3 +1,17 @@
 {
-"vode":"water"
+"vode":"water",
+"Hitrost vode v plašču":"Water speed in the jacket",
+"Hitrost zraka v plašču":"Air speed in the jacket",
+"Upor na 1 m²: krajši trak pomeni večjo U":"Resistance per 1 m²: a shorter bar means a larger U",
+"<tspan class=\"t-top k\">zmes ⟨1⟩ %</tspan>  ·  jeklo ⟨2⟩ %  ·  <tspan class=\"t-hla k\">⟨3⟩ ⟨4⟩ %</tspan>":"<tspan class=\"t-top k\">mixture ⟨1⟩ %</tspan>  ·  steel ⟨2⟩ %  ·  <tspan class=\"t-hla k\">⟨3⟩ ⟨4⟩ %</tspan>",
+"⟨1⟩ × začetna":"⟨1⟩ × initial",
+"⟨1⟩-kratna začetna hitrost":"⟨1⟩ times the initial speed",
+"Temperatura od zmesi pri 80 °C skozi jeklo do hladila pri 20 °C. Površini stene imata ⟨1⟩ °C in ⟨2⟩ °C. Delež upora: zmes ⟨3⟩ %, jeklo ⟨4⟩ %, ⟨5⟩ ⟨6⟩ %.":"Temperature from the mixture at 80 °C through the steel to the coolant at 20 °C. The wall surfaces are at ⟨1⟩ °C and ⟨2⟩ °C. Share of the resistance: mixture ⟨3⟩ %, steel ⟨4⟩ %, ⟨5⟩ ⟨6⟩ %.",
+"Začetno stanje: U je ⟨1⟩.":"Initial state: U is ⟨1⟩.",
+"U je skoraj enaka kot na začetku.":"U is almost the same as at the start.",
+"U je za ⟨1⟩ % ⟨2⟩ kot na začetku.":"U is ⟨1⟩ % ⟨2⟩ than at the start.",
+"večja":"larger",
+"manjša":"smaller",
+"Upora obeh filmov sta podobna, zato pomaga pospešitev katere koli strani.":"The resistances of the two films are similar, so speeding up the flow on either side helps.",
+"Največ upora (⟨1⟩ %) je na strani ⟨2⟩: tam pospešitev pomaga najbolj.":"Most of the resistance (⟨1⟩ %) is on the ⟨2⟩ side: speeding up the flow there helps most."
 }

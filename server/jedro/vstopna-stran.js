@@ -15,7 +15,7 @@ import { pickEncoding } from "./compress.js";
 import { icon } from "../../public/icons.js";
 import { translateStatic } from "./pristajalna-takoj.js";
 import { slJedro } from "./i18n-jedro.js";
-import { vnaprejEn } from "../prevodi/strezi.js";
+import { vnaprejEn } from "./prevodi-strezi.js";
 import { contentLanguage } from "../../public/i18n/languages.js";
 
 // Navadni (ne-modulski) <script src> v index.html: teh ne nalagamo kot modul.

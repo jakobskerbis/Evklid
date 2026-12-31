@@ -372,7 +372,7 @@ a | acceleration | a = \dfrac{F_\mathrm{r}}{m} | m/s^2
 v | velocity | | m/s
 v_0 | initial velocity | | m/s
 F | force (pushing or pulling) | | N
-F_{\mathrm{tr}} | force of friction | | N | always given in this lesson
+F_{\mathrm{fr}} | force of friction | | N | always given in this lesson
 \vec F_{12} | force of the first body on the second | \vec F_{21} = -\vec F_{12} | N | Newton's third law
 \vec F_{21} | force of the second body on the first | | N
 F_{\mathrm{p}} | normal force | | N | this is what the scales show
@@ -380,9 +380,9 @@ F_{\mathrm{g}} | weight | F_\mathrm{g} = m\,g | N
 g | acceleration due to gravity | | m/s^2 | approximately 9.8 m/s²
 s | distance | s = v_0 t - \dfrac{1}{2}a t^2 | m | when braking; for $v_0 = 0$ it is $s = \frac{1}{2}a t^2$
 t | time | | s
-F_{\mathrm{zun}} | sum of the external forces on the system | F_\mathrm{ext} = (m_1 + m_2)\,a | N | internal forces cancel out in the sum
+F_{\mathrm{ext}} | sum of the external forces on the system | F_\mathrm{ext} = (m_1 + m_2)\,a | N | internal forces cancel out in the sum
 m_1, m_2 | masses of the bodies in the system | | kg
-F_{\mathrm{vr}} | force of the string | F_\mathrm{string} = m_2\,a | N | internal if both bodies are in the system
+F_{\mathrm{string}} | force of the string | F_\mathrm{string} = m_2\,a | N | internal if both bodies are in the system
 :::
 
 <<RACUN

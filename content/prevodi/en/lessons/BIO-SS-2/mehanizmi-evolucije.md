@@ -206,7 +206,7 @@ What does the table tell us? Each day there are only twice as many resistant bac
 p | frequency of allele L | p = \dfrac{\text{number of L alleles}}{\text{number of all alleles}} | – | in the simulation, the frequency of allele A; between 0 and 1
 q | frequency of allele a | q = \dfrac{\text{number of a alleles}}{\text{number of all alleles}} | – | between 0 and 1
 N | number of bacteria in the population | | – | in the simulation, the population size
-N_{\mathrm{odp}} | number of resistant bacteria at the start | N_\mathrm{res} = N \cdot \text{fraction} | –
-N_{\mathrm{po}} | number of resistant bacteria after multiplying | N_\mathrm{after} = N_\mathrm{res} \cdot 2^n | –
+N_{\mathrm{res}} | number of resistant bacteria at the start | N_\mathrm{res} = N \cdot \text{fraction} | –
+N_{\mathrm{after}} | number of resistant bacteria after multiplying | N_\mathrm{after} = N_\mathrm{res} \cdot 2^n | –
 n | number of divisions | | – | one division doubles the number of bacteria
 :::

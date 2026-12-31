@@ -224,11 +224,11 @@ vrednost: 6+18+11 | 35
 >>
 
 :::simboli
-t | total development time | t = t_\text{j} + t_\text{l} + t_\text{b} | dni
-t_\text{j} | time of the egg stage | | dni
-t_\text{l} | time of the larva stage | | dni, tedni ali leta
-t_\text{b} | time of the pupa stage | | dni
-t_\text{o} | lifetime of the adult animal | | tedni
+t | total development time | t = t_\text{j} + t_\text{l} + t_\text{b} | days
+t_\text{j} | time of the egg stage | | days
+t_\text{l} | time of the larva stage | | days, weeks or years
+t_\text{b} | time of the pupa stage | | days
+t_\text{o} | lifetime of the adult animal | | weeks
 d | share of the pupa in the development time | d = \dfrac{t_\text{b}}{t} \cdot 100\,\% | \%
 k | how many times longer the larva lives | k = \dfrac{t_\text{l}}{t_\text{o}} | –
 :::

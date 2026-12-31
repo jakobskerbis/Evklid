@@ -18,7 +18,7 @@ Between Mars and Jupiter is the **asteroid belt** with a huge number of rocky bo
 
 Small rocky or metallic bodies, from a grain of dust to a few metres in size, also fly through the Solar System. We call them **meteoroids**; many are fragments of asteroids or dust left behind by a comet. When a meteoroid enters the atmosphere at high speed, the air in front of it is strongly compressed and heats up. The body glows and mostly vaporises. The bright trail in the sky is called a **meteor** or shooting star. A piece that survives the journey through the atmosphere and falls to the ground is a **meteorite**. In short: a meteoroid is a body in space, a meteor is light in the atmosphere, a meteorite is a stone on the ground.
 
-We measure distances in the Solar System in **astronomical units**. One astronomical unit is the average distance between the Earth and the Sun: $1\,\mathrm{a.e.} \approx 1.50\cdot10^{11}\,\mathrm{m}$.
+We measure distances in the Solar System in **astronomical units**. One astronomical unit is the average distance between the Earth and the Sun: $1\,\mathrm{au} \approx 1.50\cdot10^{11}\,\mathrm{m}$.
 
 **2. Circular motion you already know.** A stone on a string moves in a circle because the string pulls it towards the centre. The force towards the centre is the **centripetal force** $F_\mathrm{c} = \dfrac{m v^2}{r}$. The stone's speed is constant, its path is a circle, and you choose the period yourself: the faster you whirl it, the shorter it is.
 
@@ -51,7 +51,7 @@ It is fast near the Sun, where the Sun–comet line segment is short and the com
 
 **5. Third law: distance determines the year.** Compare the data for a few planets. The semi-major axis $a$ is in astronomical units, the orbital period $T$ in Earth years.
 
-| planet | $a$ [a.e.] | $T$ [years] | $T^2/a^3$ |
+| planet | $a$ [au] | $T$ [years] | $T^2/a^3$ |
 |---|---|---|---|
 | Mercury | 0.387 | 0.241 | 1.00 |
 | Earth | 1 | 1 | 1 |
@@ -64,7 +64,7 @@ The farther away a planet is, the longer its year, but not proportionally. Jupit
 :::premisli
 Suppose a planet were four times farther from the Sun than the Earth. How many years would its year last? Predict before you calculate.
 ---
-$8$ years. In years and a.e. we have $T^2 = a^3$, so $T^2 = 4^3 = 64$ and $T = 8$ years. Four times farther means a year eight times longer.
+$8$ years. In years and au we have $T^2 = a^3$, so $T^2 = 4^3 = 64$ and $T = 8$ years. Four times farther means a year eight times longer.
 :::
 
 **6. Where the laws come from: gravity instead of a string.** Newton showed that the Sun, of mass $M$, attracts a planet of mass $m$ at a distance $r$ with the gravitational force
@@ -85,9 +85,9 @@ For an ellipse we write the semi-major axis $a$ instead of $r$. On the right the
 
 ### Example 1: a year on Mars
 
-The average distance of Mars from the Sun is $1.52\,\mathrm{a.e.}$ How long does a year on Mars last in Earth years and in days?
+The average distance of Mars from the Sun is $1.52\,\mathrm{au}$ How long does a year on Mars last in Earth years and in days?
 
-**Podatki:** $a_\mathrm{M} = 1.52\,\mathrm{a.e.}$; for the Earth $a_\mathrm{Z} = 1\,\mathrm{a.e.}$ and $T_\mathrm{Z} = 1\,\text{year} = 365.25\,\text{days}$
+**Podatki:** $a_\mathrm{M} = 1.52\,\mathrm{au}$; for the Earth $a_\mathrm{Z} = 1\,\mathrm{au}$ and $T_\mathrm{Z} = 1\,\text{year} = 365.25\,\text{days}$
 **Iščemo:** the orbital period of Mars $T_\mathrm{M}$
 
 :::formula
@@ -96,11 +96,11 @@ Kepler's third law for two bodies around the Sun: $\dfrac{T_\mathrm{M}^2}{a_\mat
 
 **Rešitev:**
 
-1. For the Earth $T_\mathrm{Z} = 1$ year and $a_\mathrm{Z} = 1\,\mathrm{a.e.}$, so the right-hand side equals $1$. In years and a.e. we simply have $T_\mathrm{M}^2 = a_\mathrm{M}^3$.
+1. For the Earth $T_\mathrm{Z} = 1$ year and $a_\mathrm{Z} = 1\,\mathrm{au}$, so the right-hand side equals $1$. In years and au we simply have $T_\mathrm{M}^2 = a_\mathrm{M}^3$.
 2. $a_\mathrm{M}^3 = 1.52^3 \approx 3.512$.
 3. We are looking for $T$, not $T^2$, so we take the square root: $T_\mathrm{M} = \sqrt{3.512} \approx 1.874$ years.
 4. In days: $1.874 \cdot 365.25 \approx 684$ days.
-5. Answer: a year on Mars lasts about $1.87$ Earth years, or $684$ days. With the more precise value $a_\mathrm{M} = 1.524\,\mathrm{a.e.}$ you get the measured $687$ days.
+5. Answer: a year on Mars lasts about $1.87$ Earth years, or $684$ days. With the more precise value $a_\mathrm{M} = 1.524\,\mathrm{au}$ you get the measured $687$ days.
 
 ### Example 2: how fast we travel around the Sun
 
@@ -170,15 +170,15 @@ $r_\mathrm{GPS} \approx 26\,600\,\mathrm{km}$ and $h_\mathrm{GPS} \approx 26\,60
 - **“The Sun is at the centre of the ellipse.”** When drawing, it seems natural to put the Sun in the middle. The Sun is at a focus, so the planet is closer on one side of its orbit and farther away on the other, where it is also slower.
 - **“Twice as far, twice as long a year.”** From everyday motion we are used to time being proportional to distance. For planets $T^2 \propto a^3$ holds: twice as far means a year $\sqrt{8} \approx 2.8$ times longer, because the path is longer and the speed is lower.
 - **“A heavier satellite orbits differently.”** It seems that a heavier satellite is harder to keep in orbit. A larger gravitational force does act on it, but it also has a larger mass; $m$ cancels. The orbital period is determined only by the mass of the central body and the distance.
-- **“The same constant for everything.”** The ratio $T^2/a^3$ is the same only for bodies around the same central body. For satellites around the Earth the constant contains the mass of the Earth; “$T^2 = a^3$ in years and a.e.” does not apply to them.
+- **“The same constant for everything.”** The ratio $T^2/a^3$ is the same only for bodies around the same central body. For satellites around the Earth the constant contains the mass of the Earth; “$T^2 = a^3$ in years and au” does not apply to them.
 
 ## Povzetek
 
-- The Solar System: the Sun ($99.86\,\%$ of the mass), eight planets (four rocky, four giants), dwarf planets, moons, asteroids and comets; $1\,\mathrm{a.e.} \approx 1.50\cdot10^{11}\,\mathrm{m}$.
+- The Solar System: the Sun ($99.86\,\%$ of the mass), eight planets (four rocky, four giants), dwarf planets, moons, asteroids and comets; $1\,\mathrm{au} \approx 1.50\cdot10^{11}\,\mathrm{m}$.
 - A **meteoroid** is a small body in space, a **meteor** its bright trail in the atmosphere, a **meteorite** a piece that falls to the ground.
 - Kepler's 1st law: planets move in ellipses, with the Sun at one focus.
 - Kepler's 2nd law: the Sun–planet line segment sweeps out equal areas in equal times; near the Sun the planet is faster.
-- Kepler's 3rd law: $\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{G M}$ is the same for all bodies around the same central body; for planets, in years and a.e., $T^2 = a^3$.
+- Kepler's 3rd law: $\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{G M}$ is the same for all bodies around the same central body; for planets, in years and au, $T^2 = a^3$.
 - Gravity $F_\mathrm{g} = \dfrac{G m M}{r^2}$ is the centripetal force: $v = \sqrt{\dfrac{G M}{r}}$; the mass of the orbiting body affects neither the speed nor the orbital period.
 
 ## Drugače: Na sliki
@@ -240,7 +240,7 @@ A higher orbit is longer, and the satellite also moves along it more slowly. So 
 + The orbital periods are equal.
 > In $\dfrac{T^2}{r^3} = \dfrac{4\pi^2}{G M}$ only the mass of the Earth $M$ appears; the mass of the satellite cancels.
 
-? The distance of Jupiter from the Sun is about $5.2\,\mathrm{a.e.}$ Approximately how many Earth years does its year last?
+? The distance of Jupiter from the Sun is about $5.2\,\mathrm{au}$ Approximately how many Earth years does its year last?
 - about $5$ years
 ~ That would be true if the orbital period were proportional to the distance. In fact $T^2 = a^3$.
 - about $27$ years
@@ -251,20 +251,20 @@ A higher orbit is longer, and the satellite also moves along it more slowly. So 
 > $T = \sqrt{5.2^3} \approx \sqrt{140.6} \approx 11.9$ years, so around $12$ years.
 
 ? An asteroid orbits the Sun in $8$ years. What is the semi-major axis of its orbit?
-- $2\,\mathrm{a.e.}$
+- $2\,\mathrm{au}$
 ~ That is the cube root of $T = 8$. You must take the root of $T^2 = 64$.
-+ $4\,\mathrm{a.e.}$
-- $8\,\mathrm{a.e.}$
++ $4\,\mathrm{au}$
+- $8\,\mathrm{au}$
 ~ That would be true if the distance were proportional to the time. From $a^3 = T^2$ you get a smaller value.
-- $22.6\,\mathrm{a.e.}$
+- $22.6\,\mathrm{au}$
 ~ That is $\sqrt{8^3}$: you swapped the roles of $T$ and $a$.
-> $a^3 = T^2 = 64$, so $a = \sqrt[3]{64} = 4\,\mathrm{a.e.}$ The asteroid orbits between the orbits of Mars and Jupiter.
+> $a^3 = T^2 = 64$, so $a = \sqrt[3]{64} = 4\,\mathrm{au}$ The asteroid orbits between the orbits of Mars and Jupiter.
 
 ? Saturn orbits the Sun in $29.5$ years. What is the semi-major axis of its orbit in astronomical units? (To two decimal places.)
-= 9.55 a.e. | 0.03
+= 9.55 au | 0.03
 ~ 160 | You swapped the exponents. From $a^3 = T^2$ it follows that $a = T^{2/3}$, not $T^{3/2}$.
 ~ 5.43 | You took the square root of the orbital period. The law is $a^3 = T^2$, so $a = \sqrt[3]{T^2}$.
-> $a = \sqrt[3]{T^2} = \sqrt[3]{29.5^2} \approx \sqrt[3]{870} \approx 9.55\,\mathrm{a.e.}$
+> $a = \sqrt[3]{T^2} = \sqrt[3]{29.5^2} \approx \sqrt[3]{870} \approx 9.55\,\mathrm{au}$
 
 ? The International Space Station orbits $400\,\mathrm{km}$ above the Earth's surface. What is its speed? Data: $M_\mathrm{Z} = 5.97\cdot10^{24}\,\mathrm{kg}$, $R_\mathrm{Z} = 6370\,\mathrm{km}$, $G = 6.67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$. Enter the result in km/s.
 = 7.67 km/s | 0.02
@@ -281,11 +281,11 @@ M | mass of the central body (the Sun or the Earth) | | kg
 r | distance from the centre of the central body (orbital radius) | | m
 v | orbital speed | v = \sqrt{\frac{G M}{r}} | m/s
 T | orbital period | T^2 = \frac{4\pi^2 r^3}{G M} | s | in example 3 also the time of one rotation of the Earth
-a | semi-major axis of the ellipse | | m | for planets often in a.e.
-a_\mathrm{M} | semi-major axis of the orbit of Mars | | a.e.
-T_\mathrm{M} | orbital period of Mars | T_\mathrm{M} = \sqrt{a_\mathrm{M}^3} | leto | $a$ v a.e.
-a_\mathrm{Z} | semi-major axis of the Earth's orbit | | a.e. | $1\,\mathrm{a.e.}$
-T_\mathrm{Z} | orbital period of the Earth | | leto | $1$ year
+a | semi-major axis of the ellipse | | m | for planets often in au
+a_\mathrm{M} | semi-major axis of the orbit of Mars | | au
+T_\mathrm{M} | orbital period of Mars | T_\mathrm{M} = \sqrt{a_\mathrm{M}^3} | year | $a$ v au
+a_\mathrm{Z} | semi-major axis of the Earth's orbit | | au | $1\,\mathrm{au}$
+T_\mathrm{Z} | orbital period of the Earth | | year | $1$ year
 M_\mathrm{Z} | mass of the Earth | | kg
 R_\mathrm{Z} | radius of the Earth | | km
 h | height of the satellite above the surface | h = r - R_\mathrm{Z} | km

@@ -242,5 +242,5 @@ n | number of generations | n = \frac{t}{t_g} | –
 t | time | | min | for the nail in months: $t = \frac{l}{v}$
 t_g | generation time | | min | time between two buddings
 l | length of the nail | | mm
-v | rate of growth of the nail | v = \frac{l}{t} | mm/mesec
+v | rate of growth of the nail | v = \frac{l}{t} | mm/month
 :::

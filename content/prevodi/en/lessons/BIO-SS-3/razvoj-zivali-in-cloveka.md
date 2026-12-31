@@ -257,13 +257,13 @@ The organs form in the first eight weeks, so alcohol, some medicines and infecti
 > Larvae and pupae indicate complete metamorphosis. The adult insects that emerge from the pupae do not grow, but they lay eggs in the same flour.
 
 :::simboli
-t | development time from egg to adult fly | t = t_\mathrm{j} + t_\mathrm{l} + t_\mathrm{b} | dan
-t_\mathrm{j} | duration of the egg stage | | dan
-t_\mathrm{l} | duration of the larval stage | | dan
-t_\mathrm{b} | duration of the pupal stage | | dan
-v | average growth rate | v = \dfrac{\Delta h}{\Delta t} | cm/leto
+t | development time from egg to adult fly | t = t_\mathrm{j} + t_\mathrm{l} + t_\mathrm{b} | day
+t_\mathrm{j} | duration of the egg stage | | day
+t_\mathrm{l} | duration of the larval stage | | day
+t_\mathrm{b} | duration of the pupal stage | | day
+v | average growth rate | v = \dfrac{\Delta h}{\Delta t} | cm/year
 \Delta h | change in body height | | cm
-\Delta t | duration of the period | | leto
+\Delta t | duration of the period | | year
 N | number of cells | N = 2^n | –
 n | number of doublings of the number of cells | | – | integer
 :::

@@ -118,7 +118,7 @@ function glavaJezika() {
 }
 
 // Strani brez skript (O Evklidu, Zakaj Evklid) strežnik pošlje po jeziku brskalnika; kadar je v aplikaciji izbran drug
-// jezik, ga povezava pove z ?l= (server/prevodi/strani.js).
+// jezik, ga povezava pove z ?l= (server/jedro/strani-en.js).
 let sPovezavami = false;
 function povezaveStrani() {
   if (sPovezavami || typeof document === "undefined" || !document.addEventListener) return;

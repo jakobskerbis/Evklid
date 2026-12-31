@@ -1,5 +1,24 @@
 {
+"dolžino mize":"the length of a table",
+"izmeril":"measured",
+"izmerila":"measured",
+"liter":"litre",
+"stopinj":"degrees",
+"visok":"tall",
+"visoka":"tall",
+"hladilnik":"fridge",
+"televizor":"television",
+"računalnik":"computer",
+"pralni stroj":"a washing machine",
+"uri":"hours",
+"leto":"year",
+"leti":"years",
+"leta":"years",
 "elektron":"electron",
 "vode":"water",
-"etanola":"ethanol"
+"stekla":"glass",
+"etanola":"ethanol",
+"kremen":"quartz",
+"Goriščno razdaljo najprej pretvori v metre.":"First convert the focal length to metres.",
+"Lomnost je obratna vrednost goriščne razdalje.":"The power is the reciprocal of the focal length."
 }

@@ -277,9 +277,9 @@ vrednost: 23+23 | 46
 n | number of chromosomes in a gamete (number of pairs) | | – | a body cell has $2n$, in humans $46$
 K | number of different gametes | K = 2^{n} | –
 K_\mathrm{z} | number of different zygotes | K_\mathrm{z} = K \cdot K | –
-L | length of the cycle | | dan
-d_\mathrm{o} | day of ovulation | d_\mathrm{o} = L - 14 | dan
+L | length of the cycle | | day
+d_\mathrm{o} | day of ovulation | d_\mathrm{o} = L - 14 | day
 P | Pearl Index | P = \dfrac{N \cdot 1200}{M} | – | pregnancies per 100 women per year
 N | number of pregnancies | | –
-M | total number of months of use | | mesec
+M | total number of months of use | | month
 :::

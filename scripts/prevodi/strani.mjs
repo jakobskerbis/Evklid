@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { prevediStran } from "../../server/prevodi/strani.js";
+import { prevediStran } from "../../server/jedro/strani-en.js";
 import { aboutPage, whyPage } from "../../server/jedro/vidnost.js";
 import { solePage } from "../../server/accounts/sole.js";
 import { publishedHtml } from "../../server/accounts/pogoji-stran.js";

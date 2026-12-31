@@ -6,7 +6,7 @@ const par = (s) => new Map(s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => 
 // Cela skupina \text{…}, \mathrm{…} (tudi v indeksu).
 const FRAZE = par(`vsaj dva isti dan = at least two on the same day; vsaj en = at least one; vsaj = at least; suhi zrak = dry air; red vezi = bond order;
   samo za = only for; delo v kWh = energy in kWh; cena 1 kosa = price of 1 piece; vseh sil = all forces; mio. let = million years; os = axis;
-  let = years; led = ice; ne = not; ali = or; deli = divides; sod = even; lih = odd; sodo = even; liho = odd; soda = even; liha = odd`);
+  let = years; led = ice; ne = not; ali = or; deli = divides; sod = even; lih = odd; sodo = even; liho = odd; soda = even; liha = odd; ITM = BMI; ZF = SPF; KM = hp; kot = angle; a.e. = au`);
 // Beseda kjer koli v skupini.
 const BESEDE = par(`voda=water; vode=water; vodo=water; dan=day; dni=days; leto=year; leta=years; teden=week; zrak=air; zraka=air; plin=gas; ledu=ice; les=wood; telo=body;
   soli=salt; baza=base; baze=base; masa=mass; cena=price; vlak=train; roka=arm; sova=owl; konj=horse; osel=donkey; mula=mule; kisa=vinegar; sode=soda;
@@ -18,25 +18,39 @@ const BESEDE = par(`voda=water; vode=water; vodo=water; dan=day; dni=days; leto=
 const INDEKSI = par(`tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp; izg=loss; zun=ext; dov=in; odv=out; vst=in; izst=out; not=int; notr=int; pred=before;
   po=after; tal=fus; kor=useful; vl=in; vr=string; kis=acid; suho=dry; lok=loc; izr=calc; izm=meas; mer=meas; tek=run; kal=cal; odp=res; odp.=res;
   dod=add; izs=sec; povp=avg; eksp=exp; krit=crit; nas=sat; ravn=eq; ravn.=eq; potr=req; zg=up; vrt=rot; nad=gauge; pod=sur; hidr=hyd; izol=iso;
-  kons=cons; izh=out; vh=in; op=obs; sr=avg; oks=ox; bakt=bact; evk=euk; cit=cyt; vod=aq; rob=edge; mezo=meso; mir=rest; vez=con; sk=tot; skup=tot; cel=tot;
-  cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc`);
-const OPERATORJI = [[/\\operatorname\{sl\}|\\mathrm\{sl\}(?=\s*[A-Z(])/g, "\\operatorname{tr}"], [/\\operatorname\{sh\}/g, "\\sinh"], [/\\operatorname\{ch\}/g, "\\cosh"], [/\\operatorname\{arsh\}/g, "\\operatorname{arsinh}"], [/\\operatorname\{arch\}/g, "\\operatorname{arcosh}"]];
+  kons=cons; izh=out; vh=in; op=obs; sr=avg; oks=ox; bakt=bact; evk=euk; cit=cyt; vod=aq; rob=edge; mezo=meso; mir=rest; vez=bound; sk=tot; skup=tot; cel=tot;
+  cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc; vezi=bond; sol=salt; ob=ob`);
+// Isti indeks ob drugi oznaki pomeni drugo: F_vz je vzgon, A_vz vzorec; \\rho_tek tekočina, t_tek tek; V_izp izpodrinjena prostornina, H_izp izparilna.
+const PO_OZNAKI = par(`F vz=b; \\rho tek=liq; V izp=disp; n izp=purge; y izp=purge; I kor=corr; E kor=corr`);
+const OPERATORJI = [[/\\text\{sin\}/g, "\\text{son}"], [/\\operatorname\{sl\}|\\mathrm\{sl\}(?=\s*[A-Z(])/g, "\\operatorname{tr}"], [/\\operatorname\{sh\}/g, "\\sinh"], [/\\operatorname\{ch\}/g, "\\cosh"], [/\\operatorname\{arsh\}/g, "\\operatorname{arsinh}"], [/\\operatorname\{arch\}/g, "\\operatorname{arcosh}"]];
 
-const SKUPINA = /(_\s*)?\\(text|mathrm|textbf|textit|mathit|mathbf|mbox)\s*\{([^{}]*)\}|(_)\{(\s*[a-zčšž.]{2,}\s*)\}/g;
+const SKUPINA = /(_\s*\{?\s*)?\\(text|mathrm|textbf|textit|mathit|mathbf|mbox)\s*\{([^{}]*)\}|(_)\{(\s*[a-zčšž.]{2,}\s*)\}/g;
 /** Formula, vrstica :::simboli ali napis risbe s prevedenimi kratkimi besedami. */
 export function besedeFormule(s) {
   for (const [re, v] of OPERATORJI) s = s.replace(re, v);
   return s.replace(SKUPINA, (m, indeks, _u, vsebina, goli, golo, mesto, celo) => {
     const b = (vsebina ?? golo).trim();
     if (!b) return m;
-    let en = indeks || goli ? (b === "vz" && celo[mesto - 1] === "F" ? "b" : INDEKSI.get(b)) : undefined; // F_vz je vzgon (buoyancy), A_vz vzorec
+    let en = indeks || goli ? (PO_OZNAKI.get(`${/(\\?[A-Za-z]+)\}*\s*$/.exec(celo.slice(Math.max(0, mesto - 20), mesto))?.[1]} ${b}`) ?? INDEKSI.get(b)) : undefined;
     en ??= FRAZE.get(b) ?? (/^let\b/.test(b) ? undefined : b.replace(/(?<![\p{L}\\])\p{Ll}+(?!\p{L})/gu, (w) => BESEDE.get(w) ?? w));
     return en === undefined || en === b ? m : m.replace(b, () => en);
   });
 }
+// Stolpec enot v :::simboli (»oznaka | pomen | formula | enota | opomba«); prevajalec ga ne vidi.
+const ENOTE = par(`dan=day; dni=days; leto=year; let=years; leta=years; teden=week; tedni=weeks; mesec=month; meseci=months; ura=hour; ure=hours; mio.=million; ali=or; uši=aphids; besed=words; bajt=byte;
+  nukleotidov=nucleotides; delcev=particles; kosov=pieces; oseb=people; bakterij=bacteria`);
+const enote = (blok) =>
+  blok
+    .split("\n")
+    .map((v) => {
+      const d = v.split(/(?<!\\)\|/);
+      if (d.length > 3) d[3] = d[3].replace(/\p{Ll}+\.?/gu, (w) => ENOTE.get(w) ?? w);
+      return d.join("|");
+    })
+    .join("\n");
 /** Celo besedilo prevoda: brez glave, bloka <<RACUN …>> in programske kode. */
 export const besedeVPrevodu = (md) =>
   md
     .split(/(^---\n[\s\S]*?\n---\n|<<\s*RA[CČ]UN\b[\s\S]*?>>|```[\s\S]*?```)/)
-    .map((k, i) => (i % 2 ? k : besedeFormule(k)))
+    .map((k, i) => (i % 2 ? k : besedeFormule(k.replace(/^:::[ \t]*simboli[ \t]*\n[\s\S]*?^:::[ \t]*$/gm, enote)).replace(/(?<![\p{L}.])a\.e\.(?!\p{L})/gu, "au")))
     .join("");

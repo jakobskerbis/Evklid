@@ -1,0 +1,31 @@
+---
+izvirnik: 37bbe9ea6ca2
+avtor: AI
+stanje: osnutek
+---
+- Point and line
+  - a point has only a position, symbol $A$
+  - exactly one line through two different points
+  - $A \in p$ lies on it, $D \notin p$ does not
+- Ray
+  - starts at $A$, through $B$ without end
+  - ray $AB$ is not ray $BA$
+- Line segment
+  - two endpoints, length $|AB| = |BA|$
+  - ruler: endpoint at the $0$ mark
+  - mistake: the edge of a counter is not a line, it is a line segment
+- Parts of a line segment
+  - $C$ on the segment: $|AB| = |AC| + |CB|$
+  - midpoint: $|AM| = \dfrac{|AB|}{2}$
+  - four points on a line: $6$ line segments
+- Parallel lines
+  - $p \parallel q$: no common point, the same distance apart everywhere
+  - exactly one through a point not on the line
+  - mistake: “they do not cross on the page” is not enough
+- Perpendicular lines
+  - $p \perp q$: they cross at a right angle
+  - from $a \parallel b$ and $c \perp a$ it follows that $c \perp b$
+  - not necessarily horizontal and vertical
+- Distance from a point to a line
+  - length of the perpendicular line segment
+  - the shortest path to the line

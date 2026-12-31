@@ -1,1 +1,16 @@
-{}
+{
+"Bodejev diagram: amplituda je 1 pri ⟨1⟩ na sekundo, tam je fazna rezerva ⟨2⟩ stopinje; faza −180 stopinj je pri ⟨3⟩ na sekundo, tam je amplitudna rezerva ⟨4⟩.":"Bode plot: the amplitude is 1 at ⟨1⟩ per second, where the phase margin is ⟨2⟩ degrees; the phase is −180 degrees at ⟨3⟩ per second, where the gain margin is ⟨4⟩.",
+"Nyquistov diagram: krivulja seka negativno realno os pri ⟨1⟩, enotski krog pa ⟨2⟩ stopinje ⟨3⟩ negativno realno osjo.":"Nyquist plot: the curve crosses the negative real axis at ⟨1⟩, and the unit circle ⟨2⟩ degrees ⟨3⟩ the negative real axis.",
+"nad":"above",
+"pod":"below",
+"napovej":"predict",
+"Meja stabilnosti: krivulja gre skozi −1. Nihanje ne zamre in ne raste.":"Stability limit: the curve passes through −1. The oscillation neither dies away nor grows.",
+"Stabilna: krivulja najbolj levo seka realno os pri ⟨1⟩, desno od −1. ⟨2⟩":"Stable: the leftmost point where the curve crosses the real axis is ⟨1⟩, to the right of −1. ⟨2⟩",
+"Rezerva je majhna, lopatica dolgo niha.":"The margin is small; the blade oscillates for a long time.",
+"Lopatica cilja ne preseže.":"The blade does not overshoot the target.",
+"Lopatica preseže cilj, nato se umiri.":"The blade overshoots the target, then settles.",
+"Nestabilna: krivulja seka realno os tudi pri ⟨1⟩, levo od −1. Nihanje raste.":"Unstable: the curve also crosses the real axis at ⟨1⟩, to the left of −1. The oscillation grows.",
+"⟨1⟩ na sekundo":"⟨1⟩ per second",
+"⟨1⟩ milisekund":"⟨1⟩ milliseconds",
+"Kot lopatice v prvih dveh sekundah po skoku. ⟨1⟩":"Blade angle in the first two seconds after the step. ⟨1⟩"
+}

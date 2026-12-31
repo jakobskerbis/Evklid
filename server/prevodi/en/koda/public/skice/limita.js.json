@@ -1,1 +1,5 @@
-{}
+{
+"Povleci točko po grafu in spreminjaj ε.":"Drag the point along the graph and change ε.",
+"Limita funkcije: pasova ε in δ":"Limit of a function: the ε and δ bands",
+"Točka (a, b): premikaj jo po grafu":"Point (a, b): move it along the graph"
+}

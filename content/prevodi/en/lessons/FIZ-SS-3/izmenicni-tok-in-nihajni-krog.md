@@ -46,15 +46,15 @@ A classmate claims: “The average voltage in a socket over one oscillation is z
 Because it is the power that matters for heating, not the voltage. The power is $P = U I = \dfrac{U^2}{R}$, and a square is never negative. For the power, the positive and negative parts of the voltage do not cancel but add up.
 :::
 
-**4. RMS value.** What constant (direct) voltage would give the same average power in the same heating element? This voltage is called the **effective** or **RMS voltage** $U_{\mathrm{ef}}$. We require $\dfrac{U_{\mathrm{ef}}^2}{R} = \dfrac{1}{2}\cdot\dfrac{U_0^2}{R}$ and get:
+**4. RMS value.** What constant (direct) voltage would give the same average power in the same heating element? This voltage is called the **effective** or **RMS voltage** $U_{\mathrm{eff}}$. We require $\dfrac{U_{\mathrm{eff}}^2}{R} = \dfrac{1}{2}\cdot\dfrac{U_0^2}{R}$ and get:
 
-$$U_{\mathrm{ef}} = \frac{U_0}{\sqrt{2}}$$
+$$U_{\mathrm{eff}} = \frac{U_0}{\sqrt{2}}$$
 
-The same holds for the current, $I_{\mathrm{ef}} = \dfrac{I_0}{\sqrt{2}}$, and the average power is $\bar P = U_{\mathrm{ef}} I_{\mathrm{ef}}$. Labels and the mains always give RMS values. So “$230\,\mathrm{V}$” is the RMS voltage, while the peak voltage is $230\,\mathrm{V}\cdot\sqrt{2} \approx 325\,\mathrm{V}$.
+The same holds for the current, $I_{\mathrm{eff}} = \dfrac{I_0}{\sqrt{2}}$, and the average power is $\bar P = U_{\mathrm{eff}} I_{\mathrm{eff}}$. Labels and the mains always give RMS values. So “$230\,\mathrm{V}$” is the RMS voltage, while the peak voltage is $230\,\mathrm{V}\cdot\sqrt{2} \approx 325\,\mathrm{V}$.
 
 *Preizkus:* $\sqrt{2} \approx 1.41$. Is the RMS voltage larger or smaller than the peak voltage? *(Smaller, about $71\,\%$ of the peak voltage.)*
 
-In the simulation below, “Alternating voltage and RMS value”, set the peak voltage to $325\,\mathrm{V}$. Watch where the dashed line $U_{\mathrm{ef}}$ lies and notice that the average power on the lower graph is exactly at half the height of the humps. Before you change the frequency, predict what will happen to the average power. Then check: the humps get closer together, but the average power stays the same.
+In the simulation below, “Alternating voltage and RMS value”, set the peak voltage to $325\,\mathrm{V}$. Watch where the dashed line $U_{\mathrm{eff}}$ lies and notice that the average power on the lower graph is exactly at half the height of the humps. Before you change the frequency, predict what will happen to the average power. Then check: the humps get closer together, but the average power stays the same.
 
 **5. The oscillating circuit.** So far, the charges have been driven by a generator. Can a current also oscillate on its own? It can. We charge a capacitor with **capacitance** $C$ (unit farad, $\mathrm{F}$) and connect it to a coil with **inductance** $L$ (unit henry, $\mathrm{H}$). The inductance tells us how strongly the coil resists a change in current. Such a circuit is called an **electrical oscillating circuit**.
 
@@ -109,11 +109,11 @@ When the current is switched off quickly, this energy is released all at once: t
 
 The alternating voltage in a kitchen socket has an RMS value of $230\,\mathrm{V}$ and a frequency of $50\,\mathrm{Hz}$. What is the peak voltage and how long does one oscillation take?
 
-**Podatki:** $U_{\mathrm{ef}} = 230\,\mathrm{V}$, $\nu = 50\,\mathrm{Hz}$
+**Podatki:** $U_{\mathrm{eff}} = 230\,\mathrm{V}$, $\nu = 50\,\mathrm{Hz}$
 **Iščemo:** the peak voltage $U_0$ and the period $t_0$
 
 :::formula
-$U_0 = \sqrt{2}\, U_{\mathrm{ef}}$ and $t_0 = \dfrac{1}{\nu}$
+$U_0 = \sqrt{2}\, U_{\mathrm{eff}}$ and $t_0 = \dfrac{1}{\nu}$
 :::
 
 **Rešitev:**
@@ -126,16 +126,16 @@ $U_0 = \sqrt{2}\, U_{\mathrm{ef}}$ and $t_0 = \dfrac{1}{\nu}$
 
 An electric hotplate has a power of $1500\,\mathrm{W}$ at a voltage of $230\,\mathrm{V}$. What is the RMS current through the hotplate, what is its resistance and what is the peak current?
 
-**Podatki:** $\bar P = 1500\,\mathrm{W}$, $U_{\mathrm{ef}} = 230\,\mathrm{V}$
-**Iščemo:** the RMS current $I_{\mathrm{ef}}$, the resistance $R$, the peak current $I_0$
+**Podatki:** $\bar P = 1500\,\mathrm{W}$, $U_{\mathrm{eff}} = 230\,\mathrm{V}$
+**Iščemo:** the RMS current $I_{\mathrm{eff}}$, the resistance $R$, the peak current $I_0$
 
 :::formula
-$\bar P = U_{\mathrm{ef}} I_{\mathrm{ef}}$, $R = \dfrac{U_{\mathrm{ef}}}{I_{\mathrm{ef}}}$, $I_0 = \sqrt{2}\, I_{\mathrm{ef}}$
+$\bar P = U_{\mathrm{eff}} I_{\mathrm{eff}}$, $R = \dfrac{U_{\mathrm{eff}}}{I_{\mathrm{eff}}}$, $I_0 = \sqrt{2}\, I_{\mathrm{eff}}$
 :::
 
 **Rešitev:**
 
-1. The power on the label is the average power, so it gives us the RMS current: $I_{\mathrm{ef}} = \dfrac{1500\,\mathrm{W}}{230\,\mathrm{V}} \approx 6.52\,\mathrm{A}$.
+1. The power on the label is the average power, so it gives us the RMS current: $I_{\mathrm{eff}} = \dfrac{1500\,\mathrm{W}}{230\,\mathrm{V}} \approx 6.52\,\mathrm{A}$.
 2. Ohm's law also holds for RMS values, because we get both from the peak values by dividing by $\sqrt{2}$: $R = \dfrac{230\,\mathrm{V}}{6.52\,\mathrm{A}} \approx 35.3\,\Omega$.
 3. The peak current is $\sqrt{2}$ times larger: $I_0 = 1.414 \cdot 6.52\,\mathrm{A} \approx 9.22\,\mathrm{A}$.
 4. Answer: an RMS current of $6.5\,\mathrm{A}$ flows through the hotplate, its resistance is $35\,\Omega$, and the current reaches $9.2\,\mathrm{A}$ at its peak.
@@ -187,10 +187,10 @@ $t_0 = 2\pi \cdot 1.58\cdot10^{-7}\,\mathrm{s} \approx 9.9\cdot10^{-7}\,\mathrm{
 The coil of a school generator has $200$ turns and an area of $100\,\mathrm{cm^2}$. It rotates in a magnetic field with a flux density of $0.12\,\mathrm{T}$ and makes $50$ revolutions per second. What are the peak and RMS voltages?
 
 **Podatki:** $N = 200$, $S = 100\,\mathrm{cm^2}$, $B = 0.12\,\mathrm{T}$, $\nu = 50\,\mathrm{Hz}$
-**Iščemo:** the peak voltage $U_0$ and the RMS voltage $U_{\mathrm{ef}}$
+**Iščemo:** the peak voltage $U_0$ and the RMS voltage $U_{\mathrm{eff}}$
 
 :::formula
-$\omega = 2\pi\nu$, $U_0 = NSB\omega$ and $U_{\mathrm{ef}} = \dfrac{U_0}{\sqrt{2}}$
+$\omega = 2\pi\nu$, $U_0 = NSB\omega$ and $U_{\mathrm{eff}} = \dfrac{U_0}{\sqrt{2}}$
 :::
 
 **Rešitev:**
@@ -199,7 +199,7 @@ $\omega = 2\pi\nu$, $U_0 = NSB\omega$ and $U_{\mathrm{ef}} = \dfrac{U_0}{\sqrt{2
 2. $\omega = 2\pi \cdot 50\,\mathrm{Hz} \approx 314\,\mathrm{s^{-1}}$.
 3. $NSB = 200 \cdot 0.01 \cdot 0.12\,\mathrm{Vs}$, that is $0.24\,\mathrm{Vs}$.
 4. $U_0 = 0.24\,\mathrm{Vs} \cdot 314\,\mathrm{s^{-1}}$, that is approximately $75.4\,\mathrm{V}$.
-5. $U_{\mathrm{ef}} = \dfrac{75.4\,\mathrm{V}}{\sqrt{2}} \approx 53.3\,\mathrm{V}$.
+5. $U_{\mathrm{eff}} = \dfrac{75.4\,\mathrm{V}}{\sqrt{2}} \approx 53.3\,\mathrm{V}$.
 6. Answer: the generator gives a peak voltage of $75\,\mathrm{V}$ and an RMS voltage of $53\,\mathrm{V}$.
 
 ### Example 6: the energy of a coil and a spark
@@ -224,7 +224,7 @@ $L = \dfrac{\Phi}{I}$, $W_{\mathrm{m}} = \dfrac{LI^2}{2}$ and $|U_i| = L\dfrac{\
 ## Pogoste napake
 
 - **“There is at most $230\,\mathrm{V}$ in a socket.”** The number on the label is the RMS value. At its peak the voltage reaches $325\,\mathrm{V}$. This matters when choosing capacitors and insulation, which must withstand the peak, not the RMS value.
-- **The RMS value is half the peak value.** A student remembers that the average power is half the greatest power and simply halves the voltage. Since the power is proportional to the square of the voltage, the voltage is divided by $\sqrt{2}$, not by $2$: $U_{\mathrm{ef}} \approx 0.71\,U_0$.
+- **The RMS value is half the peak value.** A student remembers that the average power is half the greatest power and simply halves the voltage. Since the power is proportional to the square of the voltage, the voltage is divided by $\sqrt{2}$, not by $2$: $U_{\mathrm{eff}} \approx 0.71\,U_0$.
 - **The RMS voltage is the average voltage.** The average of a sinusoidal voltage over a whole oscillation is zero. The RMS value is not the average of the voltage but the direct voltage that gives the same average power.
 - **Four times larger $C$, four times lower frequency.** The square root has been forgotten. The natural frequency is inversely proportional to $\sqrt{LC}$, so a four times larger $C$ only halves the frequency.
 - **“When the capacitor is empty, the energy has disappeared.”** At that moment the current is greatest and all the energy is in the magnetic field of the coil. The energy is not lost, it only passes back and forth; it is lost only in the resistance of the wires.
@@ -233,7 +233,7 @@ $L = \dfrac{\Phi}{I}$, $W_{\mathrm{m}} = \dfrac{LI^2}{2}$ and $|U_i| = L\dfrac{\
 
 - A generator creates a sinusoidal voltage $U = U_0 \sin(\omega t)$, $\omega = 2\pi\nu$, $t_0 = \dfrac{1}{\nu}$. Mains: $50\,\mathrm{Hz}$, $t_0 = 20\,\mathrm{ms}$.
 - The power in a resistor oscillates between $0$ and $P_0$; the average power is $\bar P = \dfrac{P_0}{2}$.
-- The RMS value is the direct value with the same average power: $U_{\mathrm{ef}} = \dfrac{U_0}{\sqrt{2}}$, $I_{\mathrm{ef}} = \dfrac{I_0}{\sqrt{2}}$, $\bar P = U_{\mathrm{ef}} I_{\mathrm{ef}}$. Mains: $230\,\mathrm{V}$ RMS, $325\,\mathrm{V}$ peak.
+- The RMS value is the direct value with the same average power: $U_{\mathrm{eff}} = \dfrac{U_0}{\sqrt{2}}$, $I_{\mathrm{eff}} = \dfrac{I_0}{\sqrt{2}}$, $\bar P = U_{\mathrm{eff}} I_{\mathrm{eff}}$. Mains: $230\,\mathrm{V}$ RMS, $325\,\mathrm{V}$ peak.
 - A generator with $N$ turns: $U_0 = NSB\omega$ (formula sheet for one turn: $U_i = \omega S B \sin\omega t$).
 - Coil: $L = \dfrac{\Phi}{I}$, $W_{\mathrm{m}} = \dfrac{LI^2}{2}$; self-induction opposes the change in current.
 - Oscillating circuit: a capacitor and a coil; the energy passes back and forth between the electric and magnetic fields.
@@ -244,7 +244,7 @@ $L = \dfrac{\Phi}{I}$, $W_{\mathrm{m}} = \dfrac{LI^2}{2}$ and $|U_i| = L\dfrac{\
 
 Draw three graphs one below the other, with the same time axis:
 
-1. **Voltage** $U(t)$: a wave between $+325\,\mathrm{V}$ and $-325\,\mathrm{V}$. At a height of $230\,\mathrm{V}$ draw a horizontal dashed line; this is $U_{\mathrm{ef}}$.
+1. **Voltage** $U(t)$: a wave between $+325\,\mathrm{V}$ and $-325\,\mathrm{V}$. At a height of $230\,\mathrm{V}$ draw a horizontal dashed line; this is $U_{\mathrm{eff}}$.
 2. **Square of the voltage** $U^2(t)$: nothing but humps above the axis, with peaks at $325^2 \approx 105\,600\,\mathrm{V^2}$. There are twice as many humps as oscillations.
 3. **The average line** at half the height of the humps. Cut off the tops of the humps above the line and turn them over into the valleys below it: they fill them exactly. That is why the average is exactly half.
 
@@ -266,7 +266,7 @@ $$\frac{q_0^2}{2C} = \frac{L \omega^2 q_0^2}{2}$$
 
 and hence $\omega^2 = \dfrac{1}{LC}$ and $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt{LC}$.
 
-**Not only resistors.** For a coil and a capacitor in an alternating-current circuit, the current and the voltage are no longer in step; you will learn about the shift of a quarter of an oscillation later. The relation $\bar P = U_{\mathrm{ef}} I_{\mathrm{ef}}$ holds exactly only for resistors, such as heating elements, kettles and toasters.
+**Not only resistors.** For a coil and a capacitor in an alternating-current circuit, the current and the voltage are no longer in step; you will learn about the shift of a quarter of an oscillation later. The relation $\bar P = U_{\mathrm{eff}} I_{\mathrm{eff}}$ holds exactly only for resistors, such as heating elements, kettles and toasters.
 
 ## Preveri se
 
@@ -282,13 +282,13 @@ and hence $\omega^2 = \dfrac{1}{LC}$ and $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 
 ? Estimate the RMS current through a kettle with a power of $2000\,\mathrm{W}$ at a mains voltage of $230\,\mathrm{V}$.
 - About $0.1\,\mathrm{A}$.
-~ This is $\dfrac{U}{P}$, a division the wrong way round. From $\bar P = U_{\mathrm{ef}} I_{\mathrm{ef}}$ it follows that $I_{\mathrm{ef}} = \dfrac{\bar P}{U_{\mathrm{ef}}}$.
+~ This is $\dfrac{U}{P}$, a division the wrong way round. From $\bar P = U_{\mathrm{eff}} I_{\mathrm{eff}}$ it follows that $I_{\mathrm{eff}} = \dfrac{\bar P}{U_{\mathrm{eff}}}$.
 + About $9\,\mathrm{A}$.
 - About $12\,\mathrm{A}$.
 ~ This is the peak current, not the RMS current. The power on the label is the average power, so dividing by $230\,\mathrm{V}$ gives you the RMS current directly.
 - About $460\,000\,\mathrm{A}$.
 ~ You multiplied the power by the voltage, but you get the current by dividing the power by the voltage.
-> $I_{\mathrm{ef}} = \dfrac{2000\,\mathrm{W}}{230\,\mathrm{V}} \approx 8.7\,\mathrm{A}$, so about $9\,\mathrm{A}$. This is why a kettle has a thicker cable than a phone charger.
+> $I_{\mathrm{eff}} = \dfrac{2000\,\mathrm{W}}{230\,\mathrm{V}} \approx 8.7\,\mathrm{A}$, so about $9\,\mathrm{A}$. This is why a kettle has a thicker cable than a phone charger.
 
 ? Why does the capacitor in an oscillating circuit charge up the opposite way round after discharging, instead of the current simply stopping?
 - Because the capacitor repels the charge back.
@@ -318,7 +318,7 @@ and hence $\omega^2 = \dfrac{1}{LC}$ and $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 ~ The direction of the current does not matter for heating; what counts is the power. With the alternating voltage it is lower on average.
 - With the alternating voltage it does not heat up at all, because the average voltage is zero.
 ~ The average voltage really is zero, but the power is proportional to $U^2$ and is never negative.
-> An alternating voltage with a peak value of $12\,\mathrm{V}$ has $U_{\mathrm{ef}} \approx 8.5\,\mathrm{V}$. The power is proportional to the square of the voltage, so the average power with the alternating voltage is half the power with a direct voltage of $12\,\mathrm{V}$.
+> An alternating voltage with a peak value of $12\,\mathrm{V}$ has $U_{\mathrm{eff}} \approx 8.5\,\mathrm{V}$. The power is proportional to the square of the voltage, so the average power with the alternating voltage is half the power with a direct voltage of $12\,\mathrm{V}$.
 
 ? An oscillating circuit has a coil with $L = 2.0\,\mathrm{mH}$ and a capacitor with $C = 50\,\mathrm{nF}$. What is the natural frequency? Enter the result in kilohertz to one decimal place.
 = 15.9 kHz | 0.1
@@ -329,8 +329,8 @@ and hence $\omega^2 = \dfrac{1}{LC}$ and $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 ? The label of a hairdryer says $1150\,\mathrm{W}$, $230\,\mathrm{V}$. What is the peak current through the hairdryer? (To the nearest hundredth of an ampere.)
 = 7.07 A | 0.02
 ~ 5 | This is the RMS current. The peak current is $\sqrt{2}$ times larger.
-~ 3.54 | You divided the RMS current by $\sqrt{2}$. The peak current is larger than the RMS current: $I_0 = \sqrt{2}\, I_{\mathrm{ef}}$.
-> $I_{\mathrm{ef}} = \dfrac{\bar P}{U_{\mathrm{ef}}} = \dfrac{1150\,\mathrm{W}}{230\,\mathrm{V}} = 5.0\,\mathrm{A}$, $I_0 = \sqrt{2} \cdot 5.0\,\mathrm{A} \approx 7.07\,\mathrm{A}$.
+~ 3.54 | You divided the RMS current by $\sqrt{2}$. The peak current is larger than the RMS current: $I_0 = \sqrt{2}\, I_{\mathrm{eff}}$.
+> $I_{\mathrm{eff}} = \dfrac{\bar P}{U_{\mathrm{eff}}} = \dfrac{1150\,\mathrm{W}}{230\,\mathrm{V}} = 5.0\,\mathrm{A}$, $I_0 = \sqrt{2} \cdot 5.0\,\mathrm{A} \approx 7.07\,\mathrm{A}$.
 
 ? The coil of a generator has $100$ turns with an area of $20\,\mathrm{cm^2}$ and rotates in a magnetic field with a flux density of $0.50\,\mathrm{T}$. It makes $3000$ revolutions per minute. What is the peak voltage? (To the nearest tenth of a volt.)
 = 31.4 V | 0.3
@@ -356,19 +356,19 @@ and hence $\omega^2 = \dfrac{1}{LC}$ and $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 
 :::simboli
 U | instantaneous voltage | U = U_0 \sin(\omega t) | V
-U_0 | peak voltage | U_0 = \sqrt{2}\, U_{\mathrm{ef}} | V | the greatest value of the voltage
+U_0 | peak voltage | U_0 = \sqrt{2}\, U_{\mathrm{eff}} | V | the greatest value of the voltage
 \omega | angular frequency | \omega = 2\pi\nu | s^{-1}
 \nu | frequency | \nu = \frac{1}{t_0} | Hz | number of oscillations per second
 t | time | | s
 t_0 | period | t_0 = \frac{1}{\nu} | s | duration of one oscillation; in an oscillating circuit $2\pi\sqrt{LC}$
 I | instantaneous current | I = I_0 \sin(\omega t) | A
 I_0 | peak current | I_0 = \frac{U_0}{R} | A
-R | resistance | R = \frac{U_{\mathrm{ef}}}{I_{\mathrm{ef}}} | Ω
+R | resistance | R = \frac{U_{\mathrm{eff}}}{I_{\mathrm{eff}}} | Ω
 P | instantaneous power | P = U I | W
 P_0 | greatest power | P_0 = U_0 I_0 | W
-\bar P | average power | \bar P = U_{\mathrm{ef}} I_{\mathrm{ef}} | W | the power on the label of a device
-U_{\mathrm{ef}} | RMS voltage | U_{\mathrm{ef}} = \frac{U_0}{\sqrt{2}} | V | $230\,\mathrm{V}$ in the mains
-I_{\mathrm{ef}} | RMS current | I_{\mathrm{ef}} = \frac{I_0}{\sqrt{2}} | A
+\bar P | average power | \bar P = U_{\mathrm{eff}} I_{\mathrm{eff}} | W | the power on the label of a device
+U_{\mathrm{eff}} | RMS voltage | U_{\mathrm{eff}} = \frac{U_0}{\sqrt{2}} | V | $230\,\mathrm{V}$ in the mains
+I_{\mathrm{eff}} | RMS current | I_{\mathrm{eff}} = \frac{I_0}{\sqrt{2}} | A
 L | inductance of the coil | L = \frac{\Phi}{I} | H | $1\,\mathrm{H} = 1\,\mathrm{Vs/A}$
 N | number of turns | | –
 S | area of a turn | | m^2

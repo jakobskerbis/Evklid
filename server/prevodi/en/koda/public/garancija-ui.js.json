@@ -1,1 +1,26 @@
-{}
+{
+"vaja teče":"practice under way",
+"čaka zahtevek":"claim pending",
+"ni vaje":"no practice",
+"rok potekel":"deadline passed",
+"boljša ocena":"better grade",
+"vrnjeno":"refunded",
+"zavrnjeno":"rejected",
+"<p class=\"muted\">Še ni prijav na garancijo.</p>":"<p class=\"muted\">No guarantee sign-ups yet.</p>",
+"<li class=\"code-row\"><div><b>⟨1⟩</b> · ⟨2⟩ · ⟨3⟩\n        <span class=\"pill⟨4⟩\">⟨5⟩</span>\n        <br><small class=\"muted\">Ocena ⟨6⟩ → ⟨7⟩ · dni vaje po tednih: ⟨8⟩⟨9⟩⟨10⟩</small></div>\n        ⟨11⟩</li>":"<li class=\"code-row\"><div><b>⟨1⟩</b> · ⟨2⟩ · ⟨3⟩\n        <span class=\"pill⟨4⟩\">⟨5⟩</span>\n        <br><small class=\"muted\">Grade ⟨6⟩ → ⟨7⟩ · practice days by week: ⟨8⟩⟨9⟩⟨10⟩</small></div>\n        ⟨11⟩</li>",
+"izbrisan račun":"deleted account",
+" · vrnjeno ⟨1⟩":" · refunded ⟨1⟩",
+"<div class=\"code-actions\"><button type=\"button\" data-gar-refund=\"⟨1⟩\">Vrni denar</button><button type=\"button\" data-gar-reject=\"⟨2⟩\">Zavrni</button></div>":"<div class=\"code-actions\"><button type=\"button\" data-gar-refund=\"⟨1⟩\">Refund</button><button type=\"button\" data-gar-reject=\"⟨2⟩\">Reject</button></div>",
+"SŠ":"Secondary",
+"OŠ":"Primary",
+"iz sklada":"from the fund",
+"vpisana":"redeemed",
+"<div class=\"code-actions\"><button type=\"button\" data-pod-copy=\"⟨1⟩\" aria-label=\"Kopiraj ⟨2⟩\">Kopiraj</button><button type=\"button\" data-pod-revoke=\"⟨3⟩\">Prekliči</button></div>":"<div class=\"code-actions\"><button type=\"button\" data-pod-copy=\"⟨1⟩\" aria-label=\"Copy ⟨2⟩\">Copy</button><button type=\"button\" data-pod-revoke=\"⟨3⟩\">Cancel</button></div>",
+"<p>V skladu: <b>⟨1⟩</b> (⟨2⟩ mes. od kupcev) · Evklid je podaril ⟨3⟩ mes. · v uporabi ⟨4⟩ mes. · pilotnih kod ta mesec še ⟨5⟩ (na šolo največ ⟨6⟩).</p>\n    <form id=\"pod-admin-form\" class=\"form\" novalidate>\n      <label>Šola <input name=\"school\" maxlength=\"80\" required></label>\n      <label>Število kod <input name=\"count\" type=\"number\" min=\"1\" max=\"10\" value=\"2\" required></label>\n      <label>Stopnja <select name=\"level\"><option value=\"OS\">OŠ</option><option value=\"SS\">SŠ</option></select></label>\n      <label>Vir <select name=\"source\"><option value=\"pilot\">pilot (moj proračun za AI)</option><option value=\"sklad\">sklad (plačali kupci)</option></select></label>\n      <p class=\"form-error\" role=\"alert\" hidden></p>\n      <button class=\"primary\" type=\"submit\">Ustvari kode (3 mesece)</button>\n    </form>\n    ⟨7⟩":"<p>In the fund: <b>⟨1⟩</b> (⟨2⟩ months from customers) · Evklid has donated ⟨3⟩ months · in use ⟨4⟩ months · pilot codes left this month: ⟨5⟩ (at most ⟨6⟩ per school).</p>\n    <form id=\"pod-admin-form\" class=\"form\" novalidate>\n      <label>School <input name=\"school\" maxlength=\"80\" required></label>\n      <label>Number of codes <input name=\"count\" type=\"number\" min=\"1\" max=\"10\" value=\"2\" required></label>\n      <label>Level <select name=\"level\"><option value=\"OS\">Primary</option><option value=\"SS\">Secondary</option></select></label>\n      <label>Source <select name=\"source\"><option value=\"pilot\">pilot (my AI budget)</option><option value=\"sklad\">fund (paid by customers)</option></select></label>\n      <p class=\"form-error\" role=\"alert\" hidden></p>\n      <button class=\"primary\" type=\"submit\">Create codes (3 months)</button>\n    </form>\n    ⟨7⟩",
+"<div class=\"card\" id=\"gar-admin\"><h2>Garancija: zahtevki</h2><div id=\"gar-admin-out\"><p class=\"muted\">⟨1⟩</p></div></div>\n       <div class=\"card\" id=\"pod-admin\"><h2>Podari Evklid: kode za šole</h2><div id=\"pod-admin-out\"><p class=\"muted\">⟨2⟩</p></div></div>":"<div class=\"card\" id=\"gar-admin\"><h2>Guarantee: claims</h2><div id=\"gar-admin-out\"><p class=\"muted\">⟨1⟩</p></div></div>\n       <div class=\"card\" id=\"pod-admin\"><h2>Give Evklid: codes for schools</h2><div id=\"pod-admin-out\"><p class=\"muted\">⟨2⟩</p></div></div>",
+"Vrnem vsa plačila naročnine in takoj prekličem naročnino?":"Refund all subscription payments and cancel the subscription immediately?",
+"Vračilo je narejeno.":"The refund has been made.",
+"Razlog za zavrnitev (vidi ga starš):":"Reason for rejection (the parent will see it):",
+"Kode so ustvarjene. Pošlji jih šoli.":"The codes have been created. Send them to the school.",
+"Prekličem to kodo?":"Cancel this code?"
+}

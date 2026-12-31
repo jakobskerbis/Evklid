@@ -162,17 +162,17 @@ $r = h_2 - h_1$; $\Delta r = \Delta h_1 + \Delta h_2$; $\delta_r = \dfrac{\Delta
 The body mass index (BMI, symbol ITM in the formulas) is the mass divided by the square of the height. A patient has a mass of $(64.0 \pm 0.5)\,\mathrm{kg}$ and a height of $(1.72 \pm 0.01)\,\mathrm{m}$. Calculate her BMI with its error.
 
 **Podatki:** $m = 64.0\,\mathrm{kg}$; $\Delta m = 0.5\,\mathrm{kg}$; $h = 1.72\,\mathrm{m}$; $\Delta h = 0.01\,\mathrm{m}$
-**Iščemo:** $\mathrm{ITM}$ and $\Delta\mathrm{ITM}$
+**Iščemo:** $\mathrm{BMI}$ and $\Delta\mathrm{BMI}$
 
 :::formula
-$\mathrm{ITM} = \dfrac{m}{h^2}$; $\delta_\mathrm{ITM} = \delta_m + 2\,\delta_h$; $\Delta\mathrm{ITM} = \delta_\mathrm{ITM} \cdot \mathrm{ITM}$
+$\mathrm{BMI} = \dfrac{m}{h^2}$; $\delta_\mathrm{BMI} = \delta_m + 2\,\delta_h$; $\Delta\mathrm{BMI} = \delta_\mathrm{BMI} \cdot \mathrm{BMI}$
 :::
 
 **Rešitev:**
 
 1. The value in $\mathrm{kg/m^2}$:
 
-   $$\mathrm{ITM} = \frac{64.0}{1.72^2} \approx 21.63$$
+   $$\mathrm{BMI} = \frac{64.0}{1.72^2} \approx 21.63$$
 
 2. The relative errors, $0.78\,\%$ and $0.58\,\%$:
 
@@ -181,16 +181,16 @@ $\mathrm{ITM} = \dfrac{m}{h^2}$; $\delta_\mathrm{ITM} = \delta_m + 2\,\delta_h$;
    $$\delta_h = \frac{0.01}{1.72} \approx 0.0058$$
 3. The height is squared, so it counts twice:
 
-   $$\delta_\mathrm{ITM} = 0.78\,\% + 2 \cdot 0.58\,\%$$
+   $$\delta_\mathrm{BMI} = 0.78\,\% + 2 \cdot 0.58\,\%$$
 
-   $$\delta_\mathrm{ITM} = 1.94\,\%$$
+   $$\delta_\mathrm{BMI} = 1.94\,\%$$
 
 4. The absolute error, rounded to one digit $0.4$:
 
-   $$\Delta\mathrm{ITM} = 0.0194 \cdot 21.63$$
+   $$\Delta\mathrm{BMI} = 0.0194 \cdot 21.63$$
 
-   $$\Delta\mathrm{ITM} \approx 0.42$$
-5. Answer: $\mathrm{ITM} = (21.6 \pm 0.4)\,\mathrm{kg/m^2}$. The error in the height contributes more than the error in the mass, because the height is squared.
+   $$\Delta\mathrm{BMI} \approx 0.42$$
+5. Answer: $\mathrm{BMI} = (21.6 \pm 0.4)\,\mathrm{kg/m^2}$. The error in the height contributes more than the error in the mass, because the height is squared.
 
 ### Example 3: gravitational acceleration from a graph
 
@@ -366,13 +366,13 @@ h_1, h_2 | height last year and this year | | cm |
 \Delta r | absolute error of the growth | \Delta r = \Delta h_1 + \Delta h_2 | cm |
 \Delta h_1, \Delta h_2 | absolute errors of the heights | | cm |
 \delta_r | relative error of the growth | \delta_r = \frac{\Delta r}{r} | – |
-\mathrm{ITM} | body mass index | \mathrm{ITM} = \frac{m}{h^2} | kg/m^2 |
+\mathrm{BMI} | body mass index | \mathrm{BMI} = \frac{m}{h^2} | kg/m^2 |
 m | mass of the patient | | kg |
 h | height of the patient | | m |
-\delta_\mathrm{ITM} | relative error of the BMI | \delta_\mathrm{ITM} = \delta_m + 2\,\delta_h | – |
+\delta_\mathrm{BMI} | relative error of the BMI | \delta_\mathrm{BMI} = \delta_m + 2\,\delta_h | – |
 \delta_m | relative error of the mass | \delta_m = \frac{\Delta m}{m} | – |
 \delta_h | relative error of the height | \delta_h = \frac{\Delta h}{h} | – |
-\Delta\mathrm{ITM} | absolute error of the BMI | \Delta\mathrm{ITM} = \delta_\mathrm{ITM} \cdot \mathrm{ITM} | kg/m^2 |
+\Delta\mathrm{BMI} | absolute error of the BMI | \Delta\mathrm{BMI} = \delta_\mathrm{BMI} \cdot \mathrm{BMI} | kg/m^2 |
 :::
 
 <<RACUN

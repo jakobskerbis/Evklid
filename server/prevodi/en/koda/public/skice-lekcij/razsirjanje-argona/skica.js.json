@@ -1,1 +1,15 @@
-{}
+{
+"tlak (bar)":"pressure (bar)",
+"prostornina (L)":"volume (L)",
+"začetek":"start",
+"izoterma: tlak plina":"isotherm: gas pressure",
+"⟨1⟩ bar, plin se razširi do ⟨2⟩ litra":"⟨1⟩ bar, the gas expands to ⟨2⟩ litres",
+"Zunanji tlak je ves čas 1 bar. Za vrnitev v enem koraku ga moraš dvigniti na 10 bar, zato vložiš desetkrat toliko dela.":"The external pressure is 1 bar all the time. To return in one step you must raise it to 10 bar, so you put in ten times as much work.",
+"Tlaki so v enakih razmerjih. Do reverzibilnega dela pri razširjanju manjka ⟨1⟩ kJ.":"The pressures are in equal ratios. The expansion is ⟨1⟩ kJ short of the reversible work.",
+"manj kot 0,01":"less than 0.01",
+"Pri n = ⟨1⟩ boljše izbire skoraj ni: razmerja zaporednih tlakov so približno enaka. Več dela dajo le dodatne stopnice.":"For n = ⟨1⟩ there is hardly a better choice: the ratios of successive pressures are approximately equal. Only extra steps give more work.",
+"Pri n = ⟨1⟩ lahko dobiš več dela. ⟨2⟩ tako, da bo osenčena ploščina večja.":"For n = ⟨1⟩ you can get more work. ⟨2⟩ so that the shaded area becomes larger.",
+"Premakni krog":"Move the circle",
+"Premakni kroge":"Move the circles",
+"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"⟨1⟩. zunanji tlak v barih\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"External pressure ⟨1⟩ in bar\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>"
+}

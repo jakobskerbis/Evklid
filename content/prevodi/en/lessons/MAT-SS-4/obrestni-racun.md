@@ -473,7 +473,7 @@ G_n | balance in the account after $n$ years | G_n = G_0 \cdot r^n | € | with 
 G_2, G_3, G_5 | balance after 2, 3 and 5 years respectively | | €
 o | interest for one year | o = \dfrac{G_0 \cdot p}{100} | €
 p | percentage; annual interest rate | | \% | in the formulae we substitute the number without the % sign
-n | number of years | | leta
+n | number of years | | years
 r | interest factor | r = 1 + \dfrac{p}{100} | –
 C | base (the whole) | C = \dfrac{100 \cdot d}{p} | €
 d | part | d = \dfrac{C \cdot p}{100} | €

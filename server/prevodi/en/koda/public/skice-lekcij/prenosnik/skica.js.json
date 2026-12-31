@@ -1,1 +1,11 @@
-{}
+{
+"površina od vstopa tople vode (m²)":"area from the hot-water inlet (m²)",
+"⟨1⟩ kvadratnega metra":"⟨1⟩ square metres",
+"Protitok":"Counterflow",
+"Sotok":"Parallel flow",
+"⟨1⟩, površina ⟨2⟩ m². Topla voda se ohladi s 60 °C na ⟨3⟩ °C, hladna se segreje s 15 °C na ⟨4⟩ °C. Črtkana vodoravna črta je temperatura mešanice, 30 °C.":"⟨1⟩, area ⟨2⟩ m². The hot water cools from 60 °C to ⟨3⟩ °C, the cold water warms from 15 °C to ⟨4⟩ °C. The dashed horizontal line is the temperature of the mixture, 30 °C.",
+"⟨1⟩: izstopni temperaturi sta praktično enaki, ⟨2⟩ °C.":"⟨1⟩: the outlet temperatures are practically equal, ⟨2⟩ °C.",
+"⟨1⟩: hladna voda izstopi za ⟨2⟩ K toplejša od izstopajoče tople.":"⟨1⟩: the cold water leaves ⟨2⟩ K warmer than the outgoing hot water.",
+"⟨1⟩: hladna voda izstopi za ⟨2⟩ K hladnejša od izstopajoče tople.⟨3⟩":"⟨1⟩: the cold water leaves ⟨2⟩ K cooler than the outgoing hot water.⟨3⟩",
+" Dodatna površina to razliko manjša, prehiteti pa je ne more.":" Extra area reduces this difference, but the cold water can never overtake the hot."
+}

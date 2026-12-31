@@ -422,7 +422,7 @@ y | height (position on the vertical axis) | y = v_0\,t - \frac{g\,t^2}{2} | m |
 y_0 | initial height | | m
 t_1 | time of rise to the top (Example 3) | t_1 = \dfrac{v_0}{g} | s
 t_2 | time of fall from the top to the ground (Example 3) | t_2 = \sqrt{\dfrac{2h}{g}} | s
-t_{\text{vrh}} | time of rise to the top | t_\text{top} = \dfrac{v_0}{g} | s | the whole flight takes $2\,t_\text{top}$
+t_{\text{top}} | time of rise to the top | t_\text{top} = \dfrac{v_0}{g} | s | the whole flight takes $2\,t_\text{top}$
 h_{\text{max}} | maximum height | h_\text{max} = \dfrac{v_0^2}{2g} | m
 m | mass | | kg
 F | force | F = m\,a | N

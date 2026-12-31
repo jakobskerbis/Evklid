@@ -1,1 +1,11 @@
-{}
+{
+"Seštevanje s predznakom":"Adding with signs",
+"prava moč ⟨1⟩ W":"true power ⟨1⟩ W",
+"Tok prehiteva, zato vatmetra zamenjata vlogi. ":"The current leads, so the wattmeters swap roles. ",
+"⟨1⟩Odčitka sta nasprotno enaka, vsota je nič: breme energijo le izmenjuje z omrežjem.":"⟨1⟩The readings are equal and opposite, the sum is zero: the load only exchanges energy with the grid.",
+"⟨1⟩⟨2⟩ kaže ⟨3⟩, vsota je ⟨4⟩. Kdor predznak spregleda, dobi ⟨5⟩.":"⟨1⟩⟨2⟩ reads ⟨3⟩, the sum is ⟨4⟩. Anyone who overlooks the sign gets ⟨5⟩.",
+"⟨1⟩⟨2⟩ kaže natanko 0, čeprav teče 5 A. Vso moč ⟨3⟩ kaže ⟨4⟩.":"⟨1⟩⟨2⟩ reads exactly 0, although a current of 5 A flows. All the power ⟨3⟩ is shown by ⟨4⟩.",
+"Tok je v fazi z napetostjo: vatmetra kažeta enako, vsak polovico moči.":"The current is in phase with the voltage: the wattmeters read the same, each half of the power.",
+"⟨1⟩Oba odčitka sta pozitivna, ⟨2⟩ kaže manj. Vsota je ⟨3⟩.":"⟨1⟩Both readings are positive, ⟨2⟩ reads less. The sum is ⟨3⟩.",
+"Pri faznem kotu ⟨1⟩ kaže W₁ ⟨2⟩, W₃ ⟨3⟩. Vsota s predznakom je ⟨4⟩, prava moč ⟨5⟩.":"At a phase angle of ⟨1⟩, W₁ reads ⟨2⟩ and W₃ reads ⟨3⟩. The sum with signs is ⟨4⟩, the true power is ⟨5⟩."
+}

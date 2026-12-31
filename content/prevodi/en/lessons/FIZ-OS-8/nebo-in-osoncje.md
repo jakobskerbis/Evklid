@@ -251,6 +251,6 @@ t | time of rotation | | h
 d | distance in the model | d = N \cdot D | cm
 N | number of Earth diameters | | – | how many Earth diameters fit into the distance
 D | diameter of the Earth in the model | | cm | diameter of the orange
-\Delta t | time from full moon to new moon | \Delta t = \dfrac{T}{2} | dan
-T | time from full moon to full moon | | dan | approximately $29.5$ days
+\Delta t | time from full moon to new moon | \Delta t = \dfrac{T}{2} | day
+T | time from full moon to full moon | | day | approximately $29.5$ days
 :::

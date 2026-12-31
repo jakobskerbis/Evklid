@@ -1,0 +1,35 @@
+---
+izvirnik: b5e6bcebbc1b
+avtor: AI
+stanje: osnutek
+---
+- Ontogeny
+  - development of an individual from zygote to death
+  - begins with fertilisation, not with birth
+- Cleavage
+  - divisions without growth: $N = 2^n$
+  - morula, then blastula (blastocyst)
+  - implantation around day 7
+- Germ layers
+  - ectoderm: epidermis, nervous system, sense organs
+  - mesoderm: muscles, bones, heart, blood
+  - endoderm: lining of the gut, lungs, liver
+- Differentiation
+  - the same genes, different ones switched on
+  - mistake: different cells have different genes
+  - stem cells are not yet specialised
+- Metamorphosis
+  - complete: egg, larva, pupa, adult (fruit fly)
+  - incomplete: no pupa, with moults (cockroach)
+  - tadpole into frog: thyroxine
+- Growth
+  - insects only as larvae, at moults
+  - humans: fastest in the first year, then puberty
+  - $v = \dfrac{\Delta h}{\Delta t}$, in cm per year
+- Puberty
+  - hypothalamus, pituitary gland (FSH, LH), sex glands
+  - secondary sexual characteristics
+  - the growth plates turn to bone
+- Ageing
+  - telomeres shorten with each division
+  - build-up of damage, menopause at about 50

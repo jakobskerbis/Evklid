@@ -274,11 +274,11 @@ točka: -66 | C
 
 :::simboli
 d | distance of the sign from the hut (the end of the strip) | d = \dfrac{t}{k} | m | in Example 4, in cm
-t | how many years ago the event happened | t = d \cdot k | mio. let |
-k | scale of the timeline | | mio. let/m | in Example 4, $100$ Myr/cm
+t | how many years ago the event happened | t = d \cdot k | million years |
+k | scale of the timeline | | million years/m | in Example 4, $100$ Myr/cm
 L | length of the trail | | m |
 d_1, d_2 | distances of the marks from the end of the strip | d = \dfrac{t}{k} | cm |
-t_1, t_2 | ages of the events in Example 4 | | mio. let |
+t_1, t_2 | ages of the events in Example 4 | | million years |
 :::
 
 <<RACUN

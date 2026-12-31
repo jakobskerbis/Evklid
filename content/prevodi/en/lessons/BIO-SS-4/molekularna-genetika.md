@@ -278,7 +278,7 @@ vrednost: 250*3+3 | 753
 N | number of different words (codons) | N = 4^n | –
 n | length of a word in nucleotides | | –
 L | length of the record in nucleotides | L = \dfrac{8 \cdot B}{2} | – | $2$ bits per nucleotide
-B | file size in bytes | | bajt | $1$ byte $= 8$ bits
+B | file size in bytes | | byte | $1$ byte $= 8$ bits
 t | replication time | t = \dfrac{L}{2v} | s
-v | speed of one replication fork | | nukleotidov/s
+v | speed of one replication fork | | nucleotides/s
 :::

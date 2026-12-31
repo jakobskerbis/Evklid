@@ -261,7 +261,7 @@ r | growth rate per individual | r = b - m | – | per year
 N_0 | initial number of individuals | | –
 N_t | number of individuals after $t$ years | N_t = N_0 \cdot (1 + r)^{t} | –
 N_3 | number of rabbits after three years | | –
-t | time | | leta
+t | time | | years
 K | carrying capacity | | – | the largest number of individuals the environment can support permanently
 :::
 

@@ -1,1 +1,23 @@
-{}
+{
+"sredina skoka":"middle of the jump",
+"samo ⟨1⟩ Hz":"only ⟨1⟩ Hz",
+"napetost stikala":"switch voltage",
+"višina, ki ostane: 26,1 V":"height that remains: 26.1 V",
+"napetost stikala: 24 V":"switch voltage: 24 V",
+"⟨1⟩ hertzov, amplituda ⟨2⟩ volta":"⟨1⟩ hertz, amplitude ⟨2⟩ volts",
+"Brez harmonikov ostane samo povprečje, 12 V.":"Without harmonics only the average remains, 12 V.",
+"En sam sinus: vrh je širok in sredi ravnega dela, preklopa skoraj ni videti.":"A single sine: the peak is wide and in the middle of the flat part, the switching is hardly visible.",
+"Vrh je že bliže preklopu. Dodajaj naprej in glej, ali se zniža.":"The peak is already closer to the switching point. Keep adding and see whether it gets lower.",
+"Vrh je ozek in tik ob preklopu, visok pa še vedno ⟨1⟩ V. Več členov ga ne odpravi.":"The peak is narrow and right next to the switching point, but still ⟨1⟩ V high. More terms do not remove it.",
+"Brez osnovnega nihanja 500 Hz ni več stikala: ostane samo hitrejše valovanje okoli 12 V.":"Without the fundamental at 500 Hz the switch is gone: only faster ripples around 12 V remain.",
+"⟨1⟩ ⟨2⟩ Hz. Nižji ko je izklopljeni harmonik, bolj se oblika pokvari.":"⟨1⟩ ⟨2⟩ Hz. The lower the harmonic that is switched off, the more the shape is spoiled.",
+"Manjkajo harmoniki":"Missing harmonics:",
+"Manjka harmonik":"Missing harmonic:",
+"samo prvi":"only the first",
+"prvih ⟨1⟩":"first ⟨1⟩",
+"po izbiri (⟨1⟩)":"custom (⟨1⟩)",
+"nobeden":"none",
+"Ena perioda napetosti stikala in vsota: vklopljenih harmonikov je ⟨1⟩, najvišja vrednost ⟨2⟩ V.":"One period of the switch voltage and the sum: ⟨1⟩ harmonics are switched on, the highest value is ⟨2⟩ V.",
+"Vrh vsote je ⟨1⟩ ms po preklopu, visok ⟨2⟩ V; meja višine je 26,1 V.":"The peak of the sum is ⟨1⟩ ms after switching and ⟨2⟩ V high; the limit of the height is 26.1 V.",
+"V prvih 0,3 ms vrha nad 24 V ni.":"In the first 0.3 ms there is no peak above 24 V."
+}

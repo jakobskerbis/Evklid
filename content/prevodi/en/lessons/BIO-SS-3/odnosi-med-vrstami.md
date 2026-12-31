@@ -221,12 +221,12 @@ d_\mathrm{k} | relative decrease in the mass of cress | | –
 d_\mathrm{p} | relative decrease in the mass of wheat | | –
 m_0 | mass of a species growing alone | | g
 m | mass of a species growing with a competitor | | g
-\Delta N | change in the number of aphids in one day | \Delta N = p - k \cdot n | uši/dan
+\Delta N | change in the number of aphids in one day | \Delta N = p - k \cdot n | aphids/day
 N_0 | initial number of aphids | | –
-p | growth in the number of aphids per day without predators | | uši/dan
-k | number of aphids that one ladybird eats in one day | | uši/dan
+p | growth in the number of aphids per day without predators | | aphids/day
+k | number of aphids that one ladybird eats in one day | | aphids/day
 n | number of ladybirds | | –
-t | time until the aphids are removed | | dan
+t | time until the aphids are removed | | day
 :::
 
 <<RACUN

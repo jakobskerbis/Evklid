@@ -1,1 +1,19 @@
-{}
+{
+"reaktor":"reactor",
+"ločevanje":"separation",
+"svež plin: 100 kmol/h":"fresh gas: 100 kmol/h",
+"recikel: ⟨1⟩":"recycle: ⟨1⟩",
+"izpust: ⟨1⟩":"purge: ⟨1⟩",
+"Shema zanke, tokovi v kmol/h: svež plin 100, recikel ⟨1⟩, izpust ⟨2⟩, amonijak ⟨3⟩.":"Diagram of the loop, flows in kmol/h: fresh gas 100, recycle ⟨1⟩, purge ⟨2⟩, ammonia ⟨3⟩.",
+"izpust ⟨1⟩":"purge ⟨1⟩",
+"ustaljeno: ⟨1⟩ %":"steady: ⟨1⟩ %",
+"število obhodov":"number of passes",
+"Delež argona v reciklu po ⟨1⟩ obhodih je ⟨2⟩ %.":"The fraction of argon in the recycle after ⟨1⟩ passes is ⟨2⟩ %.",
+"Izpust je zaprt. Argon priteka, odteka pa ne: v zanki se kopiči in se nikoli ne ustali.":"The purge is closed. Argon flows in but not out: it builds up in the loop and never reaches a steady state.",
+"Za ravnovesje bi moral biti izpust iz samega argona. Odteče ga premalo, zato se ne ustali.":"For a balance the purge would have to be pure argon. Too little of it flows out, so there is no steady state.",
+"Ustaljeno: argona odteče toliko, kot ga priteče.":"Steady state: as much argon flows out as flows in.",
+"Skoraj ustaljeno: argona odteče skoraj toliko, kot ga priteče.":"Almost steady: nearly as much argon flows out as flows in.",
+"Argona odteče manj, kot ga priteče, zato se še kopiči.":"Less argon flows out than flows in, so it is still building up.",
+"Argona odteče več, kot ga priteče, zato se zanka čisti.":"More argon flows out than flows in, so the loop is being cleaned.",
+"⟨1⟩ kilomolov na uro":"⟨1⟩ kilomoles per hour"
+}

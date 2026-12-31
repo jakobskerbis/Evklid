@@ -1,1 +1,12 @@
-{}
+{
+"Merkur":"Mercury",
+"Venera":"Venus",
+"Zemlja":"Earth",
+"Uran":"Uranus",
+"Neptun":"Neptune",
+"Sonce":"the Sun",
+"Luna":"the Moon",
+"leto":"year",
+"leti":"years",
+"leta":"years"
+}

@@ -233,7 +233,7 @@ A simple test: if you can make a substance “more or less” (saltier soup, swe
 > Because several different substances formed from the sugar and it changed in the process, sugar is a compound. It was broken down by a chemical reaction.
 
 :::simboli
-m_\text{sol} | mass of salt in the stock cube | m_\text{salt} = 2{,}5 \cdot m_\text{sodium} | g
+m_\text{salt} | mass of salt in the stock cube | m_\text{salt} = 2{,}5 \cdot m_\text{sodium} | g
 m_\text{sodium} | mass of sodium in the stock cube | | g | value from the packaging
 m_\text{salt per person} | mass of salt per person | | g | salt from one cube divided by 3
 :::

@@ -1,0 +1,31 @@
+---
+izvirnik: acfed44f6f49
+avtor: AI
+stanje: osnutek
+---
+- Stimulus and receptor
+  - adequate stimulus: light, pressure, chemical, heat
+  - receptor cell: receptor potential, then action potentials
+- Strength of the stimulus
+  - $f = \dfrac{N}{t}$ in $\mathrm{Hz}$
+  - mistake: the impulse is not larger, only more frequent
+  - adaptation: the smell of a bakery soon fades
+- Eye
+  - cornea, iris, lens, retina
+  - rods: dim light, no colours
+  - cones: three kinds, colours, yellow spot
+- Accommodation
+  - $D = \dfrac{1}{d}$ in dioptres
+  - the lens stiffens with age: reading glasses
+- Ear and balance
+  - eardrum, ossicles, oval window, cochlea
+  - the ossicles amplify the pressure about $22$ times
+  - the semicircular canals detect rotation
+- Perception in the brain
+  - the place in the cortex determines the meaning
+  - vision in the occipital lobe, hearing in the temporal lobe
+- Animal senses
+  - bee UV, snake IR, bat ultrasound
+- Evolution of the eye
+  - eyespot, cup eye, narrow opening, lens
+  - every stage is useful

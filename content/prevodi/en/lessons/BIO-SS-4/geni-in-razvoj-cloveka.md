@@ -91,7 +91,7 @@ $P(\text{son}) = \dfrac{\text{number of sperm with Y}}{\text{number of all sperm
 1. Every egg cell carries an X, so it cannot determine the sex.
 2. In meiosis X and Y go into different sperm, so half of the sperm carry Y.
 3. Each fertilisation is independent: sperm do not “know” about the previous daughters.
-4. $P(\text{sin}) = \frac{1}{2} = 0.5$.
+4. $P(\text{son}) = \frac{1}{2} = 0.5$.
 5. Answer: the probability of a son is $50\,\%$. Before the first birth the probability of four daughters was $\left(\frac{1}{2}\right)^4 = \frac{1}{16}$, but three daughters are already a fact.
 
 ### Example 2: the house painter who cannot tell red from green
@@ -284,6 +284,6 @@ vrednost: log(10^12, 2) | 39.86
 P | probability | | – | a number between $0$ and $1$
 N | number of cells | N = 2^n | –
 n | number of doublings | n = \log_2 N | –
-t | growth time | t = n \cdot t_d | dan
-t_d | time of one doubling | | dan
+t | growth time | t = n \cdot t_d | day
+t_d | time of one doubling | | day
 :::

@@ -1,5 +1,5 @@
 // Javne strani (Za starše, Za šole, Garancija, Pogoji, Zasebnost) v jeziku, izbranem v aplikaciji:
-// strežnik jih pošlje po jeziku brskalnika ali ?l= (server/prevodi/strani.js), tu odloči shranjena izbira (public/i18n.js).
+// strežnik jih pošlje po jeziku brskalnika ali ?l= (server/jedro/strani-en.js), tu odloči shranjena izbira (public/i18n.js).
 // Izbira na strani (?l=sl, ?l=en) velja, zato zanke ni.
 (function () {
   try {

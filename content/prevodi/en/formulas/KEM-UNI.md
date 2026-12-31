@@ -63,11 +63,11 @@ v_1, v_2 | rate of effusion (escape through a small opening) of gas 1 and gas 2 
 | Gibbs free energy | $\Delta G = \Delta H - T\Delta S$; $\Delta G < 0$ spontaneous reaction |
 | Relation to equilibrium | $\Delta_r G = \Delta_r G^\circ + R T \ln Q$, $\; \Delta_r G^\circ = -R T \ln K$ |
 | Van 't Hoff equation | $\ln\dfrac{K_2}{K_1} = -\dfrac{\Delta_r H^\circ}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$ |
-| Clausius–Clapeyron | $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_{\text{izp}} H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$ |
+| Clausius–Clapeyron | $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_{\text{vap}} H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$ |
 
 :::simboli
 H | enthalpy | | kJ/mol | $\Delta H = Q_p$: the change in enthalpy is the heat at constant pressure
-\Delta_r, \Delta_f, \Delta_{\text{izp}} | change in a reaction, in formation from the elements, in vaporisation | | | $\Delta_r H^\circ$: standard enthalpy of reaction; $\Delta_f H^\circ$: standard enthalpy of formation; $\Delta_{\text{izp}} H$: enthalpy of vaporisation
+\Delta_r, \Delta_f, \Delta_{\text{vap}} | change in a reaction, in formation from the elements, in vaporisation | | | $\Delta_r H^\circ$: standard enthalpy of reaction; $\Delta_f H^\circ$: standard enthalpy of formation; $\Delta_{\text{vap}} H$: enthalpy of vaporisation
 Q | heat (in $\Delta_r G = \Delta_r G^\circ + R T \ln Q$: reaction quotient) | Q = m c \Delta T | J | $Q_p$: at constant pressure; $Q_{\text{rev}}$: in a reversible change; the reaction quotient has no unit
 \nu | stoichiometric coefficient | | – |
 m | mass | | g |

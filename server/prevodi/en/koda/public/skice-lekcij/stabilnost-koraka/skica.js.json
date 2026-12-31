@@ -1,1 +1,20 @@
-{}
+{
+"takoj 0":"0 at once",
+"ne pojemajo, menjajo predznak":"do not decay, alternate in sign",
+"ne pojemajo":"do not decay",
+"pojemajo":"decay",
+"rastejo":"grow",
+", menjajo predznak":", alternate in sign",
+"Kratek korak: vse tri metode sledijo pravi rešitvi, Euler najslabše, RK4 najbolje.":"Short step: all three methods follow the true solution, Euler worst, RK4 best.",
+"Približki še pojemajo, vendar je Eulerjeva napaka že velika.":"The approximations still decay, but Euler's error is already large.",
+"Vse tri metode še pojemajo. Euler pa že kaže negativno koncentracijo, ki je v hali ne more biti.":"All three methods still decay. But Euler already shows a negative concentration, which is impossible in the hall.",
+"Meja za dve metodi: Euler skače med 8 in −8, Heun obstane pri 8.":"The limit for two methods: Euler jumps between 8 and −8, Heun stays at 8.",
+"Euler in Heun rasteta, čeprav hlapi v resnici izginjajo. RK4 še pojema.":"Euler and Heun grow, although the vapours are really disappearing. RK4 still decays.",
+"Zdaj rastejo vse tri, tudi RK4. Prava rešitev še vedno mirno ugaša.":"Now all three grow, even RK4. The true solution still dies away calmly.",
+"⟨1⟩ ure":"⟨1⟩ hours",
+"⟨1⟩ približki: ⟨2⟩":"⟨1⟩ approximations: ⟨2⟩",
+"Eulerjevi":"Euler",
+"Heunovi":"Heun",
+"korak ⟨1⟩":"step ⟨1⟩",
+"Koncentracija v 30 urah pri koraku ⟨1⟩. Prava rešitev pojema od 8 proti 0. ⟨2⟩.":"Concentration over 30 hours with a step of ⟨1⟩. The true solution decays from 8 towards 0. ⟨2⟩."
+}

@@ -67,7 +67,7 @@ A tangent touches the circle at one point and is perpendicular to the radius dra
 
 **5. Arc and sector.** A central angle $\alpha$ (an angle with its vertex at the centre) determines an arc and a sector. The arc is the fraction $\dfrac{\alpha}{360^\circ}$ of the circumference, and the sector is the same fraction of the disc. For the arc, the $2$ from $2\pi r$ cancels with $360^\circ$ to give $180^\circ$:
 
-$$l = \frac{\pi r \alpha}{180^\circ}, \qquad S_{\text{izs}} = \frac{\pi r^2 \alpha}{360^\circ}$$
+$$l = \frac{\pi r \alpha}{180^\circ}, \qquad S_{\text{sec}} = \frac{\pi r^2 \alpha}{360^\circ}$$
 
 **6. Central and inscribed angle.** A central angle has its vertex at the centre of the circle, an inscribed angle has its vertex on the circle, and the arms of both pass through the endpoints of the same arc. In the simulation “Inscribed and central angle” below, choose an arc and move the point along the other part of the circle. Write down a few pairs of angles:
 
@@ -140,10 +140,10 @@ $S = \dfrac{(a + c)\, v}{2}$, $\;o = a + b + c + d$, the height from Pythagoras'
 A glazier is making a round window with radius $r = 9\,\text{cm}$. From the centre, two strips run to the points $A$ and $B$ on the edge, enclosing a central angle of $80^\circ$. The point $C$ lies on the major arc $AB$, and the point $D$ on the minor arc $AB$. Calculate the inscribed angle $\varphi$ at $C$, the angle at $D$, the length of the minor arc $AB$ (the lead edging) and the area of the corresponding sector (the coloured glass).
 
 **Podatki:** $r = 9\,\text{cm}$, central angle $\alpha = 80^\circ$ on the arc $AB$, $C$ on the major arc $AB$, $D$ on the minor arc $AB$
-**Iščemo:** inscribed angle $\varphi$ at $C$, angle $\angle ADB$, arc length $l$, sector area $S_{\text{izs}}$
+**Iščemo:** inscribed angle $\varphi$ at $C$, angle $\angle ADB$, arc length $l$, sector area $S_{\text{sec}}$
 
 :::formula
-$\varphi = \dfrac{\alpha}{2}$, $\;\varphi + \angle ADB = 180^\circ$, $\;l = \dfrac{\pi r \alpha}{180^\circ}$, $\;S_{\text{izs}} = \dfrac{\pi r^2 \alpha}{360^\circ}$
+$\varphi = \dfrac{\alpha}{2}$, $\;\varphi + \angle ADB = 180^\circ$, $\;l = \dfrac{\pi r \alpha}{180^\circ}$, $\;S_{\text{sec}} = \dfrac{\pi r^2 \alpha}{360^\circ}$
 :::
 
 **Rešitev:**
@@ -151,7 +151,7 @@ $\varphi = \dfrac{\alpha}{2}$, $\;\varphi + \angle ADB = 180^\circ$, $\;l = \dfr
 1. The inscribed angle on the minor arc is half of the central angle: $\varphi = \dfrac{80^\circ}{2} = 40^\circ$.
 2. The quadrilateral $ACBD$ is cyclic, so the opposite angles at $C$ and $D$ are supplementary (their sum is $180^\circ$): $\angle ADB = 180^\circ - 40^\circ = 140^\circ$.
 3. Arc length: $l = \dfrac{\pi \cdot 9\,\text{cm} \cdot 80^\circ}{180^\circ} = 4\pi\,\text{cm} \approx 12.57\,\text{cm}$.
-4. Sector area: $S_{\text{izs}} = \dfrac{\pi \cdot (9\,\text{cm})^2 \cdot 80^\circ}{360^\circ} = 18\pi\,\text{cm}^2 \approx 56.55\,\text{cm}^2$.
+4. Sector area: $S_{\text{sec}} = \dfrac{\pi \cdot (9\,\text{cm})^2 \cdot 80^\circ}{360^\circ} = 18\pi\,\text{cm}^2 \approx 56.55\,\text{cm}^2$.
 5. Answer: $\varphi = 40^\circ$, $\angle ADB = 140^\circ$, the lead edging is $4\pi\,\text{cm} \approx 12.57\,\text{cm}$ long, and the coloured glass has an area of $18\pi\,\text{cm}^2 \approx 56.55\,\text{cm}^2$.
 
 ### Example 4 – now you
@@ -370,7 +370,7 @@ o | perimeter or circumference | | |
 r | radius of a circle | | |
 S | area of a shape | | | circle: $S = \pi r^2$; $S$ is also the centre of a circle
 l | length of an arc | l = \frac{\pi r \alpha}{180^\circ} | | $\alpha$ is the central angle
-S_{\text{izs}} | area of a sector | S_{\text{izs}} = \frac{\pi r^2 \alpha}{360^\circ} | |
+S_{\text{sec}} | area of a sector | S_{\text{sec}} = \frac{\pi r^2 \alpha}{360^\circ} | |
 a, c | bases of a trapezium | | | $a$ is also a side of a rectangle, parallelogram, square or rhombus
 b, d | legs of a trapezium | | | $b$ is also the other side of a rectangle or parallelogram; $d$ is also the diameter $d = 2r$ or the diagonal of a rectangle or square
 e, f | diagonals of a quadrilateral | | | $e = AC$, $f = BD$

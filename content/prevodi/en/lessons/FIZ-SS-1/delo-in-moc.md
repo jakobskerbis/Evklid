@@ -108,7 +108,7 @@ Negative. Friction points opposite to the direction of motion, so it slows the m
 
 $$P = \frac{A}{t}$$
 
-The unit of power is the **watt**: $1\,\text{W} = 1\,\text{J/s}$. We often use $1\,\text{kW} = 1000\,\text{W}$. Watt's horsepower is about $746\,\text{W}$. In Slovenia we use the metric horsepower (KM): $1\,\text{KM} \approx 736\,\text{W}$.
+The unit of power is the **watt**: $1\,\text{W} = 1\,\text{J/s}$. We often use $1\,\text{kW} = 1000\,\text{W}$. Watt's horsepower is about $746\,\text{W}$. In Slovenia we use the metric horsepower (KM): $1\,\text{hp} \approx 736\,\text{W}$.
 
 :::risba graf
 opis: Work done against time for two technicians. Miha (dashed line) reaches 300 J in 2 s, then the work stays at 300 J. Ana (solid line) reaches 300 J in {t} s. A steeper line means greater power.
@@ -177,9 +177,9 @@ $A = F \cdot s \cdot \cos\alpha$
 
 ### Example 3: a concert grand on a stage lift (harder)
 
-A Steinway D concert grand piano has a mass of about $480\,\text{kg}$. A stage lift raises it steadily from the storeroom by $1.5\,\text{m}$ in $20\,\text{s}$. How much power does the lift use just to raise the piano (neglect the mass of the platform and losses)? How much is this in horsepower? Use $g = 9.81\,\text{m/s}^2$ and $1\,\text{KM} = 735.5\,\text{W}$.
+A Steinway D concert grand piano has a mass of about $480\,\text{kg}$. A stage lift raises it steadily from the storeroom by $1.5\,\text{m}$ in $20\,\text{s}$. How much power does the lift use just to raise the piano (neglect the mass of the platform and losses)? How much is this in horsepower? Use $g = 9.81\,\text{m/s}^2$ and $1\,\text{hp} = 735.5\,\text{W}$.
 
-**Podatki:** $m = 480\,\text{kg}$, $s = 1.5\,\text{m}$, $t = 20\,\text{s}$, $g = 9.81\,\text{m/s}^2$, $1\,\text{KM} = 735.5\,\text{W}$, the lifting is steady
+**Podatki:** $m = 480\,\text{kg}$, $s = 1.5\,\text{m}$, $t = 20\,\text{s}$, $g = 9.81\,\text{m/s}^2$, $1\,\text{hp} = 735.5\,\text{W}$, the lifting is steady
 **Iščemo:** the power $P$ in watts and in horsepower
 
 :::formula
@@ -232,7 +232,7 @@ $v = 300\,\text{W} / 1200\,\text{N} = 0.25\,\text{m/s}$ and $t = 6.0\,\text{m} /
 - Work of a constant force in the direction of motion: $A = F s$; at an angle: $A = F s \cos\alpha$. Unit $1\,\text{J} = 1\,\text{N}\,\text{m}$.
 - Work is the area under the graph of force against distance.
 - A force perpendicular to the motion does no work; a force that opposes the motion does negative work. Without displacement there is no work.
-- Power is work per unit of time: $P = A/t$, unit $1\,\text{W} = 1\,\text{J/s}$; $1\,\text{KM} \approx 736\,\text{W}$.
+- Power is work per unit of time: $P = A/t$, unit $1\,\text{W} = 1\,\text{J/s}$; $1\,\text{hp} \approx 736\,\text{W}$.
 - At a constant velocity and with the force in the direction of motion: $P = F v$. From power we get work: $A = P t$.
 
 ## Drugače: Z analogijo

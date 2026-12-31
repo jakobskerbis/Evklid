@@ -184,14 +184,14 @@ A laboratory buys $17.6\,\mathrm{g}$ of butanoic acid and converts it into ethyl
 **Iščemo:** the mass of the ester $m$
 
 :::formula
-$n = \dfrac{m}{M}$, $\quad m_{\mathrm{teor}} = n \cdot M$, $\quad m = \eta \cdot m_{\mathrm{teor}}$
+$n = \dfrac{m}{M}$, $\quad m_{\mathrm{theor}} = n \cdot M$, $\quad m = \eta \cdot m_{\mathrm{theor}}$
 :::
 
 **Rešitev:**
 
 1. Amount of the acid: $n = \dfrac{17.6\,\mathrm{g}}{88.10\,\mathrm{g/mol}} \approx 0.200\,\mathrm{mol}$.
 2. One molecule of the acid gives one molecule of the ester, so $0.200\,\mathrm{mol}$ of the ester could form.
-3. Theoretical mass: $m_{\mathrm{teor}} = 0.200 \cdot 116.16 \approx 23.2\,\mathrm{g}$.
+3. Theoretical mass: $m_{\mathrm{theor}} = 0.200 \cdot 116.16 \approx 23.2\,\mathrm{g}$.
 4. The reaction is an equilibrium one, so we get only $70\,\%$: $m = 0.70 \cdot 23.2 \approx 16.2\,\mathrm{g}$.
 5. Answer: the laboratory gets about $16.2\,\mathrm{g}$ of ethyl butanoate.
 
@@ -253,7 +253,7 @@ $m = 0.200\,\mathrm{mol} \cdot 17.03\,\mathrm{g/mol} \approx 3.41\,\mathrm{g}$. 
 - Esters smell of fruit and boil lower than acids (no hydrogen bonds between the molecules).
 - Hydrolysis of an ester is the reverse reaction; with $\mathrm{NaOH}$ it goes to completion (saponification): salt + alcohol.
 - An amide $\mathrm{R{-}CONH_2}$ (ending -amide) forms when the ammonium salt of an acid is heated; it is not basic; hydrolysis with $\mathrm{NaOH}$ gives a salt and ammonia.
-- In equilibrium reactions take the yield into account: $m = \eta \cdot m_{\mathrm{teor}}$.
+- In equilibrium reactions take the yield into account: $m = \eta \cdot m_{\mathrm{theor}}$.
 - Reactivity of the derivatives: acid chloride $\mathrm{R{-}COCl}$ > anhydride $\mathrm{(RCO)_2O}$ > ester > amide; a more reactive one turns into a less reactive one, and with water all of them give an acid. A nitrile $\mathrm{R{-}C{\equiv}N}$ (from an amide, or from a halogenoalkane and $\mathrm{KCN}$) is hydrolysed into an acid.
 
 ## Drugače: Kot zgodba
@@ -273,7 +273,7 @@ How much ethyl ethanoate do you get from $30\,\mathrm{g}$ of ethanoic acid at a 
 1. Write the equation and the ratio: $\mathrm{CH_3COOH + C_2H_5OH \rightleftharpoons CH_3COOC_2H_5 + H_2O}$, acid : ester $= 1 : 1$.
 2. Amount of the acid: $n = \dfrac{30\,\mathrm{g}}{60.05\,\mathrm{g/mol}} \approx 0.500\,\mathrm{mol}$.
 3. The same amount of ester would form at $100\,\%$: $0.500\,\mathrm{mol}$.
-4. Theoretical mass of the ester: $m_{\mathrm{teor}} = 0.500 \cdot 88.10 = 44.05\,\mathrm{g}$.
+4. Theoretical mass of the ester: $m_{\mathrm{theor}} = 0.500 \cdot 88.10 = 44.05\,\mathrm{g}$.
 5. Take the yield into account: $m = 0.60 \cdot 44.05 = 26.43\,\mathrm{g}$, so about $26.4\,\mathrm{g}$.
 6. Check that it makes sense: the mass obtained is smaller than the theoretical one, because $\eta < 1$.
 
@@ -319,7 +319,7 @@ How much ethyl ethanoate do you get from $30\,\mathrm{g}$ of ethanoic acid at a 
 + $60\,\%$
 - $166\,\%$
 ~ The division is the wrong way round. A yield cannot be greater than $100\,\%$: you divide the mass obtained by the theoretical one.
-> $n = \dfrac{6.0}{60.05} \approx 0.100\,\mathrm{mol}$, $m_{\mathrm{teor}} = 0.100 \cdot 88.10 = 8.81\,\mathrm{g}$, $\eta = \dfrac{5.3}{8.81} \approx 0.60$, so $60\,\%$.
+> $n = \dfrac{6.0}{60.05} \approx 0.100\,\mathrm{mol}$, $m_{\mathrm{theor}} = 0.100 \cdot 88.10 = 8.81\,\mathrm{g}$, $\eta = \dfrac{5.3}{8.81} \approx 0.60$, so $60\,\%$.
 
 ? Methyl ethanoate ($74.08\,\mathrm{g/mol}$) forms from $3.0\,\mathrm{g}$ of ethanoic acid ($60.05\,\mathrm{g/mol}$) and an excess of methanol. The yield is $80\,\%$. How many grams of the ester do we get? (To a hundredth of a gram.)
 = 2.96 g | 0.02
@@ -354,10 +354,10 @@ How much ethyl ethanoate do you get from $30\,\mathrm{g}$ of ethanoic acid at a 
 
 :::simboli
 n | amount of substance | n = \dfrac{m}{M} | mol
-m | mass (mass of product obtained) | m = \eta \cdot m_{\mathrm{teor}} | g
+m | mass (mass of product obtained) | m = \eta \cdot m_{\mathrm{theor}} | g
 M | molar mass | | g/mol
-\eta | yield | \eta = \dfrac{m}{m_{\mathrm{teor}}} | – | a number between 0 and 1
-m_{\mathrm{teor}} | theoretical mass of the product | m_{\mathrm{teor}} = n \cdot M | g | mass at $100\,\%$ conversion
+\eta | yield | \eta = \dfrac{m}{m_{\mathrm{theor}}} | – | a number between 0 and 1
+m_{\mathrm{theor}} | theoretical mass of the product | m_{\mathrm{theor}} = n \cdot M | g | mass at $100\,\%$ conversion
 n_{\mathrm{e}} | amount of the ester | | mol
 n_{\mathrm{k}} | amount of the acid | n_{\mathrm{k}} = \dfrac{n_{\mathrm{e}}}{\eta} | mol
 m_{\mathrm{k}} | mass of the acid | m_{\mathrm{k}} = n_{\mathrm{k}} \cdot M_{\mathrm{k}} | g

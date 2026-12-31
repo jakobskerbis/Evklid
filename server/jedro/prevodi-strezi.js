@@ -4,9 +4,9 @@ import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { Worker } from "node:worker_threads";
-import { pickEncoding } from "../jedro/compress.js";
-import { KOREN, modulZaBrskalnik, nastaviGraf, prevedenNaslov } from "./moduli.js";
-export { oznakaPrevodov } from "./moduli.js";
+import { pickEncoding } from "./compress.js";
+import { KOREN, modulZaBrskalnik, nastaviGraf, prevedenNaslov } from "../prevodi/moduli.js";
+export { oznakaPrevodov } from "../prevodi/moduli.js";
 
 const NAJVEC = 8 * 1024 * 1024; // stisnjena vsebina v pomnilniku; izpuščeno se pripravi znova
 const stisni = (raw, enc) =>
@@ -86,11 +86,11 @@ export const vnaprejEn = (html) => html.replace(PRENOS, (_, a, u, b) => `${a}${p
 // /lene-odvisnosti.js?l=en: »export default { modul: [naslovi] }« z naslovi prevedenih modulov.
 const odvisnostiEn = (js) => js.replace(/"(\/[^"?]+\.js)"/g, (_, u) => JSON.stringify(prevedenNaslov(u)));
 
-/** Ob zagonu strežnika: pripravi prevedene module v niti v ozadju, nato naloži angleške generatorje nalog. */
-export function ogrejPrevode() {
+/** Ob zagonu strežnika: pripravi prevedene module v niti v ozadju, nato naloži angleške generatorje nalog (nato). */
+export function ogrejPrevode(nato) {
   if (!fs.existsSync(path.join(KOREN, "server", "prevodi", "en", "koda"))) return Promise.resolve(false);
   return new Promise((ok) => {
-    const nit = new Worker(new URL("./ogrevanje.js", import.meta.url), { workerData: { generatorji: true, brskalnik: true }, resourceLimits: { maxOldGenerationSizeMb: 160 } });
+    const nit = new Worker(new URL("../prevodi/ogrevanje.js", import.meta.url), { workerData: { generatorji: true, brskalnik: true }, resourceLimits: { maxOldGenerationSizeMb: 160 } });
     nit.unref();
     nit.once("message", (moduli) => {
       nastaviGraf(moduli);
@@ -100,5 +100,5 @@ export function ogrejPrevode() {
       console.warn(`[evklid] prevodi kode: ${e?.message || e}`);
       ok(false);
     });
-  }).then((r) => import("../practice/naloga-en.js").then((m) => m.naloziAngleske()).then(() => r));
+  }).then((r) => Promise.resolve(nato?.()).then(() => r));
 }

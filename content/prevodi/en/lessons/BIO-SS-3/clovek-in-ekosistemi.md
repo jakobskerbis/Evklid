@@ -251,6 +251,6 @@ c_\mathrm{o} | concentration of DDT in the osprey | | mg/kg |
 M | scale factor of the map | | – | for a scale of $1 : 250\,000$ it is $M = 250\,000$
 d_\mathrm{z} | distance on the map | | cm |
 d | actual distance in reality | d = M \cdot d_\mathrm{z} | km |
-v | rate of spread of the species | | km/leto |
-t | time until the species arrives | t = \dfrac{d}{v} | leto |
+v | rate of spread of the species | | km/year |
+t | time until the species arrives | t = \dfrac{d}{v} | year |
 :::

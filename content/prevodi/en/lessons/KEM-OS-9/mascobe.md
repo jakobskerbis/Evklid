@@ -251,5 +251,5 @@ m_{\text{oh}} | mass of carbohydrates | m_{\text{oh}} = \frac{E}{e_{\text{oh}}} 
 e_{\text{m}} | energy value of fats | | kJ/g | about $38\,\text{kJ/g}$
 e_{\text{oh}} | energy value of carbohydrates | | kJ/g | about $17\,\text{kJ/g}$
 \Delta m | difference in the mass of food | \Delta m = (m_{\text{oh}} - m_{\text{m}}) \cdot t | g
-t | time (number of days) | | dan
+t | time (number of days) | | day
 :::

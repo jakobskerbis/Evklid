@@ -1,1 +1,18 @@
-{}
+{
+"kvadrat":"square",
+"Slika je enako velik kvadrat, a prezrcaljen: črka F je obrnjena in oranžna stranica kaže navzdol. Zato z̄ ni holomorfna.":"The image is a square of the same size, but reflected: the letter F is reversed and the orange side points down. So z̄ is not holomorphic.",
+"V točki 0 enačbi veljata in odvod je 0, v okolici pa ne. Zato |z|² ni holomorfna niti v 0.":"At the point 0 the equations hold and the derivative is 0, but not in its neighbourhood. So |z|² is not holomorphic even at 0.",
+"Slika je sploščena v daljico na realni osi. Obe stranici padeta na isto premico, zato |z|² tu ni odvedljiva.":"The image is squashed into a line segment on the real axis. Both sides fall on the same line, so |z|² is not differentiable here.",
+"V točki 0 je odvod 0. Sliki korakov iz 0 imata nasprotni smeri (90° postane 180°), celota ni podobna kvadratu.":"At the point 0 the derivative is 0. The images of the steps from 0 have opposite directions (90° becomes 180°), the whole is not similar to a square.",
+"Blizu 0 je odvod majhen in kvadratek zanj ni dovolj droben: slika je vidno popačena.":"Near 0 the derivative is small and the little square is not small enough for it: the image is visibly distorted.",
+"Slika je skoraj kvadrat, zavrten za ⟨1⟩⟨2⟩ in raztegnjen približno s faktorjem ⟨3⟩.":"The image is almost a square, rotated by ⟨1⟩⟨2⟩ and stretched by a factor of about ⟨3⟩.",
+" v smeri urnega kazalca":" clockwise",
+"0; brez smeri":"0; no direction",
+"veljata le v 0":"hold only at 0",
+"veljata":"hold",
+"ne veljata":"do not hold",
+"povsod":"everywhere",
+"nikjer":"nowhere",
+"z₀ = ⟨1⟩, slika ⟨2⟩. ⟨3⟩":"z₀ = ⟨1⟩, image ⟨2⟩. ⟨3⟩",
+"Slika kvadratka okoli ⟨1⟩ v ravnini w. ⟨2⟩":"The image of the little square around ⟨1⟩ in the w-plane. ⟨2⟩"
+}

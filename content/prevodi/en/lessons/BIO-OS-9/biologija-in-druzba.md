@@ -228,6 +228,6 @@ Biology is not just a subject on your timetable; you meet it from morning to eve
 > $6 \cdot 250\,000 = 1\,500\,000\,\text{cm} = 15\,\text{km}$.
 
 :::simboli
-t | time until the mosquito arrives | t = \dfrac{\text{distance}}{\text{spread per year}} | leto
+t | time until the mosquito arrives | t = \dfrac{\text{distance}}{\text{spread per year}} | year
 n | number of bacterial divisions | | – | one bacterium gives 2^n bacteria
 :::

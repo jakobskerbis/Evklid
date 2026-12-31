@@ -1,6 +1,14 @@
 {
+"njena":"her",
+"njegova":"his",
 "aluminija":"aluminium",
 "železa":"iron",
 "bakra":"copper",
-"vode":"water"
+"stekla":"glass",
+"Avto":"A car",
+"Vlak":"A train",
+"Motorist":"A motorcyclist",
+"vode":"water",
+"olja":"oil",
+"stopinj":"degrees"
 }

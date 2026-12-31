@@ -268,8 +268,8 @@ r_{\mathrm{chicken}} | differences in the chicken beta chain | | – | $45$
 N | remaining amount of carbon-14 | N = N_0 \cdot \left(\dfrac{1}{2}\right)^{k} | – |
 N_0 | original amount of carbon-14 | | – |
 k | number of half-lives elapsed | k = \dfrac{t}{t_{1/2}} | – |
-t | age of the fossil | t = k \cdot t_{1/2} | leto |
-t_{1/2} | half-life | | leto | carbon-14: $5730$ years
+t | age of the fossil | t = k \cdot t_{1/2} | year |
+t_{1/2} | half-life | | year | carbon-14: $5730$ years
 :::
 
 <<RACUN

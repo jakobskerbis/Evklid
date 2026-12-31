@@ -274,7 +274,7 @@ n | number of divisions | n = \dfrac{t}{t_\mathrm{d}} | – |
 t | time | | min | in Example 3, in years
 t_\mathrm{d} | time for one division | | min |
 r | number of generations | r = \dfrac{t}{T} | – |
-T | length of one generation | | leto |
+T | length of one generation | | year |
 :::
 
 <<RACUN

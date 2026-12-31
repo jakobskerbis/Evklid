@@ -140,22 +140,22 @@ $\mathrm{UV}_2 = \mathrm{UV}_1 \cdot (1 + p)$
 Without protection, Luka's skin turns red after $15$ minutes at a UV index of $8$. He will be on the beach for $3$ hours. The **sun protection factor** (SPF, written ZF in the formulas) of a cream tells you how many times longer you can stay in the sun before you turn red, if you apply the recommended amount. What is the lowest factor he needs? And what factor does he need if we know that most people apply only a third of the recommended amount, so the protection is about three times weaker?
 
 **Podatki:** $t_0 = 15\,\mathrm{min}$ (at a UV index of $8$), $t_z = 3\,\mathrm{h}$, he applies a third of the recommended amount
-**Iščemo:** the lowest sun protection factor $\mathrm{ZF}$ in both cases
+**Iščemo:** the lowest sun protection factor $\mathrm{SPF}$ in both cases
 
 :::formula
-$t_z = \mathrm{ZF} \cdot t_0$, so $\mathrm{ZF} = \dfrac{t_z}{t_0}$
+$t_z = \mathrm{SPF} \cdot t_0$, so $\mathrm{SPF} = \dfrac{t_z}{t_0}$
 :::
 
 **Rešitev:**
 
 1. We convert the time to minutes so that both have the same unit: $t_z = 3 \cdot 60\,\mathrm{min} = 180\,\mathrm{min}$.
-2. With the recommended amount: $\mathrm{ZF} = \dfrac{180\,\mathrm{min}}{15\,\mathrm{min}} = 12$.
+2. With the recommended amount: $\mathrm{SPF} = \dfrac{180\,\mathrm{min}}{15\,\mathrm{min}} = 12$.
 3. Now it's your turn: with a third of the cream the protection is three times weaker, but Luka still has to last $180\,\mathrm{min}$. Think about what factor he needs, and choose a cream from SPF $15$, $30$ and $50$.
 
 :::premisli
 What SPF does Luka need if he applies only a third of the cream?
 ---
-$\mathrm{ZF} = 3 \cdot 12 = 36$. A cream with SPF $30$ is not enough, so he chooses SPF $50$. Better still: he applies enough cream, reapplies it every two hours and after swimming, and moves into the shade around midday.
+$\mathrm{SPF} = 3 \cdot 12 = 36$. A cream with SPF $30$ is not enough, so he chooses SPF $50$. Better still: he applies enough cream, reapplies it every two hours and after swimming, and moves into the shade around midday.
 :::
 
 ## Pogoste napake
@@ -172,7 +172,7 @@ $\mathrm{ZF} = 3 \cdot 12 = 36$. A cream with SPF $30$ is not enough, so he choo
 - Jobs: protection against bacteria, drying out and UV radiation; temperature control; excretion of sweat; sensing; production of vitamin D; a store of fat.
 - The hypothalamus keeps the temperature at around $37\,^\circ\mathrm{C}$. Hot: blood vessels widen, sweat evaporates. Cold: blood vessels narrow, goose pimples, shivering.
 - Receptors for touch, pressure, heat, cold and pain are scattered over the dermis, most densely on the fingers and lips.
-- The UV index increases around midday, with altitude (around $10\,\%$ per $1000\,\mathrm{m}$) and where there is snow, not with temperature. $\mathrm{ZF} = \dfrac{t_z}{t_0}$ holds only with enough cream.
+- The UV index increases around midday, with altitude (around $10\,\%$ per $1000\,\mathrm{m}$) and where there is snow, not with temperature. $\mathrm{SPF} = \dfrac{t_z}{t_0}$ holds only with enough cream.
 - Burns: 1st degree epidermis (redness), 2nd degree dermis (blisters), 3rd degree all layers (little pain). Cool under running water.
 
 ## Drugače: Na sliki
@@ -279,7 +279,7 @@ h_1, h_2 | altitude of the valley and the summit | | m
 \Delta h | difference in altitude | \Delta h = h_2 - h_1 | m
 p | proportion by which the UV index increases | p = 0.1 \cdot \frac{\Delta h}{1000\,\mathrm{m}} | – | $0.1$ means $10\,\%$
 \mathrm{UV}_1, \mathrm{UV}_2 | UV index in the valley and at the summit | \mathrm{UV}_2 = \mathrm{UV}_1 \cdot (1 + p) | –
-\mathrm{ZF} | sun protection factor of the cream | \mathrm{ZF} = \frac{t_z}{t_0} | – | holds for the recommended amount of cream
+\mathrm{SPF} | sun protection factor of the cream | \mathrm{SPF} = \frac{t_z}{t_0} | – | holds for the recommended amount of cream
 t_0 | time until reddening without protection | | min
-t_z | time until reddening with protection | t_z = \mathrm{ZF} \cdot t_0 | min
+t_z | time until reddening with protection | t_z = \mathrm{SPF} \cdot t_0 | min
 :::

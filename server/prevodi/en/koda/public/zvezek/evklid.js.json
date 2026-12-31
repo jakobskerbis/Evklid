@@ -1,1 +1,19 @@
-{}
+{
+"korak":"step",
+"tabela":"table",
+"pod":"below",
+"nad":"above",
+"funkcija: y = ⟨1⟩⟨2⟩":"function: y = ⟨1⟩⟨2⟩",
+" (x v radianih)":" (x in radians)",
+" (x v stopinjah)":" (x in degrees)",
+"vse x":"all x",
+"definirana za ⟨1⟩":"defined for ⟨1⟩",
+" ali ":" or ",
+"ničle: ⟨1⟩":"zeros: ⟨1⟩",
+"ničel na x od ⟨1⟩ do ⟨2⟩ ni":"no zeros for x from ⟨1⟩ to ⟨2⟩",
+"presečišče z osjo y: ⟨1⟩":"y-intercept: ⟨1⟩",
+"os y: graf je ne seka":"y-axis: the graph does not cross it",
+"maksimum":"maximum",
+"navpična asimptota: ⟨1⟩":"vertical asymptote: ⟨1⟩",
+"levo (x = ⟨1⟩) y = ⟨2⟩, desno (x = ⟨3⟩) y = ⟨4⟩":"left (x = ⟨1⟩) y = ⟨2⟩, right (x = ⟨3⟩) y = ⟨4⟩"
+}

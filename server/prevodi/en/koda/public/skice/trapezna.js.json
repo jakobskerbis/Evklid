@@ -1,1 +1,6 @@
-{}
+{
+"Spreminjaj število trapezov n.":"Change the number of trapezia n.",
+"Trapezna metoda: približek integrala":"Trapezium rule: approximation of an integral",
+"\\text{približek}":"\\text{approximation}",
+"\\text{napaka}":"\\text{error}"
+}

@@ -71,12 +71,12 @@ x | extension of the spring | | m |
 |---|---|
 | Work | $A = F s \cos \varphi$ |
 | Energies | $W_k = \dfrac{m v^2}{2}$, $\; W_p = m g h$, $\; W_{pr} = \dfrac{k x^2}{2}$ |
-| Theorem | $A_{\text{zun}} = \Delta W_k + \Delta W_p + \Delta W_{pr}$ |
-| Power, efficiency | $P = \dfrac{A}{t} = F v$, $\; \eta = \dfrac{A_{\text{kor}}}{A_{\text{vl}}}$ |
+| Theorem | $A_{\text{ext}} = \Delta W_k + \Delta W_p + \Delta W_{pr}$ |
+| Power, efficiency | $P = \dfrac{A}{t} = F v$, $\; \eta = \dfrac{A_{\text{useful}}}{A_{\text{in}}}$ |
 | Pressure, upthrust | $p = \dfrac{F}{S}$, $\; p = \rho g h$, $\; F_{b} = \rho_t g V$ |
 
 :::simboli
-A | work | A = F s \cos \varphi | J | $A_{\text{zun}}$: work of the external forces; $A_{\text{kor}}$, $A_{\text{vl}}$: useful work and work put in
+A | work | A = F s \cos \varphi | J | $A_{\text{ext}}$: work of the external forces; $A_{\text{useful}}$, $A_{\text{in}}$: useful work and work put in
 F | force | | N | in $p = \dfrac{F}{S}$ the force perpendicular to the surface
 s | displacement | | m |
 \varphi | angle between the force and the displacement | | ^\circ |
@@ -92,7 +92,7 @@ k | spring constant | | N/m |
 x | extension of the spring | | m |
 P | power | P = \dfrac{A}{t} | W |
 t | time | | s |
-\eta | efficiency | \eta = \dfrac{A_{\text{kor}}}{A_{\text{vl}}} | – |
+\eta | efficiency | \eta = \dfrac{A_{\text{useful}}}{A_{\text{in}}} | – |
 p | pressure | p = \dfrac{F}{S} | Pa | in $p = \rho g h$ the hydrostatic pressure
 S | area | | m^2 |
 \rho | density of the fluid | | kg/m^3 | $\rho_t$: density of the fluid
@@ -109,7 +109,7 @@ V | volume of the displaced fluid | | m^3 |
 | Heat | $Q = m c \Delta T$, melting $Q = m q_t$, vaporisation $Q = m q_i$ |
 | First law of thermodynamics | $\Delta W_n = A + Q$ |
 | Work of a gas | $A = -p \Delta V$ (at constant pressure) |
-| Heat engine | $\eta = \dfrac{A}{Q_{\text{dov}}}$, $\; \eta_{\max} = 1 - \dfrac{T_2}{T_1}$ |
+| Heat engine | $\eta = \dfrac{A}{Q_{\text{in}}}$, $\; \eta_{\max} = 1 - \dfrac{T_2}{T_1}$ |
 | Conduction, radiation | $P = \lambda S \dfrac{\Delta T}{d}$, $\; j = \sigma T^4$ |
 
 :::simboli
@@ -123,14 +123,14 @@ n | amount of gas | n = \dfrac{m}{M} | mol |
 R | universal gas constant | | J/(mol\,K) | $8.31\,\mathrm{J/(mol\,K)}$
 m | mass | | kg |
 M | molar mass | | kg/mol |
-Q | heat | Q = m c \Delta T | J | $Q_{\text{dov}}$: heat supplied to the heat engine
+Q | heat | Q = m c \Delta T | J | $Q_{\text{in}}$: heat supplied to the heat engine
 c | specific heat capacity | | J/(kg\,K) |
 q_t | specific latent heat of fusion | | J/kg |
 q_i | specific latent heat of vaporisation | | J/kg |
 W_n | internal energy | | J |
 \Delta W_n | change in internal energy | \Delta W_n = A + Q | J |
 A | work done on the gas by the surroundings (in a heat engine: work done by the engine) | A = -p \Delta V | J | when the gas expands, $A$ in the first law is negative
-\eta | efficiency of the heat engine | \eta = \dfrac{A}{Q_{\text{dov}}} | – | $\eta_{\max}$: maximum (Carnot) efficiency
+\eta | efficiency of the heat engine | \eta = \dfrac{A}{Q_{\text{in}}} | – | $\eta_{\max}$: maximum (Carnot) efficiency
 P | rate of heat flow | P = \lambda S \dfrac{\Delta T}{d} | W | the heat that flows through the layer in one second
 \lambda | thermal conductivity | | W/(m\,K) |
 S | area of the layer | | m^2 |

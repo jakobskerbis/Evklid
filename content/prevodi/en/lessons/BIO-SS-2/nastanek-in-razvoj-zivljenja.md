@@ -216,7 +216,7 @@ Imagine an orchestra that takes billions of years to form.
 > $\dfrac{540}{36} = 15$ molecules of glucose. Without oxygen it would need $270$, which is $18$ times as many.
 
 :::simboli
-T | age of the Earth | | leto | 4.6 billion years
+T | age of the Earth | | year | 4.6 billion years
 t_{\mathrm{p}} | length of the song | | s
 t | moment in the song that corresponds to the event | t = \dfrac{\text{time since the formation of the Earth}}{T} \cdot t_\mathrm{p} | s | counted from the start of the song
 :::

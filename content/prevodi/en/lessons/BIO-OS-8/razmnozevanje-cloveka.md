@@ -294,11 +294,11 @@ vrednost: 2^23 | 8388608
 >>
 
 :::simboli
-d_o | day of ovulation | d_o = L - 14 | dan | counted from day 1 of menstruation
-L | length of the menstrual cycle | | dan
-T | weeks since the first day of the last menstruation | | teden
-T_p | age of the fetus since fertilisation | T_p = T - 2 | teden
-T_r | weeks until the due date | T_r = 40 - T | teden
+d_o | day of ovulation | d_o = L - 14 | day | counted from day 1 of menstruation
+L | length of the menstrual cycle | | day
+T | weeks since the first day of the last menstruation | | week
+T_p | age of the fetus since fertilisation | T_p = T - 2 | week
+T_r | weeks until the due date | T_r = 40 - T | week
 M | magnification of the model | | –
 d | actual size of the cell | | mm
 d_j, d_s, d_g | diameter of the egg cell, length of the sperm cell, size of its head | | mm

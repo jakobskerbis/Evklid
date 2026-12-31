@@ -458,7 +458,7 @@ a_n | leading coefficient | |
 c | zero of the polynomial | p(c) = 0 |
 k | multiplicity of the zero $c$ | | | exponent of the factor $(x - c)^k$
 v | deviation of the level from its usual height | | cm
-d | time since the start of measuring | | dan
+d | time since the start of measuring | | day
 C | concentration of the drug in the blood | C(t) = t\,(t - 6)^2 | mg/l | model from Example 4, $0 \le t \le 6$
 a_3, a_2, a_1, a_0 | coefficients of the model | | | we determine them from measurements
 t_i, C_i | time and concentration at measurement $i$ | | |

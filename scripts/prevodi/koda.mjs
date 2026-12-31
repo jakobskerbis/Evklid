@@ -229,7 +229,7 @@ export function sestavi(datoteka, txt, { kljuci = null } = {}) {
     }
     videni.add(b.kljuc);
     if (m[3].trim() === "=") continue; // oznaka ali enako: ostane
-    const r = preveriPrevod(b.kljuc, m[3].replace(b.mozna && b.pod ? new RegExp(`\\s*⟦${b.pod}⟧\\s*$`) : /$^/, ""), { prisilno: m[2].includes("!") });
+    const r = preveriPrevod(b.kljuc, m[3].replace(b.mozna && b.pod ? new RegExp(`\\s*⟦${b.pod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}⟧\\s*$`) : /$^/, ""), { prisilno: m[2].includes("!") });
     napake.push(...r.napake.map((x) => `${m[1]}: ${x}`));
     opozorila.push(...r.opozorila.map((x) => `${m[1]}: ${x}`));
     if (!r.napake.length) slovar[b.kljuc] = r.en;

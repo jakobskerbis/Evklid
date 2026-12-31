@@ -1,0 +1,32 @@
+---
+izvirnik: 3305aaf79928
+avtor: AI
+stanje: osnutek
+---
+- Traditional biotechnology
+  - yeast: bread, wine
+  - lactic acid bacteria: yoghurt, sauerkraut
+  - a mould gives penicillin
+- Alcoholic fermentation
+  - glucose → alcohol + carbon dioxide
+  - without oxygen, the gas makes dough rise
+  - warmth helps up to about $35\,\mathrm{°C}$, high heat kills yeast
+- Rapid multiplication
+  - $N = N_0 \cdot 2^n$
+  - $n = \dfrac{t}{t_\mathrm{d}}$
+  - mistake: adding the divisions instead of multiplying
+- Genetically modified organisms
+  - a gene from another species inserted
+  - bacteria with a plasmid make insulin
+  - crossing only works between related species, slowly
+- Cloning
+  - the same genetic information as one parent
+  - strawberry runners, cuttings, Dolly the sheep
+  - a clone's phenotype also depends on the environment
+- Stem cells
+  - not yet specialised
+  - embryo: all cells; bone marrow: blood cells
+- Ethical questions
+  - genes spreading into nature
+  - Dolly: $1$ success out of $277$ attempts
+  - destruction of embryos

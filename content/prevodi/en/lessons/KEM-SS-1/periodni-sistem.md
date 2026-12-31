@@ -329,7 +329,7 @@ The Pauling scale is designed to link electronegativity with bond energy. If the
 
 :::simboli
 F | attractive force of the nucleus on a valence electron | F \propto \frac{Z_\text{eff}\cdot e^2}{r^2} | N | ∝ means “is proportional to” (Coulomb's law)
-Z_{\text{ef}} | effective nuclear charge | | – | smaller than Z because the inner electrons shield the nucleus
+Z_{\text{eff}} | effective nuclear charge | | – | smaller than Z because the inner electrons shield the nucleus
 e | elementary charge | | C | e = 1{,}60 · 10⁻¹⁹ C
 r | distance of the valence electron from the nucleus | | m | approximately the radius of the atom
 \Delta\mathrm{EN} | electronegativity difference | \Delta\mathrm{EN} = \lvert \mathrm{EN}_1 - \mathrm{EN}_2 \rvert | – | close to 0 non-polar, above 1.7 ionic bond

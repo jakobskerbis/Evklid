@@ -1,1 +1,22 @@
-{}
+{
+"Cev s premerom ⟨1⟩ mm; povprečna hitrost je ⟨2⟩ m/s, profil hitrosti je ⟨3⟩.":"Pipe of diameter ⟨1⟩ mm; the mean speed is ⟨2⟩ m/s, the velocity profile is ⟨3⟩.",
+"raven, ob steni strm":"flat, steep at the wall",
+"<text transform=\"translate(⟨1⟩ ⟨2⟩) rotate(-90)\" class=\"ob\">prehodno</text>⟨3⟩":"<text transform=\"translate(⟨1⟩ ⟨2⟩) rotate(-90)\" class=\"ob\">transitional</text>⟨3⟩",
+"laminarno":"laminar",
+"turbulentno":"turbulent",
+"premer D (mm)":"diameter D (mm)",
+"ocena":"estimate",
+"Moč za trenje v odvisnosti od premera. Pri ⟨1⟩ mm je ⟨2⟩, pri 50 mm ⟨3⟩.":"Power lost to friction as a function of diameter. At ⟨1⟩ mm it is ⟨2⟩, at 50 mm ⟨3⟩.",
+"⟨1⟩ milimetrov":"⟨1⟩ millimetres",
+"prehodno":"transitional",
+"Izhodišče: ⟨1⟩ pri 50 mm.":"Starting point: ⟨1⟩ at 50 mm.",
+"Cev je ⟨1⟩-krat ⟨2⟩: hitrost je ⟨3⟩, moč ⟨4⟩ ⟨5⟩.":"The pipe is ⟨1⟩ times ⟨2⟩: the speed is ⟨3⟩ ⟨5⟩ and the power ⟨4⟩ ⟨5⟩.",
+"širša":"wider",
+"ožja":"narrower",
+"manjša":"smaller",
+"večja":"larger",
+"Tok je laminaren, f je obratno sorazmeren z Re.":"The flow is laminar; f is inversely proportional to Re.",
+"Prehodno območje: tok je nezanesljiv in moč je le ocena. Projektant se mu izogne.":"Transitional region: the flow is unreliable and the power is only an estimate. A designer avoids it.",
+"Tok je turbulenten.":"The flow is turbulent.",
+"Tok ostaja turbulenten, f se skoraj ne spremeni.":"The flow remains turbulent; f hardly changes."
+}

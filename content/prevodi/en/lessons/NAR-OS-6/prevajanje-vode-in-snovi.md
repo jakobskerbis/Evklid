@@ -247,7 +247,7 @@ vrednost: 36-2 | 34
 V_1 | volume of water at the start | | mL
 V_2 | volume of water at the end | | mL
 V | absorbed water | V = V_1 - V_2 | mL
-t | time | | dan | in days
+t | time | | day | in days
 V_d | water that the plant absorbs or gives off in one day | V_d = \dfrac{V}{t} | mL | in litres in Example 3
 V_A | water loss of the twig without petroleum jelly | | mL
 V_B | water loss of the twig with the upper side blocked | | mL

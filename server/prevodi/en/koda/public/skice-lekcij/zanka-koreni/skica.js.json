@@ -1,1 +1,16 @@
-{}
+{
+"Par se pomika samo navpično, realni del ostane −1. Odmik zato pri vsakem K zamira enako hitro.":"The pair moves only vertically; the real part stays at −1. So the deviation dies away equally fast for every K.",
+"Par je levo od navpične osi: vsak nihaj je le ⟨1⟩ prejšnjega, zato odmik zamre.":"The pair is to the left of the vertical axis: each swing is only ⟨1⟩ of the previous one, so the deviation dies away.",
+"Par je natanko na navpični osi: nihaji ostajajo enako veliki, vezje trajno niha s približno 276 Hz.":"The pair is exactly on the vertical axis: the swings stay equally large and the circuit keeps oscillating at about 276 Hz.",
+"Par je desno od navpične osi: vsak nihaj je ⟨1⟩-kratnik prejšnjega. Nihanje narašča.":"The pair is to the right of the vertical axis: each swing is ⟨1⟩ times the previous one. The oscillation grows.",
+"levo: zamira":"left: dies away",
+"desno: narašča":"right: grows",
+"Ničle v kompleksni ravnini":"Zeros in the complex plane",
+"čas (ms)":"time (ms)",
+"Odmik napetosti na izhodu":"Deviation of the output voltage",
+"K = ⟨1⟩, par ničel ⟨2⟩":"K = ⟨1⟩, pair of zeros ⟨2⟩",
+"⟨1⟩, ojačenje ⟨2⟩. Par ničel ⟨3⟩⟨4⟩. ⟨5⟩":"⟨1⟩, gain ⟨2⟩. Pair of zeros ⟨3⟩⟨4⟩. ⟨5⟩",
+"Dva člena":"Two stages",
+"Trije členi":"Three stages",
+", realna ničla ⟨1⟩":", real zero ⟨1⟩"
+}

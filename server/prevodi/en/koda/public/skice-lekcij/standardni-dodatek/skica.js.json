@@ -1,1 +1,21 @@
-{}
+{
+"koncentracija F⁻ (mol/L)":"concentration of F⁻ (mol/L)",
+"elektroda zdaj":"electrode now",
+"umeritev zjutraj":"morning calibration",
+"Napetost proti logaritmu koncentracije fluorida. Točka 1 pred dodatkom je pri ⟨1⟩ mV, točka 2 po dodatku pri ⟨2⟩ mV.⟨3⟩":"Voltage against the logarithm of the fluoride concentration. Point 1 before the addition is at ⟨1⟩ mV, point 2 after the addition at ⟨2⟩ mV.⟨3⟩",
+" Z jutranje premice bi pri ⟨1⟩ mV odčitali napačno koncentracijo.":" From the morning line, ⟨1⟩ mV would give the wrong concentration.",
+"deklaracija 1450":"declared 1450",
+"fluorid (mg/kg), črta: ±1 mV":"fluoride (mg/kg), bar: ±1 mV",
+"z umeritvene premice":"from the calibration line",
+"s standardnim dodatkom":"by standard addition",
+"Z umeritvene premice ⟨1⟩ mg/kg, s standardnim dodatkom od ⟨2⟩ do ⟨3⟩ mg/kg.":"From the calibration line ⟨1⟩ mg/kg, by standard addition from ⟨2⟩ to ⟨3⟩ mg/kg.",
+"Umeritvena premica zdaj kaže ⟨1⟩ fluorida, standardnega dodatka pa premik ne pokvari. ":"The calibration line now shows ⟨1⟩ fluoride, but the shift does not spoil the standard addition. ",
+"premalo":"too little",
+"preveč":"too much",
+"Konstanta se ni premaknila, zato se metodi ujemata. ":"The constant has not shifted, so the two methods agree. ",
+"⟨1⟩ΔE je majhna: napaka 1 mV pomeni do ⟨2⟩ %.":"⟨1⟩ΔE is small: an error of 1 mV means up to ⟨2⟩ %.",
+"Napaka 1 mV pomeni približno ⟨1⟩ %, večji dodatek skoraj ne pomaga več.":"An error of 1 mV means about ⟨1⟩ %; a larger addition hardly helps any more.",
+"Napaka 1 mV pomeni do ⟨1⟩ %.":"An error of 1 mV means up to ⟨1⟩ %.",
+"⟨1⟩ milivoltov":"⟨1⟩ millivolts",
+"⟨1⟩ mililitra":"⟨1⟩ millilitres"
+}

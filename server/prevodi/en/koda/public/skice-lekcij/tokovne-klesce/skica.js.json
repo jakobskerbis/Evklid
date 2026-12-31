@@ -1,1 +1,15 @@
-{}
+{
+"slika":"picture",
+"<g class=\"prijem zica\" tabindex=\"0\" role=\"slider\" aria-label=\"Žica\"><circle class=\"baker\"/><circle class=\"pika\" r=\"4.5\"/></g>⟨1⟩":"<g class=\"prijem zica\" tabindex=\"0\" role=\"slider\" aria-label=\"Wire\"><circle class=\"baker\"/><circle class=\"pika\" r=\"4.5\"/></g>⟨1⟩",
+"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-label=\"Krog ⟨1⟩ na zanki\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><text y=\"4.5\" class=\"k sr stev\">⟨2⟩</text></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-label=\"Circle ⟨1⟩ on the loop\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><text y=\"4.5\" class=\"k sr stev\">⟨2⟩</text></g>",
+"vodoravno ⟨1⟩ mm, navpično ⟨2⟩ mm":"horizontal ⟨1⟩ mm, vertical ⟨2⟩ mm",
+"Zanka poteka skozi žico. Šteje le tok na njeni notranji strani, zato se vsota tu spreminja.":"The loop passes through the wire. Only the current on its inner side counts, so the sum changes here.",
+"Žica je zunaj zanke. Polje na zanki ni nič, a prispevka v smeri polja in proti njemu se izničita.":"The wire is outside the loop. The field on the loop is not zero, but the contributions along the field and against it cancel.",
+"Zanka enkrat obkroži žico: vsota je ves njen tok, 25,1 A.⟨1⟩":"The loop goes round the wire once: the sum is its whole current, 25.1 A.⟨1⟩",
+" Kar zanka izgubi na črtkanih delih, pridobi na polnih.":" What the loop loses on the dashed parts it gains on the solid ones.",
+"Zanka obkroži žico v smeri urinega kazalca, zato je vsota nasprotno enaka toku.":"The loop goes round the wire clockwise, so the sum is the negative of the current.",
+"Zanka je prekrižana in žico obkroži ⟨1⟩-krat⟨2⟩, zato je vsota ⟨3⟩⟨4⟩-kratnik toka.":"The loop crosses itself and goes round the wire ⟨1⟩ times⟨2⟩, so the sum is ⟨3⟩⟨4⟩ times the current.",
+" v smeri urinega kazalca":" clockwise",
+"polje v smeri zanke (A/mm)":"field along the loop (A/mm)",
+"dolžina po zanki (mm)":"length along the loop (mm)"
+}

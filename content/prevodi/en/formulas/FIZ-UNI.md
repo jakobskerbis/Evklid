@@ -10,7 +10,7 @@ izvirnik: 70da3c8df378
 | Impulse | $\int \vec{F}\,\mathrm{d}t = \Delta\vec{G}$ |
 | Work, power | $A = \int \vec{F} \cdot \mathrm{d}\vec{s}$, $\; P = \vec{F} \cdot \vec{v}$ |
 | Energy | $W_k = \dfrac{m v^2}{2}$, $\; \vec{F} = -\nabla W_p$, $\; A_{\text{noncons}} = \Delta(W_k + W_p)$ |
-| Centre of mass | $\vec{r}_T = \dfrac{\sum m_i \vec{r}_i}{\sum m_i}$, $\; m\vec{a}_T = \sum \vec{F}_{\text{zun}}$ |
+| Centre of mass | $\vec{r}_T = \dfrac{\sum m_i \vec{r}_i}{\sum m_i}$, $\; m\vec{a}_T = \sum \vec{F}_{\text{ext}}$ |
 | Collisions | elastic: $\vec{G}$ and $W_k$ are conserved; inelastic: only $\vec{G}$ |
 | Gravitation | $F = \dfrac{G m_1 m_2}{r^2}$, $\; W_p = -\dfrac{G m_1 m_2}{r}$, $\; v_1 = \sqrt{\dfrac{G M}{R}}$, $\; v_2 = \sqrt{\dfrac{2 G M}{R}}$ |
 | Kepler's third law | $\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{G M}$ |
@@ -24,7 +24,7 @@ a_r | radial (centripetal) component of the acceleration | a_r = \dfrac{v^2}{r} 
 a | semi-major axis of the elliptical orbit | | m | in Kepler's third law
 t | time | | s |
 r | radius of curvature of the path (for gravitation: distance between the centres of the masses) | | m |
-\vec{F}, F | force | | N | $\vec{F}_{12}$: force of body 1 on body 2; $\vec{F}_{\text{zun}}$: resultant of the external forces; $F$: magnitude of the gravitational force
+\vec{F}, F | force | | N | $\vec{F}_{12}$: force of body 1 on body 2; $\vec{F}_{\text{ext}}$: resultant of the external forces; $F$: magnitude of the gravitational force
 \vec{G} | momentum | \vec{G} = m\vec{v} | kg\,m/s |
 m | mass | | kg | $m_i$: mass of the $i$-th particle; $m_1$, $m_2$: masses of the two bodies that attract each other
 A | work | A = \int \vec{F} \cdot \mathrm{d}\vec{s} | J | $A_{\text{noncons}}$: work of the non-conservative forces
@@ -86,7 +86,7 @@ W_k | total kinetic energy of the rolling body | | J |
 | Wave equation | $\dfrac{\partial^2 u}{\partial t^2} = c^2 \dfrac{\partial^2 u}{\partial x^2}$ |
 | Wave speed | string $c = \sqrt{\dfrac{F}{\mu}}$, rod $c = \sqrt{\dfrac{E}{\rho}}$, gas $c = \sqrt{\dfrac{\kappa R T}{M}}$ |
 | Standing waves | string $l = n\dfrac{\lambda}{2}$, $\; \nu_n = \dfrac{n c}{2 l}$ |
-| Doppler effect | $\nu' = \nu\,\dfrac{c \pm v_{\text{op}}}{c \mp v_{\text{source}}}$ (upper signs: approaching) |
+| Doppler effect | $\nu' = \nu\,\dfrac{c \pm v_{\text{obs}}}{c \mp v_{\text{source}}}$ (upper signs: approaching) |
 | Sound intensity | $j = \dfrac{P}{S}$, $\; L = 10 \log\dfrac{j}{j_0}\,\mathrm{dB}$, $\; j_0 = 10^{-12}\,\mathrm{W/m^2}$ |
 
 :::simboli
@@ -122,7 +122,7 @@ R | universal gas constant | | J/(mol\,K) |
 T | temperature of the gas | | K |
 M | molar mass of the gas | | kg/mol |
 n | order of the normal mode (number of half-wavelengths on the string) | | – | $n = 1, 2, 3, \dots$
-v_{\text{op}}, v_{\text{source}} | speed of the observer, speed of the source | | m/s | relative to the medium
+v_{\text{obs}}, v_{\text{source}} | speed of the observer, speed of the source | | m/s | relative to the medium
 j | energy flux density (intensity) of the sound | j = \dfrac{P}{S} | W/m^2 | $j_0$: threshold of hearing
 P | power carried by the wave through the surface | | W |
 S | area of the surface | | m^2 |
@@ -137,8 +137,8 @@ S | area of the surface | | m^2 |
 | Internal energy of an ideal gas | $W_n = n c_V T$; monatomic $c_V = \dfrac{3}{2}R$, diatomic $c_V = \dfrac{5}{2}R$; $\; c_p - c_V = R$, $\; \kappa = \dfrac{c_p}{c_V}$ |
 | Processes | isothermal $A = n R T \ln\dfrac{V_2}{V_1}$; adiabatic $p V^\kappa = \text{const.}$ or $T V^{\kappa - 1} = \text{const.}$ |
 | Entropy | $\mathrm{d}S = \dfrac{\mathrm{d}Q}{T}$, $\; \Delta S = n c_V \ln\dfrac{T_2}{T_1} + n R \ln\dfrac{V_2}{V_1}$ |
-| Efficiency | $\eta = \dfrac{A}{Q_{\text{dov}}}$, Carnot $\eta_C = 1 - \dfrac{T_2}{T_1}$ |
-| Kinetic theory | $\dfrac{m_0 \overline{v^2}}{2} = \dfrac{3}{2} k_B T$, $\; v_{\text{ef}} = \sqrt{\dfrac{3 R T}{M}}$ |
+| Efficiency | $\eta = \dfrac{A}{Q_{\text{in}}}$, Carnot $\eta_C = 1 - \dfrac{T_2}{T_1}$ |
+| Kinetic theory | $\dfrac{m_0 \overline{v^2}}{2} = \dfrac{3}{2} k_B T$, $\; v_{\text{eff}} = \sqrt{\dfrac{3 R T}{M}}$ |
 | Heat conduction | $P = \lambda S \dfrac{\Delta T}{d}$, $\; j = -\lambda \dfrac{\mathrm{d}T}{\mathrm{d}x}$ |
 | Radiation | $j = \sigma T^4$, Wien $\lambda_{\max} T = 2.898 \cdot 10^{-3}\,\mathrm{m\,K}$ |
 
@@ -152,15 +152,15 @@ N | number of molecules | | – |
 k_B | Boltzmann constant | | J/K |
 W_n | internal energy | W_n = n c_V T | J |
 \Delta W_n | change in internal energy | \Delta W_n = Q - A | J |
-Q | heat supplied | | J | $\mathrm{d}Q$: a small amount of heat supplied; $Q_{\text{dov}}$: heat supplied to the engine in one cycle
+Q | heat supplied | | J | $\mathrm{d}Q$: a small amount of heat supplied; $Q_{\text{in}}$: heat supplied to the engine in one cycle
 A | work done by the gas | A = \int p\,\mathrm{d}V | J |
 d | thickness of the layer | | m |
 c_V, c_p | molar heat capacity at constant volume, at constant pressure | | J/(mol\,K) |
 \kappa | ratio of the heat capacities | \kappa = \dfrac{c_p}{c_V} | – |
 S | entropy (in $P = \lambda S \dfrac{\Delta T}{d}$: area of the layer) | | J/K | the area is measured in $\mathrm{m^2}$; $\Delta S$: change in entropy
-\eta | efficiency | \eta = \dfrac{A}{Q_{\text{dov}}} | – | $\eta_C$: efficiency of the Carnot engine
+\eta | efficiency | \eta = \dfrac{A}{Q_{\text{in}}} | – | $\eta_C$: efficiency of the Carnot engine
 m_0 | mass of one molecule | | kg |
-v | speed of a molecule | | m/s | $\overline{v^2}$: mean of the square of the speed; $v_{\text{ef}}$: root-mean-square speed
+v | speed of a molecule | | m/s | $\overline{v^2}$: mean of the square of the speed; $v_{\text{eff}}$: root-mean-square speed
 M | molar mass | | kg/mol |
 P | rate of heat flow | P = \lambda S \dfrac{\Delta T}{d} | W |
 \lambda | thermal conductivity | | W/(m\,K) |
@@ -175,7 +175,7 @@ x | position along the direction of conduction | | m |
 | | |
 |---|---|
 | Coulomb | $F = \dfrac{e_1 e_2}{4\pi\varepsilon_0 r^2}$, $\; \vec{E} = \dfrac{\vec{F}}{e}$ |
-| Gauss | $\oint \vec{E} \cdot \mathrm{d}\vec{S} = \dfrac{e_{\text{not}}}{\varepsilon_0}$ |
+| Gauss | $\oint \vec{E} \cdot \mathrm{d}\vec{S} = \dfrac{e_{\text{int}}}{\varepsilon_0}$ |
 | Potential | $U = -\int \vec{E} \cdot \mathrm{d}\vec{s}$, $\; \vec{E} = -\nabla U$, point charge $U = \dfrac{e}{4\pi\varepsilon_0 r}$ |
 | Capacitor | $C = \dfrac{e}{U}$, parallel-plate $C = \dfrac{\varepsilon\varepsilon_0 S}{d}$, $\; W = \dfrac{C U^2}{2}$, $\; w = \dfrac{\varepsilon_0 E^2}{2}$ |
 | Current, resistance | $I = \dfrac{\mathrm{d}e}{\mathrm{d}t}$, $\; U = R I$, $\; R = \zeta\dfrac{l}{S}$, $\; P = U I$ |
@@ -185,13 +185,13 @@ x | position along the direction of conduction | | m |
 | Biot–Savart | $\mathrm{d}\vec{B} = \dfrac{\mu_0 I}{4\pi}\dfrac{\mathrm{d}\vec{l} \times \vec{r}}{r^3}$; straight wire $B = \dfrac{\mu_0 I}{2\pi r}$, coil $B = \dfrac{\mu_0 N I}{l}$ |
 | Ampère's law | $\oint \vec{B} \cdot \mathrm{d}\vec{s} = \mu_0 I$ |
 | Induction | $U_i = -\dfrac{\mathrm{d}\Phi_m}{\mathrm{d}t}$, $\; \Phi_m = \int \vec{B} \cdot \mathrm{d}\vec{S}$, $\; U_i = -L\dfrac{\mathrm{d}I}{\mathrm{d}t}$, $\; W = \dfrac{L I^2}{2}$ |
-| Alternating current | $X_L = \omega L$, $\; X_C = \dfrac{1}{\omega C}$, $\; Z = \sqrt{R^2 + (X_L - X_C)^2}$, $\; I_{\text{ef}} = \dfrac{I_0}{\sqrt{2}}$, $\; P = U_{\text{ef}} I_{\text{ef}} \cos\varphi$ |
+| Alternating current | $X_L = \omega L$, $\; X_C = \dfrac{1}{\omega C}$, $\; Z = \sqrt{R^2 + (X_L - X_C)^2}$, $\; I_{\text{eff}} = \dfrac{I_0}{\sqrt{2}}$, $\; P = U_{\text{eff}} I_{\text{eff}} \cos\varphi$ |
 | Maxwell's equations | $\nabla \cdot \vec{E} = \dfrac{\rho}{\varepsilon_0}$, $\; \nabla \cdot \vec{B} = 0$, $\; \nabla \times \vec{E} = -\dfrac{\partial\vec{B}}{\partial t}$, $\; \nabla \times \vec{B} = \mu_0\vec{j} + \mu_0\varepsilon_0\dfrac{\partial\vec{E}}{\partial t}$ |
 | EM waves | $c = \dfrac{1}{\sqrt{\varepsilon_0\mu_0}}$, $\; E = c B$, $\; j = \dfrac{\varepsilon_0 c E_0^2}{2}$ |
 
 :::simboli
 F, \vec{F} | force | | N |
-e | charge (in $e^{-t/RC}$: Euler's number) | | A\,s | $e_1$, $e_2$: charges; $e_{\text{not}}$: charge inside the closed surface; $\mathrm{d}e$: charge that flows in time $\mathrm{d}t$
+e | charge (in $e^{-t/RC}$: Euler's number) | | A\,s | $e_1$, $e_2$: charges; $e_{\text{int}}$: charge inside the closed surface; $\mathrm{d}e$: charge that flows in time $\mathrm{d}t$
 \varepsilon_0 | permittivity of free space | | A\,s/(V\,m) |
 \varepsilon | relative permittivity | | – |
 r | distance from the charge or the wire | | m |
@@ -200,11 +200,11 @@ r | distance from the charge or the wire | | m |
 d | separation of the capacitor plates | | m |
 \vec{S}, S | area vector (perpendicular to the surface); area of the plate or of the cross-section | | m^2 |
 \vec{s} | displacement along the path | | m |
-U | potential or voltage | U = R I | V | $U_0$: source voltage or amplitude; $U_C$: voltage across the capacitor; $U_{\text{ef}}$: rms voltage
+U | potential or voltage | U = R I | V | $U_0$: source voltage or amplitude; $U_C$: voltage across the capacitor; $U_{\text{eff}}$: rms voltage
 C | capacitance | C = \dfrac{e}{U} | F |
 W | energy of the capacitor or the coil | | J |
 w | energy density of the electric field | w = \dfrac{\varepsilon_0 E^2}{2} | J/m^3 |
-I | electric current | I = \dfrac{\mathrm{d}e}{\mathrm{d}t} | A | $I_0$: current amplitude; $I_{\text{ef}}$: rms current
+I | electric current | I = \dfrac{\mathrm{d}e}{\mathrm{d}t} | A | $I_0$: current amplitude; $I_{\text{eff}}$: rms current
 t | time | | s |
 R | resistance | | \Omega |
 \zeta | resistivity | | \Omega\,m |

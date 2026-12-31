@@ -1,1 +1,24 @@
-{}
+{
+"razvejan":"branched",
+"rekord":"incumbent",
+"nedopusten":"infeasible",
+"cela točka":"integer point",
+"⟨1⟩ je nedopusten: noben načrt ne ustreza vsem omejitvam. Zaprt.":"⟨1⟩ is infeasible: no plan satisfies all the constraints. Closed.",
+"⟨1⟩: optimum sprostitve je ⟨2⟩, ⟨3⟩ ⟨4⟩.":"⟨1⟩: the optimum of the relaxation is ⟨2⟩, ⟨3⟩ ⟨4⟩.",
+"⟨1⟩ Že razvejan na ⟨2⟩ in ⟨3⟩.":"⟨1⟩ Already branched into ⟨2⟩ and ⟨3⟩.",
+"⟨1⟩ To je trenutni rekord.":"⟨1⟩ This is the current incumbent.",
+"⟨1⟩ Celoštevilski, a ni boljši od rekorda. Zaprt.":"⟨1⟩ Integer, but no better than the incumbent. Closed.",
+"⟨1⟩ Ni boljša od rekorda ⟨2⟩, zato ga ne vejimo.":"⟨1⟩ It is no better than the incumbent ⟨2⟩, so we do not branch it.",
+"x in y nista cela: izberi, po čem vejiš.":"x and y are not integers: choose which one to branch on.",
+"⟨1⟩ ni cel: veji po ⟨2⟩.":"⟨1⟩ is not an integer: branch on ⟨2⟩.",
+"Z manj ne gre.":"It cannot be done with fewer.",
+"Gre že s 7: začni z x in vedno veji podproblem z najvišjo mejo.":"It can be done with 7: start with x and always branch the subproblem with the highest bound.",
+"Odprtih podproblemov ni več: ⟨1⟩ z vrednostjo ⟨2⟩ je optimum. Rešenih podproblemov: ⟨3⟩. ⟨4⟩":"There are no more open subproblems: ⟨1⟩ with the value ⟨2⟩ is the optimum. Subproblems solved: ⟨3⟩. ⟨4⟩",
+"<text x=\"⟨1⟩\" y=\"⟨2⟩\" class=\"de mu\">x (omare)</text><text x=\"⟨3⟩\" y=\"⟨4⟩\" class=\"mu\">y (mize)</text>":"<text x=\"⟨1⟩\" y=\"⟨2⟩\" class=\"de mu\">x (wardrobes)</text><text x=\"⟨3⟩\" y=\"⟨4⟩\" class=\"mu\">y (tables)</text>",
+"Območje podproblema ⟨1⟩. ⟨2⟩":"The region of subproblem ⟨1⟩. ⟨2⟩",
+"začetni":"initial",
+"⟨1⟩ Izberi odprt podproblem v drevesu.":"⟨1⟩ Choose an open subproblem in the tree.",
+"⟨1⟩ = ⟨2⟩ je že cel. Veji po ⟨3⟩.":"⟨1⟩ = ⟨2⟩ is already an integer. Branch on ⟨3⟩.",
+"cela točka z vrednostjo":"integer point with value",
+"Pas ⟨1⟩ < ⟨2⟩ < ⟨3⟩ nima celih točk, zato izpade. ⟨4⟩. Izberi naslednji odprti podproblem.":"The strip ⟨1⟩ < ⟨2⟩ < ⟨3⟩ contains no integer points, so it drops out. ⟨4⟩. Choose the next open subproblem."
+}

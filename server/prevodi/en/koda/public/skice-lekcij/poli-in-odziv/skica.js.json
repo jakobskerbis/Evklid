@@ -1,1 +1,20 @@
-{}
+{
+"⟨1⟩ (dvojni)":"⟨1⟩ (double)",
+"pod 0,1 %":"below 0.1 %",
+"stabilno":"stable",
+"nestabilno":"unstable",
+"čas [s]":"time [s]",
+" Na sliki je šele začetek.":" The picture shows only the beginning.",
+"Pola sta desno od imaginarne osi: ⟨1⟩ čez vse meje, miza se ne umiri.⟨2⟩":"The poles are to the right of the imaginary axis: ⟨1⟩ without limit and the table does not settle.⟨2⟩",
+"nihanje raste":"the oscillation grows",
+"odmik raste":"the displacement grows",
+"Pola sta na imaginarni osi: miza niha med 0 in 10 mm in se nikoli ne umiri.⟨1⟩":"The poles are on the imaginary axis: the table oscillates between 0 and 10 mm and never settles.⟨1⟩",
+"Prenihaja skoraj ni, miza se umiri po ⟨1⟩.":"There is almost no overshoot; the table settles after ⟨1⟩.",
+"Miza seže do ⟨1⟩, to je ⟨2⟩ čez cilj, in se umiri po ⟨3⟩.":"The table reaches ⟨1⟩, which is ⟨2⟩ past the target, and settles after ⟨3⟩.",
+"Pola sta se združila v dvojnega: miza cilja ne preseže, umiri se po ⟨1⟩.":"The poles have merged into a double pole: the table does not overshoot the target and settles after ⟨1⟩.",
+"ni vrha":"no peak",
+"se ne umiri":"does not settle",
+"⟨1⟩ na sekundo":"⟨1⟩ per second",
+"Pola ⟨1⟩. ⟨2⟩":"Poles ⟨1⟩. ⟨2⟩",
+"Odziv mize pri polih ⟨1⟩. ⟨2⟩":"Response of the table for poles ⟨1⟩. ⟨2⟩"
+}

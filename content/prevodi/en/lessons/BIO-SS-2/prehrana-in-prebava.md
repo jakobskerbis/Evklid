@@ -129,10 +129,10 @@ $\Delta E = E_\mathrm{p} - E_\mathrm{v}$, then per day $m_\mathrm{z} = \dfrac{\D
 Marko has a mass of $81\,\mathrm{kg}$ and a height of $1.85\,\mathrm{m}$. What is his BMI, and is it in the normal range?
 
 **Podatki:** $m = 81\,\mathrm{kg}$, $h = 1.85\,\mathrm{m}$, normal BMI from $18.5$ to $25$
-**Iščemo:** $\mathrm{ITM}$
+**Iščemo:** $\mathrm{BMI}$
 
 :::formula
-$\mathrm{ITM} = \dfrac{m}{h^2}$
+$\mathrm{BMI} = \dfrac{m}{h^2}$
 :::
 
 **Rešitev:**
@@ -143,7 +143,7 @@ $\mathrm{ITM} = \dfrac{m}{h^2}$
 :::premisli
 What is $\dfrac{81}{3.4225}$ and what does it mean?
 ---
-$\mathrm{ITM} \approx 23.7\,\mathrm{kg/m^2}$. This is between $18.5$ and $25$, so it is in the normal range.
+$\mathrm{BMI} \approx 23.7\,\mathrm{kg/m^2}$. This is between $18.5$ and $25$, so it is in the normal range.
 :::
 
 ## Pogoste napake
@@ -160,7 +160,7 @@ $\mathrm{ITM} \approx 23.7\,\mathrm{kg/m^2}$. This is between $18.5$ and $25$, s
 - Digestive tract: mouth, pharynx, oesophagus, stomach, small intestine, large intestine, rectum. Glands: salivary glands, gastric glands, pancreas, liver.
 - Enzymes: amylase (saliva, pancreatic juice), pepsin (stomach), trypsin and lipase (pancreatic juice). Bile is not an enzyme; it breaks fats up into droplets.
 - Absorption takes place in the small intestine; villi and microvilli increase the surface area.
-- Energy: $17\,\mathrm{kJ/g}$ for carbohydrates and proteins, $37\,\mathrm{kJ/g}$ for fats. $\mathrm{ITM} = \dfrac{m}{h^2}$, normal from $18.5$ to $25$.
+- Energy: $17\,\mathrm{kJ/g}$ for carbohydrates and proteins, $37\,\mathrm{kJ/g}$ for fats. $\mathrm{BMI} = \dfrac{m}{h^2}$, normal from $18.5$ to $25$.
 - Eating disorders (anorexia, bulimia, binge eating disorder) are mental illnesses that need professional help.
 - Animals: intracellular digestion (sponges), a digestive cavity with one opening (hydra), a digestive tract with two openings; ruminants break down cellulose with the help of microorganisms.
 
@@ -203,7 +203,7 @@ Now I am small enough. I slip through a cell of a villus into a capillary and tr
 + $965\,\mathrm{kJ}$
 > $E = 17 \cdot 30 + 17 \cdot 5 + 37 \cdot 10 = 510 + 85 + 370 = 965\,\mathrm{kJ}$.
 
-? Ana has a mass of $60\,\mathrm{kg}$ and a height of $1.60\,\mathrm{m}$. Her solution: (1) $h^2 = 2.56\,\mathrm{m^2}$; (2) $\mathrm{ITM} = \dfrac{60}{1.60} = 37.5$; (3) “I am obese.” Where is the mistake?
+? Ana has a mass of $60\,\mathrm{kg}$ and a height of $1.60\,\mathrm{m}$. Her solution: (1) $h^2 = 2.56\,\mathrm{m^2}$; (2) $\mathrm{BMI} = \dfrac{60}{1.60} = 37.5$; (3) “I am obese.” Where is the mistake?
 - In step (1).
 ~ Step (1) is correct: $1.6 \cdot 1.6 = 2.56$.
 + In step (2).
@@ -211,7 +211,7 @@ Now I am small enough. I slip through a cell of a villus into a capillary and tr
 ~ The conclusion would hold if the BMI really were $37.5$. But it has been calculated incorrectly.
 - Only in step (3).
 ~ Conclusion (3) is wrong only because it is based on the incorrect step (2).
-> In step (2) Ana divided by the height instead of the square of the height. The correct result is $\mathrm{ITM} = \dfrac{60}{2.56} \approx 23.4$, which is normal.
+> In step (2) Ana divided by the height instead of the square of the height. The correct result is $\mathrm{BMI} = \dfrac{60}{2.56} \approx 23.4$, which is normal.
 
 ? A cow and a dog eat very different food. What is true of their digestive systems?
 - The dog has a longer intestine, because meat is harder to digest than grass.
@@ -255,6 +255,6 @@ E_\mathrm{p} | energy used per day | | kJ
 E_\mathrm{v} | energy taken in with food per day | | kJ
 m_\mathrm{z} | mass of fat used from the stores in one day | m_\mathrm{z} = \dfrac{\Delta E}{37\,\mathrm{kJ/g}} | g
 m | body mass | | kg
-\mathrm{ITM} | body mass index | \mathrm{ITM} = \dfrac{m}{h^2} | kg/m^2 | normal from $18.5$ to $25$
+\mathrm{BMI} | body mass index | \mathrm{BMI} = \dfrac{m}{h^2} | kg/m^2 | normal from $18.5$ to $25$
 h | body height | | m
 :::
