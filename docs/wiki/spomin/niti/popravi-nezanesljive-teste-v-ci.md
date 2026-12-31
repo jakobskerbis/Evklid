@@ -1,13 +1,13 @@
 ---
 nit: Popravi nezanesljive teste v CI
-stanje: DEJAVNA
+stanje: PREMOR
 profil: A
 podrocje: CI, testi
 veja: claude/project-thread-vz5jiw
-commit: "532274239cf6"
+commit: "3bd1c842f3a4"
 pr: ["1702", "1723", "1740"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T12:09Z
+posodobljeno: 2026-12-31T12:19Z
 prebral: 2026-12-31T01:42Z
 ---
 # Popravi nezanesljive teste v CI
@@ -18,11 +18,11 @@ Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
 
 ## Zdaj
 
-#1740 (test sw-mesanje brez razhroščevalnika na service workerju, AUDIT-390) pregledan, najdbe popravljene, čaka zelen CI
+#1740 je združen 31. 12. 2026 (main 3bd1c842f), pred združitvijo 21 preizkusov zelenih brez ponovitve, neodvisen pregled opravljen, najdbe popravljene. AUDIT-390: zastoj nastane samo, ko je na service worker pripet razhroščevalnik (6 od 11 osvežitev), brez njega 0 od 392 (manjše je boljše); Safari NEPREVERJENO. Združeni so tudi #1702 in #1723. Odprtih PR-jev ta nit nima.
 
 ## Naslednji korak
 
-Ko je zelen: squash #1740, SHA sporoči niti revizijskega PR. 6. 1. 2027 ponovi meritev ponovitev testov na PR-jih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %)
+6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), izid zapiši v docs/wiki/Preizkusi.md.
 
 ## Neizvedeno in znane napake
 
