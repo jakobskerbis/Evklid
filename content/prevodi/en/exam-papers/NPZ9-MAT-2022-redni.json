@@ -1,6 +1,6 @@
 {
  "besedila": {
-  "e5c1b8a9c57e": "Blue or black fountain pen or ballpoint pen, pencil (only for drawing and constructions), eraser, pencil sharpener, ruler, set square with protractor and pair of compasses; a pocket calculator is not allowed. A sheet with geometry formulas, the squares of the natural numbers from 11 to 25, approximations of constants and mathematical symbols is enclosed. A tolerance of ±2 mm and ±2° is allowed in constructions; the path to the result must be shown with intermediate calculations.",
+  "e5c1b8a9c57e": "Blue or black fountain pen or ballpoint pen, pencil (only for drawing and constructions), rubber, pencil sharpener, ruler, set square with protractor and pair of compasses; a pocket calculator is not allowed. A sheet with geometry formulas, the squares of the natural numbers from 11 to 25, approximations of constants and mathematical symbols is enclosed. A tolerance of ±2 mm and ±2° is allowed in constructions; the path to the result must be shown with intermediate calculations.",
   "991aae41fe05": "Complete the statements.",
   "d854175389a6": "Write the numbers in digits.\n\n- two hundred and seven million four hundred and three thousand and fifty: $\\underline{\\qquad\\qquad\\qquad}$\n- $3$ hundred thousands, $9$ thousands and $4$ ones: $\\underline{\\qquad\\qquad\\qquad}$\n- $6 \\cdot 10^5 + 2 \\cdot 10^3 + 7 \\cdot 10^1$: $\\underline{\\qquad\\qquad\\qquad}$",
   "664e1518386a": "$207\\,403\\,050$; $309\\,004$; $602\\,070$",
@@ -34,7 +34,7 @@
   "6eeb3ebb2f92": "Round the numbers to the nearest hundred and add: $4\\,800 + 12\\,400 + 900 = 18\\,100$. The estimate is very close to the exact result $18\\,053$, so the written calculation is probably not wrong.\n\nCheck the exact result by subtraction as well: $18\\,053 - 908 = 17\\,145$ and $17\\,145 - 12\\,359 = 4\\,786$ ✓.\n\nNote: when rounding, always round the **exact** result $18\\,053$; the estimate is only a check.",
   "514087ff44bd": "1 mark for the correct sum $18\\,053$, 1 mark for rounding to $18\\,100$.",
   "7dc7b49aa868": "Anyone who does not line up the numbers by place value (e.g. aligns $908$ with the left edge) adds hundreds to thousands. When rounding $18\\,053$, the answer $18\\,000$ is wrong: the tens digit $5$ decides, not the ones digit $3$.",
-  "f9afbaffb6e3": "Calculate the quotient $587 : 40$ to exactly three decimal places and round the result to the nearest tenth.",
+  "f9afbaffb6e3": "Calculate the quotient $587 : 40$ to three decimal places and round the result to the nearest tenth.",
   "70357a2ebe4d": "$587 : 40 = 14.675 \\approx 14.7$",
   "137b3a7a08fb": "Long division",
   "024b677ac2ae": "Divide step by step (each time multiply the remainder by $10$ or bring down the next digit):\n\n- $58 : 40 = 1$, remainder $58 - 40 = 18$,\n- $187 : 40 = 4$, remainder $187 - 160 = 27$; this uses up all the digits of the whole number, so we write a **decimal point** in the quotient,\n- $270 : 40 = 6$, remainder $270 - 240 = 30$,\n- $300 : 40 = 7$, remainder $300 - 280 = 20$,\n- $200 : 40 = 5$, remainder $0$.\n\nThe quotient is $14.675$.\n\n**Rounding to the nearest tenth:** the tenths digit is $6$ and to the right of it is the hundredths digit $7$, so we round up: $14.675 \\approx 14.7$.",

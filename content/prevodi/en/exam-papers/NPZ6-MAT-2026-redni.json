@@ -107,7 +107,7 @@
   "348265004bd4": "Another way: in parts",
   "951483e99499": "For $1\\,000\\,\\mathrm{kg}$ they get €$70$, so for $2\\,000\\,\\mathrm{kg}$ they get €$140$.\n\nFor $800\\,\\mathrm{kg}$ they get $8 \\cdot 7 = 56$ euros, and for $60\\,\\mathrm{kg}$ they get $60 \\cdot 0.07 = 4.2$ euros.\n\nAltogether: $140 + 56 + 4.2 = 200.2$, so €$200.20$.",
   "475e3958747d": "1 mark for the correct calculation ($2\\,860 \\cdot 0.07$ or equivalent), 1 mark for the correct result €$200.20$.",
-  "72d985215742": "A decimal point in the wrong place, e.g. €$20.02$ or €$2\\,002$. An estimate helps: about $3\\,000\\,\\mathrm{kg}$ at $7$ cents each is about €$210$.",
+  "72d985215742": "A decimal point in the wrong place, e.g. €$20.02$ or €$2\\,002$. An estimate helps: about $3\\,000\\,\\mathrm{kg}$ at $7$ cents per kilogram is about €$210$.",
   "f1fde8fd92a8": "How many kilograms of paper did they collect in the first week?",
   "bc9b1a82e74e": "$820\\,\\mathrm{kg}$",
   "34a9f530f088": "**Podatki:** week 1 + week 2 + week 3 $= 2\\,860\\,\\mathrm{kg}$, week 1 + week 2 $= 1\\,730\\,\\mathrm{kg}$, week 2 + week 3 $= 2\\,040\\,\\mathrm{kg}$.\n\n**Iščemo:** the mass of paper in week 1.\n\nThe total mass for all three weeks is made up of week 1 and of weeks 2 and 3 together. If we subtract weeks 2 and 3 from the total, week 1 is left:\n\n$2\\,860 - 2\\,040 = 820$\n\nIn the first week they collected $820\\,\\mathrm{kg}$ of paper.",

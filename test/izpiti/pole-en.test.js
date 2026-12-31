@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ourPaperIds, loadOurPaper, validatePaper } from "../../server/izpiti/our-papers.js";
-import { zamenjajBesedila, odtisBesedila } from "../../server/izpiti/pole-en.js";
+import { zamenjajBesedila, odtisBesedila, polaEn } from "../../server/izpiti/pole-en.js";
 import { besedilaPole } from "../../scripts/prevodi/pole.mjs";
 import { primerjajPrevod, slovenskiOstanki } from "../../server/vsebina/prevod-preverjanje.js";
 
 const EN = path.join(import.meta.dirname, "..", "..", "content", "prevodi", "en", "exam-papers");
-const brezBesedil = (p) => JSON.stringify(zamenjajBesedila(p, () => "¤"));
+const brezBesedil = (p) => JSON.stringify(zamenjajBesedila(p, () => "¤")).replace(/viewBox=\\"[^"]*"/g, ""); // angleška slika ima širši rob
 
 test("vsaka naša pola ima popoln angleški prevod z isto zgradbo, števili in formulami", () => {
   const napake = [];
@@ -29,6 +29,15 @@ test("vsaka naša pola ima popoln angleški prevod z isto zgradbo, števili in f
     for (const n of validatePaper(en).errors.filter((x) => /svg|formula|izbire/.test(x))) napake.push(`${id}: ${n}`);
   }
   assert.deepEqual(napake.slice(0, 40), []);
+  // Kar učenec res dobi: brez slovenskih oznak (»Podatki:«, »Preizkus:«), tudi sredi vrstice.
+  const oznake = [];
+  for (const id of ourPaperIds().keys())
+    zamenjajBesedila(loadOurPaper(id, "en"), (s) => {
+      const m = /(?<!\p{L})(?:Podatki|Iščemo|Preizkus|Preveri|Odgovor|Rešitev|Točkovanje|Postopek|Formule|Pazi na|Namig)(?!\p{L})/u.exec(s);
+      if (m) oznake.push(`${id}: ${s.slice(Math.max(0, m.index - 20), m.index + 40)}`);
+      return s;
+    });
+  assert.deepEqual(oznake, []);
 });
 
 test("nepopoln prevod: učenec dobi celo polo v slovenščini; slovenska pola je nespremenjena", () => {
@@ -36,6 +45,9 @@ test("nepopoln prevod: učenec dobi celo polo v slovenščini; slovenska pola je
   const izvirna = loadOurPaper(id);
   assert.equal(izvirna.textLang, undefined);
   assert.deepEqual(loadOurPaper(id, "de"), izvirna);
+  const spremenjena = structuredClone(izvirna);
+  spremenjena.tasks[0].parts[0].text = "Novo slovensko besedilo brez prevoda.";
+  assert.equal(polaEn(id, spremenjena), null);
   assert.deepEqual(loadOurPaper(id, "sl"), izvirna);
   assert.equal(zamenjajBesedila({ figure: '<svg viewBox="0 0 1 1"><text x="1">Voda</text></svg>' }, (s) => s.toUpperCase()).figure, '<svg viewBox="0 0 1 1"><text x="1">VODA</text></svg>');
 });
