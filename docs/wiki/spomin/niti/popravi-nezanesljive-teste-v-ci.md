@@ -1,13 +1,13 @@
 ---
 nit: Popravi nezanesljive teste v CI
-stanje: DEJAVNA
+stanje: PREMOR
 profil: A
 podrocje: CI, testi
 veja: claude/project-thread-vz5jiw
-commit: "864dd1852a50"
+commit: "150a88506b37"
 pr: ["1702", "1723"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T01:42Z
+posodobljeno: 2026-12-31T02:05Z
 prebral: 2026-12-31T01:42Z
 ---
 # Popravi nezanesljive teste v CI
@@ -18,11 +18,11 @@ Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
 
 ## Zdaj
 
-#1702 združen. #1723 (preveri-aplikacijo okna, geslo-racuna, povabi-brskalnik) pregledan, najdbe popravljene, usklajen z main (864dd185), čaka zelen CI
+#1702 in #1723 združena (a515457cd)
 
 ## Naslednji korak
 
-Ko je CI zelen: squash #1723. 6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %)
+6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (skripte v kopiji mape; cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %); poglej tudi anketa-teden-splet, varnost in jedro/sw-mesanje
 
 ## Neizvedeno in znane napake
 
@@ -31,6 +31,7 @@ Ko je CI zelen: squash #1723. 6. 1. 2027 ponovi meritev ponovitev testov samo na
 
 ## Opravljeno
 
+- 2026-12-31 02:05Z: #1723 združen, CI na 150a8850 zelen brez ponovitve
 - 2026-12-30 07:23Z: rešeno (blokade): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697, #1695, #1703
 - 2026-12-30 07:23Z: #1702 združen
 
