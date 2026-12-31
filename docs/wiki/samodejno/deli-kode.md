@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit fc2606e6c5); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 6f13cd5aa2); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -12,8 +12,8 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `server/ (vrh mape)` | 16 | 10513 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/index.js) Prvi uvoz: prestar Node ustavi zagon z jasnim sporočilom (REV-SRV-004, server/proces/razlicica-node.js). | Prevzemi kalkulator; Naredi zvezek, ki bere in riše natančno; Naredi skener zanesljiv; Dvigni kakovost AI-inštruktorja na 8,8; profil A, preverjanje (potrdi) |
 | `server/igre/` | 7 | 2030 | [leagues.js](https://github.com/jakobskerbis/Evklid/blob/main/server/igre/leagues.js) Tedenske lige in razredne/prijateljske lestvice. | – |
 | `server/instruktor/` | 29 | 5617 | [claude.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/claude.js) Klic Claude API (pretakanje), izbira modela, strošek, preizkusni način. | – |
-| `server/izpiti/` | 14 | 6783 | [exam-data.js](https://github.com/jakobskerbis/Evklid/blob/main/server/izpiti/exam-data.js) Priprave na izpite po državah (podatki). Izpiti po regijah so v exam-data-si.js (NPZ, matura), | – |
-| `server/jedro/` | 24 | 3551 | [vidnost.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/vidnost.js) Vidnost v iskalnikih in pri pomočnikih AI (j 2026-11-10): Google AI je evklid.app zamenjal s tujimi projekti | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
+| `server/izpiti/` | 15 | 6820 | [exam-data.js](https://github.com/jakobskerbis/Evklid/blob/main/server/izpiti/exam-data.js) Priprave na izpite po državah (podatki). Izpiti po regijah so v exam-data-si.js (NPZ, matura), | – |
+| `server/jedro/` | 24 | 3553 | [vidnost.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/vidnost.js) Vidnost v iskalnikih in pri pomočnikih AI (j 2026-11-10): Google AI je evklid.app zamenjal s tujimi projekti | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
 | `server/mobile/` | 12 | 1570 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/mobile/index.js) Strežniški del mobilne aplikacije (mobile/): prijava brez piškotkov, prijava z Apple, | – |
 | `server/napredek/` | 6 | 2605 | [progress.js](https://github.com/jakobskerbis/Evklid/blob/main/server/napredek/progress.js) Napredovanje: prilagodljiva težavnost, obvladanje tem, odklepanje sklopov, | – |
 | `server/orodja/` | 9 | 3645 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/server/orodja/ustno.js) Ustno spraševanje (»Vprašaj me«, korak 1 predloga; j potrdil 10. 11. 2026 z vsemi priporočili). | – |
