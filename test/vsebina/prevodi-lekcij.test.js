@@ -82,6 +82,8 @@ test("prevedena lekcija: angleški naslovi in gumbi, decimalna pika, slovenska o
 test("vpis števila pri prevedeni lekciji: pika, vejica, tisočice in angleške enote; sodba je enaka na strežniku", () => {
   assert.equal(vnosAngleski("1,500"), "1.500");
   assert.equal(vnosAngleski("12,345.6"), "12.345,6");
+  const daljava = { type: "stevilo", q: "How far is it?", answer: "1234.5", value: 1234.5, tol: 0.01, unit: "m", wrong: [], why: "", vir: { q: "Kako daleč je?", unit: "m" } };
+  for (const v of ["1,234.5", "1234.5", "1234,5"]) assert.equal(checkNumber(daljava, v).ok, true, v);
   assert.equal(vnosAngleski("0,4"), "0,4");
   assert.equal(vnosAngleski("0.40 m/s"), "0.40 m/s");
   const vir = { type: "stevilo", q: "Koliko dni traja? Zaokroži na eno decimalko.", answer: "2,5", value: 2.5, tol: 0.05, unit: "dni", wrong: [], why: "" };
