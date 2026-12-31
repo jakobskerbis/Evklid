@@ -65,14 +65,15 @@ zagonu ločen proces samo pripravi prevedeno kodo na disku (`/tmp/evklid-prevod-
 4. **Sporočilo strežnika:** dodaj vrstico v `sporocila.json`; `⟨1⟩` je mesto za vrednost. Če ni v polju
    `error`, dodaj polje v `server/prevodi/polja.js`.
 5. **Javna stran:** `node scripts/prevodi/strani.mjs` pokaže, kaj manjka; test `test/jezik/strani-en.test.js` pade, če manjka.
-6. **Ime teme ali predmeta:** `node scripts/prevodi/imena.mjs stanje`.
+6. **Naša pola** (`content/exam-papers`): `node scripts/prevodi/pole.mjs stanje`, nato `izloci <id> <izhod.txt>`, prevedi, `sestavi <id>
+   <prevod.txt>`. Če manjka eno samo besedilo, dobi učenec celo polo v slovenščini. Preverja `test/izpiti/pole-en.test.js`.
+7. **Ime teme ali predmeta:** `node scripts/prevodi/imena.mjs stanje`.
 
 Pravila za prevajalca: `scripts/prevodi/NAVODILA.md` (lekcije) in `scripts/prevodi/NAVODILA-KODA.md` (koda). Prevaja in pregleda
 Opus ali Fable; plačanih klicev API ni.
 
 ## Kaj je še slovensko
 
-- lastne izpitne pole (»Reši na uro«),
 - posamezna besedila v kodi, ki jih našteje `koda.mjs stanje` (večinoma oznake, ne besedilo za učenca),
 - ustni izpit z AI (`ustno.js`), deljeni kvizi in naloge pilota, opisi redkejših delov v 3D atlasu (raven 3 v `public/3d/atlas-imena.json`; angleški učenec vidi ime brez opisa),
 - izpitne pole RIC, literatura, imena izdelkov v Stripu, predračun, skrbniški zasloni.

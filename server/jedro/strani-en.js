@@ -55,11 +55,13 @@ function konecOznake(html, a) {
 }
 const razrezi = (html) => {
   // Oznake in neprevedeni deli (skripte, slogi, ikone) kot celota.
-  const out = [], male = html.toLowerCase();
+  const out = [], male = html.replace(/[A-Z]+/g, (x) => x.toLowerCase()); // samo ASCII: dolžina ostane ista
+  const brezKonca = new Set(); // celote, ki se od tu naprej ne zaprejo več (brez ponovnega iskanja do konca)
   let i = 0;
   for (let a = html.indexOf("<"); a >= 0; a = html.indexOf("<", Math.max(i, a + 1))) {
     const celota = /^<(script|style|svg)\b/.exec(male.slice(a, a + 8))?.[1];
-    const z = celota ? male.indexOf(`</${celota}>`, a) : -1;
+    const z = celota && !brezKonca.has(celota) ? male.indexOf(`</${celota}>`, a) : -1;
+    if (celota && z < 0) brezKonca.add(celota);
     const konec = z < 0 ? konecOznake(html, a) : z + celota.length + 3;
     if (konec < 0) {
       if (/^<!?\/?[a-z]/.test(male.slice(a, a + 4))) break; // oznaka brez konca: ostanek je besedilo

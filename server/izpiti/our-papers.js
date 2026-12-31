@@ -16,6 +16,7 @@ import path from "node:path";
 import katex from "katex";
 import { napakaIzraza } from "../../public/mat/izris.js";
 import { checkArithmetic } from "../lesson-math.js";
+import { polaEn } from "./pole-en.js";
 import { PAPER_STRUCTURES } from "./our-paper-structures.js";
 
 export const OUR_PAPERS_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..", "content", "exam-papers");
@@ -140,10 +141,12 @@ export function ourPaperIds() {
   }
   return index;
 }
-export function loadOurPaper(id) {
+/** Pola za prikaz in ocenjevanje; lang "en": angleška besedila (pole-en.js), če je prevod popoln. */
+export function loadOurPaper(id, lang = "sl") {
   const file = ourPaperIds().get(String(id));
   if (!file) return null;
-  const paper = JSON.parse(fs.readFileSync(file, "utf8"));
+  const izvirna = JSON.parse(fs.readFileSync(file, "utf8"));
+  const paper = (lang === "en" && polaEn(id, izvirna)) || izvirna;
   // Pravilo izbire iz zgradbe izvirne pole (choose: { pola?, section?, solve } ali seznam takih), da poskusni izpit
   // (public/our-paper-key.js simScope) ve, katere naloge so izbirne (AUDIT-198).
   const choose = PAPER_STRUCTURES[String(id)]?.choose;

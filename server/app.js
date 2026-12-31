@@ -2469,9 +2469,9 @@ export function createApp(store, opts = {}) {
   });
   // Naša pola (naloge Evklida z zgradbo izvirne pole, z rešitvami in razlagami).
   app.get("/api/exam-papers/ours/:id", (req, res) => {
-    const paper = loadOurPaper(req.params.id);
+    const paper = loadOurPaper(req.params.id, jezikVsebine(req));
     if (!paper) return res.status(404).json({ error: "Te pole še ni." });
-    res.set("Cache-Control", "public, max-age=3600");
+    res.vary(GLAVA_JEZIKA).set("Cache-Control", "public, max-age=3600");
     res.json({ ...paper, labels: oznakePole(req.params.id) });
   });
   app.post("/api/students/:id/competition-training", (req, res) => {
