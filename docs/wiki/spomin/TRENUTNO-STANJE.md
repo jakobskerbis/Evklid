@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3bd1c842f3`. Vsebina nazadnje spremenjena: 2026-12-31 15:54 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `2b0b4038dd`. Vsebina nazadnje spremenjena: 2026-12-31 16:13 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 26.
 
 ## Združeno, a še ne objavljeno
 
+- Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en) (#1741)
 - Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390) (#1740)
 - Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)
 - Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami (#1738)
@@ -18,7 +19,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | PR #1741: napake v slovenskih izvirnikih popravljene (j odobril na kartici 31. 12. »Popravi vse«), 2 pregleda končana, CI teče. | Združi #1741, ko je CI zelen (brez [nujno]); nato prevedi 6 novih lekcij fizike in njihovih 6 miselnih vzorcev (lekcije.mjs stanje) | 2026-12-31 15:54Z |
+| [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | #1741 (popravki izvirnikov) združen 31. 12.; PR #1743 (6 novih lekcij fizike v angleščini) odprt, pregledan, CI teče. | Združi #1743, ko je CI zelen (brez [nujno], objava ponoči); nato zaključi nit | 2026-12-31 16:12Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | #1740 je združen 31. 12. 2026 (main 3bd1c842f), pred združitvijo 21 preizkusov zelenih brez ponovitve, neodvisen pregled opravljen, najdbe popravljene. AUDIT-390: zastoj nastane … | 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), izid zapiši v docs/wiki/Preizkusi.md. | 2026-12-31 12:19Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | Tedenski pregled 31. 12. končan: #1738 združen (b84e8305e), spletni wiki osvežen | Četrtek 7. 1. 2027 (10.47): tedenski in mesečni pregled s preizkusom izgube konteksta | 2026-12-31 11:13Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih: #1732, #1734, #1735, #1736. V register so vpisane kot PRIPRAVLJENO. AUDIT-390 je znova odprt, … | 1. 1. po nočni objavi preveri 387, 389, 391 in 393–400 na evklid.app in jih zaključi v registru; preberi nove komentarje na #539 (po 8244037604) in #934 (po 8232332390). Nova, … | 2026-12-31 11:06Z |
