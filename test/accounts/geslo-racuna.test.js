@@ -93,8 +93,9 @@ test("Račun na telefonu: obrazec pove napako in uspeh; »Spremeni geslo profila
         localStorage.setItem("evklid.tour", "1");
       }, RACUN);
       await p.goto(base + "/?pogled=racun");
-      await p.waitForSelector("#view-path #xp-card .hero, #account-pw-form", { state: "attached", timeout: 60000 });
-      await p.waitForFunction(() => document.querySelector("#account-pw-form") || (document.querySelector("#account-tab:not([hidden])")?.click(), false), null, { polling: 700, timeout: 30000 });
+      // Bližnjica ?pogled=racun odpre zavihek sama (app.js START_ACCOUNT). Test ga ne tapka znova: vsak tap Račun izriše na
+      // novo in na počasnem strežniku je drugi izris zaprl obrazec, ki ga je test že izpolnjeval (CI, 30. 12. 2026).
+      await p.waitForSelector("#account-pw-form", { state: "attached", timeout: 60000 });
       assert.equal(await p.locator("#profile-pw-form").count(), 0);
       const f = p.locator("#account-pw-form");
       await p.locator("summary", { hasText: SL["acct.pwChange"] }).tap();
