@@ -6,7 +6,7 @@ veja: claude/project-thread-kz8mvz
 commit: "22fd4dbc9a53"
 zacetek: 2026-12-30
 posodobljeno: 2026-12-31T11:24Z
-prebral: 2026-12-31T11:24Z
+prebral: 2026-12-31T15:31Z
 ---
 # Prevedi cel Evklid v angleščino
 
