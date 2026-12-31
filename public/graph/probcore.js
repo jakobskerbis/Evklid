@@ -147,7 +147,8 @@ export function normal(mu = 0, sigma = 1) {
 export function studentT(nu) {
   const lc = lnGamma((nu + 1) / 2) - lnGamma(nu / 2) - 0.5 * Math.log(nu * Math.PI);
   const cdf = (t) => {
-    const x = nu / (nu + t * t);
+    // pri |t| > 10¹⁵⁰ bi t² preseglo obseg (t(1) pri p = 10⁻³⁰⁰ je −3·10²⁹⁹)
+    const x = Math.abs(t) > 1e150 ? (Math.sqrt(nu) / t) ** 2 : nu / (nu + t * t);
     const tail = 0.5 * betaI(x, nu / 2, 0.5);
     return t >= 0 ? 1 - tail : tail;
   };
@@ -190,7 +191,12 @@ export function fisherF(d1, d2) {
     cdf,
     sf: (x) => (x <= 0 ? 1 : betaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2)), // zgornji rep neposredno (F-test, AUDIT-301)
     // zgornja meja raste, dokler ne zajame kvantila: F(1, 1) pri 99,95 % je 1,6·10⁶ (prej meja 204 800, AUDIT-301)
-    inv: (p) => kvantil(cdf, (x) => (x <= 0 ? 1 : betaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2)), p, 0, Math.max(1e4, hi * 10)),
+    inv: (p) => {
+      if (p < 1) return kvantil(cdf, (x) => (x <= 0 ? 1 : betaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2)), p, 0, Math.max(1e4, hi * 10));
+      let top = Math.max(1e4, hi * 10); // p = 1 kot prej: prvo število, kjer cdf zaokroži na 1
+      while (cdf(top) < p && top < 1e300) top *= 2;
+      return invert(cdf, p, 0, top);
+    },
     mean,
     sd: d2 > 4 ? Math.sqrt((2 * d2 * d2 * (d1 + d2 - 2)) / (d1 * (d2 - 2) ** 2 * (d2 - 4))) : NaN,
     // pri majhnih d2 je rep zelo dolg (F(1;1): 0,995-kvantil ≈ 16 000), zato os omejimo, da krivulja ni le špica pri 0

@@ -25,7 +25,9 @@ export function priblizneResitve(answerTex) {
 function nicklaVIntervalu(problem, v, x, h) {
   const strani = String(problem).split("=");
   const polinom = new RegExp(`^[\\d\\s+\\-−*^().,${v}]+$`);
-  if (strani.length !== 2 || !strani.every((t) => polinom.test(t))) return false;
+  // le naravni eksponenti: (x − 0,3)^(−1) ima ob polu menjavo predznaka brez ničle
+  const naravni = (t) => !/\^/.test(t.replace(/\^\s*(?:\d+|\(\s*\d+\s*\))(?![\d.,])/g, ""));
+  if (strani.length !== 2 || !strani.every((t) => polinom.test(t) && naravni(t))) return false;
   try {
     const [L, R] = strani.map((t) => compile(parse(calcText(prep(t), { comma: false }))));
     const F = (t) => {
@@ -44,7 +46,8 @@ export function sodbaPribliznih(k, p, v, zapis, r = {}) {
   if (k !== "ne" || r.zunajObmocja || !/\\approx/.test(p?.answerTex || "")) return k;
   const ap = priblizneResitve(p.answerTex).filter((s) => s.v === v);
   const x = stevilo(zapis);
-  if (!ap.length || x === null) return k;
+  // zapis brez decimalk je točna vrednost (AUDIT-237): »x = 2« ni zaokrožen 1,5321
+  if (!ap.length || x === null || !decimalke(zapis)) return k;
   const h = 0.5 * 10 ** -decimalke(zapis) * (1 + 1e-9);
   if (nicklaVIntervalu(p.problem, v, x, Math.max(h, 1e-12 * Math.max(1, Math.abs(x))))) return "da";
   return ap.every((s) => Math.abs(x - s.x) > s.tol + h + 1e-3 * Math.max(1, Math.abs(s.x))) ? "ne" : "nejasno";

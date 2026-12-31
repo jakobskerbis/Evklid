@@ -8,6 +8,7 @@ import { analyze, solutionTex, intervalsTex } from "../../public/graph/scisolve.
 import { presolve, codeFindings } from "../../server/live-check.js";
 import { stepVerdict } from "../../server/sodba-koraka.js";
 import { studentT, chi2, fisherF } from "../../public/graph/probcore.js";
+import { sodbaPribliznih } from "../../server/preverjanje/priblizne-resitve.js";
 
 const izid = (t) => {
   const r = analyze(t, { comma: true });
@@ -41,6 +42,8 @@ test("AUDIT-324: koren ni enak negativnemu številu", () => {
   assert.match(izid("sqrt(x^2-2)=0"), /^x_\{1\} \\approx -1\{,\}414214/);
   assert.match(izid("sqrt(1-x^2)=0.000000000001"), /x_\{1\} \\approx -1,\\quad x_\{2\} \\approx 1/);
   assert.equal(izid("acos(x)=0.00001"), "x \\approx 0{,}99999999995");
+  // strme potence na robu območja (pregled 1)
+  for (const t of ["sqrt(x^2-2)^5=0", "(2-x^2)^(5/2)=0", "(x^2-2)^(5/4)=0"]) assert.match(izid(t), /x_\{2\} \\approx 1\{,\}414/, t);
 });
 
 test("AUDIT-329: krajišče z nedefiniranim podizrazom ni rešitev", () => {
@@ -48,6 +51,8 @@ test("AUDIT-329: krajišče z nedefiniranim podizrazom ni rešitev", () => {
   assert.equal(izid("exp(ln(x-1))>=0"), "1 < x \\quad\\Leftrightarrow\\quad x \\in (1;\\,\\infty)");
   assert.equal(izid("sqrt(x)>=0"), "0 \\le x \\quad\\Leftrightarrow\\quad x \\in [0;\\,\\infty)");
   assert.equal(izid("ln(x)<=0"), "0 < x \\le 1 \\quad\\Leftrightarrow\\quad x \\in (0;\\,1]");
+  // vsota veže svojo spremenljivko: krajišče ostane (pregled 1; enako integral, ki je za test prepočasen)
+  assert.equal(izid("∑_(n=1)^(5) x/n >= 137/60"), "1 \\le x \\quad\\Leftrightarrow\\quad x \\in [1;\\,\\infty)");
 });
 
 test("AUDIT-325: pravilno zaokrožena približna rešitev ni napačna", () => {
@@ -61,6 +66,7 @@ test("AUDIT-325: pravilno zaokrožena približna rešitev ni napačna", () => {
   assert.equal(korak("x = 0,3473"), "pravilno");
   assert.equal(korak("x = 0,35"), "pravilno"); // združljivo z zaokrožitvijo (j 20. 12. »Sprejmi vse združljive«)
   assert.equal(korak("x = 0,4"), "napačno");
+  assert.equal(korak("x = 2"), "napačno"); // brez decimalk je točna vrednost (AUDIT-237), ne zaokrožen 1,5321
 });
 
 test("AUDIT-301: kvantili v skrajnih repih", () => {
@@ -73,4 +79,13 @@ test("AUDIT-301: kvantili v skrajnih repih", () => {
   blizu(studentT(5).inv(0.975), 2.570581835636314, 1e-12);
   blizu(chi2(3).inv(0.95), 7.814727903251178, 1e-12);
   assert.equal(studentT(5).inv(0.5), 0);
+  assert.equal(fisherF(1, 1).inv(1), 9007199254742400); // p = 1 kot prej
+});
+
+test("AUDIT-325: le polinomska enačba z naravnimi eksponenti", () => {
+  const p = (problem, answerTex) => ({ problem, answerTex });
+  assert.equal(sodbaPribliznih("ne", p("x^3-2=0", "x \\approx 1{,}259921"), "x", "1,26"), "da");
+  assert.equal(sodbaPribliznih("ne", p("x^3-2=0", "x \\approx 1{,}259921"), "x", "1"), "ne");
+  assert.equal(sodbaPribliznih("ne", p("(x-0.3)^(-1)=x", "x_1 \\approx -0{,}4405,\\quad x_2 \\approx 0{,}7405"), "x", "0,3"), "ne");
+  assert.equal(sodbaPribliznih("da", p("x^3-2=0", "x \\approx 1{,}259921"), "x", "7"), "da"); // le sodba »ne«
 });

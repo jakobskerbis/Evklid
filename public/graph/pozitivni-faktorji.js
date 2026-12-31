@@ -41,8 +41,14 @@ export function koncniPodizrazi(node, run, scope, v, x) {
   let fs = PODIZRAZI.get(node);
   if (!fs) {
     fs = [];
+    // vsota, integral in odvod vežejo svojo spremenljivko: njihovih podizrazov brez nje ni mogoče izračunati, zato
+    // šteje le celota (∑ x/n ≥ 137/60 ima krajišče 1, ∫ t² od 0 do x ≥ 9 krajišče 3)
+    const notri = new Set();
     walk(node, (n) => {
-      if (n !== node && (n.k === "call" || n.k === "^" || n.k === "/")) fs.push(run(n));
+      if (notri.has(n)) return;
+      const veze = n.k === "sum" || n.k === "int" || n.k === "der";
+      if (veze) walk(n, (c) => c !== n && notri.add(c));
+      if (n !== node && (veze || n.k === "call" || n.k === "^" || n.k === "/")) fs.push(run(n));
     });
     PODIZRAZI.set(node, fs);
   }
