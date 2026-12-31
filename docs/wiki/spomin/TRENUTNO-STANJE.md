@@ -1,26 +1,21 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6f13cd5aa2`. Vsebina nazadnje spremenjena: 2026-12-31 08:52 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `befdcd6ae4`. Vsebina nazadnje spremenjena: 2026-12-31 09:11 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `a515457cd960`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `6f13cd5aa20a`. **Odprtih PR:** 26.
 
 ## Združeno, a še ne objavljeno
 
-- [nujno] Evklid v angleščini: lekcije, naloge, simulacije, 3D, strani (#1730)
-- Angleški prevodi: lekcije, gradiva in slovarji (samo vsebina) (#1729)
-- 3D ikone brez povezave tudi po menjavi sloga (AUDIT-387) (#1717)
-- Dokazi Lean za 8 fakultetnih lekcij (matematika, statistika, prenos toplote) (#1726)
-- Lekcije: statistična termodinamika (Boltzmannova porazdelitev, particijska funkcija) (#1727)
-- Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)
+- Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) (#1732)
 
 ## Niti
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | AUDIT-389 (naročil j 31. 12. na kartici »Popravi vseh deset«): PR odprt z veje claude/project-thread-fsvpsk, pregled in CI tečeta | po pregledu in zelenem CI združi, SHA pošlji revizijski niti; nato 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji | 2026-12-31 08:52Z |
+| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | AUDIT-389 popravljen, PR #1732 združen 31. 12.; objava v noči na 1. 1. | 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji | 2026-12-31 09:11Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | #1729 (prevodi) in #1730 (koda, [nujno]) združena 31. 12. 2026; objava na evklid.app teče. | Preveri evklid.app kot angleški učenec, sporoči j; nato ostanki: lastne izpitne pole, razrezi v strani-en.js linearno, napake v slovenskih izvirnikih v register | 2026-12-31 08:49Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | #1717 (AUDIT-387) združen 31. 12. 2026; #1714 je v živo. | 1. 1. po 5. uri preveri #1717 na evklid.app, izid v enem stavku pošlji niti revizije ChatGPT (AUDIT-387), sporoči j in zapri nit. | 2026-12-31 06:17Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | pravilnost za kvantni-plini, kristalne-strukture, linearna-vezja, izmenicni-tok; #1726 (8 dokazov Lean) čaka CI in kartico j | AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11 | 2026-12-31 05:18Z |
