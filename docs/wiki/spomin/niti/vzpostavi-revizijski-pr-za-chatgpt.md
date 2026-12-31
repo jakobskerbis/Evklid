@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
 veja: (ločen HEAD)
-commit: "1040173836fd"
+commit: b51602ca4438
 pr: ["1697", "1696", "1701", "1708", "1715", "1718"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T20:59Z
+posodobljeno: 2026-12-31T11:06Z
 prebral: 2026-12-31T09:19Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,11 +18,11 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-31. 12. zjutraj preveri na evklid.app popravke 330–388 in zapri najdbe po glavi registra; čaka SHA za 384–386 (kalkulator) in 387 (#1717)
+Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih: #1732, #1734, #1735, #1736. V register so vpisane kot PRIPRAVLJENO. AUDIT-390 je znova odprt, preiskuje ga nit za nezanesljive teste.
 
 ## Naslednji korak
 
-31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
+1. 1. po nočni objavi preveri 387, 389, 391 in 393–400 na evklid.app in jih zaključi v registru; preberi nove komentarje na #539 (po 8244037604) in #934 (po 8232332390). Nova, nenaročena: AUDIT-401 in 402.
 
 ## Neizvedeno in znane napake
 
