@@ -91,7 +91,7 @@ $$\lvert AA'\rvert = 2d$$
 
 For point $A$ in the picture $d = 4$ squares, so $\lvert AA'\rvert = 2 \cdot 4 = 8$ squares.
 
-**7. A slanting axis.** The axis can also be slanting. We still measure the distance to it perpendicular to the axis, not horizontally. In the simulation below (**Reflection in a line and point symmetry**) choose “Slanting axis” and drag point $A$ right onto the axis. Notice that $A'$ merges with $A$ and that line segment $AA'$ stays perpendicular to the axis all the time. The button “Point” shows point symmetry, which you will learn about later.
+**7. A slanting axis.** The axis can also be slanting. We still measure the distance to it perpendicular to the axis, not horizontally. In the simulation below (**Reflection in a line and point symmetry**) choose “Slanted mirror line” and drag point $A$ right onto the axis. Notice that $A'$ merges with $A$ and that line segment $AA'$ stays perpendicular to the axis all the time. The button “Point” shows point symmetry, which you will learn about later.
 
 ## Rešeni primeri
 

@@ -40,7 +40,7 @@ $$P = 2\pi r^2 + 2\pi r v = 2\pi r(r + v) \qquad V = \pi r^2 v$$
 
 $$P = \pi r^2 + \pi r s \qquad V = \frac{\pi r^2 v}{3}$$
 
-In the simulation below (“Surface area and volume of solids”) choose the cone and switch on “show net”. Increase the height and watch how the sector that forms the lateral surface changes.
+In the simulation below (“Surface area and volume of solids”) choose the cone and switch on “show the net”. Increase the height and watch how the sector that forms the lateral surface changes.
 
 :::premisli
 Why does the lateral surface area of a cone contain $s$ and not the height $v$?

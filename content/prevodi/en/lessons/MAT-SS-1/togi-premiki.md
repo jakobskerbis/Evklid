@@ -107,7 +107,7 @@ Pushing on the table is a translation, turning is a rotation. Both **preserve** 
 
 **8. Congruence.** Two shapes are congruent if one can be mapped onto the other by a rigid motion (or several in a row). The theorems SSS, SAS, ASA and SSA tell us when such a motion exists. Congruent triangles with the same orientation can be mapped by a translation or a rotation. With opposite orientation you also need a reflection in a line.
 
-In the simulation below (“Reflection in a line and in a point, orientation”) choose “Vertical axis” and drag the point $A$ onto the axis. Notice that $A'$ then coincides with $A$. Then switch to “Central” and compare the directions in which you go round $ABC$ and $A'B'C'$.
+In the simulation below (“Reflection in a line and in a point, orientation”) choose “Vertical mirror line” and drag the point $A$ onto the axis. Notice that $A'$ then coincides with $A$. Then switch to “Point symmetry” and compare the directions in which you go round $ABC$ and $A'B'C'$.
 
 ## Rešeni primeri
 

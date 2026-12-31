@@ -36,7 +36,7 @@ napis: 9,2; 1,1 | optic nerve | pod
 
 There are two types of sensory cells on the retina. **Rods** work even in dim light, but they cannot tell colours apart. **Cones** need more light and detect colours. Most cones are in the **yellow spot**, where our vision is sharpest. Where the **optic nerve** leaves the eye there are no sensory cells; this is the **blind spot**. The optic nerve carries the signals to the back part of the cerebrum. Only there do they become the picture that we “see”.
 
-In the simulation below, “3D: Eye”, turn on “Cross-section” and follow the path of light: cornea, pupil, lens, vitreous humour, retina. Then, in the simulation “3D: The retina magnified”, choose “Pit of the yellow spot” and notice which sensory cells are there.
+In the simulation below, “3D: Eye”, turn on “Cross-section” and follow the path of light: cornea, pupil, lens, vitreous humour, retina. Then, in the simulation “3D: The retina magnified”, choose “Pit of the macula” and notice which sensory cells are there.
 
 **Where it goes wrong for Luka.** The eye doctor finds that Luka's eyeball is slightly too long. The rays from a distant ball therefore meet before they reach the retina. By the time they get to the retina they have spread apart again, so the image is blurred. With near objects this defect does not matter, which is why he sees his phone clearly. We call such an eye **short-sighted**.
 

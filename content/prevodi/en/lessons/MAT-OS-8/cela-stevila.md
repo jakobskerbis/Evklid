@@ -60,7 +60,7 @@ Examples: $|5| = 5$, $|-5| = 5$, $|0| = 0$. Opposite numbers have the same absol
 
 *Preizkus:* What is $|-6|$? *($6$.)*
 
-In the simulation below (“Integers on the number line”) switch on “show opposite number and absolute value”. Move the “first number” slider from $4$ to $-4$. Notice: the point jumps to the other side of zero, but the absolute value stays $4$.
+In the simulation below (“Integers on the number line”) switch on “show the opposite number and the absolute value”. Move the “first number” slider from $4$ to $-4$. Notice: the point jumps to the other side of zero, but the absolute value stays $4$.
 
 **5. Comparing.** Three rules sum up everything we have seen on the line:
 

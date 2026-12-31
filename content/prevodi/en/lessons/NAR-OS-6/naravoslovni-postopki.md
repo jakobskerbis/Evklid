@@ -52,7 +52,7 @@ No. Powdered sugar dissolves faster than a cube, even in water of the same tempe
 
 **Why one measurement is not enough.** If we measure the same thing several times, we get slightly different results. For example: we press the stopwatch too late or look at the scale from the side. The difference between a measurement and the true value is called the **measurement error**. That is why we repeat the measurement and calculate the **mean**: we add up all the measurements and divide the sum by the number of measurements.
 
-In the simulation below, “Measuring and measurement error”, measure the same pencil several times. Notice that the measurements differ a little, while the mean changes less and less with each new measurement. Then swap the ruler for a coarser one and see whether the error is larger.
+In the simulation below, “Measurement and measurement error”, measure the same pencil several times. Notice that the measurements differ a little, while the mean changes less and less with each new measurement. Then swap the ruler for a coarser one and see whether the error is larger.
 
 :::premisli
 Lan measures how long it takes for an egg to become hard-boiled. The first time he gets $9\,\mathrm{min}$, the second time $10\,\mathrm{min}$, the third time $25\,\mathrm{min}$. What would you do with the third measurement?

@@ -76,7 +76,7 @@ točka: 8 | | prazna
 točka: 9 | | prazna
 :::
 
-In the simulation below, “Inequality on the number line”, set $a = 1$, $b = 2$, the sign $\le$ and $c = 8$ to get $x + 2 \le 8$. Move “try x” from $5$ to $7$ and read when the display changes from “is a solution” to “is not a solution”. The line also shows the numbers between the whole ones, but we read only the natural ones.
+In the simulation below, “Inequality on the number line”, set $a = 1$, $b = 2$, the sign $\le$ and $c = 8$ to get $x + 2 \le 8$. Move “test x” from $5$ to $7$ and read when the display changes from “is a solution” to “is not a solution”. The line also shows the numbers between the whole ones, but we read only the natural ones.
 
 **6. Finitely or infinitely many.** If the solutions are below the boundary, there are finitely many among the natural numbers, because we stop at $1$. If they are above the boundary, there are infinitely many.
 

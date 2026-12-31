@@ -206,7 +206,7 @@ You must be able to state:
 - the derivation of the MLE for the Bernoulli, Poisson and normal distributions;
 - the decomposition $\mathrm{MSE} = D + b^2$ with its proof, and why an MLE is not necessarily unbiased.
 
-### Exercise 1
+### Task 1
 
 The lifetimes of five gas sensors are $120$, $340$, $80$, $210$ and $250\,\mathrm{h}$. We model them by an exponential distribution with density $f(x,\lambda) = \lambda e^{-\lambda x}$ for $x \ge 0$. (a) Find the MLE of $\lambda$ and check that it is a maximum. (b) Estimate the probability that a sensor works for more than $100\,\mathrm{h}$. (c) For $S = X_1 + \dots + X_n$ ($n \ge 2$) we have $E(1/S) = \frac{\lambda}{n-1}$. Is $\hat\lambda$ unbiased? Find an unbiased estimator of the form $c/S$ and calculate the estimate.
 
@@ -222,7 +222,7 @@ The lifetimes of five gas sensors are $120$, $340$, $80$, $210$ and $250\,\mathr
 8. Estimate: $\tilde\lambda = \frac{4}{1000} = 0.004\,\mathrm{h^{-1}}$.
 9. Answer: $\hat\lambda = 0.005\,\mathrm{h^{-1}}$ (biased), the estimated probability of working beyond $100\,\mathrm{h}$ is about $61\,\%$, and the unbiased estimate is $0.004\,\mathrm{h^{-1}}$.
 
-### Exercise 2
+### Task 2
 
 Let $X_1, \dots, X_n$ ($n \ge 2$) be independent with $E(X_i) = \mu$ and $D(X_i) = \sigma^2 > 0$. (a) State precisely and prove the theorem on the unbiasedness of $s^2$. (b) Decide, with reasons, whether $s$ is an unbiased estimator of $\sigma$. (c) For a normal sample $D(s^2) = \frac{2\sigma^4}{n-1}$. Calculate the MSE of the estimators $s^2$ and $\hat\sigma^2$ and explain whether an unbiased estimator is always better.
 

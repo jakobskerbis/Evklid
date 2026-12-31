@@ -63,7 +63,7 @@ If we made a mistake while multiplying (for example, forgot a term or a sign), t
 5. Solve the resulting linear equation: collect the terms with $x$, collect the numbers, divide.
 6. Check in the original equation.
 
-In the simulation below (Equations with fractions), first use the “try x” slider to find the value at which the scales balance. Then press “multiply both sides by the denominator” and notice that the balance stays at the same $x$, but the fractions are gone.
+In the simulation below (Equations with fractions), first use the “test x” slider to find the value at which the scales balance. Then press “multiply both sides by the denominator” and notice that the balance stays at the same $x$, but the fractions are gone.
 
 ## Rešeni primeri
 

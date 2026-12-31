@@ -62,7 +62,7 @@ The signs are determined by the direction in which you go round, which you choos
 3. Write the loop rule for enough loops to have as many equations as unknown currents. Each new loop should include at least one new branch.
 4. Solve the system. A negative current is not a mistake: it simply flows in the direction opposite to the one you chose.
 
-In the simulation “Kirchhoff's rules” below (the emfs are denoted by $E_1$ and $E_2$), set $E_1 = 9\,\mathrm{V}$, $R_1 = 1\,\Omega$, $E_2 = 6\,\mathrm{V}$, $R_2 = 2\,\Omega$, $R_3 = 6\,\Omega$. This is Example 2. Observe the arrow of the current $I_2$, then slowly increase $E_2$. Between $7\,\mathrm{V}$ and $8\,\mathrm{V}$ the current through the second battery changes direction.
+In the simulation “Kirchhoff's laws” below (the emfs are denoted by $E_1$ and $E_2$), set $E_1 = 9\,\mathrm{V}$, $R_1 = 1\,\Omega$, $E_2 = 6\,\mathrm{V}$, $R_2 = 2\,\Omega$, $R_3 = 6\,\Omega$. This is Example 2. Observe the arrow of the current $I_2$, then slowly increase $E_2$. Between $7\,\mathrm{V}$ and $8\,\mathrm{V}$ the current through the second battery changes direction.
 
 **Power.** The power released in a resistor is $P = UI = I^2 R$. The source supplies power $U_g I$, of which $I^2 R_i$ stays in it as heat. If only one load is connected to the source, the current $I = \frac{U_g}{R + R_i}$ flows through both resistances, so the power in the load is $I^2 R$:
 

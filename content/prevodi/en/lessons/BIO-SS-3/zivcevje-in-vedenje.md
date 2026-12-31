@@ -89,7 +89,7 @@ The leg will kick, at least once the first few weeks after the injury have passe
 
 Compare the cerebrum with the spinal cord: the arrangement of the matter is reversed. In the cerebrum the grey matter is on the outside, as the **cerebral cortex**, folded into convolutions so that there is more of it. The white matter is underneath. The cortex has lobes: frontal (planning, voluntary movements), parietal (touch, pain), temporal (hearing) and occipital (vision). The left hemisphere controls the right half of the body and vice versa, because the pathways cross over.
 
-In the simulation below, “3D: Brain”, find all four lobes from the previous paragraph. Then turn on “Cross-section” and select the thalamus, hypothalamus, cerebellum and brainstem in the list of parts. Notice the pale corpus callosum, which connects the hemispheres, and in the cerebellum the pale white matter under the darker cortex.
+In the simulation below, “3D: The brain”, find all four lobes from the previous paragraph. Then turn on “Cross-section” and select the thalamus, hypothalamus, cerebellum and brainstem in the list of parts. Notice the pale corpus callosum, which connects the hemispheres, and in the cerebellum the pale white matter under the darker cortex.
 
 In the simulation below (“Parts of the central nervous system”) match the functions to the parts of the nervous system. Try “riding a bicycle without thinking” first. Notice that an automated learned movement does not belong to the cerebral cortex, even though it had to be learned.
 

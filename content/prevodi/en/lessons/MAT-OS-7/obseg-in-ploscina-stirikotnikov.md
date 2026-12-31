@@ -26,7 +26,7 @@ The slanting side $b$ is not the height. It is longer than the height, so $a \cd
 
 *Kratko vprašanje:* a parallelogram has $a = 9\,\text{cm}$, $b = 5\,\text{cm}$ and $v_a = 4\,\text{cm}$. What is its area? (Odgovor: $9 \cdot 4 = 36\,\text{cm}^2$.)
 
-In the simulation below (Areas of quadrilaterals), choose the parallelogram, set $a = 7$ and $v = 4$, then move the slider “shift of the top”. The shape leans over and the slanting side gets longer, but the area stays $7 \cdot 4 = 28$ squares.
+In the simulation below (Areas of quadrilaterals), choose the parallelogram, set $a = 7$ and $v = 4$, then move the slider “apex shift”. The shape leans over and the slanting side gets longer, but the area stays $7 \cdot 4 = 28$ squares.
 
 :::premisli
 You squeeze a parallelogram made of sticks with sides $6\,\text{cm}$ and $5\,\text{cm}$ so that its angle gets smaller. What happens to the perimeter, and what happens to the area?

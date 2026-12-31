@@ -63,7 +63,7 @@ For $3 \cdot x + 2 = 20$ you tried $x = 4$ and got $14$. Should you try a greate
 A greater one. The left side ($14$) is too small, and it grows with a greater $x$, because $3 \cdot x$ becomes greater.
 :::
 
-In the simulation below (“Equation as a balance”), the equation on the balance is $2 \cdot x + 3 = 11$ (written there as $2x + 3 = 11$). Use the slider “try x =” to find the $x$ at which the scales are balanced. Then take $1$ at a time away from both sides and see that the scales stay balanced. Think about what would happen if you took it away from one side only.
+In the simulation below (“Equation as a balance”), the equation on the balance is $2 \cdot x + 3 = 11$ (written there as $2x + 3 = 11$). Use the slider “test x =” to find the $x$ at which the scales are balanced. Then take $1$ at a time away from both sides and see that the scales stay balanced. Think about what would happen if you took it away from one side only.
 
 ## Rešeni primeri
 

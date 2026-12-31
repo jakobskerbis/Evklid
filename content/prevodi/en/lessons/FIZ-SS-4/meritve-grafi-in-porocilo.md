@@ -25,7 +25,7 @@ Nika's previous report came back with comments: “A result without an error is 
 
 The stopwatch is started and stopped by hand, so the error in the time is about $0.2\,\mathrm{s}$. Because this error is spread over ten oscillations, the error in the period is only $0.02\,\mathrm{s}$.
 
-In the simulation below (“Laboratory: period and gravitational acceleration”) set five lengths and for each measure the time of ten oscillations. See how well your table agrees with Nika's.
+In the simulation below (“Lab: period and gravitational acceleration”) set five lengths and for each measure the time of ten oscillations. See how well your table agrees with Nika's.
 
 **The difference between two measurements.** Nika obtained the length $80\,\mathrm{cm}$ indirectly. The hook from which the string hangs is $182.0\,\mathrm{cm}$ above the floor, and the centre of the ball is at $102.0\,\mathrm{cm}$. She measured both heights to $\pm 0.2\,\mathrm{cm}$. How uncertain is the difference?
 

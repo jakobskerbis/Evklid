@@ -14,6 +14,7 @@ import { jezikTeka } from "../prevodi/sporocila.js";
 import { imeEn } from "../prevodi/imena.js";
 import { VAT_RATE, freeStudentMonthlyUsd } from "./plans.js";
 import { nameHasContact, NAME_CONTACT_ERROR, stripInvisible } from "../../public/ime-skupine.js";
+import { vzdevekZaPrikaz } from "../../public/vzdevek.js";
 
 export const SCHOOL = {
   maxSchoolsPerTeacher: 3,
@@ -652,7 +653,7 @@ export function mountSchools(app, store, { loadStudent, leagues, accounts = true
     const en = jezikTeka() === "en";
     const head = [...(en ? ["Nickname", "Label", "XP this week", "XP total"] : ["Vzdevek", "Oznaka", "XP ta teden", "XP skupaj"]), ...v.assignments.map((a) => `${(en && imeEn(a.title)) || a.title}${a.due ? ` (${a.due})` : ""}`)];
     const st = en ? { done: "done", started: "started", todo: "not started" } : { done: "opravljeno", started: "začeto", todo: "ni začeto" };
-    const lines = [head, ...v.members.map((m) => [m.nickname, m.label, m.xp, m.total, ...v.assignments.map((a) => `${st[a.results[m.ref].status]} (${a.results[m.ref].solved})`)])];
+    const lines = [head, ...v.members.map((m) => [vzdevekZaPrikaz(m.nickname, en ? "en" : "sl"), m.label, m.xp, m.total, ...v.assignments.map((a) => `${st[a.results[m.ref].status]} (${a.results[m.ref].solved})`)])];
     const file = `${en ? "class" : "razred"}-${v.name.replace(/[^\p{L}\p{N}]+/gu, "-")}.csv`;
     audit(db, { req, parentId: req.parent?.id ?? null, actor: "teacher", action: "class_export", target: `class:${cls.id}` });
     res.set("Content-Disposition", `attachment; filename="${encodeURIComponent(file)}"; filename*=UTF-8''${encodeURIComponent(file)}`);

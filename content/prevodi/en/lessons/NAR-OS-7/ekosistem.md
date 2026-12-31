@@ -53,7 +53,7 @@ Tall beech trees grow in a forest. How do the trees, which are a biotic factor, 
 The crowns hold back most of the light, so it is shady at ground level and cooler in summer than in a meadow. That is why only plants that need little light grow under beech trees.
 :::
 
-**7. Try it yourself.** In the simulation below (“Biotic and abiotic factors”), sort all the cards. Watch out for the card “fungi in the forest soil”: although they are in the soil, they do not count as soil. Notice that biotic factors are always organisms, while abiotic ones are conditions that you can measure with a thermometer, a light meter or a rain gauge.
+**7. Try it yourself.** In the simulation below (“Biotic and abiotic factors”), sort all the cards. Watch out for the card “fungi in forest soil”: although they are in the soil, they do not count as soil. Notice that biotic factors are always organisms, while abiotic ones are conditions that you can measure with a thermometer, a light meter or a rain gauge.
 
 ## Rešeni primeri
 

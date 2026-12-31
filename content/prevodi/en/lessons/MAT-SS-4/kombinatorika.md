@@ -66,7 +66,7 @@ They are equal, both are $35$. When you choose the $3$ places you will visit, yo
 - not all, order matters, with repetition: $n^k$
 - not all, order does not matter, no repetition: $\binom{n}{k}$
 
-In the simulation below (“Permutations, variations and combinations”) choose the “Selection” mode, set $n = 5$ and $k = 3$, then switch “order matters” on and off. Notice that the number falls from $60$ to $10$, exactly by a factor of $3! = 6$.
+In the simulation below (“Permutations, variations and combinations”) choose the “Choosing” mode, set $n = 5$ and $k = 3$, then switch “the order matters” on and off. Notice that the number falls from $60$ to $10$, exactly by a factor of $3! = 6$.
 
 **6. The sum rule.** So far you have chosen one thing *and* then another. But sometimes you choose only one *or* the other: for the weekend you go to the mountains (choosing from $4$ places) or to the seaside (choosing from $3$ places). There are $4 + 3 = 7$ trips, not $4 \cdot 3$. This is the **sum rule**: if the possibilities split into cases that do not overlap (no outcome is in two cases at once), and the first case has $m$ possibilities and the second $n$, there are $m + n$ possibilities in total. The two rules are often combined: the number of passwords made of $2$ or $3$ letters (out of $26$, with repetition) is $26^2 + 26^3 = 676 + 17\,576 = 18\,252$.
 

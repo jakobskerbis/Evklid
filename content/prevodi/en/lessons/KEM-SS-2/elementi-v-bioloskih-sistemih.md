@@ -69,7 +69,7 @@ Vitamin C is a reducing agent: it gives an electron to the ion $\mathrm{Fe^{3+}}
 | nucleic acids | C, H, O, N, P | in all cells |
 | bones, teeth | Ca, P, O, H | bone broth |
 
-In the simulation “Biogenic elements” below, match each job in the body to the right element. Start by placing “phospholipid heads” and “nitrogenous bases in DNA”. Notice that the same element has several different jobs in the body.
+In the simulation “Biogenic elements” below, match each job in the body to the right element. Start by placing “phospholipid heads” and “the nitrogenous bases in DNA”. Notice that the same element has several different jobs in the body.
 
 ## Rešeni primeri
 

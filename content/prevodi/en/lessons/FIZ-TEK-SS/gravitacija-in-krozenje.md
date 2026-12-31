@@ -104,7 +104,7 @@ The Earth is closest to the Sun at the beginning of January ($147.1$ million km)
 In January. $\dfrac{v_p}{v_a} = \dfrac{r_a}{r_p} = \dfrac{152.1}{147.1} \approx 1.034$, so in January it is faster by approximately $3.4\,\%$. Winter in the northern hemisphere is not a result of the distance from the Sun.
 :::
 
-In the simulation “Satellite orbit and Kepler's laws” below, set the initial speed first to the circular-orbit speed ($1.00$), then to $1.20$ times the circular-orbit speed. Observe where on the ellipse the satellite speeds up. Then find the speed at which the satellite flies away and never returns.
+In the simulation “Path of a satellite and Kepler's laws” below, set the initial speed first to the circular-orbit speed ($1.00$), then to $1.20$ times the circular-orbit speed. Observe where on the ellipse the satellite speeds up. Then find the speed at which the satellite flies away and never returns.
 
 ## Rešeni primeri
 

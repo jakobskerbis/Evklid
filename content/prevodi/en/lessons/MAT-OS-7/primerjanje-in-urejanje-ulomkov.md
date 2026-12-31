@@ -72,7 +72,7 @@ Yes. $2 \cdot 5 = 10 < 12$, so $\dfrac{5}{12} < \dfrac{1}{2}$. $2 \cdot 4 = 8 > 
 
 **7. Fractions on a number line.** On a number line the greater of two fractions lies further to the right. We divide the distance from $0$ to $1$ into as many equal parts as the common denominator shows, and mark the fractions.
 
-In the simulation below (**Comparing fractions**), set $\dfrac{5}{6}$ and $\dfrac{7}{9}$, then switch on “divide into the common denominator”. Notice: both strips split into $18$ equal pieces, and on the line the point for $\dfrac{5}{6}$ lies one piece to the right of the point for $\dfrac{7}{9}$.
+In the simulation below (**Comparing fractions**), set $\dfrac{5}{6}$ and $\dfrac{7}{9}$, then switch on “split into the common denominator”. Notice: both strips split into $18$ equal pieces, and on the line the point for $\dfrac{5}{6}$ lies one piece to the right of the point for $\dfrac{7}{9}$.
 
 ## Rešeni primeri
 

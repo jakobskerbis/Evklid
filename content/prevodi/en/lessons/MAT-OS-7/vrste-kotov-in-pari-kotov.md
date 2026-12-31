@@ -75,7 +75,7 @@ The council moves Lipova ulica even further from the railway, but it stays paral
 Nothing changes. The arms stay parallel to the arms of the angles at the railway, and the distance between the crossings does not affect the size of an angle. An angle tells us only how far the arms are turned relative to each other.
 :::
 
-In the simulation below, “Pairs of angles at lines”, choose “Parallel lines and transversal” and slowly change the angle $\alpha$. Notice: angles marked the same stay equal at both crossings, and one acute and one obtuse angle always add up to $180^\circ$.
+In the simulation below, “Pairs of angles at lines”, choose “Parallel lines and a transversal” and slowly change the angle $\alpha$. Notice: angles marked the same stay equal at both crossings, and one acute and one obtuse angle always add up to $180^\circ$.
 
 ## Rešeni primeri
 

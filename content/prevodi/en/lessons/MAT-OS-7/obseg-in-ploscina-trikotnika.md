@@ -51,7 +51,7 @@ Each piece has base $5\,\text{cm}$ and the same height $12\,\text{cm}$, so its a
 
 **Obtuse-angled triangle.** The heights on the sides next to the obtuse angle fall outside the triangle, on the extension of the side. The formula is still true, but you have to measure the height to the extension.
 
-In the simulation below (“Area of a triangle”), set $a = 6$ and $v = 4$. Then move the slider “shift of the top”. Watch: the slanting sides get longer or shorter and the perimeter changes, but the area stays $12$.
+In the simulation below (“Area of a triangle”), set $a = 6$ and $v = 4$. Then move the slider “apex shift”. Watch: the slanting sides get longer or shorter and the perimeter changes, but the area stays $12$.
 
 :::premisli
 Why does the area not change when the top vertex slides parallel to the base?

@@ -309,7 +309,7 @@ The curve of strength against time from the explanation is therefore a hill: on 
 :::simboli
 \rho | density | | g/cm^3
 E | elastic modulus | | GPa
-R_\mathrm{p0,2} | yield strength | | MPa | stress at $0.2\,\%$ permanent strain
+R_\mathrm{p0.2} | yield strength | | MPa | stress at $0.2\,\%$ permanent strain
 t | sheet thickness or time | | mm | ageing time in h
 t_\mathrm{j} | thickness of the steel sheet | | mm
 E_\mathrm{j} | modulus of steel | | GPa

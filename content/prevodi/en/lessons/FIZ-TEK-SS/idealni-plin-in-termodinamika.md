@@ -69,7 +69,7 @@ podnapis: The work done by the gas is the area under the curve: the isobar (soli
 
 In an isothermal process the work is $A_\mathrm{gas} = nRT\ln\frac{V_2}{V_1}$, in an isochoric one it is zero. When we compress a gas, $\Delta V < 0$ and the work done by the gas is negative: then the surroundings do work on the gas.
 
-In the simulation below, “Processes in the p–V diagram”, choose an isobaric process and move the progress to $100\,\%$, then do the same with an isothermal one. Observe the shaded area: the gas reaches the same final volume, but in the isobaric process it does approximately $200\,\mathrm{J}$ of work, in the isothermal one only about $110\,\mathrm{J}$. The readout in the simulation uses the form from the formula sheet, $A + Q = \Delta W_n$, where $A = -A_\mathrm{gas}$ is the work done on the gas, so there you see $A \approx -200\,\mathrm{J}$.
+In the simulation below, “Processes in a p–V diagram”, choose an isobaric process and move the progress to $100\,\%$, then do the same with an isothermal one. Observe the shaded area: the gas reaches the same final volume, but in the isobaric process it does approximately $200\,\mathrm{J}$ of work, in the isothermal one only about $110\,\mathrm{J}$. The readout in the simulation uses the form from the formula sheet, $A + Q = \Delta W_n$, where $A = -A_\mathrm{gas}$ is the work done on the gas, so there you see $A \approx -200\,\mathrm{J}$.
 
 **5. The fourth temptation: “heat warms the gas, and that is that”.** The molecules of a gas move. The sum of their kinetic energies is the **internal energy** $W_n$. For an ideal gas it depends only on the temperature; for a **monatomic** gas (helium, argon),
 

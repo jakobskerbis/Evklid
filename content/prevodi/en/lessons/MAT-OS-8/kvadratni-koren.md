@@ -87,7 +87,7 @@ Since $49 < 50 < 64$, the side is between $7$ and $8$. Since $50$ is right next 
 
 You can estimate more precisely by trying numbers. $7.1^2 = 50.41$ is already too much and $7^2 = 49$ too little, so $7 < \sqrt{50} < 7.1$. The decimals of the root $\sqrt{50}$ never end, so we write $\sqrt{50} \approx 7.1$.
 
-In the simulation below (“Square root and approximations”) set the area to $50$ and click “Zoom in (+1 decimal place)” twice. Watch how the section of the line in which the side lies shrinks to a tenth each time.
+In the simulation below (“Square root and approximations”) set the area to $50$ and click “Closer (+1 decimal place)” twice. Watch how the section of the line in which the side lies shrinks to a tenth each time.
 
 :::premisli
 Without a calculator: is $\sqrt{60}$ greater or less than $7.5$? First guess, then check by squaring.

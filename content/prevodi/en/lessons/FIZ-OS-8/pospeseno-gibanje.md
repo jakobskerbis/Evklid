@@ -189,7 +189,7 @@ In 1971, during the Apollo 15 mission, the astronaut David Scott stood on the Mo
 
 What was happening during the fall? On the Moon the speed of every body increases by $1.6\,\mathrm{m/s}$ every second, regardless of its mass. The hammer and the feather started from rest and had the same acceleration all the time, so at every moment they had the same speed and had travelled the same distance. Galileo was right.
 
-In the simulation “Free fall on Earth, the Moon and Mars” below, drop a ball from a height of $20\,\text{m}$ first on Earth, then on the Moon. Notice that on the Moon it falls for approximately $5\,\text{s}$, but on Earth only for approximately $2\,\text{s}$, just as in example 3.
+In the simulation “Free fall on the Earth, the Moon and Mars” below, drop a ball from a height of $20\,\text{m}$ first on Earth, then on the Moon. Notice that on the Moon it falls for approximately $5\,\text{s}$, but on Earth only for approximately $2\,\text{s}$, just as in example 3.
 
 ## Drugače: Bolj natančno
 

@@ -48,7 +48,7 @@ You simplify the fraction $\dfrac{12}{18}$ by $2$ and get $\dfrac{6}{9}$. Is thi
 No. The numbers $6$ and $9$ are still divisible by $3$, so $\dfrac{6}{9} = \dfrac{2}{3}$. The number $2$ is a common factor, but not the highest: $D(12, 18) = 6$. By dividing by $6$ you would get to $\dfrac{2}{3}$ in one step.
 :::
 
-In the simulation below (“Expanding and simplifying fractions”), set the numerator to $3$ and the denominator to $4$, then click “Expand by 2”. Watch the coloured part of the circle and the point on the number line: both stay in place, only the number and the size of the pieces change. Then set $\dfrac{8}{12}$ and click “Simplify”.
+In the simulation below (“Equivalent fractions and simplifying”), set the numerator to $3$ and the denominator to $4$, then click “Multiply top and bottom by 2”. Watch the coloured part of the circle and the point on the number line: both stay in place, only the number and the size of the pieces change. Then set $\dfrac{8}{12}$ and click “Simplify”.
 
 **Writing it with symbols.** What we did with strips we can write in a short way. An equivalent fraction, multiplying by a number $n \ne 0$:
 

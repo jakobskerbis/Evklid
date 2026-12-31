@@ -25,7 +25,7 @@ Measuring correctly takes three steps:
 2. Wait until the column of liquid in the thermometer stops moving.
 3. Take the reading with your eyes level with the top of the column, while the thermometer is still in the substance.
 
-**What is going on in the substance.** You already know that every substance is made of tiny particles that are moving all the time. The higher the temperature, the faster they move. In the simulation below (“Particle motion and temperature”) set the slider to $-170\,^\circ\mathrm{C}$, as it is at night on the Moon, then to $120\,^\circ\mathrm{C}$, as it is there during the day. Observe how the speed of the particles changes.
+**What is going on in the substance.** You already know that every substance is made of tiny particles that are moving all the time. The higher the temperature, the faster they move. In the simulation below (“Motion of particles and temperature”) set the slider to $-170\,^\circ\mathrm{C}$, as it is at night on the Moon, then to $120\,^\circ\mathrm{C}$, as it is there during the day. Observe how the speed of the particles changes.
 
 **Four objects in the lunar base.** The air in the base has a constant temperature of $20\,^\circ\mathrm{C}$. The astronauts put four objects on the table and measure their temperature:
 

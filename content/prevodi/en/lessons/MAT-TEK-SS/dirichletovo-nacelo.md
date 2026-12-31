@@ -55,7 +55,7 @@ How many coins must you put into $4$ pockets so that some pocket definitely has 
 $17$. With $16$ coins the distribution $4, 4, 4, 4$ is still possible. The seventeenth coin has to go into some pocket with four.
 :::
 
-In the simulation below, “Generalised Dirichlet's principle”, set $5$ boxes and increase the number of objects from $1$ to $16$. Watch at which numbers of objects the guaranteed number increases: at $6$, $11$ and $16$.
+In the simulation below, “Generalised pigeonhole principle”, set $5$ boxes and increase the number of objects from $1$ to $16$. Watch at which numbers of objects the guaranteed number increases: at $6$, $11$ and $16$.
 
 In competition problems the boxes are not drawn. You have to invent them yourself, and that is the whole art. The boxes must be such that two objects in the same box already give the property we are proving. An example: in a shop you choose $6$ items with prices in whole euros. We claim that two of the items have prices whose difference is divisible by $5$. The boxes are the remainders on division by $5$: $0$, $1$, $2$, $3$, $4$. Six prices in five boxes give two prices with the same remainder, and their difference is divisible by $5$.
 

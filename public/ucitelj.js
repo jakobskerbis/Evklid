@@ -2,7 +2,8 @@
 // Učiteljev račun je zastonj. Zasebni prostor: učitelj vidi samo vzdevke, XP in rezultate pri razrednih nalogah.
 // Strežnik: server/accounts/schools.js (šole, naloge, licence) in server/igre/leagues.js (razredi, lestvice).
 import { icon, hydrateIcons } from "./icons.js";
-import { t, locale, applyI18n } from "./i18n.js";
+import { t, locale, currentLang, applyI18n } from "./i18n.js";
+import { vzdevekZaPrikaz } from "./vzdevek.js";
 import { zavrzi } from "./odgovor.js";
 import { openPrintable } from "./gradiva.js";
 import { hostQuiz } from "./kviz.js";
@@ -132,8 +133,8 @@ function overviewHtml(c, v) {
   const head = v.assignments.map((a, i) => `<th scope="col" title="${esc(a.title)}"><span aria-hidden="true">${i + 1}</span><span class="sr-only">${i + 1}. ${esc(a.title)}</span></th>`).join("");
   const rows = v.members
     .map(
-      (m) => `<tr><th scope="row">${esc(m.nickname)}</th>
-      <td><input class="tc-label" data-ref="${m.ref}" value="${esc(m.label)}" maxlength="40" placeholder="${esc(t("tc.labelPh"))}" aria-label="${esc(t("tc.labelFor", { nick: m.nickname }))}"></td>
+      (m) => `<tr><th scope="row">${esc(vzdevekZaPrikaz(m.nickname, currentLang()))}</th>
+      <td><input class="tc-label" data-ref="${m.ref}" value="${esc(m.label)}" maxlength="40" placeholder="${esc(t("tc.labelPh"))}" aria-label="${esc(t("tc.labelFor", { nick: vzdevekZaPrikaz(m.nickname, currentLang()) }))}"></td>
       <td>${m.xp}</td><td>${m.total}</td>
       ${v.assignments.map((a) => {
         const r = a.results[m.ref];

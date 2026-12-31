@@ -56,7 +56,7 @@
 "Racionaliziraj imenovalec ulomka $⟨1⟩$ in rezultat zapiši v obliki $m⟨2⟩$. Koliko je $m$? (Ulomek okrajšaj.)":"Rationalise the denominator of the fraction $⟨1⟩$ and write the result in the form $m⟨2⟩$. What is $m$? (Simplify the fraction.)",
 "Po razširitvi je v imenovalcu $\\sqrt[3]{⟨1⟩} = ⟨2⟩$ – z njim moraš še deliti.":"After expanding, the denominator is $\\sqrt[3]{⟨1⟩} = ⟨2⟩$ – you must still divide by it.",
 "Imenovalec po razširitvi je $\\sqrt[3]{⟨1⟩} = ⟨2⟩$, ne $⟨3⟩$.":"The denominator after expanding is $\\sqrt[3]{⟨1⟩} = ⟨2⟩$, not $⟨3⟩$.",
-"Ulomek razširi tako, da bo pod korenom v imenovalcu popolni kub.":"Expand the fraction so that there is a perfect cube under the root in the denominator.",
+"Ulomek razširi tako, da bo pod korenom v imenovalcu popolni kub.":"Multiply the top and bottom so that there is a perfect cube under the root in the denominator.",
 "Občina je imela pred $⟨1⟩$ leti $⟨2⟩$ prebivalcev, zdaj jih ima $⟨3⟩$. Kolikšna je bila povprečna letna rast števila prebivalcev v odstotkih?":"A municipality had $⟨2⟩$ inhabitants $⟨1⟩$ years ago, and now it has $⟨3⟩$. What was the average annual growth of the population as a percentage?",
 "leto":"year",
 "Stanovanje je pred $⟨1⟩$ leti stalo $⟨2⟩\\ \\text{€}$, zdaj stane $⟨3⟩\\ \\text{€}$. Kolikšna je bila povprečna letna rast cene v odstotkih?":"A flat cost $⟨2⟩\\ \\text{€}$ $⟨1⟩$ years ago, and now it costs $⟨3⟩\\ \\text{€}$. What was the average annual growth of the price as a percentage?",

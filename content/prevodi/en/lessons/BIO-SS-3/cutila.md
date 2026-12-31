@@ -78,7 +78,7 @@ The retina has two types of photoreceptor:
 
 There are about $20$ times more rods than cones. The **macula** is the place of sharpest vision: only cones are found there, packed tightly together. The **blind spot** is the place where the optic nerve leaves the eye; there are no receptors there.
 
-In the simulation “3D: The eye” below, switch on “Cross-section” and follow the path of light from the cornea to the retina. Then in the simulation “3D: The retina magnified” choose “Outside the macula” and “Pit of the macula” and compare which photoreceptors you see.
+In the simulation “3D: Eye” below, switch on “Cross-section” and follow the path of light from the cornea to the retina. Then in the simulation “3D: The retina magnified” choose “Outside the macula” and “Pit of the macula” and compare which photoreceptors you see.
 
 The three types of cone that Young predicted are stimulated most strongly by blue, green and red light respectively. A yellow lamp stimulates the “red” and “green” cones. A red and a green dot on the screen together stimulate them in the same way, so you see yellow.
 

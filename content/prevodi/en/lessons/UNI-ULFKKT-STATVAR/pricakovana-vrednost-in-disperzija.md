@@ -309,7 +309,7 @@ You must be able to state:
 - the theorem on the variance of a sum, with its proof;
 - why independent variables are uncorrelated, and a counterexample to the converse.
 
-### Exercise 1
+### Task 1
 
 A warehouse has 10 personal gas detectors, 3 of which are faulty. A safety engineer randomly chooses 4 detectors **without replacement**. Let $X$ be the number of faulty ones among those chosen. Inspecting all four together costs €10, and repairing each faulty one a further €30. Using indicators, calculate $E(X)$ and $D(X)$, and the expected value and standard deviation of the cost. Compare the variance with that for choosing with replacement.
 
@@ -324,7 +324,7 @@ A warehouse has 10 personal gas detectors, 3 of which are faulty. A safety engin
 6. With replacement, $X$ is binomial and $D(X) = 4 \cdot 0.3 \cdot 0.7 = 0.84$. Without replacement the variance is smaller, because each faulty detector found reduces the chance for the next one.
 7. Answer: the expected cost is €46, the standard deviation about €22.4.
 
-### Exercise 2
+### Task 2
 
 State precisely and prove the theorem on the variance of the sum of two random variables. Then judge this conclusion: at the output of an amplifier, an engineer measures that the variance of the sum of two noise voltages equals $D(X+Y) = D(X) + D(Y)$, and writes that the noises $X$ and $Y$ are therefore independent.
 
@@ -339,7 +339,7 @@ State precisely and prove the theorem on the variance of the sum of two random v
 4. The equality $D(X+Y) = D(X) + D(Y)$ means exactly that $K(X,Y) = 0$, that is, that the variables are uncorrelated.
 5. The conclusion is wrong: independence does not follow. Counterexample: $X \in \{-1, 0, 1\}$ with probabilities $\frac{1}{3}$ and $Y = X^2$. The covariance is 0, but $P(X = 0, Y = 0) = \frac{1}{3}$, whereas the product $P(X=0)P(Y=0)$ is $\frac{1}{9}$.
 
-### Exercise 3
+### Task 3
 
 The time to failure of a server power supply has density $f(x) = \lambda e^{-\lambda x}$ for $x \ge 0$, $\lambda > 0$. Derive the expected value and the variance. The manufacturer quotes an expected time to failure of 50 000 hours: what is the standard deviation, and what fraction of the power supplies survive this time?
 
@@ -446,7 +446,7 @@ D | variance | D(X) = E(X^2) - (E(X))^2 | | square of the unit of the variable
 \sigma | standard deviation | \sigma(X) = \sqrt{D(X)} | | unit of the variable
 \mu | expected value, short notation | \mu = E(X) | 
 K | covariance | K(X,Y) = E(XY) - E(X)E(Y) | | product of the units of the two variables
-S | cost | S = 200X + 50 | € | in Exercise 1, $S = 30X + 10$
+S | cost | S = 200X + 50 | € | in Task 1, $S = 30X + 10$
 I_i | indicator of success in the $i$th trial | E(I_i) = p | – | 1 for success, otherwise 0
 p | probability of success in one trial | | –
 M_1, M_2 | independent measurements of the same mass | | mg

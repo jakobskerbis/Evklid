@@ -89,7 +89,7 @@ $$A \cap B = (3, 5], \qquad A \cup B = [1, 8), \qquad A \setminus B = [1, 3].$$
 
 If the intervals do not touch, the union stays in two parts, e.g. $(-\infty, -2) \cup (3, \infty)$. Always draw both intervals on the same line and check the endpoints.
 
-In the simulation “Intervals, union and intersection” below, set $A$ from $1$ to $5$ and $B$ from $3$ to $8$ ($B$ is always closed there) and choose $\cap$. Then switch off “A contains the right endpoint”. Watch the intersection change from $[3, 5]$ to $[3, 5)$: an endpoint stays in the intersection only if it is in both intervals.
+In the simulation “Intervals, union and intersection” below, set $A$ from $1$ to $5$ and $B$ from $3$ to $8$ ($B$ is always closed there) and choose $\cap$. Then switch off “A includes the right endpoint”. Watch the intersection change from $[3, 5]$ to $[3, 5)$: an endpoint stays in the intersection only if it is in both intervals.
 
 **5. Absolute value and intervals (Higher Level).** Anyone who solves $|x| > 3$ as $x > 3$ loses half of the solutions: $-4$ is also more than $3$ away from $0$. The condition $|x - c| < r$ means “$x$ is less than $r$ away from $c$”. So $x$ lies on the interval with centre $c$ and radius $r$:
 

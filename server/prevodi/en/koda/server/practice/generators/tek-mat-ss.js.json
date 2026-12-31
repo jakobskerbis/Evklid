@@ -1,5 +1,5 @@
 {
-"Z Evklidovim algoritmom izračunaj največji skupni delitelj $D(⟨1⟩, ⟨2⟩)$.":"Use the Euclidean algorithm to calculate the greatest common divisor $D(⟨1⟩, ⟨2⟩)$.",
+"Z Evklidovim algoritmom izračunaj največji skupni delitelj $D(⟨1⟩, ⟨2⟩)$.":"Use the Euclidean algorithm to calculate the highest common factor $D(⟨1⟩, ⟨2⟩)$.",
 "Večje število deli z manjšim in zapiši ostanek. Nato deli prejšnji delitelj z ostankom. Zadnji neničelni ostanek je $D$.":"Divide the larger number by the smaller one and write down the remainder. Then divide the previous divisor by the remainder. The last non-zero remainder is $D$.",
 "⟨1⟩\nZadnji neničelni ostanek je $⟨2⟩$, torej $D(⟨3⟩, ⟨4⟩) = ⟨5⟩$.":"⟨1⟩\nThe last non-zero remainder is $⟨2⟩$, so $D(⟨3⟩, ⟨4⟩) = ⟨5⟩$.",
 "Poišči najmanjše naravno število $x$, za katero je število $⟨1⟩x - 1$ deljivo s ⟨2⟩.":"Find the smallest natural number $x$ for which the number $⟨1⟩x - 1$ is divisible by ⟨2⟩.",

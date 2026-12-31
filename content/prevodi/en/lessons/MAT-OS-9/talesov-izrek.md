@@ -69,7 +69,7 @@ This is the calculation from the experiment with the Moon. The vertex $S$ is the
 
 *Preizkus:* $5\,\text{mm} : 550\,\text{mm} = CD : 384\,000\,\text{km}$. What is $CD$? *($CD = 384\,000 \cdot 5 : 550 \approx 3\,491\,\text{km}$, so approximately $3\,500\,\text{km}$. The true value is $3\,474\,\text{km}$.)*
 
-In the simulation below (“Thales' intercept theorem”) move the slider “slope of the parallel lines”. Notice that the lengths change but the three ratios stay equal.
+In the simulation below (“Thales' intercept theorem”) move the slider “tilt of the parallel lines”. Notice that the lengths change but the three ratios stay equal.
 
 **5. The converse of the theorem.** The converse is also true: if $SA : SC = SB : SD$, then $AB$ and $CD$ are parallel. This lets us check by calculation whether lines are parallel.
 

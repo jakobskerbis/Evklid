@@ -124,7 +124,7 @@ $$T_{k+1} = \binom{n}{k}a^{n-k}b^k$$
 
 In symbols the neighbour rule is $\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$, and the symmetry is $\binom{n}{k} = \binom{n}{n-k}$.
 
-In the simulation below (“Combinations and the binomial coefficient”) set n = 5 and k = 2 and switch off “order matters”: the simulation lists all $\binom{5}{2} = 10$ selections. Then set k = 3 and notice that there are $10$ again. This is the symmetry $\binom{5}{2} = \binom{5}{3}$ in Pascal's triangle: every selection of two letters also determines the three that are not selected.
+In the simulation below (“Combinations and the binomial coefficient”) set n = 5 and k = 2 and switch off “the order matters”: the simulation lists all $\binom{5}{2} = 10$ selections. Then set k = 3 and notice that there are $10$ again. This is the symmetry $\binom{5}{2} = \binom{5}{3}$ in Pascal's triangle: every selection of two letters also determines the three that are not selected.
 
 **6. A binomial with a minus.** We write $(a-b)^n$ as $(a+(-b))^n$. With an odd power the minus stays, $(-b)^3 = -b^3$, with an even power it disappears, $(-b)^2 = b^2$, so the signs alternate:
 

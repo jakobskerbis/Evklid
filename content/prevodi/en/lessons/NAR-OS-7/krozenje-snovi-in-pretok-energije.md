@@ -68,7 +68,7 @@ Water also cycles. Its path is shown in the table:
 
 **Transpiration** is the evaporation of water through the tiny stomata on leaves. In this way a large tree gives off several hundred litres of water on a hot day. So the water cycle and the carbon cycle meet in every leaf: the leaf takes in $\mathrm{CO_2}$ and gives off water vapour.
 
-In the simulation below, “The water and carbon cycles”, sort the processes into two groups. Look carefully at “evaporation through the stomata” and “photosynthesis”. Notice that both processes happen in the same leaf, and yet they belong to different cycles.
+In the simulation below, “The water and carbon cycles”, sort the processes into two groups. Look carefully at “the evaporation of water through stomata” and “photosynthesis”. Notice that both processes happen in the same leaf, and yet they belong to different cycles.
 
 So matter keeps coming back. A carbon atom in your body may have been in an oak a hundred years ago, and before that in a dinosaur.
 

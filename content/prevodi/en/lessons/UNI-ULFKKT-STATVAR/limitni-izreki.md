@@ -252,7 +252,7 @@ You must be able to state:
 - the difference: the law tells us **where** the mean is heading, the CLT **how** it fluctuates around that value;
 - when and why you use the continuity correction.
 
-### Exercise 1
+### Task 1
 
 A safety engineer is setting up a radiation detector at the entrance to a scrap metal collection centre. Because of the natural background, the detector counts a Poisson number of pulses, 4 per second on average. A hidden weak source adds 0.5 pulses per second on average.
 
@@ -279,7 +279,7 @@ Values: $\Phi(2.326) = 0.99$; $\Phi(1.645) = 0.95$; $\Phi(0.12) = 0.5478$.
 7. We obtain $\sqrt{t} \approx 16.28$ and $t \approx 265$ s.
 8. Answer: an alarm at 448 pulses detects the source in only about 55% of cases; for reliable detection we measure for about 265 s.
 
-### Exercise 2
+### Task 2
 
 State the weak law of large numbers precisely and prove it from Chebyshev's inequality. Show where in the proof you use independence, and say whether it can be weakened. Then apply it: the nitrate concentration in river water has a standard deviation of 3 mg/L in a single sample. According to Chebyshev, how many independent samples are enough for the probability that the mean deviates by at least 1 mg/L to be at most 0.05?
 
@@ -293,7 +293,7 @@ State the weak law of large numbers precisely and prove it from Chebyshev's ineq
 6. For the river we need $\frac{3^2}{n \cdot 1^2} \le 0.05$, so $n \ge \frac{9}{0.05} = 180$ samples.
 7. Samples taken within the same hour have positive covariances. The variance of the mean is then greater than $\frac{\sigma^2}{n}$, and 180 samples may not be enough.
 
-### Exercise 3
+### Task 3
 
 A random bit generator for encryption keys independently returns 0 and 1, each with probability $\frac{1}{2}$. Let $S_n$ be the number of ones among $n$ bits. Decide, with reasons, whether this statement is correct: “As $n$ grows, the probability that $S_n$ differs from $\frac{n}{2}$ by at most 5 tends to 1.”
 
@@ -410,9 +410,9 @@ N | normal distribution | | | in brackets the expected value and the standard de
 p | probability of success in one trial | | –
 k | integer limit for the number of successes | | –
 a, b | endpoints of the interval of the uniform distribution | | 
-\delta | arbitrarily small positive number (Exercise 3) | | –
+\delta | arbitrarily small positive number (Task 3) | | –
 M | moment generating function | M(t) = E(e^{tY}) | –
-t | variable of the moment generating function | | – | in Exercise 1, $t$ is time
+t | variable of the moment generating function | | – | in Task 1, $t$ is time
 o | term negligible compared with the expression in brackets | | 
 e | base of natural logarithms | | –
 :::

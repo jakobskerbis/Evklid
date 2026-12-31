@@ -343,7 +343,7 @@ d_0 | initial diameter of the test piece | | mm
 F_m | maximum force in the tensile test | | N
 R_m | tensile strength | R_m = \frac{F_m}{S_0} | MPa
 R_e | yield strength | | MPa
-R_{p0,2} | proof strength | | MPa | stress at a permanent strain of $0.2\,\%$
+R_{p0.2} | proof strength | | MPa | stress at a permanent strain of $0.2\,\%$
 \varepsilon | strain | \varepsilon = \frac{\Delta L}{L_0} | –
 \Delta L | extension | \Delta L = \varepsilon \cdot L_0 | mm
 L_0 | initial gauge length | | mm

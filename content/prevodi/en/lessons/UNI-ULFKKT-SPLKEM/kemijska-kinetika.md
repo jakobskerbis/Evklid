@@ -226,7 +226,7 @@ You must be able to state:
 - the Arrhenius equation, the meaning of $E_a$ and $A$, and the two-point form;
 - what a catalyst changes and what it does not, with reasons, and the difference between homogeneous and heterogeneous catalysis.
 
-### Exercise 1
+### Task 1
 
 In the decomposition $2\,\mathrm{NO_2} \to 2\,\mathrm{NO} + \mathrm{O_2}$ at $600\,\mathrm{K}$, the following $[\mathrm{NO_2}]$ were measured: $t = 0$: $0.0100\,\mathrm{mol/L}$; $50\,\mathrm{s}$: $0.00787$; $100\,\mathrm{s}$: $0.00649$; $200\,\mathrm{s}$: $0.00481\,\mathrm{mol/L}$. (a) Find out whether the reaction is first or second order, and determine the consumption constant of $\mathrm{NO_2}$ ($-\mathrm{d}[\mathrm{NO_2}]/\mathrm{d}t = k[\mathrm{NO_2}]^m$) with its unit. (b) Calculate the half-life at this initial concentration. (c) A catalyst lowers the activation energy by $20\,\mathrm{kJ/mol}$ (the pre-exponential factor stays the same). By what factor does the rate increase at $600\,\mathrm{K}$, and how long does it take with the catalyst for the concentration to fall from $0.0100$ to $0.00481\,\mathrm{mol/L}$?
 
@@ -240,7 +240,7 @@ In the decomposition $2\,\mathrm{NO_2} \to 2\,\mathrm{NO} + \mathrm{O_2}$ at $60
 6. For second order, the same fall in concentration requires $\Delta(1/[\mathrm{NO_2}]) = 108\,\mathrm{L/mol}$; the time is inversely proportional to $k$: $200\,\mathrm{s}/55 \approx 3.6\,\mathrm{s}$.
 7. Answer: the reaction is second order, $k = 0.54\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $t_{1/2} \approx 185\,\mathrm{s}$; the catalyst speeds it up about $55$ times, and the fall to $0.00481\,\mathrm{mol/L}$ takes only about $3.6\,\mathrm{s}$.
 
-### Exercise 2
+### Task 2
 
 Derive the integrated rate law for a second-order reaction $\mathrm{A} \to$ products, and from it the half-life. Explain why the half-life is independent of the initial concentration for first order but not for second. Then explain precisely why a catalyst does not change the equilibrium constant.
 
@@ -252,7 +252,7 @@ Derive the integrated rate law for a second-order reaction $\mathrm{A} \to$ prod
 4. For first order, the relative rate $-\frac{1}{[\mathrm{A}]}\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t} = k$ is constant: the same fraction disappears in every equal interval. For second order, the relative rate is $k[\mathrm{A}]$ and falls as the concentration decreases, so halving takes longer and longer.
 5. Catalyst: the equilibrium constant is determined by $\Delta G^\circ = -RT\ln K$, which is the difference between the Gibbs energies of the products and the reactants; a catalyst changes neither of these states. Kinetically: at equilibrium $k_{\to}[\ldots] = k_{\leftarrow}[\ldots]$, $K = k_{\to}/k_{\leftarrow}$; the new path has the same transition state for both directions, so $E_a$ is lowered by the same $\Delta E_a$ in both directions and (with unchanged pre-exponential factors) both constants increase by the same factor $e^{\Delta E_a/(RT)}$, so the ratio stays the same.
 
-### Exercise 3
+### Task 3
 
 The proposed mechanism for the decomposition of $\mathrm{H_2O_2}$ with iodide is: (1) $\mathrm{H_2O_2} + \mathrm{I^-} \to \mathrm{H_2O} + \mathrm{IO^-}$ (slow); (2) $\mathrm{H_2O_2} + \mathrm{IO^-} \to \mathrm{H_2O} + \mathrm{O_2} + \mathrm{I^-}$ (fast). (a) Write the overall reaction and identify the catalyst, the intermediate and the molecularity of the steps. (b) Write the rate law predicted by the mechanism. (c) In an experiment, $k_1 = 0.0115\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $[\mathrm{I^-}] = 0.10\,\mathrm{mol/L}$ and it does not change during the reaction. Show that the reaction is then pseudo-first-order, and calculate the half-life of $\mathrm{H_2O_2}$.
 
@@ -371,7 +371,7 @@ a, b, c, d | stoichiometric coefficients | | –
 \mathrm{C} | product C | | | $[\mathrm{C}]$ concentration in mol/L
 e | base of natural logarithms | | | $e \approx 2.718$
 k | rate constant | k = A\,e^{-E_a/(RT)} | | unit depends on the order
-k_1, k_2 | rate constants at $T_1$ and $T_2$ | | h^{-1} | in Exercise 3: $k_1$ of the slow step
+k_1, k_2 | rate constants at $T_1$ and $T_2$ | | h^{-1} | in Task 3: $k_1$ of the slow step
 k_0 | rate constant at $25\,^\circ\mathrm{C}$ | | h^{-1}
 m, n | orders with respect to A and B | | –
 t | time | | s

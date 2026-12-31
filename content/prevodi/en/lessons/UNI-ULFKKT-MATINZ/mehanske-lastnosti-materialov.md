@@ -262,7 +262,7 @@ F | force | | N | at the yield strength F = Rₑ · S
 d | mean diagonal of the indentation | d = \dfrac{d_1 + d_2}{2} | mm | in S = πd²/4 the diameter of the bar
 d_1, d_2 | measured diagonals of the indentation | | mm
 R_e | yield strength | | MPa |
-R_{p0,2} | proof strength | | MPa | 0.2% permanent strain
+R_{p0.2} | proof strength | | MPa | 0.2% permanent strain
 R_m | tensile strength | R_m = \dfrac{F_{\max}}{S_0} | MPa |
 \sigma | engineering stress | \sigma = \dfrac{F}{S_0} | MPa |
 \sigma_\mathrm{p} | true stress | \sigma_\mathrm{p} = \dfrac{F}{S} | MPa | uniform deformation: σ(1 + ε)

@@ -49,7 +49,7 @@ Such steps are called **equivalent transformations**: the equation changes, the 
 
 **6. The check.** Substitute the solution into the **original** equation. Calculate the left-hand side and the right-hand side separately. If they are equal, the solution is right. If they are not, there is a mistake somewhere in the method, even if every step looks correct.
 
-In the simulation below (“Solving equations with scales”) solve the equation with the buttons. Then use the “try x =” slider to set the number you got. The scales balance only for the right solution; for any other $x$ they tip. This is a check on the scales.
+In the simulation below (“Solving equations with scales”) solve the equation with the buttons. Then use the “test x =” slider to set the number you got. The scales balance only for the right solution; for any other $x$ they tip. This is a check on the scales.
 
 :::premisli
 Neža solved an equation and got $x = 3$. She did the check in the intermediate equation from the second step, and it works. Does this make it certain that $x = 3$ is the solution of the original equation? Why?

@@ -227,7 +227,7 @@ You must be able to state:
 - the law of total probability and Bayes' formula with their conditions and proofs;
 - the definition of independence of two or more events, and the difference between independent and mutually exclusive events.
 
-### Exercise 1
+### Task 1
 
 A laboratory receives a batch of $20$ test tubes. From experience it knows that $90\,\%$ of batches are “good” (they contain exactly $1$ contaminated test tube) and $10\,\%$ are “bad” (exactly $5$ contaminated). From the batch, $4$ test tubes are chosen at random without replacement, and exactly one of them is found to be contaminated. (a) What is the probability of this outcome for a good batch and for a bad batch? (b) After the inspection, what is the probability that the batch is bad? (c) One more is taken from the remaining $16$ test tubes. What is the probability that it is contaminated?
 
@@ -243,7 +243,7 @@ A laboratory receives a batch of $20$ test tubes. From experience it knows that 
 8. $P(\text{next one contaminated} \mid E) \approx 0.793 \cdot 0 + 0.207 \cdot 0.25 \approx 0.052$.
 9. Answer: (a) $0.20$ and $0.47$; (b) about $21\,\%$; (c) about $5.2\,\%$. The key is step 6: after the observation we have to calculate with the updated probabilities of the hypotheses, not with the prior ones.
 
-### Exercise 2
+### Task 2
 
 Define conditional probability precisely, and prove the law of total probability and Bayes' formula; state all the conditions. Then prove: (a) if $A$ and $B$ are independent, then so are $A$ and $B^c$; (b) mutually exclusive events with positive probabilities are not independent.
 
@@ -255,7 +255,7 @@ Define conditional probability precisely, and prove the law of total probability
 4. (a) $A = (A \cap B) \cup (A \cap B^c)$ is a disjoint union, so $P(A \cap B^c) = P(A) - P(A \cap B) = P(A) - P(A)P(B) = P(A)(1 - P(B)) = P(A)P(B^c)$.
 5. (b) If $A \cap B = \emptyset$, then $P(A \cap B) = 0$, but $P(A)P(B) > 0$; the product rule does not hold.
 
-### Exercise 3
+### Task 3
 
 We toss a fair coin twice. Let $A$ be “the first toss is tails”, $B$ “the second toss is tails” and $E$ “both tosses are the same”. Show that the events are pairwise independent, but that all three together are not independent. What does this mean for reliability models that check only pairs of components?
 

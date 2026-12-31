@@ -58,7 +58,7 @@ We can “turn” the perpendicular around one line like a door around its hinge
 
 **Distance of a point from a plane.** From the point $T$ we drop a perpendicular to the plane. The piercing point of the perpendicular is the **orthogonal projection** $T'$ of the point $T$ (we also call it the foot of the perpendicular). The distance of the point $T$ from the plane is the length of the line segment $TT'$. Every other line segment from $T$ to the plane is slanted and longer, because it is the hypotenuse of a right-angled triangle with a shorter side $TT'$.
 
-In the simulation below, “Points, lines and planes in a cube”, choose the mode “Distance to a plane” and the plane $ABCD$. Where will the foot of the perpendicular from the point $G$ be and what will the distance be? Answer before you choose $G$. The simulation shows the foot $C$ and the distance, equal to the edge of the cube.
+In the simulation below, “Points, lines and planes in a cube”, choose the mode “Distance from a plane” and the plane $ABCD$. Where will the foot of the perpendicular from the point $G$ be and what will the distance be? Answer before you choose $G$. The simulation shows the foot $C$ and the distance, equal to the edge of the cube.
 
 ## Rešeni primeri
 

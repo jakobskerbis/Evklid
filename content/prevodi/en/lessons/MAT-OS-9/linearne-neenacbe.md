@@ -69,7 +69,7 @@ A closed circle, because the sign is non-strict: at $12\,\text{km}$ you pay exac
 
 In secondary school you will also write the solution as an interval, for example $x>-3$ as $(-3, \infty)$.
 
-In the simulation below (Linear inequalities) set $a=-2$ (the number in front of $x$ in the expression $ax+b$). With the “try x” slider test numbers to the left and right of the boundary and see on which side the solutions are.
+In the simulation below (Linear inequalities) set $a=-2$ (the number in front of $x$ in the expression $ax+b$). With the “test x” slider test numbers to the left and right of the boundary and see on which side the solutions are.
 
 ## Rešeni primeri
 
