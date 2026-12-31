@@ -37,7 +37,7 @@ The specimen is a thin layer of a substance on a **microscope slide**, covered w
 
 **3. Wrong idea: “The magnifications add up.”** A $10\times$ eyepiece and a $40\times$ objective do not give a magnification of $50$ times. The objective first magnifies the object $40$ times. The eyepiece magnifies this already enlarged image another $10$ times. We therefore **multiply** the magnifications:
 
-$$P = P_\mathrm{ok} \cdot P_\mathrm{ob}$$
+$$P = P_\mathrm{eye} \cdot P_\mathrm{obj}$$
 
 $$P = 10 \cdot 40 = 400$$
 
@@ -112,11 +112,11 @@ The fleshy leaves of an onion are hidden under dry skins and in the soil, so the
 
 Neža looks at a slice of a cane reed with a $10\times$ eyepiece and a $10\times$ objective. What is the magnification of the microscope?
 
-**Podatki:** $P_\mathrm{ok} = 10$, $P_\mathrm{ob} = 10$
+**Podatki:** $P_\mathrm{eye} = 10$, $P_\mathrm{obj} = 10$
 **Iščemo:** the magnification of the microscope $P$
 
 :::formula
-$P = P_\mathrm{ok} \cdot P_\mathrm{ob}$
+$P = P_\mathrm{eye} \cdot P_\mathrm{obj}$
 :::
 
 **Rešitev:**
@@ -145,29 +145,29 @@ $d = \dfrac{d_\mathrm{s}}{P}$
 
 For her talk Neža wants a photograph of a cork cell from the lining on a joint of the clarinet. The cork cell is $0.04\,\mathrm{mm}$ long, and in the photograph it should be $1.6\,\mathrm{cm}$ long. The eyepiece magnifies $10$ times, and on the nosepiece there are $4\times$, $10\times$ and $40\times$ objectives. Which one must she choose?
 
-**Podatki:** $d = 0.04\,\mathrm{mm}$, $d_\mathrm{s} = 1.6\,\mathrm{cm}$, $P_\mathrm{ok} = 10$, objectives $4\times$, $10\times$, $40\times$
-**Iščemo:** the magnification needed $P$ and the objective $P_\mathrm{ob}$
+**Podatki:** $d = 0.04\,\mathrm{mm}$, $d_\mathrm{s} = 1.6\,\mathrm{cm}$, $P_\mathrm{eye} = 10$, objectives $4\times$, $10\times$, $40\times$
+**Iščemo:** the magnification needed $P$ and the objective $P_\mathrm{obj}$
 
 :::formula
-$P = \dfrac{d_\mathrm{s}}{d}$, then $P_\mathrm{ob} = \dfrac{P}{P_\mathrm{ok}}$
+$P = \dfrac{d_\mathrm{s}}{d}$, then $P_\mathrm{obj} = \dfrac{P}{P_\mathrm{eye}}$
 :::
 
 **Rešitev:**
 
 1. Both lengths must be in the same unit: $1.6\,\mathrm{cm} = 16\,\mathrm{mm}$ (from a larger unit to a smaller one we multiply, by $10$).
 2. The magnification needed tells you how many times longer the picture is than the cell: $P = \dfrac{16\,\mathrm{mm}}{0.04\,\mathrm{mm}} = 400$
-3. The eyepiece contributes a magnification of $10$ times, and the objective must give the rest: $P_\mathrm{ob} = \dfrac{400}{10} = 40$
+3. The eyepiece contributes a magnification of $10$ times, and the objective must give the rest: $P_\mathrm{obj} = \dfrac{400}{10} = 40$
 4. Answer: she must choose the $40\times$ objective. But she must first find the cell with the $4\times$ objective, and only then switch.
 
 ### Example 4: your turn
 
 The top of a violin is made of spruce wood. In a photograph of the wood, taken with a $10\times$ eyepiece and a $10\times$ objective, one wood cell is $3\,\mathrm{mm}$ wide. How wide is this cell in reality?
 
-**Podatki:** $P_\mathrm{ok} = 10$, $P_\mathrm{ob} = 10$, $d_\mathrm{s} = 3\,\mathrm{mm}$
+**Podatki:** $P_\mathrm{eye} = 10$, $P_\mathrm{obj} = 10$, $d_\mathrm{s} = 3\,\mathrm{mm}$
 **Iščemo:** the actual width of the cell $d$
 
 :::formula
-$P = P_\mathrm{ok} \cdot P_\mathrm{ob}$, then $d = \dfrac{d_\mathrm{s}}{P}$
+$P = P_\mathrm{eye} \cdot P_\mathrm{obj}$, then $d = \dfrac{d_\mathrm{s}}{P}$
 :::
 
 **Rešitev:**
@@ -193,7 +193,7 @@ $P = 10 \cdot 10 = 100$, then $d = \dfrac{3\,\mathrm{mm}}{100} = 0.03\,\mathrm{m
 
 - All living things are made of one or more cells; the cell is the basic unit of life. Wood, cork and horsehair are made of cells too.
 - Parts of a microscope: eyepiece, objectives on the nosepiece, stage with clips, coarse focus knob, fine focus knob, lamp.
-- The magnification of a microscope is the product of the magnifications: $P = P_\mathrm{ok} \cdot P_\mathrm{ob}$. The actual size is the size in the picture divided by the magnification.
+- The magnification of a microscope is the product of the magnifications: $P = P_\mathrm{eye} \cdot P_\mathrm{obj}$. The actual size is the size in the picture divided by the magnification.
 - How to work: start with the smallest objective and the coarse focus knob, with a larger one focus only with the fine focus knob. The image is inverted.
 - A plant cell has a cell wall, a cell membrane, cytoplasm, a nucleus, a large vacuole and chloroplasts. An animal cell has no wall, chloroplasts or large vacuole.
 
@@ -315,9 +315,9 @@ vrednost: 0.1*100 | 10
 >>
 
 :::simboli
-P | magnification of the microscope | P = P_\mathrm{ok} \cdot P_\mathrm{ob} | – | how many times larger the image is than the object
-P_\mathrm{ok} | magnification of the eyepiece | | – | written on the eyepiece, e.g. $10\times$
-P_\mathrm{ob} | magnification of the objective | | – | written on the objective, e.g. $40\times$
+P | magnification of the microscope | P = P_\mathrm{eye} \cdot P_\mathrm{obj} | – | how many times larger the image is than the object
+P_\mathrm{eye} | magnification of the eyepiece | | – | written on the eyepiece, e.g. $10\times$
+P_\mathrm{obj} | magnification of the objective | | – | written on the objective, e.g. $40\times$
 d | actual size (length, width) | d = \dfrac{d_\mathrm{s}}{P} | mm
 d_\mathrm{s} | size in the picture | d_\mathrm{s} = d \cdot P | mm
 :::

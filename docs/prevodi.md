@@ -24,6 +24,7 @@ Angleščina je britanska, decimalno ločilo je pika.
 | javne strani | `server/prevodi/en/strani.json` | `server/jedro/strani-en.js` | `scripts/prevodi/strani.mjs` |
 
 Kratke slovenske besede v formulah (indeksi `\text{tr}`, `\text{izk}`) prevede `server/vsebina/besede-formul.js`.
+Imena spojin in izotopov, ki jih generator sestavi iz kosov (`heks` + `an`, `cezija-137`), prevede `server/prevodi/imena-spojin.js`.
 
 ## Pravilnost
 
@@ -31,8 +32,10 @@ Kratke slovenske besede v formulah (indeksi `\text{tr}`, `\text{izk}`) prevede `
   število ali vrstica. Skladnja lekcije (`**Podatki:**`, naslovi razdelkov) ostane v datoteki slovenska in se prevede ob prikazu.
 - Naloga: o pravilnosti vedno odloči slovenska naloga istega semena. Če se angleška razlikuje v številih ali odgovoru, učenec
   dobi slovensko, strežnik pa to zapiše v dnevnik. `node scripts/prevodi/koda.mjs preveri 20` primerja vse generatorje.
-- Naloga ni nikoli mešana: če je ena sama vrstica (namig, rešitev, razlaga napake) še slovenska, je slovenska cela naloga.
-  `node scripts/prevodi/mesane-naloge.mjs` pove, kateri generatorji so še taki.
+- Naloga ni nikoli mešana: če v angleškem besedilu ostane slovenska beseda, učenec dobi celo nalogo v slovenščini.
+  `node scripts/prevodi/mesane-naloge.mjs` izpiše take naloge z razlogom in sumljive besede; cilj je nič.
+- Beseda z dvema pomenoma v istem modulu: ključ s sosedo iz seznama ali druge veje pogoja (`"pet|sob": "Fri"`, `"Ne|Da": "No"`).
+  Beseda, ki pomeni drugo v drugem modulu, sodi v slovar svojega modula; skupne kratke besede so v `server/prevodi/en/besede.json`.
 - Angleški odgovor ima decimalno piko (`32.480`), vejice tisočic (`1,234.5`) veljajo; decimalna vejica velja tudi. Zapis uredi
   `preveriOdgovor` (`public/enote-izbira.js`), preden odgovor dobi `check.js`.
 - Prevod odgovora JSON gre samo v polja s seznama `server/prevodi/polja.js`. Besedilo uporabnika (ime profila, naslov

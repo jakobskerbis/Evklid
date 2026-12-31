@@ -314,5 +314,6 @@
 "Koliko miligramov ⟨1⟩ ($⟨2⟩$) moramo raztopiti v vodi, da dobimo $⟨3⟩$ raztopine s pH $⟨4⟩$ pri $25\\ {}^\\circ\\mathrm{C}$? ⟨5⟩. ⟨6⟩":"How many milligrams of ⟨1⟩ ($⟨2⟩$) do we have to dissolve in water to obtain $⟨3⟩$ of a solution with a pH of $⟨4⟩$ at $25\\ {}^\\circ\\mathrm{C}$? ⟨5⟩. ⟨6⟩",
 "Iz pH dobiš $[\\mathrm{H_3O^+}]$; za bazo potrebuješ $[\\mathrm{OH^-}]$ iz pOH.":"From the pH you get $[\\mathrm{H_3O^+}]$; for the base you need $[\\mathrm{OH^-}]$ from the pOH.",
 "Rezultat pretvori iz g v mg.":"Convert the result from g to mg.",
-"Iz pH izračunaj pOH in koncentracijo hidroksidnih ionov.":"Calculate the pOH and the concentration of hydroxide ions from the pH."
+"Iz pH izračunaj pOH in koncentracijo hidroksidnih ionov.":"Calculate the pOH and the concentration of hydroxide ions from the pH.",
+"$n = \\dfrac{m}{M} ⟨1⟩$ v $1\\ \\mathrm{L}$":"$n = \\dfrac{m}{M} ⟨1⟩$ in $1\\ \\mathrm{L}$"
 }

@@ -11,7 +11,7 @@ stanje: osnutek
   - eyepiece, objectives on the revolving nosepiece
   - stage, coarse focus, fine focus, lamp
 - Magnification
-  - $P = P_\mathrm{ok} \cdot P_\mathrm{ob}$
+  - $P = P_\mathrm{eye} \cdot P_\mathrm{obj}$
   - $10 \cdot 40 = 400$, not $50$
 - Actual size
   - $d = \dfrac{d_\mathrm{s}}{P}$

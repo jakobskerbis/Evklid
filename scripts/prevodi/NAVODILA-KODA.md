@@ -13,6 +13,7 @@ Input: `number|text`. Output: the **same numbers**, one line each, no blank line
 - `⏎` is a new line: keep them. HTML tags and `&nbsp;` stay; translate text and `aria-label`, `title`, `alt` values between them.
 - Spaces at the ends are kept by the tool. A piece can be part of a sentence (`, ki ima maso`): translate it so that it still joins.
 - `12?|word` may be an internal name instead of a text. Is it a word a pupil could read? Translate it. An id, file, CSS class, key (`telo/zenski.glb`, `lab-voda`)? Answer `12|=`. A trailing `⟦tip⟧` only names the place in the code; leave it out.
+- Very short texts count too: `⟨1⟩ je ⟨2⟩.` → `⟨1⟩ is ⟨2⟩.`, ` v $n$` → ` in $n$`. One missing »je« keeps the whole exercise Slovenian. Before a noun that the program puts in, write `a(n) ⟨1⟩`; it becomes "a" or "an".
 - `=` also means "same in English" (`Mol`, `Kripton (Kr)` when nothing changes).
 - `12!|text`: only when the numbers must differ (»3 krat« → "three times").
 

@@ -70,8 +70,25 @@ function neznana(k, besede, mera) {
   const nove = besede.filter((b) => /^[A-Z]?[a-z]{3,}$/.test(b) && !en.has(b.toLowerCase()) && !sl.has(b.toLowerCase()));
   return nove.length && nove.every((b) => /[aeiou]/i.test(b)) && !nove.some((b) => GOLE.has(b.toLowerCase())) ? "?" : null;
 }
+// Kratke slovenske besede (»⟨1⟩ je ⟨2⟩.«, » v $n$«, »\\text{za } x > 0«), ki jih slovar besed preskoči, ker so videti kot enota ali simbol.
+// Štejejo samo zunaj formule ali v \\text{…}; »s« in »h« za številom sta enoti.
+const KRATKE = /(?<![\p{L}\d_^\\{'.])(?:je|in|iz|za|od|do|na|po|ob|da|ne|ni|to|ta|en|ena|eno|se|so|si|ko|pa|ali|ima|kot|let|leti|leta|dni|dan|ur|ura|ure|uri|dva|dve|tri|jug|fen|jih|mu|ji|ga|jo|oz|npr|krat|os|lih|sod|le|manj|telo|rob|oba|obe|vsi|vse|pol)(?![\p{L}\d_^'(=])|(?<![\p{L}\d_^\\{'.$⟩)] ?)(?:[vkz]|s(?= [$⟨\p{Ll}]))(?= [$⟨\p{L}])/iu;
+const zunajFormul = (k) => {
+  const tex = !k.includes("$") && /\\[a-zA-Z]|[_^]\{/.test(k); // cel niz je formula: beseda je lahko samo v \text{…}
+  const b = tex ? "" : k.replace(MAT, " ");
+  return `${b} ${[...k.matchAll(/\\text\s*\{([^{}]*)\}/g)].map((m) => ` ${m[1]} `).join(" ")}`;
+};
+const imaKratko = (k) => {
+  if (/(?:^|[$⟩] )v (?=[$⟨\d])/.test(k.replace(/\$[^$]*\$/g, "$$")) || /^\$ (?:in|ali) \$/.test(k)) return true; // »$n$ v $1\ \mathrm{L}$«, ločilo "$ in $x = "
+  const b = zunajFormul(k).replace(/<[^>]*>/g, " ");
+  return KRATKE.test(b) && !/^[A-Z][a-z]?$/.test(b.trim()) && !/\b(?:the|of|and|is)\b/.test(b);
+};
 /** "da": besedilo; "?": morda oznaka; null: ni slovensko besedilo. */
-function vrstaNiza(k, { oznaka = false, predloga = false, mera = 0 } = {}) {
+function vrstaNiza(k, moznosti = {}) {
+  const v = vrstaBesed(k, moznosti);
+  return v || !moznosti.kratke || /^(?:[\w-]|⟨\d+⟩)*-(?:[\w-]|⟨\d+⟩)*$/.test(k.replace(/-(?=krat|kotnik|mest)/g, " ")) || !imaKratko(k) ? v : /\s/.test(k.trim()) || moznosti.predloga ? "da" : "?";
+}
+function vrstaBesed(k, { oznaka = false, predloga = false, mera = 0 } = {}) {
   const c = cisto(k);
   if (/^(?:[./]|https?:|data:|#|--)\S*$/.test(k.trim()) || (/\d/.test(k) && /^[MmLlHhVvCcSsQqTtAaZz\d\s,.⟨⟩-]+$/.test(k))) return null;
   if (/\b(?:uniform|precision|varying|vec[234]|gl_\w+|void main)\b/.test(k)) return null; // senčilnik GLSL
@@ -130,16 +147,22 @@ function dvojezicna(ast) {
   return out;
 }
 
+/** Vsi nizi in predloge datoteke (tudi oznake, ki jih izločanje preskoči). */
+const vsiKljuci = (datoteka) => {
+  const a = analiziraj(fs.readFileSync(datoteka, "utf8"), { streznik: relativna(datoteka).startsWith("server/") });
+  return new Set([...a.predloge, ...a.nizi].flatMap((x) => (x.soseda === undefined ? [x.kljuc] : [x.kljuc, `${x.kljuc}|${x.soseda}`])));
+};
 /** Besedila datoteke: [{ kljuc, mozna, namig, izrazi: [koda] }] v vrstnem redu kode, vsako enkrat. */
 export function besedila(datoteka) {
   const src = fs.readFileSync(datoteka, "utf8");
   const a = analiziraj(src, { streznik: relativna(datoteka).startsWith("server/") });
   const dvo = dvojezicna(a.ast);
+  const kratke = relativna(datoteka).startsWith("server/"); // naloge: cel stavek ostane slovenski, če manjka le »je«
   const mera = relativna(datoteka).startsWith("server/") ? 4 : /^public\/(?:sim|3d|mikroskop|skice|skice-lekcij|ustno)\//.test(relativna(datoteka)) ? 6 : 0;
   const zunaj = (n) => !dvo.some(([s, e]) => n.start >= s && n.end <= e);
   const vsi = [
-    ...a.predloge.map((p) => ({ node: p.node, kljuc: p.kljuc, vrsta: vrstaNiza(p.kljuc, { predloga: true }), izrazi: p.izrazi.map((e) => src.slice(e.node.start, e.node.end).replace(/\s+/g, " ")) })),
-    ...a.nizi.map((x) => ({ node: x.node, kljuc: x.kljuc, vrsta: vrstaNiza(x.kljuc, { mera, oznaka: x.oznaka && !/\S\s+\S/.test(x.kljuc) }), izrazi: [], pod: x.pod })),
+    ...a.predloge.map((p) => ({ node: p.node, kljuc: p.kljuc, vrsta: vrstaNiza(p.kljuc, { predloga: true, kratke }), izrazi: p.izrazi.map((e) => src.slice(e.node.start, e.node.end).replace(/\s+/g, " ")) })),
+    ...a.nizi.map((x) => ({ node: x.node, kljuc: x.kljuc, vrsta: vrstaNiza(x.kljuc, { mera, kratke, oznaka: x.oznaka && !/\S\s+\S/.test(x.kljuc) }), izrazi: [], pod: x.pod })),
   ]
     .filter((x) => x.vrsta && zunaj(x.node))
     .sort((p, q) => p.node.start - q.node.start);
@@ -298,6 +321,9 @@ function dopolni() {
       const v = star[b.kljuc] ?? spomin.get(b.kljuc);
       if (v !== undefined) nov[b.kljuc] = v;
     }
+    // Ročno dodana kratka beseda, ki je izločanje ne ponudi (»SKS« → SAS), ostane, dokler je še v kodi.
+    const ostale = Object.keys(star).filter((k) => nov[k] === undefined);
+    if (ostale.length) for (const k of ((v) => ostale.filter((x) => v.has(x)))(vsiKljuci(abs))) nov[k] = star[k];
     // Skupni gradniki (kit.js …) nimajo svojih besedil, izpisujejo pa tuja: prazen slovar vklopi prevod ob izpisu.
     const src = fs.readFileSync(abs, "utf8");
     const izpisuje = f.startsWith("public/") && /\.(?:textContent|innerText|placeholder|title|ariaLabel)\s*=|setAttribute\(|\.append\(|createTextNode|innerHTML|`[^`]*<[a-z]/.test(src);

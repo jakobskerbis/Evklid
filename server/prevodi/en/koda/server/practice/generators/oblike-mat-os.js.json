@@ -32,6 +32,8 @@
 "Odstotka ne prišteješ kot evre: najprej izračunaj znesek DDV.":"You do not add a percentage as if it were euros: first calculate the amount of VAT.",
 "DDV ceno poviša, zato ga prištej, ne odštej.":"VAT increases the price, so add it, do not subtract it.",
 "Cena z DDV je $122\\ \\%$ cene brez DDV.":"The price with VAT is $122\\ \\%$ of the price without VAT.",
+"c_{\\text{z DDV}}":"c_{\\text{incl. VAT}}",
+"c_{\\text{z DDV}} = c + d":"c_{\\text{incl. VAT}} = c + d",
 "Cena izdelka je $⟨1⟩$ €. Najprej se poviša za $⟨2⟩\\ \\%$, nato se nova cena zniža za $⟨3⟩\\ \\%$. Kolikšna je končna cena?":"The price of a product is €$⟨1⟩$. First it increases by $⟨2⟩\\ \\%$, then the new price is reduced by $⟨3⟩\\ \\%$. What is the final price?",
 "Drugi odstotek se računa od nove (povišane) cene, ne od prvotne: odstotkov ne odštevaš.":"The second percentage is calculated from the new (increased) price, not from the original one: you do not subtract the percentages.",
 "To je cena po povišanju; upoštevati moraš še znižanje.":"This is the price after the increase; you still have to take the reduction into account.",

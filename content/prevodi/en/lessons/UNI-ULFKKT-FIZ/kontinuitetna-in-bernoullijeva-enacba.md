@@ -32,9 +32,9 @@ $$p(h) = p_0 + \rho g h.$$
 
 **4. Upthrust (Archimedes' principle).** Let a body be wholly or partly immersed in a fluid at rest. Then the resultant of the pressure forces of the fluid on the body is vertical, directed upwards and equal to the weight of the displaced fluid:
 
-$$F_{b} = \rho_{\text{liq}}\,g\,V_{\text{pot}}.$$
+$$F_{b} = \rho_{\text{liq}}\,g\,V_{\text{sub}}.$$
 
-*Proof:* in our minds we replace the body by fluid of the same shape. This fluid is at rest, so the pressure forces of the surroundings on it exactly balance its weight $\rho_{\text{liq}} g V_{\text{pot}}$. The pressure forces depend only on the surrounding pressure and the shape of the surface, not on the substance inside, so the body experiences the same resultant. For a vertical cylinder of cross-section $S$ and height $a$: $F_{b} = (p_{\text{bottom}} - p_{\text{top}})S = \rho_{\text{liq}} g a S$. A body floats if its average density is less than the density of the fluid; the immersed fraction of its volume is then $\rho_{\text{body}}/\rho_{\text{liq}}$.
+*Proof:* in our minds we replace the body by fluid of the same shape. This fluid is at rest, so the pressure forces of the surroundings on it exactly balance its weight $\rho_{\text{liq}} g V_{\text{sub}}$. The pressure forces depend only on the surrounding pressure and the shape of the surface, not on the substance inside, so the body experiences the same resultant. For a vertical cylinder of cross-section $S$ and height $a$: $F_{b} = (p_{\text{bottom}} - p_{\text{top}})S = \rho_{\text{liq}} g a S$. A body floats if its average density is less than the density of the fluid; the immersed fraction of its volume is then $\rho_{\text{body}}/\rho_{\text{liq}}$.
 
 :::premisli
 An iron cube and a wooden cube of equal volume are completely immersed in water (you are holding the wooden one below the surface). When you let go of them, the iron one sinks and the wooden one rises. Does this mean that a greater upthrust acts on the wooden one?
@@ -177,7 +177,7 @@ $\Phi_V = 7.85 \cdot 10^{-5}\,\mathrm{m^2} \cdot 3.65\,\mathrm{m/s} \approx 2.87
 
 ## Povzetek
 
-- Hydrostatics: $p = p_0 + \rho g h$; Pascal's law; upthrust $F_{b} = \rho_{\text{liq}} g V_{\text{pot}}$.
+- Hydrostatics: $p = p_0 + \rho g h$; Pascal's law; upthrust $F_{b} = \rho_{\text{liq}} g V_{\text{sub}}$.
 - Flow rate: $\Phi_V = Sv$, $\Phi_m = \rho S v$.
 - Continuity equation (conservation of mass): $S_1v_1 = S_2v_2$ for an incompressible fluid; $v \propto 1/d^2$.
 - Bernoulli's equation (conservation of energy, ideal fluid, steady flow, along a streamline): $p + \tfrac{1}{2}\rho v^2 + \rho g z = \text{const.}$
@@ -296,7 +296,7 @@ In the narrow part the streamlines are closer together (greater velocity), while
 - $100\,\%$
 ~ Only a cube denser than water would be completely immersed; wood is less dense, so it floats and part of it sticks out of the water.
 + $60\,\%$
-> In equilibrium the upthrust equals the weight: $\rho_v g V_{\text{pot}} = \rho_l g V$, so $V_{\text{pot}}/V = 600/1000 = 0.60$.
+> In equilibrium the upthrust equals the weight: $\rho_v g V_{\text{sub}} = \rho_l g V$, so $V_{\text{sub}}/V = 600/1000 = 0.60$.
 
 ? At what speed does water flow out of a small opening $5.0\,\mathrm{m}$ below the surface of a large open tank ($g = 9.81\,\mathrm{m/s^2}$)?
 - $49\,\mathrm{m/s}$
@@ -325,8 +325,8 @@ h | depth below the surface | | m
 \rho_{\text{liq}} | density of the fluid | | kg/m^3
 g | acceleration due to gravity | | m/s^2 | 9{,}81 m/s²
 g_M | acceleration due to gravity on Mars | | m/s^2 | 3{,}71 m/s²
-F_{b} | upthrust | F_{b} = \rho_{\text{liq}}\,g\,V_{\text{pot}} | N
-V_{\text{pot}} | volume of the immersed part of the body | | m^3
+F_{b} | upthrust | F_{b} = \rho_{\text{liq}}\,g\,V_{\text{sub}} | N
+V_{\text{sub}} | volume of the immersed part of the body | | m^3
 S | cross-sectional area of the pipe | | m^2 | circular pipe: S = πd²/4
 S_1, S_2 | areas of cross-sections 1 and 2 | | m^2
 v | velocity of the fluid | | m/s
