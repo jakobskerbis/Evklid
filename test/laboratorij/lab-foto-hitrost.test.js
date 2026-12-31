@@ -136,29 +136,27 @@ test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se ed
   t.after(async () => { await b.close(); srv.close(); });
   for (const paket of ["hitrost", "kovine", "(hitrost|kovine)"]) {
     const ctx = await b.newContext({ locale: "sl-SI", serviceWorkers: "block" });
-    let zahtevkov = 0;
     const izpad = new RegExp(`/foto/${paket}/meta\\.json`);
-    await ctx.route(izpad, (r) => (zahtevkov++, r.fulfill({ status: 503, body: "" })));
+    await ctx.route(izpad, (r) => r.fulfill({ status: 503, body: "" }));
     const { p } = await odpri(ctx, `http://127.0.0.1:${srv.address().port}`, "lab-hitrost");
     const gumb = p.locator(".lab-foto-gumb"), izbira = () => p.evaluate(() => localStorage.getItem("evklid.lab.foto"));
-    const stanje = (gumbKaze, fotografija) => p.waitForFunction(([v, f]) => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === v && !!document.querySelector("svg.lab-foto-on g.lab-foto image") === f, [gumbKaze, fotografija], { timeout: 15000 });
+    const stanje = (gumbKaze, fotografija, timeout = 15000) => p.waitForFunction(([v, f]) => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === v && !!document.querySelector("svg.lab-foto-on g.lab-foto image") === f, [gumbKaze, fotografija], { timeout });
     const nacin = (ime) => p.getByText(ime).first().click();
     if (paket === "hitrost") {
       await stanje("false", false);
       await nacin(/^Mg \+ HCl/);
       await stanje("true", true);
       for (let i = 0; i < 2; i++) {
-        const prej = zahtevkov;
         await gumb.click();
         await stanje("false", false);
         assert.equal(await izbira(), "0", "klik fotografijo izklopi");
+        const odpoved = p.waitForResponse(izpad, { timeout: 15000 }); // klik znova zahteva osnovni paket
         await gumb.click();
         await stanje("true", true);
         assert.equal(await izbira(), "1");
         // osnovni paket medtem spet odpove: gumb še vedno kaže, kar je na sliki
-        for (let k = 0; k < 50 && zahtevkov === prej; k++) await p.waitForTimeout(100);
-        assert.ok(zahtevkov > prej, "klik znova zahteva osnovni paket");
-        await p.waitForTimeout(400);
+        await odpoved;
+        await p.waitForTimeout(200);
         await stanje("true", true);
       }
       await nacin(/^marmor \+ HCl/); // marmor potrebuje osnovni paket: na sliki je risba in gumb to pokaže takoj
@@ -177,10 +175,14 @@ test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se ed
       await stanje("true", true);
       // po ponastavitvi stari poskus klika ne požre
       await p.getByRole("button", { name: "Ponastavi" }).first().click();
-      await p.waitForFunction(() => document.querySelector(".lab-foto-gumb"));
-      const prej = await gumb.getAttribute("aria-pressed");
+      await stanje("false", false); // počaka, da osnovni paket tudi v novem poskusu odpove: med nalaganjem gumb še kaže vklopljeno
+      await ctx.unroute(/\/foto\/hitrost\/meta\.json/);
       await gumb.click();
-      assert.equal(await izbira(), prej === "true" ? "0" : "1");
+      await stanje("true", true, 8000); // prej, kot bi čez 10 s poskusil sam
+      assert.equal(await izbira(), "1");
+      await gumb.click();
+      await stanje("false", false);
+      assert.equal(await izbira(), "0");
     } else {
       await stanje("true", true);
       await nacin(/^Mg \+ HCl/);
