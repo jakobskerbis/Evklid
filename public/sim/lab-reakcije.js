@@ -580,7 +580,7 @@ export function labHitrost(el, opts = {}) {
     const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
     if (brizga && fotoK.pripravljen) fotoKBila = true;
     if (pripravljeno) kaziGumb("true");
-    else if (odpovedK() || (mode !== "mg" && foto.odpovedal)) kaziGumb("false");
+    else if (!fotoVklopljen() || odpovedK() || (mode !== "mg" && foto.odpovedal)) kaziGumb("false");
     if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();

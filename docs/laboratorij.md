@@ -84,7 +84,8 @@ colour, wiring and readings still come from the model and are laid over pre-rend
 picture (as an overlay it covered labels and the first test tube); the choice is `localStorage` `evklid.lab.foto`
 (`"0"` = drawing, `"1"` or no key = photo; `?labfoto=0|1` sets it). The drawn
 version stays as the fallback: while images load, offline (the fetch of `meta.json` fails), with »manj podatkov«
-(`navigator.connection.saveData`, 2g, `.lite`) and whenever the switch is off.
+(`navigator.connection.saveData`, 2g, `.lite`; the button then shows off, and a click loads the photo until the page is
+reopened) and whenever the switch is off.
 
 | File | What |
 |---|---|
