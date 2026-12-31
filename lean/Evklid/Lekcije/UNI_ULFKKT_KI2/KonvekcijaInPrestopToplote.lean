@@ -190,36 +190,35 @@ theorem prestopnosti_reaktorja (α₁ α₂ : ℝ) (h₁ : 18810 = α₁ * 1.2 *
 
 example := prestopnosti_reaktorja (15675 / 26.1) (15675 / 29.0) (by norm_num) (by norm_num)
 
-/-- Izpeljava: Fourierov zakon v tekočini pri y = 0 in enačba prestopa opisujeta isti tok.
+/-- Izpeljava: Fourierov zakon v tekočini pri y = 0 in enačba prestopa opisujeta isti tok. Tekočina je le pri y ≥ 0, zato je (dT/dy) pri y = 0 desni odvod T'.
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#prestopnost-strmina
 besedilo: »$$\alpha = \frac{-\lambda\,(\mathrm{d}T/\mathrm{d}y)_{y=0}}{T_\mathrm{s} - T_\infty}.$$« -/
-theorem prestopnost_strmina (T : ℝ → ℝ) (q α lam Ts Tn : ℝ) (hs : T 0 = Ts) (hne : Ts ≠ Tn) (hF : q = -(lam * deriv T 0))
-    (hP : q = α * (Ts - Tn)) : α = -lam * deriv T 0 / (T 0 - Tn) ∧ α = -lam * deriv T 0 / (Ts - Tn) := by
+theorem prestopnost_strmina (T : ℝ → ℝ) (T' q α lam Ts Tn : ℝ) (hT : HasDerivWithinAt T T' (Set.Ici 0) 0) (hs : T 0 = Ts) (hne : Ts ≠ Tn) (hF : q = -(lam * T'))
+    (hP : q = α * (Ts - Tn)) : α = -lam * derivWithin T (Set.Ici 0) 0 / (T 0 - Tn) ∧ α = -lam * T' / (Ts - Tn) := by
   have : Ts - Tn ≠ 0 := sub_ne_zero.2 hne
-  have e : α = -lam * deriv T 0 / (Ts - Tn) := by rw [eq_div_iff this]; linarith
-  exact ⟨by rw [hs]; exact e, e⟩
+  have e : α = -lam * T' / (Ts - Tn) := by rw [eq_div_iff this]; linarith
+  exact ⟨by rw [hs, hT.derivWithin (uniqueDiffOn_Ici 0 0 Set.self_mem_Ici)]; exact e, e⟩
 
-example := prestopnost_strmina (fun _ => 1) 0 0 1 1 0 rfl one_ne_zero (by simp) (by simp)
+example := prestopnost_strmina (fun y => 1 - y) (-1) 1 1 1 1 0 (((hasDerivAt_id' 0).const_sub 1).hasDerivWithinAt) (by norm_num) one_ne_zero (by norm_num) (by norm_num)
 
-/-- Nadomestni film: strmina ob steni (T_s − T_∞)/δ (padec, torej z minusom) da α = λ/δ; mirujoča plast debeline δ z istima
+/-- Nadomestni film: strmina ob steni (desni odvod T') (T_s − T_∞)/δ (padec, torej z minusom) da α = λ/δ; mirujoča plast debeline δ z istima
 temperaturama prevaja enak tok in ima enak upor 1/α.
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#nadomestni-film
 besedilo: »Če strmino ob steni zapišemo kot $(T_\mathrm{s} - T_\infty)/\delta$, sledi $\alpha = \lambda/\delta$. Dolžina $\delta$ je debelina **nadomestnega filma**: mirujoče plasti, ki bi dala enak upor.« -/
-theorem nadomestni_film (T : ℝ → ℝ) (q α lam δ Ts Tn : ℝ) (hl : 0 < lam) (hδ : 0 < δ) (hne : Ts ≠ Tn) (hs : T 0 = Ts)
-    (hF : q = -(lam * deriv T 0)) (hP : q = α * (Ts - Tn)) (hd : deriv T 0 = -((Ts - Tn) / δ)) :
+theorem nadomestni_film (T : ℝ → ℝ) (T' q α lam δ Ts Tn : ℝ) (hT : HasDerivWithinAt T T' (Set.Ici 0) 0) (hl : 0 < lam) (hδ : 0 < δ) (hne : Ts ≠ Tn) (hs : T 0 = Ts)
+    (hF : q = -(lam * T')) (hP : q = α * (Ts - Tn)) (hd : T' = -((Ts - Tn) / δ)) :
     α = lam / δ ∧ 1 / α = δ / lam ∧ ∀ (F F' : ℝ → ℝ) (q' : ℝ), (∀ x ∈ Set.Icc 0 δ, HasDerivAt F (F' x) x) →
       (∀ x ∈ Set.Icc 0 δ, q' = -(lam * F' x)) → F 0 = Ts → F δ = Tn → q' = q := by
   have n : Ts - Tn ≠ 0 := sub_ne_zero.2 hne
   have e : α = lam / δ := by
-    rw [(prestopnost_strmina T q α lam Ts Tn hs hne hF hP).2, hd]; field_simp
+    rw [(prestopnost_strmina T T' q α lam Ts Tn hT hs hne hF hP).2, hd]; field_simp
   refine ⟨e, by rw [e, one_div_div], fun F F' q' hT hF' h0 h1 => ?_⟩
   have p := padec_stene F F' q' δ lam hδ.le hl hT hF'
   rw [h0, h1] at p
   rw [hP, e, p]; field_simp
 
-example := nadomestni_film (fun y => 1 - y) 1 1 1 1 1 0 one_pos one_pos one_ne_zero (by norm_num)
-  (by simp) (by norm_num)
-  (by simp)
+example := nadomestni_film (fun y => 1 - y) (-1) 1 1 1 1 1 0 (((hasDerivAt_id' 0).const_sub 1).hasDerivWithinAt) one_pos one_pos one_ne_zero (by norm_num)
+  (by norm_num) (by norm_num) (by norm_num)
 
 /-- Film vode v plašču (na 0,05 mm).
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#film-vode

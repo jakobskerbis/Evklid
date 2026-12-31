@@ -994,11 +994,22 @@ theorem valj_ploskve : PV qv (graf fun _ => 0) osn = 0 ∧ (10 * 0.20 : ℝ) = 2
     meja (by linarith [pi_gt_d4]) (by linarith [pi_lt_d4])⟩
   rw [valj_vse.2.2.1, g, g, p]; ring
 
-/-- Primer 4, preizkus na plašču.
+/-- Primer 4, preizkus na plašču: normalna komponenta toka, ploščina plašča (ploskovni integral) in produkt.
 trditev: UNI-ULFS-LAVA/krivuljni-in-ploskovni-integrali#valj-preizkus
 besedilo: »na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/m^2}$, njegova ploščina je $0{,}04\pi\,\mathrm{m^2}$, produkt je $0{,}08\pi\,\mathrm{kW}$.« -/
-theorem valj_preizkus : (∀ q, dot (qv (plasc q)) (cos q.1, sin q.1, 0) = 20 * 0.10) ∧ (20 * 0.10 : ℝ) = 2 ∧ 2 * π * 0.10 * 0.20 = 0.04 * π ∧ 2 * (0.04 * π) = 0.08 * π :=
-  ⟨fun q => by simp only [qv, plasc, dot]; linear_combination 20 * 0.10 * sin_sq_add_cos_sq q.1, by norm_num, by ring, by ring⟩
+theorem valj_preizkus : (∀ q, dot (qv (plasc q)) (cos q.1, sin q.1, 0) = 20 * 0.10) ∧ (20 * 0.10 : ℝ) = 2 ∧
+    PS (fun _ => 1) plasc (Icc 0 (2 * π) ×ˢ Icc 0 0.20) = 0.04 * π ∧ 2 * (0.04 * π) = 0.08 * π := by
+  refine ⟨fun q => by simp only [qv, plasc, dot]; linear_combination 20 * 0.10 * sin_sq_add_cos_sq q.1, by norm_num, ?_, by ring⟩
+  have hu : ∀ q, ru plasc q = (0.10 * -sin q.1, 0.10 * cos q.1, 0) := fun q =>
+    (((hasDerivAt_cos q.1).const_mul (0.10 : ℝ)).prodMk (((hasDerivAt_sin q.1).const_mul (0.10 : ℝ)).prodMk (hasDerivAt_const _ q.2))).deriv
+  have hv : ∀ q, rv plasc q = (0, 0, 1) := fun q =>
+    ((hasDerivAt_const q.2 (0.10 * cos q.1)).prodMk ((hasDerivAt_const q.2 (0.10 * sin q.1)).prodMk (hasDerivAt_id' q.2))).deriv
+  have hn : ∀ q, dol (kri (ru plasc q) (rv plasc q)) = 0.1 := fun q => by
+    rw [hu, hv]
+    exact dol_eq (by norm_num) (by simp only [kri]; linear_combination 0.01 * sin_sq_add_cos_sq q.1)
+  simp only [PS, hn]
+  rw [dvoj (by positivity) (by norm_num) continuousOn_const]
+  simp; ring
 
 /-! ## Naloga 1: podvodna kupola (c = ρg) -/
 

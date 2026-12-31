@@ -320,11 +320,23 @@ theorem polinom_6 (y : Fin 5 → ℝ) : (P ![1, 2, 3, 4, 5] y).eval 6 = y 0 - 5 
     norm_num
     ring
 
-/-- Uvod: skozi pet meritev gre natanko en polinom stopnje največ 4.
+/-- Uvod: skozi pet meritev gre natanko en polinom stopnje največ 4, ta pa je res četrte stopnje.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#uvod-en-polinom
 besedilo: »Skozi pet točk gre natanko en polinom četrte stopnje.« -/
-theorem uvod_en : ∃! p : ℝ[X], p.natDegree ≤ 4 ∧ ∀ i, p.eval ((![1, 2, 3, 4, 5] : Fin 5 → ℝ) i) = (![72, 138, 213, 279, 352] : Fin 5 → ℝ) i :=
-  obstoj_enolicnost (n := 4) _ _ inj5
+theorem uvod_en : (∃! p : ℝ[X], p.natDegree ≤ 4 ∧ ∀ i, p.eval ((![1, 2, 3, 4, 5] : Fin 5 → ℝ) i) = (![72, 138, 213, 279, 352] : Fin 5 → ℝ) i) ∧
+    ∃! p : ℝ[X], p.natDegree = 4 ∧ ∀ i, p.eval ((![1, 2, 3, 4, 5] : Fin 5 → ℝ) i) = (![72, 138, 213, 279, 352] : Fin 5 → ℝ) i := by
+  have h := obstoj_enolicnost (n := 4) ![1, 2, 3, 4, 5] ![72, 138, 213, 279, 352] inj5
+  refine ⟨h, ?_⟩
+  obtain ⟨p, ⟨hd, hi⟩, hu⟩ := h
+  refine ⟨p, ⟨le_antisymm hd (not_lt.1 fun c => ?_), hi⟩, fun q hq => hu q ⟨hq.1.le, hq.2⟩⟩
+  have e := je_P (n := 3) (v := ![1, 2, 3, 4]) (y := ![72, 138, 213, 279]) (by intro i j; fin_cases i <;> fin_cases j <;> norm_num) (Nat.lt_succ_iff.1 c)
+    (fun i => by have h0 := hi 0; have h1 := hi 1; have h2 := hi 2; have h3 := hi 3; fin_cases i <;> assumption)
+  have h5 : p.eval 5 = 352 := hi 4
+  rw [e, lagrangeov] at h5
+  simp only [Lv, show ∀ g : Fin (3 + 1) → ℝ, ∑ i, g i = g 0 + g 1 + g 2 + g 3 from Fin.sum_univ_four,
+    show ∀ g : Fin (3 + 1) → ℝ, ∏ i, g i = g 0 * g 1 * g 2 * g 3 from Fin.prod_univ_four] at h5
+  simp at h5
+  norm_num at h5
 
 /-- Uvod: napoved polinoma pri 6.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#uvod-polinom-6

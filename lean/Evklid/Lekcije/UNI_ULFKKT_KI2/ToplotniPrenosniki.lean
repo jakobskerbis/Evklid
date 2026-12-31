@@ -981,14 +981,14 @@ example := (premajhen_prenosnik 1 1 _ _ 2 1 one_pos one_pos two_pos one_pos (pri
 
 /-! ## Naloga 1: vračanje toplote -/
 
-/-- Protitok z znanima vstopnima temperaturama: razmerje razlik je E = e^(−UA(1/C_t − 1/C_h)), tok Φ sledi iz ΔT₂ = E·ΔT₁. Števila naloge so
-posebni primer.
+/-- Protitok z znanima vstopnima temperaturama: razmerje razlik je E = e^(−UA(1/C_t − 1/C_h)), tok Φ sledi iz ΔT₂ = E·ΔT₁. Imenovalec
+ni nič, če so U, A, C_t, C_h > 0 in C_t ≠ C_h. Števila naloge so posebni primer.
 trditev: UNI-ULFKKT-KI2/toplotni-prenosniki#naloga-1-formula
 besedilo: »Iz $68 - \Phi/C_\mathrm{t} = E\,(68 - \Phi/C_\mathrm{h})$ sledi $\Phi = \dfrac{68\,(1 - E)}{1/C_\mathrm{t} - E/C_\mathrm{h}}$.« -/
 theorem naloga_1_formula (Tt Th φ : ℝ → ℝ) (U A Ct Ch D E : ℝ) (hA : 0 ≤ A) (h : Prenosnik Tt Th φ U A (1 / Ct) (-(1 / Ch))) (hD : D = Tt 0 - Th A)
     (hE : E = Real.exp (-(U * A * (1 / Ct - 1 / Ch)))) :
     Tt 0 - Th 0 = D - φ A / Ch ∧ Tt A - Th A = D - φ A / Ct ∧ D - φ A / Ct = E * (D - φ A / Ch) ∧
-      (1 / Ct - E / Ch ≠ 0 → φ A = D * (1 - E) / (1 / Ct - E / Ch)) := by
+      (1 / Ct - E / Ch ≠ 0 → φ A = D * (1 - E) / (1 / Ct - E / Ch)) ∧ (0 < U → 0 < A → 0 < Ct → 0 < Ch → Ct ≠ Ch → 1 / Ct - E / Ch ≠ 0) := by
   have m : A ∈ Set.Icc 0 A := ⟨hA, le_rfl⟩
   obtain ⟨a, b⟩ := lin h m
   have c := potek h m
@@ -996,13 +996,24 @@ theorem naloga_1_formula (Tt Th φ : ℝ → ℝ) (U A Ct Ch D E : ℝ) (hA : 0 
   have e2 : Tt A - Th A = D - φ A / Ct := by rw [hD, a]; ring
   have e3 : D - φ A / Ct = E * (D - φ A / Ch) := by
     rw [← e1, ← e2, c, hE, mul_comm]; congr 2; ring
-  refine ⟨e1, e2, e3, fun n => ?_⟩
-  rw [eq_div_iff n]; linear_combination -e3
+  refine ⟨e1, e2, e3, fun n => ?_, fun hU hA' ht hh hne => ?_⟩
+  · rw [eq_div_iff n]; linear_combination -e3
+  · have hUA : 0 < U * A := mul_pos hU hA'
+    have hi : 0 < 1 / Ch := one_div_pos.2 hh
+    rw [div_eq_mul_one_div E Ch]
+    rcases lt_or_gt_of_ne hne with c | c
+    · have k := one_div_lt_one_div_of_lt ht c
+      have : E < 1 := by rw [hE]; exact Real.exp_lt_one_iff.2 (neg_lt_zero.2 (mul_pos hUA (sub_pos.2 k)))
+      nlinarith [mul_lt_mul_of_pos_right this hi]
+    · have k := one_div_lt_one_div_of_lt hh c
+      have : 1 < E := by rw [hE]; exact Real.one_lt_exp_iff.2 (neg_pos.2 (mul_neg_of_pos_of_neg hUA (sub_neg.2 k)))
+      nlinarith [mul_lt_mul_of_pos_right this hi]
 
-example : ∃ φ : ℝ → ℝ, 1 / 1 - Real.exp (-(1 * 1 * (1 / 1 - 1 / 2))) / 2 ≠ 0 →
+example : ∃ φ : ℝ → ℝ,
     φ 1 = 1 * (1 - Real.exp (-(1 * 1 * (1 / 1 - 1 / 2)))) / (1 / 1 - Real.exp (-(1 * 1 * (1 / 1 - 1 / 2))) / 2) :=
   let ⟨Tt, Th, φ, h, h1, h2⟩ := obstaja_protitok 1 1 (1 / 1) (-(1 / 2)) 1 0 one_pos one_pos (by norm_num) (by norm_num)
-  ⟨φ, (naloga_1_formula Tt Th φ 1 1 1 2 1 _ zero_le_one h (by rw [h1, h2]; norm_num) rfl).2.2.2⟩
+  have k := naloga_1_formula Tt Th φ 1 1 1 2 1 _ zero_le_one h (by rw [h1, h2]; norm_num) rfl
+  ⟨φ, k.2.2.2.1 (k.2.2.2.2 one_pos one_pos one_pos two_pos (by norm_num))⟩
 
 /-- Meje za e^(−x) iz mej za logaritem.
 pomozno -/
@@ -1032,7 +1043,7 @@ theorem iv_E2 : 0.723997 ≤ Real.exp (-(900 * 2.0 * (1 / (0.50 * 4180) - 1 / (0
 theorem iv_tok1 {Tt Th φ : ℝ → ℝ} (h : Prenosnik Tt Th φ 1250 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180)))) (h₁ : Tt 0 = 80) (h₂ : Th 2.0 = 12) :
     85486.5 ≤ φ 2.0 ∧ φ 2.0 ≤ 85488 := by
   have k := iv_E1
-  have f := (naloga_1_formula Tt Th φ 1250 2.0 (0.50 * 4180) (0.80 * 4180) 68 _ (by norm_num) h (by rw [h₁, h₂]; norm_num) rfl).2.2.2
+  have f := (naloga_1_formula Tt Th φ 1250 2.0 (0.50 * 4180) (0.80 * 4180) 68 _ (by norm_num) h (by rw [h₁, h₂]; norm_num) rfl).2.2.2.1
   have d := iv_sub (iv_c (1 / (0.50 * 4180))) (iv_div k (iv_c (0.80 * 4180)) (by norm_num) (by norm_num))
   rw [f (by have := d.1; norm_num at this ⊢; linarith)]
   exact iv_w (iv_div (iv_mul (iv_c 68) (iv_sub (iv_c 1) k) (by norm_num) (by norm_num)) d (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
@@ -1041,7 +1052,7 @@ theorem iv_tok1 {Tt Th φ : ℝ → ℝ} (h : Prenosnik Tt Th φ 1250 2.0 (1 / (
 theorem iv_tok2 {Tt Th φ : ℝ → ℝ} (h : Prenosnik Tt Th φ 900 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180)))) (h₁ : Tt 0 = 80) (h₂ : Th 2.0 = 12) :
     71644 ≤ φ 2.0 ∧ φ 2.0 ≤ 71645 := by
   have k := iv_E2
-  have f := (naloga_1_formula Tt Th φ 900 2.0 (0.50 * 4180) (0.80 * 4180) 68 _ (by norm_num) h (by rw [h₁, h₂]; norm_num) rfl).2.2.2
+  have f := (naloga_1_formula Tt Th φ 900 2.0 (0.50 * 4180) (0.80 * 4180) 68 _ (by norm_num) h (by rw [h₁, h₂]; norm_num) rfl).2.2.2.1
   have d := iv_sub (iv_c (1 / (0.50 * 4180))) (iv_div k (iv_c (0.80 * 4180)) (by norm_num) (by norm_num))
   rw [f (by have := d.1; norm_num at this ⊢; linarith)]
   exact iv_w (iv_div (iv_mul (iv_c 68) (iv_sub (iv_c 1) k) (by norm_num) (by norm_num)) d (by norm_num) (by norm_num)) (by norm_num) (by norm_num)

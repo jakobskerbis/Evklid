@@ -649,11 +649,21 @@ theorem bonferroni {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabi
 
 example := bonferroni (uP 6) (m := 6) (by norm_num) (fun _ => ∅) (α := 0.05) (by simp; norm_num)
 
-/-- Statistika za par skupin; varianco ocenimo iz vseh skupin.
+/-- Statistika za par skupin; varianco ocenimo iz vseh skupin. Imenovalec je utemeljen z modelom: razlika povprečij dveh skupin ima varianco
+σ²(1/n_i + 1/n_j), MS_W pa oceni σ² (`pricakovani`).
 trditev: UNI-ULBF-ASTAT/analiza-variance#t-statistika
 besedilo: »$$t = \frac{\bar y_i - \bar y_j}{\sqrt{\mathrm{MS}_W\left(\frac{1}{n_i} + \frac{1}{n_j}\right)}}$$« -/
-theorem t_statistika {k : ℕ} {n : Fin k → ℕ} (y : (i : Fin k) → Fin (n i) → ℝ) (i j : Fin k) :
-    tst (pov (y i) - pov (y j)) (MSW y) (n i) (n j) = (pov (y i) - pov (y j)) / √(MSW y * (1 / n i + 1 / n j)) := by rw [tst]
+theorem t_statistika {k : ℕ} {n : Fin k → ℕ} (i j : Fin k) :
+    (∀ y : (i : Fin k) → Fin (n i) → ℝ, tst (pov (y i) - pov (y j)) (MSW y) (n i) (n j) = (pov (y i) - pov (y j)) / √(MSW y * (1 / n i + 1 / n j))) ∧
+    ∀ {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] (μ : Fin k → ℝ) (σ : ℝ) {ε : (Σ i, Fin (n i)) → Ω → ℝ}, (∀ i, 0 < n i) → i ≠ j →
+      Odkloni P ε (σ ^ 2) → Var[fun ω => pov (fun l => Ym μ ε i l ω) - pov (fun l => Ym μ ε j l ω); P] = σ ^ 2 * (1 / n i + 1 / n j) := by
+  refine ⟨fun y => by rw [tst], fun {Ω} _ {P} _ μ σ {ε} hn hij h => ?_⟩
+  obtain ⟨h2, -, hV, hI⟩ := pov_E hn μ h
+  have := variance_fun_sub (h2 i) (h2 j)
+  rw [hV, hV, (hI i j hij).covariance_eq_zero (h2 i) (h2 j)] at this
+  exact this.trans (by ring)
+
+example := (t_statistika (k := 3) (n := fun _ => 5) 0 1).2 (P := nP _) (fun i => i) 1 (ε := fun i ω => ω i) (by simp) (by decide) (by rw [one_pow]; exact nP_odk _)
 
 /-- Tukeyjev HSD za trgovine (q = 3,77 iz tabele).
 trditev: UNI-ULBF-ASTAT/analiza-variance#hsd

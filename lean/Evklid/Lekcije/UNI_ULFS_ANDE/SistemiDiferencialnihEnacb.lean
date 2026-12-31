@@ -525,7 +525,7 @@ theorem nehomogena {n : ℕ} {I : Set ℝ} {A : ℝ → Matrix (Fin n) (Fin n) �
   constructor
   · intro hx
     refine ⟨fun t => x t - p t, fun t ht => ((hx t ht).sub (hp t ht)).congr_deriv ?_, by simp⟩
-    rw [Matrix.mulVec_sub]; abel
+    rw [Matrix.mulVec_sub]; module
   · rintro ⟨h, hh, rfl⟩ t ht
     exact ((hh t ht).add (hp t ht)).congr_deriv (by simp [Matrix.mulVec_add, add_assoc])
 
@@ -554,8 +554,8 @@ theorem eksponentna_desna {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (g : Fin n 
     have e : (A - μ • (1 : Matrix (Fin n) (Fin n) ℝ)) *ᵥ w = -g ↔ μ • w = A *ᵥ w + g := by
       rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, eq_neg_iff_add_eq_zero, ← sub_eq_zero (a := μ • w)]
       constructor <;> intro h
-      · rw [← neg_eq_zero, ← h]; abel
-      · rw [← neg_eq_zero, ← h]; abel
+      · rw [← neg_eq_zero, ← h]; module
+      · rw [← neg_eq_zero, ← h]; module
     rw [e]
     constructor
     · intro h
@@ -741,15 +741,40 @@ theorem uvod_sedlo : ¬(∀ x, ResK !![-1, 2; 2, -1] (fun _ => 0) x → Tendsto 
   · rw [stabilnost_2, Matrix.trace_fin_two_of, Matrix.det_fin_two_of]; norm_num
   · ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> norm_num
 
-/-- Pri paru ±iβ je vsaka od realnih rešitev periodična s periodo 2π/β (sklenjena krivulja).
+/-- Matrika 2 × 2 s sledjo 0 in determinanto β² > 0 ima lastni vrednosti ±iβ, vsaka rešitev sistema pa periodo 2π/β (sklenjena krivulja).
 trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#sredisce
 besedilo: »Pri središču so trajektorije sklenjene krivulje.« -/
-theorem sredisce {n : ℕ} (p q : Fin n → ℝ) {β : ℝ} (hβ : β ≠ 0) (A B t : ℝ) :
-    A • (exp (0 * (t + 2 * π / β)) • (cos (β * (t + 2 * π / β)) • p - sin (β * (t + 2 * π / β)) • q)) + B • (exp (0 * (t + 2 * π / β)) • (sin (β * (t + 2 * π / β)) • p + cos (β * (t + 2 * π / β)) • q)) =
-      A • (exp (0 * t) • (cos (β * t) • p - sin (β * t) • q)) + B • (exp (0 * t) • (sin (β * t) • p + cos (β * t) • q)) := by
-  rw [show β * (t + 2 * π / β) = β * t + 2 * π by field_simp, cos_add_two_pi, sin_add_two_pi, zero_mul, zero_mul]
+theorem sredisce {a b c d β : ℝ} (hβ : 0 < β) (hs : a + d = 0) (hd : a * d - b * c = β ^ 2) :
+    (∀ z : ℂ, (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) ℝ).map (algebraMap ℝ ℂ) *ᵥ v = z • v) ↔ z = Complex.I * β ∨ z = -(Complex.I * β)) ∧
+    ∀ x y, S2 a b c d (fun _ => 0) (fun _ => 0) x y → ∀ t, x (t + 2 * π / β) = x t ∧ y (t + 2 * π / β) = y t := by
+  refine ⟨fun z => ?_, fun x y h t => ?_⟩
+  · rw [last2C, hs, hd, ← sub_eq_zero (a := z) (b := Complex.I * β), ← add_eq_zero_iff_eq_neg, ← mul_eq_zero]
+    refine Eq.congr_left ?_
+    push_cast
+    linear_combination (β : ℂ) ^ 2 * Complex.I_sq
+  · have ed : d = -a := by linarith
+    subst ed
+    have e := (zac2 (X := fun t => x 0 * cos (β * t) + (a * x 0 + b * y 0) / β * sin (β * t)) (Y := fun t => y 0 * cos (β * t) + (c * x 0 + -a * y 0) / β * sin (β * t)) (fun t =>
+      ⟨(((hcos β t).const_mul _).add ((hsin β t).const_mul _)).congr_deriv (by field_simp; linear_combination (x 0 * sin (β * t)) * hd),
+        (((hcos β t).const_mul _).add ((hsin β t).const_mul _)).congr_deriv (by field_simp; linear_combination (y 0 * sin (β * t)) * hd)⟩)
+      (by simp) (by simp) x y).1 ⟨h, rfl, rfl⟩
+    have k : β * (t + 2 * π / β) = β * t + 2 * π := by field_simp
+    constructor
+    · rw [congrFun e.1 (t + 2 * π / β), congrFun e.1 t]; simp only [k, cos_add_two_pi, sin_add_two_pi]
+    · rw [congrFun e.2 (t + 2 * π / β), congrFun e.2 t]; simp only [k, cos_add_two_pi, sin_add_two_pi]
 
-example := sredisce (0 : Fin 1 → ℝ) 0 one_ne_zero 1 1 0
+example := (sredisce (a := 0) (b := 1) (c := -1) (d := 0) one_pos (by norm_num) (by norm_num)).2 (fun t => cos (1 * t)) (fun t => -1 * sin (1 * t))
+  (fun t => ⟨(hcos 1 t).congr_deriv (by ring), ((hsin 1 t).const_mul (-1)).congr_deriv (by ring)⟩) 0
+
+/-- Periodična funkcija, ki gre proti 0, je povsod 0.
+pomozno -/
+theorem per_nic {f : ℝ → ℝ} {T : ℝ} (hT : 0 < T) (h : ∀ t, f (t + T) = f t) (hl : Tendsto f atTop (𝓝 0)) (t : ℝ) : f t = 0 := by
+  have k : ∀ n : ℕ, f (t + n * T) = f t := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [← ih, ← h (t + n * T)]; congr 1; push_cast; ring
+  have ht : Tendsto (fun n : ℕ => t + n * T) atTop atTop := tendsto_atTop_add_const_left _ _ (tendsto_natCast_atTop_atTop.atTop_mul_const hT)
+  exact tendsto_nhds_unique (tendsto_const_nhds.congr fun n => (k n).symm) (hl.comp ht)
 
 /-- Zakaj sled in determinanta: vsota in produkt lastnih vrednosti.
 trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#sled-determinanta
@@ -1537,19 +1562,26 @@ theorem kviz_trgovec : ((!![0, 1; -4, -2] : Matrix (Fin 2) (Fin 2) ℝ).trace = 
   refine ⟨⟨by rw [Matrix.trace_fin_two_of]; norm_num, by rw [Matrix.det_fin_two_of]; norm_num⟩, fun z => ?_, fun s p h => stab2 (by norm_num) (by norm_num) h⟩
   rw [show z ^ 2 + 2 * z + 4 = (z - (-1 + Complex.I * (√3 : ℝ))) * (z - (-1 - Complex.I * (√3 : ℝ))) by linear_combination ((√3 : ℝ) : ℂ) ^ 2 * Complex.I_sq - h, mul_eq_zero, sub_eq_zero, sub_eq_zero]
 
-/-- Odziv samo na zalogo, p' = −ks: pri k = 9 sta lastni vrednosti ±3i, pri k = 1 pa ±i; nihanje ne zamre pri nobenem k.
+example := kviz_trgovec.2.2 _ _ (nic2 0 1 (-4) (-2))
+
+/-- Odziv samo na zalogo, p' = −ks: pri k = 9 sta lastni vrednosti ±3i, pri k = 1 pa ±i; pri vsakem k > 0 ima vsaka rešitev periodo 2π/√k (pri 9 krajšo kot
+pri 1), proti 0 gre le ničelna zaloga.
 trditev: UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#kviz-trgovec-odziv
 besedilo: »Lastni vrednosti sta potem $\pm3i$: nihanje je le hitrejše, zamira pa še vedno ne.« -/
 theorem kviz_trgovec_odziv : (∀ z : ℂ, z ^ 2 + 9 = 0 ↔ z = 3 * Complex.I ∨ z = -(3 * Complex.I)) ∧ (∀ z : ℂ, z ^ 2 + 1 = 0 ↔ z = Complex.I ∨ z = -Complex.I) ∧
-    (∀ k l : ℝ, (!![0, 1; -k, 0] - l • (1 : Matrix (Fin 2) (Fin 2) ℝ)).det = l ^ 2 + k) ∧ ∀ k : ℝ, ¬∀ x, ResK !![0, 1; -k, 0] (fun _ => 0) x → Tendsto x atTop (𝓝 0) := by
-  refine ⟨fun z => ?_, fun z => ?_, fun k l => ?_, fun k h => ?_⟩
+    (∀ k l : ℝ, (!![0, 1; -k, 0] - l • (1 : Matrix (Fin 2) (Fin 2) ℝ)).det = l ^ 2 + k) ∧ 2 * π / √9 < 2 * π / √1 ∧
+    ∀ k : ℝ, 0 < k → ∀ s p, S2 0 1 (-k) 0 (fun _ => 0) (fun _ => 0) s p → (∀ t, s (t + 2 * π / √k) = s t ∧ p (t + 2 * π / √k) = p t) ∧ (Tendsto s atTop (𝓝 0) → ∀ t, s t = 0) := by
+  refine ⟨fun z => ?_, fun z => ?_, fun k l => ?_, ?_, fun k hk s p h => ?_⟩
   · rw [show z ^ 2 + 9 = (z - 3 * Complex.I) * (z + 3 * Complex.I) by linear_combination 9 * Complex.I_sq, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
   · rw [show z ^ 2 + 1 = (z - Complex.I) * (z + Complex.I) by linear_combination Complex.I_sq, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
   · rw [karakteristicna.2]; ring
-  · have := ((stabilnost_2 0 1 (-k) 0).1 h).1
-    rw [Matrix.trace_fin_two_of] at this
-    norm_num at this
+  · exact div_lt_div_of_pos_left two_pi_pos (by norm_num) (sqrt_lt_sqrt zero_le_one (by norm_num))
+  · have hw : 0 < √k := sqrt_pos.2 hk
+    have q := (sredisce hw (add_zero 0) (by rw [sq_sqrt hk.le]; ring)).2 s p h
+    exact ⟨q, per_nic (by positivity) fun t => (q t).1⟩
 
-example := kviz_trgovec.2.2 _ _ (nic2 0 1 (-4) (-2))
+example := (kviz_trgovec_odziv.2.2.2.2 9 (by norm_num) (fun t => cos (3 * t)) (fun t => -3 * sin (3 * t))
+  fun t => ⟨(hcos 3 t).congr_deriv (by ring), ((hsin 3 t).const_mul (-3)).congr_deriv (by ring)⟩).1 0
+example := (kviz_trgovec_odziv.2.2.2.2 9 (by norm_num) _ _ (nic2 0 1 (-9) 0)).2 tendsto_const_nhds 0
 
 end Evklid.Lekcije.UNI_ULFS_ANDE.SistemiDiferencialnihEnacb

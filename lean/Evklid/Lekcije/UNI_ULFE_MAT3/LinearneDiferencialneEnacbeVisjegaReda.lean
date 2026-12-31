@@ -1975,17 +1975,24 @@ theorem najnizji {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ) {μ β : ℝ} (hβ :
 
 /-! ## Uganka: številke in konec -/
 
-/-- Pri K = 8 je cos(√3 t) rešitev, perioda 2π/√3 ≈ 3,63 ms, frekvenca okoli 276 Hz.
+/-- Pri K = 8 je cos(√3 t) rešitev, ki ne zamre; 2π/√3 ≈ 3,63 ms je njena najmanjša pozitivna perioda.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#uganka-perioda
 besedilo: »Ničli $\pm i\sqrt3$ pomenita nihanje, ki ne zamre. Perioda je $2\pi/\sqrt3 \approx 3{,}63\,\mathrm{ms}$.« -/
 theorem uganka_perioda : Red3 univ 3 3 9 (fun _ => 0) (fun t => cos (√3 * t)) ∧ (∀ t, cos (√3 * (t + 2 * π / √3)) = cos (√3 * t)) ∧
-    ¬Tendsto (fun t => cos (√3 * t)) atTop (𝓝 0) ∧ |2 * π / √3 - 3.63| < 0.005 := by
+    (∀ p, 0 < p → (∀ t, cos (√3 * (t + p)) = cos (√3 * t)) → 2 * π / √3 ≤ p) ∧ ¬Tendsto (fun t => cos (√3 * t)) atTop (𝓝 0) ∧ |2 * π / √3 - 3.63| < 0.005 := by
   have h3 : √3 ^ 2 = 3 := sq_sqrt (by norm_num)
   have h0 : 0 < √3 := by positivity
   have per : ∀ t, cos (√3 * (t + 2 * π / √3)) = cos (√3 * t) := fun t => by
     rw [show √3 * (t + 2 * π / √3) = √3 * t + 2 * π by field_simp, cos_add_two_pi]
   refine ⟨(ver3 (g₁ := fun t => -√3 * sin (√3 * t)) (g₂ := fun t => -3 * cos (√3 * t)) isOpen_univ fun t _ => ⟨hcos _ t,
-      ((hsin _ t).const_mul (-√3)).congr_deriv (by linear_combination (-cos (√3 * t)) * h3), ((hcos _ t).const_mul (-3)).congr_deriv (by ring)⟩).1, per, fun h => ?_, ?_⟩
+      ((hsin _ t).const_mul (-√3)).congr_deriv (by linear_combination (-cos (√3 * t)) * h3), ((hcos _ t).const_mul (-3)).congr_deriv (by ring)⟩).1, per, fun p hp h => ?_, fun h => ?_, ?_⟩
+  · have h1 := h 0
+    rw [zero_add, mul_zero, cos_zero, cos_eq_one_iff] at h1
+    obtain ⟨n, hn⟩ := h1
+    have n0 : (0 : ℝ) < n := pos_of_mul_pos_left (by rw [hn]; positivity) two_pi_pos.le
+    have n1 : (1 : ℝ) ≤ n := by exact_mod_cast Int.add_one_le_iff.2 (by exact_mod_cast n0 : (0 : ℤ) < n)
+    rw [div_le_iff₀ h0, mul_comm p, ← hn]
+    nlinarith [two_pi_pos]
   · have ht : Tendsto (fun n : ℕ => (n : ℝ) * (2 * π / √3)) atTop atTop := tendsto_natCast_atTop_atTop.atTop_mul_const (by positivity)
     have := h.comp ht
     have e : ((fun t => cos (√3 * t)) ∘ fun n : ℕ => (n : ℝ) * (2 * π / √3)) = fun _ => 1 := by
@@ -2001,6 +2008,8 @@ theorem uganka_perioda : Red3 univ 3 3 9 (fun _ => 0) (fun t => cos (√3 * t)) 
     refine meja ?_ ?_
     · rw [lt_div_iff₀ h0]; norm_num at *; nlinarith
     · rw [div_lt_iff₀ h0]; norm_num at *; nlinarith
+
+example := uganka_perioda.2.2.1 (2 * π / √3) (by positivity) uganka_perioda.2.1
 
 /-- Razplet uganke: pri dveh členih vsak odmik zamre pri vsakem K > 0, pri treh natanko pri K < 8, frekvenca pri K = 8 je okoli 276 Hz.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#uganka-razplet
@@ -2025,14 +2034,22 @@ theorem uganka_razplet {K : ℝ} (hK : 0 < K) : (∀ y, Enacba univ (fun i _ => 
 
 example := uganka_razplet one_pos
 
-/-- Pri K > 8 ima enačba zanke s tremi členi nihajočo rešitev e^(αt)cos βt z α > 0, torej z ovojnico, ki raste čez vse meje.
+/-- Pri K > 8 ima enačba zanke s tremi členi nihajočo rešitev e^(αt)cos βt z α > 0; ovojnica raste čez vse meje in rešitev sama navzgor ni omejena.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#uganka-narasca
 besedilo: »pri večjem $K$ nihanje celo narašča.« -/
 theorem uganka_narasca {K : ℝ} (hK : 8 < K) : ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ Red3 univ 3 3 (1 + K) (fun _ => 0) (fun t => exp (α * t) * cos (β * t)) ∧
-    Tendsto (fun t => exp (α * t)) atTop atTop := by
+    Tendsto (fun t => exp (α * t)) atTop atTop ∧ ∀ M, ∃ t, 0 < t ∧ M < exp (α * t) * cos (β * t) := by
   obtain ⟨κ, h2, h3⟩ := kub_koren hK
   have ha : 0 < -1 + κ / 2 := by linarith
-  refine ⟨-1 + κ / 2, √3 / 2 * κ, ha, by positivity, ?_, tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop ha)⟩
+  have hb : 0 < √3 / 2 * κ := by positivity
+  have ht : Tendsto (fun t => exp ((-1 + κ / 2) * t)) atTop atTop := tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop ha)
+  refine ⟨-1 + κ / 2, √3 / 2 * κ, ha, hb, ?_, ht, fun M => ?_⟩
+  swap
+  · have hn : Tendsto (fun n : ℕ => (n : ℝ) * (2 * π / (√3 / 2 * κ))) atTop atTop := tendsto_natCast_atTop_atTop.atTop_mul_const (by positivity)
+    obtain ⟨n, h4, h5⟩ := (((ht.comp hn).eventually_gt_atTop M).and (hn.eventually_gt_atTop 0)).exists
+    refine ⟨_, h5, ?_⟩
+    rw [show √3 / 2 * κ * ((n : ℝ) * (2 * π / (√3 / 2 * κ))) = n * (2 * π) by field_simp, cos_nat_mul_two_pi, mul_one]
+    exact h4
   have r := (uganka_nicle κ _).2 (Or.inr (Or.inl rfl))
   rw [h3] at r
   have k := (tabela_par (n := 3) (a := ![1 + K, 3, 3]) (α := -1 + κ / 2) (β := √3 / 2 * κ) (m := 1) (j := 0) (by
@@ -2526,11 +2543,14 @@ theorem n1_ver : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) (fun
   have e := v2 0 ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
   exact ⟨v1, by simp, e.1.trans (by simp), e.2.trans (by simp)⟩
 
-/-- Koraki 6–8: partikularna rešitev in edina rešitev začetnega problema na (−π/2, π/2).
+/-- Koraki 6–8: zapisana funkcija reši začetni problem na (−π/2, π/2) in je tam njegova edina rešitev.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#n1-odgovor
 besedilo: »$$\begin{aligned} y = {} & 1 + \ln\left(\frac{1}{\cos t} + \tan t\right) \\ & - t\cos t + \sin t\,\ln\cos t. \end{aligned}$$« -/
-theorem n1_odgovor (y : ℝ → ℝ) (hy : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) y) (h0 : y 0 = 1) (h1 : deriv y 0 = 0) (h2 : iteratedDeriv 2 y 0 = 0) :
-    ∀ t ∈ Ioo (-(π / 2)) (π / 2), y t = 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t) := by
+theorem n1_odgovor (g : ℝ → ℝ) (hg : g = fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t)) :
+    (Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) g ∧ g 0 = 1 ∧ deriv g 0 = 0 ∧ iteratedDeriv 2 g 0 = 0) ∧
+    ∀ y : ℝ → ℝ, Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) y → y 0 = 1 → deriv y 0 = 0 → iteratedDeriv 2 y 0 = 0 → ∀ t ∈ Ioo (-(π / 2)) (π / 2), y t = g t := by
+  subst hg
+  refine ⟨n1_ver, fun y hy h0 h1 h2 => ?_⟩
   obtain ⟨v1, e0, e1, e2⟩ := n1_ver
   refine enol (by norm_num) isOpen_Ioo isPreconnected_Ioo (fun i => by fin_cases i <;> exact continuousOn_const) (red3.1 hy) (red3.1 v1) (t₀ := 0)
     ⟨by linarith [pi_pos], by linarith [pi_pos]⟩ fun i => ?_
@@ -2540,7 +2560,7 @@ theorem n1_odgovor (y : ℝ → ℝ) (hy : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0
     rw [iteratedDeriv_one, iteratedDeriv_one, h1, e1]
   · exact h2.trans e2.symm
 
-example := n1_odgovor _ n1_ver.1 n1_ver.2.1 n1_ver.2.2.1 n1_ver.2.2.2
+example := (n1_odgovor _ rfl).2 _ n1_ver.1 n1_ver.2.1 n1_ver.2.2.1 n1_ver.2.2.2 0 ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
 
 /-- Vrednost pri π/3.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#n1-vrednost
@@ -2778,17 +2798,17 @@ theorem kviz_dvojni : (∀ x : ℝ, (x ^ 2 + 4) ^ 2 = x ^ 4 + 8 * x ^ 2 + 16) �
   refine exists_congr fun A => exists_congr fun B => exists_congr fun C => exists_congr fun E => forall_congr' fun t => ?_
   rw [show A * _ + B * _ + C * _ + E * _ = (A + C * t) * cos (2 * t) + (B + E * t) * sin (2 * t) by simp [G]; ring]
 
-/-- A je te^(−t) z vrhom pri 1, B je t²/2·e^(−t) z vrhom pri 2; B reši (D+1)³y = 0, enačbe drugega reda (D+1)²y = 0 pa ne.
+/-- A je te^(−t) z vrhom pri 1, B je t²/2·e^(−t) z vrhom pri 2; B reši (D+1)³y = 0, homogene enačbe drugega reda z zveznimi koeficienti pa nobene.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#kviz-krivulji
 besedilo: »A je $te^{-t}$ z vrhom pri $t = 1$, B je $\frac{t^2}{2}e^{-t}$ z vrhom pri $t = 2$. Če bi B rešila enačbo drugega reda, bi bila zaradi $y(0) = y'(0) = 0$ ves čas nič.« -/
 theorem kviz_krivulji : (∀ t : ℝ, t * exp (-t) ≤ 1 * exp (-1)) ∧ (∀ t : ℝ, 0 ≤ t → t ^ 2 / 2 * exp (-t) ≤ 2 ^ 2 / 2 * exp (-2)) ∧
     Red3 univ 3 3 1 (fun _ => 0) (fun t => t ^ 2 / 2 * exp (-t)) ∧ Enacba univ (fun i _ => (![1, 2] : Fin 2 → ℝ) i) (fun _ => 0) (fun t => t * exp (-t)) ∧
-    ¬Enacba univ (fun i _ => (![1, 2] : Fin 2 → ℝ) i) (fun _ => 0) (fun t => t ^ 2 / 2 * exp (-t)) := by
+    ∀ a : Fin 2 → ℝ → ℝ, (∀ i, Continuous (a i)) → ¬Enacba univ a (fun _ => 0) (fun t => t ^ 2 / 2 * exp (-t)) := by
   have h1 : ∀ t : ℝ, t * exp (-t) ≤ 1 * exp (-1) := fun t => by
     have := add_one_le_exp (t - 1)
     have e : exp (-1) = exp (t - 1) * exp (-t) := by rw [← exp_add]; congr 1; ring
     rw [e, one_mul]; gcongr; linarith
-  refine ⟨h1, fun t ht => ?_, ((impulzni_odziv _).2 rfl).1, ?_, fun h => ?_⟩
+  refine ⟨h1, fun t ht => ?_, ((impulzni_odziv _).2 rfl).1, ?_, fun a ha h => ?_⟩
   · have k := h1 (t / 2)
     have k0 : 0 ≤ t / 2 * exp (-(t / 2)) := by positivity
     have e1 : t ^ 2 / 2 * exp (-t) = 2 * (t / 2 * exp (-(t / 2))) ^ 2 := by rw [mul_pow, ← exp_nat_mul, show ((2 : ℕ) : ℝ) * -(t / 2) = -t by push_cast; ring]; ring
@@ -2801,13 +2821,14 @@ theorem kviz_krivulji : (∀ t : ℝ, t * exp (-t) ≤ 1 * exp (-1)) ∧ (∀ t 
         simp [Fin.sum_univ_two]; ring
     simpa using (of_sis two_pos isOpen_univ hs).2
   · have v := (impulzni_odziv _).2 rfl
-    have := samo_nic two_pos isOpen_univ isPreconnected_univ (fun _ => continuousOn_const) (mem_univ 0) h (fun i => by
+    have := samo_nic two_pos isOpen_univ isPreconnected_univ (fun i => (ha i).continuousOn) (mem_univ 0) h (fun i => by
       fin_cases i
       · simp
       · simpa using v.2.2.1) 1 (mem_univ 1)
     norm_num at this
 
 example := kviz_krivulji.2.1 0 le_rfl
+example := kviz_krivulji.2.2.2.2 (fun _ _ => 1) (fun _ => continuous_const)
 
 /-- K = 5 je pod mejo 8: vsak odmik zamre; pri K = 10 in 20 ne.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#kviz-ukrep
