@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
 veja: claude/project-thread-nlvj2s-a393
-commit: "6a36efb3e026"
+commit: b78ab468985b
 pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče", "#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T09:20Z
+posodobljeno: 2026-12-31T09:50Z
 prebral: 2026-12-31T09:50Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,7 +18,7 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-#1736 čaka CI, nato združitev
+nič ne teče
 
 ## Naslednji korak
 
@@ -35,6 +35,7 @@ AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Opravljeno
 
+- 2026-12-31 09:50Z: 31. 12. 09.51 UTC: #1736 (AUDIT-391, 393, 395, 397, 399; j »Popravi vseh deset«) združen 6a663888
 - 2026-12-31 09:20Z: 31. 12.: #1736 odprt (AUDIT-391, 393, 395, 397, 399; j »Popravi vseh deset« 08.49 UTC); pregled FAIL popravljen, potrditev PASS
 - 2026-12-30 21:35Z: 30. 12. 21.36 UTC: #1721 (AUDIT-384, 385, 386; j »Popravi vseh osem«) združen 248b0f85
 - 2026-12-30 21:20Z: 30. 12.: #1716 (AUDIT-378) združen 8e3db9e5
