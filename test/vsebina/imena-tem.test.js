@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { getPath, getTopic, localTopic, localUnitTitle } from "../../server/vsebina/curriculum.js";
+import { getPath, getTopic, listPaths, localTopic, localUnitTitle } from "../../server/vsebina/curriculum.js";
 import { EN, EN_UNITS, INT_LEVELS } from "../../server/vsebina/region-curricula.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 import { openDb } from "../../server/db.js";
@@ -94,4 +94,20 @@ test("učna pot nemškega učenca: imena tem in sklopov v nemščini", () => {
     for (const t of u.topics) assert.ok(imenaDe.has(t.name), t.name);
   }
   assert.ok(imenaDe.has(view.next.name));
+});
+
+test("tema brez prevoda v jezik vmesnika obdrži slovensko ime, kadar je slovenska tudi lekcija (hr, de, it, hu)", () => {
+  const en = imena("en");
+  let brez = 0;
+  for (const s of ["MAT", "FIZ", "KEM", "BIO", "NAR"])
+    for (const p of listPaths(s)) {
+      if (getPath(p.key).region) continue;
+      for (const u of getPath(p.key).units)
+        for (const t of u.topics) {
+          if (EN[t.id] || en.teme[t.id]) continue;
+          brez++;
+          for (const l of PREVEDENI) assert.equal(localTopic(t, l).name, imena(l).teme[t.id] || t.name, `${l} ${t.id}`);
+        }
+    }
+  assert.ok(brez > 100, String(brez));
 });

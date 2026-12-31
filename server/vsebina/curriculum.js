@@ -59,6 +59,9 @@ const IMENA = Object.fromEntries(
 );
 // Fakultetne poti in slovenske teme brez zgornjih vnosov: angleška imena po slovenskem imenu (server/prevodi/imena.js).
 const enFaks = (t, ui) => (contentLanguage(ui) === "en" && (t?.path ? !BUILT[t.path]?.region : true) ? { ...t, name: imeEn(t.name) || t.name, goals: imeEn(t.goals) || t.goals, unit: imeEn(t.unit) || t.unit } : t);
+// Ime po slovarju samo, kadar je v jeziku tudi vsebina: hrvaškemu, nemškemu, italijanskemu in madžarskemu učencu je lekcija
+// slovenska, zato tema brez prevoda v njegov jezik obdrži slovensko ime (kot pred angleščino), ne angleškega.
+const imeVsebine = (sl, ui) => (contentLanguage(ui) === "en" ? imeEn(sl) : null);
 const enTema = (id) => (EN[id] || "").split("|").map((x) => x.trim());
 // id slovenske teme, po katerem so prevodi (null: tema nima prevodov)
 const slId = (t) => (t.sl ? t.base[0] : t.path && !BUILT[t.path]?.region && BUILT[t.path]?.school !== "UNI" ? t.id : null);
@@ -67,7 +70,7 @@ export function localTopic(t, ui) {
   if (!id) return t && enFaks(t, ui);
   const sl = t.sl ? { name: t.sl.name, goals: t.sl.goals, unit: t.sl.unit ?? t.unit } : { name: t.name, goals: t.goals, unit: t.unit };
   const [enName, enGoals] = t.sl ? [t.name === sl.name ? null : t.name, t.goals === sl.goals ? null : t.goals] : enTema(id);
-  const en = { name: enName || IMENA.en.teme[id] || imeEn(sl.name), goals: enGoals || IMENA.en.cilji[id] || imeEn(sl.goals), unit: EN_UNITS[sl.unit] || imeEn(sl.unit) };
+  const en = { name: enName || IMENA.en.teme[id] || imeVsebine(sl.name, ui), goals: enGoals || IMENA.en.cilji[id] || imeVsebine(sl.goals, ui), unit: EN_UNITS[sl.unit] || imeVsebine(sl.unit, ui) };
   const pick = (field) => {
     for (const c of uiChain(ui)) {
       if (c === "sl") return sl[field];
@@ -83,7 +86,7 @@ export function localUnitTitle(u, ui) {
   if (!sl) return (contentLanguage(ui) === "en" && imeEn(u?.title)) || u?.title;
   for (const c of uiChain(ui)) {
     if (c === "sl") return sl;
-    const v = c === "en" ? EN_UNITS[sl] || imeEn(sl) : IMENA[c]?.sklopi[sl];
+    const v = c === "en" ? EN_UNITS[sl] || imeVsebine(sl, ui) : IMENA[c]?.sklopi[sl];
     if (v) return v;
   }
   return sl;
