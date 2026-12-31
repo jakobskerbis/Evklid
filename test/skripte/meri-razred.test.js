@@ -16,7 +16,7 @@ test("meri-razred: kratek krog s 3 učenci", { timeout: 180_000 }, () => {
     const json = path.join(dir, "izid.json");
     const r = spawnSync(
       process.execPath,
-      ["--disable-warning=ExperimentalWarning", path.join(ROOT, "scripts", "meritve", "meri-razred.mjs"), "--ucencev", "3", "--trajanje", "5", "--premor", "300", "--zacetek", "0", "--anglesko", "0.5", "--json", json],
+      ["--disable-warning=ExperimentalWarning", path.join(ROOT, "scripts", "meritve", "meri-razred.mjs"), "--ucencev", "3", "--trajanje", "5", "--premor", "300", "--zacetek", "0", "--json", json],
       { cwd: ROOT, encoding: "utf8", env: { ...process.env, NODE_TEST_CONTEXT: "" }, timeout: 170_000 },
     );
     assert.equal(r.status, 0, r.stderr.slice(-2000));
@@ -24,7 +24,6 @@ test("meri-razred: kratek krog s 3 učenci", { timeout: 180_000 }, () => {
     assert.equal(izid.preziveo, true);
     assert.equal(izid.skupaj.napak, 0, JSON.stringify(izid.vrste));
     assert.ok(izid.skupaj.n > 0);
-    assert.match(r.stdout, /Angleški vmesnik: 1 učencev/);
     const vrste = izid.vrste.map((v) => v.vrsta);
     for (const v of ["odpri aplikacijo: stran z začetnimi podatki", "paket vaj brez povezave (enkrat na dan)"]) assert.ok(vrste.includes(v), v);
     for (const v of izid.vrste) assert.ok(v.p50 <= v.p95 && v.p95 <= v.max, v.vrsta);

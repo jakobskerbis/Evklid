@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { getPath, getTopic, listPaths, localTopic, localUnitTitle } from "../../server/vsebina/curriculum.js";
+import { getPath, getTopic, localTopic, localUnitTitle } from "../../server/vsebina/curriculum.js";
 import { EN, EN_UNITS, INT_LEVELS } from "../../server/vsebina/region-curricula.js";
 import { LIVE_UI_LANGUAGES } from "../../public/i18n/languages.js";
 import { openDb } from "../../server/db.js";
@@ -69,16 +69,12 @@ test("veriga jezikov: srbščina dobi hrvaška imena, francoščina angleška; s
   assert.equal(localTopic(si, "de").name, "Wurzelgleichungen");
   assert.equal(localTopic(si, "sl").name, si.name);
   assert.equal(localUnitTitle(getPath("MAT-SS-2").units[0], "hu"), "Hatványok és gyökök");
-  // Indijska pot ima svoja angleška imena; fakultetne teme zunaj angleščine ostanejo, kot so (tudi sklop).
+  // Indijska pot ima svoja angleška imena; fakultetne teme ostanejo, kot so (tudi sklop).
   const ind = getTopic("MAT-IN-8/squares-and-their-patterns");
   assert.equal(localTopic(ind, "de").name, ind.name);
   const uni = getTopic("UNI-ULFKKT-MAT/odvod-funkcije");
   assert.ok(uni, "fakultetna tema");
-  for (const l of LIVE_UI_LANGUAGES.filter((x) => x !== "en")) assert.deepEqual(localTopic(uni, l), uni, l);
-  // Angleščina (ADR-000164): sklop fakultete ima angleško ime (imena-tem/en-faks.json), id in pot ostaneta.
-  const en = localTopic(uni, "en");
-  assert.equal(en.unit, "The derivative");
-  assert.deepEqual([en.id, en.path, en.unitIndex], [uni.id, uni.path, uni.unitIndex]);
+  for (const l of LIVE_UI_LANGUAGES) assert.deepEqual(localTopic(uni, l), uni, l);
 });
 
 test("učna pot nemškega učenca: imena tem in sklopov v nemščini", () => {
@@ -94,20 +90,4 @@ test("učna pot nemškega učenca: imena tem in sklopov v nemščini", () => {
     for (const t of u.topics) assert.ok(imenaDe.has(t.name), t.name);
   }
   assert.ok(imenaDe.has(view.next.name));
-});
-
-test("tema brez prevoda v jezik vmesnika obdrži slovensko ime, kadar je slovenska tudi lekcija (hr, de, it, hu)", () => {
-  const en = imena("en");
-  let brez = 0;
-  for (const s of ["MAT", "FIZ", "KEM", "BIO", "NAR"])
-    for (const p of listPaths(s)) {
-      if (getPath(p.key).region) continue;
-      for (const u of getPath(p.key).units)
-        for (const t of u.topics) {
-          if (EN[t.id] || en.teme[t.id]) continue;
-          brez++;
-          for (const l of PREVEDENI) assert.equal(localTopic(t, l).name, imena(l).teme[t.id] || t.name, `${l} ${t.id}`);
-        }
-    }
-  assert.ok(brez > 100, String(brez));
 });

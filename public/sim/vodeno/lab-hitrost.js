@@ -11,7 +11,6 @@
 // - tiosulfat: »V bučki je V mL raztopine tiosulfata …[, segreto …]«, »Prilil si 5 mL HCl …«, »Križ je izginil po t s«;
 //   »Križ je še precej viden« (prezgodaj ustavljeno) ali »Raztopina je že povsem motna« (prepozno) meritev pokvarita.
 import { stevilo, celica } from "../lab-vodeno-pomoc.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 const KISLINA = /Na tehtnici je bučka s 40 mL HCl \(([\d,]+) mol\/L(, segreta)?/;
 const MARMOR = /Dodal si ([\d,]+) g marmorja(?: \(([^)]+)\))?( in vrat zamašil z vato)?/;
@@ -123,7 +122,7 @@ export default {
       namig: "Če se pri dvakrat večji koncentraciji tudi začetna hitrost poveča dvakrat, je reakcija 1. reda glede na kislino.",
       zakaj: "Točke ležijo približno na premici skozi izhodišče: začetna hitrost je sorazmerna s c(HCl). Reakcija je 1. reda glede na klorovodikovo kislino.",
       poudari: ["prikaži"],
-      done: (c) => /^marmor/.test(c.par("poskus")) && c.par("prikaži") === kotNaZaslonu("začetna hitrost"),
+      done: (c) => /^marmor/.test(c.par("poskus")) && c.par("prikaži") === "začetna hitrost",
     },
     {
       naslov: "Tiosulfat: kdaj križ izgine?",

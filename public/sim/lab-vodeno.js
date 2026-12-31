@@ -9,7 +9,6 @@ import { stanjePoskusa } from "./lab.js";
 import { KORAKI, stevilo } from "./lab-vodeno-koraki.js";
 import { MATURA } from "./lab-matura-naloge.js";
 import { maturaKartica } from "./lab-matura.js";
-import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 
 export const imaVodeno = (key) => Object.hasOwn(KORAKI, key);
 
@@ -25,8 +24,8 @@ export function kontekst(root, dnevnik) {
   const glava = (st.measurements?.stolpci || []).map((g) => g.replace(/\s+/g, " ").trim());
   const vrstice = (st.measurements?.vrstice || []).map((r) => Object.fromEntries(glava.map((g, i) => [g, r[i] ?? ""])));
   return {
-    par: (ime) => par.get(nizko(kotNaZaslonu(ime))) ?? "",
-    num: (ime) => stevilo(par.get(nizko(kotNaZaslonu(ime)))),
+    par: (ime) => par.get(nizko(ime)) ?? "",
+    num: (ime) => stevilo(par.get(nizko(ime))),
     bilo: (re, vrsta) => dnevnik.some((d) => re.test(d.t) && (!vrsta || d.k === vrsta)),
     vrstice,
     dnevnik: dnevnik.map((d) => d.t), // vse vrstice dnevnika od začetka vodenja, najstarejša prva
@@ -53,7 +52,7 @@ export function kontekst(root, dnevnik) {
 
 // Kontrola, ki jo korak obkroži: gumb, stikalo ali oznaka drsnika/seznama/skupine, katere besedilo se začne s `t`.
 function najdi(root, t) {
-  const want = nizko(kotNaZaslonu(t));
+  const want = nizko(t);
   for (const el of root.querySelectorAll("button, .demo-check, .demo-slider-label, legend, [role=radiogroup][aria-label], input[aria-label]")) {
     if (el.closest(".lab-vod-wrap")) continue;
     const txt = nizko(el.matches("[aria-label]:not(button)") ? el.getAttribute("aria-label") : besedilo(el));

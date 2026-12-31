@@ -4,7 +4,7 @@
 // Enako kot public/offline.js v spletni aplikaciji, le da je shramba SQLite namesto localStorage.
 import Storage from "expo-sqlite/kv-store";
 import { checkAnswer } from "../../../server/practice/check.js";
-import { isStalePack, offlineTask, preveriOdgovor } from "../../../public/enote-izbira.js";
+import { isStalePack, offlineTask } from "../../../public/enote-izbira.js";
 import brand from "../../../brand.json";
 import { api } from "./api";
 import { offlineKljuc, preseliStare } from "./zasebnost.js";
@@ -114,7 +114,7 @@ export function offlineHint(step: number) {
 
 export function offlineAnswer(sid: number, taskId: string, answer: string) {
   if (!current || current.id !== taskId) return null;
-  const res: any = preveriOdgovor(checkAnswer, current.answer, answer, { convert: true, text: current.task?.text });
+  const res: any = checkAnswer(current.answer, answer, { convert: true, text: current.task?.text });
   const out = { kind: res.kind, message: res.message || null, code: res.code, params: res.params || {}, offline: true };
   if (["format", "unit", "simplify"].includes(res.kind)) return { ...out, retry: true };
   current.attempts += 1;

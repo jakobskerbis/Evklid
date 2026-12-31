@@ -1,5 +1,4 @@
-// Stran za šole (/sole): obrazec za naročilo ali povpraševanje. Angleška stran: server/jedro/strani-en.js (<html lang="en">).
-  var EN = document.documentElement.lang === "en";
+// Stran za šole (/sole): obrazec za naročilo ali povpraševanje.
   // »Podari Evklid«: razdelek in števec podarjenih mesecev (/api/podari, samo z računi; brez njega ostane skrit).
   (function () {
     var box = document.getElementById("podari");
@@ -23,7 +22,7 @@
     if (!f) return; // naročila zaprta (server/accounts/sole.js soleNarocilaOdprta): na strani ni obrazca
     var prices = {};
     try { prices = JSON.parse(f.getAttribute("data-prices")); } catch (e) {}
-    var fmt = function (x) { var w = Number.isInteger(x); return x.toLocaleString(EN ? "en-GB" : "sl-SI", { style: "currency", currency: "EUR", minimumFractionDigits: w ? 0 : 2, maximumFractionDigits: w ? 0 : 2 }); };
+    var fmt = function (x) { var w = Number.isInteger(x); return x.toLocaleString("sl-SI", { style: "currency", currency: "EUR", minimumFractionDigits: w ? 0 : 2, maximumFractionDigits: w ? 0 : 2 }); };
     var today = new Date();
     var iso = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
     f.startDate.min = iso(today);
@@ -42,7 +41,7 @@
       var plan = (f.querySelector('input[name="plan"]:checked') || {}).value;
       var el = document.getElementById("estimate");
       if (!plan || !Number.isInteger(n) || n < 1 || n > Number(f.dataset.maxStudents || 5000)) { el.textContent = ""; return; }
-      el.textContent = (EN ? "Approximately: " : "Okvirno: ") + n + " × " + fmt(prices[plan]) + " = " + fmt(n * prices[plan]) + (EN ? " per year" : " na leto");
+      el.textContent = "Okvirno: " + n + " × " + fmt(prices[plan]) + " = " + fmt(n * prices[plan]) + " na leto";
     };
     f.addEventListener("input", estimate);
     f.addEventListener("change", estimate);
@@ -52,8 +51,7 @@
       err.hidden = true;
       var bad = Array.prototype.find.call(f.querySelectorAll("input, textarea"), function (i) { return !i.closest(".hp") && !i.closest("[hidden]") && !i.checkValidity(); });
       if (bad) {
-        var polje = (bad.closest("label").firstChild.textContent || "").replace(/\((?:neobvezno|optional)\)/, "").trim();
-        err.textContent = EN ? (bad.name === "consent" ? "To reply, we need your consent to contact you." : "Please check the field: " + polje + ".") : bad.name === "consent" ? "Za odgovor potrebujemo vaše soglasje, da vas kontaktiramo." : "Preverite polje: " + polje + ".";
+        err.textContent = bad.name === "consent" ? "Za odgovor potrebujemo vaše soglasje, da vas kontaktiramo." : "Preverite polje: " + (bad.closest("label").firstChild.textContent || "").replace(/\(neobvezno\)/, "").trim() + ".";
         err.hidden = false;
         bad.focus();
         return;
@@ -66,21 +64,19 @@
         plan: (f.querySelector('input[name="plan"]:checked') || {}).value, students: Number(f.students.value), startDate: f.startDate.value,
         note: f.note.value, consent: f.consent.checked, website: f.website.value
       };
-      fetch("/api/school-orders", { method: "POST", headers: EN ? { "Content-Type": "application/json", "X-Evklid-Jezik": "en" } : { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      fetch("/api/school-orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (x) {
-          if (!x.ok) throw new Error(x.d.error || (EN ? "Sending failed. Please try again." : "Pošiljanje ni uspelo. Poskusite znova."));
+          if (!x.ok) throw new Error(x.d.error || "Pošiljanje ni uspelo. Poskusite znova.");
           var box = document.getElementById("order-box");
           box.className = "ok-box";
           box.setAttribute("role", "status");
-          box.innerHTML = EN
-            ? "<h3>Thank you, we have received your order.</h3><p>Order number: <b></b></p><p>We will reply to the e-mail address you gave with a pro forma invoice or with questions. Quote the number if you write to us.</p>"
-            : "<h3>Hvala, naročilo smo prejeli.</h3><p>Številka naročila: <b></b></p><p>Odgovorimo vam na navedeni e-naslov s predračunom ali z vprašanji. Številko navedite, če nam pišete.</p>";
+          box.innerHTML = "<h3>Hvala, naročilo smo prejeli.</h3><p>Številka naročila: <b></b></p><p>Odgovorimo vam na navedeni e-naslov s predračunom ali z vprašanji. Številko navedite, če nam pišete.</p>";
           box.querySelector("b").textContent = x.d.number || "–";
           box.scrollIntoView({ block: "center" });
         })
         .catch(function (ex) {
-          err.textContent = ex.message === "Failed to fetch" ? (EN ? "No connection. Please try again." : "Ni povezave. Poskusite znova.") : ex.message;
+          err.textContent = ex.message === "Failed to fetch" ? "Ni povezave. Poskusite znova." : ex.message;
           err.hidden = false;
           btn.disabled = false;
         });

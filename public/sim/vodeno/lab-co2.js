@@ -3,7 +3,6 @@
 // »Z merilnim valjem si v bučko nalil 30 mL. Tekočina: …«, »Na tehtalni ladjici si stehtal 1,00 g sode …«,
 // »Začetna masa bučke s snovmi …« (reakcija se je začela), »Apnica se je pomotnila …«, »Trska je ugasnila …«.
 import { stevilo } from "../lab-vodeno-pomoc.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 export const NALIL = /Z merilnim valjem si v bučko nalil ([\d,]+) mL\. Tekočina: (.+)\./;
 const SODA = /Na tehtalni ladjici si stehtal ([\d,]+) g sode/;
@@ -39,7 +38,7 @@ export default {
       namig: "Apnica je bistra nasičena raztopina kalcijevega hidroksida, Ca(OH)₂.",
       zakaj: "Ves plin, ki bo nastal v bučki, bo moral skozi apnico. Tako ga boš lahko preizkusil.",
       poudari: ["zamašek", "v epruveti"],
-      done: (c) => c.par("zamašek") === kotNaZaslonu("zamašek s cevko") && /^apnica/.test(c.par("v epruveti")),
+      done: (c) => c.par("zamašek") === "zamašek s cevko" && /^apnica/.test(c.par("v epruveti")),
     },
     {
       naslov: "Vklopi samodejni zapis mase",

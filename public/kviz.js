@@ -1,7 +1,6 @@
 // Kviz v živo za razred: učitelj ga vodi na projektorju (ucitelj.html), učenci odgovarjajo v Ligah.
 // Strežnik: server/igre/kviz.js. Oba pogleda vprašata strežnik vsakih 1,5 s; čas teče po uri strežnika.
-import { t, currentLang } from "./i18n.js";
-import { vzdevekZaPrikaz } from "./vzdevek.js";
+import { t } from "./i18n.js";
 import { icon, hydrateIcons } from "./icons.js";
 import { LOCILO, zdruzi } from "./datum.js";
 
@@ -25,7 +24,7 @@ async function call(url, { method = "GET", body, headers = {} } = {}) {
 }
 
 // Naslov okna: »Kviz v živo · 7.a · tema«; imena v <bdi>, da se v RTL ne pomešajo.
-const titleHtml = (...names) => zdruzi([esc(t("kv.live")), ...names.filter(Boolean).map((n) => `<bdi>${esc(vzdevekZaPrikaz(n, currentLang()))}</bdi>`)]);
+const titleHtml = (...names) => zdruzi([esc(t("kv.live")), ...names.filter(Boolean).map((n) => `<bdi>${esc(n)}</bdi>`)]);
 
 // Okno čez ves zaslon; zapre se z gumbom ali Esc. Vrne { dlg, body, foot, close }.
 // Fokus gre na naslov (bralnik zaslona ga prebere), ne na gumb za zapiranje.
@@ -82,7 +81,7 @@ function timer(el) {
 
 const boardHtml = (rows, total, me = null) =>
   `<ol class="kv-board">${rows
-    .map((r) => `<li${r.nick === me ? ' class="me"' : ""}><span class="kv-rank">${r.rank}.</span><bdi>${esc(vzdevekZaPrikaz(r.nick, currentLang()))}</bdi><b>${r.score}</b>${total ? `<small>${esc(t("kv.correctOf", { n: r.correct, total }))}</small>` : ""}</li>`)
+    .map((r) => `<li${r.nick === me ? ' class="me"' : ""}><span class="kv-rank">${r.rank}.</span><bdi>${esc(r.nick)}</bdi><b>${r.score}</b>${total ? `<small>${esc(t("kv.correctOf", { n: r.correct, total }))}</small>` : ""}</li>`)
     .join("")}</ol>`;
 
 // Odgovor, ki je prišel pozneje od novejšega (poizvedba je bila na poti med klikom), ne sme stanja vrniti nazaj.
@@ -128,7 +127,7 @@ export function hostQuiz({ code, key, game, onClose }) {
     if (k === shown && v.state === "lobby") {
       // čakalnica: samo vzdevki, gumbi ostanejo (sicer bi klik ob osvežitvi zgrešil, fokus bi skakal)
       $(s.body, ".kv-count").textContent = t("kv.joined", { n: v.players });
-      $(s.body, ".kv-nicks").innerHTML = (v.nicks || []).map((n) => `<span class="code-chip"><bdi>${esc(vzdevekZaPrikaz(n, currentLang()))}</bdi></span>`).join("");
+      $(s.body, ".kv-nicks").innerHTML = (v.nicks || []).map((n) => `<span class="code-chip"><bdi>${esc(n)}</bdi></span>`).join("");
       return;
     }
     if (k === shown) return;
@@ -138,7 +137,7 @@ export function hostQuiz({ code, key, game, onClose }) {
     if (v.state === "lobby") {
       html = `<div class="kv-lobby"><p class="kv-big">${esc(t("kv.joinHow"))}</p>
         <p class="kv-count">${esc(t("kv.joined", { n: v.players }))}</p>
-        <div class="kv-nicks">${(v.nicks || []).map((n) => `<span class="code-chip"><bdi>${esc(vzdevekZaPrikaz(n, currentLang()))}</bdi></span>`).join("")}</div></div>`;
+        <div class="kv-nicks">${(v.nicks || []).map((n) => `<span class="code-chip"><bdi>${esc(n)}</bdi></span>`).join("")}</div></div>`;
     } else if (v.state === "question") {
       html = `${head(v)}<div class="kv-q" dir="auto">${q.html}</div>
         ${q.options ? `<ol class="kv-opts">${q.options.map((o, i) => `<li><span class="kv-l">${LETTERS[i]}</span><span>${o}</span></li>`).join("")}</ol>` : ""}

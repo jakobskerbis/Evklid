@@ -19,7 +19,6 @@ import { stageCode, stageCodeSql } from "../../public/stopnja.js";
 import { ensureAvatarTables, publicAvatar } from "./avatar.js";
 import { AWARD_MIN } from "../../public/zbirke.js";
 import { nameHasContact, NAME_CONTACT_ERROR, stripInvisible } from "../../public/ime-skupine.js";
-import { PRIDEVNIKI, ZIVALI } from "../../public/vzdevek.js";
 
 export const TIERS = ["Bronasta", "Srebrna", "Zlata", "Safirna", "Rubinasta", "Smaragdna", "Diamantna"];
 export const LEAGUE = {
@@ -32,8 +31,8 @@ export const LEAGUE = {
   maxFailedJoins: 10, // na uro, proti ugibanju kod
 };
 
-const ADJ = PRIDEVNIKI.map(([sl]) => sl);
-const ANIMALS = ZIVALI.map(([sl]) => sl);
+const ADJ = ["Hitri", "Bistri", "Tihi", "Pogumni", "Modri", "Zvedavi", "Iskrivi", "Veseli", "Drzni", "Zlati", "Srebrni", "Spretni", "Mirni", "Žareči", "Nebesni", "Vztrajni"];
+const ANIMALS = ["Ris", "Sokol", "Delfin", "Medved", "Lisjak", "Volk", "Jež", "Orel", "Tiger", "Pingvin", "Bober", "Kit", "Gepard", "Zmaj", "Jelen", "Kozorog"];
 const NICK_RE = new RegExp(`^(${ADJ.join("|")}) (${ANIMALS.join("|")}) ([1-9][0-9]?)$`);
 
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // brez 0/O in 1/I

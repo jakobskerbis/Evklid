@@ -1,5 +1,5 @@
 // Gradiva ob lekciji: povzetek na eni strani, kratek video in delovni list za tisk z rešitvami (strežnik: server/vsebina/gradiva.js).
-import { t, jezikVsebine } from "./i18n-osnova.js";
+import { t } from "./i18n-osnova.js";
 import { icon } from "./icons.js";
 import { zavrzi } from "./odgovor.js";
 
@@ -11,7 +11,7 @@ const LABEL = { povzetek: "gr.povzetek", "delovni-list": "gr.delovni", video: "g
 export async function gradivaHtml(studentId, topicId) {
   let d;
   try {
-    const r = await fetch(`/api/students/${studentId}/gradiva?topic=${encodeURIComponent(topicId)}${jezikVsebine()}`);
+    const r = await fetch(`/api/students/${studentId}/gradiva?topic=${encodeURIComponent(topicId)}`);
     if (!r.ok) return zavrzi(r), "";
     d = await r.json();
   } catch {
@@ -103,9 +103,9 @@ export function wireGradiva(root, studentId) {
       say(root, "");
       if (btn.dataset.gradivo === "video") return openVideo(studentId, btn.dataset.topic, (m) => say(root, m));
       if (btn.dataset.gradivo === "poskus" || btn.dataset.gradivo === "projekt")
-        return openPrintable(`/api/students/${studentId}/gradiva/stran?vrsta=${btn.dataset.gradivo}&topic=${encodeURIComponent(btn.dataset.topic)}${jezikVsebine()}`, (m) => say(root, m));
+        return openPrintable(`/api/students/${studentId}/gradiva/stran?vrsta=${btn.dataset.gradivo}&topic=${encodeURIComponent(btn.dataset.topic)}`, (m) => say(root, m));
       if (btn.dataset.gradivo === "delovni-list")
-        return openPrintable(`/api/students/${studentId}/gradiva/delovni-list?topic=${encodeURIComponent(btn.dataset.topic)}${jezikVsebine()}`, (m) => say(root, m));
+        return openPrintable(`/api/students/${studentId}/gradiva/delovni-list?topic=${encodeURIComponent(btn.dataset.topic)}`, (m) => say(root, m));
     });
   });
 }
@@ -115,14 +115,11 @@ export function wireGradiva(root, studentId) {
 // v simulaciji (nastavi drsnik, klikni gumb). Ko je branje vklopljeno, čas čaka, da glas konča stavek.
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
-function applyAction(simEl, a0, tries = 0) {
-  // Angleška simulacija ima prevedene oznake (a.target), simulacija brez prevoda slovenske (a.sl).
-  const jeTu = (x) => [...simEl.querySelectorAll("input[aria-label], select[aria-label], button, [role=button], label.demo-check")].some((e) => e.getAttribute("aria-label")?.trim() === x || e.textContent.trim() === x);
-  const a = a0.sl && !jeTu(a0.target) && jeTu(a0.sl.target) ? { ...a0, ...a0.sl } : a0;
+function applyAction(simEl, a, tries = 0) {
   const field = [...simEl.querySelectorAll("input[aria-label], select[aria-label]")].find((x) => x.getAttribute("aria-label") === a.target);
   if (a.do === "set" && field?.tagName === "SELECT") {
     // Vrednost možnosti ali njen napis (avtor vidi napis).
-    const o = [a.value, a0.sl?.value].map((v) => [...field.options].find((x) => x.value === v) || [...field.options].find((x) => x.textContent.trim() === v)).find(Boolean);
+    const o = [...field.options].find((x) => x.value === a.value) || [...field.options].find((x) => x.textContent.trim() === a.value);
     if (o) {
       field.value = o.value;
       field.dispatchEvent(new Event("change", { bubbles: true }));
@@ -140,7 +137,7 @@ function applyAction(simEl, a0, tries = 0) {
     const c = [...simEl.querySelectorAll("label.demo-check")].find((x) => x.textContent.trim() === a.target)?.querySelector("input");
     if (c) return c.click(), true;
     // Gumbi »Prikaz na grafu« (sim/prikaz.js) se pojavijo z zamikom: v prvem prizoru jih počakamo.
-    if (tries < 10 && simEl.isConnected) return setTimeout(() => applyAction(simEl, a0, tries + 1), 150), true;
+    if (tries < 10 && simEl.isConnected) return setTimeout(() => applyAction(simEl, a, tries + 1), 150), true;
   }
   console.warn(`Video: v simulaciji ni »${a.target}«.`);
   return false;
@@ -150,7 +147,7 @@ export async function openVideo(studentId, topicId, onError) {
   stop();
   let v;
   try {
-    const r = await fetch(`/api/students/${studentId}/gradiva/video?topic=${encodeURIComponent(topicId)}${jezikVsebine()}`);
+    const r = await fetch(`/api/students/${studentId}/gradiva/video?topic=${encodeURIComponent(topicId)}`);
     const d = await r.json().catch(() => ({}));
     if (!r.ok) return onError(d.code && t(d.code) !== d.code ? t(d.code) : d.error || t("common.error", { status: r.status }));
     v = d;
@@ -181,8 +178,8 @@ export async function openVideo(studentId, topicId, onError) {
   let voice = null;
   // Prvi prizor začne šele, ko vemo, ali je glas (Chrome glasove naloži z zamikom).
   const voiceKnown = voiceReady().then((x) => {
-    voice = v.textLang === "en" ? null : x; // angleški video ima samo podnapise
-    if (!voice) (voiceBox.checked = false), (voiceBox.disabled = true), $(".gr-video-voice").setAttribute("title", t("gr.noVoice"));
+    voice = x;
+    if (!x) (voiceBox.checked = false), (voiceBox.disabled = true), $(".gr-video-voice").setAttribute("title", t("gr.noVoice"));
   });
   // waited: koliko sekund čas že stoji zaradi branja; če glas ne javi konca (znana napaka brskalnikov), gremo naprej.
   let time = 0, next = 0, playing = false, last = 0, talking = false, waited = 0, raf = 0, run = 0, loading = false;

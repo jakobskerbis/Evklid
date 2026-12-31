@@ -19,7 +19,6 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { checkLessonSource, veljavenDatumPregleda } from "./lesson-check.js";
-import { primerjajPrevod } from "./prevod-preverjanje.js";
 import { lessonSource, parseLesson } from "./textbook.js";
 import { validatePaper, ourPaperIds } from "../izpiti/our-papers.js";
 import { PAPER_STRUCTURES } from "../izpiti/our-paper-structures.js";
@@ -139,22 +138,14 @@ function izDatoteke(file, cache, key, zgradi) {
 // Oznake lekcije teme. Program preveri besedilo, ki ga učenec vidi, enkrat na različico datoteke (~25 ms); oznake se
 // iz dokazov sestavijo ob vsakem klicu (datum pregleda, svežina dokaza Lean).
 const lessonCache = new Map(); // datoteka -> { mtime, size, meta, preverjanje, sha }
-// lang "en": oznake angleškega prevoda: korake preračuna program v izvirniku, prevod mora imeti iste formule, števila in
-// odgovore (primerjajPrevod); učiteljev pregled in dokaza Lean veljata za slovenski izvirnik, zato ju prevod ne prevzame.
-export function oznakeLekcije(topicId, { danes = new Date(), lean = leanDokazi(), lang = "sl" } = {}) {
-  const src = lessonSource(topicId, lang);
+export function oznakeLekcije(topicId, { danes = new Date(), lean = leanDokazi() } = {}) {
+  const src = lessonSource(topicId);
   if (!src) return null;
   const hit = izDatoteke(src.file, lessonCache, src.file, (buf) => {
     const text = buf.toString("utf8");
     let preverjanje = null;
     try {
-      const izvirnik = src.lang ? fs.readFileSync(lessonSource(topicId).file, "utf8") : null;
-      const r = checkLessonSource(izvirnik ?? text, src.id);
-      if (izvirnik) {
-        const p = primerjajPrevod(izvirnik, text);
-        if (p.zastarelo) r.errors.push("prevod ni iz trenutnega izvirnika");
-        r.errors.push(...p.napake);
-      }
+      const r = checkLessonSource(text, src.id);
       preverjanje = { napake: r.errors.length, koraki: (r.calcChecked || 0) + (r.identitiesChecked || 0) };
     } catch {
       preverjanje = null; // program ni mogel preveriti: brez oznake »strojno«
@@ -166,7 +157,7 @@ export function oznakeLekcije(topicId, { danes = new Date(), lean = leanDokazi()
   const l = lean.get(rel);
   const { meta } = hit;
   return oznakeIzDokazov(
-    { stanje: meta.stanje, pregledal: (!src.lang && meta.pregledal) || null, pregledano: meta.pregledano || null, preverjanje: hit.preverjanje, lean: l ? { izreki: l.izreki, svez: l.sha === hit.sha } : null },
+    { stanje: meta.stanje, pregledal: meta.pregledal || null, pregledano: meta.pregledano || null, preverjanje: hit.preverjanje, lean: l ? { izreki: l.izreki, svez: l.sha === hit.sha } : null },
     danes,
   );
 }

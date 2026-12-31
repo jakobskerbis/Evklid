@@ -28,12 +28,12 @@ function st(x, d = 1) {
   if (Math.abs(x) < 0.5 * 10 ** -d) x = 0;
   let [c, dec] = Math.abs(x).toFixed(d).split(".");
   if (c.length > 4) c = c.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return (x < 0 ? "−" : "") + c + (dec ? `.${dec}`.replace(".", ",") : "");
+  return (x < 0 ? "−" : "") + c + (dec ? "," + dec : "");
 }
 const cm = (x) => st(x) + NB + "cm";
 const cm2 = (x) => st(x) + NB + "cm²";
 const cm3 = (x) => st(x) + NB + "cm³";
-const kratko = (x) => st(x, 1).replace(/[.,]0$/, "");
+const kratko = (x) => st(x, 1).replace(/,0$/, "");
 
 // Formule v izpisih (nadzor s tex: true) so KaTeX s pravimi ulomki (j, 12. 11. 2026: »Popravi take formule povsod«):
 // zapis iz preglednic (a³√2/12) → LaTeX. Ulomke prepišemo na roke (pri O · v/3 je v števcu O · v, ne le v), ostalo
@@ -1640,7 +1640,7 @@ export function zgradi(THREE, ctx) {
         return `${enacba("r", P.Rv[0], P.Rv[1](S.a))}\n${enacba("R", P.Ro[0], P.Ro[1](S.a))}`;
       } },
       { tip: "izpis", id: "euler", oznaka: "Oglišča, robovi, ploskve", vidno: () => !!ORP[S.telo], vrednost: () => euler(S.telo) || "Eulerjeva formula velja za telesa z ravnimi ploskvami" },
-      { tip: "izpis", id: "elementi", oznaka: "Evklidovi Elementi", vrednost: () => { const t = ELEMENTI[S.telo]; return /^v /.test(t) ? t[0].toUpperCase() + t.slice(1) : "Evklid, Elementi, " + t; } },
+      { tip: "izpis", id: "elementi", oznaka: "Evklidovi Elementi", vrednost: () => { const t = ELEMENTI[S.telo]; return t.startsWith("v ") ? "V" + t.slice(1) : "Evklid, Elementi, " + t; } },
       { tip: "izpis", id: "zakaj5", oznaka: "Zakaj je pravilnih teles samo 5?", vidno: () => S.skupina === "platonova", vrednost: () => ZAKAJ_PET },
       { tip: "drsnik", id: "razpri", oznaka: "Razpri mrežo", min: 0, max: 1, korak: 0.01, vrednost: S.razpri, ob: ob("razpri"), vidno: () => S.telo !== "krogla" },
       { tip: "izpis", id: "mreza", oznaka: "Mreža", vrednost: () => mrezaBesedilo() },

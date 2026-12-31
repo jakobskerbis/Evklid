@@ -34,7 +34,6 @@ import { odtisVprasanja } from "../practice/odtis.js";
 import { lokalnaVrsta, nujnoZa } from "../instruktor/nujno.js";
 import { SCHOOL_SUBJECTS } from "../vsebina/subjects.js";
 import { stopnja } from "../../public/stopnja.js";
-import { contentLanguage } from "../../public/i18n/languages.js";
 import { MAX_FROM_NOTES } from "../instruktor/flashcards.js";
 
 // »Vaja iz testa« (server/napredek/vaja-iz-lista.js) je privzeto izklopljena (j, 18. 11. 2026): vklopi jo EVKLID_VAJA_IZ_TESTA=1,
@@ -288,11 +287,11 @@ export const topicView = (id) => {
 
 // Naloga kviza: id = tema|stopnja|seme|generator|odtis (strežnik jo ob odgovoru sestavi znova, pravilnega odgovora ne
 // pošlje vnaprej). Generator in odtis (AUDIT-263): po posodobitvi se odgovor ne oceni proti drugi nalogi.
-function sestavi(topicId, level, seed, generator = null, jezik = "sl") {
+function sestavi(topicId, level, seed, generator = null) {
   if (!hasGenerator(topicId)) return null;
   let task;
   try {
-    task = toChoice(generateTask(topicId, level, seed, jezik, null, generator));
+    task = toChoice(generateTask(topicId, level, seed, "sl", null, generator));
   } catch {
     return null;
   }
@@ -306,9 +305,7 @@ function buildTask(id) {
   const task = sestavi(m[1], Number(m[2]), Number(m[3]), m[4]);
   return task && odtisVprasanja(task) === m[5] ? { task } : { zastarel: true };
 }
-// Jezik nalog kviza (id in odtis sta vedno iz slovenske naloge; pravi odgovor je v obeh jezikih isti).
-const jezikNalog = (settings) => (contentLanguage(settings?.language) === "en" ? "en-GB" : "sl");
-export function quizFor(topicIds, rand = () => crypto.randomInt(2 ** 31), jezik = "sl") {
+export function quizFor(topicIds, rand = () => crypto.randomInt(2 ** 31)) {
   const ids = topicIds.filter(hasGenerator);
   const out = [];
   for (let i = 0, tries = 0; ids.length && out.length < QUIZ_SIZE && tries < QUIZ_SIZE * 3; tries++, i++) {
@@ -318,8 +315,7 @@ export function quizFor(topicIds, rand = () => crypto.randomInt(2 ** 31), jezik 
     const task = sestavi(topicId, level, seed);
     // AUDIT-354: kviz slike ne nariše, zato naloge s sliko (task.figure) izpustimo.
     if (!task || task.figure || out.some((q) => q.text === task.text)) continue;
-    const p = jezik === "sl" ? task : sestavi(topicId, level, seed, task.generator, jezik) || task;
-    out.push({ id: [topicId, level, seed, task.generator, odtisVprasanja(task)].join("|"), topic: topicView(topicId)?.name || "", text: p.text, options: p.answer.options.map(String), optionsTex: !!p.options_tex, checked: true });
+    out.push({ id: [topicId, level, seed, task.generator, odtisVprasanja(task)].join("|"), topic: topicView(topicId)?.name || "", text: task.text, options: task.answer.options.map(String), optionsTex: !!task.options_tex, checked: true });
   }
   return out;
 }
@@ -492,7 +488,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
     if (same && !same.ai_off) {
       if (prepis && same.prepis == null) db.prepare("UPDATE zapiski SET prepis = ? WHERE id = ?").run(prepis, same.id);
       same = db.prepare("SELECT * FROM zapiski WHERE id = ?").get(same.id);
-      return res.json(withNujno({ note: noteView(db, s.id, same), quiz: quizFor(parseTopics(same.teme), undefined, jezikNalog(s.settings)), reused: true }));
+      return res.json(withNujno({ note: noteView(db, s.id, same), quiz: quizFor(parseTopics(same.teme)), reused: true }));
     }
     if (!same && db.prepare("SELECT COUNT(*) AS n FROM zapiski WHERE student_id = ?").get(s.id).n >= MAX_NOTES)
       return res.status(409).json({ error: "Imaš že 200 zapiskov. Izbriši stare, da dodaš nove.", code: "zapiski_polno" });
@@ -516,7 +512,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
       if (!r.changes) {
         // Hkratni zahtevek z isto vsebino je bil hitrejši (UNIQUE): njegov rezultat.
         const won = db.prepare("SELECT * FROM zapiski WHERE student_id = ? AND vsebina_hash = ?").get(s.id, hash);
-        return res.json(withNujno({ note: noteView(db, s.id, won), quiz: quizFor(parseTopics(won.teme), undefined, jezikNalog(s.settings)), reused: true }));
+        return res.json(withNujno({ note: noteView(db, s.id, won), quiz: quizFor(parseTopics(won.teme)), reused: true }));
       }
       id = Number(r.lastInsertRowid);
     }
@@ -527,7 +523,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
     res.status(same ? 200 : 201).json(
       withNujno({
         note,
-        quiz: quizFor(topics, undefined, jezikNalog(s.settings)),
+        quiz: quizFor(topics),
         cards: added.map((c) => ({ id: c.id, front: c.front, back: c.back, checked: c.checked })),
         printed,
         ...(dropped ? { not_kept: true } : {}),
@@ -559,7 +555,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
     if (!s) return;
     const r = db.prepare("SELECT * FROM zapiski WHERE id = ? AND student_id = ?").get(noteId(req), s.id);
     if (!r) return res.status(404).json({ error: "Zapisek ne obstaja." });
-    res.json({ note: noteView(db, s.id, r, { full: true }), quiz: quizFor(parseTopics(r.teme), undefined, jezikNalog(s.settings)) });
+    res.json({ note: noteView(db, s.id, r, { full: true }), quiz: quizFor(parseTopics(r.teme)) });
   });
 
   app.delete("/api/students/:id/zapiski/:noteId", (req, res) => {
@@ -577,10 +573,7 @@ export function mountZapiski(app, store, { loadStudent, usage, rightsFor = null,
     if (zastarel) return res.status(409).json({ error: "To vprašanje je iz prejšnje različice Evklida, zato odgovora ne ocenimo. Odpri nov kviz.", code: "zapiski_kviz_star" });
     const choice = req.body?.choice;
     if (!task || !Number.isInteger(choice) || choice < 0 || choice >= task.answer.options.length) return res.status(400).json({ error: "Napačni podatki." });
-    const [, tema, raven, seme, gen] = /^(.+?)\|(\d)\|(\d+)\|([^|]+)/.exec(req.body.task);
-    const jezik = jezikNalog(s.settings);
-    const prikaz = jezik === "sl" ? task : sestavi(tema, Number(raven), Number(seme), gen, jezik) || task;
-    const solution = [].concat(prikaz.solution || []).filter((x) => typeof x === "string").slice(0, 8);
+    const solution = [].concat(task.solution || []).filter((x) => typeof x === "string").slice(0, 8);
     res.json({ ok: choice === task.answer.index, correct: task.answer.index, solution });
   });
 }

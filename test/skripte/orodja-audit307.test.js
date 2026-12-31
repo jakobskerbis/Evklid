@@ -6,7 +6,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { primerjaj } from "../../scripts/meritve/zlati-nabor-ocena.mjs";
 
-const ROOT = path.join(import.meta.dirname, "..", "..");
+const ROOT = path.join(import.meta.dirname, "../..");
 const env = { ...process.env };
 delete env.NODE_TEST_CONTEXT;
 const node = (args) => spawnSync(process.execPath, args, { cwd: ROOT, env, encoding: "utf8", timeout: 60000 });

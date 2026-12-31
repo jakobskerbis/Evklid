@@ -10,7 +10,6 @@
 // Klic iz paketa pred tem ju počaka (offlineApi vrne obljubo). Brez razčlenjevalnika preverjanje dela kot prej.
 let checkAnswer = null;
 let offlineTask = null; // enote pri nalogi iz paketa (public/enote-izbira.js), skupaj s check.js
-let preveriOdgovor = null;
 let MATH = null;
 let preverjanje = null;
 export const pripraviPreverjanje = () =>
@@ -19,7 +18,6 @@ export const pripraviPreverjanje = () =>
       checkAnswer = c.checkAnswer;
       MATH = m;
       offlineTask = e.offlineTask;
-      preveriOdgovor = e.preveriOdgovor;
     },
     (err) => {
       preverjanje = null; // brez povezave in brez kopije: naslednji klic poskusi znova
@@ -281,7 +279,7 @@ export function offlineApi(sid, url, opts = {}) {
       return { steps: steps.slice(0, Math.max(1, Number(body.step) || 1)), total: steps.length, offline: true };
     }
     if (m[2] !== "answer") throw new OfflineError();
-    const res = preveriOdgovor(checkAnswer, lastTask.answer, body.answer, { convert: true, ...((sl) => ({ text: sl?.text, find: sl?.find ?? sl?.data?.find }))(lastTask.izvirnik || lastTask.task), math: MATH });
+    const res = checkAnswer(lastTask.answer, body.answer, { convert: true, text: lastTask.task?.text, find: lastTask.task?.data?.find, math: MATH });
     const out = { kind: res.kind, message: res.message || null, ...(res.code ? { code: res.code, params: res.params || {} } : {}), offline: true };
     if (["format", "unit", "simplify"].includes(res.kind)) return { ...out, retry: true };
     const { topic_id, level, seed, namig, krog, odgovori } = lastTask;

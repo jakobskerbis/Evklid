@@ -8,7 +8,7 @@
 // zato so njegovi t() pravilni že ob nalaganju. Brez top-level await: Safari ima z njim napako, ko modul uvaža več modulov
 // hkrati (WebKit 242740, aplikacija na iPadu se ni izrisala).
 import { zavrzi } from "./odgovor.js";
-import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage, langInfo, uiDicts, UI_LANGUAGES, LIVE_UI_LANGUAGES, contentLanguage, detectLanguage, homeLanguage } from "./i18n/languages.js";
+import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage, langInfo, uiDicts, UI_LANGUAGES, LIVE_UI_LANGUAGES, detectLanguage, homeLanguage } from "./i18n/languages.js";
 
 const KEY = "evklid.lang";
 let lang = DEFAULT_LANGUAGE;
@@ -97,46 +97,8 @@ async function fetchDict(code) {
   }
 }
 
-// Jezik vmesnika v glavi vsakega klica /api: strežnik po njem prevede svoja sporočila (server/prevodi/sporocila.js).
-// Slovenski vmesnik fetch pusti pri miru, zato so njegovi klici enaki kot prej. Klice pred to datoteko označi zacetek.js.
-let zGlavo = false;
-function glavaJezika() {
-  if (zGlavo || lang === "sl" || typeof window === "undefined" || typeof window.fetch !== "function") return;
-  zGlavo = true;
-  const izvirni = window.fetch;
-  window.fetch = function (vir, moznosti) {
-    try {
-      const naslov = new URL(typeof vir === "string" || vir instanceof URL ? vir : vir.url, location.href);
-      if (naslov.origin === location.origin && naslov.pathname.startsWith("/api/")) {
-        const h = new Headers(moznosti?.headers || (vir instanceof Request ? vir.headers : undefined));
-        h.set("X-Evklid-Jezik", lang);
-        return izvirni.call(this, vir, { ...moznosti, headers: h });
-      }
-    } catch {}
-    return izvirni.apply(this, arguments);
-  };
-}
-
-// Strani brez skript (O Evklidu, Zakaj Evklid) strežnik pošlje po jeziku brskalnika; kadar je v aplikaciji izbran drug
-// jezik, ga povezava pove z ?l= (server/jedro/strani-en.js).
-let sPovezavami = false;
-function povezaveStrani() {
-  if (sPovezavami || typeof document === "undefined" || !document.addEventListener) return;
-  sPovezavami = true;
-  document.addEventListener("click", (e) => {
-    const a = e.target?.closest?.('a[href^="/o-evklidu"],a[href^="/zakaj-evklid"]');
-    const jezik = contentLanguage(lang);
-    if (!a || jezik === (/^en\b/i.test(navigator.language || "") ? "en" : "sl")) return;
-    const u = new URL(a.href);
-    u.searchParams.set("l", jezik);
-    a.setAttribute("href", u.pathname + u.search + u.hash);
-  }, true);
-}
-
 async function load(code) {
   lang = isLanguage(code) ? code : DEFAULT_LANGUAGE;
-  glavaJezika();
-  povezaveStrani();
   // Slovenščina je izvirnik in vedno zadnja (za »sl« torej samo izvirnik); za živim jezikom (vsi ključi) ne iščemo več.
   const chain = uiDicts(lang);
   const jedro = beriJedro();
@@ -166,9 +128,6 @@ try {
 export const ready = load(stored() || homeLanguage(detected.code, timeZone)).then(() => applyI18n());
 
 export const currentLang = () => lang;
-// Jezik lekcij in gradiv za naslov zahteve: »&lang=en« (z ?: »?lang=en«) v angleškem vmesniku, sicer nič, da slovenski
-// naslovi (in kopije v service workerju) ostanejo enaki kot prej.
-export const jezikVsebine = (znak = "&") => (contentLanguage(lang) === "en" ? `${znak}lang=en` : "");
 // Regija (ISO 3166, npr. "BR") velja, ko je izbrani jezik tisti, ki ga je zaznala naprava.
 export const regionFor = (code) => (code === detected.code ? detected.region : "");
 export const currentRegion = () => regionFor(lang);

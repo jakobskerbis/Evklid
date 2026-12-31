@@ -7,7 +7,6 @@
 import { stevilo, celica } from "../lab-vodeno-pomoc.js";
 import { NALIL } from "../vodeno/lab-co2.js";
 import { ACIDS, M } from "../lab-model.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 // Vzorec: masa v gramih (min–max), naloga pove le zgornjo mejo.
 export const VZOREC = { min: 0.8, max: 1.4, meja: 1.5 };
@@ -53,7 +52,7 @@ export default {
     {
       kaj: "Bučka je bila odprta in nič se ni prelilo",
       tock: 1,
-      ok: (c) => prvi(c.dnevnik, NALIL) >= 0 && c.par("zamašek") === kotNaZaslonu("brez zamaška") && !c.dnevnik.some((t) => USLO.test(t)),
+      ok: (c) => prvi(c.dnevnik, NALIL) >= 0 && c.par("zamašek") === "brez zamaška" && !c.dnevnik.some((t) => USLO.test(t)),
     },
     {
       kaj: "Maso si zapisoval vsaj 5 minut po začetku reakcije",

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { razcleni } from "../../scripts/spomin/format.mjs";
 import { sestaviAdr } from "../../scripts/spomin/odlocitve.mjs";
 
-export const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const SKRIPT = path.join(KOREN, "scripts/spomin.mjs");
 export let tmp, izvor;
 export const g = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=T", "-c", "user.email=t@t.invalid", "-c", "commit.gpgsign=false", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, `git ${a.join(" ")}: ${r.stderr}`); return r.stdout.trim(); };

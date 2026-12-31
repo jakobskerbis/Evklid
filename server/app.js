@@ -20,7 +20,7 @@ import { streamReply, readHandwriting, readCalcInk, isMockMode, MODEL, MODEL_DEE
 import { Usage, LIMITS, NOTES, windowHistory, recentHistory, staleImages, isImagePlaceholder } from "./poraba/usage.js";
 import { pricingAdvice } from "./poraba/advice.js";
 import { codeHint } from "./instruktor/hints.js";
-import { vajaOpomba, oddajaOdprta, odgovorVSporocilu, besediloPomoci } from "./instruktor/vaja-opomba.js";
+import { vajaOpomba, oddajaOdprta, odgovorVSporocilu } from "./instruktor/vaja-opomba.js";
 import { opombaPomoci, opombePomociOn } from "./instruktor/stopnja-namiga.js";
 import { Progress, RULES } from "./napredek/progress.js";
 import { mojeNapake, mojeNapakeOn } from "./napredek/moje-napake.js";
@@ -43,10 +43,8 @@ import { hitriKorak } from "./instruktor/hitri-korak.js";
 import { mountInviteApi, mountInvitePage, createInviteLimiter } from "./accounts/vabila.js";
 import { mountVidnost } from "./jedro/vidnost.js";
 import { getTopic, getPath, listPaths, pathKeyFor, pathLabelFor, learningPathPrompt, listPrograms, listProgramPaths, localTopic } from "./vsebina/curriculum.js";
-import { uiLanguage, contentLanguage } from "../public/i18n/languages.js";
+import { uiLanguage } from "../public/i18n/languages.js";
 import { lessonView, viewForClient, legacyClient, tocView, bookView, listBooks, searchTextbook, lessonSummaryForPrompt, lessonExplanation, explanationFor, formulaSheetSections, lessonSymbols } from "./vsebina/textbook.js";
-import { potPrikaza } from "./vsebina/prevod-prikaza.js";
-import { angleskaSporocila, prevediSporocilo, jezikStrani, GLAVA_JEZIKA } from "./prevodi/sporocila.js";
 import { printPage, printPageParts, printSignature, printSizeHint, streamParts } from "./vsebina/textbook-print.js";
 import { createPdfStore, pdfDownloadName, printFallbackExists } from "./vsebina/ucbenik-pdf.js";
 import { createPageCache } from "./jedro/tisk-predpomnilnik.js";
@@ -105,7 +103,6 @@ import { mountVajaIzLista } from "./napredek/vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
 import { appVersion, vendorVersion, liveStaticVersion } from "./jedro/razlicica.js";
 import { entryPage } from "./jedro/vstopna-stran.js";
-import { oznakaPrevodov, prevedeniModuliPot } from "./jedro/prevodi-strezi.js"; import { angleskiGeneratorji } from "./practice/naloge-en-leno.js";
 import { landingPage } from "./jedro/pristajalna-takoj.js";
 import { zacetniPodatki, zacetniPodatkiKlic } from "./jedro/zacetni-podatki.js";
 import { potTakoj } from "./jedro/pot-takoj.js";
@@ -323,7 +320,6 @@ export function createApp(store, opts = {}) {
   const app = express();
   app.disable("x-powered-by");
   securityHeaders(app);
-  app.use(angleskaSporocila, angleskiGeneratorji(store)); // odgovori API (glava X-Evklid-Jezik) in naloge v angleščini; pred vsemi potmi
   // Usmerjevalnik Expressa pot s poševnico na koncu ujema kot pot brez nje (/messages/ = /messages) in predpono
   // brez ozira na velike črke (/API = /api), vmesniki pred potmi (meje, lastništvo, zaklep računa, opravila po
   // izbrisu, Cache-Control) pa req.path preverjajo z regularnimi izrazi. Točka A1: nekanonične poti /api (predpona
@@ -480,7 +476,7 @@ export function createApp(store, opts = {}) {
   // Različica datotek se ponovno izračuna, ko se public/ spremeni (domači strežnik po posodobitvi, razvoj).
   // Skrčene datoteke JS (server/jedro/skrci.js) so del različice: vklop ali izklop brez nove gradnje da novo različico.
   const skrci = process.env.EVKLID_COMPRESS !== "0" && skrciVklopljeno();
-  const filesVersion = liveStaticVersion(publicDir, undefined, `${skrci ? `skrci:${skrciOznaka}` : ""}${oznakaPrevodov()}`); // tudi v vstopni strani, glavi X-Evklid-App in /healthz/stanje
+  const filesVersion = liveStaticVersion(publicDir, undefined, skrci ? `skrci:${skrciOznaka}` : ""); // tudi v vstopni strani, glavi X-Evklid-App in /healthz/stanje
   const vendor = vendorVersion();
   let sw = { app: null, src: "" };
   const swSource = () => {
@@ -591,7 +587,6 @@ export function createApp(store, opts = {}) {
     return p;
   };
   app.locals.pripraviOdvisnosti = pripraviOdvisnosti;
-  app.use(prevedeniModuliPot({ version: filesVersion, skrci: skrci ? skrciJs : null, odvisnosti: pripraviOdvisnosti })); // /modul.js?l=en (angleški vmesnik)
   app.get("/lene-odvisnosti.js", async (req, res, next) => {
     try {
       const z = await pripraviOdvisnosti();
@@ -658,15 +653,14 @@ export function createApp(store, opts = {}) {
     const { path: key, topic = null } = req.params;
     // ?poglavje=<naslov sklopa>: »PDF poglavja« (samo en sklop poti, brez kazala). Pri lekciji in listu formul ga ni.
     const unit = !topic && typeof req.query.poglavje === "string" && req.query.poglavje && req.query.poglavje.length <= 200 ? req.query.poglavje : null;
-    const jezik = contentLanguage(String(req.query.l || "sl")); // ?l=en: angleške lekcije (content/prevodi/en)
-    const cacheKey = `${jezik === "en" ? "en|" : ""}${key}/${topic || ""}${unit ? `?${unit}` : ""}`;
-    const sig = printSignature(key, topic, unit, jezik);
-    if (sig == null) return res.status(404).send(prevediSporocilo("Ta del učbenika ne obstaja.", jezikStrani(req)));
+    const cacheKey = `${key}/${topic || ""}${unit ? `?${unit}` : ""}`;
+    const sig = printSignature(key, topic, unit);
+    if (sig == null) return res.status(404).send("Ta del učbenika ne obstaja.");
     const hit = printCache.peek(cacheKey, sig);
     const hint = hit || topic || unit ? 0 : printSizeHint(key);
     if (hit || topic || unit || hint <= printCache.maxBytes / 2) {
-      const page = hit || printCache.get(cacheKey, sig, () => printPage(key, topic, unit, jezik));
-      if (!page) return res.status(404).send(prevediSporocilo("Ta del učbenika ne obstaja.", jezikStrani(req)));
+      const page = hit || printCache.get(cacheKey, sig, () => printPage(key, topic, unit));
+      if (!page) return res.status(404).send("Ta del učbenika ne obstaja.");
       return printCache.send(req, res, page).catch(next);
     }
     res.type("html");
@@ -675,10 +669,10 @@ export function createApp(store, opts = {}) {
     if (req.method === "HEAD") return res.end();
     if (streams >= maxStreams) {
       res.setHeader("Retry-After", "20");
-      return res.status(503).send(prevediSporocilo("Učbenik se ravno pripravlja za druge bralce. Poskusi čez pol minute.", jezikStrani(req)));
+      return res.status(503).send("Učbenik se ravno pripravlja za druge bralce. Poskusi čez pol minute.");
     }
-    const parts = printPageParts(key, null, null, jezik);
-    if (!parts) return res.status(404).send(prevediSporocilo("Ta del učbenika ne obstaja.", jezikStrani(req)));
+    const parts = printPageParts(key, null);
+    if (!parts) return res.status(404).send("Ta del učbenika ne obstaja.");
     const encoding = process.env.EVKLID_COMPRESS === "0" ? null : pickEncoding(req.headers["accept-encoding"]);
     const collect = hint <= printCache.maxBytes * 1.25 && !collecting.has(cacheKey) ? printCache.maxBytes : 0;
     if (collect) collecting.add(cacheKey);
@@ -707,7 +701,7 @@ export function createApp(store, opts = {}) {
     const unit = typeof req.query.poglavje === "string" && req.query.poglavje && req.query.poglavje.length <= 200 ? req.query.poglavje : null;
     const lang = typeof req.query.l === "string" && /^[A-Za-z-]{2,12}$/.test(req.query.l) ? req.query.l : "";
     const fallback = () => {
-      if (!printFallbackExists(key, unit, contentLanguage(lang))) return res.status(404).send(prevediSporocilo("Ta del učbenika ne obstaja.", jezikStrani(req)));
+      if (!printFallbackExists(key, unit)) return res.status(404).send("Ta del učbenika ne obstaja.");
       const q = new URLSearchParams();
       if (unit) q.set("poglavje", unit);
       if (lang) q.set("l", lang);
@@ -715,7 +709,7 @@ export function createApp(store, opts = {}) {
       res.set("Cache-Control", "no-store");
       res.redirect(302, `/ucbenik/${encodeURIComponent(key)}${q.size ? `?${q}` : ""}#natisni`);
     };
-    const hit = contentLanguage(lang) === "en" ? null : pdfStore.find(key, unit); // vnaprej izdelani PDF-ji so slovenski
+    const hit = pdfStore.find(key, unit);
     if (!hit) return fallback();
     const name = pdfDownloadName(key, unit) || hit.name;
     const ascii = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
@@ -1252,7 +1246,7 @@ export function createApp(store, opts = {}) {
       studentName: student.name,
       adult: isAdult(student.id),
       learningPath: conv.path_topic
-        ? [learningPathPrompt(conv.path_topic), examPrompt(getTopic(conv.path_topic)?.path), lessonSummaryForPrompt(conv.path_topic, contentLanguage(student.settings.language))].filter(Boolean).join("\n")
+        ? [learningPathPrompt(conv.path_topic), examPrompt(getTopic(conv.path_topic)?.path), lessonSummaryForPrompt(conv.path_topic)].filter(Boolean).join("\n")
         : "",
       lite,
     });
@@ -1401,7 +1395,7 @@ export function createApp(store, opts = {}) {
         const t = named.end();
         if (t) write("delta", { text: t });
       }
-      write(event, data?.error ? { ...data, error: prevediSporocilo(data.error, contentLanguage(student.settings.language)) } : data);
+      write(event, data);
     };
     // Faza za napis med čakanjem (public/app.js): »check«, ko koda ali pregled res preverja odgovor, »answer«, ko konča.
     let checking = false;
@@ -2204,32 +2198,30 @@ export function createApp(store, opts = {}) {
     const t = getTopic(req.query.id);
     if (!t) return res.status(404).json({ error: "Tema ne obstaja." });
     // lang: jezik vmesnika (indijski izpiti imajo imena tem tudi v hindijščini).
-    const lang = String(req.query.lang || (contentLanguage(req.get(GLAVA_JEZIKA) || "sl") === "en" ? "en" : ""));
-    const topic = localizeExamTopic({ ...localTopic(t, uiLanguage(lang)), pathLabel: potPrikaza(getPath(t.path).label, contentLanguage(lang), t.subject) }, taskLanguage(lang));
-    const vsebina = contentLanguage(lang);
+    const lang = String(req.query.lang || "");
+    const topic = localizeExamTopic({ ...localTopic(t, uiLanguage(lang)), pathLabel: getPath(t.path).label }, taskLanguage(lang));
     // symbols: oznake lekcije, da so črke v razlagi in »Bistvu« klikljive s pomenom iz lekcije.
-    res.json({ ...topic, subject: t.subject, explanation: explanationFor(t.id, vsebina) || lessonExplanation(t.id, vsebina), symbols: lessonSymbols(t.id, vsebina) });
+    res.json({ ...topic, subject: t.subject, explanation: explanationFor(t.id) || lessonExplanation(t.id), symbols: lessonSymbols(t.id) });
   });
   // --- učbenik ---
   const systemOf = (req) => String(req.query.system || "SI");
-  const jezikVsebine = (req, s = null) => contentLanguage(String(req.query.lang || req.get(GLAVA_JEZIKA) || s?.settings?.language || "sl")); // ?lang=, sicer glava X-Evklid-Jezik, jezik učenca, slovenščina
-  app.get("/api/textbook/books", (req, res) => res.json(listBooks({ program: req.query.program ? String(req.query.program) : null, system: systemOf(req), lang: jezikVsebine(req) })));
+  app.get("/api/textbook/books", (req, res) => res.json(listBooks({ program: req.query.program ? String(req.query.program) : null, system: systemOf(req) })));
   app.get("/api/textbook/toc", (req, res) => {
     if (req.query.book) {
-      const book = bookView(String(req.query.book), systemOf(req), jezikVsebine(req));
+      const book = bookView(String(req.query.book), systemOf(req));
       return book ? res.json(book) : res.status(404).json({ error: "Učbenik ne obstaja." });
     }
-    const toc = tocView(String(req.query.path || ""), jezikVsebine(req));
+    const toc = tocView(String(req.query.path || ""));
     if (!toc) return res.status(404).json({ error: "Učna pot ne obstaja." });
     res.json(toc);
   });
   // Lekcija brez učenčevih polj (besedilo je za vse): kopija za branje brez povezave (public/sw.js shrani to pot,
   // osebne /api/students/:id/lesson pa ne, P7). Brez interaktivnega dela, ponudb in testa predznanja.
   app.get("/api/lesson", (req, res) => {
-    const view = viewForClient(lessonView(String(req.query.id || ""), jezikVsebine(req)), legacyClient(req));
+    const view = viewForClient(lessonView(String(req.query.id || "")), legacyClient(req));
     res.vary("x-app-kviz");
     if (!view) return res.status(404).json({ error: "Tema ne obstaja." });
-    const labels = view.lesson ? oznakeLekcije(view.id, { lang: jezikVsebine(req) }) : null; // poštene oznake (N-03); staro stanje nikoli močnejše (stari odjemalci)
+    const labels = view.lesson ? oznakeLekcije(view.id) : null; // poštene oznake (N-03); staro stanje nikoli močnejše (stari odjemalci)
     if (view.lesson) view.lesson = { ...view.lesson, status: stanjeZaStare(view.lesson.status, labels) };
     res.json({ ...view, labels, interactive: false, pretest_due: false, locked: { demo: view.demo?.title || null }, demos: [], demo: null, offline_copy: true });
   });
@@ -2239,10 +2231,10 @@ export function createApp(store, opts = {}) {
     const s = loadStudent(req, res);
     if (!s) return;
     // Stara nameščena aplikacija dobi vprašanja »Preveri se« samo z izbiro (server/vsebina/textbook.js, legacyClient).
-    const view = viewForClient(lessonView(String(req.query.id || ""), jezikVsebine(req, s)), legacyClient(req));
+    const view = viewForClient(lessonView(String(req.query.id || "")), legacyClient(req));
     res.vary("x-app-kviz");
     if (!view) return res.status(404).json({ error: "Tema ne obstaja." });
-    if (view.lesson) view.labels = oznakeLekcije(view.id, { lang: jezikVsebine(req, s) }); // poštene oznake (N-03, server/vsebina/oznake-vsebine.js)
+    if (view.lesson) view.labels = oznakeLekcije(view.id); // poštene oznake (N-03, server/vsebina/oznake-vsebine.js)
     if (view.lesson) view.lesson = { ...view.lesson, status: stanjeZaStare(view.lesson.status, view.labels) }; // stari odjemalci
     const interactive = !accounts || accounts.lessonInteractive(s.id, view.id);
     // Nova tema z nalogami: na začetku lekcije povabilo na test predznanja.
@@ -2274,13 +2266,13 @@ export function createApp(store, opts = {}) {
   // Formule in konstante predmeta (za orodja ob kalkulatorju), npr. ?book=KEM-OS
   app.get("/api/formulas", (req, res) => {
     const key = String(req.query.book || "");
-    const sheet = /^[A-Z]{3}-(OS|SS|TEK|UNI)$/.test(key) ? formulaSheetSections(key, jezikVsebine(req)) : null;
+    const sheet = /^[A-Z]{3}-(OS|SS|TEK|UNI)$/.test(key) ? formulaSheetSections(key) : null;
     if (!sheet) return res.status(404).json({ error: "Zbirke formul ni." });
-    res.vary(GLAVA_JEZIKA).set("Cache-Control", "public, max-age=3600").json({ key, md: sheet.md, sections: sheet.sections });
+    res.set("Cache-Control", "public, max-age=3600").json({ key, md: sheet.md, sections: sheet.sections });
   });
   app.get("/api/textbook/search", (req, res) => {
     const subject = /^[A-Z]{2,6}$/.test(req.query.subject || "") ? req.query.subject : undefined;
-    res.json(searchTextbook(String(req.query.q || "").slice(0, 100), { subject, system: systemOf(req), lang: jezikVsebine(req) }));
+    res.json(searchTextbook(String(req.query.q || "").slice(0, 100), { subject, system: systemOf(req) }));
   });
   app.post("/api/students/:id/topic-status", (req, res) => {
     const s = loadStudent(req, res);
@@ -2637,8 +2629,16 @@ export function createApp(store, opts = {}) {
     // kind: brez = pomoč ob napačnem odgovoru; »explain« = razlaga naloge; »review« = pregled rezultata in postopka.
     const kind = ["explain", "review"].includes(req.body?.kind) ? req.body.kind : null;
     const work = typeof req.body?.work === "string" ? req.body.work.trim().slice(0, 2000) : "";
+    const workPart = work ? `Moji vmesni koraki:\n${work}\n\n` : "";
     // Pri izbiri besedilo izbrane možnosti, ne indeks (sicer model bere »3« kot vrednost; meritev poti Vadnice 26. 11.).
-    const text = besediloPomoci({ kind, naloga: t.payload.text, odgovor: t.last_answer != null ? odgovorVSporocilu(t.payload, t.last_answer) : null, reseno: t.solved, imaOdgovor: !!t.last_answer, delo: work }, contentLanguage(s.settings.language));
+    const mojOdgovor = t.last_answer != null ? odgovorVSporocilu(t.payload, t.last_answer) : null;
+    const answerPart = mojOdgovor != null ? `Moj odgovor: ${mojOdgovor}${t.solved ? " (aplikacija ga je označila kot pravilnega)" : ""}.\n\n` : "Odgovora še nisem oddal.\n\n";
+    const text =
+      kind === "explain"
+        ? `Rešujem nalogo:\n\n${t.payload.text}\n\n${answerPart}${workPart}Razloži mi, kako se reši ta naloga in zakaj, po korakih.`
+        : kind === "review"
+          ? `Preglej moj rezultat${work ? " in postopek" : ""} pri tej nalogi:\n\n${t.payload.text}\n\n${answerPart}${workPart}Je prav? Če ni, mi pokaži, kje sem se zmotil.`
+          : `Rešujem nalogo iz Vadnice:\n\n${t.payload.text}\n\n${workPart}${t.last_answer ? `Moj odgovor je bil: ${mojOdgovor}. Ni pravilen.` : "Ne vem, kako začeti."} Mi pomagaš najti, kje se zatakne? Rešitve mi ne povej.`;
     helpTasks.set(conv.id, { text: text.trim().slice(0, MAX_TEXT), task: t, kind, work });
     // Pomoč pred pravilnim odgovorom (tudi »Razloži nalogo«) pomeni rešeno s pomočjo, ne samostojno (poseg 2, 26. 11.).
     if (!t.solved) progress.markHelped(s.id, t.id);

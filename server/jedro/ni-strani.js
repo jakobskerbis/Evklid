@@ -3,9 +3,6 @@
 //   števec obiskov (pilot.js, rast.js) šteje isto stran kot prej. /sole ima svojo pot (server/accounts/sole.js).
 // - Neznana pot: stran v slogu aplikacije namesto Expressovega »Cannot GET«; /api dobi JSON, drugo kratko besedilo.
 import { BRAND } from "../brand.js";
-import { jezikStrani } from "../prevodi/sporocila.js";
-import { prevediHtml } from "../prevodi/posta.js";
-import { angleskeStrani } from "./strani-en.js";
 
 // - /sole.html → /sole (pregled javnih strani 21. 11. 2026, P8): ista stran na dveh naslovih je razpolovila uvrstitev pri
 //   iskalnikih. Preusmeritev je pred števcem obiskov, zato se obisk šteje enkrat (na /sole).
@@ -17,7 +14,6 @@ export const KRATKE_POTI = { "/pogoji": "/pogoji.html", "/zasebnost": "/zasebnos
 export const KRATKA_SIDRA = { "/prijava": "/#prijava", "/registracija": "/#registracija", "/cenik": "/o-evklidu#cene", "/cene": "/o-evklidu#cene" };
 
 export function mountShortLinks(app) {
-  app.use(angleskeStrani); // javne strani v angleščini: res.send prevede pripravljeno slovensko stran (server/jedro/strani-en.js)
   app.get([...Object.keys(KRATKE_POTI), ...Object.keys(KRATKA_SIDRA)], (req, res, next) => {
     // Usmerjevalnik ne loči velikih črk in sprejme poševnico na koncu: preusmerimo samo točno pot.
     const q = req.originalUrl.indexOf("?");
@@ -75,7 +71,7 @@ export function notFoundPage() {
 export function notFound(req, res) {
   if (/^\/api(\/|$)/i.test(req.path)) return res.status(404).json({ error: "Pot ne obstaja." });
   if ((req.method === "GET" || req.method === "HEAD") && req.accepts(["html", "json", "text"]) === "html") {
-    return res.status(404).set("Cache-Control", "no-cache").type("html").send(jezikStrani(req) === "en" ? prevediHtml(notFoundPage().replace(/<p class="muted" lang="en">[^<]*<\/p>\n/, "")) : notFoundPage());
+    return res.status(404).set("Cache-Control", "no-cache").type("html").send(notFoundPage());
   }
   res.status(404).type("text").send("Ta stran ne obstaja.");
 }

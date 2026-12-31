@@ -81,7 +81,6 @@ export function buildGoalReminder(child, n, { appUrl, self = false }) {
   return {
     subject,
     text,
-    izvirno: [child.name],
     html: layout(
       `${goal}: ${left}`,
       `<p>${esc(child.name)} ima cilj <b>${esc(goal)}</b> (${esc(fmtDateSl(s.goal_date))}).</p>

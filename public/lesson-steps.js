@@ -35,13 +35,12 @@ export function mdBlocks(md) {
   return out;
 }
 
-// Naslovi slovenske lekcije in angleškega prevoda (server/vsebina/prevod-prikaza.js NASLOVI).
-export const kindOf = (title) =>
-  /zakaj|^why\b/i.test(title) ? "why"
-  : /razlag|^explanation$/i.test(title) ? "explain"
-  : /rešen|za izpit|za maturo|^worked examples$|^for the (?:exam|matura)/i.test(title) ? "examples" // ena naloga »Za izpit« ali »Za maturo« = en korak, rešitev ob besedilu
-  : /napak|^common mistakes$/i.test(title) ? "mistakes"
-  : /povzetek|^summary$/i.test(title) ? "summary"
+const kindOf = (title) =>
+  /zakaj/i.test(title) ? "why"
+  : /razlag/i.test(title) ? "explain"
+  : /rešen|za izpit|za maturo/i.test(title) ? "examples" // ena naloga »Za izpit« ali »Za maturo« = en korak, rešitev ob besedilu
+  : /napak/i.test(title) ? "mistakes"
+  : /povzetek/i.test(title) ? "summary"
   : "other";
 
 // Slika (:::risba) in besedilo okoli nje so na istem koraku (j, 15. 11. 2026): odstavek pred sliko in
@@ -116,11 +115,11 @@ export function lessonSteps(sections, nChecks = 0) {
 // (rešeni primeri), kjer je bila prej.
 // Vrne seznam indeksov korakov za vsako simulacijo.
 const low = (s) => String(s ?? "").toLowerCase().replace(/\s+/g, " ");
-const MENTION = /simulacij|poskus\w* spodaj|spodnj\w* poskus|\bsimulation|\b(?:experiment|interactive)\w* below/;
+const MENTION = /simulacij|poskus\w* spodaj|spodnj\w* poskus/;
 export function demoSteps(steps, demos = [], fallback = -1) {
   const titles = demos.map((d) => low(d?.title).trim());
   const text = steps.map((st, k) => ({ k, md: st.type === "text" ? low(st.md) : "" }));
-  const names = (md) => titles.map((t, i) => (t.length >= 3 && (md.includes(`»${t}«`) || md.includes(`“${t}”`) || (MENTION.test(md) && md.includes(t))) ? i : -1)).filter((i) => i >= 0);
+  const names = (md) => titles.map((t, i) => (t.length >= 3 && (md.includes(`»${t}«`) || (MENTION.test(md) && md.includes(t))) ? i : -1)).filter((i) => i >= 0);
   const named = new Set(text.flatMap((x) => names(x.md)));
   const unnamed = demos.map((_, i) => i).filter((i) => !named.has(i));
   const out = demos.map(() => []);
@@ -133,6 +132,6 @@ export function demoSteps(steps, demos = [], fallback = -1) {
   steps.forEach((st, k) => { if (st.type === "text" && st.section === fallback && st.last) fb = k; });
   if (fb < 0) fb = steps.findLastIndex((st) => st.type === "text");
   if (fb < 0) return demos.map(() => []);
-  const intro = (k) => kindOf(steps[k].title || "") === "why";
+  const intro = (k) => /zakaj/i.test(steps[k].title || "");
   return out.map((ks) => (ks.every(intro) && !ks.includes(fb) ? [...ks, fb] : ks));
 }

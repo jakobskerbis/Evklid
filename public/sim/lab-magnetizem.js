@@ -3,7 +3,6 @@
 // Risbe so v stalnem merilu (merilna črta), oprema v pravih razmerjih; čas teče v realnem času (pospešek časa in posnetek ×0,1
 // sta označena v risbi). Risba se nariše znova ob vsakem koraku ure (10-krat na sekundo) ali sličici poskusa.
 import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label, axes, stage as stageBox, controls as controlsBox, decZapis } from "./kit.js";
-import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez, shramba, racun } from "./lab.js";
 import { ElektromagnetBench, TULJAVE, JEDRA, NAVITJE, GRETJE, TESLA_RANGES, AM_RANGES, NAPAJALNIK_EM, KOMPAS, HALL, TehtnicaBench, MAGNETI, VODNIKI, IndukcijaBench, MAGNET_IND, CEV, SENZOR, GALVANOMETER, G_SOLA, naklonSkoziIzhodisce, POENOSTAVITVE_MAGNETIZEM } from "./lab-model-magnetizem.js";
 
@@ -256,9 +255,6 @@ function sponka(g, x, y, S, kot = 0) {
   const k = s("g", { transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${kot.toFixed(1)})` }, g);
   s("path", { d: `M${w * 0.15},${L * 0.25} V${L - w / 2} a${w * 0.35},${w * 0.35} 0 0 1 ${-w * 0.7},0 V${w / 2} a${w * 0.5},${w * 0.5} 0 0 1 ${w},0 V${L * 0.78}`, class: "lab-mag-sponka" }, k);
 }
-// Oznake strani neba in polov v enem nizu: angleški modul ima N E S W (»S« je v slovenščini sever, v angleščini jug).
-const STRANI_NEBA = kotNaZaslonu("S V J Z").split(" ");
-const [SEVER, , JUG] = STRANI_NEBA;
 // Kompas od zgoraj: številčnica s stranmi neba (S, V, J, Z), igla (rdeči konec kaže proti severu polja).
 function kompasRisba(g, cx, cy, r, kot, ime = "kompas (od zgoraj)") {
   s("circle", { cx, cy, r: r + 2.5, class: "lab-mag-kompas-ohisje" }, g);
@@ -267,8 +263,8 @@ function kompasRisba(g, cx, cy, r, kot, ime = "kompas (od zgoraj)") {
     const a = (i * 10 * Math.PI) / 180, L = i % 9 === 0 ? 4 : i % 3 === 0 ? 2.5 : 1.5;
     s("line", { x1: cx + Math.sin(a) * r, y1: cy - Math.cos(a) * r, x2: cx + Math.sin(a) * (r - L), y2: cy - Math.cos(a) * (r - L), class: "lab-mag-kompas-crt" }, g);
   }
-  STRANI_NEBA.forEach((t, i) => {
-    const q = (i * Math.PI) / 2;
+  [["S", 0], ["V", 90], ["J", 180], ["Z", 270]].forEach(([t, a]) => {
+    const q = (a * Math.PI) / 180;
     label(g, cx + Math.sin(q) * (r - 8), cy - Math.cos(q) * (r - 8), t, "lab-mag-kompas-txt");
   });
   const n = s("g", { transform: `translate(${cx},${cy}) rotate(${kot.toFixed(1)})` }, g);
@@ -896,8 +892,8 @@ export function labSilaVodnik(el) {
       s("rect", { x: cx - half, y: cy + 8, width: 2 * half, height: 8, fill: u(svg, nSpr ? "rdeca" : "zelena") }, g);
       for (let i = 0; i < B.nMag; i++) {
         const xx = cx - half + (i + 0.5) * ((2 * half) / B.nMag);
-        label(g, xx, cy - 12, nSpr ? JUG : SEVER, "lab-mag-polst");
-        label(g, xx, cy + 12, nSpr ? SEVER : JUG, "lab-mag-polst");
+        label(g, xx, cy - 12, nSpr ? "J" : "S", "lab-mag-polst");
+        label(g, xx, cy + 12, nSpr ? "S" : "J", "lab-mag-polst");
         if (i > 0) for (const yy of [cy - 16, cy + 8]) s("line", { x1: cx - half + i * ((2 * half) / B.nMag), y1: yy, x2: cx - half + i * ((2 * half) / B.nMag), y2: yy + 8, class: "lab-mag-meja" }, g);
       }
       for (let i = 0; i < B.nMag; i++) {

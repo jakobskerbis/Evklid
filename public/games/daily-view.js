@@ -4,7 +4,6 @@
 import { icon } from "../icons.js";
 import { dateText } from "../datum.js";
 import { avatarSvg, DEFAULT_AVATAR } from "../avatar.js";
-import { vzdevekZaPrikaz } from "../vzdevek.js";
 import { keyBtn, esc } from "./produce.js";
 import { LEVELS, MAX_HINTS, HINT_MS, WRONG_MS, puzzleFor, checkAnswer, timeText, suggestedLevel } from "./daily.js";
 
@@ -154,7 +153,7 @@ export function openDaily(root, ctx) {
     if (!b?.top?.length) return `<p class="muted">${esc(t("dz.boardEmpty"))}</p>`;
     const me = b.top.some((r) => r.me);
     return `<ol class="gm-dz-board">${b.top
-      .map((r) => `<li class="${r.me ? "me" : ""}"><span class="gm-dz-rank">${r.rank}</span>${avatarSvg(r.avatar || DEFAULT_AVATAR, { size: 32 })}<span class="gm-dz-nick">${esc(vzdevekZaPrikaz(r.nickname, ctx.lang))}${r.me ? ` <em>${esc(t("dz.you"))}</em>` : ""}</span><b dir="ltr">${esc(timeText(r.total))}</b></li>`)
+      .map((r) => `<li class="${r.me ? "me" : ""}"><span class="gm-dz-rank">${r.rank}</span>${avatarSvg(r.avatar || DEFAULT_AVATAR, { size: 32 })}<span class="gm-dz-nick">${esc(r.nickname)}${r.me ? ` <em>${esc(t("dz.you"))}</em>` : ""}</span><b dir="ltr">${esc(timeText(r.total))}</b></li>`)
       .join("")}${!me && b.rank ? `<li class="me gm-dz-mine"><span class="gm-dz-rank">${b.rank}</span><span class="gm-dz-nick"><em>${esc(t("dz.you"))}</em></span><b dir="ltr">${esc(timeText(b.total))}</b></li>` : ""}</ol>`;
   }
 

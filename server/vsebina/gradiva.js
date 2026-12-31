@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
-import { getTopic, getPath, localTopic } from "./curriculum.js";
+import { getTopic, getPath } from "./curriculum.js";
 import { loadLesson } from "./textbook.js";
 import { brezSkic } from "./skice.js";
 import { renderMd, shell } from "./textbook-print.js";
@@ -17,7 +17,6 @@ import { GRADIVA_DIR, hasGradivo, gradivoPage, videoFor } from "./gradiva-vsebin
 import { weakTopicsFor } from "../napredek/weaknesses.js";
 import { dateText } from "../../public/datum.js";
 import { IKONE_HEAD } from "../jedro/ikone.js";
-import { contentLanguage, jezikLekcije, potPrevoda, potPrikaza, vMapi } from "./prevod-prikaza.js";
 
 // free: brezplačno kot besedilo učbenika (narejeno iz lekcije, brez stroškov).
 // Ostalo velja za šolsko licenco (šolski predmeti) in Evklid Osebno (vsi predmeti).
@@ -32,8 +31,8 @@ export const VRSTE = {
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const today = (lang) => dateText(new Date(), lang === "en" ? "en-GB" : "sl-SI"); // »17. novembra 2026« (public/datum.js)
-const inline = (md, lang) => renderMd(md, undefined, lang).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
+const today = () => dateText(new Date(), "sl-SI"); // »17. novembra 2026« (public/datum.js)
+const inline = (md) => renderMd(md).replace(/^<p>([\s\S]*)<\/p>\s*$/, "$1");
 
 // --- povzetek na eni strani ---
 
@@ -63,19 +62,12 @@ export function branchOf(text) {
   return { label: "", detail: text };
 }
 
-// Datoteka miselnega vzorca v jeziku; null za oznako, ki ni oznaka teme.
-const ID_TEME = /^[A-Z0-9-]+\/[a-z0-9-]+$/;
-const potVzorca = (topicId, lang) => {
-  if (!ID_TEME.test(topicId)) return null;
-  return lang === "en" ? potPrevoda("gradiva", `miselni/${topicId}.md`, lang) : vMapi(path.join(GRADIVA_DIR, "miselni"), `${topicId}.md`);
-};
-
 // Napisan miselni vzorec (content/gradiva/miselni/<POT>/<tema>.md, docs/gradiva.md): alineje prve
 // ravni so veje (»Veja: podrobnost«), zamaknjene alineje so podrobnosti veje. Brez datoteke so veje
 // alineje povzetka lekcije.
-export function authoredMap(topicId, lang = "sl") {
-  const file = potVzorca(topicId, lang); // angleški povzetek je brez slovenskega vzorca
-  if (!file || !fs.existsSync(file)) return null;
+export function authoredMap(topicId) {
+  const file = path.join(GRADIVA_DIR, "miselni", `${topicId}.md`);
+  if (!/^[A-Z0-9-]+\/[a-z0-9-]+$/.test(topicId) || !fs.existsSync(file)) return null;
   const body = fs.readFileSync(file, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
   const out = [];
   for (const line of body.split("\n")) {
@@ -93,20 +85,17 @@ export function authoredMap(topicId, lang = "sl") {
     : null;
 }
 
-export function summaryParts(topicId, jezik = "sl") {
-  const t0 = getTopic(topicId);
-  const lesson = t0 && loadLesson(topicId, jezik);
+export function summaryParts(topicId) {
+  const t = getTopic(topicId);
+  const lesson = t && loadLesson(topicId);
   if (!lesson) return null;
-  const lang = jezikLekcije(lesson);
-  const t = lang === "en" ? localTopic(t0, lang) : t0;
   const povzetek = brezSkic(sectionMd(lesson, /^povzetek/i));
   if (!povzetek.trim()) return null;
   const items = bullets(povzetek);
-  const authored = authoredMap(topicId, lang);
+  const authored = authoredMap(topicId);
   return {
     topic: t,
-    ...(lang === "en" ? { lang } : {}),
-    pathLabel: potPrikaza(getPath(t.path)?.label || "", lang, t.subject),
+    pathLabel: getPath(t.path)?.label || "",
     status: lesson.meta?.stanje || "osnutek",
     povzetek,
     authored: !!authored,
@@ -119,17 +108,17 @@ export function summaryParts(topicId, jezik = "sl") {
 // Mesta vej v mreži 3 × 3 okoli središča (indeks celice 0–8, 4 je središče).
 const SLOTS = { 1: [1], 2: [3, 5], 3: [1, 6, 8], 4: [1, 3, 5, 7], 5: [0, 2, 3, 5, 7], 6: [0, 2, 3, 5, 6, 8], 7: [0, 1, 2, 3, 5, 6, 8], 8: [0, 1, 2, 3, 5, 6, 7, 8] };
 
-export function mindMapHtml(center, branches, lang = "sl") {
+export function mindMapHtml(center, branches) {
   const slots = SLOTS[branches.length] || [];
   const cells = Array(9).fill("");
   cells[4] = `<div class="mm-node mm-center">${esc(center)}</div>`;
   branches.forEach((b, i) => {
-    cells[slots[i]] = `<div class="mm-node mm-branch">${b.label ? `<b>${inline(b.label, lang)}</b>` : ""}${b.detail ? `<span>${inline(b.detail, lang)}</span>` : ""}</div>`;
+    cells[slots[i]] = `<div class="mm-node mm-branch">${b.label ? `<b>${inline(b.label)}</b>` : ""}${b.detail ? `<span>${inline(b.detail)}</span>` : ""}</div>`;
   });
   const lines = slots
     .map((c) => `<line x1="1.5" y1="1.5" x2="${(c % 3) + 0.5}" y2="${Math.floor(c / 3) + 0.5}" />`)
     .join("");
-  return `<div class="mm" role="img" aria-label="${lang === "en" ? "Mind map" : "Miselni vzorec"}: ${esc(center)}">
+  return `<div class="mm" role="img" aria-label="Miselni vzorec: ${esc(center)}">
     <svg class="mm-lines" viewBox="0 0 3 3" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
     ${cells.map((c) => `<div class="mm-cell">${c}</div>`).join("")}</div>`;
 }
@@ -159,51 +148,46 @@ const SUMMARY_CSS = `
 `;
 
 // Podpis povzetka za predpomnilnik: datum, različica lekcije in čas spremembe napisanega miselnega vzorca.
-export function summarySignature(topicId, lang = "sl") {
+export function summarySignature(topicId) {
   const t = getTopic(topicId);
-  const lesson = t && loadLesson(topicId, lang);
+  const lesson = t && loadLesson(topicId);
   if (!lesson) return null;
   let mapMtime = 0;
-  const vzorec = potVzorca(topicId, jezikLekcije(lesson));
-  if (vzorec) {
+  if (/^[A-Z0-9-]+\/[a-z0-9-]+$/.test(topicId)) {
     try {
-      mapMtime = fs.statSync(vzorec, { throwIfNoEntry: false })?.mtimeMs || 0;
+      mapMtime = fs.statSync(path.join(GRADIVA_DIR, "miselni", `${topicId}.md`), { throwIfNoEntry: false })?.mtimeMs || 0;
     } catch {}
   }
-  return `${today(lang)}|${lessonVersion(lesson)}|${mapMtime}`;
+  return `${today()}|${lessonVersion(lesson)}|${mapMtime}`;
 }
 
-export function summaryPage(topicId, jezik = "sl") {
-  const p = summaryParts(topicId, jezik);
+export function summaryPage(topicId) {
+  const p = summaryParts(topicId);
   if (!p) return null;
-  const lang = p.lang || "sl";
-  const B = BESEDILA[lang];
-  const md = (text) => renderMd(text, undefined, lang);
   const { topic: t } = p;
   const formulas = p.formulas.length
-    ? `<div class="fbox"><h2>${B.formule}</h2>${p.formulas.map((f) => md(f)).join("")}</div>`
+    ? `<div class="fbox"><h2>Formule</h2>${p.formulas.map((f) => renderMd(f)).join("")}</div>`
     : "";
   const content = `<section class="one">
     <p class="brand small">Evkli<span>d</span></p>
     <h1>${esc(t.name)}</h1>
-    <p class="muted">${esc(p.pathLabel)}${t.unit && t.unit !== t.name ? ` · ${esc(t.unit)}` : ""} · ${B.povzetekNaStrani} · ${esc(today(lang))}</p>
-    <h2>${B.vzorec}</h2>
-    ${mindMapHtml(t.name, p.branches, lang)}
+    <p class="muted">${esc(p.pathLabel)}${t.unit && t.unit !== t.name ? ` · ${esc(t.unit)}` : ""} · povzetek na eni strani · ${esc(today())}</p>
+    <h2>Miselni vzorec</h2>
+    ${mindMapHtml(t.name, p.branches)}
     <div class="cols"><div>${
       // Brez napisanega vzorca so veje že alineje povzetka: namesto ponovitve pokažemo pogoste napake.
-      p.authored ? `<h2>${B.povzetek}</h2>${md(p.povzetek)}` : p.mistakes.length ? `<h2>${B.paziNa}</h2><ul>${p.mistakes.map((m) => `<li>${inline(m, lang)}</li>`).join("")}</ul>` : ""
+      p.authored ? `<h2>Povzetek</h2>${renderMd(p.povzetek)}` : p.mistakes.length ? `<h2>Pazi na</h2><ul>${p.mistakes.map((m) => `<li>${inline(m)}</li>`).join("")}</ul>` : ""
     }</div>${formulas}</div>
-    ${p.status !== "pregledano" ? `<p class="muted small">${B.osnutek}</p>` : ""}
+    ${p.status !== "pregledano" ? `<p class="muted small">Narejeno iz lekcije, ki jo še pregleduje učitelj.</p>` : ""}
   </section>`;
-  return shell(`${t.name} · ${B.povzetek.toLowerCase()}`, content, SUMMARY_CSS, 0, { ai: true, lang });
+  return shell(`${t.name} · povzetek`, content, SUMMARY_CSS, 0, { ai: true });
 }
 
 // --- delovni list ---
 
-const vejica = (s) => String(s).replace(".", ",");
+const comma = (s) => String(s).replace(".", ",");
 // AUDIT-265: zaokrožujemo pol navzgor kot Vadnica (roundHalfUp; toFixed da 19,9 za 19,95 in 0,367 za 0,3675).
-function formatNumber(a, lang) {
-  const comma = lang === "en" ? String : vejica;
+function formatNumber(a) {
   const v = Number(a.value);
   if (Number.isInteger(a.decimals)) return comma(roundHalfUp(v, a.decimals).toFixed(a.decimals));
   // Brez predpisanih decimalk pišemo točno vrednost, ki jo Vadnica pričakuje (104,32, ne 104,3; 0,004551 m, ne 0,005 m);
@@ -218,11 +202,11 @@ function formatNumber(a, lang) {
 const LETTERS = "abcdefghij";
 // Ena izbira pri nalogi z izbiro (LaTeX ali navadno besedilo); tudi za kviz v živo.
 export const optionHtml = (task, o) => (optionsAreTex(task) ? inline(`$${o}$`) : inline(String(o)));
-export function answerHtml(task, lang = "sl") {
+export function answerHtml(task) {
   const a = task.answer;
   switch (a.type) {
     case "number":
-      return `${esc(formatNumber(a, lang))}${a.unit ? ` ${esc(a.unit)}` : ""}`;
+      return `${esc(formatNumber(a))}${a.unit ? ` ${esc(a.unit)}` : ""}`;
     case "fraction":
       return renderMd(`$\\dfrac{${a.num}}{${a.den}}$`).replace(/^<p>|<\/p>\s*$/g, "");
     case "choice":
@@ -236,7 +220,7 @@ export function answerHtml(task, lang = "sl") {
 
 // Naloge za list: po temah enakomerno, težavnost narašča (1, 1, 2, 2, 3 …). Naloge s sliko,
 // ki se rešujejo z dotikom (graf, številska premica), preskočimo, ker jih na papirju ni.
-export function worksheetTasks(topicIds, perTopic = 4, seed = 1, lang = "sl") {
+export function worksheetTasks(topicIds, perTopic = 4, seed = 1) {
   const tasks = [];
   topicIds.forEach((id, ti) => {
     for (let i = 0; i < perTopic; i++) {
@@ -244,7 +228,7 @@ export function worksheetTasks(topicIds, perTopic = 4, seed = 1, lang = "sl") {
       for (let k = 0; k < 6; k++) {
         let t;
         try {
-          t = generateTask(id, level, (seed * 7919 + ti * 131 + i * 17 + k * 100003) % 2 ** 31, lang === "en" ? "en-GB" : lang);
+          t = generateTask(id, level, (seed * 7919 + ti * 131 + i * 17 + k * 100003) % 2 ** 31, "sl");
         } catch {
           continue; // generator brez naloge za to seme: poskusimo drugo, list ostane cel
         }
@@ -276,59 +260,43 @@ const WORKSHEET_CSS = `
 // 1 naloga, 2 nalogi, 3 in 4 naloge, 5 nalog (tudi 101, 102 … po zadnjih dveh števkah).
 const nalog = (n) => `${n} ${["nalog", "naloga", "nalogi", "naloge", "naloge"][n % 100] || "nalog"}`;
 const STARS = ["", "★", "★★", "★★★"];
-// Stalna besedila strani za tisk (povzetek, delovni list).
-const BESEDILA = {
-  sl: {
-    formule: "Formule", vzorec: "Miselni vzorec", povzetek: "Povzetek", povzetekNaStrani: "povzetek na eni strani", paziNa: "Pazi na",
-    osnutek: "Narejeno iz lekcije, ki jo še pregleduje učitelj.", list: "Delovni list", podatki: "Podatki", iscemo: "Iščemo", resitev: "Rešitev",
-    resitve: "Rešitve", odgovor: "Odgovor", tezavnost: "težavnost", koda: "koda lista", ime: "Ime in priimek", razred: "Razred", datum: "Datum", nalog,
-    navodilo: "Pri vsaki računski nalogi zapiši podatke, kaj iščeš, račun z enotami in odgovor. Zvezdice kažejo težavnost.", sibke: "Vaja iz šibkih tem",
-  },
-  en: {
-    formule: "Formulas", vzorec: "Mind map", povzetek: "Summary", povzetekNaStrani: "one-page summary", paziNa: "Watch out for",
-    osnutek: "Made from a lesson that a teacher is still reviewing.", list: "Worksheet", podatki: "Given", iscemo: "Find", resitev: "Solution",
-    resitve: "Solutions", odgovor: "Answer", tezavnost: "difficulty", koda: "sheet code", ime: "Name", razred: "Class", datum: "Date", nalog: (n) => `${n} ${n === 1 ? "task" : "tasks"}`,
-    navodilo: "For every calculation, write down what is given, what you are looking for, the working with units and the answer. The stars show the difficulty.", sibke: "Practice of weak topics",
-  },
-};
 
-export function worksheetPage({ topicIds, perTopic = 4, seed = 1, title = null, solutions = true, lang = "sl" }) {
-  const B = BESEDILA[lang];
-  const topics = topicIds.map(getTopic).filter((t) => t && hasGenerator(t.id)).map((t) => (lang === "en" ? localTopic(t, lang) : t));
+export function worksheetPage({ topicIds, perTopic = 4, seed = 1, title = null, solutions = true }) {
+  const topics = topicIds.map(getTopic).filter((t) => t && hasGenerator(t.id));
   if (!topics.length) return null;
-  const tasks = worksheetTasks(topics.map((t) => t.id), perTopic, seed, lang);
+  const tasks = worksheetTasks(topics.map((t) => t.id), perTopic, seed);
   if (!tasks.length) return null;
-  const name = title || (topics.length === 1 ? topics[0].name : B.list);
-  const sub = [...new Set(topics.map((t) => potPrikaza(getPath(t.path)?.label, lang, t.subject)).filter(Boolean))].join(", ");
+  const name = title || (topics.length === 1 ? topics[0].name : "Delovni list");
+  const sub = [...new Set(topics.map((t) => getPath(t.path)?.label).filter(Boolean))].join(", ");
   const list = tasks
     .map((t) => {
       const opts = t.answer.type === "choice"
         ? `<ol class="opts">${t.answer.options.map((o) => `<li>${optionHtml(t, o)}</li>`).join("")}</ol>`
-        : `<div class="lines"><p>${B.podatki}:</p><p>${B.iscemo}:</p><p>${B.resitev}:</p><p>${B.odgovor}:${t.answer.unit ? ` ____________ ${esc(t.answer.unit)}` : ""}</p></div>`;
-      return `<li><span class="lvl" aria-label="${B.tezavnost} ${t.level}">${STARS[t.level] || ""}</span> ${renderMd(t.text)}${opts}</li>`;
+        : `<div class="lines"><p>Podatki:</p><p>Iščemo:</p><p>Rešitev:</p><p>Odgovor:${t.answer.unit ? ` ____________ ${esc(t.answer.unit)}` : ""}</p></div>`;
+      return `<li><span class="lvl" aria-label="težavnost ${t.level}">${STARS[t.level] || ""}</span> ${renderMd(t.text)}${opts}</li>`;
     })
     .join("");
   const key = solutions
-    ? `<section class="key"><h2>${B.resitve}</h2><ol>${tasks
+    ? `<section class="key"><h2>Rešitve</h2><ol>${tasks
         .map((t) => {
           const given = t.data?.given?.filter(Boolean) || [];
           const find = t.data?.find?.filter(Boolean) || [];
-          const data = given.length ? `<p><b>${B.podatki}:</b> ${given.map((g) => inline(`$${g}$`)).join(", ")}${find.length ? `; <b>${B.iscemo}:</b> ${find.map((f) => inline(`$${f}$`)).join(", ")}` : ""}</p>` : "";
+          const data = given.length ? `<p><b>Podatki:</b> ${given.map((g) => inline(`$${g}$`)).join(", ")}${find.length ? `; <b>Iščemo:</b> ${find.map((f) => inline(`$${f}$`)).join(", ")}` : ""}</p>` : "";
           const steps = t.solution ? renderMd(t.solution) : "";
-          return `<li>${data}${steps}<p class="ans">${B.odgovor}: ${answerHtml(t, lang)}</p></li>`;
+          return `<li>${data}${steps}<p class="ans">Odgovor: ${answerHtml(t)}</p></li>`;
         })
         .join("")}</ol></section>`
     : "";
   const content = `<section class="ws">
     <p class="brand small">Evkli<span>d</span></p>
     <h1>${esc(name)}</h1>
-    <p class="muted">${esc(sub)} · ${B.nalog(tasks.length)} · ${esc(today(lang))} · ${B.koda} ${seed}</p>
-    <div class="who"><span>${B.ime}:</span><span>${B.razred}:</span><span>${B.datum}:</span></div>
-    <p class="muted small">${B.navodilo}</p>
+    <p class="muted">${esc(sub)} · ${nalog(tasks.length)} · ${esc(today())} · koda lista ${seed}</p>
+    <div class="who"><span>Ime in priimek:</span><span>Razred:</span><span>Datum:</span></div>
+    <p class="muted small">Pri vsaki računski nalogi zapiši podatke, kaj iščeš, račun z enotami in odgovor. Zvezdice kažejo težavnost.</p>
     <ol class="tasks">${list}</ol>
     ${key}
   </section>`;
-  return shell(`${name} · ${B.list.toLowerCase()}`, content, WORKSHEET_CSS, 0, { ai: true, lang });
+  return shell(`${name} · delovni list`, content, WORKSHEET_CSS, 0, { ai: true });
 }
 
 // Šibke teme učenca: z učencem (student) najprej šibke teme iz vseh virov (server/napredek/weaknesses.js), nato
@@ -401,7 +369,6 @@ const NO_STORE = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"
 
 export function mountGradiva(app, store, { loadStudent, accounts, leagues = null, tisk = createTiskPovezave() }) {
   app.locals.tiskPovezave = tisk; // testi
-  const jezik = (req, s = null) => contentLanguage(String(req.query.lang || s?.settings?.language || "sl"));
   // Stran za tisk: sama stran ali (?povezava=1) povezava za Chrome v aplikaciji.
   // owner: učenec ali razred (največ TISK_NA_LASTNIKA povezav hkrati).
   const sendPrintable = (req, res, html, owner) => {
@@ -430,8 +397,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
   const summaries = createPageCache({ maxBytes: 8 * 1024 * 1024 });
   app.get("/gradiva/povzetek/:path/:topic", (req, res, next) => {
     const id = `${req.params.path}/${req.params.topic}`;
-    const lang = jezik(req);
-    const page = summaries.get(lang === "en" ? `en|${id}` : id, summarySignature(id, lang), () => summaryPage(id, lang));
+    const page = summaries.get(id, summarySignature(id), () => summaryPage(id));
     if (!page) return res.status(404).send("Za to temo povzetka še ni.");
     summaries.send(req, res, page).catch(next);
   });
@@ -445,7 +411,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
     const items = [];
     if (summaryParts(t.id)) {
       const [p, slug] = t.id.split("/");
-      items.push({ vrsta: "povzetek", url: `/gradiva/povzetek/${p}/${slug}${jezik(req, s) === "en" ? "?lang=en" : ""}` });
+      items.push({ vrsta: "povzetek", url: `/gradiva/povzetek/${p}/${slug}` });
     }
     if (hasGenerator(t.id)) items.push({ vrsta: "delovni-list" });
     for (const v of ["video", "poskus", "projekt"]) if (hasGradivo(v, t.id)) items.push({ vrsta: v });
@@ -456,7 +422,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
   app.get("/api/students/:id/gradiva/sibke", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
-    const topics = weakTopicIds(store.db, s.id, 3, s).map((id) => ({ id, name: localTopic(getTopic(id), s.settings?.language || "sl").name }));
+    const topics = weakTopicIds(store.db, s.id, 3, s).map((id) => ({ id, name: getTopic(id).name }));
     res.json({ topics, locked: !canUse(s, "delovni-list") });
   });
 
@@ -469,7 +435,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
     const t = topicOf(req, res);
     if (!t) return;
     if (!canUse(s, vrsta, t.id)) return res.status(403).json({ error: "To gradivo je v paketu.", code: "gr.lockedAny" });
-    const html = gradivoPage(vrsta, t.id, jezik(req, s));
+    const html = gradivoPage(vrsta, t.id);
     if (!html) return res.status(404).json({ error: "Za to temo tega gradiva še ni." });
     sendPrintable(req, res, html, `s:${s.id}`);
   });
@@ -481,7 +447,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
     const t = topicOf(req, res);
     if (!t) return;
     if (!canUse(s, "video", t.id)) return res.status(403).json({ error: "To gradivo je v paketu.", code: "gr.lockedAny" });
-    const v = videoFor(t.id, jezik(req, s));
+    const v = videoFor(t.id);
     if (!v) return res.status(404).json({ error: "Za to temo videa še ni." });
     res.json(v);
   });
@@ -504,7 +470,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
       ids = [t.id];
     }
     const perTopic = Math.min(10, Math.max(2, Math.trunc(Number(req.query.n)) || (weak ? 4 : 6)));
-    const html = worksheetPage({ topicIds: ids, perTopic, seed: seedOf(req.query.seme), title: weak ? BESEDILA[jezik(req, s)].sibke : null, lang: jezik(req, s) });
+    const html = worksheetPage({ topicIds: ids, perTopic, seed: seedOf(req.query.seme), title: weak ? "Vaja iz šibkih tem" : null });
     if (!html) return res.status(404).json({ error: "Za to temo nalog za tisk še ni." });
     sendPrintable(req, res, html, `s:${s.id}`);
   });
@@ -517,7 +483,7 @@ export function mountGradiva(app, store, { loadStudent, accounts, leagues = null
     const t = topicOf(req, res);
     if (!t) return;
     const perTopic = Math.min(12, Math.max(2, Math.trunc(Number(req.query.n)) || 8));
-    const html = worksheetPage({ topicIds: [t.id], perTopic, seed: seedOf(req.query.seme), solutions: req.query.resitve !== "0", lang: jezik(req) });
+    const html = worksheetPage({ topicIds: [t.id], perTopic, seed: seedOf(req.query.seme), solutions: req.query.resitve !== "0" });
     if (!html) return res.status(404).json({ error: "Za to temo nalog za tisk še ni." });
     sendPrintable(req, res, html, `r:${req.params.code}`);
   });

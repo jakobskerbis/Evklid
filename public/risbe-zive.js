@@ -15,8 +15,7 @@ const el = (tag, cls = "", text = "") => {
 function ozivi(fig) {
   const svg = fig.querySelector("svg.rs");
   const body = decodeURIComponent(fig.dataset.risba);
-  const jezik = fig.dataset.jezik || "sl"; // angleška lekcija: decimalna pika
-  const prva = renderDrawing("graf", body, { popustljivo: true, jezik });
+  const prva = renderDrawing("graf", body, { popustljivo: true });
   if (!svg || !prva.drsniki?.length) return;
   fig.dataset.ziva = "1";
   const cap = fig.querySelector("figcaption");
@@ -25,7 +24,7 @@ function ozivi(fig) {
   const narisi = () => {
     caka = 0;
     try {
-      const r = renderDrawing("graf", body, { vrednosti, popustljivo: true, jezik });
+      const r = renderDrawing("graf", body, { vrednosti, popustljivo: true });
       svg.innerHTML = r.svg;
       svg.setAttribute("aria-label", r.opis);
       if (cap) cap.textContent = r.podnapis;
@@ -39,16 +38,16 @@ function ozivi(fig) {
     const row = el("div", "rs-drsnik");
     const lab = el("label", "", d.label);
     lab.htmlFor = id;
-    const out = el("output", "", fmt(d.value, jezik));
+    const out = el("output", "", fmt(d.value));
     out.htmlFor = id;
     out.setAttribute("aria-live", "off"); // vrednost pove že drsnik (aria-valuetext), ne dvakrat
     const inp = el("input");
     Object.assign(inp, { type: "range", id, min: String(d.lo), max: String(d.hi), step: String(d.step) });
     inp.value = String(d.value);
-    inp.setAttribute("aria-valuetext", fmt(d.value, jezik));
+    inp.setAttribute("aria-valuetext", fmt(d.value));
     inp.addEventListener("input", () => {
       vrednosti[d.name] = Number(inp.value);
-      const v = fmt(vrednosti[d.name], jezik);
+      const v = fmt(vrednosti[d.name]);
       out.textContent = v;
       inp.setAttribute("aria-valuetext", v);
       if (!caka) caka = requestAnimationFrame(narisi);

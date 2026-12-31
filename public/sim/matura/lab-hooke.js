@@ -2,7 +2,6 @@
 // Neznanka je k mehke vzmeti (HookeBench → kNom.mehka: 15 N/m ±5 %, novo seme = nova vzmet). Učenec meri podaljšek pri
 // vsaj petih masah do 250 g (meja prožnosti mehke vzmeti je 2,5 N) in k določi iz naklona premice F(x).
 import { cistZacetni, koeficient, masa, podaljsek, mehka, zadnjePoMasi, OPOZORILO } from "../vodeno/lab-hooke.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 // Najnovejše meritve pri vsaki masi ležijo največ 2,5 mm od premice skozi izhodišče (kot vodeni korak »lepaVrsta«):
 // odčitek pri nihajoči vzmeti ali po preobremenitvi (trajni podaljšek) je odmaknjen več milimetrov.
@@ -57,7 +56,7 @@ export default {
   skrij: [".lab-top-calc"],
   // Neznana vzmet je mehka: izbira vzmeti ostane na njej.
   priprava: (mount) => {
-    const seg = [...mount.querySelectorAll("[role=radiogroup]")].find((s) => s.getAttribute("aria-label") === kotNaZaslonu("vzmet"));
+    const seg = [...mount.querySelectorAll("[role=radiogroup]")].find((s) => s.getAttribute("aria-label") === "vzmet");
     const b = seg?.querySelector('[data-v="mehka"]');
     if (b && !b.classList.contains("on")) b.click();
   },

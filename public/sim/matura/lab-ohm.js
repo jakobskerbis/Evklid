@@ -4,7 +4,6 @@
 // kdor vpiše kar 100 Ω, je do 5 % od prave vrednosti in brez ujemajočih se meritev (izMeritev) ne dobi točk za rezultat.
 import { stevilo, celica, kjer, razlicne } from "../lab-vodeno-pomoc.js";
 import { fitOrigin } from "../lab-model.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 // Popolne meritve upornika 100 Ω: v tabeli sta odčitka obeh merilnikov (ne »OL« ali »–«).
 const polne = (c) => kjer(c, /^porabnik/, /^100\b/).filter((r) => Number.isFinite(stevilo(celica(r, /^U\b/))) && Number.isFinite(stevilo(celica(r, /^I\b/))));
@@ -45,7 +44,7 @@ export default {
     {
       kaj: "Ampermeter je vezan zaporedno, voltmeter vzporedno, varovalka ni pregorela",
       tock: 1,
-      ok: (c) => polne(c).length >= 1 && c.par("ampermeter") === kotNaZaslonu("zaporedno") && c.par("voltmeter") === kotNaZaslonu("vzporedno") && !c.dnevnik.some((t) => VAROVALKA.test(t)),
+      ok: (c) => polne(c).length >= 1 && c.par("ampermeter") === "zaporedno" && c.par("voltmeter") === "vzporedno" && !c.dnevnik.some((t) => VAROVALKA.test(t)),
     },
   ],
   // Besedilo pod grafom pokaže naklon in upor, ko je račun razkrit.

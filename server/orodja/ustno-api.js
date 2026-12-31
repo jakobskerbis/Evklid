@@ -4,7 +4,7 @@
 // ga ne vidi; prepis se hrani kot pogovor (šifrirano, kot drugi pogovori). Ugovor »Ne strinjam se« gre v prijave napak.
 import { AI_JSON } from "../instruktor/ai-oznaka.js";
 import { recordUstno } from "../napredek/weaknesses.js";
-import { getTopic, localTopic, pathKeyFor } from "../vsebina/curriculum.js";
+import { getTopic, pathKeyFor } from "../vsebina/curriculum.js";
 import { loadLesson } from "../vsebina/textbook.js";
 import { hasGenerator } from "../practice/index.js";
 import { lessonForQuestion } from "../instruktor/lekcija-za-vprasanje.js";
@@ -14,7 +14,6 @@ import { callMaxUsd } from "../poraba/meje-ai.js";
 import { lokalnaVrsta, nujnoZa } from "../instruktor/nujno.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { speakMarkdown, govorMp3, glasUrl } from "../vsebina/govor.js";
-import { jezikTeka, prevediSporocilo } from "../prevodi/sporocila.js";
 import {
   pickQuestions, publicQuestion, forSpeech, gradeUser, reviewUser, callModel, pointsFrom, resultStatus, score, better, cleanFollowup, cleanFeedback,
   GRADE_SYSTEM, REVIEW_SYSTEM, USTNO_MODEL, USTNO_REVIEW_MODEL, GRADE_MAX_TOKENS, REVIEW_MAX_TOKENS, USTNO_QUESTIONS, COUNTS, MAX_ANSWER, MAX_APPEALS, POINTS,
@@ -66,8 +65,8 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
   const topicOf = (id) => {
     const t = getTopic(id);
     // Samo id iz učnega načrta (getTopic), nikoli besedilo iz zahteve, gre naprej v iskanje datoteke lekcije.
-    const lesson = t?.id ? loadLesson(t.id, jezikTeka()) : null; // angleškemu učencu vprašanja iz angleške lekcije
-    return t && lesson ? { id: t.id, name: jezikTeka() === "en" ? localTopic(t, "en").name : t.name, lesson, ...(lesson.lang === "en" ? { izvirnik: loadLesson(t.id) } : {}), practice: hasGenerator(t.id) } : null;
+    const lesson = t?.id ? loadLesson(t.id) : null;
+    return t && lesson ? { id: t.id, name: t.name, lesson, practice: hasGenerator(t.id) } : null;
   };
   // Snov: ena tema (lekcija), test iz urnika (priprava na test: sklopi) ali besedilo iz klepeta.
   function topicsFor(student, src) {
@@ -133,10 +132,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
     busy.add(k);
     return () => busy.delete(k);
   };
-  // Stalna besedila prepisa v jeziku učenca (odstavek ali vrstica); učenčev odgovor ostane, kot ga je napisal.
-  const poAnglesko = (t) => (jezikTeka() === "en" ? t.split("\n").map((v) => prevediSporocilo(v)).join("\n") : t);
-  const addMsg = (convId, role, izvirno) => {
-    const text = role === "assistant" ? poAnglesko(izvirno) : izvirno;
+  const addMsg = (convId, role, text) => {
     if (convId) {
       store.addMessage(convId, role, [{ type: "text", text }], text);
       store.touchConversation?.(convId);
@@ -183,7 +179,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
       if (dnevna) return res.status(429).json(dnevna);
       const conv = store.createConversation(s.id, { pathTopic: snov.teme.length === 1 ? snov.teme[0].id : qs.length && qs.every((q) => q.topicId === qs[0].topicId) ? qs[0].topicId : null, title: `Ustno spraševanje: ${snov.naslov}`.slice(0, 80) });
       convId = conv.id;
-      addMsg(convId, "user", poAnglesko(`Vprašaj me (${qs.length} vprašanj): ${snov.naslov}`));
+      addMsg(convId, "user", `Vprašaj me (${qs.length} vprašanj): ${snov.naslov}`);
       addMsg(convId, "assistant", `Vprašanje 1 od ${qs.length}: ${qs[0].besedilo}`);
       store.logQuestion(s.id, USTNO_QUESTIONS);
     }
@@ -313,7 +309,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
     saveAnswer(row.id, i, rec);
     const out = { ...resultOf(rec.points), razlaga: dodatno ? razlaga : rec.razlaga };
     // Prepis kot pogovor: učenčev odgovor, nato ocena (in dodatno ali naslednje vprašanje).
-    addMsg(row.conversation_id, "user", skip ? poAnglesko("(preskočeno)") : [answer, resultText && poAnglesko(`Rezultat: ${resultText}`)].filter(Boolean).join("\n"));
+    addMsg(row.conversation_id, "user", skip ? "(preskočeno)" : [answer, resultText && `Rezultat: ${resultText}`].filter(Boolean).join("\n"));
     const next = !dodatno && rec.dodatno ? `Dodatno vprašanje: ${rec.dodatno}` : qs[i + 1] ? `Vprašanje ${i + 2} od ${qs.length}: ${qs[i + 1].besedilo}` : "";
     addMsg(row.conversation_id, "assistant", [feedbackText(q, { ...out, points: rec.points }), next].filter(Boolean).join("\n\n"));
     res.json({
@@ -417,7 +413,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
       console.warn(`[evklid] ustno: prijava ugovora ni zapisana: ${e?.message || e}`);
     }
     const out = resultOf(points);
-    addMsg(row.conversation_id, "user", `${poAnglesko("Ne strinjam se z oceno.")}${comment ? ` ${comment}` : ""}`);
+    addMsg(row.conversation_id, "user", `Ne strinjam se z oceno.${comment ? ` ${comment}` : ""}`);
     addMsg(row.conversation_id, "assistant", `Ponovni pregled: ${out.tocke} od ${out.max} točk.`);
     const used = db.prepare("SELECT ugovori FROM ustno_seje WHERE id = ?").get(row.id)?.ugovori ?? MAX_APPEALS;
     res.json({ ...AI_JSON, tocke: out.tocke, max: out.max, dobro: out.dobro, pojmi: publicPoints(q, points), ugovori: Math.max(0, MAX_APPEALS - used) });

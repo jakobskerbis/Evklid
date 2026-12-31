@@ -47,7 +47,7 @@ test("service worker: ob prvem obisku shrani prenesene datoteke brez ponovne zah
     app(req, res);
   }).listen(0);
   const base = `http://localhost:${server.address().port}`;
-  const ctx = await chromium.newContext({ serviceWorkers: "allow", locale: "sl-SI" }); // angleški brskalnik uvozi /app.js?l=en
+  const ctx = await chromium.newContext({ serviceWorkers: "allow" });
   t.after(async () => {
     await ctx.close();
     server.close();

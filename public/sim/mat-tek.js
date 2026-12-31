@@ -1,7 +1,6 @@
 // Simulacije za matematična tekmovanja: logika, Dirichletovo načelo, invariante, igre, ostanki, poti,
 // diofantske enačbe, ura, sredine, urejanje, Vietove formule, funkcijske enačbe, Hanojski stolpi, grafi,
 // potenca točke, Cevov izrek, najkrajša pot, Legendrova formula.
-import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, texBlock, fmt, clamp, label, animate, playButton, axes, fnPath, handle, draggable, gcd, rint } from "./kit.js";
 
 const binom = (n, k) => {
@@ -12,7 +11,6 @@ const binom = (n, k) => {
 };
 
 // ------------------------------------------------------------ vitezi: logične naloge (vitezi in oprode)
-const [VITEZ, OPRODA] = kotNaZaslonu("V O").split(" ");
 const UGANKE = [
   [["A"], [["Oba sva oprodi.", (v) => !v[0] && !v[1]], ["", null]], 2],
   [["A", "B"], [["B je vitez.", (v) => v[1]], ["A in jaz sva različnih vrst.", (v) => v[0] !== v[1]]], 2],
@@ -58,7 +56,7 @@ export function vitezi(el) {
       for (let m = 0; m < 1 << n; m++) {
         const w = Array.from({ length: n }, (_, i) => !!(m & (1 << (n - 1 - i))));
         const ok = w.every((x, i) => !st[i]?.[1] || st[i][1](w) === x);
-        rows.push(`<tr class="${ok ? "ok" : "bad"}">${w.map((x) => `<td>${x ? VITEZ : OPRODA}</td>`).join("")}<td>${ok ? "✓" : "✗"}</td></tr>`);
+        rows.push(`<tr class="${ok ? "ok" : "bad"}">${w.map((x) => `<td>${x ? "V" : "O"}</td>`).join("")}<td>${ok ? "✓" : "✗"}</td></tr>`);
       }
       html += `<table class="demo-table atoms"><tr>${names.slice(0, n).map((x) => `<th>${x}</th>`).join("")}<th>skladno</th></tr>${rows.join("")}</table><p class="muted">Sistematično preverjanje vseh možnosti (V = vitez, O = oproda) je zanesljiva metoda pri logičnih nalogah.</p>`;
     }

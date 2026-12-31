@@ -172,7 +172,7 @@ test("iskanje in branje na glas uporabljata opis, ne surovega bloka", async () =
   assert.match(said, /Krog s središčem na sredini risbe\./);
   assert.doesNotMatch(said, /območje|modra|risba/);
   const src = fs.readFileSync(path.join(import.meta.dirname, "..", "..", "server", "vsebina", "textbook.js"), "utf8");
-  assert.ok((src.match(/expandDrawings\(s\.md, "plain"[,)]/g) || []).length >= 2, "iskanje in odlomek gresta skozi opis");
+  assert.ok((src.match(/expandDrawings\(s\.md, "plain"\)/g) || []).length >= 2, "iskanje in odlomek gresta skozi opis");
   const govor = fs.readFileSync(path.join(import.meta.dirname, "..", "..", "server", "vsebina", "govor.js"), "utf8");
   assert.match(govor, /import \{ DRAW_RE/);
 });

@@ -2,8 +2,9 @@
 // modul pa naloži public/3d/modeli/organi-3d/<ime>.json (deli, tkiva, pogledi, besedilo »Podrobnosti organa«) in
 // <ime>.glb (računalnik) ali <ime>-telefon.glb (nizka kakovost). Vozlišča GLB nosijo ime objekta Z-Anatomy in dodatke
 // { tkivo, del }; ob nalaganju jih združimo po (del, tkivo, stran), da je klicev risanja malo (≈ 15–40 na organ).
-// Videz tkiv: MeshPhysicalMaterial z zapečeno okolico (COLOR_0), zrnatostjo, reliefom (visoka), mehko presevnostjo ob robu
-// in lakom. Prerez: ravnine rezanja (clippingPlanes) in pokrovi (zadnje ploskve iste mreže v barvi reza): stena je polna.
+// Videz tkiv: MeshPhysicalMaterial z zapečeno okolico (COLOR_0), proceduralno zrnatostjo, reliefom (visoka), mehko
+// presevnostjo ob robu (občutek vlažnega, živega tkiva) in lakom. Prerez: ravnine rezanja (clippingPlanes) in pokrovi
+// (zadnje ploskve iste mreže v barvi reza), zato je stena polna, nikoli tanka kot papir.
 // Izbira s tapom in zakritje točk gresta prek grobe kopije mreže (gručenje oglišč), ne prek 300 000 trikotnikov.
 import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "/vendor/three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -11,7 +12,6 @@ import { THREE } from "./scena.js";
 import { seznamDatotek } from "./modeli.js";
 import { prostorOrgana, brezPregrad, zarekPoBlokih } from "./organ-prostor.js";
 import { presekMreze } from "./organ-presek.js";
-import { naslovPodatkov } from "../i18n-podatki.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarva } from "./barve.js";
 
 const BAZA = new URL("./modeli/organi-3d/", import.meta.url).href;
@@ -1253,7 +1253,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
   const visoka = ctx.kakovost === "visoka";
   const studio = !!ctx.studio && !!ctx.okolje;
   const okolje = studio ? ctx.okolje("studio").catch(() => null) : null; // HDRI se nalaga hkrati z modelom
-  const podatki = await fetch(naslovPodatkov(`./modeli/organi-3d/${ime}.json`, import.meta.url)).then((r) => {
+  const podatki = await fetch(`${BAZA}${ime}.json`).then((r) => {
     if (!r.ok) throw Object.assign(new Error(`${ime}.json: HTTP ${r.status}`), { status: r.status }); // napake.js: povezava
     return r.json();
   });

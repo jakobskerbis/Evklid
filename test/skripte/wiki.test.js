@@ -10,7 +10,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { povzetekDokumenta, opisiIzReadme, opisIzKode, vseStrani } from "../../scripts/wiki.mjs";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DOCS = path.join(ROOT, "docs");
 const WIKI = path.join(DOCS, "wiki");
 

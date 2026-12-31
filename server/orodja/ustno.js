@@ -16,7 +16,6 @@ import path from "node:path";
 import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js";
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
-import { brezLocilTisocic } from "../../public/enote-izbira.js";
 import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -171,9 +170,8 @@ function section(lesson, re) {
  * vprašanj iz :::premisli, ki niso ročno pregledana (pregled: false le za teste in skript za pregled).
  * @returns {Array<{id, topicId, vrsta, besedilo, vzorec, pojmi}>}
  */
-export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true, izvirnik = null } = {}) {
+export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true } = {}) {
   if (!lesson) return [];
-  const en = lesson.lang === "en"; // angleški prevod lekcije (content/prevodi/en); naslovi razdelkov ostanejo slovenski
   // Oznaka »(višja raven)« (docs/matura-katalog.md) je za učbenik: v ustnem vprašanju in vzorcu je ni, zgoščene
   // vrednosti ročnih pregledov pa ostanejo enake kot pred oznako.
   lesson = { ...lesson, sections: (lesson.sections || []).map((s) => ({ ...s, md: brezOznakeRavni(s.md) })) };
@@ -192,7 +190,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
       const b = besedilo.replace(READ_ON, "").trim() || besedilo;
       const v = dropNamedSentences(vzorec, b);
       // Računsko vprašanje (»Koliko je …?«) oceni koda kot račun iz Vadnice; brez jasnega rezultata ga izločimo.
-      const q = !en && CALC_RE.test(b) ? lessonCalc(id, topicId, b, v) : { id, topicId, vrsta: "razlozi", besedilo: b, vzorec: v, pojmi: keyPoints(v) };
+      const q = CALC_RE.test(b) ? lessonCalc(id, topicId, b, v) : { id, topicId, vrsta: "razlozi", besedilo: b, vzorec: v, pojmi: keyPoints(v) };
       if (q) out.push({ ...q, h });
     }
     i++;
@@ -220,7 +218,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
     // Pojem o izvoru napake (»Ker … se zdi«, »Učenec misli«, »Kdor napiše«): vprašanje vpraša tudi po vzroku, sicer bi
     // točkovnik zahteval nevprašano (vzorec 2: #8, #11, #21, #24, #26). Med naslovom in navodilom je ločilo (premor).
     const ask = pojmi.some((p) => ORIGIN_RE.test(p)) ? "Zakaj se ljudje tako zmotijo, kaj je narobe in kako je prav?" : "Pojasni, kaj je tu narobe in kako je prav.";
-    out.push({ id: `${topicId}#n${j}`, topicId, vrsta: "napaka", naslov, besedilo: en ? `A common mistake in this topic: “${naslov.replace(/^[“"]|[.]?[”"]$/g, "")}”. Explain what is wrong here and what is right.` : `Pogosta napaka pri tej snovi: ${quoted}. ${ask}`, vzorec: clean(m[2]), pojmi, hn: textHash(b, "") });
+    out.push({ id: `${topicId}#n${j}`, topicId, vrsta: "napaka", naslov, besedilo: `Pogosta napaka pri tej snovi: ${quoted}. ${ask}`, vzorec: clean(m[2]), pojmi, hn: textHash(b, "") });
   });
   const sum = summaryItems(section(lesson, /^povzetek$/i));
   if (sum.length >= 2) {
@@ -231,15 +229,10 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
     const izbrani = vsi.map((p, i) => ({ p, i })).filter(({ p, i }) => cela(p, i));
     izbrani.sort((a, b) => (sum.vrste[a.i] === "tabela") - (sum.vrste[b.i] === "tabela"));
     const pojmi = (izbrani.length >= 2 ? izbrani.map((x) => x.p) : vsi).slice(0, 4);
-    out.push({ id: `${topicId}#s`, topicId, vrsta: "povzetek", naslov: name, besedilo: en ? `Say what you know about the topic “${name || "of this lesson"}”. Mention the main points.` : `Povej, kaj veš o temi »${name || "te lekcije"}«. Omeni glavne stvari.`, vzorec: sum.join("\n"), pojmi });
+    out.push({ id: `${topicId}#s`, topicId, vrsta: "povzetek", naslov: name, besedilo: `Povej, kaj veš o temi »${name || "te lekcije"}«. Omeni glavne stvari.`, vzorec: sum.join("\n"), pojmi });
   }
   if (raw) return out;
   const auto = out.map((q) => pruneNames(pruneNumbers(q))).filter((q) => !questionProblem(q));
-  if (en && pregled) {
-    // Ročni pregled velja za slovensko besedilo: iz prevoda ostanejo vprašanja, katerih slovenski izvirnik je potrjen.
-    const potrjena = new Map(lessonQuestions(topicId, izvirnik).map((q) => [q.id, q]));
-    return auto.filter((q) => potrjena.get(q.id)?.vrsta === q.vrsta);
-  }
   return pregled ? auto.map((q) => reviewed(q)).filter(Boolean) : auto;
 }
 
@@ -596,11 +589,10 @@ function lessonCalc(id, topicId, besedilo, vzorec) {
 }
 
 // Računska naloga iz Vadnice (samo številski odgovor): pojma sta pot (oceni model) in rezultat (preveri koda).
-export function practiceQuestion(topicId, seed, jezik = "sl") {
-  const en = jezik === "en";
+export function practiceQuestion(topicId, seed) {
   let task = null;
   try {
-    task = generateTask(topicId, 1, seed, en ? "en-GB" : "sl");
+    task = generateTask(topicId, 1, seed, "sl");
   } catch {
     return null;
   }
@@ -608,7 +600,7 @@ export function practiceQuestion(topicId, seed, jezik = "sl") {
   const formula = [].concat(task.formula || []).filter(Boolean);
   // Formula generatorja ni nujno pot te naloge (vzorec 2: #77 »$a^{-n} = 1/a^n$« pri $f(1)$, #79 razcep tričlena pri
   // izpostavljanju $x$): pot presodi model po rešitvi.
-  const pot = en ? "A correct method" : "Pravilna pot do rezultata";
+  const pot = "Pravilna pot do rezultata";
   return {
     id: `${topicId}#r${seed}`,
     topicId,
@@ -616,7 +608,7 @@ export function practiceQuestion(topicId, seed, jezik = "sl") {
     besedilo: task.text,
     vzorec: task.solution || (formula.length ? `$${formula[0]}$` : ""),
     // Brez enote (verjetnost, Newtonova metoda …) »Pravilen rezultat« (pregled vzorca #70, #73).
-    pojmi: [pot, en ? `The correct result${task.answer.unit ? " with its unit" : ""}` : task.answer.unit ? "Pravilen rezultat z enoto" : "Pravilen rezultat"],
+    pojmi: [pot, task.answer.unit ? "Pravilen rezultat z enoto" : "Pravilen rezultat"],
     enota: task.answer.unit || null,
     odgovor: task.answer,
   };
@@ -643,13 +635,13 @@ export function pickQuestions(topics, n, seed = 1) {
   };
   const pools = topics
     .map((t) => {
-      const qs = lessonQuestions(t.id, t.lesson, t.name, { izvirnik: t.izvirnik });
+      const qs = lessonQuestions(t.id, t.lesson, t.name);
       const byKind = (k) => shuffle(qs.filter((q) => q.vrsta === k));
       const p = byKind("razlozi");
       const e = byKind("napaka");
       const s = byKind("povzetek");
       const lc = byKind("izracunaj");
-      const calc = (t.practice ? practiceQuestion(t.id, Math.floor(r() * 2 ** 31), t.lesson?.lang) : null) || lc.shift();
+      const calc = (t.practice ? practiceQuestion(t.id, Math.floor(r() * 2 ** 31)) : null) || lc.shift();
       // Vrstni red v temi: premisli, napaka, račun, povzetek, nato ostalo.
       const order = [p.shift(), e.shift(), calc, s.shift(), ...p, ...e, ...lc].filter(Boolean);
       return order;
@@ -860,18 +852,6 @@ function spokenNumbers(s) {
 // Rezultat računske naloge (pregled A2): polje z rezultatom in vsa števila v prepisu; šteje najboljše ujemanje
 // (»Tok je 0,25 A, ker je napetost 3 V« je pravilno). »Napačno« od kode pred prikazom pregleda Sonnet.
 export function resultStatus(answerSpec, resultText, transcript) {
-  // Angleška naloga: »1,234.5« z ločilom tisočic in izvirni zapis, šteje boljši izid (public/enote-izbira.js).
-  if (answerSpec?.dot) {
-    const [r, t] = [resultText, transcript].map((x) => brezLocilTisocic(x || ""));
-    const en = statusRezultata(answerSpec, r, t);
-    if (en.status === "povedal" || (r === String(resultText || "") && t === String(transcript || ""))) return en;
-    const izvirno = statusRezultata(answerSpec, resultText, transcript);
-    return RANK_R[izvirno.status] > RANK_R[en.status] ? izvirno : en;
-  }
-  return statusRezultata(answerSpec, resultText, transcript);
-}
-const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
-function statusRezultata(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push({ text: String(resultText).trim(), final: true });
   const typed = tries.length > 0;
@@ -879,6 +859,7 @@ function statusRezultata(answerSpec, resultText, transcript) {
   // Neizračunan izraz (»teče 1/2 A«) je »delno« le kot končni odgovor, ne kot korak pred napačnim izidom.
   tries.push(...spokenNumbers(s).map((n) => ({ text: n.text, final: n.final && !typed })));
   if (!tries.length) return { status: "manjka", quote: "" };
+  const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
   let best = { status: "manjka", quote: "" };
   for (const { text: t, final } of tries.slice(0, 40)) {
     let r;

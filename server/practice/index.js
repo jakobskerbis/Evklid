@@ -5,7 +5,6 @@ import { checkAnswer, fmt } from "./check.js";
 import { unitChoices } from "../../public/enote-izbira.js";
 import { popraviNastevanja } from "../preverjanje/nastevanje.js";
 import { popraviPredlog } from "./predlog.js";
-import { angleska } from "./naloga-en.js";
 import { MAT_GENERATORS } from "./generators/mat.js";
 import { FIZ_GENERATORS } from "./generators/fiz.js";
 import { KEM_GENERATORS } from "./generators/kem.js";
@@ -178,14 +177,7 @@ export function plainCommas(t, slovensko = true) {
 // year: leto šolanja učenca (izbira generatorjev s minYear/maxYear); drugi generatorji ga prezrejo.
 // generatorId (neobvezno): naloga točno tega generatorja teme. Žreb generatorja vseeno porabi eno število,
 // zato sta seme in besedilo enaka kot takrat, ko je žreb izbral ta generator (zamrznjeni nabori, npr. AUDIT-094).
-// lang "en-GB": učenec z angleškim vmesnikom (progress.js taskLang); naloga slovenskega generatorja v angleščini (naloga-en.js).
 export function generateTask(topicId, level = 1, seed = crypto.randomInt(2 ** 31), lang = "en", year = null, generatorId = null) {
-  if (lang === "en-GB") return angleska(generateTask(topicId, level, seed, "en", year, generatorId), [topicId, level, seed, "en", year, generatorId]);
-  const t = surovaNaloga(topicId, level, seed, lang, year, generatorId);
-  return t && plainCommas(t.naloga, !t.dvojezicna);
-}
-// Naloga brez slovenskih popravkov ločil (tudi za angleško različico generatorjev, naloga-en.js).
-export function surovaNaloga(topicId, level, seed, lang, year = null, generatorId = null) {
   const gens = gensForYear(topicId, year);
   if (!gens.length) return null;
   const r = makeRng(seed);
@@ -198,7 +190,7 @@ export function surovaNaloga(topicId, level, seed, lang, year = null, generatorI
   // Nekaj poskusov, če bi generator vrnil neveljavno nalogo.
   for (let i = 0; i < 5; i++) {
     const t = g.gen(level, r, genTopic, lang, year);
-    if (t && t.text && t.answer) return { naloga: { ...t, generator: g.id, topicId, level, seed, ...(lang === "hi" && g.langs?.includes("hi") ? { textLang: "hi" } : {}) }, dvojezicna: !!g.langs };
+    if (t && t.text && t.answer) return plainCommas({ ...t, generator: g.id, topicId, level, seed, ...(lang === "hi" && g.langs?.includes("hi") ? { textLang: "hi" } : {}) }, !g.langs);
   }
   throw new Error(`Generator ${g.id} ni ustvaril naloge.`);
 }

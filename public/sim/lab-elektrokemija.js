@@ -1,7 +1,6 @@
 // Virtualni laboratorij, elektrokemija: elektroliza v Hofmannovem aparatu (lab-elektroliza), galvanski člen (lab-galvanski),
 // kovine v kislinah in raztopinah soli (lab-kovine). Modeli: lab-model-elektrokemija.js (brez DOM). CSS: predpona lab-ek-.
 // Risbe so v stalnem merilu (merilna črta), oprema v pravih razmerjih; mehurčki se gibljejo z realno hitrostjo dviganja.
-import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label, stage as stageBox, controls as controlsBox } from "./kit.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en } from "./lab.js";
 import { AM_RANGES, VM_RANGES, R_PLIN } from "./lab-model.js";
@@ -678,7 +677,7 @@ export function labGalvanski(el) {
     if (v.over) return log.push("Voltmeter kaže OL: napetost je večja od območja. Izberi 20 V.", "warn");
     const Ir = AM_RANGES[B.amRange];
     const dE = B.napovedE0();
-    table.add({ l: opis(B.casi[0]), d: opis(B.casi[1]), m: `${MOST_OPTS.find((m) => m[0] === B.most)[1].replace(kotNaZaslonu("trak filtrirnega papirja s KNO₃"), kotNaZaslonu("papir s KNO₃")).replace(kotNaZaslonu("U-cev z agarjem in KNO₃"), kotNaZaslonu("U-cev"))}${B.breme !== "brez" ? `, ${BREME[B.breme].name}${a && !a.over ? ` (${a.text.replace(".", ",")} ${Ir.unit})` : ""}` : ""}`, U: num(v.value, r.dec), E: num(dE, 2) });
+    table.add({ l: opis(B.casi[0]), d: opis(B.casi[1]), m: `${MOST_OPTS.find((m) => m[0] === B.most)[1].replace("trak filtrirnega papirja s KNO₃", "papir s KNO₃").replace("U-cev z agarjem in KNO₃", "U-cev")}${B.breme !== "brez" ? `, ${BREME[B.breme].name}${a && !a.over ? ` (${a.text.replace(".", ",")} ${Ir.unit})` : ""}` : ""}`, U: num(v.value, r.dec), E: num(dE, 2) });
     const [L, R] = B.casi;
     if (B.most === "papir" || B.most === "ucev") {
       if (L.kovina === R.kovina && SOLI[L.sol].ion === L.kovina && SOLI[R.sol].ion === R.kovina) ptsK.push([Math.log10(B.casi[B.rdeca].c / B.casi[B.com].c), v.value * 1000, B.napovedAktivnost() * 1000]);

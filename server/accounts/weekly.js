@@ -397,7 +397,6 @@ export function buildWeeklyReport(db, parent, children, { appUrl, unsubscribeUrl
     subject: subjectLine(rows),
     html,
     text,
-    izvirno: [parent.name, ...rows.map((r) => r.child.name)],
     quiet: rows.every((r) => isQuiet(r.week)),
     children: rows.map((r) => ({ id: r.child.id, name: r.child.name, ...r.week })),
   };

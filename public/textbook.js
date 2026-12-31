@@ -1,9 +1,9 @@
 // Učbenik: kazalo, iskanje in lekcije z interaktivnimi demonstracijami.
 import { mountSim } from "./sim/index.js";
-import { t, locale, currentLang, jezikVsebine } from "./i18n.js";
+import { t, locale, currentLang } from "./i18n.js";
 import { uiLanguage } from "./i18n/languages.js";
 import { withFormulaSubject, plainTex } from "./formula-data.js";
-import { lessonSteps, demoSteps, kindOf } from "./lesson-steps.js";
+import { lessonSteps, demoSteps } from "./lesson-steps.js";
 import { gradivaHtml, wireGradiva, stopReading } from "./gradiva.js";
 import { prilagodiSirino } from "./sirina.js";
 import { jeFaks, jeSs } from "./stopnja.js";
@@ -172,15 +172,13 @@ function selectionInLesson(sel) {
 
 function askButton() {
   let b = document.getElementById("tb-sel-ask");
-  if (b?.lang === locale()) return b;
-  b?.remove(); // jezik se je zamenjal
+  if (b) return b;
   b = document.createElement("button");
   b.type = "button";
   b.id = "tb-sel-ask";
   b.className = "tb-sel-ask";
   b.hidden = true;
-  b.lang = locale();
-  b.innerHTML = `${ic("message-circle")}${esc(t("mob.explain"))}`;
+  b.innerHTML = `${ic("message-circle")}Razloži`;
   // Ne izgubi izbora ob pritisku na gumb.
   b.addEventListener("mousedown", (e) => e.preventDefault());
   b.addEventListener("click", () => {
@@ -189,7 +187,7 @@ function askButton() {
     if (!text || !current) return;
     const quote = text.length > MAX_QUOTE ? `${text.slice(0, MAX_QUOTE)} …` : text;
     document.getSelection()?.removeAllRanges();
-    ctx.learnWithTutor(current, t("mob.explainAsk", { name: current.name, quote }));
+    ctx.learnWithTutor(current, `V lekciji »${current.name}« mi ni jasen ta del:\n\n»${quote}«\n\nMi ga razložiš preprosteje, po korakih?`);
   });
   document.body.appendChild(b);
   return b;
@@ -314,17 +312,15 @@ async function renderHome() {
   const guess = `${student?.settings?.subject}-${jeSs(student?.settings) ? "SS" : "OS"}`;
   if (!tb.book && !program && system === "SI" && /^(MAT|FIZ|KEM|BIO)-(OS|SS)$|^NAR-OS$/.test(guess)) loadToc(guess, system).catch(() => null);
   // Seznam učbenikov in učenčeva pot hkrati (prej drug za drugim: dva čakanja na omrežje pred prvim izrisom).
-  const jezik = jezikVsebine();
-  const needBooks = !tb.books.length || tb.program !== program || tb.system !== system || tb.jezik !== jezik;
+  const needBooks = !tb.books.length || tb.program !== program || tb.system !== system;
   const [fetchedBooks, myPath] = await Promise.all([
-    needBooks ? ctx.api(`/api/textbook/books?system=${encodeURIComponent(system)}${program ? `&program=${encodeURIComponent(program)}` : ""}${jezik}`) : null,
+    needBooks ? ctx.api(`/api/textbook/books?system=${encodeURIComponent(system)}${program ? `&program=${encodeURIComponent(program)}` : ""}`) : null,
     needBooks || tb.myPath === null ? ctx.api(`/api/students/${student.id}/path`).then((r) => r?.key || "", () => "") : tb.myPath,
   ]);
   // Stanje šele po preverjanju: zavržen odgovor ne sme pustiti novih knjig brez ponastavitve predmeta in poti.
   if (my !== navSeq) return;
   if (needBooks) {
     tb.program = program;
-    tb.jezik = jezik;
     tb.system = system;
     tb.books = fetchedBooks;
     tb.subject = null;
@@ -432,7 +428,7 @@ async function renderBody() {
   if (tb.query.length >= 2) {
     let hits;
     try {
-      hits = await ctx.api(`/api/textbook/search?q=${encodeURIComponent(tb.query)}&system=${encodeURIComponent(tb.system || "SI")}${jezikVsebine()}`);
+      hits = await ctx.api(`/api/textbook/search?q=${encodeURIComponent(tb.query)}&system=${encodeURIComponent(tb.system || "SI")}`);
     } catch (err) {
       return failed(err);
     }
@@ -512,18 +508,18 @@ async function renderBody() {
   if (tb.browse) prefetchTocs();
 }
 
-// Kazala učbenikov v tej seji (ključ: učbenik, šolski sistem in jezik vsebine). Vsebina se spremeni le z novo različico strežnika,
+// Kazala učbenikov v tej seji (ključ: učbenik in šolski sistem). Vsebina se spremeni le z novo različico strežnika,
 // ob kateri se stran osveži sama (app.js), zato jih ne osvežujemo. Zahteva, ki še teče, se deli (vnaprej in klik).
 const tocCache = new Map();
 const tocPending = new Map();
-const tocKey = (bookKey, system = tb.system || "SI") => `${system}|${bookKey}${jezikVsebine()}`;
+const tocKey = (bookKey, system = tb.system || "SI") => `${system}|${bookKey}`;
 function loadToc(bookKey, system = tb.system || "SI") {
   const key = tocKey(bookKey, system);
   if (tocCache.has(key)) return Promise.resolve(tocCache.get(key));
   let p = tocPending.get(key);
   if (!p) {
     p = ctx
-      .api(`/api/textbook/toc?book=${encodeURIComponent(bookKey)}&system=${encodeURIComponent(system)}${jezikVsebine()}`)
+      .api(`/api/textbook/toc?book=${encodeURIComponent(bookKey)}&system=${encodeURIComponent(system)}`)
       .then((book) => {
         // Kopija brez povezave (service worker, 503 z X-Offline) ali napaka ne pride sem; v pomnilnik samo pravo kazalo.
         if (book && Array.isArray(book.parts)) tocCache.set(key, book);
@@ -569,10 +565,9 @@ function prefetchLesson(id) {
   if (!id || !ctx?.getStudent?.()) return;
   for (const [k, v] of lessonAhead) if (Date.now() - v.at >= LESSON_AHEAD_MS) lessonAhead.delete(k); // stare kopije iz pomnilnika
   const hit = lessonAhead.get(id);
-  const jezik = jezikVsebine();
-  if (hit && hit.jezik === jezik && Date.now() - hit.at < LESSON_AHEAD_MS) return;
-  const p = ctx.api(`/api/students/${ctx.getStudent().id}/lesson?id=${encodeURIComponent(id)}${jezik}`);
-  const hit2 = { at: Date.now(), p, sid: ctx.getStudent().id, jezik, done: false };
+  if (hit && Date.now() - hit.at < LESSON_AHEAD_MS) return;
+  const p = ctx.api(`/api/students/${ctx.getStudent().id}/lesson?id=${encodeURIComponent(id)}`);
+  const hit2 = { at: Date.now(), p, sid: ctx.getStudent().id, done: false };
   p.then(
     () => (hit2.done = true),
     () => lessonAhead.get(id) === hit2 && lessonAhead.delete(id),
@@ -582,7 +577,7 @@ function prefetchLesson(id) {
 function takeLesson(id) {
   const hit = lessonAhead.get(id);
   lessonAhead.delete(id);
-  return hit && Date.now() - hit.at < LESSON_AHEAD_MS && hit.sid === ctx.getStudent()?.id && hit.jezik === jezikVsebine() ? hit : null;
+  return hit && Date.now() - hit.at < LESSON_AHEAD_MS && hit.sid === ctx.getStudent()?.id ? hit : null;
 }
 // Miška: šele ko ostane nad temo 0,1 s (premik čez kazalo ne naloži vseh lekcij, ki jih prečka).
 let hoverTimer = null;
@@ -639,13 +634,22 @@ function wireFormulas(root) {
     if (!syms.length || syms.some(([, subj]) => subj?.[0] !== "@")) return;
     if (![...d.querySelectorAll(".katex-html .mathnormal")].some((x) => !x.closest("[data-fx]"))) d.remove();
   });
-  // Gumbi v jeziku vmesnika; tb-ans je odgovor hitrega vprašanja »Preveri: …?« (A5, server/vsebina/textbook.js hideQuickAnswers).
-  for (const [cls, pokazi, skrij] of [["tb-formula", "task.showFormula", "tbk.hideFormula"], ["tb-solution", "pp.oursShow", "pp.oursHide"], ["tb-ans", "cards.show", "cards.hide"]])
-    root.querySelectorAll(`details.${cls}`).forEach((d) => {
-      const napis = () => (d.querySelector("summary").textContent = t(d.open ? skrij : pokazi));
-      napis();
-      d.addEventListener("toggle", napis);
-    });
+  root.querySelectorAll("details.tb-formula").forEach((d) =>
+    d.addEventListener("toggle", () => {
+      d.querySelector("summary").textContent = d.open ? "Skrij formulo" : "Pokaži formulo";
+    }),
+  );
+  root.querySelectorAll("details.tb-solution").forEach((d) =>
+    d.addEventListener("toggle", () => {
+      d.querySelector("summary").textContent = d.open ? "Skrij rešitev" : "Pokaži rešitev";
+    }),
+  );
+  // Odgovor hitrega vprašanja »Preveri: …?« (A5, server/vsebina/textbook.js hideQuickAnswers).
+  root.querySelectorAll("details.tb-ans").forEach((d) =>
+    d.addEventListener("toggle", () => {
+      d.querySelector("summary").textContent = d.open ? "Skrij odgovor" : "Pokaži odgovor";
+    }),
+  );
 }
 
 async function renderLesson(topicId, name = "", y = 0) {
@@ -672,10 +676,10 @@ async function renderLesson(topicId, name = "", y = 0) {
   }
   let L;
   try {
-    L = await (ahead?.p || ctx.api(`/api/students/${ctx.getStudent().id}/lesson?id=${encodeURIComponent(topicId)}${jezikVsebine()}`));
+    L = await (ahead?.p || ctx.api(`/api/students/${ctx.getStudent().id}/lesson?id=${encodeURIComponent(topicId)}`));
   } catch (err) {
     // Brez povezave: javna kopija že obiskane lekcije iz predpomnilnika (public/sw.js, samo besedilo).
-    L = err?.status ? null : await ctx.api(`/api/lesson?id=${encodeURIComponent(topicId)}${jezikVsebine()}`).catch(() => null);
+    L = err?.status ? null : await ctx.api(`/api/lesson?id=${encodeURIComponent(topicId)}`).catch(() => null);
     if (my !== navSeq) return;
     if (!L) {
       tb.topicId = null;
@@ -693,24 +697,24 @@ async function renderLesson(topicId, name = "", y = 0) {
   const lesson = L.lesson;
   const sections = lesson?.sections || [];
   // Demonstracijo postavimo za rešene primere (ali za razlago, če primerov ni).
-  let demoAfter = sections.findIndex((s) => /rešen|^worked examples$/i.test(s.title));
-  if (demoAfter < 0) demoAfter = sections.findIndex((s) => kindOf(s.title || "") === "explain");
+  let demoAfter = sections.findIndex((s) => /rešen/i.test(s.title));
+  if (demoAfter < 0) demoAfter = sections.findIndex((s) => /razlag/i.test(s.title));
   if (demoAfter < 0) demoAfter = sections.length - 1;
-  const explainAt = sections.findIndex((s) => kindOf(s.title || "") === "explain");
+  const explainAt = sections.findIndex((s) => /razlag/i.test(s.title));
   const altAt = explainAt >= 0 ? explainAt : 0;
 
   const locked = !L.interactive && !!L.locked?.demo;
   const demos = L.demos || (L.demo ? [L.demo] : []);
   const demoHtml = demos.length
-    ? demos.map((d, i) => `<section class="card tb-demo"><h2>${ic("flask-conical")}${esc(t("tbk.tryIt", { title: d.title }))}</h2><div class="tb-demo-mount" data-sim="${i}" data-ne-prekrij></div></section>`).join("")
+    ? demos.map((d, i) => `<section class="card tb-demo"><h2>${ic("flask-conical")}Preizkusi sam: ${esc(d.title)}</h2><div class="tb-demo-mount" data-sim="${i}" data-ne-prekrij></div></section>`).join("")
     : locked
-      ? `<section class="card tb-locked"><h2>${ic("lock")}${esc(t("tbk.lockedDemo", { title: L.locked.demo }))}</h2>
-          <p>${esc(t("lab.lockedText"))}</p>
-          ${!isStoreApp() && (!L.offers || (L.offers.show && L.offers.prices)) ? `<button type="button" class="primary" id="tb-upgrade">${ic("sparkles")}${esc(t("lab.packages"))}</button>` : ""}</section>`
+      ? `<section class="card tb-locked"><h2>${ic("lock")}Poskus: ${esc(L.locked.demo)}</h2>
+          <p>Interaktivni poskusi, simulacije in sprotno preverjanje so na voljo v plačljivem paketu in med 7-dnevnim preizkusom. Besedilo lekcije in PDF sta brezplačna.</p>
+          ${!isStoreApp() && (!L.offers || (L.offers.show && L.offers.prices)) ? `<button type="button" class="primary" id="tb-upgrade">${ic("sparkles")}Poglej pakete</button>` : ""}</section>`
       : "";
   const altHtml = lesson?.alternatives?.length
     ? `<div class="tb-alt">
-        <button type="button" class="secondary" id="tb-alt-btn">${ic("refresh-cw")}${esc(t("mob.explainOther"))}</button>
+        <button type="button" class="secondary" id="tb-alt-btn">${ic("refresh-cw")}Razloži drugače</button>
         <div id="tb-alt-box" hidden>
           <div class="tb-alt-tabs chip-row" role="tablist">${lesson.alternatives
             .map((a, i) => `<button type="button" role="tab" data-alt="${i}" class="${i ? "" : "active"}">${esc(a.title)}</button>`)
@@ -720,7 +724,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       </div>`
     : "";
   const SLOT = '<div class="tb-demo-slot"></div>';
-  const sectionCls = (title) => ({ summary: "tb-summary", mistakes: "tb-mistakes", why: "tb-why" })[kindOf(title || "")] || "";
+  const sectionCls = (title) => (/povzetek/i.test(title) ? "tb-summary" : /napak/i.test(title) ? "tb-mistakes" : /zakaj/i.test(title) ? "tb-why" : "");
   const sectionHtml = () => sections
     .map((s, i) => {
       return `<section class="card tb-section ${sectionCls(s.title)}">${s.title ? `<h2>${esc(s.title)}</h2>` : ""}<div class="explanation">${R(s.md)}</div>${
@@ -744,7 +748,7 @@ async function renderLesson(topicId, name = "", y = 0) {
     c.type
       ? typedItem(c, qi, "li")
       : `<li><div class="tb-q">${R(c.q)}</div><ol type="a">${c.options.map((o) => `<li>${R(o)}</li>`).join("")}</ol>
-      <details><summary>${esc(t("task.solution"))}</summary>${"abcdefgh"[c.correct]}) ${c.why ? R(c.why) : ""}</details></li>`;
+      <details><summary>Rešitev</summary>${"abcdefgh"[c.correct]}) ${c.why ? R(c.why) : ""}</details></li>`;
   const liveItem = (c, qi) =>
     c.type
       ? typedItem(c, qi, "div")
@@ -754,7 +758,7 @@ async function renderLesson(topicId, name = "", y = 0) {
             <div class="tb-why" hidden></div>
           </div>`;
   // Vprašanja »Preveri se« (vsa ali le nekatera, pri prikazu po korakih).
-  const checksCard = (idx, title = t("mob.checkYourself")) =>
+  const checksCard = (idx, title = "Preveri se") =>
     `<section class="card tb-checks"><h2>${ic("circle-help")}${esc(title)}</h2>${
       L.interactive
         ? idx.map((qi) => liveItem(lesson.checks[qi], qi)).join("")
@@ -774,7 +778,7 @@ async function renderLesson(topicId, name = "", y = 0) {
   const stepInner = (k) => {
     const st = steps[k];
     return st.type === "check"
-      ? checksCard(st.checks, st.final ? t("mob.checkYourself") : t("tb.steps.quick"))
+      ? checksCard(st.checks, st.final ? "Preveri se" : t("tb.steps.quick"))
       : `<section class="card tb-section ${sectionCls(st.title)}">${st.title ? `<h2>${esc(st.title)}</h2>` : ""}<div class="explanation">${R(st.md)}</div>${
           st.last && st.section === altAt ? altHtml : ""
         }</section>`;
@@ -828,11 +832,11 @@ async function renderLesson(topicId, name = "", y = 0) {
   // vsebino; vrstica zavzame svojo višino na koncu, zato zadnje vrstice odpeljemo nadnjo). Krogi so za mrežo,
   // ne v levem stolpcu: na računalniku s poskusi desno je ← levo spodaj, številka na sredini in → desno spodaj.
   const nextHtml = `<section class="card tb-next"${stepMode ? " hidden" : ""}>
-    <h2>${esc(t("tbk.nowWhat"))}</h2>
+    <h2>Kaj zdaj?</h2>
     ${L.practice || !pending ? `<div class="actions">
-      ${L.practice ? `<button type="button" class="primary" id="tb-practice">${ic("pencil")}${esc(t("topic.practice"))}</button>` : ""}
+      ${L.practice ? `<button type="button" class="primary" id="tb-practice">${ic("pencil")}Vadi naloge</button>` : ""}
       ${lesson ? `<button type="button" class="secondary" data-ustno="${esc(L.id)}">${ic("speech")}${esc(t("ustno.vprasajMe"))}</button>` : ""}
-      ${pending ? "" : `<button type="button" class="secondary" id="tb-ask">${ic("message-circle")}${esc(t("tbk.unclear"))}</button>`}
+      ${pending ? "" : `<button type="button" class="secondary" id="tb-ask">${ic("message-circle")}Še ni jasno? Vprašaj inštruktorja</button>`}
     </div>` : ""}
     ${refsHtml}
     <div class="tb-nav">
@@ -841,8 +845,8 @@ async function renderLesson(topicId, name = "", y = 0) {
     </div>
   </section>`;
   // S testom predznanja sta namig in cilji pod njim: na telefonu je gumb višje in ob odprtju ni pod krogi (UX-197; z več povezavami UX-198).
-  const uvodHtml = `${pending ? "" : `<p class="muted tb-sel-hint">${ic("message-circle")}${esc(t("tbk.selHint"))}</p>`}
-    ${L.goals ? `<p class="tb-goals"><b>${esc(t("tbk.goals"))}</b> ${esc(L.goals)}</p>` : ""}`;
+  const uvodHtml = `${pending ? "" : `<p class="muted tb-sel-hint">${ic("message-circle")}Ti kakšen del ni jasen? Označi ga in pritisni »Razloži«.</p>`}
+    ${L.goals ? `<p class="tb-goals"><b>Cilji:</b> ${esc(L.goals)}</p>` : ""}`;
   box.innerHTML = `<div class="tb-lesson-grid${demoHtml ? " has-side" : ""}"><div class="tb-main">
     <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(vrnitevLekcije(topicId) || t("nav.textbook"))}</button>
     <p class="muted tb-crumb">${esc(L.pathLabel)}${LOCILO}${esc(L.unit)}</p>
@@ -960,10 +964,10 @@ async function renderLesson(topicId, name = "", y = 0) {
         why.className = `tb-why fb ${ok ? "ok" : "bad"}`;
         const wrongWhy = c.optionWhy?.[o];
         why.innerHTML = `<div>${ok
-          ? `${esc(t("task.correctBang"))} ${c.why ? R(c.why) : ""}`
+          ? `Pravilno! ${c.why ? R(c.why) : ""}`
           : wrongWhy
-          ? `${esc(t("mob.notQuite"))} ${R(wrongWhy)} ${esc(t("tbk.tryAgain"))}`
-          : `${esc(t("mob.notQuite"))} ${esc(t("mob.thinkAgain"))}`}</div>`;
+          ? `Ni čisto tako. ${R(wrongWhy)} Poskusi še enkrat.`
+          : "Ni čisto tako. Premisli še enkrat ali preberi razlago zgoraj."}</div>`;
         prilagodiSirino(why);
         if (ok) {
           el.querySelectorAll(".tb-opt").forEach((x) => (x.disabled = true));
@@ -990,7 +994,7 @@ async function renderLesson(topicId, name = "", y = 0) {
   // Naloga ali test predznanja na vrhu pogleda, ne pod razlago teme (UX-129).
   for (const g of box.querySelectorAll("#tb-practice, #tb-pretest")) g.addEventListener("click", () => ctx.vadiTemo(L.id));
   $("#tb-ask")?.addEventListener("click", () =>
-    ctx.learnWithTutor({ id: L.id, name: L.name }, t("tbk.readAsk", { name: L.name })),
+    ctx.learnWithTutor({ id: L.id, name: L.name }, `Prebral sem lekcijo »${L.name}«, pa mi še ni čisto jasno. Mi razložiš na drug način?`),
   );
   // Lekcija še nastaja: inštruktor začne s temo (»Začniva s temo: …«, z imenom teme).
   $("#tb-ask-topic")?.addEventListener("click", () => ctx.learnWithTutor({ id: L.id, name: L.name }));

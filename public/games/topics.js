@@ -283,20 +283,20 @@ def("prime", "nt", 6, "Praštevila", "Prime numbers", (t) => {
   };
   return mk(w("prime"), fmt(p), [fake(), fake(), fake()], fake);
 });
-def("gcd", "nt", 6, "Največji skupni delitelj", "Highest common factor", (t) => {
+def("gcd", "nt", 6, "Največji skupni delitelj", "Greatest common divisor", (t) => {
   const g = R(2, t === 1 ? 6 : 15), a = g * R(2, t === 3 ? 12 : 6);
   let b;
   do b = g * R(2, t === 3 ? 12 : 6); while (b === a);
   const G = gcd(a, b);
-  const lbl = LANG === "sl" ? "D" : LANG === "en" ? "HCF" : "gcd";
+  const lbl = LANG === "sl" ? "D" : "gcd";
   return num(`${lbl}(${a}, ${b})`, G, [lcm(a, b), G * 2, G / 2 === Math.round(G / 2) ? G / 2 : G + 1, Math.min(a, b)]);
 });
-def("lcm", "nt", 6, "Najmanjši skupni večkratnik", "Lowest common multiple", (t) => {
+def("lcm", "nt", 6, "Najmanjši skupni večkratnik", "Least common multiple", (t) => {
   const a = R(2, t === 1 ? 8 : t === 2 ? 15 : 30);
   let b;
   do b = R(2, t === 1 ? 8 : t === 2 ? 15 : 30); while (b === a);
   const L = lcm(a, b);
-  const lbl = LANG === "sl" ? "v" : LANG === "en" ? "LCM" : "lcm";
+  const lbl = LANG === "sl" ? "v" : "lcm";
   return num(`${lbl}(${a}, ${b})`, L, [a * b === L ? L * 2 : a * b, gcd(a, b), L + a]);
 });
 def("divrule", "nt", 6, "Pravila deljivosti", "Divisibility rules", (t) => {

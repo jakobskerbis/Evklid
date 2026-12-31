@@ -3,7 +3,6 @@
 //   node scripts/vsebina/check-lesson.js content/lessons/MAT-OS-8/pitagorov-izrek.md [...]
 //   node scripts/vsebina/check-lesson.js            # vse lekcije
 //   node scripts/vsebina/check-lesson.js -q [...]   # izpiše samo lekcije z napako/opozorilom + skupno vrstico
-//   node scripts/vsebina/check-lesson.js content/prevodi/en/lessons/…  # angleški prevod proti izvirniku
 //   node scripts/vsebina/check-lesson.js --strogo   # (tudi samo, če CI=true) brez preverjevalnika SymPy izhodna koda 2
 // Izhodna koda 1, če ima katera lekcija napako. Opozorila ne štejejo.
 // Brez SymPy so trditve <<RACUN le opozorila »ni preverjen«, in lekcije so »v redu«, čeprav jih ni nihče preveril.
@@ -14,7 +13,6 @@ import { LESSONS_DIR, stripRacunBlocks } from "../../server/vsebina/textbook.js"
 import { parseClaims, checkClaims } from "../../server/racun.js";
 import { casAvailable, casStop } from "../../server/cas.js";
 import { checkLessonSource } from "../../server/vsebina/lesson-check.js";
-import { primerjajPrevod } from "../../server/vsebina/prevod-preverjanje.js";
 
 const strict = process.argv.includes("--strict"); // tudi opozorila so napake
 const quiet = process.argv.includes("-q") || process.argv.includes("--tiho"); // varčno z izhodom (docs/token-rules.md)
@@ -51,15 +49,7 @@ for (const file of files) {
     bad++;
     continue;
   }
-  // Angleški prevod (content/prevodi/en/lessons): slovnica in računi se preverijo v slovenskem izvirniku, prevod mora
-  // imeti iste formule, števila, vprašanja in risbe (server/vsebina/prevod-preverjanje.js).
-  const izvirnik = /[\\/]content[\\/]prevodi[\\/]en[\\/]lessons[\\/]/.test(abs) ? fs.readFileSync(path.join(LESSONS_DIR, `${id}.md`), "utf8") : null;
-  const r = checkLessonSource(stripRacunBlocks(izvirnik ?? src), id);
-  if (izvirnik) {
-    const p = primerjajPrevod(izvirnik, src);
-    r.errors.push(...p.napake.map((x) => `prevod: ${x}`));
-    r.warnings = [...p.opozorila, ...(p.zastarelo ? ["zastarel: izvirnik se je spremenil (node scripts/prevodi/lekcije.mjs stanje)"] : [])].map((x) => `prevod: ${x}`);
-  }
+  const r = checkLessonSource(stripRacunBlocks(src), id);
   // Blok <<RACUN …>> (server/racun.js): vsako trditev preveri SymPy ali urejevalnik enačb; napačna je napaka lekcije.
   const claims = parseClaims(src, Infinity); // lekcija: vse trditve, ne le prvih 16 (meja velja za odgovore inštruktorja)
   if (claims.length) {

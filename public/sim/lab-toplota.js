@@ -1,7 +1,6 @@
 // Virtualni laboratorij, toplota: grelec in izkoristek (lab-grelnik), mešanje tople in hladne vode (lab-mesanje),
 // taljenje ledu in vrenje vode (lab-faze), ohlajanje čaja v različnih posodah (lab-ohlajanje), Boylov zakon z brizgo (lab-boyle).
 // Modeli: lab-model-toplota.js (brez DOM). Čas teče v realnem času, učenec ga lahko pospeši.
-import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 import { h, s, fmt, decZapis, svgBox, slider, select, segmented, button, toggle, layout, label, stage as stageBox, controls as controlsBox, texBlock } from "./kit.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez, shramba, napoved, racun, lepaOs } from "./lab.js";
 import { drawMeter } from "./lab-fiz.js";
@@ -676,7 +675,7 @@ export function labFaze(el) {
       swL.set(ura(B.t), "", B.tekla ? "od vklopa" : "čaka na vklop");
       plL.set(B.on ? String(B.stopnja) : "0", "", B.on ? `stopnja ${B.stopnja}` : B.Pk > 5 ? "izklopljen, še topel" : "izklopljen");
       status.textContent = `V čaši: ${B.stanje}${B.sol ? " (slana)" : ""}. Vrelišče tu: ${fixed(vrelisce(B.p), 1)}\u00a0°C.`;
-      if (!B.on && onBtn.textContent !== kotNaZaslonu("Vklopi kuhalnik")) onBtn.textContent = "Vklopi kuhalnik";
+      if (!B.on && onBtn.textContent !== "Vklopi kuhalnik") onBtn.textContent = "Vklopi kuhalnik";
       if (B.tekla) redraw();
       draw();
     },

@@ -6,14 +6,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import katex from "katex";
 import { napakaIzraza } from "../../public/mat/izris.js";
-import { getTopic, getPath, localTopic } from "./curriculum.js";
+import { getTopic, getPath } from "./curriculum.js";
 import { parseLesson } from "./textbook.js";
 import { renderMd, shell } from "./textbook-print.js";
 import { speakMarkdown } from "./govor.js";
 import { checkIdentities } from "../preverjanje/lesson-identity.js";
 import { ENGINES } from "../../public/sim/index.js";
 import { dateText } from "../../public/datum.js";
-import { PREVODI_DIR, naslovPrikaza, potPrevoda, potPrikaza } from "./prevod-prikaza.js";
 
 export const GRADIVA_DIR = process.env.EVKLID_GRADIVA || path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "content", "gradiva");
 
@@ -29,37 +28,9 @@ const ID_RE = /^[A-Z0-9-]+\/[a-z0-9-]+$/;
 const fileOf = (vrsta, topicId) => (Object.hasOwn(FORMATS, vrsta) && ID_RE.test(topicId) ? path.join(GRADIVA_DIR, vrsta, `${topicId}.md`) : null);
 
 const cache = new Map();
-// lang "en": prevod (content/prevodi/en/gradiva/…, polje g.lang = "en"), brez prevoda slovensko gradivo. Razdelki prevoda
-// dobijo slovenske naslove, dejanja videa pa so vedno iz izvirnika: po njih gradivo beremo, prikaz naslove prevede.
-export function loadGradivo(vrsta, topicId, lang = "sl") {
-  const izvor = fileOf(vrsta, topicId);
-  if (!izvor) return null;
-  const sl = beriGradivo(vrsta, izvor);
-  const prevod = sl && potPrevoda("gradiva", path.join(vrsta, `${topicId}.md`), lang);
-  const en = prevod && beriGradivo(vrsta, prevod);
-  if (!en || en.sections.length !== sl.sections.length) return sl;
-  return {
-    ...en,
-    lang: "en",
-    meta: { ...en.meta, naslov: en.meta.naslov !== sl.meta.naslov ? en.meta.naslov : naslovEn(`${vrsta}/${topicId}`), cas: casEn(en.meta.cas) },
-    sections: en.sections.map((x, i) => ({ ...x, title: sl.sections[i].title })),
-    ...(en.scenes ? { scenes: en.scenes.map((sc, i) => ({ ...sc, md: sc.md.replace(DEJANJE_EN, "").trim(), actions: sl.scenes[i].actions })) } : {}),
-  };
-}
-const DEJANJE_EN = /^\s*-\s*(?:set|click|adjust)\s*:.*$/gim;
-// Naslovi so v glavi datoteke, ki je prevajalec lekcij ne dobi: zato so v svojem seznamu.
-let naslovi = null;
-function naslovEn(kljuc) {
-  try {
-    naslovi ??= JSON.parse(fs.readFileSync(path.join(PREVODI_DIR, "en", "gradiva", "naslovi.json"), "utf8"));
-  } catch {
-    naslovi = {};
-  }
-  return naslovi[kljuc] || "";
-}
-const casEn = (s) => String(s || "").replace(/(\d+) (?:teden|tedna|tedne|tednov)/g, (_, n) => `${n} week${n === "1" ? "" : "s"}`).replace(/(\d+) (?:dan|dneva|dni)/g, (_, n) => `${n} day${n === "1" ? "" : "s"}`).replace(/(\d+) (?:ura|uri|ure|ur)\b/g, "$1 h");
-
-function beriGradivo(vrsta, file) {
+export function loadGradivo(vrsta, topicId) {
+  const file = fileOf(vrsta, topicId);
+  if (!file) return null;
   let st;
   try {
     st = fs.statSync(file);
@@ -184,7 +155,7 @@ export function checkGradivo(vrsta, src, topicId = null) {
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const today = (lang) => dateText(new Date(), lang === "en" ? "en-GB" : "sl-SI"); // »17. novembra 2026« (public/datum.js)
+const today = () => dateText(new Date(), "sl-SI"); // »17. novembra 2026« (public/datum.js)
 
 const PAGE_CSS = `
   .gr { font: 10.5pt/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -199,20 +170,15 @@ const PAGE_CSS = `
 `;
 
 // Stran za tisk (domači poskus, projekt). Varnost je vedno na vrhu, takoj za naslovom.
-export function gradivoPage(vrsta, topicId, jezik = "sl") {
+export function gradivoPage(vrsta, topicId) {
   if (vrsta !== "poskus" && vrsta !== "projekt") return null;
-  const g = loadGradivo(vrsta, topicId, jezik);
-  const t0 = getTopic(topicId);
-  if (!g || !t0) return null;
-  const lang = g.lang === "en" ? "en" : "sl";
-  const en = lang === "en";
-  const t = en ? localTopic(t0, lang) : t0;
-  const md = (text) => renderMd(text, undefined, lang);
-  const nas = (s) => esc(naslovPrikaza(s, lang));
+  const g = loadGradivo(vrsta, topicId);
+  const t = getTopic(topicId);
+  if (!g || !t) return null;
   const sec = (title) => g.sections.find((x) => x.title === title);
-  const block = (title) => (sec(title) ? `<h2>${nas(title)}</h2>${md(sec(title).md)}` : "");
-  const kind = vrsta === "poskus" ? (en ? "Home experiment" : "Domači poskus") : en ? "Real-life project" : "Projekt iz resničnega življenja";
-  const facts = [g.meta.cas && `${en ? "Time" : "Čas"}: ${esc(g.meta.cas)}`, `${esc(potPrikaza(getPath(t.path)?.label || "", lang, t.subject))} · ${esc(t.name)}`].filter(Boolean);
+  const block = (title) => (sec(title) ? `<h2>${esc(title)}</h2>${renderMd(sec(title).md)}` : "");
+  const kind = vrsta === "poskus" ? "Domači poskus" : "Projekt iz resničnega življenja";
+  const facts = [g.meta.cas && `Čas: ${esc(g.meta.cas)}`, `${esc(getPath(t.path)?.label || "")} · ${esc(t.name)}`].filter(Boolean);
   let body;
   if (vrsta === "poskus") {
     const q = sec("Vprašanje")?.md || "";
@@ -220,11 +186,11 @@ export function gradivoPage(vrsta, topicId, jezik = "sl") {
     const at = q.search(/^>/m);
     const ask = at < 0 ? q : q.slice(0, at);
     const ans = at < 0 ? "" : q.slice(at).replace(/^>[ \t]?/gm, "");
-    body = `${g.meta.odrasli === "da" ? `<p class="adult">${en ? "Do this experiment together with an adult." : "Poskus delaj skupaj z odraslo osebo."}</p>` : ""}
-      <div class="safety"><h2>${nas("Varnost")}</h2>${md(sec("Varnost")?.md || "")}</div>
+    body = `${g.meta.odrasli === "da" ? `<p class="adult">Poskus delaj skupaj z odraslo osebo.</p>` : ""}
+      <div class="safety"><h2>Varnost</h2>${renderMd(sec("Varnost")?.md || "")}</div>
       ${block("Potrebuješ")}${block("Postopek")}${block("Kaj opaziš")}${block("Zakaj")}
-      <h2>${nas("Vprašanje")}</h2>${md(ask.trim())}
-      ${ans ? `<div class="answer">${md(ans.trim())}</div>` : ""}`;
+      <h2>Vprašanje</h2>${renderMd(ask.trim())}
+      ${ans ? `<div class="answer">${renderMd(ans.trim())}</div>` : ""}`;
   } else {
     body = ["Izziv", "Potrebuješ", "Koraki", "Kaj oddaš", "Merila"].map(block).join("");
   }
@@ -232,40 +198,16 @@ export function gradivoPage(vrsta, topicId, jezik = "sl") {
     <p class="brand small">Evkli<span>d</span></p>
     <p class="muted">${esc(kind)}</p>
     <h1>${esc(g.meta.naslov || t.name)}</h1>
-    <p class="facts">${facts.map((f) => `<span>${f}</span>`).join("")}<span>${esc(today(lang))}</span></p>
+    <p class="facts">${facts.map((f) => `<span>${f}</span>`).join("")}<span>${esc(today())}</span></p>
     ${body}
-    ${g.meta.stanje !== "pregledano" ? `<p class="muted small">${en ? "Draft: a teacher is still reviewing this material." : "Osnutek: gradivo še pregleduje učitelj."}</p>` : ""}
+    ${g.meta.stanje !== "pregledano" ? `<p class="muted small">Osnutek: gradivo še pregleduje učitelj.</p>` : ""}
   </section>`;
-  return shell(`${g.meta.naslov || t.name} · ${kind.toLowerCase()}`, content, PAGE_CSS, 0, { ai: true, lang });
+  return shell(`${g.meta.naslov || t.name} · ${kind.toLowerCase()}`, content, PAGE_CSS, 0, { ai: true });
 }
-
-// Simulacija je v angleškem vmesniku prevedena (server/prevodi, slovarji kode): oznaka drsnika ali gumba dobi angleško
-// ime iz istih slovarjev; slovensko (sl) ostane za simulacijo brez prevoda. Odjemalec poskusi obe.
-let slovarSim = null;
-function oznakaSimulacije(s) {
-  if (!slovarSim) {
-    slovarSim = new Map();
-    const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "prevodi", "en", "koda");
-    const zberi = (o) => {
-      for (const [k, v] of Object.entries(o || {})) if (typeof v === "string" && !slovarSim.has(k)) slovarSim.set(k, v);
-        else if (v && typeof v === "object") zberi(v);
-    };
-    try {
-      for (const f of fs.readdirSync(dir, { recursive: true })) if (/sim/.test(f) && f.endsWith(".json")) zberi(JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
-    } catch {}
-  }
-  return slovarSim.get(s) || s;
-}
-const dejanjeEn = (a) => {
-  const target = oznakaSimulacije(a.target);
-  const value = typeof a.value === "string" ? oznakaSimulacije(a.value) : a.value;
-  return { ...a, target, ...(a.value === undefined ? {} : { value }), ...(target !== a.target || value !== a.value ? { sl: { target: a.target, value: a.value } } : {}) };
-};
 
 // Kratek video: scenarij za predvajalnik v aplikaciji (public/gradiva.js), ki upravlja simulacijo.
-export function videoFor(topicId, jezik = "sl") {
-  const g = loadGradivo("video", topicId, jezik);
-  const en = g?.lang === "en";
+export function videoFor(topicId) {
+  const g = loadGradivo("video", topicId);
   // Prizori brez časa se ne predvajajo; brez »trajanje« video traja do zadnjega prizora in še 10 s.
   const scenes = (g?.scenes.filter((sc) => sc.t != null) || []).sort((a, b) => a.t - b.t);
   if (!g || !Object.hasOwn(ENGINES, g.meta.simulacija) || !scenes.length) return null;
@@ -278,12 +220,11 @@ export function videoFor(topicId, jezik = "sl") {
   const duration = g.duration > last ? g.duration : last + 10;
   return {
     topic: topicId,
-    title: g.meta.naslov || (en ? localTopic(getTopic(topicId), "en") : getTopic(topicId))?.name || "",
-    ...(en ? { textLang: "en" } : {}), // branje na glas (speakMarkdown) zna samo slovensko: angleški video ima le podnapise
+    title: g.meta.naslov || getTopic(topicId)?.name || "",
     sim: g.meta.simulacija,
     opts,
     duration,
     draft: g.meta.stanje !== "pregledano",
-    scenes: scenes.map((sc) => ({ t: sc.t, html: renderMd(sc.md, undefined, en ? "en" : "sl"), speak: en ? "" : speakMarkdown(sc.md).replace(/\n/g, " "), actions: en ? sc.actions.map(dejanjeEn) : sc.actions })),
+    scenes: scenes.map((sc) => ({ t: sc.t, html: renderMd(sc.md), speak: speakMarkdown(sc.md).replace(/\n/g, " "), actions: sc.actions })),
   };
 }

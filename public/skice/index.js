@@ -1,6 +1,5 @@
 // Katera kartica lista s formulami ima skico: ključ »<list>|<ime kartice>« (ime kot v content/formulas/*.md).
 // Skica se naloži šele, ko je kartica vidna.
-import { kotNaZaslonu } from "../sim/kot-na-zaslonu.js";
 // Ista skica z drugo nastavitvijo (npr. lik ali krožnici): naloži modul in mu poda opcije.
 const z = (nalozi, opcije) => () => nalozi().then((m) => ({ default: (host) => m.default(host, opcije) }));
 
@@ -54,8 +53,7 @@ export const SKICE = {
 
 // Ime kartice brez TeX ločil: »Diagonale $n$-kotnika« (v .md) = »Diagonale n-kotnika« (vidno besedilo).
 const brezTex = (t) => String(t || "").replace(/\$/g, "").replace(/\s+/g, " ").trim();
-// V angleškem modulu so ključi angleška imena kartic (content/prevodi/en/formulas), ker ime preberemo z zaslona.
-const PO_IMENU = new Map(Object.entries(SKICE).map(([k, v]) => [brezTex(kotNaZaslonu(k)), v]));
+const PO_IMENU = new Map(Object.entries(SKICE).map(([k, v]) => [brezTex(k), v]));
 
 export function skicaZa(list, ime) {
   return PO_IMENU.get(`${list}|${brezTex(ime)}`) || null;

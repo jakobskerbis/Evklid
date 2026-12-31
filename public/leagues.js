@@ -4,12 +4,10 @@ import { avatarSvg, itemOf, itemName, itemRarity, wear } from "./avatar.js";
 import { DRAW } from "./zbirke.js";
 import { t, currentLang, locale } from "./i18n.js";
 import { nameHasContact } from "./ime-skupine.js";
-import { vzdevekZaPrikaz } from "./vzdevek.js";
 import { zavrzi } from "./odgovor.js";
 import { quizCardHtml, playQuiz } from "./kviz.js";
 import { itemThumb, earnedWhere } from "./zbirke-view.js";
 const $ = (sel) => document.querySelector(sel);
-const nick = (v) => vzdevekZaPrikaz(v, currentLang());
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const api = async (url, opts = {}) => {
   const res = await fetch(url, {
@@ -62,7 +60,7 @@ function boardHtml(rows, zones = false, fill = 0) {
   return `<ol class="leaderboard league-board">${rows
     .map(
       (r) => `<li class="${r.me ? "me" : ""} ${zones ? `zone-${r.zone}` : ""}">
-        <span class="who"><span class="rank">${r.rank}</span>${avatarSvg(r.avatar, { size: 44 })}<span class="nick-name">${esc(nick(r.nickname))}</span>${r.me ? ` <span class="you">${esc(t("lg.you"))}</span>` : ""}</span>
+        <span class="who"><span class="rank">${r.rank}</span>${avatarSvg(r.avatar, { size: 44 })}<span class="nick-name">${esc(r.nickname)}</span>${r.me ? ` <span class="you">${esc(t("lg.you"))}</span>` : ""}</span>
         <b>${r.xp} <span class="xp-unit">XP</span></b>${zones && r.zone !== "stay" ? `<span class="zone-mark" title="${esc(t(r.zone === "up" ? "lg.zoneUp" : "lg.zoneDown"))}">${icon(r.zone === "up" ? "arrow-right" : "arrow-left")}</span>` : ""}</li>`,
     )
     .join("")}${free}</ol>`;
@@ -192,10 +190,10 @@ export async function loadLeague(studentId, gen) {
   root.innerHTML = `
     <div id="kv-live"></div>
     <div class="card league-hero tier-${L.tier}">
-      <div class="lg-hero-av">${avatarSvg(L.avatar, { size: 84, title: nick(L.nickname) })}${tierBadge(L.tier, "big lg-tier")}</div>
+      <div class="lg-hero-av">${avatarSvg(L.avatar, { size: 84, title: L.nickname })}${tierBadge(L.tier, "big lg-tier")}</div>
       <div>
         <h2>${esc(t("lg.leagueName", { tier: tierName(L.tier, L.tierName) }))}</h2>
-        <div class="nick">${icon("user")} <b>${esc(nick(L.nickname))}</b> <button type="button" id="nick-change" class="ghost small">${icon("pencil")}<span>${esc(t("lg.change"))}</span></button></div>
+        <div class="nick">${icon("user")} <b>${esc(L.nickname)}</b> <button type="button" id="nick-change" class="ghost small">${icon("pencil")}<span>${esc(t("lg.change"))}</span></button></div>
         ${L.lastWeek ? `<div class="last">${esc(t(OUTCOME[L.lastWeek.outcome]))} (${esc(t("lg.place", { rank: L.lastWeek.rank }))})</div>` : ""}
         ${award ? `<button type="button" class="lg-award" data-zb="${esc(award)}">${badgeSvg(award, 36)}<span>${esc(t("lg.award", { name: badgeName(award) }))}</span>${icon("chevron-right")}</button>` : ""}
         ${wins}
@@ -327,7 +325,7 @@ function showcaseHtml(v) {
     ? `<ul class="lg-vit-list">${v.list
         .map(
           (r, i) => `<li class="${r.me ? "me" : ""}">
-            <span class="lg-vit-who">${avatarSvg(r.avatar, { size: 56 })}<span><b class="nick-name">${esc(nick(r.nickname))}</b>${r.me ? ` <span class="you">${esc(t("lg.you"))}</span>` : ""}<small>${period === "month" ? r.month : r.xp} XP</small></span></span>
+            <span class="lg-vit-who">${avatarSvg(r.avatar, { size: 56 })}<span><b class="nick-name">${esc(r.nickname)}</b>${r.me ? ` <span class="you">${esc(t("lg.you"))}</span>` : ""}<small>${period === "month" ? r.month : r.xp} XP</small></span></span>
             <span class="lg-vit-items">${r.items.length
               ? r.items.map((it, j) => `<button type="button" class="lg-vit-item gm-r-${itemRarity(itemOf(it.item))}" data-vit="${v.id}:${i}:${j}" aria-label="${esc(t("lg.vitOpen", { name: itemOf(it.item) ? itemName(itemOf(it.item), currentLang()) : it.item }))}">${itemThumb(it.item, 48, r.avatar)}</button>`).join("")
               : `<small class="muted">${esc(t("lg.vitNoItems"))}</small>`}</span>
@@ -364,7 +362,7 @@ function openVitInspect(btn) {
     <div class="zb-info">
       <h2>${esc(name)}</h2>
       <p><span class="gm-rtag gm-r-${itemRarity(x)}">${esc(t(`games.rarity.${itemRarity(x)}`))}</span></p>
-      <p>${icon("user")}<span>${esc(t("lg.vitOf", { nick: nick(r.nickname) }))}</span></p>
+      <p>${icon("user")}<span>${esc(t("lg.vitOf", { nick: r.nickname }))}</span></p>
       ${it.date ? `<p>${icon("calendar")}<span>${esc(t("zb.got", { date: fmtDay(it.date, true) }))}</span></p>` : ""}
       ${where ? `<p>${icon("book-open")}<span>${esc(where)}</span></p>` : ""}
     </div>
@@ -397,7 +395,7 @@ async function showNickPicker() {
   box.hidden = false;
   box.innerHTML = `<h2>${esc(t("lg.pickNick"))}</h2>
     <p class="muted">${esc(t("lg.nickWhy"))}</p>
-    <div class="nick-list">${opts.map((o) => `<button type="button" class="secondary small" data-nick="${esc(o)}">${esc(nick(o))}</button>`).join("")}</div>
+    <div class="nick-list">${opts.map((o) => `<button type="button" class="secondary small" data-nick="${esc(o)}">${esc(o)}</button>`).join("")}</div>
     <button type="button" id="nick-more" class="ghost small">${icon("refresh-cw")}<span>${esc(t("lg.moreNicks"))}</span></button>`;
   box.querySelectorAll("[data-nick]").forEach((b) =>
     b.addEventListener("click", async () => {

@@ -10,7 +10,7 @@ import { DatabaseSync } from "node:sqlite";
 import { transakcija } from "../../server/jedro/transakcija.js";
 import { najnizjaIzEngines, zadosca, preveriNode } from "../../server/proces/razlicica-node.js";
 
-const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const ROOT = path.resolve(import.meta.dirname, "../..");
 
 function baza() {
   const db = new DatabaseSync(":memory:");

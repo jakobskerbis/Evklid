@@ -10,5 +10,5 @@ import * as risbe from "../../public/risbe-izris.js";
 import { expandSketches, sketchErrors } from "./skice.js";
 
 export const DRAW_RE = /^[ \t]*:::[ \t]*(?:risba|skica)(?:[ \t]+([^\n]*?))?[ \t]*\n([\s\S]*?)\n[ \t]*:::[ \t]*$/gm;
-export const expandDrawings = (md, mode = "html", jezik = "sl") => risbe.expandDrawings(expandSketches(md, mode, jezik), mode, jezik);
+export const expandDrawings = (md, mode = "html") => risbe.expandDrawings(expandSketches(md, mode), mode);
 export const drawingErrors = (md) => [...risbe.drawingErrors(md), ...sketchErrors(md)];

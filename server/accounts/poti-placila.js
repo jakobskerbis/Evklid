@@ -19,7 +19,6 @@ import { parentFromMeta, unmatchedRecorder } from "./ponoven-id.js";
 import { appMark } from "../mobile/trgovina.js";
 import { PAID } from "./skupno.js";
 import { kotOpravilo } from "../proces/opravila.js";
-import { jezikTeka } from "../prevodi/sporocila.js";
 
 export function namestiPlacila(app, ctx) {
   const {
@@ -90,7 +89,7 @@ export function namestiPlacila(app, ctx) {
         line_items: [{ price: prices[plan.key], quantity: 1 }],
         success_url: `${base}/?billing=success${appMark(req)}&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${base}/?billing=cancel`,
-        locale: currency === "EUR" ? jezikTeka() : "auto",
+        locale: currency === "EUR" ? "sl" : "auto",
         // Šolska cena je že znižana: brez dodatnih kod za popust.
         ...(school ? {} : { allow_promotion_codes: "true" }),
         subscription_data,

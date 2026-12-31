@@ -224,7 +224,7 @@ export function mountWithdrawal(app, { db, stripe, json, log = {}, getParent, qu
       appUrl: w.app_url || "",
     });
     // Brez prijave samo navadno besedilo (brez HTML in povezav).
-    return pub ? { subject: msg.subject, text: msg.text, izvirno: msg.izvirno } : msg;
+    return pub ? { subject: msg.subject, text: msg.text } : msg;
   }
   async function sendAck(w, appBase = "") {
     let ok = false;

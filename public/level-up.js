@@ -103,11 +103,9 @@ export function renderWelcome(box, o) {
 export function renderSuggestion(box, o) {
   const s = o.suggestion;
   if (!s || lsGet(lsKey(o.studentId, s.schoolYear))) return false;
-  const levelLabel = o.levelLabel || String;
-  const label = levelLabel(s.label); // v angleščini »Grade 8« (vrednost s strežnika je slovenska)
-  const loc = label.replace(/razred$/, "razredu").replace(/letnik$/, "letniku");
+  const loc = String(s.label).replace(/razred$/, "razredu").replace(/letnik$/, "letniku");
   const q = s.stageUp === "SS" ? "Greš letos v srednjo šolo?" : s.stageUp === "UNI" ? "Si se vpisal na fakulteto?" : `Si zdaj v ${esc(loc)}?`;
-  const yes = s.choose ? "Izberi fakulteto" : s.stageUp === "SS" ? "Da, v 1. letnik" : `Da, v ${esc(label)}`;
+  const yes = s.choose ? "Izberi fakulteto" : s.stageUp === "SS" ? "Da, v 1. letnik" : `Da, v ${esc(s.label)}`;
   const note =
     s.stageUp === "SS"
       ? "Učna pot se prestavi na 1. letnik (osnovna raven matematike; višjo izbereš v Nastavitvah)."
@@ -118,7 +116,7 @@ export function renderSuggestion(box, o) {
     <div class="card level-card">
       <div class="lc-head"><span class="lc-ic">${icon("circle-arrow-up")}</span>
         <div><span class="eyebrow">${s.study ? "Novo študijsko leto" : "Novo šolsko leto"} ${esc(s.schoolYear)}</span><h2>${q}</h2></div></div>
-      <p class="muted">Zdaj imaš nastavljeno: ${esc(levelLabel(s.current))}. ${note}</p>
+      <p class="muted">Zdaj imaš nastavljeno: ${esc(s.current)}. ${note}</p>
       <div class="actions">
         <button type="button" class="primary" data-lc="yes">${yes}</button>
         <button type="button" class="secondary" data-lc="no">Ne, ostajam</button>

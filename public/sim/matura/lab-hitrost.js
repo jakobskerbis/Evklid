@@ -6,7 +6,6 @@
 import { TIO } from "../lab-model-reakcije.js";
 import { R_PLIN } from "../lab-model.js";
 import { tiosulfat } from "../vodeno/lab-hitrost.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 const NAROBE = /Križ je še precej viden|Raztopina je že povsem motna/;
 const dobre = (c) => tiosulfat(c).filter((x) => !x.slabo);
@@ -76,7 +75,7 @@ export default {
   skrij: [".lab-ek-calc", ".lab-rk-viri"],
   // Poskus s tiosulfatom: izbira poskusa preklopi na »tiosulfat (križ)«.
   priprava: (mount) => {
-    const b = [...mount.querySelectorAll(".seg-btn")].find((x) => !x.closest(".lab-vod-wrap") && x.textContent.trim().startsWith(kotNaZaslonu("tiosulfat")));
+    const b = [...mount.querySelectorAll(".seg-btn")].find((x) => !x.closest(".lab-vod-wrap") && x.textContent.trim().startsWith("tiosulfat"));
     if (b && b.getAttribute("aria-checked") !== "true") b.click();
   },
 };

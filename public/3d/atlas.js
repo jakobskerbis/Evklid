@@ -20,7 +20,6 @@ import { ravenProfila, razlaga } from "./raven.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarvaTkiva } from "./barve.js";
 import { preparatAtlasa } from "/mikroskop/mapa.js";
 import { LOCILO, zdruzi } from "../datum.js";
-import { angleski, naslovPodatkov } from "../i18n-podatki.js";
 import { imeStrukture, imeSkupine as imeSkupineV } from "./atlas-imena.js";
 import { kazaloAtlasa, isciAtlas, sestaviSkupino, PRED_SKUPINO, PRED_PLASTJO } from "./atlas-iskanje.js";
 import { ustvariGloboko } from "./atlas-globoko.js";
@@ -200,7 +199,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   // ---------- podatki ----------
   const [strukture, imena, seznam] = await Promise.all([
     fetch(new URL("./atlas-strukture.json", import.meta.url)).then((r) => r.json()),
-    fetch(naslovPodatkov("./atlas-imena.json", import.meta.url))
+    fetch(new URL("./atlas-imena.json", import.meta.url))
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({})),
     seznamDatotek(),
@@ -915,7 +914,8 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     vrhK.append(naslov, x);
     kartica.append(pot, vrhK);
     // Razlaga po ravni (raven.js): OŠ preprosto, latinsko ime in globlje pod »Več o tem«; SŠ z latinskim; študij vse.
-    const sl = jezik === "sl" || angleski(import.meta.url); // opisi so slovenski in angleški, latinsko ime velja povsod
+    // Opisi atlasa so samo slovenski (atlas-imena.json), latinsko ime velja v vseh jezikih.
+    const sl = jezik === "sl";
     const rz = razlaga({ opis: sl ? r.im?.opis : "", opisOs: sl ? r.im?.opisOs : "", opisStudij: sl ? r.im?.opisStudij : "", la: r.la }, raven);
     if (rz.la) kartica.append(mk("p", "a3-latinsko", rz.la));
     if (rz.opis) kartica.append(mk("p", "a3-opis", rz.opis));
@@ -1459,7 +1459,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   // Viri in licence: public/3d/viri.json in viri.json vsakega področja, ki ga ima (seznam.json → viri).
   async function viri() {
     const box = mk("div", "a3-viri");
-    const beri = (u) => fetch(naslovPodatkov(u, import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const beri = (u) => fetch(new URL(u, import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const vsebine = await Promise.all([
       beri("./viri.json").then((d) => normalizirajViri(d)),
       ...(seznam.viri || []).map((p) => beri(`./modeli/${p}/viri.json`).then((d) => normalizirajViri(d, p))),

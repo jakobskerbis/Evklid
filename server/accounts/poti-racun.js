@@ -29,8 +29,6 @@ import { guaranteeAdvertised, GUARANTEE } from "../placila/garancija.js";
 import { isInviteCode, MIN_CODE, MAX_CODE } from "./vabila.js";
 import { norm as normInvite } from "./vabila-kode.js";
 import { simplePage } from "../jedro/ni-strani.js";
-import { jezikStrani } from "../prevodi/sporocila.js";
-import { prevediHtml } from "../prevodi/posta.js";
 import { CONSENT_TEXT, SELF_CONSENT_TEXT, PAID } from "./skupno.js";
 import { kotOpravilo } from "../proces/opravila.js";
 
@@ -774,7 +772,7 @@ export function namestiRacun(app, ctx) {
       .status(status)
       .set({ "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" })
       .type("html")
-      .send(jezikStrani(res.req) === "en" ? prevediHtml(simplePage({ title, body })) : simplePage({ title, body }));
+      .send(simplePage({ title, body }));
   const unsubDone = (res) =>
     unsubPage(res, 200, "Odjava je uspela", `<p>Tedenskih poročil ne boste več prejemali.</p><p class="muted">Znova jih vklopite v zavihku Račun.</p><a class="link" href="/">Odpri ${esc(BRAND.name)}</a>`);
   const unsubBad = (res) => unsubPage(res, 404, "Povezava ni veljavna", `<p>Ta povezava za odjavo ne velja več.</p><p class="muted">Tedenska poročila izklopite v zavihku Račun.</p><a class="link" href="/">Odpri ${esc(BRAND.name)}</a>`);

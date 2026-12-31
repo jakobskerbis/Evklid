@@ -111,7 +111,7 @@ export async function sendPurchaseConfirmation({ db, session, sendMail, appUrl, 
   if (c.parent_id == null && db.prepare("SELECT COUNT(*) AS n FROM email_log WHERE kind = 'purchase' AND period = ?").get(String(session.id)).n > 1) return false;
   const lines = String(c.text || "").split("\n");
   const statements = lines.filter((s) => s && !/^\[(jezik|pogoji|odstop):/.test(s));
-  // Shranjeno je slovensko besedilo; plačnik ga je v aplikaciji morda bral v prevodu.
+  // Shranjeno je slovensko besedilo; plačnik ga je v aplikaciji morda bral v prevodu (e-pošta je zaenkrat samo slovenska).
   const lang = (lines.find((s) => s.startsWith("[jezik: ")) || "").slice(8, -1) || "sl";
   const base = String(appUrl || "/").replace(/\/+$/, "");
   const msg = purchaseEmail({
@@ -128,7 +128,7 @@ export async function sendPurchaseConfirmation({ db, session, sendMail, appUrl, 
     contact: CONTACT_EMAIL,
     appUrl: `${base}/`,
   });
-  const ok = await sendMail(to, { ...msg, jezik: lang });
+  const ok = await sendMail(to, msg);
   if (!ok) {
     db.prepare("UPDATE email_log SET ok = 0 WHERE kind = 'purchase' AND period = ?").run(String(session.id));
     log.error?.("[evklid] potrdilo o nakupu ni poslano", c.id);

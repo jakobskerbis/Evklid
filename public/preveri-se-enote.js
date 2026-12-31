@@ -30,23 +30,19 @@ const PLAIN = bezPrototipa({
 const TEMP = bezPrototipa({ "°C": [1, 273.15], "℃": [1, 273.15], "°F": [5 / 9, 459.67 * (5 / 9)], "℉": [5 / 9, 459.67 * (5 / 9)], K: [1, 0] });
 const RATIO = new Set(["%", "‰", "ppm"]);
 
-// Slovenske (in angleške) besede za enote (»180 litrov«, »2 minuti«); predpone kot besede (kilo-, centi- …).
-const WPRE = bezPrototipa({ kilo: "k", centi: "c", mili: "m", milli: "m", deci: "d", mikro: "µ", micro: "µ", nano: "n", mega: "M", giga: "G" });
+// Slovenske besede za enote (»180 litrov«, »2 minuti«); predpone kot besede (kilo-, centi- …).
+const WPRE = bezPrototipa({ kilo: "k", centi: "c", mili: "m", deci: "d", mikro: "µ", nano: "n", mega: "M", giga: "G" });
 const WORDS = [
   [/^met(?:er|r[a-zčšž]*)$/, "m"], [/^gram[a-zčšž]*$/, "g"], [/^lit(?:er|r[a-zčšž]*)$/, "L"], [/^sekund[a-zčšž]*$/, "s"],
   [/^amper[a-zčšž]*$/, "A"], [/^volt[a-zčšž]*$/, "V"], [/^vat(?:a|i|ov|e|om)?$/, "W"], [/^(?:džul|joul)[a-zčšž]*$/, "J"],
   [/^(?:newton|njuton)[a-zčšž]*$/, "N"], [/^ohm[a-zčšž]*$/, "Ω"], [/^mol(?:a|i|ov|e)?$/, "mol"], [/^kelvin[a-zčšž]*$/, "K"],
   [/^paskal[a-zčšž]*$/, "Pa"], [/^herc[a-zčšž]*$/, "Hz"], [/^radian[a-zčšž]*$/, "rad"],
-  // angleške lekcije (content/prevodi/en); »metre«, »litre«, »grams«, »volts« … pokrijejo že zgornji vzorci
-  [/^meters$/, "m"], [/^liters?$/, "L"], [/^seconds?$/, "s"], [/^amps?$/, "A"], [/^watts?$/, "W"], [/^moles?$/, "mol"], [/^pascals?$/, "Pa"], [/^hertz$/, "Hz"],
 ];
 const WHOLE = [
   [/^minut[a-zčšž]*$/, "min"], [/^(?:ura|ure|uri|uro|ur|urah)$/, "h"], [/^(?:dan|dni|dneva|dnevi|dnevov|dnevih)$/, "d"],
   [/^stopinj[a-zčšž]*$/, "°"], [/^evr(?:o|a|i|ov|ih)$/, "€"], [/^cent(?:a|i|ov)?$/, "ct"], [/^(?:odstot|procent)[a-zčšž]*$/, "%"], [/^promil[a-zčšž]*$/, "‰"],
   [/^(?:teden|tedna|tedne|tedni|tednov|tednih)$/, [604800, "s"]], [/^(?:leto|leti|leta|let|letih)$/, [31557600, "s"]],
   [/^tisoč$/, [1e3, ""]], [/^milijon[a-zčšž]*$/, [1e6, ""]], [/^milijard[a-zčšž]*$/, [1e9, ""]],
-  [/^hours?$/, "h"], [/^days?$/, "d"], [/^degrees?$/, "°"], [/^euros?$/, "€"], [/^cents$/, "ct"], [/^percent$/, "%"],
-  [/^weeks?$/, [604800, "s"]], [/^years?$/, [31557600, "s"]], [/^thousand$/, [1e3, ""]], [/^million$/, [1e6, ""]], [/^billion$/, [1e9, ""]],
 ];
 
 function word(w) {
@@ -91,7 +87,6 @@ function clean(s) {
     .replace(/[−–]/g, "-")
     .replace(/°\s*([CF])\b/g, "°$1")
     .replace(/\bsv(?:\.|etlobn[a-zčšž]*)\s*let[a-zčšž]*\b/gi, "ly")
-    .replace(/\blight[- ]years?\b/gi, "ly")
     .replace(/\ba\.\s?e\./g, "AU")
     .replace(/\s+/g, " ")
     .trim();

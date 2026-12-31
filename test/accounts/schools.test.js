@@ -136,9 +136,6 @@ test("private space: teacher sees only assignment results and XP; licence seats;
     assert.equal(csv.status, 200);
     assert.match(csv.body, /'=Ana K\./, "formula v celici je onemogočena");
     assert.match(csv.body, /opravljeno \(5\)/);
-    const csvEn = await t(`/api/teacher/classes/${cls.code}/export.csv`, { headers: { "X-Evklid-Jezik": "en" } });
-    assert.match(csvEn.body, /Nickname;Label;XP this week;XP total/);
-    assert.match(csvEn.body, /;done \(5\)/);
 
     // Licenca: brez nje ni šolskih pravic; 1 mesto = prvi pridruženi.
     assert.equal(schoolAccess(db, kids[0].id), null);

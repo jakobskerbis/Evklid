@@ -15,14 +15,9 @@ import { pickEncoding } from "./compress.js";
 import { icon } from "../../public/icons.js";
 import { translateStatic } from "./pristajalna-takoj.js";
 import { slJedro } from "./i18n-jedro.js";
-import { vnaprejEn } from "./prevodi-strezi.js";
-import { contentLanguage } from "../../public/i18n/languages.js";
 
 // Navadni (ne-modulski) <script src> v index.html: teh ne nalagamo kot modul.
 const CLASSIC = /<script(?![^>]*type="module")[^>]*\ssrc="([^"?#]+)/g;
-
-// Angleški vmesnik uvaža prevedene module (public/zagon.js, naslov …?l=en): tudi prenos vnaprej naj bo zanje.
-const zaJezik = (html, jezik) => (jezik && contentLanguage(jezik) === "en" ? vnaprejEn(html) : html);
 
 const META = "evklid-app";
 // Vstopni moduli obrazca pred zagonom aplikacije (public/zagon.js uvozi account.js, ko zacetek.js nastavi obrazec).
@@ -214,7 +209,7 @@ export function entryPage(publicDir, { version = "", preload = true, landing = n
     if (!x) {
       if (built.variants.size >= 64) built.variants.delete(built.variants.keys().next().value);
       // Jedro samo za slovensko stran: druge jezike i18n-osnova.js naloži s celim slovarjem kot prej (prenos ostane vnaprej).
-      x = variant(Buffer.from(withLanding(page.lang === "sl" ? withSlJedro(built.html, jedroZa(built.v)) : zaJezik(built.html, page.lang), page)));
+      x = variant(Buffer.from(withLanding(page.lang === "sl" ? withSlJedro(built.html, jedroZa(built.v)) : built.html, page)));
       built.variants.set(page.key, x);
     }
     return { v, ...x };
@@ -224,7 +219,7 @@ export function entryPage(publicDir, { version = "", preload = true, landing = n
     built.seja ||= withSlJedro(withSessionStyles(built.html), jedroZa(built.v));
     // Učna pot, izrisana na strežniku (server/jedro/pot-takoj.js), za učenca z enim profilom; brez nje okostje kot prej.
     const s = pot && p.podatki ? pot(built.seja, p.podatki, req) : built.seja;
-    const raw = Buffer.from(withSession(zaJezik(s, p.podatki?.s?.settings?.language), p.json));
+    const raw = Buffer.from(withSession(s, p.json));
     const enc = process.env.EVKLID_COMPRESS === "0" ? null : pickEncoding(req.headers["accept-encoding"]);
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Vary", "Accept-Encoding, Accept-Language, Cookie");

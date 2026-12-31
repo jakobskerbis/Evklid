@@ -80,7 +80,7 @@ test("v brskalniku: cena iz cenika, pokaži/skrij geslo, namig; v angleščini b
     const en = await open("en-GB", "Europe/London");
     const text = await en.p.textContent("#view-auth");
     for (const s of ["Nov račun", "Tvoj datum rojstva", "Prebral(a) sem", "Ustvari račun", "Že imaš račun", "obvestilo o varstvu"]) assert.ok(!text.includes(s), `angleško: ${s}`);
-    assert.ok(text.includes("Create an account") && text.includes("Your date of birth") && text.includes("privacy notice"), text.slice(0, 300));
+    assert.ok(text.includes("New account") && text.includes("Your date of birth") && text.includes("privacy notice"), text.slice(0, 300));
     await en.ctx.close();
   } finally {
     await browser.close();

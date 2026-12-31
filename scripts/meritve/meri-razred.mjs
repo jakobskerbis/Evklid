@@ -14,7 +14,6 @@
 //   --prijava  vsak učenec se ob začetku prijavi z geslom (prva ura razreda); privzeto so že prijavljeni (seja 365 dni)
 //   --ip       razlicni (privzeto: vsak učenec s svojega naslova IP) ali sola (vsi za istim naslovom šole)
 //   --profil   profil CPU strežnika (--cpu-prof) v mapo, za iskanje ozkih grl
-//   --anglesko delež učencev z angleškim vmesnikom, 0–1 (privzeto 0): profil v angleščini in glava X-Evklid-Jezik
 //   --koren    izmeri drugo različico repozitorija (prej/potem) z isto skripto
 // Zagon (težko delo): flock /tmp/evklid-tezko.lock node scripts/meritve/meri-razred.mjs --md m.md
 import { spawn, spawnSync } from "node:child_process";
@@ -45,7 +44,6 @@ const ZNANI = {
   "--md": 1,
   "--seme": 1,
   "--ip": 1,
-  "--anglesko": 1,
 };
 for (let i = 0; i < args.length; i++) {
   if (!(args[i] in ZNANI)) {
@@ -66,17 +64,12 @@ const PRIJAVA = args.includes("--prijava");
 const PROFIL = arg("--profil", null);
 const ROOT = path.resolve(arg("--koren", TA));
 const SEME = Number(arg("--seme", 1));
-const ANGLESKO = Number(arg("--anglesko", 0));
 // Naslov odjemalca za posrednikom (Render: trust proxy 1, glava X-Forwarded-For): »razlicni« = vsak učenec od doma,
 // »sola« = vsi za istim naslovom šolskega omrežja (meje po naslovu IP). Brez glave bi bil vsak zahtevek »lokalen« in bi
 // šel po poteh samo za računalnik s strežnikom (npr. /api/usage s poročilom porabe), ki jih na Renderju ni.
 const IP = arg("--ip", "razlicni");
 if (!["razlicni", "sola"].includes(IP)) {
   console.error("--ip razlicni|sola");
-  process.exit(1);
-}
-if (!(ANGLESKO >= 0 && ANGLESKO <= 1)) {
-  console.error("--anglesko 0–1");
   process.exit(1);
 }
 if (!(N >= 1 && N <= 1000) || !(TRAJANJE_S >= 5) || !(PREMOR_MS >= 0) || !(ZACETEK_S >= 0)) {
@@ -289,7 +282,6 @@ class Odjemalec {
       "Content-Type": "application/json",
       "User-Agent": "Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile",
       "X-Forwarded-For": this.ip,
-      ...(this.en ? { "X-Evklid-Jezik": "en" } : {}),
       cookie: Object.entries(this.jar)
         .map(([k, v]) => `${k}=${v}`)
         .join("; "),
@@ -327,12 +319,6 @@ async function pripravi(base, dbFile) {
     r = await u.z("/api/students", { method: "POST", body: { name: `Učenec ${i}`, birth_year: 2012, consent: true } });
     if (r.status !== 201) throw new Error(`profil ${r.status}: ${r.text().slice(0, 200)}`);
     u.sid = r.json().id;
-    // Enakomerno med slovenskimi, da se jezika v času prepletata.
-    if (Math.floor((i + 1) * ANGLESKO) > Math.floor(i * ANGLESKO)) {
-      r = await u.z(`/api/students/${u.sid}`, { method: "PUT", body: { settings: { language: "en" } } });
-      if (r.status !== 200) throw new Error(`angleški profil ${r.status}: ${r.text().slice(0, 200)}`);
-      u.en = true;
-    }
     r = await u.z(`/api/students/${u.sid}/conversations`, { method: "POST", body: {} });
     u.pogovor = r.json().id;
     ucenci[i] = u;
@@ -368,7 +354,6 @@ async function zahteva(vrsta, u, pot, opts = {}) {
 const izberi = (a) => a[Math.floor(nakljucno() * a.length)];
 const POMISLI = () => pocakaj(nakljucno() * 2 * PREMOR_MS);
 
-const nalogeEn = { vse: 0, angleske: 0 }; // naloge angleških učencev in koliko jih je res v angleščini
 const DEJANJA = {
   // Odprtje aplikacije (prijavljen, service worker ima datoteke). Stran »/« že vsebuje začetne podatke (strežnik jih
   // zbere z notranjimi klici: server/jedro/zacetni-podatki.js), nato odjemalec pošlje še te zahteve (posneto). Paket
@@ -397,11 +382,6 @@ const DEJANJA = {
     u.tema ||= izberi(teme);
     const r = await zahteva("vaja: naslednja naloga", u, `/api/students/${u.sid}/practice/next`, { method: "POST", body: { topic_id: u.tema } });
     const id = r?.status === 200 ? r.json()?.task?.id ?? r.json()?.id : null;
-    if (u.en && r?.status === 200) {
-      const j = r.json();
-      nalogeEn.vse++;
-      if ((j.task || j.example)?.textLang === "en" || /^[^čšž]*(?:Calculate|What|How|Find|Write|Simplify|Which|Solve|Determine|Expand|Convert|Factor)/.test((j.task || j.example)?.text || "")) nalogeEn.angleske++;
-    }
     if (!id) return;
     for (let k = 0; k < 2; k++) {
       await pocakaj(nakljucno() * PREMOR_MS);
@@ -452,7 +432,7 @@ async function ucenec(u, teme, konecMs) {
 
 // ---------------------------------------------------------------------------------------------------------------
 const out = {
-  nastavitve: { ucencev: N, trajanjeS: TRAJANJE_S, premorMs: PREMOR_MS, zacetekS: ZACETEK_S, cpu: CPU, pomnilnikMB: POMNILNIK_MB, mockZamikMs: Number(MOCK_ZAMIK), prijava: PRIJAVA, ip: IP, seme: SEME, anglesko: ANGLESKO, taskset: TASKSET },
+  nastavitve: { ucencev: N, trajanjeS: TRAJANJE_S, premorMs: PREMOR_MS, zacetekS: ZACETEK_S, cpu: CPU, pomnilnikMB: POMNILNIK_MB, mockZamikMs: Number(MOCK_ZAMIK), prijava: PRIJAVA, ip: IP, seme: SEME, taskset: TASKSET },
   koren: ROOT,
   commit: spawnSync("git", ["-C", ROOT, "rev-parse", "--short=8", "HEAD"], { encoding: "utf8" }).stdout.trim(),
 };
@@ -526,7 +506,6 @@ try {
     await pocakaj(300);
     odstraniCgroup(cg);
   }
-  if (ANGLESKO) out.nalogeEn = nalogeEn;
   if (!s?.ziv?.() && s && s.konec() !== 0 && s.konec() !== null && s.konec() !== "SIGTERM") out.izpisKonec = s.izpis.join("").slice(-1500);
   fs.rmSync(TMP, { recursive: true, force: true });
 }
@@ -536,7 +515,6 @@ const md = [
   "",
   `${N} učencev, ${TRAJANJE_S} s, premor med dejanji 0–${(2 * PREMOR_MS) / 1000} s (povprečje ${PREMOR_MS / 1000} s), začetek razpršen čez ${ZACETEK_S} s${PRIJAVA ? ", vsak se prijavi z geslom" : ", že prijavljeni"}, ${IP === "sola" ? "vsi z istega naslova IP (šola)" : "vsak s svojega naslova IP"}. ` +
     (out.cgroup.napaka ? `**Brez cgroup** (${out.cgroup.napaka}).` : `Meja kot Render starter: ${CPU} CPU, ${POMNILNIK_MB} MB.`) +
-    (ANGLESKO ? ` Angleški vmesnik: ${Math.floor(N * ANGLESKO)} učencev (naloge v angleščini: ${out.nalogeEn.angleske} od ${out.nalogeEn.vse}).` : "") +
     ` Preizkusni način (0 $), odgovor »modela« ${MOCK_ZAMIK} ms na kos.`,
   "",
   `Skupaj ${out.skupaj.n} zahtev (${out.skupaj.naSekundo}/s), napak ${out.skupaj.napak} (manjše je boljše, cilj 0); vse zahteve p50 ${out.skupaj.p50} ms, p95 ${out.skupaj.p95} ms, p99 ${out.skupaj.p99} ms (manjše je boljše).`,

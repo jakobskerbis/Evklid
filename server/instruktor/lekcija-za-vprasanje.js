@@ -4,9 +4,7 @@
 // opombo v prvem sporočilu. Tako razlaga z istimi oznakami in postopki kot učbenik in lahko učenca nanj
 // napoti. Brez klica modela in brez zunanjih storitev: iskanje po besedah s težo redkosti (IDF).
 // Opomba je del shranjenega sporočila, zato se začetek zgodovine ne spreminja (predpomnilnik ostane).
-import { listPaths, localTopic, topicOrder } from "../vsebina/curriculum.js";
-import { contentLanguage } from "../../public/i18n/languages.js";
-import { potPrikaza } from "../vsebina/prevod-prikaza.js";
+import { listPaths, topicOrder } from "../vsebina/curriculum.js";
 import { stopnja } from "../../public/stopnja.js";
 import { loadLesson, expandFormulaBlocks } from "../vsebina/textbook.js";
 
@@ -48,20 +46,6 @@ export function terms(text) {
   for (const w of fold(text).split(/[^a-z]+/)) if ((w.length >= 3 || SHORT.has(w)) && !STOP.has(w)) out.push(stem(w));
   return out;
 }
-// Angleško vprašanje in angleške lekcije (content/prevodi/en): druge pogoste besede, množinski -s odpade.
-const STOP_EN = new Set(
-  `how what where why when which who whose whom much many the and but not nor for from with without into onto over under about above below between
-  this that these those there here then than them they you your our his her its she him are was were been being have has had can could will would shall should
-  may might must does did doing done let get got use used using please help explain solve calculate find determine show tell give write draw look check want need
-  know understand task tasks problem problems exercise question answer result example examples also only just very too more most less least some any all each every
-  other same such like one two three first next last again always never now today tomorrow test homework teacher school step steps following given`.split(/\s+/),
-);
-const mnozina = (w) => (w.length > 3 && /[^sui]s$/.test(w) ? w.slice(0, -1) : w);
-const termsEn = (text) => {
-  const out = [];
-  for (const w of fold(text).split(/[^a-z]+/)) if ((w.length >= 3 || SHORT.has(w)) && !STOP_EN.has(w)) out.push(stem(mnozina(w)));
-  return out;
-};
 
 const SCHOOL_RANK = { OS: 0, SS: 1 };
 export function levelOf(settings) {
@@ -83,9 +67,8 @@ const summaryOf = (lesson) => lesson?.sections?.find((s) => /^povzetek/i.test(s.
 export const INDEX_MAX = 16;
 const indexes = new Map();
 export const indexCount = () => indexes.size; // testi
-function indexFor(subject, school, grade, lang) {
-  const key = `${subject}|${school}|${grade}|${lang}`;
-  const besede = lang === "en" ? termsEn : terms;
+function indexFor(subject, school, grade) {
+  const key = `${subject}|${school}|${grade}`;
   const hit = indexes.get(key);
   if (hit) {
     indexes.delete(key); // LRU: na konec
@@ -97,26 +80,25 @@ function indexFor(subject, school, grade, lang) {
     if (!(p.school in SCHOOL_RANK)) continue; // brez tekmovalnih poti
     const below = SCHOOL_RANK[p.school] < SCHOOL_RANK[school] || (p.school === school && p.grade <= grade);
     if (!below) continue;
-    for (const tema of topicOrder(p.key)) {
-      const t = lang === "en" ? localTopic(tema, "en") : tema;
-      const lesson = loadLesson(t.id, lang);
+    for (const t of topicOrder(p.key)) {
+      const lesson = loadLesson(t.id);
       const has = !!summaryOf(lesson);
       docs.push({
         id: t.id,
         name: t.name,
         path: p.key,
-        pathLabel: potPrikaza(p.label, lang, p.subject || subject),
+        pathLabel: p.label,
         has,
-        title: new Set(besede(t.name)),
-        meta: new Set(besede(`${t.goals || ""} ${t.unit || ""}`)),
-        body: new Set(has ? besede(lesson.sections.map((s) => `${s.title} ${s.md}`).join(" ")) : []),
+        title: new Set(terms(t.name)),
+        meta: new Set(terms(`${t.goals || ""} ${t.unit || ""}`)),
+        body: new Set(has ? terms(lesson.sections.map((s) => `${s.title} ${s.md}`).join(" ")) : []),
       });
     }
   }
   const df = new Map();
   for (const d of docs) for (const w of new Set([...d.title, ...d.meta, ...d.body])) df.set(w, (df.get(w) || 0) + 1);
   const idf = (w) => Math.log(1 + docs.length / (df.get(w) || 0.5));
-  const idx = { docs, idf, besede };
+  const idx = { docs, idf };
   indexes.set(key, idx);
   while (indexes.size > INDEX_MAX) indexes.delete(indexes.keys().next().value);
   return idx;
@@ -144,7 +126,7 @@ export function lessonForQuestion(text, settings) {
   if (!whole && best.inTitle === 1) return null;
   // Povzetek beremo sproti (loadLesson ima predpomnilnik po času spremembe), da velja popravljena lekcija.
   const { id, name, path, pathLabel } = best.d;
-  const summary = summaryOf(loadLesson(id, contentLanguage(settings?.language || "sl")));
+  const summary = summaryOf(loadLesson(id));
   if (!summary) return null;
   return { id, name, path, pathLabel, summary, score: Math.round(best.score * 10) / 10 };
 }
@@ -161,19 +143,12 @@ export function topicForName(text, settings) {
 }
 
 // Vse lekcije z oceno, od najboljše (za lessonForQuestion in umerjanje).
-// Angleški učenec: angleške lekcije in imena, slovenske le, če se vprašanje z njimi bolje ujema (slovenska naloga iz šole).
 export function rankLessons(text, settings) {
-  const sl = oceni(text, settings, "sl");
-  if (contentLanguage(settings?.language || "sl") !== "en") return sl;
-  const en = oceni(text, settings, "en");
-  return (en[0]?.score || 0) >= (sl[0]?.score || 0) ? en : sl;
-}
-function oceni(text, settings, lang) {
   const lvl = levelOf(settings);
   if (!lvl || !settings?.subject || (settings.school_system && settings.school_system !== "SI")) return [];
-  const { docs, idf, besede } = indexFor(settings.subject, lvl.school, lvl.grade, lang);
-  const q = [...new Set(besede(text))];
+  const q = [...new Set(terms(text))];
   if (!q.length) return [];
+  const { docs, idf } = indexFor(settings.subject, lvl.school, lvl.grade);
   const byName = new Map();
   for (const d of docs) {
     let score = 0;

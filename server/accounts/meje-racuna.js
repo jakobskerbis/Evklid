@@ -19,7 +19,6 @@ import { SHARE } from "../poraba/proracun.js";
 import { stopnja, rang, STOPNJE } from "../../public/stopnja.js";
 import { Schedules, nowParts } from "../orodja/schedule.js";
 import { inviteHashValid } from "./vabila.js";
-import { jezikPrejemnika, prevediPosto } from "../prevodi/posta.js";
 
 export function pripraviMeje(ctx) {
   const {
@@ -836,9 +835,7 @@ export function pripraviMeje(ctx) {
   async function sendMail(to, msg) {
     if (/@gost\.invalid$/i.test(String(to))) return false; // gost nima e-naslova
     try {
-      // jezik: znan pri nakupu (potrdilo.js), sicer jezik profilov prejemnika.
-      const { jezik = jezikPrejemnika(db, to), ...pismo } = msg;
-      await mailer.send({ to, ...prevediPosto(pismo, jezik) });
+      await mailer.send({ to, ...msg });
       return true;
     } catch (err) {
       log.error?.("[evklid] pošiljanje e-pošte ni uspelo:", err.message);

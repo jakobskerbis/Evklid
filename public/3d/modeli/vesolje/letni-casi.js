@@ -11,8 +11,6 @@
 //   refraction): 21. 6. 15 h 34 min, 21. 12. 8 h 26 min.
 // Textures (Earth, clouds, Sun) are drawn in code, the same as in soncni-sistem.js.
 
-import { kotNaZaslonu } from "../../../sim/kot-na-zaslonu.js";
-
 export const info = {
   id: "letni-casi",
   naslov: "Letni časi",
@@ -24,7 +22,6 @@ export const info = {
 };
 
 const D = Math.PI / 180;
-const [JUG, SEVER] = kotNaZaslonu("J S").split(" ");
 const J2000 = Date.UTC(2000, 0, 1, 12);
 const LETO = 2026;
 const NAGIB = 23.44;
@@ -706,7 +703,7 @@ export function zgradi(THREE, ctx) {
     c.fillStyle = "#6E9BFF"; c.font = o.font(700, 12); c.textAlign = "center";
     c.fillText("h", xe - 30 * Math.cos((h * D) / 2), tla - 30 * Math.sin((h * D) / 2) + 4);
     c.fillStyle = "#9aa6bf"; c.font = o.font(600, 10.5);
-    c.fillText(JUG, 18, tla + 12); c.fillText(SEVER, w - 18, tla + 12);
+    c.fillText("J", 18, tla + 12); c.fillText("S", w - 18, tla + 12);
     c.textAlign = "right"; c.fillStyle = "#e8edf7"; c.font = o.font(700, 17); c.fillText(`h = ${stevilo(h, 1)}°`, w - 12, 50);
     c.fillStyle = "#9aa6bf"; c.font = o.font(500, 10.5); c.fillText(`senca palice: ${stevilo(1 / tg, 2)} × višina`, w - 12, 66);
     V.t.needsUpdate = true;

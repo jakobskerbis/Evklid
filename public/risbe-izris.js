@@ -41,16 +41,7 @@ function span(s, what) {
   return p;
 }
 // Število za napis: decimalna vejica, pravi minus.
-export const fmt = (v, jezik = "sl") => String(+(+v).toFixed(4)).replace(".", jezik === "en" ? "." : ",").replace("-", "−");
-// Angleška lekcija: podatki risbe ostanejo v slovenskem zapisu (koordinate z vejico), napisi pa dobijo decimalno piko
-// in vejico med koordinatama »(1,5; 2)« → »(1.5, 2)«. Zaporedja »1,2,3« ostanejo. Izris je sočasen (brez await), zato
-// zadošča ena spremenljivka modula, ki jo nastavi renderDrawing.
-let ANGLESKO = false;
-export const pika = (s) =>
-  String(s ?? "")
-    .replace(/(?<![\d,])(\d+),(\d+)(?!,?\d)/g, "$1.$2")
-    .replace(/\(([^()]*?\d[^()]*?)\)/g, (m) => m.replace(/\s*;/g, ","));
-const zapis = (s) => (ANGLESKO ? pika(s) : s);
+export const fmt = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
 
 // Slog: barva pove vlogo (ne odtenka), zato deluje v svetli in temni temi ter v tisku.
 const COLORS = { modra: "a", oranžna: "b", zelena: "c", rdeča: "d", siva: "m" };
@@ -76,7 +67,7 @@ const lineCls = (st) => `rs-l${st.c}${st.dash ? " rs-d" : ""}${st.bold ? " rs-b"
 function rich(str) {
   const bad = /[_^]([A-Za-zčšžČŠŽ]{2,})/.exec(String(str));
   if (bad) fail(`napis »${str}«: indeks ali eksponent iz več znakov zapiši v zavitih oklepajih, npr. »${bad[0][0]}{${bad[1]}}«`);
-  const parts = (ANGLESKO ? String(str).split(/(_\{[^}]*\}|_\d+(?:,\d+)?)/).map((p, i) => (i % 2 ? p : pika(p))).join("") : String(str)).split(/([_^](?:\{[^}]*\}|[−-]?\d+(?:[,.]\d+)?|[^\s{}_^]))/);
+  const parts = String(str).split(/([_^](?:\{[^}]*\}|[−-]?\d+(?:,\d+)?|[^\s{}_^]))/);
   let shift = 0;
   let out = "";
   for (const p of parts) {
@@ -85,7 +76,7 @@ function rich(str) {
     if (m && /^[_^]/.test(p)) {
       const dy = (m[1] === "_" ? 4 : -6) - shift;
       shift += dy;
-      out += `<tspan class="rs-i" dy="${dy}">${esc(m[1] === "^" ? zapis(m[2]) : m[2])}</tspan>`;
+      out += `<tspan class="rs-i" dy="${dy}">${esc(m[2])}</tspan>`;
     } else if (shift) {
       out += `<tspan dy="${-shift}">${esc(p)}</tspan>`;
       shift = 0;
@@ -658,17 +649,9 @@ const kodiraj = (body) => encodeURIComponent(String(body)).replace(/[_*~'()!]/g,
  * Izriše en blok. Vrne { html, opis }; ob napaki v zapisu vrže Error s slovenskim opisom.
  * Graf z drsniki vrne še { svg (vsebina oznake <svg>), podnapis, drsniki: [{ name, lo, hi, step, start, label, value }] }.
  * opts.vrednosti: vrednosti drsnikov ({ k: 1.5 }; sicer začetne), opts.popustljivo: liki zunaj območja se izpustijo
- * (izris v brskalniku), opts.podatki: figura dobi data-risba (v tisku in PDF ne), opts.jezik: "en" = napisi z decimalno piko.
+ * (izris v brskalniku), opts.podatki: figura dobi data-risba (v tisku in PDF ne).
  */
-export function renderDrawing(kind, body, opts = {}) {
-  ANGLESKO = opts.jezik === "en";
-  try {
-    return izrisi(kind, body, opts);
-  } finally {
-    ANGLESKO = false;
-  }
-}
-function izrisi(kind, body, { vrednosti = null, popustljivo = false, podatki = true, jezik = "sl" } = {}) {
+export function renderDrawing(kind, body, { vrednosti = null, popustljivo = false, podatki = true } = {}) {
   const vrsta = String(kind || "").trim().toLowerCase();
   const fn = KINDS[vrsta] || fail(`neznana vrsta risbe »${kind || ""}« (vrste: ${DRAW_KINDS.join(", ")})`);
   const b = parseBody(body);
@@ -677,11 +660,11 @@ function izrisi(kind, body, { vrednosti = null, popustljivo = false, podatki = t
   const opis0 = b.one("opis");
   if (/[_^]/.test(opis0)) fail("opis bere bralnik zaslona: indekse in eksponente zapiši z besedami ali znaki Unicode (F₁, x², U Th), ne z _ ali ^");
   if (opis0.length < 20) fail("risba potrebuje »opis:« (vsaj 20 znakov): besedilo, ki sliko nadomesti slepemu učencu in inštruktorju");
-  const opis = zapis(P.text(opis0));
+  const opis = P.text(opis0);
   const { w, h, svg } = fn(b, P);
   const cap0 = b.one("podnapis");
   if (/[_^]/.test(cap0)) fail("podnapis: indekse in eksponente zapiši z besedami ali znaki Unicode (F₁, x², U Th), ne z _ ali ^");
-  const cap = zapis(P.text(cap0));
+  const cap = P.text(cap0);
   if (!popustljivo) for (const d of list) if (!P.used.has(d.name)) fail(`drsnik »${d.name}« se v risbi ne uporablja (v »f:«, koordinati ali napisu »{${d.name}}«)`);
   // Barve brez risbe.css (zavihek, odprt med objavo): liki prazni, črte in napisi v barvi besedila. CSS to povozi.
   const bare = svg
@@ -689,18 +672,14 @@ function izrisi(kind, body, { vrednosti = null, popustljivo = false, podatki = t
     .replace(/ class="(rs-f\b[^"]*)"/g, ' class="$1" fill="currentColor" stroke="none"')
     .replace(/ class="rs-g"/g, ' class="rs-g" stroke-opacity="0.14"');
   const inner = `<title>${esc(opis)}</title>${bare}`;
-  const ziva = list.length && podatki ? ` risba-ziva" data-risba="${kodiraj(body)}${jezik === "en" ? '" data-jezik="en' : ""}` : "";
+  const ziva = list.length && podatki ? ` risba-ziva" data-risba="${kodiraj(body)}` : "";
   const html = `<figure class="risba${ziva}"><svg class="rs" fill="none" stroke="currentColor" viewBox="0 0 ${r2(w)} ${r2(h)}" width="${r2(w * ZOOM)}" height="${r2(h * ZOOM)}" role="img" aria-label="${esc(opis)}">${inner}</svg>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
   if (!list.length) return { html, opis };
   return { html, opis, svg: inner, podnapis: cap, drsniki: list.map((d) => ({ ...d, value: P.vals[d.name] })) };
 }
 
 /** Opis risbe iz telesa bloka (za branje na glas in nadomestni prikaz); »{k}« dobi začetno vrednost drsnika. */
-export function drawingText(body, jezik = "sl") {
-  const opis = opisRisbe(body);
-  return jezik === "en" ? pika(opis) : opis;
-}
-function opisRisbe(body) {
+export function drawingText(body) {
   const opis = (/^\s*opis\s*:\s*(.+)$/im.exec(String(body ?? ""))?.[1] || "").trim();
   if (!opis.includes("{") || !/^\s*drsnik\s*:/im.test(String(body))) return opis;
   try {
@@ -711,18 +690,17 @@ function opisRisbe(body) {
 }
 
 /** Bloke »:::risba« v besedilu zamenja z risbo (html, print) ali z opisom (plain: inštruktor, branje, iskanje). */
-export function expandDrawings(md, mode = "html", jezik = "sl") {
-  const slika = jezik === "en" ? "Picture" : "Slika";
+export function expandDrawings(md, mode = "html") {
   return String(md ?? "").replace(DRAW_RE, (_, kind, body) => {
     try {
-      const { html, opis } = renderDrawing(kind, body, { podatki: mode === "html", jezik });
+      const { html, opis } = renderDrawing(kind, body, { podatki: mode === "html" });
       // Prazni vrstici: HTML je samostojen blok, besedilo tik pod »:::« ostane odstavek Markdowna.
-      return mode === "plain" ? `[${slika}: ${opis}]` : `\n\n${html}\n\n`;
+      return mode === "plain" ? `[Slika: ${opis}]` : `\n\n${html}\n\n`;
     } catch {
       // Napako v zapisu javi check-lesson.js; učenec vidi vsaj opis (brez opisa nič, ne prazen odstavek).
-      const opis = drawingText(body, jezik);
+      const opis = drawingText(body);
       if (!opis) return "";
-      return mode === "plain" ? `[${slika}: ${opis}]` : `\n\n<p class="risba-opis">${esc(opis)}</p>\n\n`;
+      return mode === "plain" ? `[Slika: ${opis}]` : `\n\n<p class="risba-opis">${esc(opis)}</p>\n\n`;
     }
   });
 }

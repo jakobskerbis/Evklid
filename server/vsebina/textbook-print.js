@@ -13,67 +13,6 @@ import { BRAND } from "../brand.js";
 import { dateText } from "../../public/datum.js";
 import { IKONE_HEAD } from "../jedro/ikone.js";
 import { AI_HEAD } from "../instruktor/ai-oznaka.js";
-import { jezikLekcije, naslovPrikaza, naslovSim, potPrikaza, prikazBesedila } from "./prevod-prikaza.js";
-import { localTopic } from "./curriculum.js";
-
-// Stalna besedila strani. Angleška stran (?l=en) ima angleška; lekcija brez prevoda ostane na njej v celoti slovenska.
-const BESEDILA = {
-  sl: {
-    pot: "Učbenik → ta lekcija",
-    simulacija: () => `Simulacija je v aplikaciji ${BRAND.name}:`,
-    poskus: (ime) => `Interaktivni poskus »${ime}« je v aplikaciji ${BRAND.name}:`,
-    drugace: "Razloži drugače",
-    zakajNe: "Zakaj ne",
-    odgovor: "Odgovor",
-    ceDobis: "Če dobiš",
-    preveri: "Preveri se",
-    resitve: "Rešitve",
-    cilji: "Cilji",
-    opomba: () => `Interaktivni poskusi, simulacije, sprotno preverjanje in vaje so na voljo v aplikaciji ${BRAND.name}.
-        Lekcije, ki jih učitelj še ni pregledal, se lahko še spremenijo.`,
-    podnaslov: (sola) => `Učbenik za ${sola}: razlage, rešeni primeri in vprašanja za preverjanje`,
-    podnaslovPoti: "Učbenik z razlagami, rešenimi primeri in vprašanji za preverjanje",
-    izdaja: (dan, n, vseh) => `Izdaja ${dan} · ${n} od ${vseh} tem${n < vseh ? " (ostale lekcije so v pripravi)" : ""}`,
-    kazalo: "Kazalo",
-    brezLekcij: "Za ta učbenik lekcije še nastajajo.",
-    brezLekcijPoti: "Za to pot lekcije še nastajajo.",
-    lekcij: (n) => `${n} lekcij`,
-    ucbenik: "učbenik",
-    formule: "formule in konstante",
-    izdajaList: (dan) => `izdaja ${dan}`,
-    shrani: "Shrani kot PDF",
-    simRef: /(<p>(?:(?!<\/p>)[\s\S])*?simulacij[a-zčšž]* spodaj(?:(?!<\/p>)[\s\S])*?<\/p>)/gi,
-  },
-  en: {
-    pot: "Textbook → this lesson",
-    simulacija: () => `The simulation is in the ${BRAND.name} app:`,
-    poskus: (ime) => `The interactive experiment “${ime}” is in the ${BRAND.name} app:`,
-    drugace: "Explained another way",
-    zakajNe: "Why not",
-    odgovor: "Answer",
-    ceDobis: "If you get",
-    preveri: "Check yourself",
-    resitve: "Answers",
-    cilji: "Goals",
-    opomba: () => `Interactive experiments, simulations, instant checking and practice are available in the ${BRAND.name} app.
-        Lessons that a teacher has not reviewed yet may still change.`,
-    podnaslov: (sola) => `Textbook, ${sola}: explanations, worked examples and questions to check yourself`,
-    podnaslovPoti: "Textbook with explanations, worked examples and questions to check yourself",
-    izdaja: (dan, n, vseh) => `Edition of ${dan} · ${n} of ${vseh} topics${n < vseh ? " (the other lessons are being written)" : ""}`,
-    kazalo: "Contents",
-    brezLekcij: "The lessons for this textbook are still being written.",
-    brezLekcijPoti: "The lessons for this course are still being written.",
-    lekcij: (n) => `${n} ${n === 1 ? "lesson" : "lessons"}`,
-    ucbenik: "textbook",
-    formule: "formulas and constants",
-    izdajaList: (dan) => `edition of ${dan}`,
-    shrani: "Save as PDF",
-    simRef: /(<p>(?:(?!<\/p>)[\s\S])*?simulations? (?:is )?below(?:(?!<\/p>)[\s\S])*?<\/p>)/gi,
-  },
-};
-const jez = (lang) => (lang === "en" ? "en" : "sl");
-const tema = (t, lang) => (lang === "en" ? localTopic(t, lang) : t);
-const oPoti = (p, lang) => potPrikaza(p.label, lang, p.subject);
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -95,10 +34,10 @@ export function absMinus(tex) {
   });
 }
 
-export function renderMd(text, output = "htmlAndMathml", lang = "sl") {
+export function renderMd(text, output = "htmlAndMathml") {
   const math = [];
   const stash = (tex, display) => `@@MATH${math.push({ tex, display }) - 1}@@`;
-  const src = prikazBesedila(expandFormulaBlocks(text, "print", lang), lang)
+  const src = expandFormulaBlocks(text, "print")
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => stash(t, true))
     .replace(/(^|[^\\$])\$([^$\n]+?)\$/g, (_, pre, t) => pre + stash(t, false));
   return marked
@@ -119,37 +58,34 @@ export function renderMd(text, output = "htmlAndMathml", lang = "sl") {
 
 const demoFor = (topicId, lesson) => simsFor(topicId, lesson)[0] || null;
 
+const md = (text) => renderMd(text, "html");
+
 // Opomba namesto simulacije, ki je v tisku ni. Neposredne povezave do lekcije aplikacija nima; povezava odpre Učbenik.
 const APP_LINK = `https://${BRAND.domain}/?pogled=textbook`;
-const simNote = (text, lang) =>
-  `<aside class="demo-note">${text} <a href="${APP_LINK}">${esc(BRAND.domain)}</a> → ${BESEDILA[lang].pot}.</aside>`;
-// BESEDILA[…].simRef: odstavek, ki bralca pošlje k simulaciji »spodaj« (v aplikaciji je pod besedilom); za njim jasna opomba.
+const simNote = (text) =>
+  `<aside class="demo-note">${text} <a href="${APP_LINK}">${esc(BRAND.domain)}</a> → Učbenik → ta lekcija.</aside>`;
+// Odstavek, ki bralca pošlje k simulaciji »spodaj« (v aplikaciji je pod besedilom): za njim jasna opomba.
+const SIM_REF = /(<p>(?:(?!<\/p>)[\s\S])*?simulacij[a-zčšž]* spodaj(?:(?!<\/p>)[\s\S])*?<\/p>)/gi;
 
-// lang: jezik strani (ime teme, sklop); besedila v lekciji so v jeziku lekcije.
-export function lessonHtml(t0, lesson, n, stran = "sl") {
-  const lang = jezikLekcije(lesson);
-  const B = BESEDILA[lang];
-  const t = tema(t0, stran);
-  const md = (text) => renderMd(text, "html", lang);
-  const zOpombo = (html) => html.replace(B.simRef, (m) => `${m}\n${simNote(B.simulacija(), lang)}`);
+export function lessonHtml(t, lesson, n) {
   const demo = demoFor(t.id, lesson);
   const sections = lesson.sections
     .map((s) => {
-      const html = zOpombo(md(s.md));
-      const body = `<section>${s.title ? `<h3>${esc(naslovPrikaza(s.title, lang))}</h3>` : ""}${html}</section>`;
-      const note = demo && /rešen/i.test(s.title) ? simNote(B.poskus(esc(naslovSim(demo.title, lang))), lang) : "";
+      const html = md(s.md).replace(SIM_REF, (m) => `${m}\n${simNote("Simulacija je v aplikaciji Evklid:")}`);
+      const body = `<section>${s.title ? `<h3>${esc(s.title)}</h3>` : ""}${html}</section>`;
+      const note = demo && /rešen/i.test(s.title) ? simNote(`Interaktivni poskus »${esc(demo.title)}« je v aplikaciji Evklid:`) : "";
       return body + note;
     })
     .join("");
   const alts = lesson.alternatives.length
-    ? `<section class="alts"><h3>${B.drugace}</h3>${lesson.alternatives
-        .map((a) => `<div class="alt"><h4>${esc(naslovPrikaza(a.title, lang))}</h4>${zOpombo(md(a.md))}</div>`)
+    ? `<section class="alts"><h3>Razloži drugače</h3>${lesson.alternatives
+        .map((a) => `<div class="alt"><h4>${esc(a.title)}</h4>${md(a.md).replace(SIM_REF, (m) => `${m}\n${simNote("Simulacija je v aplikaciji Evklid:")}`)}</div>`)
         .join("")}</section>`
     : "";
   const letters = "abcdefgh";
   // Rešitve: pravilna možnost z razlago in pri napačnih možnostih, zakaj so napačne (vrstice »~« v lekciji).
   const whyNot = (c) => {
-    const rows = c.options.map((_, i) => (i !== c.correct && c.optionWhy?.[i] ? `<li>${md(`*${B.zakajNe} ${letters[i]})?* ${c.optionWhy[i]}`)}</li>` : "")).join("");
+    const rows = c.options.map((_, i) => (i !== c.correct && c.optionWhy?.[i] ? `<li>${md(`*Zakaj ne ${letters[i]})?* ${c.optionWhy[i]}`)}</li>` : "")).join("");
     return rows ? `<ul class="zakaj-ne">${rows}</ul>` : "";
   };
   // Vpiši število: prostor za odgovor; v rešitvah vrednost (s tolerančnim območjem, če ga lekcija navede) in
@@ -157,45 +93,45 @@ export function lessonHtml(t0, lesson, n, stran = "sl") {
   const unit = (c) => (c.unit ? ` ${c.unit}` : "");
   const question = (c) =>
     c.type === "stevilo"
-      ? `<li>${md(c.q)}<p class="num-blank">${B.odgovor}: ____________${md(unit(c)).replace(/^\s*<p>|<\/p>\s*$/g, "")}</p></li>`
+      ? `<li>${md(c.q)}<p class="num-blank">Odgovor: ____________${md(unit(c)).replace(/^\s*<p>|<\/p>\s*$/g, "")}</p></li>`
       : c.type === "razvrsti"
         ? `<li>${md(c.q)}<ol class="opts">${c.shown.map((k) => `<li>${md(c.items[k])}</li>`).join("")}</ol></li>`
         : `<li>${md(c.q)}<ol class="opts">${c.options.map((o) => `<li>${md(o)}</li>`).join("")}</ol></li>`;
   const keyRow = (c) => {
     if (c.type === "stevilo") {
-      const wrong = c.wrong.filter((w) => w.why).map((w) => `<li>${md(`*${B.ceDobis} ${w.answer}${unit(c)}:* ${w.why}`)}</li>`).join("");
+      const wrong = c.wrong.filter((w) => w.why).map((w) => `<li>${md(`*Če dobiš ${w.answer}${unit(c)}:* ${w.why}`)}</li>`).join("");
       return `<li><b>${md(`${c.answer}${unit(c)}`).replace(/^\s*<p>|<\/p>\s*$/g, "")}</b> ${c.why ? md(c.why) : ""}${wrong ? `<ul class="zakaj-ne">${wrong}</ul>` : ""}</li>`;
     }
     if (c.type === "razvrsti") return `<li><b>${c.items.map((_, i) => `${letters[c.shown.indexOf(i)]})`).join(" → ")}</b> ${c.why ? md(c.why) : ""}</li>`;
     return `<li><b>${letters[c.correct]})</b> ${c.why ? md(c.why) : ""}${whyNot(c)}</li>`;
   };
   const checks = lesson.checks.length
-    ? `<section class="checks"><h3>${B.preveri}</h3><ol>${lesson.checks
+    ? `<section class="checks"><h3>Preveri se</h3><ol>${lesson.checks
         .map(question)
         .join("")}</ol>
-        <details open class="key"><summary>${B.resitve}</summary><ol>${lesson.checks
+        <details open class="key"><summary>Rešitve</summary><ol>${lesson.checks
           .map(keyRow)
           .join("")}</ol></details></section>`
     : "";
   return `<article class="lesson" id="${esc(t.id)}">
     <p class="crumb">${esc(t.unit)}</p>
     <h2>${n ? `${n}. ` : ""}${esc(t.name)}</h2>
-    ${t.goals ? `<p class="goals"><b>${BESEDILA[jez(stran)].cilji}:</b> ${esc(t.goals)}</p>` : ""}
+    ${t.goals ? `<p class="goals"><b>Cilji:</b> ${esc(t.goals)}</p>` : ""}
     ${sections}${alts}${checks}
   </article>`;
 }
 
-const today = (lang) => dateText(new Date(), lang === "en" ? "en-GB" : "sl-SI"); // »17. novembra 2026« (public/datum.js)
-const opomba = (lang) => `<p class="muted small">${BESEDILA[lang].opomba()}</p>`;
+const today = () => dateText(new Date(), "sl-SI"); // »17. novembra 2026« (public/datum.js)
+const NOTE = `<p class="muted small">Interaktivni poskusi, simulacije, sprotno preverjanje in vaje so na voljo v aplikaciji Evklid.
+        Lekcije, ki jih učitelj še ni pregledal, se lahko še spremenijo.</p>`;
 
-function printBookParts(bookKey, lang) {
-  const B = BESEDILA[lang];
-  const book = getBook(bookKey, "SI", lang);
+function printBookParts(bookKey) {
+  const book = getBook(bookKey);
   if (!book) return null;
   let n = 0;
   const parts = book.paths.map((p) => {
     const topics = topicOrder(p.key);
-    const ready = topics.map((t) => ({ t, lesson: loadLesson(t.id, lang) })).filter((x) => x.lesson);
+    const ready = topics.map((t) => ({ t, lesson: loadLesson(t.id) })).filter((x) => x.lesson);
     return { p, topics, ready };
   });
   const total = parts.reduce((s, x) => s + x.topics.length, 0);
@@ -203,65 +139,63 @@ function printBookParts(bookKey, lang) {
   const cover = `<section class="cover">
         <p class="brand">Evkli<span>d</span></p>
         <h1>${esc(book.subjectName)}</h1>
-        <p class="sub">${B.podnaslov(esc(book.schoolName))}</p>
-        <p class="muted">${B.izdaja(esc(today(lang)), have, total)}</p>
-        <h2>${B.kazalo}</h2>
+        <p class="sub">Učbenik za ${esc(book.schoolName)}: razlage, rešeni primeri in vprašanja za preverjanje</p>
+        <p class="muted">Izdaja ${esc(today())} · ${have} od ${total} tem${have < total ? " (ostale lekcije so v pripravi)" : ""}</p>
+        <h2>Kazalo</h2>
         ${parts
           .filter((x) => x.ready.length)
           .map(
             ({ p, ready }) => `<h3 class="toc-part">${esc(p.label)}</h3>
-        <ol class="toc">${ready.map(({ t: t0 }) => tema(t0, lang)).map((t) => `<li><a href="#${esc(t.id)}">${esc(t.name)}</a> ${t.unit && t.unit !== t.name ? `<span class="muted">${esc(t.unit)}</span>` : ""}</li>`).join("")}</ol>`,
+        <ol class="toc">${ready.map(({ t }) => `<li><a href="#${esc(t.id)}">${esc(t.name)}</a> ${t.unit && t.unit !== t.name ? `<span class="muted">${esc(t.unit)}</span>` : ""}</li>`).join("")}</ol>`,
           )
           .join("")}
-        ${opomba(lang)}
+        ${NOTE}
       </section>`;
   function* body() {
-    if (!have) return yield `<p>${B.brezLekcij}</p>`;
+    if (!have) return yield `<p>Za ta učbenik lekcije še nastajajo.</p>`;
     for (const { p, ready } of parts.filter((x) => x.ready.length)) {
       n = 0;
       yield `<section class="part"><p class="brand small">${esc(book.subjectName)}</p><h1>${esc(p.label)}</h1>
-            <p class="muted">${B.lekcij(ready.length)}</p></section>`;
-      for (const { t, lesson } of ready) yield lessonHtml(t, lesson, ++n, lang);
+            <p class="muted">${ready.length} lekcij</p></section>`;
+      for (const { t, lesson } of ready) yield lessonHtml(t, lesson, ++n);
     }
   }
-  return shellParts(`${book.subjectName} · ${book.schoolName} · ${B.ucbenik}`, cover, body(), have, lang);
+  return shellParts(`${book.subjectName} · ${book.schoolName} · učbenik`, cover, body(), have);
 }
 
 // List s formulami in konstantami predmeta (/ucbenik/MAT-OS/formule ali /ucbenik/MAT-OS-8/formule).
-export function printFormulas(key, lang = "sl") {
-  const B = BESEDILA[jez(lang)];
+export function printFormulas(key) {
   const p = getPath(key);
   const bookKey = p ? `${p.subject}-${p.school}` : key;
-  const book = getBook(bookKey, "SI", lang);
-  const md = formulaSheetSections(bookKey, lang)?.md;
+  const book = getBook(bookKey);
+  const md = formulaSheetSections(bookKey)?.md;
   if (!book || !md) return null;
   const content = `<section class="sheet">
       <p class="brand small">Evkli<span>d</span></p>
-      <h1>${esc(book.subjectName)}: ${B.formule}</h1>
-      <p class="muted">${esc(book.schoolName.charAt(0).toUpperCase() + book.schoolName.slice(1))} · ${B.izdajaList(esc(today(lang)))}</p>
-      ${renderMd(md, "html", lang)}
+      <h1>${esc(book.subjectName)}: formule in konstante</h1>
+      <p class="muted">${esc(book.schoolName.charAt(0).toUpperCase() + book.schoolName.slice(1))} · izdaja ${esc(today())}</p>
+      ${renderMd(md, "html")}
     </section>`;
-  return shell(`${book.subjectName} · ${book.schoolName} · ${B.formule}`, content, "", 0, { lang });
+  return shell(`${book.subjectName} · ${book.schoolName} · formule in konstante`, content);
 }
 
 // Teme enega poglavja (sklopa) poti; unit = naslov sklopa (točno kot v kazalu). Prazno: ni take poti ali poglavja.
-// V angleškem kazalu je naslov sklopa angleški (localTopic); velja tudi slovenski.
-export function unitTopics(pathKey, unit, lang = "sl") {
+export function unitTopics(pathKey, unit) {
   if (!getPath(pathKey) || typeof unit !== "string" || !unit) return [];
-  return topicOrder(pathKey).filter((t) => (t.unit === unit || (lang === "en" && tema(t, lang).unit === unit)) && loadLesson(t.id));
+  return topicOrder(pathKey).filter((t) => t.unit === unit && loadLesson(t.id));
 }
 
 // Podpis strani printPage(pathKey, topicSlug) za predpomnilnik (server/jedro/tisk-predpomnilnik.js): datum izdaje in
 // različica vsake lekcije, ki jo stran vsebuje (list formul: njegovo besedilo). null: stran ne obstaja.
-export function printSignature(pathKey, topicSlug = null, unit = null, lang = "sl") {
-  const day = today(lang);
+export function printSignature(pathKey, topicSlug = null, unit = null) {
+  const day = today();
   if (unit != null) {
-    const topics = unitTopics(pathKey, unit, lang);
-    return topics.length ? `${day}|u|${topics.map((t) => lessonVersion(loadLesson(t.id, lang))).join(",")}` : null;
+    const topics = unitTopics(pathKey, unit);
+    return topics.length ? `${day}|u|${topics.map((t) => lessonVersion(loadLesson(t.id))).join(",")}` : null;
   }
   if (topicSlug === "formule") {
     const p = getPath(pathKey);
-    const sheet = formulaSheet(p ? `${p.subject}-${p.school}` : pathKey, lang);
+    const sheet = formulaSheet(p ? `${p.subject}-${p.school}` : pathKey);
     return sheet == null ? null : `${day}|f|${sheet}`;
   }
   let topics;
@@ -269,63 +203,61 @@ export function printSignature(pathKey, topicSlug = null, unit = null, lang = "s
   else if (topicSlug) return null;
   else topics = getBook(pathKey)?.paths.flatMap((p) => topicOrder(p.key)) ?? null;
   if (!topics || (topicSlug && !topics.length)) return null;
-  return `${day}|${topics.map((t) => lessonVersion(loadLesson(t.id, lang))).join(",")}`;
+  return `${day}|${topics.map((t) => lessonVersion(loadLesson(t.id))).join(",")}`;
 }
 
 // pathKey: cela pot; topicSlug (neobvezno): samo ena lekcija.
-export function printPage(pathKey, topicSlug = null, unit = null, lang = "sl") {
-  const parts = printPageParts(pathKey, topicSlug, unit, lang);
+export function printPage(pathKey, topicSlug = null, unit = null) {
+  const parts = printPageParts(pathKey, topicSlug, unit);
   return parts && joinParts(parts);
 }
 
 // Isto kot printPage, a kot zaporedje kosov HTML (lupina, kazalo, nato lekcija za lekcijo) ali null.
 // Velik učbenik programa (P-UL-FKKT-KEM: 67 MB) kot en niz dvigne proces na ~700 MB, kar zruši strežnik
 // s 512 MB; pot /ucbenik zato pošilja kos za kosom in naenkrat drži v pomnilniku le eno lekcijo.
-export function printPageParts(pathKey, topicSlug = null, unit = null, lang0 = "sl") {
-  const lang = jez(lang0);
-  const B = BESEDILA[lang];
+export function printPageParts(pathKey, topicSlug = null, unit = null) {
   if (unit != null && !topicSlug) {
     // »PDF poglavja«: samo sklop, brez kazala (manjši in hitrejši izris v brskalniku).
-    const ready = unitTopics(pathKey, unit, lang).map((t) => ({ t, lesson: loadLesson(t.id, lang) }));
+    const ready = unitTopics(pathKey, unit).map((t) => ({ t, lesson: loadLesson(t.id) }));
     if (!ready.length) return null;
     function* only() {
-      for (const [i, { t, lesson }] of ready.entries()) yield lessonHtml(t, lesson, i + 1, lang);
+      for (const [i, { t, lesson }] of ready.entries()) yield lessonHtml(t, lesson, i + 1);
     }
-    return shellParts(`${tema(ready[0].t, lang).unit} · ${oPoti(getPath(pathKey), lang)}`, "", only(), ready.length, lang);
+    return shellParts(`${unit} · ${getPath(pathKey).label}`, "", only(), ready.length);
   }
   if (topicSlug === "formule") {
-    const html = printFormulas(pathKey, lang);
+    const html = printFormulas(pathKey);
     return html && [html];
   }
   const p = getPath(pathKey);
-  if (!p) return topicSlug ? null : printBookParts(pathKey, lang);
+  if (!p) return topicSlug ? null : printBookParts(pathKey);
   let topics = topicOrder(pathKey);
   if (topicSlug) {
     const t = getTopic(`${pathKey}/${topicSlug}`);
     if (!t) return null;
     topics = [t];
   }
-  const ready = topics.map((t) => ({ t, lesson: loadLesson(t.id, lang) })).filter((x) => x.lesson);
+  const ready = topics.map((t) => ({ t, lesson: loadLesson(t.id) })).filter((x) => x.lesson);
   if (topicSlug && !ready.length) return null;
-  const title = topicSlug ? `${tema(ready[0].t, lang).name} · ${oPoti(p, lang)}` : `${oPoti(p, lang)} · ${B.ucbenik}`;
+  const title = topicSlug ? `${ready[0].t.name} · ${p.label}` : `${p.label} · učbenik`;
 
   const toc = topicSlug
     ? ""
     : `<section class="cover">
         <p class="brand">Evkli<span>d</span></p>
-        <h1>${esc(oPoti(p, lang))}</h1>
-        <p class="sub">${B.podnaslovPoti}</p>
-        <p class="muted">${B.izdaja(esc(today(lang)), ready.length, topics.length)}</p>
-        <h2>${B.kazalo}</h2>
-        <ol class="toc">${ready.map(({ t: t0 }) => tema(t0, lang)).map((t) => `<li><a href="#${esc(t.id)}">${esc(t.name)}</a> ${t.unit && t.unit !== t.name ? `<span class="muted">${esc(t.unit)}</span>` : ""}</li>`).join("")}</ol>
-        ${opomba(lang)}
+        <h1>${esc(p.label)}</h1>
+        <p class="sub">Učbenik z razlagami, rešenimi primeri in vprašanji za preverjanje</p>
+        <p class="muted">Izdaja ${esc(today())} · ${ready.length} od ${topics.length} tem${ready.length < topics.length ? " (ostale lekcije so v pripravi)" : ""}</p>
+        <h2>Kazalo</h2>
+        <ol class="toc">${ready.map(({ t }) => `<li><a href="#${esc(t.id)}">${esc(t.name)}</a> ${t.unit && t.unit !== t.name ? `<span class="muted">${esc(t.unit)}</span>` : ""}</li>`).join("")}</ol>
+        ${NOTE}
       </section>`;
 
   function* body() {
-    if (!ready.length) return yield `<p>${B.brezLekcijPoti}</p>`;
-    for (const [i, { t, lesson }] of ready.entries()) yield lessonHtml(t, lesson, topicSlug ? 0 : i + 1, lang);
+    if (!ready.length) return yield `<p>Za to pot lekcije še nastajajo.</p>`;
+    for (const [i, { t, lesson }] of ready.entries()) yield lessonHtml(t, lesson, topicSlug ? 0 : i + 1);
   }
-  return shellParts(title, toc, body(), ready.length, lang);
+  return shellParts(title, toc, body(), ready.length);
 }
 
 // Groba ocena velikosti izrisa cele poti ali predmeta (bajti HTML) brez izrisa: Markdown lekcij × 27.
@@ -441,9 +373,9 @@ const joinParts = (parts) => {
 };
 
 // Lupina okoli kosov vsebine: začetek, kosi (iterator), konec.
-function* shellParts(title, head, body, total = 0, lang = "sl") {
+function* shellParts(title, head, body, total = 0) {
   const mark = "<\u0000>"; // esc() v naslovu spremeni »<« v &lt;, zato se oznaka pojavi samo v <main>
-  const page = shell(title, mark, "", total, { ai: true, lang }); // samo lekcije (vse »avtor: AI«)
+  const page = shell(title, mark, "", total, { ai: true }); // samo lekcije (vse »avtor: AI«)
   const at = page.indexOf(mark);
   const [start, end] = [page.slice(0, at), page.slice(at + mark.length)];
   yield start + head;
@@ -466,9 +398,9 @@ const PRIPRAVA = (total) => `
 
 // Skupna lupina strani za tisk (tudi gradiva: povzetek na eni strani, delovni list); css: dodatna pravila.
 // ai: vsebino je ustvarila AI (lekcije »avtor: AI«) → strojno berljiva oznaka v <head> (server/instruktor/ai-oznaka.js).
-export function shell(title, content, css = "", total = 0, { ai = false, lang = "sl" } = {}) {
+export function shell(title, content, css = "", total = 0, { ai = false } = {}) {
   return `<!doctype html>
-<html lang="${jez(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>${IKONE_HEAD}${ai ? AI_HEAD : ""}
 <link rel="stylesheet" href="/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="/risbe.css">
@@ -568,7 +500,7 @@ export function shell(title, content, css = "", total = 0, { ai = false, lang = 
 ${css}
 </style></head>
 <body>${total ? PRIPRAVA(total) : ""}
-<div class="bar"><span>${esc(title)}</span><button type="button">${BESEDILA[jez(lang)].shrani}</button></div>
+<div class="bar"><span>${esc(title)}</span><button type="button">Shrani kot PDF</button></div>
 <main>${content}</main>
 <script src="/ucbenik-tisk.js"></script>
 </body></html>`;

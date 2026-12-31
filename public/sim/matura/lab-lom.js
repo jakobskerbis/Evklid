@@ -6,7 +6,6 @@
 import { kjer, celica, stevilo, razlicne } from "../lab-vodeno-pomoc.js";
 import { alfa } from "../vodeno/lab-lom.js";
 import { naklon } from "../lab-model-optika.js";
-import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 const OD_PLOSKVE = /^Kote si meril od ploskve/, MIMO = /mimo središča/;
 const beta = (r) => stevilo(celica(r, /^β/));
@@ -51,9 +50,9 @@ export default {
   skrij: [".lab-top-calc", ".lab-opt-n", ".lab-opt-viri"],
   // Neznana snov je X: na disk postavi polvalj iz snovi X, svetloba gre iz zraka v snov.
   priprava: (mount) => {
-    const sel = [...mount.querySelectorAll("select")].find((s) => s.getAttribute("aria-label") === kotNaZaslonu("snov na disku"));
+    const sel = [...mount.querySelectorAll("select")].find((s) => s.getAttribute("aria-label") === "snov na disku");
     if (sel && sel.value !== "x") (sel.value = "x"), sel.dispatchEvent(new Event("change"));
-    const seg = [...mount.querySelectorAll("[role=radiogroup]")].find((s) => s.getAttribute("aria-label") === kotNaZaslonu("smer svetlobe"));
+    const seg = [...mount.querySelectorAll("[role=radiogroup]")].find((s) => s.getAttribute("aria-label") === "smer svetlobe");
     const b = seg?.querySelector('[data-v="zrak"]');
     if (b && !b.classList.contains("on")) b.click();
   },
