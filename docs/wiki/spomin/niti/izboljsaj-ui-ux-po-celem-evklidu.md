@@ -3,10 +3,10 @@ nit: Izboljšaj UI/UX po celem Evklidu
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-7p57za-12
-commit: b6a31212e0b3
+commit: NEPREVERJENO
 pr: ["1706"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T08:41Z
+posodobljeno: 2026-12-31T09:55Z
 prebral: 2026-12-30T08:40Z
 ---
 # Izboljšaj UI/UX po celem Evklidu
@@ -23,10 +23,6 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA
 
-## Čaka j
-
-- 2026-12-30 07:40Z: kartica: združitev #1706
-
 ## Neizvedeno in znane napake
 
 - 2026-12-30 07:40Z: UX-198: lekcije z več povezavami, nemščina na 360 × 640, povečano besedilo
@@ -37,6 +33,7 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 ## Opravljeno
 
+- 2026-12-31 09:55Z: rešeno (čaka j): 2026-12-30 07:40Z: kartica: združitev #1706
 - 2026-12-30 08:41Z: #1706 združen 30. 12. (f36c5c6e4), CI 21/21
 - 2026-12-30 07:40Z: Popravek, regresijski test, neodvisen pregled brez ovir
 
@@ -44,6 +41,10 @@ j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v ev
 
 - 2026-12-30 07:40Z: ucbenik-predznanje-splet 1/1; preveri-aplikacijo --samo telefon (Chromium) 0 težav; WebKit NEPREVERJENO, potrdi ga nočni zagon
 
+## Ugotovitve
+
+- 2026-12-31 09:55Z: Tedenski pregled 31. 12.: stanje je dopolnila nit projektnega spomina po združenih PR; lastnik ga ob naslednjem delu preveri
+
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.
