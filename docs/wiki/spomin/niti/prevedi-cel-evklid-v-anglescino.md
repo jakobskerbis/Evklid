@@ -6,7 +6,7 @@ veja: (ločen HEAD)
 commit: a755971b8dc8
 zacetek: 2026-12-30
 posodobljeno: 2026-12-31T08:00Z
-prebral: 2026-12-31T06:29Z
+prebral: 2026-12-31T08:34Z
 ---
 # Prevedi cel Evklid v angleščino
 
