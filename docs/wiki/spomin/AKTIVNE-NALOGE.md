@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 11:06 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 11:10 UTC.
+
+## Prevedi cel Evklid v angleščino
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
+- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
+- **Naslednji korak:** Združi #1739, ko je CI zelen (brez [nujno]); nato izvedi izbiro j na kartici (seznam v /mnt/project-files/evklid/prevod-en/napake-v-slovenskih-izvirnikih.md)
+- **Veja:** `claude/project-thread-kz8mvz` na `aee311007b4d`
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -48,13 +55,6 @@
 - **Naslednji korak:** 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji
 - **Veja:** `lab-389` na `859bc78829d0`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
-
-## Prevedi cel Evklid v angleščino
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
-- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Preveri evklid.app kot angleški učenec, sporoči j; nato ostanki: lastne izpitne pole, razrezi v strani-en.js linearno, napake v slovenskih izvirnikih v register
-- **Veja:** `claude/project-thread-kz8mvz` na `cba4e186ee66`
 
 ## Prenovi vizualne elemente Evklida
 
@@ -104,6 +104,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1739](https://github.com/jakobskerbis/Evklid/pull/1739) Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže · veja `claude/project-thread-kz8mvz`
 - [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami · veja `claude/project-thread-movcnb`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`

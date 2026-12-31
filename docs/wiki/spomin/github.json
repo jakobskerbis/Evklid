@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1739,
+   "title": "Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-kz8mvz"
+   }
+  },
+  {
    "number": 1738,
    "title": "Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami",
    "draft": false,
