@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1740,
-   "title": "Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-vz5jiw"
-   }
-  },
-  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -229,20 +221,21 @@
   "1725": "združen 31. 12. 2026",
   "1726": "združen 31. 12. 2026",
   "1734": "združen 31. 12. 2026",
-  "1738": "združen 31. 12. 2026"
+  "1738": "združen 31. 12. 2026",
+  "1740": "združen 31. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
-  "1471": "CI zelen",
-  "1740": "CI teče"
+  "1471": "CI zelen"
  },
  "objavljeno": "cb25f15c5a92",
  "neobjavljeno": [
   "Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) (#1735)",
   "Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami (#1738)",
-  "Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)"
+  "Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)",
+  "Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390) (#1740)"
  ]
 }
