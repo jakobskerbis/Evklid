@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5a8450f96f`. Vsebina nazadnje spremenjena: 2026-12-31 05:18 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5a8450f96f`. Vsebina nazadnje spremenjena: 2026-12-31 06:04 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `a515457cd960`. **Odprtih PR:** 23.
+- **Objava:** na evklid.app teče `a515457cd960`. **Odprtih PR:** 24.
 
 ## Združeno, a še ne objavljeno
 
+- Dokazi Lean za 8 fakultetnih lekcij (matematika, statistika, prenos toplote) (#1726)
 - Lekcije: statistična termodinamika (Boltzmannova porazdelitev, particijska funkcija) (#1727)
 - Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)
 
@@ -16,10 +17,10 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | Vse združeno in preverjeno v živo 31. 12. ob 7:03 (atlas #1677, laboratorij #1669, gumb #1720: datoteke na evklid.app enake main) | 7. korak načrta (tretji krog črevesa, želodec, uho; veja atlas-organi f41acd1fe, varnostne kopije v 3d-atlas/{crevo,zelodec,uho}-24dec), ko koordinator potrdi prostor v dnevni meji | 2026-12-31 06:04Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | pravilnost za kvantni-plini, kristalne-strukture, linearna-vezja, izmenicni-tok; #1726 (8 dokazov Lean) čaka CI in kartico j | AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11 | 2026-12-31 05:18Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | Pregled lekcij OŠ/SŠ končan (najdbe popravljene), besedila nalog, simulacij in 3D prevedena (312 od 40223 ostane). Varnostni pregled kode: 7 najdb, popravki v teku, prej se ne … | Popravki najdb, PR 1, CI, združitev in takojšnja objava ([nujno]); nato tekmovalne in fakultetne lekcije, imena, gradiva. | 2026-12-31 02:08Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | #1702 in #1723 združena (a515457cd) | 6. 1. 2027 ponovi meritev ponovitev testov samo na PR-jih po #1702 (skripte v kopiji mape; cilj pod 10 % PR-jev, manjše je boljše; izhodišče 54 %); poglej tudi … | 2026-12-31 02:05Z |
-| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | PR #1724 združen (samo test), CI zelen v prvem poskusu; čakam nočno objavo | 31. 12. ob 5:20 preveri atlas, laboratorij in gumb pri magneziju v živo, sporoči j in zaključi nit | 2026-12-31 01:41Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | nič ne teče | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 21:35Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | AUDIT-387, PR #1717: pregledan (2), CI na 28e3ab67 zelen, usklajen z main (#1718) in znova v CI. CodeQL opozorilo 347 (srednje) čaka karto j. | Ko j odgovori na kartico in je CI zelen: squash #1717, SHA v nit revizije; 31. 12. po 5. uri preveri evklid.app (#1714, #1717). | 2026-12-30 21:00Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | 31. 12. zjutraj preveri na evklid.app popravke 330–388 in zapri najdbe po glavi registra; čaka SHA za 384–386 (kalkulator) in 387 (#1717) | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 20:59Z |

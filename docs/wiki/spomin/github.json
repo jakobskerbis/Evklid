@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1728,
+   "title": "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja",
+   "draft": false,
+   "head": {
+    "ref": "claude/lekcije-popravki-371"
+   }
+  },
+  {
    "number": 1717,
    "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
    "draft": false,
@@ -215,16 +223,17 @@
   "1726": "združen 31. 12. 2026"
  },
  "stanjePr": {
-  "1422": "CI rdeč (1)",
+  "1422": "**spor z main**, CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "CI zelen"
+  "1717": "**spor z main**, CI zelen"
  },
  "objavljeno": "a515457cd960",
  "neobjavljeno": [
   "Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)",
-  "Lekcije: statistična termodinamika (Boltzmannova porazdelitev, particijska funkcija) (#1727)"
+  "Lekcije: statistična termodinamika (Boltzmannova porazdelitev, particijska funkcija) (#1727)",
+  "Dokazi Lean za 8 fakultetnih lekcij (matematika, statistika, prenos toplote) (#1726)"
  ]
 }
