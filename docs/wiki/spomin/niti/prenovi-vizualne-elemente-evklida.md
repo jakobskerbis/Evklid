@@ -7,7 +7,7 @@ commit: "35c27f5450d3"
 pr: ["1714", "1717"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-30T21:00Z
-prebral: 2026-12-30T16:52Z
+prebral: 2026-12-31T06:03Z
 ---
 # Prenovi vizualne elemente Evklida
 
