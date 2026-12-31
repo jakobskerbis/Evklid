@@ -4,6 +4,8 @@
 import express from "express";
 import { readCookie, sha256 } from "../accounts/auth.js";
 import { ljNow, reminderDays, isReminderTime, vadilDanes } from "../accounts/goal-reminder.js";
+import { contentLanguage } from "../../public/i18n/languages.js";
+import { prevediVrstico, zIzvirnimi } from "../prevodi/posta.js";
 
 // Besedilo iz zahteve; drugačna vrednost (predmet, število) šteje kot prazna, da ni napake 500.
 const text = (v) => (typeof v === "string" ? v : "");
@@ -46,9 +48,10 @@ export function migratePush(db) {
 export function goalPushText(child, n) {
   const s = child.settings || {};
   const goal = NAMES[s.goal] || NAMES.sprotno;
+  const jezik = contentLanguage(s.language) === "en" ? (x) => zIzvirnimi([child.name], () => prevediVrstico(x)) : (x) => x;
   return {
-    title: `${goal}: ${n === 0 ? "danes je dan cilja" : `še ${n} ${daysWord(n)}`}`,
-    body: `${child.name}, danes 15 minut vaje? Današnji trening te čaka.`,
+    title: jezik(`${goal}: ${n === 0 ? "danes je dan cilja" : `še ${n} ${daysWord(n)}`}`),
+    body: jezik(`${child.name}, danes 15 minut vaje? Današnji trening te čaka.`),
   };
 }
 

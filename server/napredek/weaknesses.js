@@ -13,6 +13,8 @@ import { getTopic, getPath } from "../vsebina/curriculum.js";
 import { topicForName } from "../instruktor/lekcija-za-vprasanje.js";
 import { stopnja } from "../../public/stopnja.js";
 import { loadLesson, legacyChecks, legacyClient } from "../vsebina/textbook.js";
+import { contentLanguage } from "../../public/i18n/languages.js";
+import { GLAVA_JEZIKA } from "../prevodi/sporocila.js";
 import { checkNumber, orderOk } from "../../public/preveri-se.js";
 import { loadOurPaper, ourPaperTopicTags } from "../izpiti/our-papers.js";
 import { partKey } from "../../public/our-paper-key.js";
@@ -287,7 +289,9 @@ export function mountSkillChecks(app, store, { loadStudent }) {
     if (!s) return;
     const topicId = String(req.body?.topic || "");
     const q = Number(req.body?.q);
-    const all = getTopic(topicId) && Number.isInteger(q) && q >= 0 ? loadLesson(topicId)?.checks : null;
+    // Stara aplikacija dobi izbiro, premešano po besedilu vprašanja, zato štejemo po lekciji v jeziku, ki ga je dobila.
+    const jezik = legacyClient(req) ? contentLanguage(req.get(GLAVA_JEZIKA) || s.settings?.language || "sl") : "sl";
+    const all = getTopic(topicId) && Number.isInteger(q) && q >= 0 ? loadLesson(topicId, jezik)?.checks : null;
     let check = null;
     let src = q;
     if (all && legacyClient(req)) {

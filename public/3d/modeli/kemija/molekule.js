@@ -694,7 +694,7 @@ export function zgradi(THREE, ctx = {}) {
       else if (pr.deloc && el === "O" && mol.a[mol.c][0] === "O") opis = "Osrednji kisikov atom veže dva atoma in ima en prosti elektronski par; zunanja kisikova atoma sta enakovredna: elektroni dvojne vezi in naboj so razporejeni po obeh vezeh.";
       else if (pr.deloc && el === "O") opis = "Kisikovi atomi so enakovredni: elektroni dvojne vezi in naboj so razporejeni po vseh vezeh.";
       deli.push({
-        id: "atomi-" + el, ime: (osrednji ? "Osrednji atom " : idx.length > 1 ? "Atomi " : "Atom ") + E.rod, opis, barva: E.barva,
+        id: "atomi-" + el, ime: `${osrednji ? "Osrednji atom" : idx.length > 1 ? "Atomi" : "Atom"} ${E.rod}`, opis, barva: E.barva,
         meshes: [atomMesh.get(el)], tocka: ven(pos(i), polmerAtoma(el, prikaz) * s * 0.9),
       });
     }

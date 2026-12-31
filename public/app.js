@@ -3557,7 +3557,7 @@ async function showLevelCard() {
   state.levelChecked = sid;
   const r = await api(`/api/students/${sid}/level-up`).catch(() => null);
   if (!r?.suggestion || state.student?.id !== sid) return;
-  renderSuggestion(box, { studentId: sid, suggestion: r.suggestion, onApply: (s) => applyLevel(s.settings), onChoose: chooseUniversity });
+  renderSuggestion(box, { levelLabel, studentId: sid, suggestion: r.suggestion, onApply: (s) => applyLevel(s.settings), onChoose: chooseUniversity });
 }
 
 // En klik: nov razred ali letnik.

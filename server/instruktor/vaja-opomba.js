@@ -5,6 +5,8 @@
 // napako, ki jo koda prepozna (kjer je ne, ne ugiba).
 import { NOTE_TAG } from "../live-check.js";
 import { checkAnswer, fmt } from "../practice/check.js";
+import { zaPreverjanje } from "../practice/naloga-en.js";
+import { preveriOdgovor } from "../../public/enote-izbira.js";
 import * as MATH from "../../public/graph/math.js";
 import { ONE_SHOT } from "../napredek/progress.js";
 import { optionsAreTex } from "../practice/index.js";
@@ -17,7 +19,7 @@ const MAX_SOLUTION = 1500;
 // Pravilen rezultat v berljivi obliki (slovenska decimalna vejica kot v Vadnici).
 export function rezultatNaloge(answer) {
   if (!answer || typeof answer !== "object") return null;
-  const num = (v) => `${fmt(v, answer.decimals ?? null)}`;
+  const num = (v) => (answer.dot ? fmt(v, answer.decimals ?? null).replace(",", ".") : fmt(v, answer.decimals ?? null));
   if (answer.type === "number" && Number.isFinite(answer.value)) {
     const unit = answer.unit ? ` ${answer.unit}` : "";
     const also = (answer.alsoAccept || []).filter((v) => Number.isFinite(v) && num(v) !== num(answer.value)).map((v) => `${num(v)}${unit}`);
@@ -40,7 +42,7 @@ function izdaRezultat(text, answer) {
     .replace(/\$/g, "");
   if (answer.type === "choice") return answer.options?.[answer.index] != null && String(text).includes(String(answer.options[answer.index]));
   const vals = answer.type === "number" ? [answer.value, ...(answer.alsoAccept || [])] : answer.type === "fraction" ? [answer.num / answer.den] : answer.type === "coefficients" ? [] : [];
-  const zapisi = vals.filter(Number.isFinite).flatMap((v) => [fmt(v, answer.decimals ?? null), String(v)]);
+  const zapisi = vals.filter(Number.isFinite).flatMap((v) => [fmt(v, answer.decimals ?? null), fmt(v, answer.decimals ?? null).replace(",", "."), String(v)]);
   if (answer.type === "fraction") zapisi.push(`${answer.num}/${answer.den}`);
   if (answer.type === "coefficients") zapisi.push(answer.values.join(", "), answer.values.join(","));
   return zapisi.some((z) => new RegExp(`(^|[^\\d,.])${z.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\d]|[,.]\\d)`).test(t));
@@ -52,7 +54,7 @@ export function diagnoza(payload, lastAnswer) {
   if (!answer || lastAnswer == null || String(lastAnswer).trim() === "") return { pravilno: null, zaokrozitev: false, napaka: null };
   let res;
   try {
-    res = checkAnswer(answer, String(lastAnswer), { convert: true, text: payload.text, find: payload.data?.find, math: MATH });
+    res = preveriOdgovor(checkAnswer, answer, String(lastAnswer), { convert: true, ...zaPreverjanje(payload), math: MATH });
   } catch {
     return { pravilno: null, zaokrozitev: false, napaka: null };
   }
@@ -100,3 +102,5 @@ export function vajaOpomba(task) {
   lines.push(`</${NOTE_TAG}>`);
   return lines.join("\n");
 }
+
+export { besediloPomoci } from "./pomoc-naloge.js";

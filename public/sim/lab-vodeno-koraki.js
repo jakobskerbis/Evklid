@@ -10,6 +10,7 @@
 // opravljen. Besedila so slovenska kot vse besedilo poskusov (lab-*.js).
 
 import { stevilo, celica, kjer, razlicne, ujemanje } from "./lab-vodeno-pomoc.js";
+import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 // Vodeni poskusi faze 2 (docs/laboratorij.md »Vodeni poskus«): vsak v svoji datoteki public/sim/vodeno/<ključ>.js.
 import labCo2 from "./vodeno/lab-co2.js";
 import labElektroliza from "./vodeno/lab-elektroliza.js";
@@ -185,14 +186,14 @@ export const KORAKI = {
         namig: "Pri »ampermeter« izberi »vzporedno«.",
         zakaj: "Ampermeter ima zelo majhen upor. Vzporedno priključen naredi skoraj kratek stik, zato steče velik tok in varovalka pregori.",
         poudari: ["ampermeter"],
-        done: (c) => c.bilo(/pregorela varovalka/) || c.par("ampermeter") === "vzporedno",
+        done: (c) => c.bilo(/pregorela varovalka/) || c.par("ampermeter") === kotNaZaslonu("vzporedno"),
       },
       {
         naslov: "Popravi vezje",
         kaj: "Ampermeter znova veži zaporedno. Če je varovalka pregorela, pritisni »Zamenjaj varovalko v ampermetru«.",
         zakaj: "V šolskem multimetru je zato varovalka: zaščiti merilnik, ko ga narobe priključiš.",
         poudari: ["ampermeter", "Zamenjaj varovalko"],
-        done: (c) => c.par("ampermeter") === "zaporedno" && (!c.bilo(/pregorela varovalka/) || c.bilo(/Nova varovalka/)),
+        done: (c) => c.par("ampermeter") === kotNaZaslonu("zaporedno") && (!c.bilo(/pregorela varovalka/) || c.bilo(/Nova varovalka/)),
       },
       {
         naslov: "Izmeri še žarnico",

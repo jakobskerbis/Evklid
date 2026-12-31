@@ -51,6 +51,7 @@ Ime niti je natanko tako kot v delovnem zapisu; v oklepaju je ime, pod katerim j
 | A | Priklopi ChatGPT-jevo jedro k sodbi SymPy | (»Priklopi jedro k sodbi SymPy«) jedro (`server/preverjanje/jedro/*`, `lean/`), dokazi Lean |
 | A | Izboljšaj 3D modele laboratorija in atlasa | fotografski laboratorij in atlas telesa |
 | A | Popravi nezanesljive teste v CI | CI in nestabilni testi |
+| A | Prevedi cel Evklid v angleščino | prevod vsega v angleščino (`docs/prevodi.md`) |
 | A | Naredi wiki za razvoj Evklida | tedenski pregled izboljšav, wiki na telefonu |
 | B | Koordinator B | 3D svet, fakultetne lekcije, zvestoba matematičnega jedra (j, 8., 22. in 24. 12.) |
 
@@ -85,6 +86,7 @@ Lastnik datoteko spreminja sam. Druga nit samo po najavi v živem delu in odgovo
 | `docs/revizija/register.md` | Vzpostavi revizijski PR za ChatGPT; vsak sme dodati vrstico |
 | `docs/pilot-pripravljenost.md` | Preveri pripravljenost za zaprt pilot |
 | `docs/kakovost/*`, `scripts/meritve/merila-150.mjs` | Dvigni celoten Evklid na 9,5; vsaka nit sme popraviti »Status« in »Povezano« svojih meril |
+| `content/prevodi/*`, `server/prevodi/*`, `scripts/prevodi/*`, `server/jedro/strani-en.js`, `server/jedro/prevodi-strezi.js`, `server/vsebina/prevod-prikaza.js`, `docs/prevodi.md` | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
 | `public/i18n/*` | vsak dodaja svoje ključe, samo v 6 živih jezikih |
 
 **Skupne datoteke** (`server/app.js`, `server/db.js`, `public/i18n/sl.js`, `public/account.js`, `public/scan/solvecore.js` (last skenerja, uporablja jo tudi kalkulator),

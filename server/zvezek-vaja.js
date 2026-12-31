@@ -6,6 +6,8 @@
 import crypto from "node:crypto";
 import { loadOurPaper } from "./izpiti/our-papers.js";
 import { paperTopics } from "./napredek/weaknesses.js";
+import { contentLanguage } from "../public/i18n/languages.js";
+import { angleskaStevila } from "./practice/naloga-en.js";
 import { generateTask, hasGenerator, optionsAreTex } from "./practice/index.js";
 import { fmt } from "./practice/check.js";
 import { getTopic, localTopic } from "./vsebina/curriculum.js";
@@ -71,7 +73,7 @@ export function podobnaNaloga(tema, { jezik = "sl", seme = crypto.randomInt(2 **
   if (!TEMA.test(String(tema || "")) || !hasGenerator(tema)) return null;
   // naloga s sliko (figure) ne gre v zvezek brez slike: drugo seme, največ 5 poskusov
   let task = null;
-  for (let i = 0; i < 5 && (!task || task.figure); i++) task = generateTask(tema, ravenVaje(tema), (seme + i * 7919) % 2 ** 31, "sl");
+  for (let i = 0; i < 5 && (!task || task.figure); i++) task = generateTask(tema, ravenVaje(tema), (seme + i * 7919) % 2 ** 31, contentLanguage(jezik) === "en" ? "en-GB" : "sl");
   if (!task || task.figure) return null;
   const izbire = task.answer.type === "choice" ? task.answer.options.map((o, i) => `${String.fromCharCode(65 + i)}) ${moznost(task, o)}`) : [];
   const besedilo = [task.text, ...izbire].join("\n").slice(0, MAX).trim();
@@ -79,7 +81,7 @@ export function podobnaNaloga(tema, { jezik = "sl", seme = crypto.randomInt(2 **
   if (!besedilo || !resitev) return null;
   const t = getTopic(tema);
   const ime = String(localTopic(t, jezik)?.name || t?.name || tema).replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 120);
-  const odgovor = besediloOdgovora(task);
+  const odgovor = task.textLang === "en" && besediloOdgovora(task) ? angleskaStevila(besediloOdgovora(task)) : besediloOdgovora(task);
   // odgovor v eni vrstici do 300 znakov (cistPredmet), sicer ga pove le rešitev
   return { tema, ime, besedilo, resitev, ...(odgovor && odgovor.length <= 300 && !odgovor.includes("\n") ? { odgovor } : {}) };
 }

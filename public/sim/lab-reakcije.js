@@ -2,6 +2,7 @@
 // plamenska reakcija (lab-plamenska). Modeli: lab-model-reakcije.js (brez DOM). CSS: predpona lab-rk-.
 // Risbe so v stalnem merilu (merilna črta); steklo, mehurčki, stojalo in prijemalo so iz lab-elektrokemija.js.
 // Mehurčki in plamen so v ločeni plasti (plastMehurckov), da animacija teče gladko, čeprav se risba obnovi 10-krat na sekundo.
+import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label, stage as stageBox, controls as controlsBox, texBlock } from "./kit.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez } from "./lab.js";
 import { fotoPoskus, fotoVklopljen } from "./foto.js";
@@ -861,6 +862,7 @@ export function labEnergija(el, opts = {}) {
       r = B.dodajMg(o, +g);
     } else {
       const d = B.druga;
+      if (!d) return log.push("Najprej nalij prvo raztopino ali vodo.", "warn"); // reakcija zamenjana po prvem koraku
       log.push(`Temperatura raztopine NaOH v merilnem valju: ${num(d.T, 1)}${nb}°C.`, "info");
       r = B.zlij();
     }
@@ -919,8 +921,8 @@ export function labEnergija(el, opts = {}) {
         const e = ekstrapolacija(po.map((x) => [x.t, x.T]), tMix, { endo });
         const ext = po.reduce((a, x) => ((endo ? x.T < a.T : x.T > a.T) ? x : a));
         if (e && !OS) series.push({ id: "ex", pts: [[tMix, e.T]], cls: "c", shape: "^", label: "ekstrapolacija", line: (x) => e.T + e.k * (x - tMix) });
-        const dTe = e ? e.T - (proc === "nevtr" || proc === "ocetna" ? (T0 + B.druga.T) / 2 : T0) : null;
-        const T0m = proc === "nevtr" || proc === "ocetna" ? (T0 + B.druga.T) / 2 : T0;
+        const T0m = (proc === "nevtr" || proc === "ocetna") && B.druga ? (T0 + B.druga.T) / 2 : T0; // brez druge raztopine: reakcija je zamenjana, tabela še ni prazna
+        const dTe = e ? e.T - T0m : null;
         const dTm = ext.T - T0m;
         if (OS) out.push(`<p>Začetna temperatura ${num(T0m, 1)}${nb}°C, ${endo ? "najnižja" : "najvišja"} ${num(ext.T, 1)}${nb}°C: temperatura se je ${dTm > 0 ? "zvišala" : "znižala"} za ${num(Math.abs(dTm), 1)}${nb}°C → ${dTm > 0 ? "<b>eksotermna</b> sprememba (sprošča toploto v okolico)" : "<b>endotermna</b> sprememba (prejema toploto iz okolice)"}.</p>`);
         else {
@@ -1177,8 +1179,8 @@ export function labPlamenska(el, opts = {}) {
     rows.push({ v: V.name, b, i, prav });
     table.add({ v: V.name, b, l, i: i === "Na+K" ? "Na⁺, K⁺" : IONI[i].ion, ok: V.neznan ? (prav ? "✓" : "✗") : prav ? "✓" : "✗" });
     if (!prav) log.push(V.neznan ? "Ne čisto: v tem vzorcu je drug ion. Očisti zanko in preizkusi znova; primerjaj z znanimi solmi." : "Ta sol ne vsebuje izbranega iona.", "warn");
-    const nX = rows.filter((r) => r.prav && r.v.startsWith("neznani")).length;
-    calc.innerHTML = `<p>Pravilno določenih neznanih vzorcev: ${new Set(rows.filter((r) => r.prav && r.v.startsWith("neznani")).map((r) => r.v)).size} od 4.</p>` + (!OS && zadnjeCrte[0] ? `<p class="lab-rk-eq">Najsvetlejša ${zadnjeCrte[0].crta ? "črta" : "črta (pas)"} ${zadnjeCrte[0].odcitek}${nb}nm: ${tex(String.raw`E = \frac{hc}{\lambda} = ${num(energijaFotona(zadnjeCrte[0].l) * 1e19, 2)} \cdot 10^{-19}${en("J")} = ${num(energijaFotona(zadnjeCrte[0].l) / E_NAB, 2)}${en("eV")}`)}.</p>` : "");
+    const nX = rows.filter((r) => r.prav && r.v.startsWith(kotNaZaslonu("neznani"))).length;
+    calc.innerHTML = `<p>Pravilno določenih neznanih vzorcev: ${new Set(rows.filter((r) => r.prav && r.v.startsWith(kotNaZaslonu("neznani"))).map((r) => r.v)).size} od 4.</p>` + (!OS && zadnjeCrte[0] ? `<p class="lab-rk-eq">Najsvetlejša ${zadnjeCrte[0].crta ? "črta" : "črta (pas)"} ${zadnjeCrte[0].odcitek}${nb}nm: ${tex(String.raw`E = \frac{hc}{\lambda} = ${num(energijaFotona(zadnjeCrte[0].l) * 1e19, 2)} \cdot 10^{-19}${en("J")} = ${num(energijaFotona(zadnjeCrte[0].l) / E_NAB, 2)}${en("eV")}`)}.</p>` : "");
     if (!asked && rows.length >= 4 && nX >= 1) {
       asked = true;
       qBox.append(conclusion(OS ? {
@@ -1217,7 +1219,7 @@ export function labPlamenska(el, opts = {}) {
     svg.setAttribute("aria-label", `Plinski gorilnik ${B.prizgan ? (B.zrak < 0.3 ? "s svetlim plamenom" : "z nesvetlim plamenom") : "ne gori"}${B.vPlamenu ? ", zanka je v plamenu" : ""}; barva plamena ${rgbIme()}.`);
     // Fotografski prikaz (foto-plamenska.js, privzeto vklopljen): plamen, barve in spekter iz modela nad izrisanimi sloji.
     const V0 = B.vzorci[vz];
-    if (foto.risi((o, meta) => risiPlamensko(o, meta, { zrak: B.zrak, prizgan: B.prizgan, vPlamenu: B.vPlamenu, steklo: B.steklo, zanka: B.zanka, vid: B.vidnostSoli(), sestava: V0.sestava, imeVzorca: V0.neznan ? V0.name.replace("neznani vzorec", "vzorec X") : V0.name, ocala: B.ocala }, P.g, spek && ((g, x, y) => spektroskop(B.prizgan && B.vPlamenu, g, x, y))))) return P.commit();
+    if (foto.risi((o, meta) => risiPlamensko(o, meta, { zrak: B.zrak, prizgan: B.prizgan, vPlamenu: B.vPlamenu, steklo: B.steklo, zanka: B.zanka, vid: B.vidnostSoli(), sestava: V0.sestava, imeVzorca: V0.neznan ? V0.name.replace(kotNaZaslonu("neznani vzorec"), kotNaZaslonu("vzorec X")) : V0.name, ocala: B.ocala }, P.g, spek && ((g, x, y) => spektroskop(B.prizgan && B.vPlamenu, g, x, y))))) return P.commit();
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const bx = 90; // os gorilnika
     // podnožje Ø 9 cm, cev Ø 1,1 cm × 12 cm, zračna odprtina 3 cm nad podnožjem
@@ -1247,7 +1249,7 @@ export function labPlamenska(el, opts = {}) {
     const V = B.vzorci[vz], cu = Object.keys(V.sestava).includes("Cu") && !V.neznan;
     s("ellipse", { cx: 330, cy: yB - 3, rx: 24, ry: 4, fill: u(svg, "steklo"), class: "lab-ek-glass" }, gD);
     s("path", { d: `M${318},${yB - 4} Q${330},${yB - 11} ${342},${yB - 4} Z`, fill: cu || V.sestava.Cu ? "#5fb3a0" : "#f8f8f4", stroke: "#b5b5aa", "stroke-width": 0.5 }, gD);
-    label(gD, 330, yB + 9, V.neznan ? V.name.replace("neznani vzorec", "vzorec X") : V.name, "lab-ek-miza small");
+    label(gD, 330, yB + 9, V.neznan ? V.name.replace(kotNaZaslonu("neznani vzorec"), kotNaZaslonu("vzorec X")) : V.name, "lab-ek-miza small");
     tekocina(gD, svg, 252, yB - 22, 26, 20, "rgb(236 240 214 / 0.7)");
     steklo(gD, svg, 250, yB - 34, 30, 33, { rx: 2 });
     label(gD, 265, yB + 9, "HCl (konc.)", "lab-ek-miza small");

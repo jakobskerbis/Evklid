@@ -6,6 +6,8 @@
 // Graf je slika SVG z osmi (kit.axes) ali mrežo; graf virtualnega laboratorija ima svojo legendo (lab.js).
 // Modul nima kode za brskalnik na najvišji ravni (preizkus test/simulacije/prikaz.test.js); t() poda index.js.
 
+import { kotNaZaslonu } from "./kot-na-zaslonu.js";
+
 // [ključ, izbirnik, barvna spremenljivka]. Izbirniki morajo ustrezati pravilom v textbook.css.
 export const LAYERS = [
   ["accent", ".stroke-accent, .fill-accent, .graph-line:not(.stroke-a, .stroke-b, .stroke-c, .stroke-ok, .stroke-danger, .stroke-muted, .stroke-text), .band", "--accent"],
@@ -22,7 +24,7 @@ const GRAPH = "svg.demo-svg:not(.lab-graph)";
 // Legenda v besedilu: <span class="dot dot-a"></span> Sekanta … → ime skupine »a«.
 const DOT = { "dot-a": "a", "dot-n": "a", "dot-b": "b", "dot-zero": "b", "dot-c": "c", "dot-ok": "ok", "dot-danger": "danger" };
 const VAR = { "--demo-a": "a", "--demo-b": "b", "--demo-c": "c", "--accent": "accent", "--ok": "ok", "--danger": "danger", "--muted": "muted" };
-const STOP = new Set(["je", "so", "in", "pri", "s", "z", "ko", "kjer", "ki", "ima", "skozi", "za", "na", "v", "od", "do", "če", "se", "pa", "ali", "to", "ter", "iz", "pred", "po"]);
+const STOP = new Set(kotNaZaslonu("je so in pri s z ko kjer ki ima skozi za na v od do če se pa ali to ter iz pred po").split(" "));
 
 // Ime iz besedila za barvno piko: do prvega ločila ali enačaja, največ 3 besede, brez števil.
 export function legendName(text) {

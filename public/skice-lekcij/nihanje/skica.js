@@ -309,7 +309,7 @@ SKICE.deska = (root) => {
     o.m("a3", st(abs(x0) * q ** 3, 1) + " mm");
     o.m("w3", st(100 * q ** 6, 0) + " %");
     o.m("t", "0,25 s");
-    o.m("q", st(q, 2) + (q === 1 ? " (nedušeno)" : ""));
+    o.m("q", `${st(q, 2)}${q === 1 ? " (nedušeno)" : ""}`);
     o.b("spusti").textContent = o.tece ? "Ustavi" : "Spusti desko";
   };
   const stop = () => {

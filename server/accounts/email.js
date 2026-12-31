@@ -130,6 +130,7 @@ export function parentInviteEmail(url, name = "") {
       "Prošnja za dovoljenje",
       `<p>${who} bi rad(a) uporabljal(a) Evklid, inštruktorja AI za matematiko, fiziko, kemijo, biologijo in naravoslovje. Za otroke račun ustvari starš ali skrbnik.</p><p>Na spodnji povezavi piše, kaj je Evklid, katere podatke hranimo in koliko stane. Ko ustvarite račun in dodate otrokov profil, se lahko začne učiti.</p>${button(url, "Preberite več in ustvarite račun")}<p style="font-size:13px;color:#5f6779">Če otroka ne poznate, sporočilo prezrite. Vašega e-naslova nismo shranili.</p>`,
     ),
+    izvirno: [name],
     text: `${name || "Vaš otrok"} bi rad(a) uporabljal(a) Evklid, inštruktorja AI za matematiko, fiziko, kemijo, biologijo in naravoslovje. Za otroke račun ustvari starš ali skrbnik. Več in registracija: ${url}`,
   };
 }
@@ -241,6 +242,7 @@ export function allowanceEmail({ childName, stage, left, untilText, pool = false
       ? `${childName}: podrobne razlage za to obdobje so porabljene. Inštruktor odgovarja naprej v hitrem načinu, nove razlage so na voljo ${untilText}.`
       : `${childName}: porabljenih je 80 % podrobnih razlag za to obdobje, ostalo jih je še približno ${left}. Ko jih zmanjka, inštruktor odgovarja naprej v hitrem načinu.`;
   return {
+    izvirno: pool ? [] : [childName],
     subject: stage === "out" ? `${n}: podrobne razlage za to obdobje so porabljene` : `${n}: porabljenih 80 % podrobnih razlag`,
     // topup false: pilot in lastnik (brez ponudbe dokupa, pregled #477 B3).
     html: layout("Podrobne razlage v tem obdobju", `<p>${esc(body)}</p>${topup ? "<p>Več razlag lahko dokupite v zavihku Račun.</p>" : ""}${button(appUrl, `Odprite ${n}`)}`),
@@ -307,6 +309,7 @@ export function purchaseEmail({ item, paidText, firstCharge = "", dateText, stat
   const how = `V 14 dneh od nakupa lahko od pogodbe odstopite brez navedbe razloga: na strani ${withdrawUrl} (»Kliknite tukaj za odstop od pogodbe«) ali z jasno izjavo na ${contact}.`;
   return {
     subject: `${n}: potrdilo o nakupu`,
+    izjave: statements, // shranjeno besedilo: v prevedenem pismu ostane slovensko (server/prevodi/posta.js)
     html: layout(
       "Potrdilo o nakupu",
       `<p>Hvala za nakup. To sporočilo shranite: je vaše potrdilo o sklenjeni pogodbi.</p>
@@ -352,6 +355,7 @@ export function withdrawalAckEmail({ name, email, contract, details = "", submit
   const intro = "Prejeli smo vaše obvestilo o odstopu od pogodbe. To sporočilo je potrdilo o prejemu vašega obvestila z datumom in uro oddaje.";
   return {
     subject: `${n}: potrdilo o prejemu odstopa od pogodbe`,
+    izvirno: [name, details, ...String(details).split("\n")],
     html: layout(
       "Potrdilo o prejemu odstopa od pogodbe",
       `<p>${esc(intro)}</p>

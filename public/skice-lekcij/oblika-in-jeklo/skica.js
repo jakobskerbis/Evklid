@@ -199,14 +199,14 @@ SKICE.odklon = (root) => {
 
   const slika = (tudiTelo = true) => {
     const [ime, r] = oblika(q);
-    m("obl", ime + r);
+    m("obl", `${ime}${r}`);
     m("mu", mu);
     m("ug", `${ugib} nT`);
     m("N", st(t.N, 3));
     m("M", st(t.M, 2));
     m("H", st(1 / (1 + t.N * (mu - 1)), 4));
     m("dB", nT(nad()));
-    drs("q").setAttribute("aria-valuetext", ime + r);
+    drs("q").setAttribute("aria-valuetext", `${ime}${r}`);
     drs("mu").setAttribute("aria-valuetext", mu);
     drs("ug").setAttribute("aria-valuetext", `${ugib} nanotesel`);
     if (!svgP.clientWidth) return;

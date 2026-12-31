@@ -213,8 +213,8 @@ export function pdfHash(key, unit = null) {
 }
 
 // Ali za ta ključ obstaja stran za tisk v brskalniku (rezerva): pot, poglavje poti ali učbenik predmeta/programa.
-export function printFallbackExists(key, unit = null) {
-  if (unit != null) return unitTopics(key, unit).length > 0;
+export function printFallbackExists(key, unit = null, lang = "sl") {
+  if (unit != null) return unitTopics(key, unit, lang).length > 0;
   return !!(getPath(key) || getBook(key));
 }
 
