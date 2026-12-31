@@ -3,8 +3,8 @@
 // Zakaj ne Playwright: Playwright se pripne na vsak service worker. Če se stran osveži, medtem ko nov service worker
 // čaka na menjavo, je pripet stari service worker včasih obstal takoj po dogodku fetch in osvežitev je visela za vedno.
 // Meritev 31. 12. 2026 (ista koda, isti Chromium 1.63.0, veliko zaporednih objav; manjše je boljše): s pripetim
-// razhroščevalnikom 6 zastojev v 11 osvežitvah med čakanjem, brez njega 0 v 270 (najdlje 2,1 s). Učenec razhroščevalnika
-// nima, zato bi bil padec lažen (CI 30. in 31. 12. 2026, prej AUDIT-390).
+// razhroščevalnikom 6 zastojev v 11 osvežitvah med čakanjem, brez njega 0 v 270 (najdlje 2,1 s); pregled z istim
+// brskalnikom v obeh načinih enako. Učenec razhroščevalnika nima, zato bi bil padec lažen (CI 30. in 31. 12. 2026, prej AUDIT-390).
 //
 // Stran ima samo tisti del vmesnika Playwright, ki ga ti testi potrebujejo, z enakimi imeni in pomenom.
 import { spawn } from "node:child_process";
@@ -34,6 +34,7 @@ async function povezi(naslov) {
   };
   return (method, params = {}) =>
     new Promise((ok, napaka) => {
+      if (ws.readyState !== WebSocket.OPEN) return napaka(new Error("CDP: povezava je zaprta"));
       cakajo.set(++id, { ok, napaka });
       ws.send(JSON.stringify({ id, method, params }));
     });
@@ -57,13 +58,15 @@ function stran(ukaz) {
   }
   // Konec navigacije: nov dokument (brez oznake starega), naložen do dogodka load.
   async function navigacija(ime, sprozi, timeout) {
-    await evaluate(() => void (window.__stariDokument = true));
     let ura;
     const rok = new Promise((_, napaka) => (ura = setTimeout(() => napaka(new Error(`${ime}: ${timeout} ms je poteklo`)), timeout)));
     try {
+      await Promise.race([evaluate(() => void (window.__stariDokument = true)), rok]); // rok velja tudi, če stara stran ne odgovori
       const r = await Promise.race([sprozi(), rok]);
       if (r?.errorText) throw new Error(`${ime}: ${r.errorText}`);
       await Promise.race([waitForFunction(() => !window.__stariDokument && document.readyState === "complete", null, { timeout, polling: 30 }), rok]);
+      // osvežitev brez povezave naloži stran brskalnika z napako, ki je tudi »complete«
+      if (await Promise.race([evaluate(() => location.protocol === "chrome-error:"), rok])) throw new Error(`${ime}: brskalnik strani ni mogel naložiti`);
     } finally {
       clearTimeout(ura);
     }
@@ -82,22 +85,46 @@ export async function brskalnikBrezNadzora(pot) {
   const profil = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-brskalnik-"));
   const proces = spawn(pot, ["--headless=new", "--no-sandbox", "--no-first-run", "--disable-dev-shm-usage", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "about:blank"], { stdio: "ignore", detached: true });
   const koncan = new Promise((r) => (proces.once("exit", r), proces.once("error", r)));
-  const close = async () => {
-    // Svoja skupina procesov (detached): z brskalnikom se končajo tudi njegovi pomožni procesi, ki pišejo v profil.
+  // Svoja skupina procesov (detached): z brskalnikom se končajo tudi njegovi pomožni procesi, ki pišejo v profil.
+  const ugasni = () => {
     try {
       process.kill(-proces.pid, "SIGKILL");
-    } catch {}
-    await koncan;
+    } catch {
+      proces.kill("SIGKILL"); // brez skupin procesov (Windows)
+    }
+  };
+  const pobrisi = () => {
     try {
       fs.rmSync(profil, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     } catch {} // ostanek v začasni mapi ni napaka testa
+  };
+  // Ko test poteče (--test-force-exit) ali ga kdo ustavi, se »finally« v testu ne izvede: brskalnik ugasnemo tudi takrat,
+  // sicer bi v CI obremenjeval stroj med ponovitvijo.
+  const obIzhodu = () => (ugasni(), pobrisi());
+  const SIGNALI = ["SIGTERM", "SIGINT", "SIGHUP"];
+  const obSignalu = (signal) => {
+    obIzhodu();
+    odjavi();
+    process.kill(process.pid, signal); // privzeti konec procesa
+  };
+  const odjavi = () => {
+    process.off("exit", obIzhodu);
+    for (const x of SIGNALI) process.off(x, obSignalu);
+  };
+  process.once("exit", obIzhodu);
+  for (const x of SIGNALI) process.once(x, obSignalu);
+  const close = async () => {
+    ugasni();
+    await koncan;
+    odjavi();
+    pobrisi();
   };
   try {
     // Vrata izbere brskalnik sam in jih zapiše v profil (vzporedni testi si jih ne vzamejo).
     const datoteka = path.join(profil, "DevToolsActivePort");
     let vrata = "";
     for (const konec = Date.now() + 30000; !vrata; ) {
-      if (proces.exitCode !== null || Date.now() > konec) throw new Error(`Chromium se ni zagnal: ${pot}`);
+      if (!proces.pid || proces.exitCode !== null || proces.signalCode !== null || Date.now() > konec) throw new Error(`Chromium se ni zagnal: ${pot}`);
       await pocakaj(50);
       vrata = fs.existsSync(datoteka) ? fs.readFileSync(datoteka, "utf8").split("\n")[0].trim() : "";
     }
