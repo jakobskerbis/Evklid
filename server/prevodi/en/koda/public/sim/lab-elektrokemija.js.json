@@ -132,6 +132,8 @@
 "Še ni meritev. Sestavi člen, poveži ga s solnim mostom in zapiši napetost.":"No measurements yet. Build the cell, connect it with a salt bridge and record the voltage.",
 "Izmerjena napetost v odvisnosti od razlike standardnih elektrodnih potencialov (rdeči minus črni vodnik)":"Measured voltage against the difference of the standard electrode potentials (red minus black lead)",
 "⟨1⟩; za člen ⟨2⟩ (rdeči na katodi)":"⟨1⟩; for the cell ⟨2⟩ (red at the cathode)",
+"U \\approx \\Delta E^\\circ = E^\\circ_\\text{rdeči} - E^\\circ_\\text{črni}":"U \\approx \\Delta E^\\circ = E^\\circ_\\text{red} - E^\\circ_\\text{black}",
+"E^\\circ_\\text{člen} = E^\\circ_\\text{katoda} - E^\\circ_\\text{anoda}":"E^\\circ_\\text{cell} = E^\\circ_\\text{cathode} - E^\\circ_\\text{anode}",
 "lg(c rdeči / c črni)":"lg(c red / c black)",
 "Koncentracijski členi: napetost v odvisnosti od desetiškega logaritma razmerja koncentracij":"Concentration cells: voltage against the common logarithm of the ratio of the concentrations",
 "kovina":"metal",
@@ -164,8 +166,10 @@
 "Kovina je v raztopini tuje soli: brez lastnih ionov potencial ni določen in niha.":"The metal is in a solution of a foreign salt: without its own ions the potential is not defined and it fluctuates.",
 "Svinčeve spojine so strupene: delaj z rokavicami, odpadke zberi posebej.":"Lead compounds are toxic: work with gloves and collect the waste separately.",
 "Srebrov nitrat na koži pusti temne madeže: rokavice.":"Silver nitrate leaves dark stains on the skin: gloves.",
-" (neobr.)":" (unsanded)",
+" (neobr.)":" (not sanded)",
 "Voltmeter kaže OL: napetost je večja od območja. Izberi 20 V.":"The voltmeter shows OL: the voltage is outside the range. Choose 20 V.",
+"papir s KNO₃":"paper with KNO₃",
+"U-cev":"U-tube",
 "Brez prevodne povezave med raztopinama krog ni sklenjen: voltmeter kaže le nekaj milivoltov, ki se spreminjajo.":"Without a conducting connection between the solutions the circuit is not complete: the voltmeter shows only a few millivolts, which keep changing.",
 "pari kovin":"pairs of metals",
 "z magnezijem":"with magnesium",
@@ -208,6 +212,7 @@
 "poskus":"experiment",
 "Še ni meritev. Nalij kislino, priključi brizgo, dodaj kovino in zapisuj prostornino plina.":"No measurements yet. Pour in the acid, connect the syringe, add the metal and record the volume of gas.",
 "Prostornina plina v brizgi v odvisnosti od časa za različne kovine":"Volume of gas in the syringe against time for different metals",
+"trak":"ribbon",
 "zaščitna očala":"safety goggles",
 "Nadel si si zaščitna očala.":"You put on your safety goggles.",
 "Nalij 50 mL v čisto posodo":"Pour 50 mL into a clean container",
@@ -307,5 +312,7 @@
 "povečava ~4× (kovina v raztopini)":"magnified ~4× (metal in solution)",
 "kovina, povečano ~4×":"metal, magnified ~4×",
 "plinska brizga 100 mL":"100 mL gas syringe",
-"povečano: rob bata pokaže prostornino":"magnified: the edge of the plunger shows the volume"
+"povečano: rob bata pokaže prostornino":"magnified: the edge of the plunger shows the volume",
+"⟨1⟩ | ⟨2⟩ ⟨3⟩ M⟨4⟩":"⟨1⟩ | ⟨2⟩ ⟨3⟩ M⟨4⟩",
+"⟨1⟩ mol/L⟨2⟩":"⟨1⟩ mol/L⟨2⟩"
 }

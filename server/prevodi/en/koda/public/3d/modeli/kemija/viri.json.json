@@ -1,0 +1,17 @@
+{
+ "RCSB Protein Data Bank (wwPDB): 2HHB (Fermi in sod. 1984), 4INS (Baker in sod. 1988), 1EMA (Ormö in sod. 1996)": "RCSB Protein Data Bank (wwPDB): 2HHB (Fermi et al. 1984), 4INS (Baker et al. 1988), 1EMA (Ormö et al. 1996)",
+ "beljakovina: koordinate Cα, hem, kromofor, disulfidni mostovi (poenostavljeno)": "protein: Cα coordinates, haem, chromophore, disulfide bridges (simplified)",
+ "RCSB Protein Data Bank (wwPDB): 1BNA (Drew in sod. 1981), 2KOC (Nozinovic in sod. 2010)": "RCSB Protein Data Bank (wwPDB): 1BNA (Drew et al. 1981), 2KOC (Nozinovic et al. 2010)",
+ "dnk: sladkorno-fosfatna hrbtenica oblike B in A, zanka UUCG": "DNA: sugar–phosphate backbone of B- and A-form, UUCG loop",
+ "W. K. Olson in sod. (2001), J. Mol. Biol. 313, 229–237": "W. K. Olson et al. (2001), J. Mol. Biol. 313, 229–237",
+ "dnk: geometrija baz v standardnem sistemu baznega para": "DNA: geometry of the bases in the standard base pair reference frame",
+ "PubChem 3D konformerji (NCBI)": "PubChem 3D conformers (NCBI)",
+ "molekule: metanol, etanol, etanojska kislina, propanon, cikloheksan, glicin, glukoza": "molecules: methanol, ethanol, ethanoic acid, propanone, cyclohexane, glycine, glucose",
+ "NIST CCCBDB in CRC Handbook of Chemistry and Physics": "NIST CCCBDB and CRC Handbook of Chemistry and Physics",
+ "molekule: poskusne dolžine vezi in vezni koti; periodni sistem: elektronegativnost, gostota": "molecules: experimental bond lengths and bond angles; periodic table: electronegativity, density",
+ "periodni sistem: prve ionizacijske energije, elektronske konfiguracije": "periodic table: first ionisation energies, electron configurations",
+ "IUPAC/CIAAW, standardne atomske mase (2021)": "IUPAC/CIAAW, standard atomic masses (2021)",
+ "periodni sistem, molekule: relativne atomske mase, molske mase": "periodic table, molecules: relative atomic masses, molar masses",
+ "B. Cordero in sod. (2008), Dalton Trans. 2832; A. Bondi (1964); R. D. Shannon (1976); E. Clementi in sod. (1963, 1967)": "B. Cordero et al. (2008), Dalton Trans. 2832; A. Bondi (1964); R. D. Shannon (1976); E. Clementi et al. (1963, 1967)",
+ "polmeri atomov in ionov (periodni sistem, molekule, kristali, atom)": "radii of atoms and ions (periodic table, molecules, crystals, atom)"
+}

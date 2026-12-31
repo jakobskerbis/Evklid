@@ -1,0 +1,20 @@
+{
+"Skica: Ista povprečja, drug sklep":"Sketch: Same means, different conclusion",
+"<b class=\"ime\">Ista povprečja, drug sklep</b>":"<b class=\"ime\">Same means, different conclusion</b>",
+"<b>Napovej:</b> povprečja 12, 15 in 13 ostanejo, odkloni trgovin od njih pa zrastejo. Kdaj razlika ne bo več značilna?":"<b>Predict:</b> the means 12, 15 and 13 stay, but the deviations of the shops from them grow. When will the difference no longer be significant?",
+"Premakni drsnik, nato vleci še povprečja (ali uporabi puščici gor in dol).":"Move the slider, then also drag the means (or use the up and down arrow keys).",
+"Odkloni znotraj skupin:":"Deviations within the groups:",
+"-krat toliko kot v tabeli":"times as large as in the table",
+"<b>Prodaja v 15 trgovinah</b> (v 100 €)":"<b>Sales in 15 shops</b> (in €100)",
+"Prodaja po trgovinah v skupinah A, B in C, povprečja skupin in skupno povprečje":"Sales by shop in groups A, B and C, the group means and the overall mean",
+"<b>Kaj iz tega izračuna test</b>":"<b>What the test calculates from this</b>",
+"Deleža vsote kvadratov med skupinami in znotraj njih ter gostota porazdelitve F z izračunano in kritično vrednostjo":"The shares of the sum of squares between and within the groups, and the density of the F distribution with the calculated and the critical value",
+"Izenači povprečja":"Make the means equal",
+"Podatki iz tabele":"Data from the table",
+"SS<sub>B</sub>, med skupinami":"SS<sub>B</sub>, between groups",
+"SS<sub>W</sub>, znotraj skupin":"SS<sub>W</sub>, within groups",
+"Statistika <i>F</i>":"Statistic <i>F</i>",
+"<i>p</i>-vrednost":"<i>p</i>-value",
+"<b>Opazi:</b> drsnik spreminja samo SS<sub>W</sub>, vlečenje povprečij samo SS<sub>B</sub>. O sklepu odloča njuno razmerje. Pri povprečjih iz tabele se sklep obrne že, ko odklone povečaš na 1,1-kratnik.":"<b>Notice:</b> the slider changes only SS<sub>W</sub>, dragging the means only SS<sub>B</sub>. Their ratio decides the conclusion. With the means from the table the conclusion already flips when you increase the deviations to 1.1 times.",
+"Pike: trgovine. Debele črte: povprečja skupin. Črtkano: skupno povprečje. Oranžne navpičnice: odmiki povprečij skupin od skupnega. Črtasta ploščina desno od <i>F</i> je <i>p</i>, izračunan iz porazdelitve <i>F</i>(2, 12); pri njej je kritična vrednost 3,89.":"Dots: shops. Thick lines: group means. Dashed: overall mean. Orange vertical lines: deviations of the group means from the overall mean. The striped area to the right of <i>F</i> is <i>p</i>, calculated from the distribution <i>F</i>(2, 12); its critical value is 3.89."
+}

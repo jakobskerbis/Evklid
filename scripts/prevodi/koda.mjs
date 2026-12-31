@@ -73,11 +73,14 @@ function neznana(k, besede, mera) {
 /** "da": besedilo; "?": morda oznaka; null: ni slovensko besedilo. */
 function vrstaNiza(k, { oznaka = false, predloga = false, mera = 0 } = {}) {
   const c = cisto(k);
+  if (/^ [vsz] ⟨1⟩$/.test(k)) return "da"; // »tvoja napoved⟨ v mA⟩«
+  if (/\b(?:smoothstep|fwidth|diffuseColor|outgoingLight|mvPosition|float \w+ =|#include|clamp|mix|EXT_|KHR_)\b|\bmix\(|abs\(/.test(k)) return null; // senčilnik GLSL
   if (/^(?:[./]|https?:|data:|#|--)\S*$/.test(k.trim()) || (/\d/.test(k) && /^[MmLlHhVvCcSsQqTtAaZz\d\s,.⟨⟩-]+$/.test(k))) return null;
   if (/\b(?:uniform|precision|varying|vec[234]|gl_\w+|void main)\b/.test(k)) return null; // senčilnik GLSL
   if (/^[a-z][\w-]*(?:\.(?:[\w-]|⟨\d+⟩)+)+$/i.test(k) || /^(?:[\w-]|⟨\d+⟩)+[=?](?:[\w=&?.-]|⟨\d+⟩)*$/.test(k)) return null; // ključ i18n, poizvedba
   if (/^(?:[A-Z0-9]{2,}-)+[A-Z0-9]+\/|^url\(|^[a-z]+(?:_[a-z0-9]+)+$|^\w+:[\w-]+$/.test(k)) return null; // id teme, oznaka
   if (/^(?:[a-zčšž]+⟨1⟩|⟨1⟩[a-zčšž]+)$/.test(k)) return null; // id: `lupa${i}`, `${P}telesa`
+  if (/^[A-Z]-[a-zčšž]{3,}$/.test(k)) return "?"; // »U-cev«, »U-jedro«
   const sumnik = /[čšžČŠŽ]/.test(c);
   const besede = c.match(/[A-Za-zčšžČŠŽćđ]{2,}/g) || [];
   if (!besede.length) return null;
@@ -130,6 +133,10 @@ function dvojezicna(ast) {
   return out;
 }
 
+const slovenskiVzorec = (k) => {
+  const { sl, en } = besednjak();
+  return (k.replace(/\\[a-zA-Z]/g, " ").match(/[a-zčšž]{3,}/gi) || []).some((b) => /[čšž]/i.test(b) || (sl.has(b.toLowerCase()) && !en.has(b.toLowerCase())));
+};
 /** Besedila datoteke: [{ kljuc, mozna, namig, izrazi: [koda] }] v vrstnem redu kode, vsako enkrat. */
 export function besedila(datoteka) {
   const src = fs.readFileSync(datoteka, "utf8");
@@ -140,6 +147,8 @@ export function besedila(datoteka) {
   const vsi = [
     ...a.predloge.map((p) => ({ node: p.node, kljuc: p.kljuc, vrsta: vrstaNiza(p.kljuc, { predloga: true }), izrazi: p.izrazi.map((e) => src.slice(e.node.start, e.node.end).replace(/\s+/g, " ")) })),
     ...a.nizi.map((x) => ({ node: x.node, kljuc: x.kljuc, vrsta: vrstaNiza(x.kljuc, { mera, oznaka: x.oznaka && !/\S\s+\S/.test(x.kljuc) }), izrazi: [], pod: x.pod })),
+    // Regularni izraz s slovensko besedo: ali preizkuša besedilo z zaslona, pove prevajalec (prevod je angleški izraz ali »=«).
+    ...a.vzorci.map((x) => ({ node: x.node, kljuc: x.kljuc, vrsta: slovenskiVzorec(x.kljuc) ? "?" : null, izrazi: [], pod: "vzorec" })),
   ]
     .filter((x) => x.vrsta && zunaj(x.node))
     .sort((p, q) => p.node.start - q.node.start);
@@ -180,10 +189,23 @@ export function izloci(datoteka, { brez = null } = {}) {
 }
 
 // ---------- preverjanje in slovar ----------
+// Regularni izraz: prevod mora biti veljaven izraz z istim številom skupin.
+function preveriVzorec(kljuc, prevod) {
+  const m = /^\/(.+)\/([a-z]*)$/s.exec(prevod.trim());
+  const skupin = (v) => new RegExp(`${v}|`).exec("").length;
+  try {
+    if (!m || skupin(m[1]) !== skupin(/^\/(.+)\/[a-z]*$/s.exec(kljuc)[1])) return { en: prevod, napake: ["regularni izraz ima drugo število skupin"], opozorila: [] };
+    new RegExp(m[1], m[2]);
+    return { en: prevod.trim(), napake: [], opozorila: [] };
+  } catch (e) {
+    return { en: prevod, napake: [e.message], opozorila: [] };
+  }
+}
 const stevke = (s) => (s.replace(/⟨\d+(?::[^⟩]*)?⟩/g, " ").replace(/\{,\}/g, ".").replace(/(\d),(?=\d)/g, "$1.").match(/\d+(?:\.\d+)?/g) || []).sort().join(" ");
 const znacke = (s) => (s.match(/<\/?[a-zA-Z][^\s>/]*/g) || []).sort().join(" ");
 const prviOznake = (s) => [...new Set([...s.matchAll(/⟨(\d+)/g)].map((m) => m[1]))].sort();
-export function preveriPrevod(kljuc, prevod, { prisilno = false } = {}) {
+export function preveriPrevod(kljuc, prevod, { prisilno = false, vzorec = false } = {}) {
+  if (vzorec) return preveriVzorec(kljuc, prevod);
   const napake = [], opozorila = [];
   const formule = [...kljuc.matchAll(MAT)].map((m) => m[0]).filter((m) => !slovenska(m));
   const rabljene = new Set();
@@ -229,7 +251,7 @@ export function sestavi(datoteka, txt, { kljuci = null } = {}) {
     }
     videni.add(b.kljuc);
     if (m[3].trim() === "=") continue; // oznaka ali enako: ostane
-    const r = preveriPrevod(b.kljuc, m[3].replace(b.mozna && b.pod ? new RegExp(`\\s*⟦${b.pod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}⟧\\s*$`) : /$^/, ""), { prisilno: m[2].includes("!") });
+    const r = preveriPrevod(b.kljuc, m[3].replace(b.mozna && b.pod ? new RegExp(`\\s*⟦${b.pod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}⟧\\s*$`) : /$^/, ""), { prisilno: m[2].includes("!"), vzorec: b.pod === "vzorec" });
     napake.push(...r.napake.map((x) => `${m[1]}: ${x}`));
     opozorila.push(...r.opozorila.map((x) => `${m[1]}: ${x}`));
     if (!r.napake.length) slovar[b.kljuc] = r.en;
@@ -297,6 +319,11 @@ function dopolni() {
     for (const b of besedila(abs)) {
       const v = star[b.kljuc] ?? spomin.get(b.kljuc);
       if (v !== undefined) nov[b.kljuc] = v;
+    }
+    // Ročno dodan prevod (regularni izraz, »zap.«, »kuh.« …) ostane, dokler je tako besedilo v kodi.
+    if (Object.keys(star).some((k) => nov[k] === undefined)) {
+      const a = analiziraj(fs.readFileSync(abs, "utf8"), { streznik: f.startsWith("server/") });
+      for (const x of [...a.predloge, ...a.nizi, ...a.vzorci]) if (star[x.kljuc] !== undefined) nov[x.kljuc] ??= star[x.kljuc];
     }
     // Skupni gradniki (kit.js …) nimajo svojih besedil, izpisujejo pa tuja: prazen slovar vklopi prevod ob izpisu.
     const src = fs.readFileSync(abs, "utf8");

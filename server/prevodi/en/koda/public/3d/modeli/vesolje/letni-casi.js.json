@@ -21,6 +21,7 @@
 "pomlad":"spring",
 "poletje":"summer",
 "jesen":"autumn",
+"zima":"winter",
 "Sonce":"the Sun",
 "Zemlja":"Earth",
 "proti Severnici":"towards Polaris",
@@ -57,5 +58,7 @@
 "⟨1⟩ milijona km (najbližje 3. januarja, najdlje 6. julija)":"⟨1⟩ million km (closest on 3 January, farthest on 6 July)",
 "Točke leta ⟨1⟩":"Points of the year ⟨1⟩",
 "Merilo":"Scale",
-"ni v merilu: Zemlja in Sonce sta močno povečana, razdalja med njima pa zelo skrajšana":"not to scale: the Earth and the Sun are greatly enlarged, and the distance between them is greatly shortened"
+"ni v merilu: Zemlja in Sonce sta močno povečana, razdalja med njima pa zelo skrajšana":"not to scale: the Earth and the Sun are greatly enlarged, and the distance between them is greatly shortened",
+"J S":"S N",
+"h = 90° − 46,05° ⟨1⟩ ⟨2⟩° = ⟨3⟩°":"h = 90° − 46.05° ⟨1⟩ ⟨2⟩° = ⟨3⟩°"
 }

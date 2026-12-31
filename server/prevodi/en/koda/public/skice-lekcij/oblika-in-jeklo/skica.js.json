@@ -1,4 +1,5 @@
 {
+"krogla":"sphere",
 "kroglo":"the ball",
 "palica":"rod",
 "Palica":"Rod",
@@ -13,6 +14,7 @@
 "polje ↓":"field ↓",
 "Prerez telesa: ⟨1⟩⟨2⟩. ⟨3⟩":"Cross-section of the object: ⟨1⟩⟨2⟩. ⟨3⟩",
 "Silnice polja B se zgostijo v telo, tik nad njim in tik pod njim.":"The field lines of B crowd into the object, just above it and just below it.",
+"telo":"object",
 "siva: krogla":"grey: sphere",
 "Graf odklona ob vožnji čolna čez telo. Krogla z relativno permeabilnostjo 300 da 40,3 nanotesla. ⟨1⟩":"A graph of the deviation as the boat passes over the object. A sphere with relative permeability 300 gives 40.3 nanotesla. ⟨1⟩",
 "Izbrano telo da ⟨1⟩.":"The chosen object gives ⟨1⟩.",

@@ -1,0 +1,13 @@
+{
+"Shema zanke, tokovi v kmol/h: svež plin 100, recikel 307, izpust 8, amonijak 46,0.":"Diagram of the loop, flows in kmol/h: fresh gas 100, recycle 307, purge 8, ammonia 46.0.",
+"reaktor":"reactor",
+"ločevanje":"separation",
+"svež plin: 100 kmol/h":"fresh gas: 100 kmol/h",
+"recikel: 307":"recycle: 307",
+"izpust: 8":"purge: 8",
+"argon: 1,00":"argon: 1.00",
+"Delež argona v reciklu po 0 obhodih je 12,5 %.":"The fraction of argon in the recycle after 0 passes is 12.5 %.",
+"ustaljeno: 12,5 %":"steady: 12.5 %",
+"argon (%)":"argon (%)",
+"število obhodov":"number of passes"
+}

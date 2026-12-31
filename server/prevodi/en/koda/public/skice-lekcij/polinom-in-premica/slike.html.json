@@ -1,0 +1,14 @@
+{
+"Skica: Ena meritev za 10 MPa drugače":"Sketch: One measurement changed by 10 MPa",
+"<b class=\"ime\">Ena meritev za 10 MPa drugače</b>":"<b class=\"ime\">One measurement changed by 10 MPa</b>",
+"<b>Napovej:</b> meritev pri raztezku 3 popraviš za 10 MPa. Za koliko se premakne napoved pri 6 po polinomu in za koliko po premici?":"<b>Predict:</b> you correct the measurement at a strain of 3 by 10 MPa. By how much does the prediction at 6 move for the polynomial, and by how much for the line?",
+"Povleci krog pod grafom (ali uporabi puščici gor in dol).":"Drag a circle below the graph (or use the up and down arrow keys).",
+"Izmenično +10 in −10":"Alternately +10 and −10",
+"Vrni meritve":"Restore the measurements",
+"Polinom pri 6":"Polynomial at 6",
+"Premica pri 6":"Line at 6",
+"Polinom pri 0":"Polynomial at 0",
+"Premica pri 0":"Line at 0",
+"<b>Opazi:</b> polinom gre pri vsaki legi krogov skozi vseh pet točk, na robovih pa napako meritve poveča tudi desetkrat. Premica napako porazdeli med vse meritve, zato se komaj premakne.":"<b>Notice:</b> the polynomial passes through all five points for every position of the circles, but at the edges it magnifies a measurement error as much as ten times. The line spreads the error over all the measurements, so it hardly moves.",
+"Napetosti so v MPa. Tanki črti: začetna lega polinoma in premice. Popravki pod grafom so narisani povečano, točke na grafu pa v pravem merilu.":"The stresses are in MPa. Thin lines: the initial position of the polynomial and of the line. The corrections below the graph are drawn enlarged, while the points on the graph are to scale."
+}

@@ -148,6 +148,7 @@
 "teče":"runs",
 "premer":"diameter",
 "višina":"height",
+"krogla":"sphere",
 "Prosti pad: ⟨1⟩ na ⟨2⟩, svetlobna vrata ⟨3⟩ cm niže, žarek ⟨4⟩ mm iz navpičnice.":"Free fall: ⟨1⟩ on the ⟨2⟩, light gate ⟨3⟩ cm lower, beam ⟨4⟩ mm off the vertical.",
 "elektromagnetu":"electromagnet",
 "kleščah":"clamp",
@@ -273,5 +274,7 @@
 "ŠTOPARICA":"STOPWATCH",
 "Nihalo: ⟨1⟩ na niti, dolžina ⟨2⟩ cm, odmik ⟨3⟩°. ⟨4⟩":"Pendulum: ⟨1⟩ on a string, length ⟨2⟩ cm, displacement ⟨3⟩°. ⟨4⟩",
 "Niha.":"It is swinging.",
-"Miruje v odmaknjeni legi.":"It is at rest in the displaced position."
+"Miruje v odmaknjeni legi.":"It is at rest in the displaced position.",
+"a = \\frac{m_\\mathrm{o}g - F_\\mathrm{tr}}{M + m_\\mathrm{o} + (I_\\mathrm{k} + I_\\text{š})/r^2}":"a = \\frac{m_\\mathrm{o}g - F_\\mathrm{tr}}{M + m_\\mathrm{o} + (I_\\mathrm{w} + I_\\mathrm{p})/r^2}",
+"POSNETEK ×0,1":"SLOW MOTION ×0.1"
 }

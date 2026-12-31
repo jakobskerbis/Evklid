@@ -137,6 +137,8 @@
 "Koren razlike ni razlika korenov: najprej izračunaj razliko pod korenom.":"The root of a difference is not the difference of the roots: first calculate the difference under the root.",
 "Pod korenom je razlika, ne vsota.":"There is a difference under the root, not a sum.",
 "Najprej izračunaj, kaj je pod korenom, nato izračunaj koren.":"First calculate what is under the root, then calculate the root.",
+"valj":"cylinder",
+"krogla":"sphere",
 "prizma":"prism",
 "Valj ima polmer osnovne ploskve $r = ⟨1⟩\\ \\mathrm{⟨2⟩}$ in višino $v = ⟨3⟩\\ \\mathrm{⟨4⟩}$. Izračunaj ploščino plašča. ⟨5⟩":"A cylinder has a base radius $r = ⟨1⟩\\ \\mathrm{⟨2⟩}$ and a height $v = ⟨3⟩\\ \\mathrm{⟨4⟩}$. Calculate the lateral area. ⟨5⟩",
 "To je prostornina valja; vprašanje je po plašču.":"This is the volume of the cylinder; the question asks for the lateral area.",

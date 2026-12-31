@@ -65,6 +65,7 @@
 "Loka se sekata v točkah C in D.":"The arcs intersect at the points C and D.",
 "Premica CD je simetrala daljice AB: pravokotna je na AB in gre skozi njeno razpolovišče. Vsaka njena točka je enako oddaljena od A in B.":"The line CD is the perpendicular bisector of the line segment AB: it is perpendicular to AB and passes through its midpoint. Every point on it is the same distance from A and B.",
 "Simetrala kota":"Angle bisector",
+"kot":"angle",
 "Dan je kot z vrhom V.":"You are given an angle with vertex V.",
 "Iz vrha V zariši lok, ki seka oba kraka v točkah P in Q.":"From the vertex V draw an arc that cuts both arms at the points P and Q.",
 "Iz P in Q zariši enako velika loka, ki se sekata v točki T.":"From P and Q draw arcs of equal radius that intersect at the point T.",
@@ -138,6 +139,7 @@
 " Razlike v zadnji decimalki so posledica zaokroževanja.":" Differences in the last decimal place are due to rounding.",
 "Kot γ je top, cos γ < 0, zato je c² večji od a² + b².":"The angle γ is obtuse, cos γ < 0, so c² is greater than a² + b².",
 "Kot γ je oster, zato je c² manjši od a² + b².":"The angle γ is acute, so c² is less than a² + b².",
+"trikotnik":"triangle",
 "lastni (povleci)":"your own (drag)",
 "ostrokotni (6 cm, 7 cm, 60°)":"acute-angled (6 cm, 7 cm, 60°)",
 "topokotni (4 cm, 5 cm, 120°)":"obtuse-angled (4 cm, 5 cm, 120°)",
@@ -263,6 +265,8 @@
 "⟨1⟩<p>Telesno diagonalo <span class=\"dot dot-a\"></span> izračunamo v dveh korakih: najprej <span class=\"dot dot-b\"></span> diagonalo osnovne ploskve, nato še enkrat Pitagorov izrek z višino.</p>":"⟨1⟩<p>We calculate the space diagonal <span class=\"dot dot-a\"></span> in two steps: first <span class=\"dot dot-b\"></span> the diagonal of the base, then Pythagoras' theorem again with the height.</p>",
 "Lestev":"Ladder",
 "Diagonala pravokotnika":"Diagonal of a rectangle",
+"kvader":"cuboid",
 "Diagonala kvadra":"Diagonal of a cuboid",
-"Lestev je dolga 5 m. Kako daleč od stene jo postaviš, da seže 4 m visoko?":"The ladder is 5 m long. How far from the wall do you place it so that it reaches 4 m high?"
+"Lestev je dolga 5 m. Kako daleč od stene jo postaviš, da seže 4 m visoko?":"The ladder is 5 m long. How far from the wall do you place it so that it reaches 4 m high?",
+"d_\\text{osn} = \\sqrt{a^2 + c^2} = ⟨1⟩,\\quad D = \\sqrt{d_\\text{osn}^2 + b^2} = \\sqrt{a^2 + b^2 + c^2} = ⟨2⟩\\,\\mathrm{cm}":"d_\\text{base} = \\sqrt{a^2 + c^2} = ⟨1⟩,\\quad D = \\sqrt{d_\\text{base}^2 + b^2} = \\sqrt{a^2 + b^2 + c^2} = ⟨2⟩\\,\\mathrm{cm}"
 }

@@ -1,0 +1,21 @@
+{
+"Skica: Kako ujeti postajo":"Sketch: How to catch a space station",
+"<b class=\"ime\">Kako ujeti postajo</b>":"<b class=\"ime\">How to catch a space station</b>",
+"Kapsula in postaja krožita 400 km nad Zemljo, kapsula 10 km zadaj. Z motorjem za hip potisneš naprej ali zavreš. <b>Napovej:</b> kje glede na postajo bo kapsula po enem svojem obhodu?":"A capsule and a station orbit 400 km above the Earth, with the capsule 10 km behind. With the engine you give a short push forwards or brake. <b>Predict:</b> where will the capsule be relative to the station after one of its own orbits?",
+"Izberi spremembo hitrosti, povleci črtkani krog na osi in vžgi motor.":"Choose the change in velocity, drag the dashed circle on the axis and fire the engine.",
+"<b>Tir okoli Zemlje:</b> potisk in razmik sta 100‑krat povečana, Zemlja je pomanjšana":"<b>Orbit around the Earth:</b> the push and the distance are enlarged 100 times, the Earth is made smaller",
+"<b>Pogled s postaje:</b> v pravem merilu":"<b>View from the station:</b> true to scale",
+"Ustavi":"Stop",
+"Nova napoved":"New prediction",
+"Sprememba hitrosti:":"Change in velocity:",
+"Tvoja napoved:":"Your prediction:",
+"Vžgi motor":"Fire the engine",
+"Potisk iz lekcije in enako zaviranje":"Push from the lesson and equal braking",
+"Sprememba obhodnega časa":"Change in the orbital period",
+"Najvišje nad krožnico":"Highest above the circular orbit",
+"Premik glede na postajo":"Shift relative to the station",
+"Razdalja po obhodu":"Distance after one orbit",
+"<b>Opazi:</b> po potisku naprej se kapsula postaji za hip res približa. Nato se dvigne na daljši tir, tam potuje počasneje in zaostane. Zaviranje naredi obratno.":"<b>Notice:</b> after a push forwards the capsule really does get closer to the station for a moment. Then it rises to a longer orbit, travels more slowly there and falls behind. Braking does the opposite.",
+"Poišči še spremembo hitrosti, pri kateri je kapsula po enem obhodu ob postaji.":"Now find the change in velocity for which the capsule is next to the station after one orbit.",
+"Prava sprememba tira se ne bi videla: pri 5 m/s je najvišja točka le 18 km nad krožnico s polmerom 6778 km. Novi tir je torej zares skoraj enak krožnici. V pogledu s postaje je vodoravno razdalja vzdolž krožnice, navpično višina nad njo ali pod njo.":"The real change in the orbit would not be visible: at 5 m/s the highest point is only 18 km above the circle with a radius of 6778 km. So the new orbit really is almost the same as the circle. In the view from the station, the horizontal direction is the distance along the circle and the vertical direction is the height above or below it."
+}

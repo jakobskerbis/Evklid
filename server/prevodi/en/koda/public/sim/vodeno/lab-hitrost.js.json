@@ -1,5 +1,18 @@
 {
+"/Na tehtnici je bučka s 40 mL HCl \\(([\\d,]+) mol\\/L(, segreta)?/":"/On the balance is a flask with 40 mL of HCl \\(([\\d.]+) mol\\/L(, heated)?/",
+"/Dodal si ([\\d,]+) g marmorja(?: \\(([^)]+)\\))?( in vrat zamašil z vato)?/":"/You added ([\\d.]+) g of marble(?: \\(([^)]+)\\))?( and plugged the neck)?/",
+"/^Štoparica še ne teče!/":"/^The stopwatch is not running yet!/",
+"/^Spustil si .* traku|^Dodal si katalizator|^V bučki je \\d+ mL raztopine tiosulfata|^Prilil si 5 mL HCl/":"/^You dropped .* of ribbon|^You added the catalyst|^The flask contains \\d+ mL of thiosulfate|^You poured in 5 mL of HCl/",
+"/Štoparico si zagnal .* po začetku reakcije|Pena je šla čez rob bučke/":"/You started the stopwatch .* after the start of the reaction|The foam went over the rim/",
+"/V bučki je (\\d+) mL raztopine tiosulfata in \\d+ mL vode(, segreto)?/":"/The flask contains (\\d+) mL of thiosulfate solution and \\d+ mL of water(, heated)?/",
+"/Prilil si 5 mL HCl in zagnal štoparico/":"/You poured in 5 mL of HCl and started the stopwatch/",
+"/Križ je še precej viden|Raztopina je že povsem motna/":"/The cross is still quite visible|The solution is already completely cloudy/",
+"/Križ je izginil po ([\\d,]+) s/":"/The cross disappeared after ([\\d.]+) s/",
+"/^marmor/":"/^marble/",
 "poskus":"experiment",
+"/^poskus/":"/^experiment/",
+"/^srednji/":"/^medium/",
+"/^tiosulfat/":"/^thiosulfate/",
 "Hitrost reakcije: koncentracija in temperatura":"Rate of reaction: concentration and temperature",
 "Izmeril boš, kako hitro marmor izgublja maso v kislini različnih koncentracij in kako hitro tiosulfat skali raztopino pri različnih koncentracijah in temperaturah. Iz meritev boš določil red reakcije.":"You will measure how fast marble loses mass in acids of different concentrations and how fast thiosulfate makes a solution cloudy at different concentrations and temperatures. From the measurements you will determine the order of the reaction.",
 "Pokazal si, da je hitrost obeh reakcij sorazmerna s koncentracijo, hitrost reakcije tiosulfata pa se pri 10 °C višji temperaturi približno podvoji. Preklopi na »Prosto« in primerjaj marmor v koščkih in v prahu ali razkroj vodikovega peroksida z različnimi katalizatorji.":"You have shown that the rate of both reactions is proportional to the concentration, and that the rate of the thiosulfate reaction approximately doubles when the temperature is 10 °C higher. Switch to “Free” and compare marble chips with powdered marble, or the decomposition of hydrogen peroxide with different catalysts.",
@@ -28,6 +41,7 @@
 "Če se pri dvakrat večji koncentraciji tudi začetna hitrost poveča dvakrat, je reakcija 1. reda glede na kislino.":"If the initial rate also doubles when the concentration is doubled, the reaction is first order with respect to the acid.",
 "Točke ležijo približno na premici skozi izhodišče: začetna hitrost je sorazmerna s c(HCl). Reakcija je 1. reda glede na klorovodikovo kislino.":"The points lie approximately on a straight line through the origin: the initial rate is proportional to c(HCl). The reaction is first order with respect to hydrochloric acid.",
 "prikaži":"show",
+"začetna hitrost":"initial rate",
 "Tiosulfat: kdaj križ izgine?":"Thiosulfate: when does the cross disappear?",
 "Pri »poskus« izberi »tiosulfat (križ)«. Pusti 50 mL raztopine brez vode in pritisni »Pripravi 50 mL v bučki na listu s križem«, nato »Prilij 5 mL HCl (2 mol/L) in zaženi štoparico«. Glej pogled od zgoraj. Ko križa ne vidiš več, pritisni »Križa ne vidim več«.":"Under “experiment” choose “thiosulfate (cross)”. Leave 50 mL of solution without water and press “Prepare 50 mL in the flask on the sheet with the cross”, then “Pour in 5 mL of HCl (2 mol/L) and start the stopwatch”. Watch the view from above. When you can no longer see the cross, press “I can't see the cross any more”.",
 "Ne ustavi, ko križ le zbledi, ker je tak čas prekratek. Ne čakaj pa, da je raztopina povsem motna.":"Do not stop when the cross has only faded, because that time is too short. But do not wait until the solution is completely cloudy either.",
@@ -48,5 +62,6 @@
 "Odgovori na vprašanje »Sklep«":"Answer the question “Conclusion”",
 "Pod grafom je vprašanje »Sklep«. Izberi odgovor, ki se ujema s tvojimi meritvami.":"Below the graph there is the question “Conclusion”. Choose the answer that agrees with your measurements.",
 "Kako se je spremenil čas, ko si raztopino razredčil? Ali višja temperatura spremeni tudi končno množino produkta?":"How did the time change when you diluted the solution? Does a higher temperature also change the final amount of product?",
-"Hitrost je odvisna od števila uspešnih trkov. Koncentracija, temperatura, površina in katalizator spremenijo hitrost reakcije, ne pa končne množine produkta.":"The rate depends on the number of successful collisions. Concentration, temperature, surface area and a catalyst change the rate of reaction, but not the final amount of product."
+"Hitrost je odvisna od števila uspešnih trkov. Koncentracija, temperatura, površina in katalizator spremenijo hitrost reakcije, ne pa končne množine produkta.":"The rate depends on the number of successful collisions. Concentration, temperature, surface area and a catalyst change the rate of reaction, but not the final amount of product.",
+"/o hitrosti (kemijske )?reakcije/":"/about the rate of (a chemical )?reaction/"
 }

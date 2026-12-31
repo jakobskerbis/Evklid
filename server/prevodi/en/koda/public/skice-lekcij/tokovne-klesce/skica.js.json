@@ -12,5 +12,6 @@
 "Zanka je prekrižana in žico obkroži ⟨1⟩-krat⟨2⟩, zato je vsota ⟨3⟩⟨4⟩-kratnik toka.":"The loop crosses itself and goes round the wire ⟨1⟩ times⟨2⟩, so the sum is ⟨3⟩⟨4⟩ times the current.",
 " v smeri urinega kazalca":" clockwise",
 "polje v smeri zanke (A/mm)":"field along the loop (A/mm)",
-"dolžina po zanki (mm)":"length along the loop (mm)"
+"dolžina po zanki (mm)":"length along the loop (mm)",
+"zunaj":"outside"
 }

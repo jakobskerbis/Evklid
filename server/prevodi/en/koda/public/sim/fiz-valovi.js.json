@@ -48,6 +48,7 @@
 "pojemajoči srp":"waning crescent",
 "<p>Luna je ⟨1⟩ dni po mlaju: <b>⟨2⟩</b>.</p><p>Sonce vedno osvetljuje polovico Lune. Ko Luna kroži okoli Zemlje (približno 29,5 dneva), vidimo z Zemlje različen del osvetljene polovice: to so <b>Lunine mene</b>.</p><p class=\"muted\">Lunin mrk je lahko le ob ščipu, Sončev le ob mlaju (ko so Sonce, Zemlja in Luna v ravni črti).</p>":"<p>The Moon is ⟨1⟩ days after new moon: <b>⟨2⟩</b>.</p><p>The Sun always lights up half of the Moon. As the Moon orbits the Earth (in about 29.5 days), we see a different part of the lit half from the Earth: these are the <b>phases of the Moon</b>.</p><p class=\"muted\">A lunar eclipse can happen only at full moon, a solar eclipse only at new moon (when the Sun, the Earth and the Moon are in a straight line).</p>",
 "poletje":"summer",
+"zima":"winter",
 "pomlad":"spring",
 "jesen":"autumn",
 "opoldansko Sonce v Sloveniji":"midday Sun in Slovenia",
@@ -63,6 +64,7 @@
 "vzdolžno":"longitudinal",
 "amplituda":"amplitude",
 "valovna dolžina":"wavelength",
+"frekvenca":"frequency",
 "Predvajaj":"Play",
 "Ustavi":"Stop",
 "Podvoji frekvenco. Kaj se zgodi s hitrostjo valovanja v tej simulaciji? Kaj bi se zgodilo z valovno dolžino na pravi vrvi?":"Double the frequency. What happens to the wave speed in this simulation? What would happen to the wavelength on a real rope?",
@@ -129,5 +131,11 @@
 "izotop":"isotope",
 "Začni razpadanje":"Start the decay",
 "Znova":"Restart",
-"Koliko jeder pričakuješ po treh razpolovnih časih? Ponovi poskus: ali dobiš vedno enako?":"How many nuclei do you expect after three half-lives? Repeat the experiment: do you always get the same?"
+"Koliko jeder pričakuješ po treh razpolovnih časih? Ponovi poskus: ali dobiš vedno enako?":"How many nuclei do you expect after three half-lives? Repeat the experiment: do you always get the same?",
+"jod-131":"iodine-131",
+"ogljik-14":"carbon-14",
+"let":"years",
+"radon-222":"radon-222",
+"kobalt-60":"cobalt-60",
+"t [⟨1⟩]":"t [⟨1⟩]"
 }

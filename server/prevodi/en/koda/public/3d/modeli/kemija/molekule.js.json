@@ -95,6 +95,7 @@
 "tetraedrična":"tetrahedral",
 "trikotna piramidalna":"trigonal pyramidal",
 "trikotna bipiramidalna":"trigonal bipyramidal",
+"gugalnica":"see-saw",
 "oblika črke T":"T-shaped",
 "oktaedrična":"octahedral",
 "kvadratna piramidalna":"square pyramidal",
@@ -148,5 +149,12 @@
 "Skrij vodikove atome":"Hide hydrogen atoms",
 "Formula in molska masa":"Formula and molar mass",
 "Oblika (VSEPR)":"Shape (VSEPR)",
-"Polarnost":"Polarity"
+"Polarnost":"Polarity",
+"⟨1⟩ – ⟨2⟩":"⟨1⟩ – ⟨2⟩",
+"Osrednji atom":"Central atom:",
+"Atomi":"Atoms:",
+"Atom":"Atom:",
+"en":"one",
+"dva":"two",
+"tri":"three"
 }

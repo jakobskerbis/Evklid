@@ -1,0 +1,23 @@
+{
+"Skica: Kam postaviš deveto smreko":"Sketch: Where will you put the ninth spruce",
+"<b class=\"ime\">Kam postaviš deveto smreko</b>":"<b class=\"ime\">Where will you put the ninth spruce</b>",
+"<b>Napovej:</b> deveta smreka je visoka le 14&nbsp;m, debela pa toliko kot povprečna, 32&nbsp;cm. Ali se bo premica nagnila? Kaj bo z <i>r</i>?":"<b>Predict:</b> the ninth spruce is only 14&nbsp;m tall but as thick as the average one, 32&nbsp;cm. Will the line tilt? What will happen to <i>r</i>?",
+"Povleci oranžno točko na 32&nbsp;cm in 14&nbsp;m, nato pri isti višini proti 68&nbsp;cm.":"Drag the orange point to 32&nbsp;cm and 14&nbsp;m, then at the same height towards 68&nbsp;cm.",
+"premica osmih smrek":"line of the eight spruces",
+"premica z deveto smreko":"line with the ninth spruce",
+"Deveta smreka: puščici levo in desno spreminjata premer, gor in dol višino":"Ninth spruce: the left and right arrows change the diameter, up and down the height",
+"Na začetek":"Back to the start",
+"Drevo iz Primera 4":"Tree from Example 4",
+"Pearsonov <i>r</i>":"Pearson's <i>r</i>",
+"brez devete 0,968":"without the ninth 0.968",
+"Spearmanov <i>r</i><sub>S</sub>":"Spearman's <i>r</i><sub>S</sub>",
+"brez devete 0,976":"without the ninth 0.976",
+"Naklon [m/cm]":"Gradient [m/cm]",
+"brez devete 0,423":"without the ninth 0.423",
+"Napoved pri 40&nbsp;cm":"Prediction at 40&nbsp;cm",
+"brez devete 26,4&nbsp;m":"without the ninth 26.4&nbsp;m",
+"<b>Opazi:</b> razlaga se odpre, ko 14&nbsp;m visoko smreko preizkusiš pri 32&nbsp;cm in še pri 68&nbsp;cm.":"<b>Notice:</b> the explanation opens when you have tried the 14&nbsp;m tall spruce at 32&nbsp;cm and also at 68&nbsp;cm.",
+"<b>Opazi:</b> pri povprečnem premeru 32&nbsp;cm deveta smreka premico le spusti ali dvigne, naklon ostane 0,423. Koeficient <i>r</i> se vseeno zmanjša, ker je raztros okoli premice večji. Daleč od povprečnega premera ima smreka z isto višino velik vzvod in premico zavrti. Odločata torej premer in odmik od premice skupaj: debela smreka, ki leži na črtkani premici, naklona ne spremeni.":"<b>Notice:</b> at the average diameter of 32&nbsp;cm the ninth spruce only lowers or raises the line; the gradient stays 0.423. The coefficient <i>r</i> still decreases because the scatter around the line is larger. Far from the average diameter, a spruce of the same height has a lot of leverage and turns the line. So the diameter and the distance from the line decide together: a thick spruce that lies on the dashed line does not change the gradient.",
+"Poišči jo.":"Find it.",
+"Premici sta narisani čez vso sliko, podatki osmih smrek pa segajo le od 18 do 46&nbsp;cm. Enake vrednosti dobijo povprečni rang.":"The lines are drawn across the whole picture, but the data for the eight spruces only go from 18 to 46&nbsp;cm. Equal values get the average rank."
+}

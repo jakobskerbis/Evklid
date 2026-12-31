@@ -1,0 +1,18 @@
+{
+"Po vodniku teče stalen tok 1,00&nbsp;mA in polni kondenzator z okroglima ploščama s polmerom 30&nbsp;mm. Zanka okoli vodnika miruje, ploskev, napeta nanjo, pa se kot vreča raztegne proti reži. <b>Napovej:</b> kolikšen premikalni tok gre skozi ploskev, ko je njeno dno v reži?":"A steady current of 1.00 mA flows along a wire and charges a capacitor with round plates of radius 30 mm. The loop around the wire stays still, while the surface stretched over it extends like a bag towards the gap. <b>Predict:</b> how large is the displacement current through the surface when its bottom is in the gap?",
+"Prerez kondenzatorja. Zanka s polmerom 15&nbsp;mm je okoli levega vodnika, dno ploskve je ob vodniku.":"Cross-section of the capacitor. A loop of radius 15 mm goes round the left wire; the bottom of the surface is at the wire.",
+"zanka, s = 15&nbsp;mm":"loop, s = 15 mm",
+"Osi za tok skozi ploskev. Tokova se pokažeta po napovedi.":"Axes for the current through the surface. The currents appear after your prediction.",
+"prevodni":"conduction",
+"premikalni":"displacement",
+"ob vodniku":"at the wire",
+"v reži":"in the gap",
+"<b>Opazi:</b> tokova se zamenjata, vsota pa ostane 1,00&nbsp;mA, zato je tudi <i>B</i> na zanki za vsako ploskev isti. Če je zanka ožja od plošč, stena vreče seka levo ploščo. Po plošči teče naboj od osi proti robu, zato gre skozi steno še del prevodnega toka.":"<b>Notice:</b> the currents swap over, but their sum stays 1.00 mA, so <i>B</i> at the loop is also the same for every surface. If the loop is narrower than the plates, the wall of the bag cuts the left plate. Charge flows along the plate from the axis to the edge, so part of the conduction current still goes through the wall.",
+"Isti kondenzator: tok 1,00&nbsp;mA, plošči s polmerom 30&nbsp;mm v razmiku 5,0&nbsp;mm, med njima prazen prostor. V 5&nbsp;μs se iz praznega napolni na 1&nbsp;kV. <b>Napovej:</b> v katero smer med ploščama teče energija?":"The same capacitor: a current of 1.00 mA, plates of radius 30 mm at a distance of 5.0 mm, empty space between them. In 5 μs it charges from empty to 1 kV. <b>Predict:</b> in which direction does energy flow between the plates?",
+"Prerez kondenzatorja. E kaže od leve plošče proti desni, H kroži okoli osi. Smer energijskega toka se pokaže po napovedi.":"Cross-section of the capacitor. E points from the left plate to the right, H circles round the axis. The direction of the energy flow appears after your prediction.",
+"Osi za moč skozi plašč. Krivulja se pokaže po napovedi.":"Axes for the power through the curved surface. The curve appears after your prediction.",
+"moč skozi plašč [W]":"power through the curved surface [W]",
+"pod osjo energija":"below the axis",
+"odteka":"energy flows out",
+"energija ne pride v prostor skozi plošči, čeprav se tok konča na njiju. Priteče s strani, skozi plašč. Ploščina pod premico je energija polja: 2,50&nbsp;μJ.":"energy does not enter the space through the plates, even though the current ends at them. It flows in from the side, through the curved surface. The area under the line is the energy of the field: 2.50&nbsp;μJ."
+}

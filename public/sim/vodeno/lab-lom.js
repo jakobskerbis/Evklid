@@ -3,6 +3,7 @@
 import { stevilo, celica, kjer, razlicne } from "../lab-vodeno-pomoc.js";
 import { preveriRacun } from "../lab.js";
 import { naklon } from "../lab-model-optika.js";
+import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 const RAD = Math.PI / 180;
 export const alfa = (r) => stevilo(celica(r, /^α/));
@@ -10,7 +11,7 @@ const beta = (r) => stevilo(celica(r, /^β/));
 // Pravilno izmerjen lom (od vpadne pravokotnice): iz zraka v snov je β < α, iz snovi v zrak β > α. Kot od ploskve
 // (90° − kot, lab-model-optika.js → odcitaj) obrne neenakost, zato taka vrstica ne šteje.
 export const lomZrakAkril = (c) => kjer(c, /^snov/, /zrak → akril/).filter((r) => beta(r) < alfa(r));
-const odPravokotnice = (c) => c.par("kot merim od") === "vpadne pravokotnice";
+const odPravokotnice = (c) => c.par("kot merim od") === kotNaZaslonu("vpadne pravokotnice");
 
 // Lomni količnik kot v motorju (labLom → sync): n = 1/k, k = Σ sin α sin β / Σ sin² α za vrstice »zrak → akril« z
 // izmerjenim β. Kote iz tabele vzamemo, ker so točni (α na stopinjo, β na pol stopinje); sinusi so zaokroženi.

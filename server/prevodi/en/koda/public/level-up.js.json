@@ -27,5 +27,6 @@
 "Učna pot se prestavi na snov novega letnika. Osvojene teme ostanejo shranjene.":"Your Learning path moves to the material of the new year. The topics you have mastered stay saved.",
 "\n    <div class=\"card level-card\">\n      <div class=\"lc-head\"><span class=\"lc-ic\">⟨1⟩</span>\n        <div><span class=\"eyebrow\">⟨2⟩ ⟨3⟩</span><h2>⟨4⟩</h2></div></div>\n      <p class=\"muted\">Zdaj imaš nastavljeno: ⟨5⟩. ⟨6⟩</p>\n      <div class=\"actions\">\n        <button type=\"button\" class=\"primary\" data-lc=\"yes\">⟨7⟩</button>\n        <button type=\"button\" class=\"secondary\" data-lc=\"no\">Ne, ostajam</button>\n      </div>\n    </div>":"\n    <div class=\"card level-card\">\n      <div class=\"lc-head\"><span class=\"lc-ic\">⟨1⟩</span>\n        <div><span class=\"eyebrow\">⟨2⟩ ⟨3⟩</span><h2>⟨4⟩</h2></div></div>\n      <p class=\"muted\">Your current setting: ⟨5⟩. ⟨6⟩</p>\n      <div class=\"actions\">\n        <button type=\"button\" class=\"primary\" data-lc=\"yes\">⟨7⟩</button>\n        <button type=\"button\" class=\"secondary\" data-lc=\"no\">No, I'm staying</button>\n      </div>\n    </div>",
 "Novo študijsko leto":"New academic year",
-"Novo šolsko leto":"New school year"
+"Novo šolsko leto":"New school year",
+"Da, v ⟨1⟩":"Yes, in ⟨1⟩"
 }

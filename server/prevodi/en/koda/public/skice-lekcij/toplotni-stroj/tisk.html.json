@@ -1,0 +1,18 @@
+{
+"<b>Napovej:</b> stroj iz vroče vode prejme 1&nbsp;kWh toplote. Kaj se zgodi z entropijo, če zahtevaš več dela?":"<b>Predict:</b> an engine receives 1 kWh of heat from hot water. What happens to the entropy if you demand more work?",
+"Stroj med 363,15 K in 288,15 K prejme 1 kWh toplote in odda 0,120 kWh dela.":"The engine between 363.15 K and 288.15 K receives 1 kWh of heat and delivers 0.120 kWh of work.",
+"vroči rezervoar: 363,15 K":"hot reservoir: 363.15 K",
+"prejeta toplota":"heat received",
+"1,000 kWh":"1.000 kWh",
+"oddano delo":"work delivered",
+"0,120 kWh":"0.120 kWh",
+"stroj":"engine",
+"nujno odda 0,793 kWh":"must give out 0.793 kWh",
+"izgubljeno 0,087 kWh":"lost 0.087 kWh",
+"hladni rezervoar: 288,15 K":"cold reservoir: 288.15 K",
+"Vroči rezervoar izgubi 9,91, hladni dobi 10,99 kJ/K entropije: nastalo 1,08.":"The hot reservoir loses 9.91, the cold one gains 10.99 kJ/K of entropy: generated 1.08.",
+"vroči izgubi 9,91":"hot loses 9.91",
+"hladni dobi 10,99":"cold gains 10.99",
+"nastalo 1,08":"generated 1.08",
+"0,087 kWh = 311 kJ":"0.087 kWh = 311 kJ"
+}

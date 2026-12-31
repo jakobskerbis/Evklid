@@ -1,0 +1,16 @@
+{
+"Skica: Kilogram pare zapusti generator":"Sketch: A kilogram of steam leaves the generator",
+"<b class=\"ime\">Kilogram pare zapusti generator</b>":"<b class=\"ime\">A kilogram of steam leaves the generator</b>",
+"Cev ima presek 100 cm² in je že polna pare z enakim tlakom. <b>Napovej:</b> ali bo pri dvakrat višjem tlaku za iztiskanje kilograma potrebnega dvakrat več dela?":"The pipe has a cross-section of 100 cm² and is already full of steam at the same pressure. <b>Predict:</b> at twice the pressure, will pushing out a kilogram need twice as much work?",
+"Povleci čelo pare po cevi ali premakni drsnik, nato zamenjaj tlak.":"Drag the front of the steam along the pipe or move the slider, then change the pressure.",
+"Iz generatorja je izteklo":"Flowed out of the generator",
+"2 bar":"2 bar",
+"5 bar":"5 bar",
+"10 bar":"10 bar",
+"Tlačno delo za ves kilogram":"Flow work for the whole kilogram",
+"Moč grelnika pri 100 kg/h":"Heater power at 100 kg/h",
+"Kolegov račun, samo Δu":"Colleague's calculation, Δu only",
+"Manjka mu":"It is short by",
+"<b>Opazi:</b> ploščina pod silo je tlačno delo. Pri višjem tlaku je sila večja, a kilogram pare zavzame krajši kos cevi, zato se delo komaj spremeni. Grelnik ga plača pri vsakem kilogramu, čeprav v napravi ni gredi.":"<b>Notice:</b> the area under the force is the flow work. At a higher pressure the force is larger, but a kilogram of steam takes up a shorter piece of the pipe, so the work hardly changes. The heater pays for it with every kilogram, even though there is no shaft in the device.",
+"Voda na vstopu ima 20 °C. Delo, s katerim jo črpalka potisne v generator (pri 5 bar 0,5 kJ/kg), je v razliki že odšteto.":"The water at the inlet is at 20 °C. The work with which the pump pushes it into the generator (0.5 kJ/kg at 5 bar) is already subtracted in the difference."
+}

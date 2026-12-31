@@ -1,0 +1,9 @@
+{
+"Odprti sta obe reži. Zadetki se pokažejo po napovedi.":"Both slits are open. The hits appear after your prediction.",
+"izvir elektronov":"electron source",
+"reži":"slits",
+"zaslon":"screen",
+"verjetnost":"probability",
+"do 80 na stolpec":"up to 80 per bar",
+"Nov poskus z enako pripravljenimi elektroni da druge pike in iste proge. Mere so izbrane: razmik rež <i>d</i> = 250 nm, širina reže 60 nm, razdalja do zaslona <i>D</i> = 1,0 m. Štejemo elektrone, ki zadenejo prikazani del zaslona. V povprečju mnogih poskusov je v pasovih 13 od 1000 zadetkov pri obeh režah in 200 pri eni. Z eno režo na 1000 zadetkov čakamo približno dvakrat dlje; tudi v enakem času bi jih bilo v pasovih več, približno 100. Skozi katero režo gre elektron, tu ne merimo.":"A new experiment with electrons prepared in the same way gives different dots and the same fringes. The dimensions are chosen: slit separation <i>d</i> = 250 nm, slit width 60 nm, distance to the screen <i>D</i> = 1.0 m. We count the electrons that hit the part of the screen shown. On average over many experiments, 13 of 1000 hits are in the bands with both slits and 200 with one. With one slit we wait about twice as long for 1000 hits; even in the same time there would be more of them in the bands, about 100. We do not measure here which slit the electron goes through."
+}

@@ -2,6 +2,7 @@
 // Neznanka je koncentracija HCl v vzorcu (TitrBench → c.hcl, 0,08–0,12 mol/L, novo seme = nov vzorec).
 import { celica, stevilo } from "../lab-vodeno-pomoc.js";
 import { ujemanje, PIPETIRAL, NAROBE, SPRAL, NAPOLNIL, ZRAK } from "../lab-vodeno-koraki.js";
+import { kotNaZaslonu } from "../kot-na-zaslonu.js";
 
 const prvi = (dn, re) => dn.findIndex((t) => re.test(t));
 const hcl = (c) => c.vrstice.filter((r) => celica(r, /^vzorec/) === "HCl");
@@ -56,7 +57,7 @@ export default {
   skrij: [".lab-tit-sum", ".lab-tit-calc"],
   // Neznani vzorec je HCl: izbira vzorca ostane na klorovodikovi kislini.
   priprava: (mount) => {
-    const sel = [...mount.querySelectorAll("select")].find((s) => s.getAttribute("aria-label") === "vzorec");
+    const sel = [...mount.querySelectorAll("select")].find((s) => s.getAttribute("aria-label") === kotNaZaslonu("vzorec"));
     if (sel && sel.value !== "hcl") (sel.value = "hcl"), sel.dispatchEvent(new Event("change"));
   },
 };

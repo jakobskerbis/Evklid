@@ -1,0 +1,21 @@
+{
+"Skica: katera skupina izstopi iz tetraedričnega vmesnega produkta":"Sketch: which group leaves the tetrahedral intermediate",
+"<b class=\"ime\">Kdo izstopi?</b>":"<b class=\"ime\">Who leaves?</b>",
+"<b>Napovej</b> ob vsaki izbiri: vmesni produkt izrine šibkejšo bazo. Bo to stara skupina ali nukleofil?":"<b>Predict</b> at every choice: the intermediate pushes out the weaker base. Will it be the old group or the nucleophile?",
+"Najprej poskusi amid z R′OH, nato poišči vse nukleofile, ki spremenijo ester.":"First try the amide with R′OH, then find all the nucleophiles that change the ester.",
+"Izhodni derivat":"Starting derivative",
+"Acilklorid":"Acyl chloride",
+"Anhidrid":"Anhydride",
+"Ester":"Ester",
+"Amid":"Amide",
+"Karboksilat":"Carboxylate",
+"Nukleofil":"Nucleophile",
+"kloridni ion":"chloride ion",
+"karboksilatni ion":"carboxylate ion",
+"RCOO⁻":"RCOO⁻",
+"alkohol":"alcohol",
+"amoniak":"ammonia",
+"hidroksidni ion":"hydroxide ion",
+"<b>Opazi:</b> po lestvici gre samo navzdol. Kadar bi moral nukleofil izriniti močnejšo bazo od sebe, odide sam in ostane izhodni derivat. Navzgor pridemo le z aktivacijo kisline.":"<b>Notice:</b> on the ladder you can only go down. When the nucleophile would have to push out a base stronger than itself, it leaves instead and the starting derivative remains. We can only get up by activating the acid.",
+"Prikazane so vrednosti pKₐ konjugirane kisline iz lekcije (za OH⁻ voda, 15,7). Nevtralni nukleofil (R′OH, NH₃) po napadu odda proton, zato je v vmesnem produktu že brez njega. Razmiki med klini niso izmerjene energije, pomemben je vrstni red.":"The pKₐ values shown are those of the conjugate acids from the lesson (for OH⁻ water, 15.7). After the attack a neutral nucleophile (R′OH, NH₃) gives away a proton, so it is already without it in the intermediate. The gaps between the rungs are not measured energies; the order is what matters."
+}

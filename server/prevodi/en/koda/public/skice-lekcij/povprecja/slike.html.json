@@ -1,0 +1,15 @@
+{
+"Skica: Od enega zahtevka do povprečja stotih":"Sketch: From one request to the average of a hundred",
+"<b class=\"ime\">Od enega zahtevka do povprečja stotih</b>":"<b class=\"ime\">From one request to the average of a hundred</b>",
+"<b>Napovej:</b> čas enega zahtevka je eksponenten in močno nesimetričen. Pri kolikšnem <i>n</i> porazdelitev povprečja <i>n</i> časov ne bo več videti nesimetrična?":"<b>Predict:</b> the time of one request is exponential and very asymmetric. At what <i>n</i> will the distribution of the average of <i>n</i> times no longer look asymmetric?",
+"Premakni drsnik.":"Move the slider.",
+"<b>Kam gre povprečje?</b> Os v milisekundah":"<b>Where does the average go?</b> Axis in milliseconds",
+"Število zahtevkov <i>n</i> =":"Number of requests <i>n</i> =",
+"<b>Kako niha?</b> Os v standardnih odklonih":"<b>How does it vary?</b> Axis in standard deviations",
+"Odklon povprečja:":"Deviation of the average:",
+"Verjetnost, da je povprečje od 2 ms oddaljeno manj kot 0,5 ms":"Probability that the average is less than 0.5 ms away from 2 ms",
+"Ploščina desno od <i>z</i> = 1,5: natančno":"Area to the right of <i>z</i> = 1.5: exact",
+"Ista ploščina pod normalno krivuljo":"The same area under the normal curve",
+"<b>Opazi:</b> na prvem grafu se povprečje zgosti okrog 2 ms (zakon velikih števil). Na drugem širina ostane enaka, oblika pa se približa normalni (centralni limitni izrek).":"<b>Notice:</b> on the first graph the average gathers around 2 ms (the law of large numbers). On the second the width stays the same, while the shape approaches the normal one (the central limit theorem).",
+"Polna črta: natančna gostota. Črtkana črta: normalna krivulja. Osenčeno: ploščini, ki sta zapisani zgoraj. Pri majhnem <i>n</i> krivulja sega čez desni rob prvega grafa.":"Solid line: exact density. Dashed line: normal curve. Shaded: the two areas given above. For small <i>n</i> the curve goes past the right edge of the first graph."
+}

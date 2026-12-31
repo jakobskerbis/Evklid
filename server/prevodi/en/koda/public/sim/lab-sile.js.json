@@ -1,6 +1,7 @@
 {
 "Vzmet je bila obremenjena prek meje prožnosti in je trajno raztegnjena. Meritev je v tabeli označena z zvezdico (*) in ne šteje pri izračunu <i>k</i>. Zamenjaj vzmet z novo.":"The spring was loaded beyond its elastic limit and is permanently stretched. The measurement is marked with an asterisk (*) in the table and does not count when calculating <i>k</i>. Replace the spring with a new one.",
 "tvoj odčitek ravnila":"your ruler reading",
+"vzmet":"spring",
 "odčitek [cm]":"reading [cm]",
 "podaljšek <i>x</i> [cm]":"extension <i>x</i> [cm]",
 "Še ni meritev. Najprej zapiši odčitek kazalca brez uteži, nato obešaj uteži.":"No measurements yet. First record the pointer reading with no masses, then hang masses on the spring.",
@@ -22,6 +23,7 @@
 "Uteži obesi eno pod drugo (komplet: 10, 20, 20, 50, 100 in 200 g). Vzmet zaniha; počakaj, da se umiri.":"Hang the masses one below another (set: 10, 20, 20, 50, 100 and 200 g). The spring starts to oscillate; wait for it to settle.",
 "3. Odčitaj":"3. Read",
 "Kazalec odčitaš na ravnilu z razdelki po 1 mm (povečava desno). Oko naj bo v višini kazalca.":"Read the pointer on the ruler with 1 mm divisions (magnified on the right). Your eye should be level with the pointer.",
+"oko":"eye",
 "Meritve":"Measurements",
 "Graf F(x) in prožnostni koeficient":"F(x) graph and spring constant",
 "Hookov zakon: <i>F</i> = <i>k x</i>. Teža uteži <i>F</i> = <i>m g</i>, <i>g</i> = 9,81 m/s². Uteži v mejah razreda M3 (OIML R111-1). Ocene: prožnostni koeficienti in meje prožnosti vzmeti, nihanje, paralaksa ~2 mm.":"Hooke's law: <i>F</i> = <i>k x</i>. Weight of the masses <i>F</i> = <i>m g</i>, <i>g</i> = 9.81 m/s². Masses within the limits of class M3 (OIML R111-1). Estimates: spring constants and elastic limits, oscillation, parallax ~2 mm.",
@@ -94,6 +96,7 @@
 "1. Merilni valj 100 mL":"1. Measuring cylinder 100 mL",
 "Za trdnine natoči vodo. Za gostoto tekočine najprej stehtaj prazen valj, natoči tekočino, odčitaj prostornino in valj stehtaj še enkrat.":"For solids, pour in water. For the density of a liquid, first weigh the empty cylinder, pour in the liquid, read the volume and weigh the cylinder again.",
 "2. Vzorec":"2. Sample",
+"velikost":"size",
 "v valj":"into the cylinder",
 "3. Odčitaj in zapiši":"3. Read and record",
 "Odčitaj vodo pred vzorcem (<i>V</i>₁) in z vzorcem (<i>V</i>₂). Prostornina vzorca je <i>V</i> = <i>V</i>₂ − <i>V</i>₁.":"Read the water level before the sample (<i>V</i>₁) and with the sample (<i>V</i>₂). The volume of the sample is <i>V</i> = <i>V</i>₂ − <i>V</i>₁.",
@@ -105,6 +108,7 @@
 "V valju je že tekočina. Najprej ga izprazni.":"There is already liquid in the cylinder. Empty it first.",
 "V valj si natočil ⟨1⟩ do oznake ⟨2⟩⟨3⟩mL.":"You filled the cylinder with ⟨1⟩ to the ⟨2⟩⟨3⟩mL mark.",
 "Najprej vzemi vzorec iz valja.":"Take the sample out of the cylinder first.",
+"valj":"cylinder",
 "valj s tekočino":"cylinder with liquid",
 "prazen valj":"empty cylinder",
 "Vzorec je v valju. Vzemi ga ven, preden ga stehtaš (moker bi tehtal preveč).":"The sample is in the cylinder. Take it out before you weigh it (wet, it would weigh too much).",
@@ -243,6 +247,7 @@
 "Odčital si le desni krak: en krak se dvigne le za polovico razlike. Δ<i>h</i> je razlika med obema krakoma, zato je tvoj odčitek dvakrat premajhen.":"You read only the right arm: one arm rises by only half of the difference. Δ<i>h</i> is the difference between the two arms, so your reading is only half as large as it should be.",
 "Cevka pušča: zrak uhaja, zato se gladini v manometru počasi izenačujeta in manometer kaže vse manj.":"The tube leaks: air escapes, so the levels in the manometer slowly even out and the manometer shows less and less.",
 "V isti globini, a z drugače obrnjeno opno, je odčitek enak: tlak v tekočini deluje v vse smeri enako.":"At the same depth but with the membrane facing another way, the reading is the same: the pressure in a liquid acts equally in all directions.",
+"\\rho \\approx \\rho_\\text{vode} \\cdot \\frac{\\Delta h}{h} = ⟨1⟩":"\\rho \\approx \\rho_\\text{water} \\cdot \\frac{\\Delta h}{h} = ⟨1⟩",
 "<p>Ker je v manometru voda, je ρ<sub>tek</sub> <i>h</i> = ρ<sub>vode</sub> Δ<i>h</i>:</p><ul>⟨1⟩</ul>":"<p>Because the manometer contains water, ρ<sub>liq</sub> <i>h</i> = ρ<sub>water</sub> Δ<i>h</i>:</p><ul>⟨1⟩</ul>",
 "Kaj velja za hidrostatični tlak?":"What is true of hydrostatic pressure?",
 "Narašča sorazmerno z globino in z gostoto tekočine; v isti globini deluje v vse smeri enako.":"It increases in proportion to the depth and to the density of the liquid; at the same depth it acts equally in all directions.",
@@ -258,5 +263,10 @@
 "Razlika višin je večja od manometra: voda je pljusknila iz desnega kraka. Dvigni sondo in manometer napolni znova.":"The height difference is larger than the manometer: water splashed out of the right arm. Lift the probe and fill the manometer again.",
 "Gladini v manometru se počasi izenačujeta, čeprav sonda miruje. Kje uhaja zrak?":"The levels in the manometer are slowly evening out, although the probe is not moving. Where is the air escaping?",
 "pušča":"leaks",
-"Sonda v globini ⟨1⟩ cm (⟨2⟩), opna gleda ⟨3⟩. Manometer: levi krak ⟨4⟩ mm, desni ⟨5⟩ mm.":"Probe at a depth of ⟨1⟩ cm (⟨2⟩), membrane facing ⟨3⟩. Manometer: left arm ⟨4⟩ mm, right ⟨5⟩ mm."
+"Sonda v globini ⟨1⟩ cm (⟨2⟩), opna gleda ⟨3⟩. Manometer: levi krak ⟨4⟩ mm, desni ⟨5⟩ mm.":"Probe at a depth of ⟨1⟩ cm (⟨2⟩), membrane facing ⟨3⟩. Manometer: left arm ⟨4⟩ mm, right ⟨5⟩ mm.",
+"potopljeno [cm]":"immersed [cm]",
+"levi [mm]":"left [mm]",
+"desni [mm]":"right [mm]",
+"globina <i>h</i> [cm]":"depth <i>h</i> [cm]",
+"<i>F</i><sub>vzg</sub> [N]":"<i>F</i><sub>up</sub> [N]"
 }

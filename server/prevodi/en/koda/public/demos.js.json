@@ -90,5 +90,6 @@
 "bazična":"basic",
 "nevtralna":"neutral",
 "<p>pH = <b>⟨1⟩</b>: raztopina je <b>⟨2⟩</b>. Podobno kot ⟨3⟩ (pH ≈ ⟨4⟩).</p>\n      <p>⟨5⟩ &nbsp; ⟨6⟩</p>\n      <p class=\"muted\">Ko se pH zmanjša za 1, je oksonijevih ionov 10-krat več. Raztopina s pH 3 je torej 10 · 10 = 100-krat bolj kisla od raztopine s pH 5.</p>":"<p>pH = <b>⟨1⟩</b>: the solution is <b>⟨2⟩</b>. Similar to ⟨3⟩ (pH ≈ ⟨4⟩).</p>\n      <p>⟨5⟩ &nbsp; ⟨6⟩</p>\n      <p class=\"muted\">When the pH falls by 1, there are 10 times more oxonium ions. So a solution with pH 3 is 10 · 10 = 100 times more acidic than a solution with pH 5.</p>",
-"razvrsti kis, mleko in milnico od najbolj kisle do najbolj bazične, nato preveri. Kolikokrat več ionov H⁺ ima raztopina s pH 3 kot raztopina s pH 5?":"put vinegar, milk and soapy water in order from the most acidic to the most basic, then check. How many times more H⁺ ions does a solution with pH 3 have than a solution with pH 5?"
+"razvrsti kis, mleko in milnico od najbolj kisle do najbolj bazične, nato preveri. Kolikokrat več ionov H⁺ ima raztopina s pH 3 kot raztopina s pH 5?":"put vinegar, milk and soapy water in order from the most acidic to the most basic, then check. How many times more H⁺ ions does a solution with pH 3 have than a solution with pH 5?",
+"Luna":"Moon"
 }

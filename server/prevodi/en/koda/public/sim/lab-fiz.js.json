@@ -33,6 +33,7 @@
 "napis na uporniku":"the marking on the resistor",
 "Črtkana premica skozi izhodišče se tvojim točkam najbolje prilega. Iz njenega naklona izračunaj upor in ga preveri spodaj.":"The dashed line through the origin is the best fit to your points. Calculate the resistance from its gradient and check it below.",
 "Črtkana premica skozi izhodišče se tvojim točkam najbolje prilega. Naklon: ⟨1⟩ mA/V = ⟨2⟩ A/V, zato ⟨3⟩. Na uporniku piše ⟨4⟩ Ω ± 5 %.":"The dashed line through the origin is the best fit to your points. Gradient: ⟨1⟩ mA/V = ⟨2⟩ A/V, so ⟨3⟩. The resistor is marked ⟨4⟩ Ω ± 5 %.",
+"R = \\frac{1}{\\text{naklon}} = ⟨1⟩":"R = \\frac{1}{\\text{gradient}} = ⟨1⟩",
 "Za premico in upor iz naklona potrebuješ vsaj 3 meritve.":"For the line and the resistance from its gradient you need at least 3 measurements.",
 "Žarnica: primerjaj ⟨1⟩ pri različnih napetostih.":"Bulb: compare ⟨1⟩ at different voltages.",
 " Za primerjavo z napovedjo izmeri tok še pri 6 V.":" To compare with your prediction, measure the current at 6 V too.",

@@ -23,7 +23,7 @@
 "Na začetek":"To the start",
 "Povečaj maso na štirikratno. Kolikokrat se podaljša nihajni čas?":"Make the mass four times larger. How many times longer is the period?",
 "Zemlja":"Earth",
-"Luna":"the Moon",
+"Luna":"Moon",
 "Venera":"Venus",
 "silomer kaže težo":"the newton meter shows the weight",
 "teža telesa z maso ⟨1⟩ kg [N]":"weight of a body of mass ⟨1⟩ kg [N]",
@@ -46,8 +46,10 @@
 "led":"ice",
 "kovina na ledu":"metal on ice",
 "brez trenja":"without friction",
+"trenje":"friction",
 "vse puščice sil v istem merilu":"all force arrows to the same scale",
 "F vlečna [N]":"F pulling [N]",
+"lepenje":"static friction",
 "drsenje":"sliding",
 "⟨1⟩<p class=\"muted\">Teža F<sub>g</sub> = m·g = ⟨2⟩ N, podlaga deluje s silo F<sub>N</sub> enake velikosti navzgor. ⟨3⟩</p>":"⟨1⟩<p class=\"muted\">The weight is F<sub>g</sub> = m·g = ⟨2⟩ N, and the surface pushes upwards with an equal force F<sub>N</sub>. ⟨3⟩</p>",
 "⟨1⟩<p>Podlaga: ⟨2⟩ (koeficient lepenja k<sub>l</sub> = ⟨3⟩, trenja k<sub>tr</sub> = ⟨4⟩). ⟨5⟩</p>":"⟨1⟩<p>Surface: ⟨2⟩ (coefficient of static friction k<sub>l</sub> = ⟨3⟩, of kinetic friction k<sub>tr</sub> = ⟨4⟩). ⟨5⟩</p>",
@@ -75,6 +77,7 @@
 "opeka":"brick",
 "aluminij":"aluminium",
 "železo":"iron",
+"gostota":"density",
 "ρ telesa":"ρ of body",
 "ρ tekočine":"ρ of liquid",
 "⟨1⟩<p>⟨2⟩</p>\n         <p class=\"muted\">Gostota ni odvisna od velikosti telesa: večji kos lesa plava enako globoko (v deležih) kot manjši.</p>":"⟨1⟩<p>⟨2⟩</p>\n         <p class=\"muted\">Density does not depend on the size of the body: a larger piece of wood floats just as deep (as a fraction) as a smaller one.</p>",
@@ -86,6 +89,7 @@
 "F_{vzg} = \\rho_{tek}\\, g\\, V_{pot} = ⟨1⟩\\cdot 9{,}81\\cdot ⟨2⟩ = ⟨3⟩\\ \\text{N}":"F_{vzg} = \\rho_\\text{liquid}\\, g\\, V_\\text{submerged} = ⟨1⟩\\cdot 9.81\\cdot ⟨2⟩ = ⟨3⟩\\ \\text{N}",
 "Vzgon je že večji od teže: telo bi samo splavalo, vrvica se ohlapi.":"The upthrust is already greater than the weight: the body would float up by itself and the string goes slack.",
 "Ko je telo povsem potopljeno, se vzgon z globino ne spreminja več.":"Once the body is fully submerged, the upthrust no longer changes with depth.",
+"telo":"object",
 "tekočina":"liquid",
 "prostornina":"volume",
 "spusti telo":"lower the body",
@@ -135,5 +139,6 @@
 "2× počasneje":"2× slower",
 "5× počasneje":"5× slower",
 "Spusti kroglo":"Drop the ball",
-"Kolikokrat dlje pada krogla, če višino povečaš 4-krat? Primerjaj padec z 20 m na Zemlji in na Luni.":"How many times longer does the ball fall if you make the height 4 times larger? Compare a fall from 20 m on Earth and on the Moon."
+"Kolikokrat dlje pada krogla, če višino povečaš 4-krat? Primerjaj padec z 20 m na Zemlji in na Luni.":"How many times longer does the ball fall if you make the height 4 times larger? Compare a fall from 20 m on Earth and on the Moon.",
+"⟨1⟩ (g = ⟨2⟩ m/s²)":"⟨1⟩ (g = ⟨2⟩ m/s²)"
 }

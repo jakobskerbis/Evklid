@@ -59,6 +59,7 @@
 "zasuk kocke":"rotation of the cube",
 "Dve premici":"Two lines",
 "Premica in ravnina":"Line and plane",
+"razdalja":"distance",
 "Razdalja do ravnine":"Distance from a plane",
 "Poišči premico, ki je mimobežna z AB, in premico, ki je pravokotna na ravnino ABCD. Kolikšna je razdalja točke B od ravnine ACGE?":"Find a line that is skew to AB, and a line that is perpendicular to the plane ABCD. What is the distance of the point B from the plane ACGE?",
 "Trikotnik":"Triangle",
@@ -186,5 +187,6 @@
 "trditev":"statement",
 "1. Preveri bazo (n = 1)":"1. Check the base case (n = 1)",
 "2. Indukcijski korak k → k + 1":"2. Inductive step k → k + 1",
-"Preveri bazo in naredi nekaj korakov. Nato izberi lažno formulo: korak še vedno velja. Zakaj ne pade nobena domina in kaj to pove o bazi?":"Check the base case and do a few steps. Then choose the false formula: the step still holds. Why does no domino fall, and what does this tell you about the base case?"
+"Preveri bazo in naredi nekaj korakov. Nato izberi lažno formulo: korak še vedno velja. Zakaj ne pade nobena domina in kaj to pove o bazi?":"Check the base case and do a few steps. Then choose the false formula: the step still holds. Why does no domino fall, and what does this tell you about the base case?",
+" (barva pri ⟨1⟩ nm: <span style=\"display:inline-block;width:1.2em;height:0.8em;border-radius:3px;background:⟨2⟩\"></span>)":" (colour at ⟨1⟩ nm: <span style=\"display:inline-block;width:1.2em;height:0.8em;border-radius:3px;background:⟨2⟩\"></span>)"
 }

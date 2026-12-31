@@ -1,4 +1,5 @@
 {
+"osnova":"base",
 "Kocka z robom a.":"Cube with edge a.",
 "Kvader z robovi a, b in c.":"Cuboid with edges a, b and c.",
 "Pravilna šeststrana prizma z osnovnim robom a in višino v.":"Regular hexagonal prism with base edge a and height v.",
@@ -13,12 +14,14 @@
 "Stožec":"Cone",
 "Pravilna štiristrana piramida":"Regular square pyramid",
 "Prisekana piramida":"Frustum of a pyramid",
+"kocka":"cube",
 "⟨1⟩ Povleci telo vodoravno ali pritisni puščici, da se zavrti; »Mreža« ga razgrne.":"⟨1⟩ Drag the solid sideways or press the arrow keys to rotate it; “Net” unfolds it.",
 "⟨1⟩: žični model in mreža":"⟨1⟩: wireframe model and net",
 "Telo":"Solid",
 "druga":"the second",
 "izbor":"selection",
 "ploskev":"surface",
+"telo":"object",
 "vrtljiv model":"rotatable model",
 "Pogled":"View",
 "Mreža":"Lattice"

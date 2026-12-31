@@ -1,7 +1,7 @@
 {
 "Mrežnica pod povečavo":"The retina under magnification",
 "Košček mrežnice, debel približno četrt milimetra, v prerezu. Svetloba pride od spodaj iz steklovine in gre skozi vse plasti do paličic in čepkov zgoraj; signal se vrne do ganglijskih celic in po vidnem živcu v možgane. Paličice in čepki so narisani približno dvakrat debelejši in jih je manj kot v resnici, jamica rumene pege je zelo stisnjena. Od živčnih in opornih celic so obarvane le posamezne.":"A small piece of the retina, about a quarter of a millimetre thick, in section. Light comes from below, from the vitreous humour, and passes through all the layers to the rods and cones at the top; the signal returns to the ganglion cells and travels along the optic nerve to the brain. The rods and cones are drawn about twice as thick and there are fewer of them than in reality, and the fovea (the pit in the macula) is strongly compressed. Only some of the nerve and supporting cells are coloured.",
-"Pošlji svetlobo in preštej, skozi koliko plasti gre, preden zadene čepek. Nato izberi jamico rumene pege.":"Send light and count how many layers it passes through before it hits a cone. Then choose the fovea.",
+"Pošlji svetlobo in preštej, skozi koliko plasti gre, preden zadene čepek. Nato izberi jamico rumene pege.":"Send light and count how many layers it passes through before it hits a cone. Then choose the pit of the macula (fovea).",
 "Žilnica (kapilare)":"Choroid (capillaries)",
 "Gosta mreža širokih kapilar tik nad mrežnico; hrani pigmentni epitelij in čutnice.":"A dense network of wide capillaries just above the retina; it feeds the pigment epithelium and the photoreceptors.",
 "Bruchova membrana":"Bruch's membrane",
@@ -11,7 +11,7 @@
 "Paličice":"Rods",
 "Vitke čutnice (imenujemo jih tudi paličnice) z dolgim valjastim zunanjim členkom; zaznajo že zelo šibko svetlobo, ne ločijo pa barv. Zunaj rumene pege jih je okoli 20-krat več kot čepkov.":"Slender photoreceptors (also called rod cells) with a long cylindrical outer segment; they detect even very faint light but cannot distinguish colours. Outside the macula there are about 20 times as many of them as cones.",
 "Čepki":"Cones",
-"V jamici rumene pege so samo čepki, tanki in tesno skupaj; zato tu vidimo najostreje in v barvah.":"The fovea has only cones, thin and packed tightly together; this is why we see most sharply and in colour here.",
+"V jamici rumene pege so samo čepki, tanki in tesno skupaj; zato tu vidimo najostreje in v barvah.":"The pit of the macula (fovea) has only cones, thin and packed tightly together; this is why we see most sharply and in colour here.",
 "Čutnice (imenujemo jih tudi čepnice) s stožčastim zunanjim členkom; delujejo pri dnevni svetlobi in nam omogočajo barvni vid.":"Photoreceptors (also called cone cells) with a cone-shaped outer segment; they work in daylight and give us colour vision.",
 "Zunanja mejna membrana":"Outer limiting membrane",
 "Ni prava membrana, temveč vrsta stikov med čutnicami in Müllerjevimi celicami; loči členke od jeder.":"Not a true membrane but a row of junctions between photoreceptors and Müller cells; it separates the segments from the nuclei.",
@@ -45,6 +45,6 @@
 "izbira":"selection",
 "Del mrežnice":"Part of the retina",
 "Zunaj rumene pege":"Outside the macula",
-"Jamica rumene pege":"Fovea",
+"Jamica rumene pege":"Pit of the macula",
 "Pošlji svetlobo":"Send light"
 }

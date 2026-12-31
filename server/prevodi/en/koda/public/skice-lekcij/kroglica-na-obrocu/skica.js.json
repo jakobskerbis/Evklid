@@ -9,6 +9,7 @@
 "Krivulja ima grbino pri 0 in dolini pri ⟨1⟩ in ⟨2⟩ stopinjah.":"The curve has a hump at 0 and valleys at ⟨1⟩ and ⟨2⟩ degrees.",
 "Krivulja ima eno dolino pri 0 stopinjah.":"The curve has one valley at 0 degrees.",
 "ena":"one",
+"kot":"angle",
 "⟨1⟩ vrtljajev na minuto":"⟨1⟩ revolutions per minute",
 "⟨1⟩ stopinj":"⟨1⟩ degrees",
 "Obroč se bo vrtel s hitrostjo ⟨1⟩ vrtljajev na minuto. Kje se kroglica umiri?":"The hoop will spin at ⟨1⟩ revolutions per minute. Where will the bead settle?",

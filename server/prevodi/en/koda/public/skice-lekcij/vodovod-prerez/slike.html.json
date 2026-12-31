@@ -1,0 +1,15 @@
+{
+"Skica: Koliko vode pride v mesto":"Sketch: How much water reaches the town",
+"<b class=\"ime\">Koliko vode pride v mesto</b>":"<b class=\"ime\">How much water reaches the town</b>",
+"Pošiljaj vodo iz vodarne V v mesto M, pot za potjo. <b>Napovej:</b> koliko L/s bo največ?":"Send water from the waterworks V to the town M, path by path. <b>Predict:</b> what is the largest number of L/s?",
+"Tapni postaje po vrsti od V do M in pošlji vodo. Tapni postajo na poti, če se želiš vrniti do nje.":"Tap the stations in order from V to M and send the water. Tap a station on the path if you want to go back to it.",
+"Napis 0/8 pomeni: po cevi teče 0 od največ 8 L/s. Puščica kaže smer cevi.":"The label 0/8 means: 0 of at most 8 L/s flows through the pipe. The arrow shows the direction of the pipe.",
+"Pošlji":"Send",
+"Začni znova":"Start again",
+"Pretok v mesto":"Flow into the town",
+"Izbrana pot":"Chosen path",
+"Prostor na poti":"Room on the path",
+"Kapaciteta prereza":"Capacity of the cut",
+"<b>Poslane poti</b>":"<b>Paths sent</b>",
+"<b>Opazi:</b> po cevi lahko greš tudi proti puščici, če po njej že teče voda. Takrat nič ne teče nazaj: toliko vode samo preusmeriš drugam. Ko poti ni več, postaje, ki jih iz V še dosežeš, določijo najmanjši prerez.":"<b>Notice:</b> you can also go through a pipe against the arrow if water is already flowing in it. Nothing flows backwards then: you only redirect that much water somewhere else. When there are no more paths, the stations you can still reach from V determine the minimum cut."
+}

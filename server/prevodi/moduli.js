@@ -8,6 +8,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import * as nodeModule from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { prevediHtml, prevediJson } from "./html.js";
 
 export const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLOVARJI = process.env.EVKLID_PREVOD_SLOVARJI || path.join(KOREN, "server", "prevodi", "en", "koda"); // spremenljivka: testi
@@ -145,12 +146,19 @@ export function modulZaBrskalnik(rel) {
   if (rel === "zasloni-vnaprej.js") return fs.readFileSync(abs, "utf8").replace(/"(\.\/[\w./-]+\.js)"/g, (_, u) => JSON.stringify(uvoz(u)));
   return pretvorjeno(abs, { uvoz, samoUvoz: !imaSlovar(abs) }, `brskalnik\0${rel}\0${imaSlovar(abs)}\0${podpisGrafa()}`);
 }
+/** Slike lekcije (.html) ali podatki 3D (.json) z angleškim besedilom; null, če datoteka nima slovarja. */
+export function podatkiZaBrskalnik(rel) {
+  const abs = path.join(PUBLIC, rel);
+  if (!abs.startsWith(PUBLIC + path.sep) || !imaSlovar(abs) || !fs.existsSync(abs)) return null;
+  const s = fs.readFileSync(abs, "utf8");
+  return rel.endsWith(".html") ? prevediHtml(s, slovar(abs)) : prevediJson(s, slovar(abs));
+}
 let podpis = null;
 const podpisGrafa = () => (podpis?.za === prevedeniModuli() ? podpis.v : (podpis = { za: prevedeniModuli(), v: crypto.createHash("sha1").update([...prevedeniModuli()].sort().join()).digest("hex") }).v);
 
 /** Del različice datotek aplikacije (server/app.js): nov prevod da novo različico, da service worker ne streže starih kopij. */
 export function oznakaPrevodov() {
-  const h = crypto.createHash("sha1").update(RAZLICICA);
+  const h = crypto.createHash("sha1").update(RAZLICICA).update(fs.readFileSync(new URL("./html.js", import.meta.url)));
   try {
     for (const f of fs.readdirSync(SLOVARJI, { recursive: true }).sort()) {
       if (!f.endsWith(".json")) continue;

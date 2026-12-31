@@ -1,0 +1,15 @@
+{
+"Skica: Malonil-CoA odpira in zapira pot v mitohondrij":"Sketch: malonyl-CoA opens and closes the way into the mitochondrion",
+"<b class=\"ime\">Ena molekula, dve poti</b>":"<b class=\"ime\">One molecule, two pathways</b>",
+"<b>Napovej:</b> kaj bi se v jetrni celici zgodilo po obroku, če CPT1 malonil-CoA ne bi zaznal?":"<b>Predict:</b> what would happen in a liver cell after a meal if CPT1 did not sense malonyl-CoA?",
+"Najprej premakni drsnik od obroka do stradanja. Nato se vrni k obroku in izklopi zavoro.":"First move the slider from a meal to starvation. Then go back to the meal and switch the brake off.",
+"Inzulin → glukagon":"Inzulin → glukagon",
+"Zavora deluje":"The brake works",
+"Brez zavore na CPT1":"No brake on CPT1",
+"Aktivnost ACC (sinteza)":"ACC activity (synthesis)",
+"Skozi CPT1, od 100 acil-CoA":"Through CPT1, out of 100 acyl-CoA",
+"Acetil-CoA iz β-oksidacije":"Acetyl-CoA from β-oxidation",
+"Ketonska telesa":"Ketone bodies",
+"<b>Opazi:</b> hormon CPT1 ne odpre neposredno. Ugasne ACC, malonil-CoA pade in šele zato se odpre pot v matriks. Ketonska telesa nastanejo, ko je acetil-CoA več, kot ga sprejme citratni cikel.":"<b>Notice:</b> the hormone does not open CPT1 directly. It switches off ACC, malonyl-CoA falls, and only then does the way into the matrix open. Ketone bodies form when there is more acetyl-CoA than the citric acid cycle can take.",
+"Poenostavljen model s 100 molekulami palmitoil-CoA: vsaka da 8 acetil-CoA, za eno ketonsko telo se porabita dva. Odziv CPT1 na malonil-CoA in zmogljivost cikla sta izbrana tako, da kažeta smer sprememb; nista izmerjeni vrednosti. Širina puščice je sorazmerna s tokom ogljika.":"A simplified model with 100 molecules of palmitoyl-CoA: each gives 8 acetyl-CoA, and one ketone body uses up two. The response of CPT1 to malonyl-CoA and the capacity of the cycle are chosen so that they show the direction of the changes; they are not measured values. The width of an arrow is proportional to the flow of carbon."
+}

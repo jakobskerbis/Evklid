@@ -1,0 +1,14 @@
+{
+"Lij ločnik z etrom zgoraj in vodo spodaj pri pH 1,0. Amin v etru: pod 0,1 %. V vodi je nenabitega pod 0,1 %. Nečistoča je v etru. Graf ob liju kaže, da se amin preseli pri pH 7,8.":"A separating funnel with ether on top and water below at pH 1.0. Amine in ether: below 0.1 %. Uncharged fraction in the water: below 0.1 %. The impurity is in the ether. The graph next to the funnel shows that the ammine moves across at pH 7.8.",
+"eter":"ether",
+"voda":"water",
+"Delež v %":"Fraction in %",
+"pH vode":"pH of the water",
+"R–NH₂, nenabit":"R–NH₂, uncharged",
+"R–NH₃⁺, nabit":"R–NH₃⁺, charged",
+"etrska nečistoča":"impurity in ether",
+"amin v etru":"ammine in ether",
+"nenabiti delež v vodi":"uncharged fraction in water",
+"pod 0,1 %":"below 0.1 %",
+"Amin v etru":"Amine in ether"
+}

@@ -297,6 +297,7 @@
 "disperzijske sile":"dispersion forces",
 "vodikove vezi":"hydrogen bonds",
 "hidridi":"hydrides",
+"perioda":"period",
 "<p>Vrelišča spojin z vodikom večinoma naraščajo s periodo (večje molekule, močnejše disperzijske sile). <b>H₂O, HF in NH₃</b> pa močno odstopajo navzgor: med njihovimi molekulami so <b>vodikove vezi</b>.</p><p class=\"muted\">Brez vodikovih vezi bi voda vrela pri približno −80 °C in na Zemlji ne bi bilo tekoče vode.</p>":"<p>The boiling points of compounds with hydrogen mostly rise with the period (larger molecules, stronger dispersion forces). But <b>H₂O, HF and NH₃</b> lie far above the trend: there are <b>hydrogen bonds</b> between their molecules.</p><p class=\"muted\">Without hydrogen bonds water would boil at approximately −80 °C, and there would be no liquid water on Earth.</p>",
 "<p><b>⟨1⟩</b>: M = ⟨2⟩ g/mol, vrelišče ⟨3⟩ °C, prevladujejo ⟨4⟩.</p>":"<p><b>⟨1⟩</b>: M = ⟨2⟩ g/mol, boiling point ⟨3⟩ °C, main forces: ⟨4⟩.</p>",
 "<p class=\"muted\">Klikni stolpec za podrobnosti. Barva pove vrsto sil: turkizna disperzijske, vijolična dipol-dipol, rdeča vodikove vezi.</p>":"<p class=\"muted\">Click a bar for details. The colour shows the type of force: turquoise dispersion, purple dipole–dipole, red hydrogen bonds.</p>",
@@ -318,5 +319,6 @@
 "ox. število":"ox. number",
 "spojina ali ion":"compound or ion",
 "Pokaži rešitev":"Show solution",
-"Določi oksidacijsko število mangana v KMnO₄ in kroma v K₂Cr₂O₇. V kateri spojini ima kisik pozitivno oksidacijsko število?":"Work out the oxidation number of manganese in KMnO₄ and of chromium in K₂Cr₂O₇. In which compound does oxygen have a positive oxidation number?"
+"Določi oksidacijsko število mangana v KMnO₄ in kroma v K₂Cr₂O₇. V kateri spojini ima kisik pozitivno oksidacijsko število?":"Work out the oxidation number of manganese in KMnO₄ and of chromium in K₂Cr₂O₇. In which compound does oxygen have a positive oxidation number?",
+"dipol-dipol":"dipole–dipole"
 }

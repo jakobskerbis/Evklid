@@ -6,12 +6,12 @@
 "levo: zamira":"left: dies away",
 "desno: narašča":"right: grows",
 "par":"pair",
-"Ničle v kompleksni ravnini":"Zeros in the complex plane",
+"Ničle v kompleksni ravnini":"Roots in the complex plane",
 "čas (ms)":"time (ms)",
 "Odmik napetosti na izhodu":"Deviation of the output voltage",
-"K = ⟨1⟩, par ničel ⟨2⟩":"K = ⟨1⟩, pair of zeros ⟨2⟩",
-"⟨1⟩, ojačenje ⟨2⟩. Par ničel ⟨3⟩⟨4⟩. ⟨5⟩":"⟨1⟩, gain ⟨2⟩. Pair of zeros ⟨3⟩⟨4⟩. ⟨5⟩",
+"K = ⟨1⟩, par ničel ⟨2⟩":"K = ⟨1⟩, pair of roots ⟨2⟩",
+"⟨1⟩, ojačenje ⟨2⟩. Par ničel ⟨3⟩⟨4⟩. ⟨5⟩":"⟨1⟩, gain ⟨2⟩. pair of roots ⟨3⟩⟨4⟩. ⟨5⟩",
 "Dva člena":"Two stages",
 "Trije členi":"Three stages",
-", realna ničla ⟨1⟩":", real zero ⟨1⟩"
+", realna ničla ⟨1⟩":", real root ⟨1⟩"
 }

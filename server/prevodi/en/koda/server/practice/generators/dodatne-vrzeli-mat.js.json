@@ -597,6 +597,8 @@
 "Obe strani kvadriraj in preveri rešitev.":"Square both sides and check the solution.",
 "Obe strani dvigni na tretjo potenco.":"Raise both sides to the third power.",
 "Preizkus: ⟨1⟩":"Check: ⟨1⟩",
+"kocka":"cube",
+"krogla":"sphere",
 "Prostornina kocke je $V = ⟨1⟩\\ \\mathrm{cm^3}$. Koliko meri njen rob? Zaokroži na dve decimalki.":"The volume of a cube is $V = ⟨1⟩\\ \\mathrm{cm^3}$. How long is its edge? Round to two decimal places.",
 "Rob ni tretjina prostornine: a = ∛V.":"The edge is not a third of the volume: a = ∛V.",
 "Prostornina kocke je a³, zato potrebuješ tretji koren.":"The volume of a cube is a³, so you need the cube root.",

@@ -1,0 +1,14 @@
+{
+"Skica: Kdaj gre vatmeter pod ničlo":"Sketch: When the wattmeter drops below zero",
+"<b class=\"ime\">Kdaj gre vatmeter pod ničlo</b>":"<b class=\"ime\">When the wattmeter drops below zero</b>",
+"Simetrično breme na 400 V jemlje ves čas 5 A, spreminja se le fazni kot φ. <b>Napovej:</b> pri katerem kotu en vatmeter kaže nič, čeprav tok teče?":"A symmetrical load at 400 V draws 5 A all the time; only the phase angle φ changes. <b>Predict:</b> at which angle does one wattmeter read zero even though current is flowing?",
+"Zavrti kazalec toka <i>I</i>₁, <i>I</i>₃ se vrti z njim.":"Turn the current phasor <i>I</i>₁; <i>I</i>₃ turns with it.",
+"Fazni kot φ":"Phase angle φ",
+"Fazni kot φ =":"Phase angle φ =",
+"Kot med <i>U</i>₁₂ in <i>I</i>₁":"Angle between <i>U</i>₁₂ and <i>I</i>₁",
+"Kot med <i>U</i>₃₂ in <i>I</i>₃":"Angle between <i>U</i>₃₂ and <i>I</i>₃",
+"Vsota <i>P</i>₁ + <i>P</i>₃":"Sum <i>P</i>₁ + <i>P</i>₃",
+"Prava moč 3<i>U</i><sub>f</sub><i>I</i> cos φ":"True power 3<i>U</i><sub>f</sub><i>I</i> cos φ",
+"<b>Opazi:</b> vatmeter kaže nič, ko sta njegova napetost in tok pravokotna, in manj kot nič, ko je kot med njima večji od 90°. Vsota s predznakom je pri vsakem kotu prava moč.":"<b>Notice:</b> a wattmeter reads zero when its voltage and current are perpendicular, and less than zero when the angle between them is greater than 90°. The sum with signs is the true power at every angle.",
+"Modro, polno: W₁ z <i>U</i>₁₂ in <i>I</i>₁. Oranžno, črtkano: W₃ z <i>U</i>₃₂ in <i>I</i>₃. Sivo: fazne napetosti. Dolžine napetosti in tokov niso v istem merilu. Odčitki so zaokroženi na 1 W, zato se seštevek lahko razlikuje za 1 W. Negativen φ pomeni, da tok prehiteva napetost.":"Blue, solid: W₁ with <i>U</i>₁₂ and <i>I</i>₁. Orange, dashed: W₃ with <i>U</i>₃₂ and <i>I</i>₃. Grey: phase voltages. The lengths of voltages and currents are not on the same scale. The readings are rounded to 1 W, so the sum may differ by 1 W. A negative φ means that the current leads the voltage."
+}

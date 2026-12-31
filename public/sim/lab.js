@@ -358,7 +358,7 @@ export const faktorDeset = (x, prava) => {
 export function napoved(o) {
   const stevilo = !o.moznosti;
   const moznosti = () => (typeof o.moznosti === "function" ? o.moznosti() : o.moznosti) || [];
-  const enota = (o.enota || "").replace(/^-/, ""); // »-krat«: brez presledka za številom (2-krat), v oznaki polja »krat«
+  const enota = o.enota === "-krat" ? "krat" : o.enota || ""; // »-krat«: brez presledka za številom (2-krat), v oznaki polja »krat«
   const vprasanje = () => (typeof o.vprasanje === "function" ? o.vprasanje() : o.vprasanje);
   let v = null, txt = "", zaprto = false, kljuc = null;
   const tekst = h("p", { class: "lab-q-text", html: vprasanje() });

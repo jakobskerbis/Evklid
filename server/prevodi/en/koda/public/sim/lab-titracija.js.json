@@ -41,6 +41,8 @@
 "izračunana koncentracija kisline v mol na liter":"calculated acid concentration in moles per litre",
 "Preveri koncentracijo":"Check the concentration",
 "⟨1⟩; ⟨2⟩, ⟨3⟩. Vzemi povprečje titracij, ki se ujemajo.":"⟨1⟩; ⟨2⟩, ⟨3⟩. Take the mean of the titrations that agree.",
+"c(\\text{kisline}) = \\frac{c(\\mathrm{NaOH}) \\cdot V(\\mathrm{NaOH})}{V(\\text{vzorca})}":"c(\\text{acid}) = \\frac{c(\\mathrm{NaOH}) \\cdot V(\\mathrm{NaOH})}{V(\\text{sample})}",
+"V(\\text{vzorca}) = 25{,}00⟨1⟩":"V(\\text{sample}) = 25.00⟨1⟩",
 "c(kisline) [mol/L]":"c(acid) [mol/L]",
 "1. Priprava":"1. Preparation",
 "2. Bireta (NaOH, 0,1000 mol/L)":"2. Burette (NaOH, 0.1000 mol/L)",
@@ -158,5 +160,6 @@
 "erlenmajerica od blizu":"conical flask close up",
 "zrak":"air",
 "elektroda":"electrode",
-"bela ploščica":"white tile"
+"bela ploščica":"white tile",
+"±0,02 pH":"±0.02 pH"
 }

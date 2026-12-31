@@ -1,0 +1,7 @@
+{
+"Bodejev diagram: amplituda je 1 pri 10,3 na sekundo, tam je fazna rezerva 32,7 stopinje; faza −180 stopinj je pri 22,4 na sekundo, tam je amplitudna rezerva 4,00.":"Bode plot: the amplitude is 1 at 10.3 per second, where the phase margin is 32.7 degrees; the phase is −180 degrees at 22.4 per second, where the gain margin is 4.00.",
+"faza":"phase",
+"Nyquistov diagram: krivulja seka negativno realno os pri −0,25, enotski krog pa 32,7 stopinje pod negativno realno osjo.":"Nyquist plot: the curve crosses the negative real axis at −0.25, and the unit circle 32.7 degrees below the negative real axis.",
+"Kot lopatice v prvih dveh sekundah po skoku. Stabilna: krivulja najbolj levo seka realno os pri −0,25, desno od −1. Lopatica preseže cilj, nato se umiri.":"Blade angle in the first two seconds after the step. Stable: the leftmost point where the curve crosses the real axis is −0.25, to the right of −1. The blade overshoots the target, then settles.",
+"napovej":"predict"
+}

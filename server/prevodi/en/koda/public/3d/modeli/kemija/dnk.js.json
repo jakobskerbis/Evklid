@@ -57,5 +57,8 @@
 "odprta":"open",
 "odprti":"open",
 "odprtih":"open",
-"Zaporedje":"Sequence"
+"Zaporedje":"Sequence",
+"5′-konec":"5′ end",
+"3′-konec":"3′ end",
+"⟨1⟩ (⟨2⟩)":"⟨1⟩ (⟨2⟩)"
 }

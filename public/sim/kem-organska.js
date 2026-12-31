@@ -21,23 +21,24 @@ const SKUPINE = {
   aminokislina: ["aminokisline", 2, false, "H₂N–CHR–COOH", "Imajo amino in karboksilno skupino. So gradniki beljakovin."],
   amid: ["amidi", 1, false, "RCONH₂", "Karbonilni C je vezan na –NH₂. Končnica <b>-amid</b>. Peptidna vez v beljakovinah je amidna."],
 };
-const TRIVIAL = { "metanojska kislina": "mravljična kislina", "etanojska kislina": "ocetna kislina", "butanojska kislina": "maslena kislina", propanon: "aceton", etanal: "acetaldehid", metanal: "formaldehid", eten: "etilen", etin: "acetilen" };
+// Ključ: skupina in število atomov C (ime samo je v angleškem modulu angleško).
+const TRIVIAL = { kislina1: "mravljična kislina", kislina2: "ocetna kislina", kislina4: "maslena kislina", keton3: "aceton", aldehid2: "acetaldehid", aldehid1: "formaldehid", alken2: "etilen", alkin2: "acetilen" };
 
 function nameOf(g, n, p, m) {
   const r = ROOT[n - 1];
   switch (g) {
-    case "alkan": return r + "an";
-    case "alken": return n <= 3 ? r + "en" : `${r}-${p}-en`;
-    case "alkin": return n <= 3 ? r + "in" : `${r}-${p}-in`;
-    case "alkohol": return n <= 2 ? r + "anol" : `${r}an-${p}-ol`;
+    case "alkan": return `${r}an`;
+    case "alken": return n <= 3 ? `${r}en` : `${r}-${p}-en`;
+    case "alkin": return n <= 3 ? `${r}in` : `${r}-${p}-in`;
+    case "alkohol": return n <= 2 ? `${r}anol` : `${r}an-${p}-ol`;
     case "halogenoalkan": return n <= 2 ? `kloro${r}an` : `${p}-kloro${r}an`;
-    case "aldehid": return r + "anal";
-    case "keton": return n <= 4 ? r + "anon" : `${r}an-${p}-on`;
-    case "kislina": return r + "anojska kislina";
+    case "aldehid": return `${r}anal`;
+    case "keton": return n <= 4 ? `${r}anon` : `${r}an-${p}-on`;
+    case "kislina": return `${r}anojska kislina`;
     case "ester": return `${ALKIL[m - 1]} ${r}anoat`;
-    case "amin": return n <= 2 ? r + "anamin" : `${r}an-${p}-amin`;
+    case "amin": return n <= 2 ? `${r}anamin` : `${r}an-${p}-amin`;
     case "aminokislina": return n === 2 ? "glicin (2-aminoetanojska kislina)" : n === 3 ? "alanin (2-aminopropanojska kislina)" : `2-amino${r}anojska kislina`;
-    case "amid": return r + "anamid";
+    case "amid": return `${r}anamid`;
   }
 }
 
@@ -172,7 +173,7 @@ export function organska(el, { groups = ["alkan", "alken", "alkin", "alkohol", "
   const info = () => {
     const nm = nameOf(g, n, p, m);
     const [ime, , , gen, txt] = SKUPINE[g];
-    out.innerHTML = `<p style="font-size:1.15em"><b>${nm}</b>${TRIVIAL[nm] ? ` (${TRIVIAL[nm]})` : ""} — ${formulaOf(g, n, m)}</p>
+    out.innerHTML = `<p style="font-size:1.15em"><b>${nm}</b>${TRIVIAL[g + n] ? ` (${TRIVIAL[g + n]})` : ""} — ${formulaOf(g, n, m)}</p>
       <p>${CAP(ime)}: ${txt} Splošna formula: ${gen}.</p>
       <p class="muted">Ime dobi spojina po najdaljši verigi C (${ROOT.slice(0, 4).join("-, ")}-…). Številke damo tako, da ima funkcionalna skupina ali večkratna vez čim manjšo številko.</p>`;
   };

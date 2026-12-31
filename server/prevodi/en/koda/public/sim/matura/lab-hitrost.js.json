@@ -1,8 +1,10 @@
 {
+"/Križ je še precej viden|Raztopina je že povsem motna/":"/The cross is still quite visible|The solution is already completely cloudy/",
 "Aktivacijska energija reakcije tiosulfata":"Activation energy of the thiosulfate reaction",
 "Določi aktivacijsko energijo reakcije natrijevega tiosulfata s klorovodikovo kislino. Izvedi poskus s tiosulfatom in križem. Čas, v katerem križ izgine, izmeri pri sobni temperaturi in v vodni kopeli, ki je vsaj ⟨1⟩ °C toplejša. Pri obeh temperaturah uporabi enako raztopino tiosulfata in pri vsaki izmeri vsaj dvakrat, tako da se časa ujemata na 5 %. Hitrost reakcije je obratno sorazmerna s časom. Pri reakciji nastaja dražljiv SO₂, zato delaj v zračnem prostoru. Plinska konstanta je R = 8,314 J/(mol K). Z Arrheniusovo enačbo izračunaj aktivacijsko energijo in oceni napako meritve.":"Determine the activation energy of the reaction of sodium thiosulfate with hydrochloric acid. Do the experiment with thiosulfate and the cross. Measure the time in which the cross disappears at room temperature and in a water bath that is at least ⟨1⟩ °C warmer. Use the same thiosulfate solution at both temperatures and measure at least twice at each, so that the two times agree within 5 %. The rate of reaction is inversely proportional to the time. The reaction produces the irritant gas SO₂, so work in a well-ventilated room. The gas constant is R = 8.314 J/(mol K). Use the Arrhenius equation to calculate the activation energy and estimate the error of the measurement.",
 "Meril si pri dveh temperaturah, ki se razlikujeta vsaj za ⟨1⟩ °C":"You measured at two temperatures that differ by at least ⟨1⟩ °C",
 "Vse meritve si naredil z enako raztopino tiosulfata":"You did all the measurements with the same thiosulfate solution",
 "Pri vsaki temperaturi si meril vsaj dvakrat in časa se ujemata na 5 %":"You measured at least twice at each temperature and the times agree within 5 %",
-"Nobene meritve nisi ustavil prezgodaj ali prepozno":"You did not stop any measurement too early or too late"
+"Nobene meritve nisi ustavil prezgodaj ali prepozno":"You did not stop any measurement too early or too late",
+"tiosulfat":"thiosulfate"
 }
