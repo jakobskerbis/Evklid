@@ -115,7 +115,8 @@ export function primerjajPrevod(izvor, prevod) {
       }
     });
   // Oznaka z besedo (V_velike, $\text{pot}$) je v prevodu prevedena; črke in indeksi so enaki.
-  const oznake = (l) => l.symbols.map((g) => g.keys.map((k) => k.replace(/(?<=_)\p{L}{2,}|\p{L}{3,}/gu, "¤")).join());
+  // Oznake posameznih nalog (blok v podrazdelku ###) štejejo v vrstnem redu datoteke, za njimi oznake lekcije.
+  const oznake = (l) => [...l.sections.flatMap((s) => (s.oznake || []).flatMap((o) => o.symbols)), ...l.symbols].map((g) => g.keys.map((k) => k.replace(/(?<=_)\p{L}{2,}|\p{L}{3,}/gu, "¤")).join());
   const oa = oznake(a), ob = oznake(b);
   const og = oznake(parseLesson(besedeVPrevodu(stripRacunBlocks(izvor))));
   if (oa.length !== ob.length || oa.some((k, i) => k !== ob[i] && og[i] !== ob[i])) n(`:::simboli: druge oznake kot v izvirniku: ${oa.map((k, i) => `${k} ≠ ${ob[i]}`).filter((_, i) => oa[i] !== ob[i] && og[i] !== ob[i]).slice(0, 3)}`);
