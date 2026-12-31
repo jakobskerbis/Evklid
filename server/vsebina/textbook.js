@@ -432,8 +432,10 @@ function readLesson(file, izvirnik) {
     shramba.delete(file);
     return null;
   }
+  // Prevod velja le za izvirnik, s katerim je bil primerjan: ob spremembi izvirnika ga primerjamo znova.
+  const izvor = izvirnik ? fs.statSync(izvirnik, { throwIfNoEntry: false })?.mtimeMs : undefined;
   const hit = shramba.get(file);
-  if (hit && hit.mtime === st.mtimeMs) {
+  if (hit && hit.mtime === st.mtimeMs && hit.izvor === izvor) {
     if (izvirnik) (shramba.delete(file), shramba.set(file, hit)); // LRU: na konec
     return hit.lesson;
   }
@@ -457,12 +459,12 @@ function readLesson(file, izvirnik) {
     const vir = readLesson(izvirnik)?.checks;
     if (!imamo) cache.delete(izvirnik);
     if (!vir || !enakaVprasanja(vir, lesson.checks)) {
-      shramba.set(file, { mtime: st.mtimeMs, lesson: null });
+      shramba.set(file, { mtime: st.mtimeMs, izvor, lesson: null });
       return null;
     }
     lesson.checks = lesson.checks.map((c, i) => vprasanjePrikaza(c, vir[i]));
   }
-  shramba.set(file, { mtime: st.mtimeMs, lesson });
+  shramba.set(file, { mtime: st.mtimeMs, izvor, lesson });
   if (izvirnik) while (shramba.size > PREVODOV_MAX) shramba.delete(shramba.keys().next().value);
   return lesson;
 }

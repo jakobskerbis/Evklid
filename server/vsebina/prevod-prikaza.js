@@ -135,9 +135,18 @@ export const vprasanjePrikaza = (c, izvirnik) =>
         wrong: c.wrong.map((w) => ({ ...w, answer: brezVejice(w.answer) })),
         vir: { q: izvirnik.q.replace(/^[ \t]*:::[\s\S]*?^[ \t]*:::[ \t]*$/gm, " ").trim(), unit: izvirnik.unit },
       };
-/** Napredek je shranjen po indeksu vprašanja: zastarel prevod z drugačnimi vprašanji se ne prikaže. */
+// »a.e.« je v prevodih »AU« ali (po priporočilu IAU) »au«.
+const enotaZaPrimerjavo = (u) => String(enotaPrikaza(u, "en") ?? "").replace(/\bau\b/g, "AU").replace(/\s+/g, " ").trim();
+/** Ali sta enota izvirnika in enota prevoda ista (»dni« in »days« sta, »g« in »kg« nista). */
+export const istaEnota = (a, b) => enotaZaPrimerjavo(a) === enotaZaPrimerjavo(b);
+const isto = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const enakoStevilo = (c, d) => c.value === d.value && c.tol === d.tol && isto(c.range, d.range) && istaEnota(c.unit, d.unit) && isto(c.wrong?.map((w) => [w.value, w.tol]), d.wrong?.map((w) => [w.value, w.tol]));
+/**
+ * Napredek je shranjen po indeksu vprašanja, sodba pa mora biti v obeh jezikih enaka: zastarel prevod z drugačnimi
+ * vprašanji, vrednostjo, dovoljenim odstopanjem, razponom, enoto ali tipičnimi napačnimi vrednostmi se ne prikaže (lekcija ostane slovenska).
+ */
 export const enakaVprasanja = (a, b) =>
-  a.length === b.length && a.every((c, i) => (c.type || "") === (b[i].type || "") && c.correct === b[i].correct && c.value === b[i].value && c.items?.length === b[i].items?.length && c.options?.length === b[i].options?.length);
+  a.length === b.length && a.every((c, i) => (c.type || "") === (b[i].type || "") && c.correct === b[i].correct && c.items?.length === b[i].items?.length && c.options?.length === b[i].options?.length && (c.type !== "stevilo" || enakoStevilo(c, b[i])));
 
 // Naslovi simulacij so v public/sim/katalog.js; angleški so v slovarju kode tega modula (server/prevodi/en/koda) ali med
 // imeni (server/prevodi/imena.js). Prevedejo se tudi napisi v opts (seznam poskusov v zbirki).

@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import katex from "katex";
 import { napakaIzraza } from "../../public/mat/izris.js";
 import { parseLesson, stripRacunBlocks } from "./textbook.js";
+import { istaEnota } from "./prevod-prikaza.js";
 import { drawingErrors, renderDrawing, DRAW_RE } from "./risbe.js";
 import { besedeFormule, besedeVPrevodu } from "./besede-formul.js";
 import { SYMBOLS_BLOCK_RE } from "../../public/formula-data.js";
@@ -104,7 +105,8 @@ export function primerjajPrevod(izvor, prevod) {
       if ((c.type || "") !== (d.type || "")) return n(`${q}: vrsta ${c.type || "izbira"} ≠ ${d.type || "izbira"}`);
       if (c.type === "stevilo") {
         if (c.value !== d.value || c.tol !== d.tol || String(c.range) !== String(d.range)) n(`${q}: ${c.value} ± ${c.tol} ≠ ${d.value} ± ${d.tol}`);
-        if (c.wrong.map((w) => w.value).join() !== d.wrong.map((w) => w.value).join()) n(`${q}: napačne vrednosti se razlikujejo`);
+        if (!istaEnota(c.unit, d.unit)) n(`${q}: enota ${c.unit} ≠ ${d.unit}`);
+        if (c.wrong.map((w) => `${w.value} ± ${w.tol}`).join() !== d.wrong.map((w) => `${w.value} ± ${w.tol}`).join()) n(`${q}: napačne vrednosti se razlikujejo`);
       } else if (c.type === "razvrsti") {
         if (c.items.length !== d.items.length) n(`${q}: elementov ${c.items.length} ≠ ${d.items.length}`);
         if (new Set(d.items).size !== d.items.length) n(`${q}: elementa razvrščanja sta v prevodu enaka`);
