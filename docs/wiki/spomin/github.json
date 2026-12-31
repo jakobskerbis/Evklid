@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1738,
+   "title": "Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-movcnb"
+   }
+  },
+  {
    "number": 1737,
    "title": "[nujno] Izpitne pole v angleščini",
    "draft": false,
@@ -218,7 +226,6 @@
   "1685": "združen 25. 12. 2026",
   "1688": "združen 29. 12. 2026",
   "1692": "združen 29. 12. 2026",
-  "1695": "združen 30. 12. 2026",
   "1696": "združen 30. 12. 2026",
   "1697": "združen 30. 12. 2026",
   "1699": "zaprt brez združitve",
@@ -230,21 +237,23 @@
   "1706": "združen 30. 12. 2026",
   "1708": "združen 30. 12. 2026",
   "1709": "združen 30. 12. 2026",
-  "1710": "združen 30. 12. 2026",
   "1714": "združen 30. 12. 2026",
   "1715": "združen 30. 12. 2026",
   "1717": "združen 31. 12. 2026",
   "1718": "združen 30. 12. 2026",
+  "1719": "združen 30. 12. 2026",
   "1723": "združen 31. 12. 2026",
   "1725": "združen 31. 12. 2026",
-  "1726": "združen 31. 12. 2026"
+  "1726": "združen 31. 12. 2026",
+  "1734": "združen 31. 12. 2026"
  },
  "stanjePr": {
   "1422": "**spor z main**, CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
-  "1471": "CI zelen"
+  "1471": "CI zelen",
+  "1738": "CI ni tekel"
  },
  "objavljeno": "6f13cd5aa20a",
  "neobjavljeno": [

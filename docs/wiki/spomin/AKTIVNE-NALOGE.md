@@ -1,7 +1,37 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6a66388847`. Vsebina nazadnje spremenjena: 2026-12-31 09:50 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6a66388847`. Vsebina nazadnje spremenjena: 2026-12-31 09:58 UTC.
+
+## Vzpostavi trajni projektni spomin Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
+- **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
+- **Naslednji korak:** Ko je CI zelen: združi #1738, objavi spletni wiki; nato četrtek 7. 1. 2027 tedenski in mesečni pregled s preizkusom izgube konteksta
+- **Veja:** `claude/project-thread-movcnb` na `b9cc7106124d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (odprt, CI ni tekel)
+
+## Izboljšaj UI/UX po celem Evklidu
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md)
+- **Naročilo:** j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v evklidu« (ta nit samo UI/UX; krogi 1–3 združeni in objavljeni 24. 12.). 30. 12. po naročilu koordinatorja: gumb »Začni test« v lekciji pod krogi Nazaj · Naprej na telefonu (#1633)
+- **Naslednji korak:** 31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA
+- **Veja:** `claude/project-thread-7p57za-12` na `NEPREVERJENO`; **PR:** [#1706](https://github.com/jakobskerbis/Evklid/pull/1706) (združen 30. 12. 2026)
+- **Neizvedeno in znane napake:** 2026-12-30 07:40Z: UX-198: lekcije z več povezavami, nemščina na 360 × 640, povečano besedilo
+
+## Naredi zvezek, ki bere in riše natančno
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
+- **Naročilo:** Zvezek bere rokopis in riše natančno
+- **Naslednji korak:** Čaka novo najdbo ali naročilo j
+- **Veja:** `main` na `6a663888476c`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
+
+## Prevzemi delo profila B
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** koordinacija med profiloma; [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md)
+- **Naročilo:** Vse, kar je prej vodil koordinator B; nova navodila j v živi del
+- **Naslednji korak:** Ob novem trajnem navodilu j ga zapiši z ukazom odlocitev (velja takoj za oba profila); 6. 1. ob 9.00 naslednji tedenski krog 3D kosti (#587, NE ZDRUŽI)
+- **Veja:** `main` na `6a663888476c`
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: docs/pilot-pripravljenost.md je iz 1. 12.: našteva 6 P1, zdaj jih je 9
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -56,41 +86,11 @@
 - **Veja:** `(ločen HEAD)` na `1040173836fd`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
-## Izboljšaj UI/UX po celem Evklidu
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md)
-- **Naročilo:** j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v evklidu« (ta nit samo UI/UX; krogi 1–3 združeni in objavljeni 24. 12.). 30. 12. po naročilu koordinatorja: gumb »Začni test« v lekciji pod krogi Nazaj · Naprej na telefonu (#1633)
-- **Naslednji korak:** 31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA
-- **Veja:** `claude/project-thread-7p57za-12` na `b6a31212e0b3`; **PR:** [#1706](https://github.com/jakobskerbis/Evklid/pull/1706) (združen 30. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 07:40Z: UX-198: lekcije z več povezavami, nemščina na 360 × 640, povečano besedilo
-
-## Vzpostavi trajni projektni spomin Evklida
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
-- **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
-- **Naslednji korak:** končno poročilo j; nato tedensko vzdrževanje ob četrtkih
-- **Veja:** `claude/project-thread-movcnb` na `1fa0f7a0f7aa`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026)
-
-## Naredi skener zanesljiv
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** skener; [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md)
-- **Naročilo:** Skener naj bere in računa zanesljivo; j, 30. 12. 2026: popravi AUDIT-326, 328, 337 (P1), 339 in 350
-- **Naslednji korak:** Združi #1710 ob zelenem CI po vrsti s table; lastnik zapis preveri in dopolni
-- **Veja:** `claude/project-thread-0kda1p` na `1ae61e71d922`; **PR:** [#1695](https://github.com/jakobskerbis/Evklid/pull/1695) (združen 30. 12. 2026), [#1710](https://github.com/jakobskerbis/Evklid/pull/1710) (združen 30. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: znan robni primer 2^3^2/2 m
-
 ## Naredi wiki za razvoj Evklida
 
 - **Stanje:** PREMOR; **profil:** A; **področje:** wiki; [Naredi wiki za razvoj Evklida](niti/naredi-wiki-za-razvoj-evklida.md)
 - **Naročilo:** Wiki za razvoj (Obsidian, iPad, Android) in tedenski pregled izboljšav (ponedeljek)
 - **Naslednji korak:** Ponedeljkov pregled izboljšav; po združitvi prevzame objavo spletnega wikija ob spremembah
-- **Veja:** `main` na `c03f88307882`
-
-## Naredi zvezek, ki bere in riše natančno
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
-- **Naročilo:** Zvezek bere rokopis in riše natančno
-- **Naslednji korak:** Po združitvi #1695 preveri Zvezek; sicer čaka novo naročilo j
 - **Veja:** `main` na `c03f88307882`
 
 ## Dokončaj modularizacijo in varnost strežnika
@@ -99,14 +99,6 @@
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
 - **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
-
-## Prevzemi delo profila B
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** koordinacija med profiloma; [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md)
-- **Naročilo:** Vse, kar je prej vodil koordinator B; nova navodila j v živi del
-- **Naslednji korak:** Ob novem trajnem navodilu j ga zapiši (do združitve orodij v živi del); ob spremembi stanja P1 posodobi pilot-pripravljenost
-- **Veja:** `main` na `a996fc0555b2`
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: docs/pilot-pripravljenost.md je iz 1. 12.: našteva 6 P1, zdaj jih je 9
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
@@ -120,6 +112,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami · veja `claude/project-thread-movcnb`
 - [#1737](https://github.com/jakobskerbis/Evklid/pull/1737) [nujno] Izpitne pole v angleščini · veja `claude/project-thread-kz8mvz`
 - [#1735](https://github.com/jakobskerbis/Evklid/pull/1735) Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) · veja `claude/project-thread-onj59l-n539-deset`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
