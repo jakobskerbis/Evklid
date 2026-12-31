@@ -6,4 +6,13 @@ async function poslano(p, okvir, kaj) {
   if (await p.locator(okvir).count()) throw new Error(`${kaj} se ni poslala`);
 }
 
-module.exports = { poslano };
+// »Hvala« po prijavi (3,5 s, app.js toast) ne sme ostati na posnetku naslednjega zaslona: postavilo se je ob prejšnjem.
+const obvestiloIzgine = (p) =>
+  p
+    .waitForFunction(() => {
+      const t = document.querySelector("#toast");
+      return !t || t.hidden || !t.getClientRects().length;
+    }, null, { timeout: 6000 })
+    .catch(() => {});
+
+module.exports = { poslano, obvestiloIzgine };

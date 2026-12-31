@@ -25,7 +25,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const playwright = require("playwright");
 const { tinyPdf, SAMPLE } = require("../test/fixtures/tiny-pdf.cjs");
-const { poslano } = require("./preverjanje/prijava-poslana.cjs");
+const { poslano, obvestiloIzgine } = require("./preverjanje/prijava-poslana.cjs");
 
 const ROOT = path.join(__dirname, "..");
 const args = process.argv.slice(2);
@@ -882,7 +882,7 @@ async function textbook(p, label) {
   await click(p, "#tb-back");
   // Obvestilo »Hvala« po prijavi napake (3,5 s, app.js toast) je lahko na hitrem stroju še vidno: posnetek iskanja
   // naj ga ne zajame (CI #1243, racunalnik-1). Tapi gredo skozenj (pointer-events: none).
-  await p.waitForFunction(() => { const t = document.querySelector("#toast"); return !t || t.hidden || !t.getClientRects().length; }, null, { timeout: 6000 }).catch(() => {});
+  await obvestiloIzgine(p);
   await p.fill("#tb-q", "ulom");
   await settle(p, 500);
   await screen(p, `ucbenik-iskanje-${label}`);
@@ -1127,6 +1127,7 @@ async function okna(p, label) {
   await screen(p, `klepet-prijava-${label}`);
   await click(p, "#view-chat .bug-box .rep-send", { wait: 100 });
   await poslano(p, "#view-chat .bug-box", "skrbnikova prijava napake");
+  await obvestiloIzgine(p);
   // Skrbnik: »Predlagaj novo funkcijo« (žarnica) zamenja odprt obrazec za napako in pošlje zahtevo (kind = feature).
   await click(p, "#chat-bug", { wait: 150 });
   await click(p, "#chat-idea", { wait: 150 });
@@ -1137,6 +1138,7 @@ async function okna(p, label) {
   await screen(p, `klepet-funkcija-${label}`);
   await click(p, "#view-chat .bug-box .rep-send", { wait: 100 });
   await poslano(p, "#view-chat .bug-box", "skrbnikova zahteva za novo funkcijo");
+  await obvestiloIzgine(p);
   await p.fill("#input", "Pokaži periodni sistem");
   await click(p, "#send", { wait: 300 });
   await expectVisible(p, '.okno[data-view="graph"] #graph-slot .pse, .okno[data-view="graph"] #graph-slot > *', "kalkulator v oknu po ukazu inštruktorju", 8000);
