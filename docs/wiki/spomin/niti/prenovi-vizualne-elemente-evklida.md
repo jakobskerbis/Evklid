@@ -6,7 +6,7 @@ veja: claude/project-thread-fkdbjx
 commit: a9e747637501
 pr: ["1714", "1717"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T06:06Z
+posodobljeno: 2026-12-31T06:16Z
 prebral: 2026-12-31T06:03Z
 ---
 # Prenovi vizualne elemente Evklida
@@ -17,11 +17,11 @@ Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
 
 ## Zdaj
 
-Globina (#1714) je na evklid.app (razlicica a515457c); preverjena pristajalna stran na telefonu, brez napak. #1717 usklajen z main (a9e74763), CI teče.
+#1717 (AUDIT-387) združen 31. 12. 2026; #1714 je v živo.
 
 ## Naslednji korak
 
-Ko je CI zelen: squash #1717 (j odobril), SHA v nit revizije. Nato 1. 1. po 5. uri preveri #1717 na evklid.app in zapri nit.
+1. 1. po 5. uri preveri #1717 na evklid.app in zapri nit.
 
 ## Navodila j v tej niti
 
@@ -34,6 +34,7 @@ Ko je CI zelen: squash #1717 (j odobril), SHA v nit revizije. Nato 1. 1. po 5. u
 
 ## Opravljeno
 
+- 2026-12-31 06:16Z: #1717 združen, CI zelen na a9e74763
 - 2026-12-31 06:06Z: #1714 v živo preverjen 31. 12. 2026 06:05 UTC
 - 2026-12-30 17:04Z: PR #1714 združen 30. 12. 2026 (d84413e1a), CI zelen
 
@@ -43,4 +44,4 @@ Ko je CI zelen: squash #1717 (j odobril), SHA v nit revizije. Nato 1. 1. po 5. u
 
 ## Neshranjene spremembe
 
-5 datotek ni v commitu in jih izguba vsebnika izbriše: `docs/wiki/Navodila.md`, `docs/wiki/Odlocitve.md`, `docs/wiki/odlocitve/ADR-000163.md`, `docs/wiki/samodejno/register-odlocitev.md`, `docs/wiki/spomin/ZAVRNJENE-RESITVE.md`
+Delovna mapa je čista.
