@@ -417,7 +417,7 @@ Vsak ulomek v oklepaju ima v imenovalcu potenco $x$, zato gre proti $0$, ko $|x|
 - Le ob $t = 1$ in $t = 6$.
 ~ Takrat je temperatura natanko $0\,^\circ\mathrm{C}$. Pod lediščem pomeni $T < 0$.
 + Le po $t = 6$, torej po polnoči.
-> Za $t > 6$ je $(t - 6) > 0$ in $(t - 1)^2 > 0$, pred njima pa $-0{,}1$, zato $T < 0$; npr. $T(7) = -3{,}6\,^\circ\mathrm{C}$. Pri sodi ničli $1$ se predznak ne zamenja, zato je pred $t = 6$ temperatura nad lediščem.
+> Za $t > 6$ je $(t - 6) > 0$ in $(t - 1)^2 > 0$, pred njima pa $-0{,}1$, zato $T < 0$; npr. $T(7) = -3{,}6\,^\circ\mathrm{C}$. Pri sodi ničli $1$ se predznak ne zamenja, zato temperatura pred $t = 6$ ni pod lediščem.
 
 ? (višja raven) O ničlah ne vemo ničesar, imamo le meritve z različnimi časi. Najmanj koliko meritev potrebujemo, da enolično določimo model s polinomom četrte stopnje?
 = 5 | 0

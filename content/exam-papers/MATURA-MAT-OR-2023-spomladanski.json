@@ -332,7 +332,7 @@
       }
      ],
      "scoring": "1 t. za uporabo zveze $\\sin^2\\alpha + \\cos^2\\alpha = 1$ (ali Pitagorovega izreka), 1 t. za $\\sin^2\\alpha = \\frac{225}{289}$ oz. $|\\sin\\alpha| = \\frac{15}{17}$, 1 t. za negativni predznak z utemeljitvijo (četrti kvadrant), 1 t. za adicijski izrek, 1 t. za pravilno vstavljene vrednosti $\\cos\\frac{\\pi}{6}$ in $\\sin\\frac{\\pi}{6}$, 1 t. za rezultat $\\frac{8\\sqrt{3} + 15}{34}$.",
-     "mistake": "Pozabljen predznak: $\\sin\\alpha = +\\frac{15}{17}$ velja v prvem in drugem kvadrantu, v četrtem pa je sinus negativen. Napačen je tudi zapis $\\cos\\left(\\alpha + \\frac{\\pi}{6}\\right) = \\cos\\alpha + \\cos\\frac{\\pi}{6}$: kosinus vsote ni vsota kosinusov."
+     "mistake": "Pozabljen predznak: $\\sin\\alpha = +\\frac{15}{17}$ bi veljalo za kot v prvem kvadrantu, v četrtem pa je sinus negativen. Napačen je tudi zapis $\\cos\\left(\\alpha + \\frac{\\pi}{6}\\right) = \\cos\\alpha + \\cos\\frac{\\pi}{6}$: kosinus vsote ni vsota kosinusov."
     }
    ]
   },

@@ -269,7 +269,7 @@ Zakaj so dovoljene le nekatere frekvence? Val gre od enega konca do drugega in n
 ~ Formula je prava: večja masa na dolžino pomeni počasnejši val, zato je $m$ v imenovalcu.
 + Maso je vstavila v gramih; v kilogramih je $0{,}002\,\mathrm{kg}$ in $c \approx 112\,\mathrm{m/s}$.
 - Napake ni, $3{,}5\,\mathrm{m/s}$ je običajna hitrost na struni.
-~ Na napetih strunah so hitrosti od več deset do več sto metrov na sekundo. $3{,}5\,\mathrm{m/s}$ je hitrost hoje.
+~ Na napetih strunah so hitrosti od več deset do več sto metrov na sekundo. $3{,}5\,\mathrm{m/s}$ je hitrost lahkotnega teka.
 > $c = \sqrt{\frac{50\,\mathrm{N} \cdot 0{,}5\,\mathrm{m}}{0{,}002\,\mathrm{kg}}} = \sqrt{12\,500}\,\mathrm{m/s} \approx 112\,\mathrm{m/s}$.
 
 ? Struni A in B sta enako dolgi in nihata z isto frekvenco, kot kaže slika. Kako se primerjata hitrosti valovanja na njiju?

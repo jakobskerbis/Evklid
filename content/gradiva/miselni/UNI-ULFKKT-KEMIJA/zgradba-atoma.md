@@ -4,7 +4,7 @@ stanje: osnutek
 ---
 - Delci v atomu
   - $Z$ protoni, $A$ nukleoni, izotopi
-  - jedro $10^{-15}\,\mathrm{m}$, atom $10^{-10}\,\mathrm{m}$
+  - jedro $10^{-15}$–$10^{-14}\,\mathrm{m}$, atom $10^{-10}\,\mathrm{m}$
 - Kvantizirana energija
   - vodik: $E_n = -2{,}179 \cdot 10^{-18}\,\mathrm{J}/n^2$
   - foton: $\Delta E = h\nu = hc/\lambda$

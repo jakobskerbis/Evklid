@@ -66,7 +66,7 @@ Standardni potenciali veljajo za čiste kovine v raztopini lastnih ionov s konce
 
 *Preveri:* Bakrena cev in jeklena objemka sta v stiku. Kaj korodira? (Odgovor: jeklo, ker ima bolj negativen potencial.)
 
-**Gradnik 5: koliko kovine odnese tok.** Vsak ion, ki zapusti anodo, odnese $z$ elektronov. Po **Faradayevem zakonu** je masa raztopljene kovine
+**Gradnik 5: koliko kovine odnese tok.** Vsak ion, ki zapusti anodo, pusti v kovini $z$ elektronov. Po **Faradayevem zakonu** je masa raztopljene kovine
 
 $$m = \frac{I\,t\,M}{z\,F}$$
 
@@ -127,7 +127,7 @@ $\Delta E = E_k - E_a$; anoda je kovina z bolj negativnim standardnim potencialo
 Jekleno sidro v vlažnem zidu korodira s stalnim tokom $2\,\mathrm{mA}$. Koliko železa izgubi v enem letu (365 dni)? Železo se oksidira v $\mathrm{Fe^{2+}}$.
 
 **Podatki:** $I = 2\,\mathrm{mA}$, $t = 365\,\mathrm{d}$, $M = 55{,}85\,\mathrm{g/mol}$, $z = 2$, $F = 96\,485\,\mathrm{C/mol}$
-**Iščemo:** masa $m$
+**Iščemo:** maso $m$
 
 :::formula
 $m = \dfrac{I\,t\,M}{z\,F}$

@@ -1,5 +1,5 @@
 ---
-izvirnik: 0de02c308bc3
+izvirnik: f0590f26b226
 stanje: preverjeno
 avtor: AI
 ---
@@ -352,6 +352,6 @@ r_\mathrm{MgO} | distance between the ions in MgO | | m
 F_\mathrm{NaCl} | force between the ions in NaCl | | N
 F_\mathrm{MgO} | force between the ions in MgO | | N
 p_\mathrm{i} | fraction of ionic character | p_\mathrm{i} = 1 - e^{-0.25\,(\Delta\chi)^2} | – | between $0$ and $1$
-\Delta\chi | electronegativity difference | \Delta\chi = |\chi_A - \chi_B| | –
+\Delta\chi | electronegativity difference | \Delta\chi = \lvert\chi_A - \chi_B\rvert | –
 \chi_A, \chi_B | electronegativities of atoms A and B | | – | Pauling scale
 :::

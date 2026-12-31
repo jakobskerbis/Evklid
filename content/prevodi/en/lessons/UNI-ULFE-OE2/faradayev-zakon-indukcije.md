@@ -1,5 +1,5 @@
 ---
-izvirnik: c2f08db36007
+izvirnik: 5f4e88fc9c82
 stanje: preverjeno
 avtor: AI
 ---
@@ -198,7 +198,7 @@ $\hat u = 100 \cdot 0.25 \cdot 0.020 \cdot 157.1 \approx 78.5\,\mathrm{V}$, $U =
 - **Lenz's law as “it opposes the field”.** The induced current does not oppose the field but the change in flux. When the flux is decreasing, the induced current even strengthens the field.
 - **Forgetting the number of turns or the angle.** The flux through one turn is $BA\cos\alpha$, the flux linkage $N$ times greater. If you forget $N$, the result is wrong by a factor of $N$.
 - **Taking the flux density near a conductor as constant.** For a loop next to a cable you must not take $B$ in the middle of the loop and multiply it by the area. The field falls as $1/r$, which is where the logarithm comes from.
-- **Flux from a measurement without the integral.** In Example 2 the greatest value of the voltage times the time is not enough. The flux is the area under the curve $u(t)$.
+- **Flux from a measurement without the integral.** In Example 2 the greatest value of the voltage times the time is not enough. The change in flux is the area under the curve $u(t)$.
 
 ## Povzetek
 

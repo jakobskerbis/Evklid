@@ -1,11 +1,11 @@
 ---
-izvirnik: 892cf71ecbe0
+izvirnik: d711b49aa646
 avtor: AI
 stanje: osnutek
 ---
 - Particles in the atom
   - $Z$ protons, $A$ nucleons, isotopes
-  - nucleus $10^{-15}\,\mathrm{m}$, atom $10^{-10}\,\mathrm{m}$
+  - nucleus $10^{-15}$–$10^{-14}\,\mathrm{m}$, atom $10^{-10}\,\mathrm{m}$
 - Quantised energy
   - hydrogen: $E_n = -2.179 \cdot 10^{-18}\,\mathrm{J}/n^2$
   - photon: $\Delta E = h\nu = hc/\lambda$

@@ -315,7 +315,7 @@ $K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$ je ionski produkt vode. Ocetna kislina ima
 
 Hidrogenkarbonatni ion ima kot kislina $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato je karbonatni ion precej močnejša baza: $K_\mathrm{b} \approx 2{,}1 \cdot 10^{-4}$. Raztopina $\mathrm{Na_2CO_3}$ s koncentracijo $0{,}10\,\mathrm{mol/L}$ ima pH okoli $11{,}7$.
 
-Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}5 \cdot 10^{-7}$, torej $K_\mathrm{b} \approx 2{,}2 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.
+Kot baza ima $\mathrm{HCO_3^-}$ konstanto $K_\mathrm{b} = K_\mathrm{w} / K_\mathrm{a}(\mathrm{H_2CO_3})$, kjer je $K_\mathrm{a}(\mathrm{H_2CO_3}) = 4{,}3 \cdot 10^{-7}$, torej $K_\mathrm{b} \approx 2{,}3 \cdot 10^{-8}$. To je več od njegove $K_\mathrm{a} = 4{,}7 \cdot 10^{-11}$, zato prevlada sprejemanje protona.
 
 ## Preveri se
 

@@ -1,5 +1,5 @@
 ---
-izvirnik: 42cc061c9429
+izvirnik: 18ee326ce298
 stanje: preverjeno
 avtor: AI
 ---
@@ -486,7 +486,7 @@ C | oriented curve | |
 t | parameter of the curve | |
 a, b | initial and final values of the parameter | | | for the rectangle the limits for $x$
 c, d | limits of the rectangle for $y$ | |
-s | length of the curve | ds = |\dot{\vec r}|\,dt | m
+s | length of the curve | ds = \lvert\dot{\vec r}\rvert\,dt | m
 \varphi | potential of the field | \nabla\varphi = \vec F |
 A, B | start and end points of the path | |
 x, y, z | coordinates | | m

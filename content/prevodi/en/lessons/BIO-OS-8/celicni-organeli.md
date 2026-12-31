@@ -1,5 +1,5 @@
 ---
-izvirnik: 364992772b99
+izvirnik: 454682564550
 stanje: preverjeno
 avtor: AI
 ---
@@ -231,7 +231,7 @@ At noon the sun beats down. The leaf loses water and droops. In the evening a st
 - wall: no; chloroplasts: no; nucleus: yes
 ~ Without a wall it is an animal cell. A plant cell has a cellulose wall in the root too.
 - wall: yes; chloroplasts: no; nucleus: no
-~ A cell without a nucleus is a bacterium. Carrot cells have a nucleus.
+~ A cell with a wall and no nucleus is a bacterium. Carrot cells have a nucleus.
 > A root is part of a plant, so its cells have a wall and a nucleus. Because it is not in the light, it has no chloroplasts.
 
 ? Why are there so many mitochondria in the cells of the breast muscles of migratory birds?

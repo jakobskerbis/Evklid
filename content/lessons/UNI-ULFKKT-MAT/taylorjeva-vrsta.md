@@ -412,7 +412,7 @@ N | indeks, od katerega se členi razpolavljajo | | |
 \xi | vmesna točka med $a$ in $x$ | | |
 t | integracijska spremenljivka (v Primeru 1 čas) | | |
 M | meja za absolutne vrednosti odvodov | | |
-r | razdalja $|x - a|$ | | |
+r | razdalja $\lvert x - a \rvert$ | | |
 c_n | koeficient potenčne vrste | c_n = \frac{f^{(n)}(a)}{n!} | |
 \alpha | eksponent binomske vrste | | | realno število
 q | količnik geometrijske vrste | | |

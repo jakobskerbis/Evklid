@@ -1,5 +1,5 @@
 ---
-izvirnik: 953e5c8d61f3
+izvirnik: ef307fd95bed
 stanje: preverjeno
 avtor: AI
 ---
@@ -57,7 +57,7 @@ The prime factors are in the middle column: $84 = 2 \cdot 2 \cdot 3 \cdot 7$. We
 
 In the simulation below, “Prime factorisation”, set $360$ and press “Factorise differently” several times. Watch: the tree is different every time, but the coloured circles at the ends of the branches are always the same primes.
 
-**What the prime factorisation tells Tjaša.** Every divisor of the number $84$ is a product of some of its prime factors. From $2, 2, 3, 7$ she builds sizes between $5$ and $15$: $2 \cdot 3 = 6$, $7$, $2 \cdot 2 \cdot 3 = 12$ and $2 \cdot 7 = 14$. The number $89$, however, is prime, so it only has the divisors $1$ and $89$.
+**What the prime factorisation tells Tjaša.** Every divisor of the number $84$ greater than $1$ is a product of some of its prime factors (or just one of them). From $2, 2, 3, 7$ she builds sizes between $5$ and $15$: $2 \cdot 3 = 6$, $7$, $2 \cdot 2 \cdot 3 = 12$ and $2 \cdot 7 = 14$. The number $89$, however, is prime, so it only has the divisors $1$ and $89$.
 
 ## Rešeni primeri
 
@@ -110,7 +110,7 @@ A coach has $126$ tennis balls. He wants to put them into nets so that every net
 **Iščemo:** the possible numbers of balls in one net
 
 :::formula
-The number of balls in a net must be a divisor of the number $126$. Every divisor is a product of some of the prime factors of the number.
+The number of balls in a net must be a divisor of the number $126$. Every divisor greater than $1$ is a product of some of the prime factors of the number.
 :::
 
 **Rešitev:**
@@ -160,7 +160,7 @@ $21 : 3 = 7$ and $7 : 7 = 1$. We divided three times by $2$, once by $3$ and onc
 - Is a number prime? Divide by the primes $p$ as long as $p \cdot p$ is at most as large as the number.
 - Prime factorisation: divide by the smallest possible prime until you get $1$. There is only one prime factorisation (apart from the order).
 - We write equal factors with a power: $84 = 2^2 \cdot 3 \cdot 7$. Check the result by multiplying.
-- Every divisor of a number is a product of some of its prime factors.
+- Every divisor of a number greater than $1$ is a product of some of its prime factors.
 
 ## Drugače: Kot zgodba
 

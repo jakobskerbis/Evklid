@@ -21,7 +21,7 @@
   "6511ac40a3b2": "Dividing by $0.01$ is the same as multiplying by $100$, because $0.01 = \\frac{1}{100}$. Move the decimal point two places to the right:\n\n$4.3 : 0.01 = 4.3 \\cdot 100 = 430$.",
   "435b1f9dde04": "Another way: multiplying both numbers",
   "60fc63d3d697": "Multiply the dividend and the divisor by $100$, so that the divisor becomes a natural number; the quotient does not change:\n\n$4.3 : 0.01 = 430 : 1 = 430$.",
-  "21cc29fae5e1": "If you move the decimal point to the left, you get $0.043$ – that would be the result of multiplying by $0.01$. When dividing by a number less than $1$, the result is greater than the dividend.",
+  "1e1a4bb09b61": "If you move the decimal point to the left, you get $0.043$ – that would be the result of multiplying by $0.01$. When a positive number is divided by a positive number less than $1$, the result is greater than the dividend.",
   "f70440dbb7cb": "$0.0256 \\cdot 1000 =$",
   "97b7bab3e938": "$25.6$",
   "b2693aa09b23": "When multiplying by $1000$, move the decimal point three places to the right (as many places as $1000$ has zeros):\n\n$0.0256 \\cdot 1000 = 25.6$.",

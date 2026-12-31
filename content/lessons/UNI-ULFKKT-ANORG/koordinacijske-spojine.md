@@ -360,7 +360,7 @@ Barvni krog pomaga pri barvi: kompleks z vrhom absorpcije v rumenem delu je vijo
 + $[\mathrm{Cr(H_2O)_5Cl}]\mathrm{Cl_2 \cdot H_2O}$
 - $[\mathrm{Cr(H_2O)_3Cl_3}] \cdot 3\,\mathrm{H_2O}$
 ~ Nevtralni kompleks nima prostih kloridov, oborina takoj ne bi nastala.
-> Dva prosta klorida pomenita en klorid v notranji sferi; voda, ki ga je izpodrinil, je v kristalu zunaj. To je hidratna izomerija.
+> Dva prosta klorida pomenita en klorid v notranji sferi; voda, ki jo je izpodrinil, je v kristalu zunaj. To je hidratna izomerija.
 
 :::simboli
 \Delta_\mathrm{o} | oktaedrski razcep kristalnega polja | | kJ/mol

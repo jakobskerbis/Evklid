@@ -1,8 +1,10 @@
 // Oznake lekcije (:::simboli): klikljive formule poznajo pomen oznake v tej lekciji.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import katex from "katex";
-import { annotateTex, withFormulaSubject, parseSymbolsBlock, symbolKeyOf, symbolsIn, lookupSymbol } from "../../public/formula-data.js";
+import { SYMBOLS_BLOCK_RE, annotateTex, withFormulaSubject, parseSymbolsBlock, symbolKeyOf, symbolsIn, lookupSymbol } from "../../public/formula-data.js";
 import { parseLesson, expandFormulaBlocks } from "../../server/vsebina/textbook.js";
 import { checkSymbols } from "../../server/vsebina/lesson-check.js";
 
@@ -101,4 +103,22 @@ test("pokončna enota ali diferencial ni oznaka lekcije (kg/m³: m ni masa)", ()
     assert.deepEqual(own("E\\,\\mathrm{d}x"), []);
     assert.deepEqual(own("\\mathrm{e}^{-t} + m"), ["e", "m"]);
   }, list);
+});
+
+test("absolutna vrednost v opombi ostane, v drugih stolpcih je \\lvert … \\rvert", () => {
+  const { list } = parseSymbolsBlock("q | količnik | | | vrsta konvergira pri $|q| < 1$\nJ | determinanta | J = 1 | m | |J| pove povečanje");
+  assert.deepEqual(list.map((g) => g.note), ["vrsta konvergira pri $|q| < 1$", "|J| pove povečanje"]);
+  // »|« v imenu, zvezi ali enoti razdeli vrstico na napačne stolpce: v opombi ostane lih »|« ali v imenu lih »$«.
+  const content = path.join(import.meta.dirname, "..", "..", "content");
+  const napake = [];
+  for (const dir of ["lessons", "prevodi/en/lessons"])
+    for (const f of fs.readdirSync(path.join(content, dir), { recursive: true }).filter((x) => x.endsWith(".md"))) {
+      const re = new RegExp(SYMBOLS_BLOCK_RE.source, [...new Set(`${SYMBOLS_BLOCK_RE.flags}g`)].join(""));
+      for (const [blok] of fs.readFileSync(path.join(content, dir, f), "utf8").matchAll(re))
+        for (const v of blok.split("\n").filter((x) => x.includes("|"))) {
+          const [, ime, , , ...opomba] = v.split("|");
+          if (opomba.length % 2 === 0 && opomba.length || (ime.split("$").length - 1) % 2) napake.push(`${dir}/${f}: ${v}`);
+        }
+    }
+  assert.deepEqual(napake, []);
 });

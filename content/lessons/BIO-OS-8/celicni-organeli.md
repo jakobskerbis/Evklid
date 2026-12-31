@@ -230,7 +230,7 @@ Opoldne pripeka. List izgublja vodo in se povesi. Zvečer pride nevihta. V deže
 - stena: ne; kloroplasti: ne; jedro: da
 ~ Brez stene je živalska celica. Rastlinska celica ima steno iz celuloze tudi v korenini.
 - stena: da; kloroplasti: ne; jedro: ne
-~ Celica brez jedra je bakterija. Celice korenja imajo jedro.
+~ Celica s steno in brez jedra je bakterija. Celice korenja imajo jedro.
 > Korenina je rastlinski del, zato ima steno in jedro. Ker ni na svetlobi, nima kloroplastov.
 
 ? Zakaj je v celicah prsnih mišic ptic selivk zelo veliko mitohondrijev?
