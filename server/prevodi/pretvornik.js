@@ -398,7 +398,8 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
   const telo = obseg(0, src.length);
   const uvozna = `import { prevajalec as ${PREDPONE} } from ${JSON.stringify(pomoc)}; const ${IME} = ${PREDPONE}(${JSON.stringify(besede)}${manjka.size ? `, ${JSON.stringify([...manjka].join(" "))}` : ""}); `;
   // V isti vrstici kot prva vrstica izvirnika: številke vrstic v napakah ostanejo.
-  return telo.startsWith("#!") ? telo.replace("\n", `\n${uvozna}`) : uvozna + telo;
+  const zacetek = telo.startsWith("#!") ? telo.indexOf("\n") + 1 : 0;
+  return telo.slice(0, zacetek) + uvozna + telo.slice(zacetek);
 }
 // Izraz v verigi »+«, ki ga smemo zaviti (ni del seštevanja pred prvim nizom).
 const jePovrsinski = (p, e) => !(e.node.type === "BinaryExpression" && e.node.operator === "+");

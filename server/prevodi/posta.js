@@ -6,6 +6,7 @@
 // Novo pismo: dodaj vrstice v slovar; test/jezik/posta-en.test.js pove, kaj manjka.
 import fs from "node:fs";
 import { contentLanguage } from "../../public/i18n/languages.js";
+import { deliOznak } from "./html.js";
 import { imeEn } from "./imena.js";
 import { jezikTeka, poSlovarju, prevediSporocilo, razcleniSlovar, vrednostEn, zneski } from "./sporocila.js";
 
@@ -85,8 +86,7 @@ const ubezi = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", 
 /** Prevede samo besedilo med oznakami; slogi, povezave in vsebina <style>/<script> ostanejo. */
 export function prevediHtml(html) {
   let vSlogu = false;
-  return String(html)
-    .split(/(<[^>]*>)/)
+  return deliOznak(String(html))
     .map((d) => {
       if (d.startsWith("<")) {
         if (/^<(?:style|script)\b/i.test(d)) vSlogu = true;

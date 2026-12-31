@@ -17,7 +17,7 @@ import { GRADIVA_DIR, hasGradivo, gradivoPage, videoFor } from "./gradiva-vsebin
 import { weakTopicsFor } from "../napredek/weaknesses.js";
 import { dateText } from "../../public/datum.js";
 import { IKONE_HEAD } from "../jedro/ikone.js";
-import { contentLanguage, jezikLekcije, potPrevoda, potPrikaza } from "./prevod-prikaza.js";
+import { contentLanguage, jezikLekcije, potPrevoda, potPrikaza, vMapi } from "./prevod-prikaza.js";
 
 // free: brezplačno kot besedilo učbenika (narejeno iz lekcije, brez stroškov).
 // Ostalo velja za šolsko licenco (šolski predmeti) in Evklid Osebno (vsi predmeti).
@@ -63,15 +63,19 @@ export function branchOf(text) {
   return { label: "", detail: text };
 }
 
+// Datoteka miselnega vzorca v jeziku; null za oznako, ki ni oznaka teme.
+const ID_TEME = /^[A-Z0-9-]+\/[a-z0-9-]+$/;
+const potVzorca = (topicId, lang) => {
+  if (!ID_TEME.test(topicId)) return null;
+  return lang === "en" ? potPrevoda("gradiva", `miselni/${topicId}.md`, lang) : vMapi(path.join(GRADIVA_DIR, "miselni"), `${topicId}.md`);
+};
+
 // Napisan miselni vzorec (content/gradiva/miselni/<POT>/<tema>.md, docs/gradiva.md): alineje prve
 // ravni so veje (»Veja: podrobnost«), zamaknjene alineje so podrobnosti veje. Brez datoteke so veje
 // alineje povzetka lekcije.
 export function authoredMap(topicId, lang = "sl") {
-  const izvor = path.join(GRADIVA_DIR, "miselni", `${topicId}.md`);
-  const prevod = potPrevoda("gradiva", path.join("miselni", `${topicId}.md`), lang);
-  if (lang === "en" && !(/^[A-Z0-9-]+\/[a-z0-9-]+$/.test(topicId) && fs.existsSync(prevod))) return null; // angleški povzetek brez slovenskega vzorca
-  const file = prevod || izvor;
-  if (!/^[A-Z0-9-]+\/[a-z0-9-]+$/.test(topicId) || !fs.existsSync(file)) return null;
+  const file = potVzorca(topicId, lang); // angleški povzetek je brez slovenskega vzorca
+  if (!file || !fs.existsSync(file)) return null;
   const body = fs.readFileSync(file, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
   const out = [];
   for (const line of body.split("\n")) {
@@ -160,9 +164,10 @@ export function summarySignature(topicId, lang = "sl") {
   const lesson = t && loadLesson(topicId, lang);
   if (!lesson) return null;
   let mapMtime = 0;
-  if (/^[A-Z0-9-]+\/[a-z0-9-]+$/.test(topicId)) {
+  const vzorec = potVzorca(topicId, jezikLekcije(lesson));
+  if (vzorec) {
     try {
-      mapMtime = fs.statSync(potPrevoda("gradiva", path.join("miselni", `${topicId}.md`), jezikLekcije(lesson)) || path.join(GRADIVA_DIR, "miselni", `${topicId}.md`), { throwIfNoEntry: false })?.mtimeMs || 0;
+      mapMtime = fs.statSync(vzorec, { throwIfNoEntry: false })?.mtimeMs || 0;
     } catch {}
   }
   return `${today(lang)}|${lessonVersion(lesson)}|${mapMtime}`;

@@ -20,7 +20,7 @@ import { brezSkic } from "./skice.js";
 import { topicReferences } from "./references.js";
 import { SYMBOLS_BLOCK_RE, parseSymbolsBlock } from "../../public/formula-data.js";
 import { parseAnswerLine, shuffled } from "../../public/preveri-se.js";
-import { PREDMETI_EN, SOLE_EN, brezGlave, jezikLekcije, naslovPrikaza, potPrevoda, potPrikaza, prikazBesedila, prikazRazdelka, oznakePrikaza, vprasanjePrikaza, enakaVprasanja, naslovSim, simulacijaPrikaza } from "./prevod-prikaza.js";
+import { PREDMETI_EN, SOLE_EN, brezGlave, jezikLekcije, naslovPrikaza, potPrevoda, potPrikaza, prikazBesedila, prikazRazdelka, oznakePrikaza, vprasanjePrikaza, enakaVprasanja, naslovSim, simulacijaPrikaza, vMapi } from "./prevod-prikaza.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const LESSONS_DIR = process.env.EVKLID_LESSONS || path.join(here, "..", "..", "content", "lessons");
@@ -338,7 +338,7 @@ const withFormulas = (parts, mode, lang) =>
 function lessonFile(topicId) {
   const [pathKey, slug] = topicId.split("/");
   if (!/^[A-Z]+-[A-Z]+-[A-Z0-9]+$/.test(pathKey) || !/^[a-z0-9-]+$/.test(slug || "")) return null;
-  return path.join(LESSONS_DIR, pathKey, `${slug}.md`);
+  return vMapi(LESSONS_DIR, `${pathKey}/${slug}.md`);
 }
 
 const cache = new Map(); // datoteka -> { mtime, lesson }
@@ -597,7 +597,7 @@ export function formulaSheet(bookKey, lang = "sl") {
   const prevod = potPrevoda("formulas", `${bookKey}.md`, lang);
   try {
     if (prevod && fs.existsSync(prevod)) return brezGlave(fs.readFileSync(prevod, "utf8"));
-    return fs.readFileSync(path.join(FORMULAS_DIR, `${bookKey}.md`), "utf8");
+    return fs.readFileSync(vMapi(FORMULAS_DIR, `${bookKey}.md`), "utf8");
   } catch {
     return null;
   }

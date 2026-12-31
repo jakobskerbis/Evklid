@@ -6,8 +6,10 @@
     if (/[?&](?:l|lang)=/.test(location.search)) return;
     var izbran = localStorage.getItem("evklid.lang");
     if (!izbran || !/^(?:sl|en)(?:-|$)/i.test(izbran)) return;
-    var jezik = izbran.slice(0, 2).toLowerCase();
+    var jezik = /^en/i.test(izbran) ? "en" : "sl";
     if (jezik === document.documentElement.lang.slice(0, 2)) return;
-    location.replace(location.pathname + (location.search ? location.search + "&" : "?") + "l=" + jezik + location.hash);
+    var poizvedba = new URLSearchParams(location.search);
+    poizvedba.set("l", jezik);
+    location.replace("?" + poizvedba + location.hash); // samo poizvedba: vedno ista stran
   } catch {}
 })();

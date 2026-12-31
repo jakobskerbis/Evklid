@@ -9,6 +9,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { brezOznak } from "../prevodi/html.js";
 import { jezikStrani, vrednostEn, zneski } from "../prevodi/sporocila.js";
 import { BRAND } from "../brand.js";
 
@@ -21,6 +22,26 @@ const VRSTICNE = /^<\/?(?:a|abbr|b|bdi|br|cite|code|em|i|kbd|mark|q|s|small|span
 const ATRIBUTI = /\s(content|aria-label|alt|placeholder|title)="([^"]*)"/g;
 const STEVILO = /\d{1,2}\. ?(?:\d{1,2}\.|(?:januar|februar|marec|marc|april|maj|junij|julij|avgust|septemb|oktob|novemb|decemb)\p{L}*) ?\d{4}|\d+(?:[.,]\d+)*(?:[ \u00a0]€)?/gu;
 
+// Iskanje parov »začetek … konec« z indexOf: regularni izraz [\s\S]*? je pri mnogih začetkih brez konca kvadratno počasen.
+/** Brez opomb HTML; ponavlja, dokler nastaja nova (»<!-<!-- x -->-«). Opomba brez konca ostane. */
+export function brezOpomb(html) {
+  for (;;) {
+    let out = "", i = 0;
+    for (;;) {
+      const a = html.indexOf("<!--", i), b = a < 0 ? -1 : html.indexOf("-->", a + 4);
+      if (b < 0) break;
+      out += html.slice(i, a);
+      i = b + 3;
+    }
+    if (!i) return html;
+    html = out + html.slice(i);
+  }
+}
+/** Prvi del od začetka do vključno konca → fn(del); brez ujemanja nespremenjeno. */
+function zamenjajDel(html, zacetek, konec, fn) {
+  const a = html.indexOf(zacetek), b = a < 0 ? -1 : html.indexOf(konec, a + zacetek.length);
+  return b < 0 ? html : html.slice(0, a) + fn(html.slice(a, b + konec.length)) + html.slice(b + konec.length);
+}
 const razrezi = (html) => {
   // Oznake in neprevedeni deli (skripte, slogi, ikone) kot celota.
   const out = [];
@@ -87,7 +108,7 @@ export function prevediStran(html, prevod) {
           const en = prevod(kljuc);
           return en === undefined ? m : ` ${ime}="${vstavi(en, stevila).replace(/"/g, "&quot;")}"`;
         });
-  html = html.replace(/<!--[\s\S]*?-->/g, ""); // oznake pogojnih delov so lahko tudi sredi odstavka ali atributa
+  html = brezOpomb(html); // oznake pogojnih delov so lahko tudi sredi odstavka ali atributa
   let out = "", tek = [];
   const izpisi = () => {
     if (!tek.length) return;
@@ -116,6 +137,8 @@ const slovar = () => (SLOVAR ||= JSON.parse(fs.readFileSync(new URL("../prevodi/
 
 const OPOZORILO = `<p class="jezik-opomba" style="border:1px solid currentColor;border-radius:10px;padding:10px 14px;margin:0 0 16px">This is an English translation for your convenience. The Slovenian text is the binding one.</p>`;
 
+const LD = `<script type="application/ld+json">`;
+
 /** Angleška stran iz pripravljene slovenske (pot: naslov strani za povezave rel=alternate). */
 export function angleskaStran(html, pot) {
   const s = slovar();
@@ -123,13 +146,14 @@ export function angleskaStran(html, pot) {
   const naslov = `https://${BRAND.domain}${pot}`;
   en = en.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${naslov}?l=en">`).replace(/(<meta property="og:url" content=")[^"]*"/i, `$1${naslov}?l=en"`).replace(/(<meta property="og:locale" content=")[^"]*"/i, '$1en_GB"');
   // Strukturirani podatki vprašanj (server/jedro/vidnost.js faqData) iz angleškega besedila.
-  en = en.replace(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?)<\/script>/, (_, j) => `<script type="application/ld+json">${JSON.stringify(vprasanja(JSON.parse(j), en)).replace(/</g, "\\u003c")}</script>`);
-  if (PRAVNE.has(pot)) en = en.replace(/<h1\b[\s\S]*?<\/h1>/i, (h) => `${h}\n${OPOZORILO}`);
+  const vprasanjaEn = (j) => JSON.stringify(vprasanja(JSON.parse(j), en)).replace(/</g, "\\u003c");
+  en = zamenjajDel(en, `${LD}{"@context":"https://schema.org","@type":"FAQPage"`, "</script>", (d) => `${LD}${vprasanjaEn(d.slice(LD.length, -"</script>".length))}</script>`);
+  if (PRAVNE.has(pot)) en = zamenjajDel(en, "<h1", "</h1>", (h) => `${h}\n${OPOZORILO}`);
   // Vrnitev na slovensko stran: v nogi, sicer na koncu glavnega dela.
   const nazaj = `<p class="jezik-izbira" style="text-align:center;margin:16px 0"><a href="?l=sl" hreflang="sl" lang="sl">Slovenščina</a></p>`;
   return en.replace(/<\/body>/i, `${nazaj}\n</body>`);
 }
-const golo = (h) => h.replace(/<[^>]*>/g, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+const golo = (h) => brezOznak(h).replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
 function vprasanja(podatki, html) {
   const vsa = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
   return { ...podatki, inLanguage: "en", mainEntity: vsa.map(([, q, a]) => ({ "@type": "Question", name: golo(q), acceptedAnswer: { "@type": "Answer", text: golo(a) } })) };
@@ -160,11 +184,20 @@ export function angleskeStrani(req, res, next) {
   next();
 }
 
-/** Za števcem obiskov (server/jedro/vidnost.js): strani, ki jih sicer pošlje express.static. */
-export const angleskeStaticne = (publicDir) => (req, res, next) => {
-  if (!req.angleskaStran || !STATICNE.has(req.path)) return next();
-  fs.readFile(path.join(publicDir, req.path.slice(1)), "utf8", (err, html) => {
-    if (err) return next();
+/**
+ * Za števcem obiskov (server/jedro/vidnost.js): strani, ki jih sicer pošlje express.static. Prebrane so enkrat, ob zagonu:
+ * zahteva ne bere diska (nova različica aplikacije pomeni nov zagon).
+ */
+export const angleskeStaticne = (publicDir) => {
+  const strani = new Map();
+  for (const pot of STATICNE) {
+    try {
+      strani.set(pot, fs.readFileSync(path.join(publicDir, pot.slice(1)), "utf8"));
+    } catch {} // brez datoteke odloči naslednja pot
+  }
+  return (req, res, next) => {
+    const html = req.angleskaStran ? strani.get(req.path) : undefined;
+    if (html === undefined) return next();
     res.set("Cache-Control", "no-cache").type("html").send(html);
-  });
+  };
 };
