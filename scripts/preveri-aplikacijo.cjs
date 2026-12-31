@@ -25,6 +25,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const playwright = require("playwright");
 const { tinyPdf, SAMPLE } = require("../test/fixtures/tiny-pdf.cjs");
+const { poslano } = require("./preverjanje/prijava-poslana.cjs");
 
 const ROOT = path.join(__dirname, "..");
 const args = process.argv.slice(2);
@@ -486,13 +487,6 @@ async function toastCovers(p) {
 async function settle(p, ms = 150) {
   await p.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => {});
   await p.waitForTimeout(ms);
-}
-
-// Obrazec za prijavo (public/prijave.js) izgine šele, ko jo strežnik sprejme: čakamo na to, ne na stalnih 400 ms
-// (CI #1243 in #1722: na počasnem stroju je bil po 400 ms še odprt, prijava pa je uspela).
-async function poslano(p, okvir, kaj) {
-  await p.locator(okvir).waitFor({ state: "detached", timeout: 8000 }).catch(() => {});
-  if (await p.locator(okvir).count()) throw new Error(`${kaj} se ni poslala`);
 }
 
 // Korak: napaka v enem koraku ne ustavi pregleda, zabeleži se z imenom koraka.
