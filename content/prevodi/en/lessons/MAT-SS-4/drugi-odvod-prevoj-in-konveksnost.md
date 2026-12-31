@@ -359,7 +359,7 @@ napis: 3,3; 4 | f′ | levo
 - $L$ has a minimum at $t_0$, because $L'(t_0) = 0$.
 ~ $L'(t_0) = 0$ would mean that the brightness is not changing at that moment. When it is falling fastest, $L'$ is at its most negative, not $0$.
 - $L''(t_0) < 0$, because the brightness is falling.
-~ Falling is told by the sign of $L'$, not of $L''$. Before $t_0$ the second derivative $L''$ is negative, after it positive.
+~ The sign of $L'$, not of $L''$, tells you whether it is falling. Before $t_0$ the second derivative $L''$ is negative, after it positive.
 + The graph has a point of inflection at $t_0$: $L''$ changes sign from $-$ to $+$.
 > As long as the fall is speeding up, $L'$ is getting smaller ($L'' < 0$, concave graph); then the fall eases off ($L'' > 0$, convex graph). The change is a point of inflection, where $L'$ has a minimum.
 

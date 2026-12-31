@@ -3,6 +3,7 @@
 "mesto M":"town M",
 "Vodovodno omrežje: vodarna V, postaje A, B, C in D, mesto M":"Water supply network: waterworks V, stations A, B, C and D, town M",
 " nazaj":" back",
+"pot":"route",
 "<text x=\"10\" y=\"24\" class=\"warm\">prerez</text>":"<text x=\"10\" y=\"24\" class=\"warm\">cut</text>",
 " polna":" full",
 "Na tej poti je prostora za ⟨1⟩ L/s. Pošlji vodo.":"This path has room for ⟨1⟩ L/s. Send the water.",

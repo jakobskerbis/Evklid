@@ -62,7 +62,7 @@ Basic: they wanted to understand how the bacterium survives. It became useful al
 
 There are many such stories. Applied science almost always stands on the discoveries of basic science. When a discovery is made, nobody knows where it will be useful, and the path to a product takes years.
 
-**Biology and society.** Biology offers knowledge, but society makes the decisions. Which vaccines are compulsory, what we may bring across the border, how we protect the bear: this is decided by laws and regulations, which the National Assembly and the government adopt on the basis of expert opinions. That is why it is good for every citizen to understand biology, not just scientists.
+**Biology and society.** Biology offers knowledge, but society makes the decisions. Which vaccines are compulsory, what we may bring across the border, how we protect the bear: this is decided by laws and regulations, which the National Assembly (Slovenia's parliament) and the government adopt on the basis of expert opinions. That is why it is good for every citizen to understand biology, not just scientists.
 
 In the simulation below, “Where we use biology”, sort the examples into areas. Try the example of yeast in bread baking and notice: you meet the same knowledge about microorganisms in the kitchen, in the hospital and in the wastewater treatment plant.
 
@@ -126,7 +126,7 @@ actual distance $= 8\,\text{cm} \cdot 500\,000$, then $t = \dfrac{\text{distance
 4. Knowledge of how a species spreads is basic (ecology). It is used by the health service, which sets mosquito traps in good time and informs people.
 5. Answer: the mosquito could reach Celje in about 4 years; the information is used by health workers and the municipality.
 
-### Example 4: now you
+### Example 4: your turn
 
 Why does biotechnology use bacteria, of all things, to make insulin? Because they reproduce quickly. In good conditions a bacterium divides into two every $20$ minutes, so the number of bacteria doubles at every division. How many bacteria come from one in $3$ hours?
 

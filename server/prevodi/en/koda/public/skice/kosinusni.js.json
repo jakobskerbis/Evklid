@@ -1,6 +1,10 @@
 {
 "Povleci oglišči B in C.":"Drag the vertices B and C.",
 "Kosinusni izrek: stranica c in kot γ":"Cosine rule: side c and angle γ",
+"lik":"shape",
+"ploskev":"surface",
+"druga":"the second",
+"izbor":"selection",
 "\\text{trikotnik}":"\\text{triangle}",
 "oglišča ležijo na isti premici":"the vertices lie on the same line",
 "Oglišče B: premikaj ga po osnovnici":"Vertex B: move it along the base",

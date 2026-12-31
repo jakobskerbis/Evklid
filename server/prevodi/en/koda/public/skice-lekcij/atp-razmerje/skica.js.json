@@ -1,4 +1,5 @@
 {
+"fosfat":"phosphate",
 "črpalka dela":"the pump is working",
 "črpalka stoji":"the pump has stopped",
 "citosol":"cytosol",
@@ -17,5 +18,7 @@
 "Črpalka dela, rezerve je ⟨1⟩ kJ/mol. ⟨2⟩":"The pump is working, the reserve is ⟨1⟩ kJ/mol. ⟨2⟩",
 "Spremenil si samo ⟨1⟩.":"You changed only ⟨1⟩.",
 "ni, manjka ⟨1⟩":"none, ⟨1⟩ short",
-"Q je ⟨1⟩, ravnotežje pri 1,4 · 10⁵. ATP da ⟨2⟩ kJ/mol, črpalka potrebuje ⟨3⟩ kJ/mol. Črpalka ⟨4⟩.":"Q is ⟨1⟩, equilibrium is at 1.4 · 10⁵. ATP provides ⟨2⟩ kJ/mol, the pump needs ⟨3⟩ kJ/mol. Pump: ⟨4⟩."
+"Q je ⟨1⟩, ravnotežje pri 1,4 · 10⁵. ATP da ⟨2⟩ kJ/mol, črpalka potrebuje ⟨3⟩ kJ/mol. Črpalka ⟨4⟩.":"Q is ⟨1⟩, equilibrium is at 1.4 · 10⁵. ATP provides ⟨2⟩ kJ/mol, the pump needs ⟨3⟩ kJ/mol. Pump: ⟨4⟩.",
+"dela":"parts",
+"stoji":"stopped"
 }

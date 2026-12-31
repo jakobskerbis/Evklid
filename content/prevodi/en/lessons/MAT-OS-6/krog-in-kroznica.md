@@ -69,7 +69,7 @@ For a pupil with diameter $4\,\text{mm}$ the radius is therefore $2\,\text{mm}$.
 :::premisli
 You want to draw a pupil with diameter $4\,\text{mm}$ enlarged, with diameter $4\,\text{cm}$. What do you get if you open the compasses to $4\,\text{cm}$?
 ---
-A circle with radius $4\,\text{cm}$, that is, with diameter $8\,\text{cm}$: twice too large. Compasses measure the radius, so you open them to $4\,\text{cm} : 2 = 2\,\text{cm}$.
+A circle with radius $4\,\text{cm}$, that is, with diameter $8\,\text{cm}$: twice as large as it should be. Compasses measure the radius, so you open them to $4\,\text{cm} : 2 = 2\,\text{cm}$.
 :::
 
 **7. The position of a point.** We compare a point $T$ with a circle by comparing the distance $|ST|$ (the length of the line segment $ST$) with the radius:

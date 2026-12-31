@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-On a winter trip to Velika planina you stop by a rock. A snowflake lands on the sleeve of your jacket; in the cloud it grew from $0.1\,\text{mm}$ to $3\,\text{mm}$ in about 20 minutes, so it became $30$ times larger. Above the ridge a thundercloud rises from a height of $2\,\text{km}$ to $10\,\text{km}$ in one hour. And on the rock there is a yellow patch of lichen whose edge moves outwards by only half a millimetre each year.
+On a winter trip to Velika planina, a mountain plateau in Slovenia, you stop by a rock. A snowflake lands on the sleeve of your jacket; in the cloud it grew from $0.1\,\text{mm}$ to $3\,\text{mm}$ in about 20 minutes, so it became $30$ times larger. Above the ridge a thundercloud rises from a height of $2\,\text{km}$ to $10\,\text{km}$ in one hour. And on the rock there is a yellow patch of lichen whose edge moves outwards by only half a millimetre each year.
 
 Which of these three things is alive? The snowflake and the cloud grow fast, but only the slow lichen is alive. So growth is not enough.
 
@@ -44,7 +44,7 @@ No. The row is “yes, no, no”: it grows, but it has no cells, no metabolism a
 
 A non-living thing may have one or two of these properties, but never all of them. The simulation below, “Basic characteristics of life”, also sorts the examples by four general properties of life, which you will meet in point 4.
 
-**3. Levels of organisation.** Take a spruce in the forest on Pokljuka and “zoom in”. In a needle there is a molecule of chlorophyll that captures light. Molecules make up **organelles**, small parts of the cell with a particular job, for example a chloroplast. Organelles are inside a cell. Similar cells with the same job form a **tissue**. Several tissues make up an **organ** (a needle, a root). Organs that work together form an **organ system**, and all of them together an **organism**, which is one spruce.
+**3. Levels of organisation.** Take a spruce in the forest on Pokljuka, a high plateau in the Julian Alps, and “zoom in”. In a needle there is a molecule of chlorophyll that captures light. Molecules make up **organelles**, small parts of the cell with a particular job, for example a chloroplast. Organelles are inside a cell. Similar cells with the same job form a **tissue**. Several tissues make up an **organ** (a needle, a root). Organs that work together form an **organ system**, and all of them together an **organism**, which is one spruce.
 
 Now “zoom out”. All the spruces on Pokljuka are a **population**: individuals of one species in the same area. Spruces, beeches, roe deer, fungi and bacteria together are a **community** (biocoenosis). A community together with the non-living environment (soil, water, weather) is an **ecosystem**. All the Earth's ecosystems together are the **biosphere**.
 

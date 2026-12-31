@@ -4,7 +4,12 @@
 "Veriga analizatorjev z osmi pod koti ⟨1⟩.":"A chain of analysers with axes at angles ⟨1⟩.",
 "⟨1⟩ Skozi vse je prišlo ⟨2⟩ od ⟨3⟩ atomov.":"⟨1⟩ ⟨2⟩ of ⟨3⟩ atoms got through all of them.",
 "pri vseh":"for all of them",
+"polovica":"half",
+"nič":"nothing",
+"četrtina":"a quarter",
+"manj":"less",
 "približno enako":"about the same",
+"več":"more",
 "vrnil je ustavljene atome":"it brought back the stopped atoms",
 "novo stanje":"a new state",
 "slaba izbira na začetku":"a poor selection at the start",
@@ -28,6 +33,7 @@
 "Zadnjega smo obrnili v −z. Pred njega bomo vstavili analizator x; napovej, kaj se zgodi.":"We have turned the last one to −z. We will insert an x analyser before it; predict what happens.",
 "Napovej, kaj naredijo še štirje dodatni analizatorji.":"Predict what four more analysers do.",
 "Naloga: s tremi analizatorji, od katerih zadnji kaže v −z, spravi skozi čim več atomov. Analizator izbereš tudi z dotikom.":"Task: with three analysers, the last of which points in −z, get as many atoms through as possible. You can also select an analyser by touching it.",
+"naprej":"forward",
 "Obrni zadnjega v −z":"Turn the last one to −z",
 "Dodaj še štiri":"Add four more",
 "Sestavi svojo verigo":"Build your own chain",
@@ -36,6 +42,7 @@
 "Vstavi x in pošlji atome":"Insert x and send the atoms",
 "Vstavi in pošlji atome":"Insert and send the atoms",
 "⟨1⟩ stopinj od osi z":"⟨1⟩ degrees from the z axis",
+"Ustavi":"Stop",
 "Nadaljuj":"Continue",
 "nova":"new"
 }

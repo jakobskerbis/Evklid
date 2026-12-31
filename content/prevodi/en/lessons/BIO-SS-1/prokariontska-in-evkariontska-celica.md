@@ -85,7 +85,7 @@ They can, in the mitochondria. Mitochondrial ribosomes are similar to bacterial 
 
 ### Example 1: two cells from the fridge
 
-Under a microscope you compare a drop of yoghurt and a little yeast dissolved in water. Cell A is $2\,\mu\text{m}$ long, has no nucleus, and has a cell wall and ribosomes. Cell B measures $6\,\mu\text{m}$ and has a nucleus, mitochondria, a vacuole and a cell wall made of chitin. Which cell is from the yoghurt and which from the yeast? Which group does each belong to?
+Under a microscope you compare a drop of yoghurt and a little yeast stirred into water. Cell A is $2\,\mu\text{m}$ long, has no nucleus, and has a cell wall and ribosomes. Cell B measures $6\,\mu\text{m}$ and has a nucleus, mitochondria, a vacuole and a cell wall made of chitin. Which cell is from the yoghurt and which from the yeast? Which group does each belong to?
 
 **Podatki:** cell A: $2\,\mu\text{m}$, no nucleus, cell wall, ribosomes; cell B: $6\,\mu\text{m}$, nucleus, mitochondria, vacuole, chitin wall
 **Iščemo:** the type of cells A and B

@@ -1,1 +1,16 @@
-{}
+{
+"zvitek":"coil",
+"zrnca":"granules",
+"prah":"powder",
+"kovine":"metals",
+"čaša 100 mL":"100 mL beaker",
+"erlenmajerica 100 mL":"100 mL conical flask",
+"bat je izpadel":"the plunger has fallen out",
+"plinska brizga 100 mL":"100 mL gas syringe",
+"brez zaščitnih očal":"no safety goggles",
+"čas teče ×⟨1⟩":"time runs ×⟨1⟩",
+"dno":"bottom",
+"kovina, ⟨1⟩×":"metal, ⟨1⟩×",
+"lupa":"magnifying glass",
+"rob bata, ⟨1⟩×":"edge of the plunger, ⟨1⟩×"
+}

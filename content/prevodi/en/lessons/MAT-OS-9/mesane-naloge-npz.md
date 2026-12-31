@@ -10,7 +10,7 @@ The phone you want costs $300\,€$. In January the shop lowers its price by $20
 
 Most people say “yes” without calculating. The right answer is “no”: after the reduction it costs $240\,€$, and after the increase $288\,€$. The second time we calculated $20\,\%$ of a smaller base: of $240\,€$, not of $300\,€$.
 
-The problems in the NPZ (national assessment) are exactly like this. Each one takes something from several years of maths: percentages from seventh grade, equations from eighth, solids from ninth. The traps are small: the wrong base, the diameter instead of the radius, a forgotten unit conversion. Below we go through all the topics in turn, using problems from building sites and the home workshop.
+The problems in the NPZ (national assessment) are exactly like this. Each one takes something from several years of maths: percentages from Year 7, equations from Year 8, solids from Year 9. The traps are small: the wrong base, the diameter instead of the radius, a forgotten unit conversion. Below we go through all the topics in turn, using problems from building sites and the home workshop.
 
 ## Razlaga
 

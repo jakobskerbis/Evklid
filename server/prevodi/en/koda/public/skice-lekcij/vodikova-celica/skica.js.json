@@ -1,8 +1,13 @@
 {
 "breme":"load",
 "brez toka":"no current",
+"plin":"gas",
+"anoda":"anode",
+"katoda":"cathode",
 "negativni":"negative",
 "pozitivni":"positive",
+"oksidacija":"oxidation",
+"redukcija":"reduction",
 "odda toploto":"gives off heat",
 "vzame toploto":"takes in heat",
 "brez toplote":"no heat",
@@ -25,6 +30,8 @@
 "gorivna celica":"fuel cell",
 "elektrolizer":"electrolyser",
 "ne deluje":"not operating",
+"odda":"gives up",
+"prejme":"receives",
 "vzame":"takes in",
 "⟨1⟩ volta":"⟨1⟩ volts"
 }

@@ -195,7 +195,7 @@ The analogy has its limits: molecules do not “choose”; attractive forces act
 
 **Why methanol is so dangerous.** In the same way the liver converts methanol into methanal (formaldehyde) and formic acid. These substances damage the optic nerve and other organs. That is why methanol poisoning causes blindness.
 
-**Per mille.** We measure the alcohol content of blood in per mille (parts per thousand): $1$ per mille means $1\,\text{g}$ of ethanol per kilogram of blood. Novice drivers must not have any alcohol in their blood.
+**Per mille.** We measure the alcohol content of blood in per mille (parts per thousand): $1$ per mille means $1\,\text{g}$ of ethanol per kilogram of blood. In Slovenia, novice drivers must not have any alcohol in their blood.
 
 ## Preveri se
 

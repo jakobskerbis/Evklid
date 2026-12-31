@@ -311,7 +311,7 @@ Today astronomers do the same with huge telescopes. Instead of trumpeters there 
 ~ -50 | You have to divide the intensity by $j_0 = 10^{-12}\,\mathrm{W/m^2}$ before taking the logarithm.
 > $L = 10\,\mathrm{dB} \cdot \log \dfrac{1.0\cdot10^{-5}}{10^{-12}} = 10\,\mathrm{dB} \cdot \log 10^{7} = 70\,\mathrm{dB}$.
 
-? An ambulance with a $800\,\mathrm{Hz}$ siren is moving away from you at a speed of $20\,\mathrm{m/s}$. The speed of sound is $340\,\mathrm{m/s}$. What frequency do you hear? (To the nearest hertz.)
+? An ambulance with an $800\,\mathrm{Hz}$ siren is moving away from you at a speed of $20\,\mathrm{m/s}$. The speed of sound is $340\,\mathrm{m/s}$. What frequency do you hear? (To the nearest hertz.)
 = 756 Hz | 1
 ~ 850 | This is what you would hear if the ambulance were approaching. When it is moving away, the denominator is $c + v$.
 ~ 753 | This is the equation for a moving observer. Here it is the source that moves: $\nu' = \nu\,\dfrac{c}{c + v}$.

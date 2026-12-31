@@ -5,6 +5,8 @@
 "decimalke":"decimal places",
 "decimalk":"decimal places",
 "skupine":"groups",
+"⟨1⟩\n\nPoišči primer, pri katerem je odgovor **⟨2⟩**.":"⟨1⟩\n\nFind an example for which the answer is **⟨2⟩**.",
 "»⟨1⟩« sodi v skupino »⟨2⟩«: ⟨3⟩":"“⟨1⟩” belongs to the group “⟨2⟩”: ⟨3⟩",
-"primer iz skupine":"example from the group"
+"primer iz skupine":"example from the group",
+"skupina":"group"
 }

@@ -35,7 +35,7 @@ $$a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n \text{ factors}}$$
 - $n$ is the **exponent**, a natural number that tells how many factors there are in the product;
 - $a^n$ is the **power**; the number we get is the **value of the power**.
 
-We read $5^3$ as “five to the third”: $5^3 = 5 \cdot 5 \cdot 5 = 125$. With the exponent $2$ we say “squared”, and with $3$ “cubed”. A power with the exponent $1$ is simply the base: $a^1 = a$.
+We read $5^3$ as “five to the power of three”: $5^3 = 5 \cdot 5 \cdot 5 = 125$. With the exponent $2$ we say “squared”, and with $3$ “cubed”. A power with the exponent $1$ is simply the base: $a^1 = a$.
 
 The main difference from multiplication: the exponent is not a factor. $2^4$ is not $2 \cdot 4 = 8$ but $2 \cdot 2 \cdot 2 \cdot 2 = 16$.
 

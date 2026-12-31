@@ -113,7 +113,7 @@ For a school concert you are preparing balloons that inflate themselves. You pou
 (a) What is the mass of the bottle with the balloon after the reaction, if the total mass of everything before the reaction was $230\,\mathrm{g}$?
 (b) In a second experiment you tip the baking soda into the vinegar without a balloon. The balance shows $230\,\mathrm{g}$ before the reaction and $227\,\mathrm{g}$ after it. How much gas has escaped into the air?
 
-**Podatki:** $m_\text{vinegar} = 200\,\mathrm{g}$, $m_\text{even} = 6\,\mathrm{g}$, $m_\text{before} = 230\,\mathrm{g}$ (everything together, both experiments); (a) closed with a balloon; (b) open, $m_\text{after} = 227\,\mathrm{g}$
+**Podatki:** $m_\text{vinegar} = 200\,\mathrm{g}$, $m_\text{soda} = 6\,\mathrm{g}$, $m_\text{before} = 230\,\mathrm{g}$ (everything together, both experiments); (a) closed with a balloon; (b) open, $m_\text{after} = 227\,\mathrm{g}$
 **Iščemo:** (a) the mass after the reaction in a closed container; (b) the mass of the gas $m_\text{gas}$ that has escaped
 
 :::formula
@@ -235,5 +235,5 @@ m_\text{after} | total mass of the substances after the change | | g | in a clos
 m_\text{oxygen} | mass of oxygen bound from the air | m_\text{oxygen} = m_\text{after} - m_\text{before} | g
 m_\text{gas} | mass of gas that escapes into the air | m_\text{gas} = m_\text{before} - m_\text{after} | g
 m_\text{vinegar} | mass of vinegar | | g
-m_\text{even} | mass of baking soda | | g
+m_\text{soda} | mass of baking soda | | g
 :::

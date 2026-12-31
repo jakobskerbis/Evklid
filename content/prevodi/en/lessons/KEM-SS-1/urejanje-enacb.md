@@ -110,7 +110,7 @@ In displacement, one of the reactants is an element. In double displacement both
 One reaction can belong to two types. Magnesium burns with a flame in oxygen, so the flash is combustion. Because two substances form one, it is also combination. The type of reaction does not change the rule of balancing: there must be equal numbers of atoms on both sides.
 
 :::premisli
-When limestone is burned in a kiln, the reaction $\mathrm{CaCO_3 \rightarrow CaO + CO_2}$ takes place. Predict: which type of reaction is it, and does it still need balancing?
+When limestone is heated strongly in a kiln, the reaction $\mathrm{CaCO_3 \rightarrow CaO + CO_2}$ takes place. Predict: which type of reaction is it, and does it still need balancing?
 ---
 Decomposition: one substance forms two. It is already balanced: on the left $1\,\mathrm{Ca}$, $1\,\mathrm{C}$, $3\,\mathrm{O}$; on the right $1\,\mathrm{Ca}$, $1\,\mathrm{C}$ and $1 + 2 = 3$ $\mathrm{O}$ atoms. All the coefficients are $1$.
 :::

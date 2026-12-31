@@ -167,13 +167,13 @@ $E_\mathrm{t}$ is larger, so the reaction is endothermic: $E_\mathrm{absorbed} =
 Imagine the energy of a substance as a floor in a building.
 
 ```
-EXOTHERMIC                ENDOTHERMIC
- reactants  ──┐                 ┌── products
-   (top)      │  energy         ▲   (top)
-              │  goes OUT       │  energy
-              ▼  to the surr.   │  comes IN
-            products       reactants
-            (bottom)       (bottom)
+EXOTHERMIC                  ENDOTHERMIC
+ reactants  ──┐                   ┌── products
+   (top)      │  energy           ▲   (top)
+              │  goes OUT         │  energy
+              ▼  to surroundings  │  comes IN
+            products         reactants
+            (bottom)         (bottom)
 ```
 
 In an exothermic reaction the substance “falls” from a higher floor to a lower one, and the difference goes into the surroundings as heat. In an endothermic reaction we have to “lift” it to a higher floor, taking the energy from the surroundings. Before every fall there is also a small doorstep over which the substance has to be pushed: that is the activation energy.

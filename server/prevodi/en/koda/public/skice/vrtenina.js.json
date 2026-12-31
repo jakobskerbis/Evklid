@@ -4,7 +4,10 @@
 "Skica":"Sketch",
 "Povleci meji a in b po osi x.":"Drag the limits a and b along the x-axis.",
 "Ploščina med krivuljama":"Area between two curves",
+"druga":"the second",
 "Meja ⟨1⟩: premikaj jo po osi x":"Limit ⟨1⟩: move it along the x-axis",
 "Premikaj presek z drsnikom x.":"Move the cross-section with the x slider.",
-"Prostornina vrtenine okoli osi x":"Volume of a solid of revolution about the x-axis"
+"Prostornina vrtenine okoli osi x":"Volume of a solid of revolution about the x-axis",
+"presek":"intersection",
+"izbor":"selection"
 }

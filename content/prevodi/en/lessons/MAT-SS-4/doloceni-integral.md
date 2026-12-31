@@ -233,7 +233,7 @@ $$s = \int_{t_1}^{t_2} v(t)\,dt$$
 **Pazi na**
 - The integral is not the area if the graph crosses the axis: parts below the axis count with a minus.
 - Always upper minus lower limit; $F(0)$ is not always $0$, so calculate it.
-- Between curves subtract the higher graph minus the lower one; in $V$ the $f$ is squared.
+- Between curves take the higher graph minus the lower one; in $V$ the $f$ is squared.
 
 ## Za maturo
 

@@ -162,7 +162,7 @@ $n_\mathrm{v} = 2 \cdot 0.125\,\mathrm{mol} = 0.25\,\mathrm{mol}$ and $m_\mathrm
 - **The double bond stays in the chain.** Writing $\mathrm{{-}[CH_2{=}CH_2]_n{-}}$ is wrong: carbon would have five bonds. The double bond opens during polymerisation, and it is exactly this bond that gives the two new bonds to the neighbours.
 - **Water is split off in addition polymerisation.** No: the monomers simply add up. From $84\,\mathrm{kg}$ of propene you get $84\,\mathrm{kg}$ of polypropene. You subtract water only in condensation polymerisation.
 - **One functional group is enough for condensation polymerisation.** A monomer with one group (ethanol, ethanoic acid) ends the chain. Each monomer needs two groups.
-- **Degree of condensation polymerisation from the sum of the monomers.** For nylon you divide by the mass of the unit $226\,\mathrm{g/mol}$ ($116 + 146 - 2 \cdot 18$), not by $262\,\mathrm{g/mol}$, because the water split off is not in the chain.
+- **Degree of polymerisation in condensation polymerisation from the sum of the monomers.** For nylon you divide by the mass of the unit $226\,\mathrm{g/mol}$ ($116 + 146 - 2 \cdot 18$), not by $262\,\mathrm{g/mol}$, because the water split off is not in the chain.
 
 ## Povzetek
 

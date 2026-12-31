@@ -123,7 +123,7 @@ Cyclohexane has no double bond, so nothing adds to it and it does not decolouris
 | diesel | 14–20 | 250–350 |
 | residue | over 20 | over 350 |
 
-The gas goes into gas cylinders, petrol into cars, kerosene into aeroplanes, diesel fuel into lorries and boilers. The residue gives lubricating oils, paraffin wax and asphalt.
+The gas goes into gas cylinders, petrol into cars, kerosene into aeroplanes, diesel fuel into lorries and boilers. The residue gives lubricating oils, paraffin wax and bitumen (for asphalt).
 
 Long molecules are split by **cracking** into shorter ones and into alkenes. Ethene, propene and arenes are made into plastics, solvents, dyes and medicines: crude oil is also the main **raw material for the petrochemical industry**. But most crude oil we burn.
 
@@ -285,7 +285,7 @@ A few more hydrocarbons from the kitchen:
 
 - **propane and butane** in a gas cylinder are liquid under pressure; when you open the valve, they evaporate;
 - **ethene**: a hard pear in a bag with a ripe banana ripens faster;
-- **petroleum jelly and paraffin wax** (long alkane chains) for greasing boards and in candles;
+- **petroleum jelly and paraffin wax** (long alkane chains) for treating chopping boards and in candles;
 - **arenes** in soot and in charred bits of food; so it is better not to eat burnt meat.
 
 ## Preveri se

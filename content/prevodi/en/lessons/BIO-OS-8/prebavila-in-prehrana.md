@@ -250,12 +250,12 @@ stolpec: fats | 1
 ~ Saliva breaks down only starch, and only a little of that, because food is in the mouth for a short time.
 > Only pancreatic juice has enzymes for all three groups of nutrients. If there is not enough of it, the digestion of all three is disturbed.
 
-? A jelly made from gelatine (a protein) does not set with pieces of fresh pineapple, but it does set with pieces of pineapple from a compote that has been boiled. What is the most probable explanation?
-+ Fresh pineapple contains an enzyme that breaks down the proteins of gelatine; this enzyme was destroyed when the compote was cooked.
+? A jelly made from gelatine (a protein) does not set with pieces of fresh pineapple, but it does set with pieces of stewed pineapple, which has been boiled. What is the most probable explanation?
++ Fresh pineapple contains an enzyme that breaks down the proteins of gelatine; this enzyme was destroyed when the pineapple was stewed.
 - Fresh pineapple is too acidic.
-~ Pineapple from a compote is acidic too, yet the jelly sets. The difference is the cooking, which destroys the enzyme.
+~ Stewed pineapple is acidic too, yet the jelly sets. The difference is the cooking, which destroys the enzyme.
 - Fresh pineapple has more sugar, which dissolves the gelatine.
-~ A compote usually has even more sugar. Sugar does not break down proteins.
+~ Stewed fruit usually has even more sugar. Sugar does not break down proteins.
 - Cooked pineapple is softer, so gelatine surrounds it more easily.
 ~ Softness is a mechanical property and does not explain why gelatine does not set at all with fresh pineapple.
 > Pineapple has an enzyme that breaks down proteins, similar to pepsin. An enzyme is a protein, so the heat of cooking destroys it, just as boiled saliva no longer breaks down starch.

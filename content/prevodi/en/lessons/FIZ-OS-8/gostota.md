@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Nejc is helping the swimming coach. For the younger swimmers he is preparing a “treasure hunt” game: he throws objects into the pool and the children dive to the bottom to get them. So the objects must sink. In his sports bag he has a golf ball and a tennis ball. On kitchen scales he measures: the golf ball has $46\,\text{g}$, the tennis ball $58\,\text{g}$.
+Nejc is helping the swimming coach. For the younger swimmers he is preparing a “treasure hunt” game: he throws objects into the pool and the children dive to the bottom to get them. So the objects must sink. In his sports bag he has a golf ball and a tennis ball. On kitchen scales he finds that the golf ball has a mass of $46\,\text{g}$ and the tennis ball $58\,\text{g}$.
 
 Nejc reasons: “The tennis ball is heavier, so it will sink faster.” He throws both into the water. The golf ball sinks, the tennis ball floats. Where did he go wrong?
 
@@ -39,7 +39,7 @@ A larger piece is heavier, but the number in the last column is always the same.
 :::premisli
 What is the mass of a piece of iron with a volume of $4\,\text{cm}^3$? Predict it with the help of the first table.
 ---
-$31.6\,\text{g}$. One cubic centimetre of iron has $7.9\,\text{g}$, four have four times as much: $4 \cdot 7.9\,\text{g} = 31.6\,\text{g}$.
+$31.6\,\text{g}$. One cubic centimetre of iron has a mass of $7.9\,\text{g}$, four have four times as much: $4 \cdot 7.9\,\text{g} = 31.6\,\text{g}$.
 :::
 
 **3. Writing it with symbols.** The mass per cubic centimetre is the mass divided by the volume. We denote density by the Greek letter $\rho$ (rho), mass by $m$ and volume by $V$:

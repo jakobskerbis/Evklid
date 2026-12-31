@@ -114,7 +114,7 @@ trial: keep putting in $x$ until $2 \cdot x + 3 = 27$; or reasoning backwards: f
 
 **Rešitev:**
 
-1. Let us try the round number $10$: $2 \cdot 10 + 3 = 23$. Too small, so we go greater.
+1. Let us try the round number $10$: $2 \cdot 10 + 3 = 23$. Too small, so we go higher.
 2. $x = 11$: $2 \cdot 11 + 3 = 25$. Still too small.
 3. $x = 12$: $2 \cdot 12 + 3 = 27$. Correct.
 4. Reasoning backwards confirms it: without the booking, it is $27 - 3 = 24\,\text{€}$ for two tickets, and $24 : 2 = 12\,\text{€}$ for one.
@@ -156,7 +156,7 @@ Less, because $6$ strings at $2\,\text{€}$ each would cost $12\,\text{€}$, w
 - The solution is the number you put in for the unknown so that the equality holds.
 - Reasoning: you go backwards with the inverse operation. Plus and minus are inverse, and so are times and divide.
 - For $x - a = b$ we have $x = b + a$, and for $x : a = b$ we have $x = b \cdot a$. If the numbers are greater than $0$, the solution here is greater than $b$ (for division only if $a$ is greater than $1$).
-- Trial: you put in numbers, and each attempt tells you whether to go greater or smaller next.
+- Trial: you put in numbers, and each attempt tells you whether to go higher or lower next.
 - With two operations ($2 \cdot x + 3 = 27$) we go backwards in reverse order: first $-3$, then $:2$.
 - Always check the solution in the original equation.
 
@@ -234,7 +234,7 @@ The solution is $x = 7$. There is no need to try the number $8$: it would give $
 ~ That is $7 : 3$. You did what it says; the check $2.3 : 3$ is not $7$.
 > $x = 7 \cdot 3 = 21$. Check: $21 : 3 = 7$.
 
-? A music school charges a $8\,\text{€}$ enrolment fee and $x$ euros for each lesson. For $5$ lessons with the enrolment fee you pay $43\,\text{€}$: $5 \cdot x + 8 = 43$. How much does one lesson cost?
+? A music school charges an $8\,\text{€}$ enrolment fee and $x$ euros for each lesson. For $5$ lessons with the enrolment fee you pay $43\,\text{€}$: $5 \cdot x + 8 = 43$. How much does one lesson cost?
 - $35\,\text{€}$
 ~ That is only the price of five lessons ($43 - 8$). You still have to divide by $5$.
 - $10.20\,\text{€}$

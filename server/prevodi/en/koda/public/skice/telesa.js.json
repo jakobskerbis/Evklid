@@ -6,10 +6,20 @@
 "Stožec s polmerom osnove r, višino v in stranico s.":"Cone with base radius r, height v and slant height s.",
 "Pravilna štiristrana piramida z osnovnim robom a in višino v.":"Regular square pyramid with base edge a and height v.",
 "Prisekana pravilna štiristrana piramida z osnovnima robovoma a₁ in a₂ ter višino v.":"Frustum of a regular square pyramid with base edges a₁ and a₂ and height v.",
+"Kocka":"Cube",
+"Kvader":"Cuboid",
 "Pravilna šeststrana prizma":"Regular hexagonal prism",
 "Valj":"Cylinder",
+"Stožec":"Cone",
 "Pravilna štiristrana piramida":"Regular square pyramid",
+"Prisekana piramida":"Frustum of a pyramid",
 "⟨1⟩ Povleci telo vodoravno ali pritisni puščici, da se zavrti; »Mreža« ga razgrne.":"⟨1⟩ Drag the solid sideways or press the arrow keys to rotate it; “Net” unfolds it.",
 "⟨1⟩: žični model in mreža":"⟨1⟩: wireframe model and net",
-"vrtljiv model":"rotatable model"
+"Telo":"Solid",
+"druga":"the second",
+"izbor":"selection",
+"ploskev":"surface",
+"vrtljiv model":"rotatable model",
+"Pogled":"View",
+"Mreža":"Lattice"
 }

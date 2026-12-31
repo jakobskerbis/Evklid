@@ -8,5 +8,6 @@
 "Kovarianca je 0: disperzija vsote je natanko 8 + 2,8 = 10,8.":"The covariance is 0: the variance of the sum is exactly 8 + 2.8 = 10.8.",
 "Kovarianca je negativna: veter pretežno blaži nihanje sonca. Disperzija vsote je ⟨1⟩, vsota disperzij pa 10,8.":"The covariance is negative: the wind mostly smooths out the variation of solar. The variance of the sum is ⟨1⟩, while the sum of the variances is 10.8.",
 "Kovarianca je pozitivna: veter pretežno ojača nihanje sonca. Disperzija vsote je ⟨1⟩, vsota disperzij pa 10,8.":"The covariance is positive: the wind mostly amplifies the variation of solar. The variance of the sum is ⟨1⟩, while the sum of the variances is 10.8.",
-"tabela":"table"
+"tabela":"table",
+"skupaj":"total"
 }

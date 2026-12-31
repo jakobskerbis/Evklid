@@ -9,7 +9,7 @@ avtor: AI
 
 During the break Tilen explains: “A nuclear power plant is really just a big pressure cooker. The uranium in it burns like gas on a cooker, only hotter.”
 
-Half of that is true: in Krško they really do heat water under high pressure. But uranium does not burn. When gas burns, the atoms merely rearrange into new molecules; in a reactor the nuclei themselves change. That is why a kilogram of uranium-235 gives a million times more energy than a kilogram of gas.
+Half of that is true: at the nuclear power plant in Krško, Slovenia, they really do heat water under high pressure. But uranium does not burn. When gas burns, the atoms merely rearrange into new molecules; in a reactor the nuclei themselves change. That is why a kilogram of uranium-235 gives a million times more energy than a kilogram of gas.
 
 We will use numbers to show how much energy one reaction gives, which particle is missing in an equation, and how the Krško Nuclear Power Plant (NEK) keeps the chain reaction at the right power. All of this comes up in the Matura.
 

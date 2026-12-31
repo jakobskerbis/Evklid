@@ -350,9 +350,9 @@ The formula for the sum can also be proved by mathematical induction. For $q \ne
 
 ? Two sequences have the same first term $a_1 = 1$: an arithmetic one with $d = 10$ and a geometric one with $q = 2$. Which has the larger sum of the first $8$ terms?
 - The geometric one, because geometric growth always overtakes arithmetic growth.
-~ It overtakes only sooner or later. With $8$ terms not yet, but with $9$ it does: $511 > 369$.
+~ It does overtake eventually, but not yet with $8$ terms; with $9$ it does: $511 > 369$.
 - The geometric one, because its eighth term $128$ is greater than $71$.
-~ A larger last term does not yet mean a larger sum. The first terms of the geometric one are small: $1, 2, 4, 8, \ldots$
+~ A larger last term does not necessarily mean a larger sum. The first terms of the geometric one are small: $1, 2, 4, 8, \ldots$
 + The arithmetic one: $288$ against $255$.
 > Arithmetic: $S_8 = \dfrac{8}{2} \cdot (1 + 71) = 288$. Geometric: $S_8 = \dfrac{2^8 - 1}{2 - 1} = 255$.
 

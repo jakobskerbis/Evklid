@@ -28,7 +28,7 @@ If the body used up $7000$ litres of blood every day, it would have to make just
 |---|---|---|
 | plasma | carries dissolved substances | mostly water |
 | red blood cells (erythrocytes) | carry oxygen | no nucleus, haemoglobin |
-| white blood cells (leukocytes) | defend the body | have a nucleus |
+| white blood cells (leucocytes) | defend the body | have a nucleus |
 | platelets (thrombocytes) | blood clotting | fragments of cells |
 
 **Plasma** carries glucose and other nutrients from the digestive system, carbon dioxide, waste substances and hormones. **Red blood cells** are round and flattened, with a dip in the middle on both sides. They have no nucleus, so there is more room in them for **haemoglobin**, a red substance that binds oxygen. In a cube of blood with a side of $1\,\mathrm{mm}$ there are around $5$ million of them. **White blood cells** engulf pathogens and make **antibodies**: proteins that stick to foreign bodies and mark them for destruction. When there is an injury, **platelets** plug the blood vessel and trigger clotting: a clot forms, and from it a scab.
@@ -220,7 +220,7 @@ In a minute the heart pumps almost all the blood in the body, so one round takes
 - He will get out of breath quickly, because his blood carries too little oxygen.
 ~ Oxygen is carried by red blood cells (erythrocytes), not thrombocytes.
 - He will catch infectious diseases more often.
-~ White blood cells (leukocytes) take care of defence. Thrombocytes are platelets.
+~ White blood cells (leucocytes) take care of defence. Thrombocytes are platelets.
 + When he cuts himself, he will find it harder to stop the bleeding.
 > Thrombocytes are platelets. When there is an injury they plug the blood vessel and trigger blood clotting; if there are too few of them, a wound bleeds for a long time.
 

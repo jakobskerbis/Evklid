@@ -1,5 +1,7 @@
 {
+"limita":"limit",
 "enote":"units",
+"sklep":"conclusion",
 "korak":"step",
 "trditev ni predmet":"the claim is not an object",
 "id manjka":"the id is missing",

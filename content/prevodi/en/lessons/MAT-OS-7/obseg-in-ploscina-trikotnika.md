@@ -230,7 +230,7 @@ The area is the same in all the rows, but the perimeter grows, because the sum o
 ~ That is $\dfrac{5 \cdot 8}{2}$: the product of two sides. The side $5\,\text{cm}$ is not the height.
 + $12\,\text{cm}^2$
 - $18\,\text{cm}$
-~ That is the perimeter ($5 + 5 + 8$), not the area; the unit is a unit of length too.
+~ That is the perimeter ($5 + 5 + 8$), not the area; its unit is a unit of length as well.
 > $p = \dfrac{8 \cdot 3}{2} = 12\,\text{cm}^2$: the base $8\,\text{cm}$ and its height $3\,\text{cm}$ are a pair.
 
 ? A triangular plaster has area $21\,\text{cm}^2$ and base $7\,\text{cm}$. What is the corresponding height?

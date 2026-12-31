@@ -63,7 +63,7 @@ $$V_0 \approx 1.7 \cdot 10^{-29}\,\mathrm{m^3}$$
 and for iron $1.2 \cdot 10^{-29}\,\mathrm{m^3}$. A gold atom is even slightly larger ($d \approx 2.6 \cdot 10^{-10}\,\mathrm{m}$ against $2.3 \cdot 10^{-10}\,\mathrm{m}$). The density is high because a gold atom is very heavy, not because it is small.
 :::
 
-**3. Average kinetic energy of the molecules (specialist knowledge, Paper 2).** The molecules of a gas fly in all directions and collide all the time. Some are fast, others slow, but the average kinetic energy of one molecule depends only on the absolute temperature:
+**3. Average kinetic energy of the molecules (advanced topic, Matura Paper 2).** The molecules of a gas fly in all directions and collide all the time. Some are fast, others slow, but the average kinetic energy of one molecule depends only on the absolute temperature:
 
 $$\overline{W}_k = \frac{3}{2} k T$$
 
@@ -75,7 +75,7 @@ In the simulation “Speed of molecules and temperature” below, cool the subst
 
 *Kratek preizkus:* by what factor does $\overline{W}_k$ increase when you heat a gas from $27\,^\circ\mathrm{C}$ to $327\,^\circ\mathrm{C}$? Answer: it doubles ($300\,\mathrm{K} \to 600\,\mathrm{K}$), it does not increase twelvefold.
 
-**4. Internal energy of an ideal gas (specialist knowledge, Paper 2).** Internal energy is the sum of the kinetic and potential energies of the particles. In an ideal gas the molecules are far apart and do not act on each other, so there is no potential energy. In a monatomic gas (helium, neon, argon) the internal energy is just the sum of the kinetic energies of $N$ molecules:
+**4. Internal energy of an ideal gas (advanced topic, Matura Paper 2).** Internal energy is the sum of the kinetic and potential energies of the particles. In an ideal gas the molecules are far apart and do not act on each other, so there is no potential energy. In a monatomic gas (helium, neon, argon) the internal energy is just the sum of the kinetic energies of $N$ molecules:
 
 $$W_n = \frac{3}{2} N k T$$
 
@@ -95,7 +95,7 @@ We compress a gas in a cylinder slowly, so that its temperature stays the same. 
 No. The internal energy of an ideal gas depends only on the temperature, and this has not changed, so $\Delta W_n = 0$. The energy we gave the gas by doing work has flowed out to the surroundings as heat. This is an isothermal process (section 5).
 :::
 
-**5. Isothermal process.** The relationship $p_1 V_1 = p_2 V_2$ and the isotherm in the $p$–$V$ diagram are general knowledge. The use of the first law of thermodynamics in the rest of this section is specialist knowledge (Paper 2). You know the first law of thermodynamics from the lesson on thermodynamics: $A + Q = \Delta W_n$, where $A$ is the work and $Q$ the heat that the gas *receives*. At constant pressure $A = -p\,\Delta V$. The same lesson also covers isobaric and isochoric processes. In an **isothermal process** the temperature is constant, so $\Delta W_n = 0$ and
+**5. Isothermal process.** The relationship $p_1 V_1 = p_2 V_2$ and the isotherm in the $p$–$V$ diagram are core Matura content. The use of the first law of thermodynamics in the rest of this section is an advanced topic (Matura Paper 2). You know the first law of thermodynamics from the lesson on thermodynamics: $A + Q = \Delta W_n$, where $A$ is the work and $Q$ the heat that the gas *receives*. At constant pressure $A = -p\,\Delta V$. The same lesson also covers isobaric and isochoric processes. In an **isothermal process** the temperature is constant, so $\Delta W_n = 0$ and
 
 $$Q = -A$$
 
@@ -127,7 +127,7 @@ All three processes together (the first column says which quantity is constant: 
 
 For all three $\Delta W_n = m c_v \Delta T$ (section 6), so for the isothermal one $0$.
 
-**6. Specific heat capacities of a gas (specialist knowledge, Paper 2).** For solids and liquids $Q = m c \Delta T$ holds. For a gas, however, the heat needed for the same heating depends on whether the gas expands at the same time.
+**6. Specific heat capacities of a gas (advanced topic, Matura Paper 2).** For solids and liquids $Q = m c \Delta T$ holds. For a gas, however, the heat needed for the same heating depends on whether the gas expands at the same time.
 
 *Constant volume.* The gas does no work ($A = 0$), and all the heat goes into internal energy. For a monatomic gas
 
@@ -178,7 +178,7 @@ $N = \dfrac{m N_A}{M}$, $V_0 = \dfrac{M}{\rho N_A}$, $d \approx \sqrt[3]{V_0}$
 4. The cube root is easier if you make the exponent divisible by $3$: $1.18 \cdot 10^{-29} = 11.8 \cdot 10^{-30}$, $\sqrt[3]{11.8} \approx 2.28$ and $\sqrt[3]{10^{-30}} = 10^{-10}$.
 5. Answer: the piece contains $6.02 \cdot 10^{23}$ atoms, and the diameter of an iron atom is approximately $2.3 \cdot 10^{-10}\,\mathrm{m}$.
 
-### Example 2: molecules in the atmosphere of Mars (specialist knowledge, Paper 2)
+### Example 2: molecules in the atmosphere of Mars (advanced topic, Matura Paper 2)
 
 The atmosphere of Mars consists almost entirely of carbon dioxide ($M = 44\,\mathrm{kg/kmol}$). The average temperature at the surface is $210\,\mathrm{K}$. What is the average kinetic energy of one molecule and what is its typical speed?
 
@@ -208,7 +208,7 @@ $\overline{W}_k = \dfrac{3}{2} k T$, $m_0 = \dfrac{M}{N_A}$, $v = \sqrt{\dfrac{2
    $$v \approx 345\,\mathrm{m/s}$$
 4. Answer: on average a molecule has $4.35 \cdot 10^{-21}\,\mathrm{J}$ of kinetic energy and moves at a speed of about $345\,\mathrm{m/s}$.
 
-### Example 3: a helium balloon in the stratosphere (specialist knowledge, Paper 2, harder)
+### Example 3: a helium balloon in the stratosphere (advanced topic, Matura Paper 2, harder)
 
 A research balloon carries $0.40\,\mathrm{kg}$ of helium. The Sun heats the helium by $20\,\mathrm{K}$, while the pressure in the balloon stays constant. By how much does the internal energy of the helium change, how much work does it receive and how much heat does the Sun give it?
 
@@ -240,7 +240,7 @@ $\Delta W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,R\,\Delta T$, $A = -\dfrac{m}{M}R\,\De
 5. Check: $c_p = 5R/(2M)$ is approximately $5194\,\mathrm{J/(kg\,K)}$, so $Q = m c_p \Delta T \approx 41.6\,\mathrm{kJ}$.
 6. Answer: the internal energy increases by $24.9\,\mathrm{kJ}$, the helium receives work $A \approx -16.6\,\mathrm{kJ}$ (which means that it gives out $16.6\,\mathrm{kJ}$ of work), and the Sun gives it $41.6\,\mathrm{kJ}$ of heat. In a rigid steel cylinder $24.9\,\mathrm{kJ}$ would be enough for the same heating.
 
-### Example 4 – now it's your turn: an air pump on the station (specialist knowledge, Paper 2)
+### Example 4 – now it's your turn: an air pump on the station (advanced topic, Matura Paper 2)
 
 In the cylinder of a pump on the station there are $2.0\,\mathrm{L}$ of air at a pressure of $1.0 \cdot 10^5\,\mathrm{Pa}$. We slowly push the piston in so that the air has only $1.0\,\mathrm{L}$ left, while the temperature stays $300\,\mathrm{K}$. In doing so the air receives $139\,\mathrm{J}$ of work. What is the final pressure and how much heat does the air exchange with its surroundings?
 

@@ -5,6 +5,8 @@
 "Zemlja":"Earth",
 "smer kroženja ↺":"direction of orbit ↺",
 "v resnici do ⟨1⟩ km ⟨2⟩":"actually up to ⟨1⟩ km ⟨2⟩",
+"višje":"above",
+"nižje":"below",
 "Zemlja in krožnica, na njej kapsula in malo pred njo postaja.":"The Earth and a circular orbit, with the capsule on it and the station a little ahead of it.",
 "Pretirana slika: novi tir kapsule je ⟨1⟩.":"An exaggerated picture: the capsule's new orbit is ⟨1⟩.",
 "elipsa, večja od krožnice":"an ellipse larger than the circular orbit",
@@ -32,6 +34,7 @@
 " Kapsula je ob postaji. Da tam ostane, mora hitrost spet povečati za ⟨1⟩ m/s.":" The capsule is at the station. To stay there, it must increase its speed again by ⟨1⟩ m/s.",
 " Kapsula je ⟨1⟩.":" The capsule is ⟨1⟩.",
 "Nadaljuj":"Continue",
+"Ustavi":"Stop",
 "Predvajaj obhod":"Play the orbit",
 "Tvoja napoved: ⟨1⟩. ":"Your prediction: ⟨1⟩. ",
 "nova":"new"

@@ -8,7 +8,7 @@ avtor: AI
 
 *(higher level) The Matura tests Gaussian elimination and systems of linear inequalities only at the higher level.*
 
-Scene one: after a basketball game the coach reads out the statistics. The team made $30$ shots and scored $58$ points. There were twice as many two-point shots as free throws. How many three-pointers were there?
+Scene one: after a basketball game the coach reads out the statistics. The team scored $30$ baskets and $58$ points in all. There were twice as many two-point baskets as successful free throws. How many three-pointers were there?
 
 Scene two: the same coach is putting together a weekly plan. She has at most $10$ hours in total. There must be more running than strength training, and at least $2$ hours of strength training. How many hours of each can she plan?
 
@@ -16,7 +16,7 @@ At first sight these are two different questions. In fact they have the same cor
 
 ## Razlaga
 
-**1. One system from start to finish.** Let $x$ be the number of three-pointers, $y$ the number of two-point shots and $z$ the number of free throws. From the statistics we write:
+**1. One system from start to finish.** Let $x$ be the number of three-pointers, $y$ the number of two-point baskets and $z$ the number of free throws. From the statistics we write:
 
 $$\begin{cases} x + y + z = 30 & (1)\\ 3x + 2y + z = 58 & (2)\\ y - 2z = 0 & (3) \end{cases}$$
 
@@ -421,7 +421,7 @@ napis: 2; 3,5 | y = x | levo | rdeča
 
 :::simboli
 x | first unknown (for the game the number of three-pointers, in the plan the hours of running) | |
-y | second unknown (for the game two-point shots, in the plan the hours of strength training) | |
+y | second unknown (for the game two-point baskets, in the plan the hours of strength training) | |
 z | third unknown (for the game free throws) | |
 t | parameter (a freely chosen real number) | | | when there are infinitely many solutions
 a, b | coefficients of $x$ and $y$ in the inequality | |

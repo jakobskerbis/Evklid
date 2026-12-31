@@ -276,7 +276,7 @@ Limestone breaks down according to the equation $\mathrm{CaCO_3(s)} \rightleftha
 **Iščemo:** the mass of limestone that breaks down in the closed kiln; an explanation for the open kiln
 
 :::formula
-Le Chatelier's principle: the equilibrium shifts in the direction that partly cancels out the change. The amount of gas comes from the ideal gas equation $pV = nRT$ (as for gases in year 1), so $n = \dfrac{pV}{RT}$. Pressure in $\mathrm{kPa}$, volume in $\mathrm{L}$, temperature in $\mathrm{K}$.
+Le Chatelier's principle: the equilibrium shifts in the direction that partly cancels out the change. The amount of gas comes from the ideal gas equation $pV = nRT$ (as for gases in the first year), so $n = \dfrac{pV}{RT}$. Pressure in $\mathrm{kPa}$, volume in $\mathrm{L}$, temperature in $\mathrm{K}$.
 :::
 
 The picture shows the equilibrium pressure of $\mathrm{CO_2}$ above limestone at different temperatures. In the app, move the temperature with the slider and find the temperature at which the point first lies above the dashed line for air pressure.

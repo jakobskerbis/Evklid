@@ -53,7 +53,7 @@ Because besides the drink, the surface changed too. You push off less well on sa
 
 We get the **mean** by adding up the measurements and dividing the sum by the number of measurements. The difference between the means is only $1\,\text{cm}$, while the individual jumps vary by as much as $4\,\text{cm}$. Such a small difference can be caused by chance alone, so we cannot claim that the drink helps. More repeats would give a more reliable answer.
 
-An experiment is **repeatable** if someone else can carry it out following the same description and get a similar result. That is why we write down exactly what we did. And that is why a single experiment is never enough for a firm conclusion.
+An experiment is **reproducible** if someone else can carry it out following the same description and get a similar result. That is why we write down exactly what we did. And that is why a single experiment is never enough for a firm conclusion.
 
 **Graph.** When we change the independent variable in several steps, we plot the results. The independent variable goes on the horizontal axis and the dependent one on the vertical axis.
 
@@ -126,7 +126,7 @@ A relationship is linear if, for equal steps of the independent variable, the de
 3. The classmate's prediction: $160 - 6 \cdot 30 = -20$. There is no such thing as a negative heart rate, so the prediction cannot be correct.
 4. Answer: the relationship is non-linear. The classmate is wrong, because he treated a non-linear relationship as a linear one; the heart rate will approach its resting value.
 
-### Example 4: now you
+### Example 4: your turn
 
 During football training Rok weighs himself to find out how much water he loses by sweating. After $20$ minutes he had lost $300\,\text{g}$, after $40$ minutes $600\,\text{g}$, after $60$ minutes $900\,\text{g}$. How much water would he lose in $50$ minutes if the relationship stays linear?
 
@@ -161,7 +161,7 @@ $15\,\text{g/min} \cdot 50\,\text{min} = 750\,\text{g}$, which is approximately 
 
 - An experiment starts with a research question that we answer by measuring.
 - The independent variable is what we change; the dependent variable is what we measure; controlled conditions stay the same. The control experiment is there for comparison.
-- We repeat the measurements and calculate the mean; an experiment is repeatable if others can carry it out from the description with a similar result.
+- We repeat the measurements and calculate the mean; an experiment is reproducible if others can carry it out from the description with a similar result.
 - On a graph the independent variable is on the horizontal axis, the dependent one on the vertical axis.
 - Linear relationship: equal changes for equal steps, points on a straight line. Non-linear: different changes, points on a curve (heart rate after running, enzyme and temperature).
 

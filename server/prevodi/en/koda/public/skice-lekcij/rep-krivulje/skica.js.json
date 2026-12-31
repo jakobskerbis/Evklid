@@ -1,4 +1,6 @@
 {
+"navzgor":"up",
+"navzdol":"down",
 "se umiri":"settles",
 "napoved":"prediction",
 "Osi za funkcijo u. Pri ρ₀ = 6 se krivulja za ρ = 10 približa ničli in tam ostane. Nova krivulja se pokaže po napovedi.":"Axes for the function u. At ρ₀ = 6 the curve approaches zero near ρ = 10 and stays there. The new curve appears after your prediction.",
@@ -30,8 +32,11 @@
 "Napovej, kaj naredi rep, če energijo zgrešimo le malo.":"Predict what the tail does if we miss the energy by only a little.",
 "Napovej še, kaj naredi rep, če energijo zgrešimo v drugo smer.":"Now predict what the tail does if we miss the energy in the other direction.",
 "Poišči še drugi dve vrednosti med 1,5 in 7, pri katerih se rep umiri. Kje iskati, pove smer bega.":"Find the other two values between 1.5 and 7 at which the tail settles. The direction of escape tells you where to look.",
+"naprej":"forward",
 "Zgreši še v drugo smer":"Miss in the other direction too",
 "Poišči druge energije":"Find the other energies",
+"vse":"all",
+"Ustavi":"Stop",
 "Nadaljuj":"Continue",
 "nova":"new"
 }

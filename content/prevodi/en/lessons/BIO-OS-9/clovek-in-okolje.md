@@ -20,9 +20,9 @@ The answers show a pattern that applies to almost all environmental problems. Hu
 2. *Change in the environment.* **PM₁₀ particles** get into the air: dust particles smaller than a hundredth of a millimetre.
 3. *Circumstances.* In calm winter weather cold air lies at the bottom of the basin, and the warmer air above it acts like a lid. The particles do not disperse but build up.
 4. *Consequence for the body.* Such small particles get deep into the lungs and irritate the airways. In Luka this triggers an attack.
-5. *Measure.* Luka runs when the values are low. In the long term the city helps with new stoves, district heating and public transport.
+5. *Action.* Luka runs when the values are low. In the long term the city helps with new stoves, district heating and public transport.
 
-**2. The same pattern everywhere.** Luka's case has four links: *human activity → change in the environment → consequence for organisms → measure*. We think in the same way about all the big problems:
+**2. The same pattern everywhere.** Luka's case has four links: *human activity → change in the environment → consequence for organisms → action*. We think in the same way about all the big problems:
 
 | Problem | Main cause | Consequence for health |
 |---|---|---|
@@ -143,7 +143,7 @@ $\dfrac{3}{5} \cdot 136.8\,\mathrm{kg} = 82.08\,\mathrm{kg}$, so about $82\,\mat
 
 ## Povzetek
 
-- We explain environmental problems with a chain: human activity → change in the environment → consequence for organisms and health → measure.
+- We explain environmental problems with a chain: human activity → change in the environment → consequence for organisms and health → action.
 - Pollution of air (PM₁₀ particles, acid rain), water (eutrophication, nitrates) and soil (heavy metals, pesticides, microplastics). Exceeding the limit: $p = \dfrac{c - c_m}{c_m} \cdot 100\,\%$.
 - Persistent poisons (DDT, mercury) build up along the food chain; predators at the top have the most.
 - The ozone layer in the stratosphere blocks UV-B. CFCs have thinned it (the ozone hole above Antarctica); the Montreal Protocol (1987) banned them. Ground-level ozone harms the airways.

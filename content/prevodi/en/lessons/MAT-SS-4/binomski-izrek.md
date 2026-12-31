@@ -14,7 +14,7 @@ This is no coincidence. The binomial theorem tells you how to expand a power of 
 
 ## Razlaga
 
-**1. Counting paths on a map.** Take a smaller map: the museum $M$ is $3$ blocks east and $2$ blocks north of the hotel $H$. A shortest path always goes only east (V) or north (S). Next to each junction we write how many shortest paths lead to it.
+**1. Counting paths on a map.** Take a smaller map: the museum $M$ is $3$ blocks east and $2$ blocks north of the hotel $H$. A shortest path always goes only east (V, from Slovenian *vzhod*) or north (S, from *sever*). Next to each junction we write how many shortest paths lead to it.
 
 :::risba skica
 opis: A grid of streets with 3 blocks towards the east and 2 blocks towards the north. The hotel H is at the bottom left, the museum M at the top right. Next to the junctions is the number of shortest paths from H. Bottom row: 1, 1, 1, 1. Middle row: 1, 2, 3, 4. Top row: 1, 3, 6, 10. At the museum it is 10.

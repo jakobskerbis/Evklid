@@ -51,7 +51,7 @@ The same four steps work for every mixed question. The hardest is the second: re
 - “typical value, spread” → statistics: $\bar x$, $\mathrm{Me}$, $\sigma$
 - “where the graphs intersect” → system of equations, $f(x) = g(x)$
 - “doubles, halves” → exponential equation and logarithm, $q^t = 2$ or $q^t = \frac{1}{2}$
-- “angle between vectors” → scalar product and the lengths of the vectors
+- “angle between vectors” → dot product and the lengths of the vectors
 - “distance from a line” → perpendicular through the point, distance to the projection
 - “zeros of a polynomial” → factorisation or Horner's algorithm, $p(x) = 0$
 - “touches” → discriminant, the condition $D = 0$

@@ -219,7 +219,7 @@ Hormones are controlled by a feedback loop, like the thermostat in an oven. When
 ~ The brainstem is part of the brain and controls breathing and the heartbeat.
 > A nerve in the leg is a bundle of axons that connects the spinal cord with the leg. It belongs to the peripheral nervous system.
 
-? The picture shows the reflex arc when a hand is pulled away. The signal travels at a speed of $75\,\mathrm{m/s}$. How many milliseconds (thousandths of a second) does the signal travel along both nerves together?
+? The picture shows the reflex arc when a hand is pulled away. The signal travels at a speed of $75\,\mathrm{m/s}$. How many milliseconds (thousandths of a second) does the signal take to travel along both nerves together?
 :::risba skica
 opis: The reflex arc when a hand is pulled away. The sensory nerve carries the signal from the skin of the finger to the spinal cord and is 0.9 m long. The motor nerve carries the signal from the spinal cord to the muscle of the upper arm and is 0.6 m long.
 območje: 0; 0 .. 10; 6,5

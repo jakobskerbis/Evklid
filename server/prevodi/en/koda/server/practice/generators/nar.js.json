@@ -1,4 +1,10 @@
 {
+"celica":"cell",
+"rastlina":"plant",
 "fotosinteza":"photosynthesis",
-"veriga":"chain"
+"rastline":"plants",
+"elementi":"elements",
+"veriga":"chain",
+"⟨1⟩\n\nPoišči primer, pri katerem je odgovor **⟨2⟩**.":"⟨1⟩\n\nFind an example for which the answer is **⟨2⟩**.",
+"»⟨1⟩« sodi v skupino ⟨2⟩: ⟨3⟩":"“⟨1⟩” belongs to the group ⟨2⟩: ⟨3⟩"
 }

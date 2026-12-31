@@ -133,7 +133,7 @@ $N = 2 \cdot 3\,200\,000\,000$, then $L = N \cdot d$
 3. To get metres we divide by a billion: $2\,176\,000\,000\,\mathrm{nm} = 2.176\,\mathrm{m}$.
 4. Answer: the DNA of one cell would be approximately $2.2\,\mathrm{m}$ long. But the nucleus measures only a few thousandths of a millimetre, so the DNA has to be tightly wound around proteins into chromosomes.
 
-### Example 4: now you
+### Example 4: your turn
 
 In a laboratory a doctor studies a section of a gene with $200$ base pairs. Of these, $60$ are G–C pairs. How many adenines are there in this section, and what is the proportion of adenine among all the bases?
 

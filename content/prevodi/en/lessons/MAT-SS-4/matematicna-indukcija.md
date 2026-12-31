@@ -30,7 +30,7 @@ The right-hand side is $(n + 1)^2$. So the statement also holds for $n + 1$. Wit
 
 **Why this is enough.** It holds for $1$. Because it holds for $1$, it holds for $2$. Because it holds for $2$, it holds for $3$. And so on without end: we reach every natural number in finitely many steps.
 
-**The general procedure.** A proof by **mathematical induction** (also called **complete induction**) has two parts:
+**The general procedure.** A proof by **mathematical induction** (Slovenian books also call it **popolna indukcija**) has two parts:
 
 1. **Base case:** we check that $P(1)$ is true.
 2. **Induction step:** we assume that $P(n)$ is true for some natural number $n$ (this is the **induction hypothesis**), and from this we derive $P(n + 1)$.

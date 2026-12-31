@@ -11,5 +11,6 @@
 "Pri n = ⟨1⟩ lahko dobiš več dela. ⟨2⟩ tako, da bo osenčena ploščina večja.":"For n = ⟨1⟩ you can get more work. ⟨2⟩ so that the shaded area becomes larger.",
 "Premakni krog":"Move the circle",
 "Premakni kroge":"Move the circles",
-"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"⟨1⟩. zunanji tlak v barih\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"External pressure ⟨1⟩ in bar\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>"
+"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"⟨1⟩. zunanji tlak v barih\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-label=\"External pressure ⟨1⟩ in bar\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/><text x=\"17\" y=\"-5\" class=\"k ob\"></text></g>",
+"nazaj":"back"
 }

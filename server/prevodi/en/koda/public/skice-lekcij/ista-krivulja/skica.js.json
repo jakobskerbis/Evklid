@@ -2,6 +2,7 @@
 "napoved":"prediction",
 "ni dovoljen":"not allowed",
 "ni mogoč":"not possible",
+"ime":"name",
 "rob doline, ⟨1⟩":"rim of the valley, ⟨1⟩",
 "os je prekinjena":"the axis is broken",
 "parabola raste brez meje":"the parabola rises without limit",
@@ -31,8 +32,10 @@
 "Napovej, kaj se premakne.":"Predict what will move.",
 "Parabolo zdaj zamenjamo z Morsejevo krivuljo, ki ima rob. Napovej še dvoje.":"Now we replace the parabola with the Morse curve, which has a rim. Predict two more things.",
 "Izberi molekulo in krivuljo. Kolikšen premik da zamenjava klora in kolikšen zamenjava vodika?":"Choose a molecule and a curve. How large a shift comes from replacing chlorine, and how large from replacing hydrogen?",
+"naprej":"forward",
 "Naprej: Morsejeva krivulja":"Next: Morse curve",
 "Preizkusi sam":"Try it yourself",
+"Ustavi":"Stop",
 "Nadaljuj":"Continue",
 "nova":"new"
 }

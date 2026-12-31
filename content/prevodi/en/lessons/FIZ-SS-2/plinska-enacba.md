@@ -8,7 +8,7 @@ avtor: AI
 
 In 1783 the French physicist Jacques Charles flew from Paris in a balloon filled with hydrogen. The balloon had a valve through which he let out hydrogen so that the balloon would descend. Later he measured how gases expand when heated.
 
-You meet the same phenomenon on a mountain hike. On Kredarica you drink your water and close the empty bottle, which has a volume of $0.5\,\mathrm{L}$. The air pressure there is about $75\,\mathrm{kPa}$. When you return to Ljubljana, where the pressure is about $98\,\mathrm{kPa}$, the bottle is crumpled. How much volume has it lost?
+You meet the same phenomenon on a mountain hike. At the mountain hut on Kredarica you drink your water and close the empty bottle, which has a volume of $0.5\,\mathrm{L}$. The air pressure there is about $75\,\mathrm{kPa}$. When you return to Ljubljana, where the pressure is about $98\,\mathrm{kPa}$, the bottle is crumpled. How much volume has it lost?
 
 ## Razlaga
 

@@ -152,7 +152,7 @@ $\mathrm{HNO_3 + KOH \longrightarrow KNO_3 + H_2O}$. The acid has one hydrogen, 
 
 - **The acid and the base “disappear”, only water is left.** The metal cation and the acid anion stay in the solution. When the water evaporates, you see the salt. That is why crystals were left on the slide in the introduction.
 - **Salt means only table salt.** The word salt means a whole group of ionic compounds. Potassium nitrate, calcium chloride and potassium sulfate are salts too.
-- **Neutralisation always gives pH 7.** Only if the acid and base are strong and their amounts match exactly. If you add too much base, the solution is basic, as in the simulation above $20\,\mathrm{mL}$.
+- **Neutralisation always gives pH 7.** Only if the acid and base are strong and their amounts match exactly. If you add too much base, the solution is basic, as in the simulation when you add more than $20\,\mathrm{mL}$.
 - **A split group in the formula of a salt.** Writing $\mathrm{KSO_4}$ or $\mathrm{K(SO_4)_2}$ is wrong. Sulfate has a charge of $2-$, so you need two $\mathrm{K^+}$ ions: $\mathrm{K_2SO_4}$.
 - **A subscript instead of a coefficient.** If you balance the equation with $\mathrm{H_4O_2}$ instead of $2\,\mathrm{H_2O}$, you have changed the substance. You change the number of water molecules only with a coefficient.
 

@@ -32,7 +32,7 @@ Nuclei of the same element with different numbers of neutrons are **isotopes**. 
 | $\beta^-$ | an electron | mass number unchanged, $Z + 1$ | a few mm of aluminium |
 | $\gamma$ | a photon with an energy of about an MeV | mass and atomic numbers unchanged | thick lead, concrete |
 
-In $\beta^-$ decay the electron does not come from the electron shells but is created in the nucleus: one neutron changes into a proton and an electron (and one more almost undetectable particle, an antineutrino). So the number of nucleons stays the same, but there is one more proton. The nucleus created by the decay is often excited. Just as an atom emits a photon when an electron jumps to a lower level, the nucleus emits a $\gamma$ photon. This has about a million times more energy than a photon of visible light.
+In $\beta^-$ decay the electron does not come from the electron shells but is created in the nucleus: one neutron changes into a proton and an electron (and one more, almost undetectable, particle: an antineutrino). So the number of nucleons stays the same, but there is one more proton. The nucleus created by the decay is often excited. Just as an atom emits a photon when an electron jumps to a lower level, the nucleus emits a $\gamma$ photon. This has about a million times more energy than a photon of visible light.
 
 When we write down a decay, the sum of the mass numbers and the sum of the atomic numbers (the charge) are conserved on both sides. Uranium-238 undergoes $\alpha$ decay:
 
@@ -121,7 +121,7 @@ stolpec: U-235 | 7,6
 
 The most tightly bound nuclei are the medium-heavy ones around iron. Energy is released when nuclei turn into more tightly bound ones, that is, towards the higher bars. There are two ways:
 
-- **Fission**: a heavy nucleus, for example uranium-235, splits into two medium-heavy nuclei after being hit by a neutron. One fission releases about $200\,\mathrm{MeV}$. This is how the Krško nuclear power plant works.
+- **Fission**: a heavy nucleus, for example uranium-235, splits into two medium-heavy nuclei after being hit by a neutron. One fission releases about $200\,\mathrm{MeV}$. This is how the nuclear power plant in Krško, Slovenia, works.
 - **Fusion**: light nuclei fuse into heavier ones, for example hydrogen into helium. This is how stars shine.
 
 In burning, the reaction of one molecule releases only a few eV. In the fission of one nucleus it is about $200$ million eV, so a gram of uranium-235 gives approximately as much energy as a few tonnes of coal.

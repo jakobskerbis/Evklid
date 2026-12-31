@@ -1,4 +1,13 @@
 {
+"geometrijsko":"geometric",
+"Kocka":"Cube",
+"Kvader":"Cuboid",
+"prizma":"prism",
 "Valj":"Cylinder",
+"Stožec":"Cone",
+"Prisekana piramida":"Frustum of a pyramid",
+"Kvadrat":"Square",
+"Paralelogram":"Parallelogram",
+"Romb":"Rhombus",
 "Deltoid":"Kite"
 }

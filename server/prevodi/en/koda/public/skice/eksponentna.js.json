@@ -1,6 +1,9 @@
 {
 "Spreminjaj osnovo a in povleci točko po grafu eksponentne funkcije.":"Change the base a and drag the point along the graph of the exponential function.",
 "Eksponentna in logaritemska funkcija":"Exponential and logarithmic functions",
+"izbor":"selection",
+"ploskev":"surface",
+"druga":"the second",
 "obe funkciji naraščata":"both functions are increasing",
 "obe funkciji padata":"both functions are decreasing",
 "Točka na grafu eksponentne funkcije: premikaj jo levo in desno":"Point on the graph of the exponential function: move it left and right"

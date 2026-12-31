@@ -155,7 +155,7 @@ In one bottle: $300\,\mathrm{mg/L} \cdot 1.5\,\mathrm{L} = 450\,\mathrm{mg}$. In
 
 Most mistakes in this topic come from the fact that in everyday speech we use the word “pure” differently from the way it is used in chemistry.
 
-- **“100 per cent pure juice is a pure substance.”** The words mean that the producer has not added water or sugar. Juice is still a mixture of water, sugars, acids and colourings. Only something made of a single substance is a pure substance.
+- **“100 per cent pure juice is a pure substance.”** The words mean that the producer has not added water or sugar. Juice is still a mixture of water, sugars, acids and pigments. Only something made of a single substance is a pure substance.
 - **“If a liquid is clear and uniform, it is a pure substance.”** Salty water, vinegar and mineral water are clear, yet they are homogeneous mixtures. A measurement decides: does the substance have a constant boiling point, and is anything left after evaporation?
 - **“Salt dissolves in water, so it is no longer there.”** The water is still salty, and after evaporation you see the salt again. Mass is conserved in dissolving.
 - **“You remove salt from water with a filter.”** Dissolved particles pass through the filter. A filter separates only undissolved particles; for salt you need evaporation or distillation.

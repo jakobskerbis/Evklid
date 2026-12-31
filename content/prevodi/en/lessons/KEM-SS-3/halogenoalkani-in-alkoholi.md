@@ -83,7 +83,7 @@ How fast the substitution goes depends on the halogen. The C–X bond has to bre
 | C–Br | $285$ |
 | C–I | $213$ |
 
-The iodine atom is large, so the C–I bond is long and the weakest. Reactivity therefore falls in the order **C–I > C–Br > C–Cl > C–F**. The C–F bond is the most polar, but it is so strong that fluoroalkanes hardly react. That is why freons and Teflon are so stable.
+The iodine atom is large, so the C–I bond is long and the weakest. Reactivity therefore falls in the order **C–I > C–Br > C–Cl > C–F**. The C–F bond is the most polar, but it is so strong that fluoroalkanes hardly react. That is why CFCs (freons) and Teflon are so stable.
 
 **6. Reactions of alcohols.** Alcohols burn to carbon dioxide and water, methanol and ethanol with a bluish, almost invisible flame. With sodium they release hydrogen, much as water does, only more slowly. A sodium alkoxide forms, from ethanol sodium ethoxide $\mathrm{C_2H_5ONa}$.
 
@@ -262,7 +262,7 @@ For a liquid to boil, every molecule has to break these links. The more of them 
 - **Hand sanitiser** contains ethanol or propan-2-ol. It evaporates quickly from the skin and cools it. It mixes with water, and with the grease on the skin too, because it has a non-polar part.
 - **The old breathalyser** was a tube with orange dichromate. Ethanol from the breath was oxidised by it and the tube turned green. This is the same oxidation of a primary alcohol as in the table above.
 - **Antifreeze** in a car is ethane-1,2-diol, an alcohol with two OH groups. It mixes with water because it forms hydrogen bonds with it. Its molecules disturb the arranging of water molecules into ice, so the mixture freezes only at a low temperature.
-- **Freons** are halogenoalkanes with chlorine and fluorine, once used in refrigerators and sprays. Because they are unreactive and insoluble in water, rain does not wash them out of the air. They travel to the stratosphere, where UV light breaks the C–Cl bond. The chlorine atoms released break down ozone. The ozone hole above Antarctica has also been measured by satellites.
+- **CFCs (freons)** are halogenoalkanes with chlorine and fluorine, once used in refrigerators and sprays. Because they are unreactive and insoluble in water, rain does not wash them out of the air. They travel to the stratosphere, where UV light breaks the C–Cl bond. The chlorine atoms released break down ozone. The ozone hole above Antarctica has also been measured by satellites.
 
 ## Preveri se
 
@@ -298,13 +298,13 @@ For a liquid to boil, every molecule has to break these links. The more of them 
 ~ 2-methylpropan-2-ol is the correct name: a chain of three C, with the groups $\mathrm{CH_3}$ and OH on the middle one.
 > The carbon with the OH group is bonded to three C atoms and has no hydrogen that could be removed in oxidation.
 
-? A satellite above Antarctica measures the ozone hole. Why did freons, for example $\mathrm{CCl_2F_2}$, start harming ozone only high up in the stratosphere?
+? A satellite above Antarctica measures the ozone hole. Why did CFCs, for example $\mathrm{CCl_2F_2}$, start harming ozone only high up in the stratosphere?
 - Because they are lighter than air and rise quickly.
 ~ $\mathrm{CCl_2F_2}$ has $M = 121\,\mathrm{g/mol}$ and is heavier than air. It is carried upwards over years by the mixing of the air.
 - Because they react with water in clouds and form alcohols, which break down ozone.
-~ Freons are insoluble in water and do not react near the ground. It is chlorine atoms that break down ozone, not alcohols.
+~ CFCs are insoluble in water and do not react near the ground. It is chlorine atoms that break down ozone, not alcohols.
 + Because near the ground they are unreactive and insoluble in water; only strong UV light breaks the C–Cl bond.
-> Rain does not wash freons out, so they reach the stratosphere. There UV light releases chlorine atoms, which break down ozone.
+> Rain does not wash CFCs out, so they reach the stratosphere. There UV light releases chlorine atoms, which break down ozone.
 
 ? We convert chloromethane ($M = 50.5\,\mathrm{g/mol}$) completely into methanol ($M = 32\,\mathrm{g/mol}$) with an aqueous solution of NaOH: $\mathrm{CH_3Cl + OH^- \rightarrow CH_3OH + Cl^-}$. How many grams of methanol form from $10.1\,\mathrm{g}$ of chloromethane?
 = 6.4 g | 0.05

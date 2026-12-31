@@ -80,7 +80,7 @@ $\bar{x} = \dfrac{x_1 + x_2 + \dots + x_n}{n}$
 
 ### Example 2 (medium)
 
-The pupils of a class got the test marks collected in the table. What is the average mark?
+The pupils of a class got the test marks collected in the table (Slovenian marks go from 1 to 5, and 5 is the best). What is the average mark?
 
 | Mark | Number of pupils |
 |---|---|

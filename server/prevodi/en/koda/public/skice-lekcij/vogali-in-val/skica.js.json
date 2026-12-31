@@ -1,4 +1,5 @@
 {
+"trapez":"trapezium",
 "vrh in dolina":"crest and trough",
 "tvoj":"your own",
 "lega x/L":"position x/L",
@@ -6,9 +7,12 @@
 "Temperatura palice":"Temperature of the rod",
 "Odmik strune":"Displacement of the string",
 " Največja velikost je ⟨1⟩.":" The largest magnitude is ⟨1⟩.",
+"robova":"edges",
 "palica je na koncih izolirana, struna prosta; nagnjen konec je tudi vogal":"the rod is insulated at its ends, the string is free; a sloping end is also a corner",
 "palica je na koncih hladna, struna pritrjena":"the rod is cold at its ends, the string is fixed",
 "⟨1⟩ odstotkov prikazanega časa":"⟨1⟩ per cent of the time shown",
+"val":"wave",
+"ostanejo":"remain",
 "počasi izginejo":"disappear slowly",
 "izginejo takoj":"disappear at once",
 "Napoved je oddana. Poženi obe enačbi.":"Your prediction is in. Run both equations.",
@@ -23,6 +27,8 @@
 "Drži za struno, za palico ne.":"Correct for the string, not for the rod.",
 "Ne drži nobena od obeh.":"Neither is right.",
 "spusti":"drop it",
+"Ustavi":"Stop",
+"Naprej":"Next",
 "Nadaljuj":"Continue",
 "nova":"new"
 }

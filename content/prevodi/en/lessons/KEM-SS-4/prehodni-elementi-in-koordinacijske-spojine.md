@@ -218,7 +218,7 @@ $$z_\mathrm{k} = x + \sum z_\mathrm{L}$$
 
 A complex is like a volleyball team in a circle before the serve. The captain in the middle is the central ion. The teammates around them are ligands: each offers the captain one hand, just as a ligand offers one electron pair. The number of hands the captain is holding is the coordination number. The fans in the stands belong to the club but are not in the circle: these are the counterions outside the square brackets. When the referee (silver nitrate) calls “all fans onto the court”, only those from the stands come. This is exactly what Werner used with the chlorides.
 
-The analogy has a limit: players are all people, whereas ligands can be different and bind with electron pairs, not with hands.
+The analogy has a limit: players are all alike, whereas ligands can be of different kinds, and they bind with electron pairs, not with hands.
 
 ## Drugače: Iz vsakdanjega življenja
 

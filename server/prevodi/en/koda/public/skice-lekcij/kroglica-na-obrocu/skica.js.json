@@ -8,6 +8,7 @@
 "Osi za efektivno potencialno energijo. Krivulja se pokaže po napovedi.":"Axes for the effective potential energy. The curve appears after your prediction.",
 "Krivulja ima grbino pri 0 in dolini pri ⟨1⟩ in ⟨2⟩ stopinjah.":"The curve has a hump at 0 and valleys at ⟨1⟩ and ⟨2⟩ degrees.",
 "Krivulja ima eno dolino pri 0 stopinjah.":"The curve has one valley at 0 degrees.",
+"ena":"one",
 "⟨1⟩ vrtljajev na minuto":"⟨1⟩ revolutions per minute",
 "⟨1⟩ stopinj":"⟨1⟩ degrees",
 "Obroč se bo vrtel s hitrostjo ⟨1⟩ vrtljajev na minuto. Kje se kroglica umiri?":"The hoop will spin at ⟨1⟩ revolutions per minute. Where will the bead settle?",
@@ -16,6 +17,8 @@
 "Dno je grbina, zato je kroglica v dolini pri ⟨1⟩°.":"The bottom is a hump, so the bead is in the valley at ⟨1⟩°.",
 "Dolina je ena sama, na dnu obroča. Kroglica se je vrnila vanjo.":"There is only one valley, at the bottom of the hoop. The bead has returned to it.",
 "Nadaljuj":"Continue",
+"Ustavi":"Stop",
 "Tvoja napoved: ⟨1⟩°. ":"Your prediction: ⟨1⟩°. ",
-"nova":"new"
+"nova":"new",
+"druga":"the second"
 }

@@ -247,7 +247,7 @@ $I_k = \dfrac{P_k}{U}$, $I = I_1 + I_2$, $R = \dfrac{U}{I}$
 2. By Kirchhoff's first law the currents add up at the junction: $I \approx 8.70 + 4.35 = 13.05\,\text{A}$. More precisely: $I = \dfrac{3000}{230} \approx 13.04\,\text{A}$ (the difference is due only to rounding).
 3. Equivalent resistance: $R = \dfrac{U}{I} = \dfrac{230^2}{3000} \approx 17.6\,\Omega$, because $\dfrac{U}{I} = \dfrac{U^2}{P}$.
 4. We check: the kettle alone has $\dfrac{230^2}{2000} = 26.45\,\Omega$. The equivalent resistance is smaller, as it must be for a parallel connection. ✓
-5. Say the connection at the campsite is protected by a $10\,\text{A}$ fuse. The current of $13\,\text{A}$ is larger, so the fuse trips. The largest permitted power is $P = U I = 230 \cdot 10 = 2300\,\text{W}$. Each device on its own is below this limit, but both must not run at the same time.
+5. Say the connection at the campsite is protected by a $10\,\text{A}$ circuit breaker. The current of $13\,\text{A}$ is larger, so the breaker trips. The largest permitted power is $P = U I = 230 \cdot 10 = 2300\,\text{W}$. Each device on its own is below this limit, but both must not run at the same time.
 6. Answer: approximately $13\,\text{A}$ flows along the cable, and the equivalent resistance is approximately $17.6\,\Omega$.
 
 ### Example 3 (harder): a mixed connection

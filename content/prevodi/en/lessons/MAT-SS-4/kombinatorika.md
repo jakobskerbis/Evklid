@@ -39,7 +39,7 @@ You add Piran to the list of three places. How many orders are there now? Predic
 $4! = 24$, four times as many as before. You can insert Piran at the start, at the end or in one of the two places in between in each of the $6$ old orders: $6 \cdot 4 = 24$.
 :::
 
-**3. Variations.** Often you do not arrange all the elements but choose only some of them. You have $7$ places to choose from but time for only $3$ days, one place each day. On the first day you choose from $7$, on the second from $6$, on the third from $5$: $7 \cdot 6 \cdot 5 = 210$ plans in total. An ordered selection of $k$ different elements out of $n$, where **the order matters**, is a **variation** of class $k$ from $n$ elements (the class tells you how many elements we choose):
+**3. Variations.** Often you do not arrange all the elements but choose only some of them. You have $7$ places to choose from but time for only $3$ days, one place each day. On the first day you choose from $7$, on the second from $6$, on the third from $5$: $7 \cdot 6 \cdot 5 = 210$ plans in total. An ordered selection of $k$ different elements out of $n$, where **the order matters**, is a **variation** of class $k$ from $n$ elements (the class tells you how many elements we choose; English books usually call this a permutation of some of the elements):
 
 $$V_n^k = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$$
 

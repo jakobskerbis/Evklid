@@ -8,7 +8,7 @@ avtor: AI
 
 On the International Space Station each astronaut uses around $0.84\,\text{kg}$ of oxygen a day. Some of it is brought from Earth, some is obtained from water by the equipment on board. Without a constant supply the crew would soon run out of oxygen.
 
-You notice this in yourself too. When you run $400\,\text{m}$ in a good minute in PE, your heart beats more than $180$ times a minute, your thighs start to burn, and afterwards you breathe deeply for a few more minutes. When you walk around the same track, none of this happens.
+You notice this in yourself too. When you run $400\,\text{m}$ in just over a minute in PE, your heart beats more than $180$ times a minute, your thighs start to burn, and afterwards you breathe deeply for a few more minutes. When you walk around the same track, none of this happens.
 
 Where does all this oxygen go? And how does a muscle keep working at all when the blood does not bring it oxygen fast enough? The answer is two pathways for breaking down glucose: **cellular respiration**, which needs oxygen, and **fermentation**, which does not. Both pathways give the cell ATP, which you know as an energy carrier, but in very different amounts.
 

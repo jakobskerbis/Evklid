@@ -147,7 +147,7 @@ In the simulation below (“Quadratic function in vertex form”), set p = 2. No
 **6. Zeros.** A zero is a value $x$ for which $f(x) = 0$; there the graph crosses or touches the $x$-axis. The general formula comes in the lesson Quadratic equation; for now we look for zeros in two ways:
 
 - **from the vertex form**: we solve $a(x - p)^2 + q = 0$, that is $(x - p)^2 = -\dfrac{q}{a}$, and take square roots (do not forget the $\pm$);
-- **by factorising**, as you know from Year 1: $x^2 - 5x + 6 = (x - 2)(x - 3)$, the zeros are $2$ and $3$. When $a \ne 1$, first take out $a$: $2x^2 - 10x + 12 = 2(x^2 - 5x + 6)$.
+- **by factorising**, as you know from the first year of upper secondary school: $x^2 - 5x + 6 = (x - 2)(x - 3)$, the zeros are $2$ and $3$. When $a \ne 1$, first take out $a$: $2x^2 - 10x + 12 = 2(x^2 - 5x + 6)$.
 
 From the position of the vertex and the direction in which the parabola opens, you can see how many real zeros there are: if $a$ and $q$ have different signs, there are two; if $q = 0$, there is one (a double zero, the vertex lies on the $x$-axis); if $a$ and $q$ have the same sign, there are no real zeros. With a double zero the factorised form is $f(x) = a(x - x_1)^2$.
 

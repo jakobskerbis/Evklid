@@ -178,7 +178,7 @@ The first bracket is $x + 3 - x + 3 = 6$, the second $2x$, so the difference is 
 
 ## Pogoste napake
 
-- **A forgotten one when taking out a factor.** You write $4x^2 + 4x = 4x \cdot x$. Reason: when a whole term is equal to the common factor, what remains is not nothing but $1$. Correct: $4x^2 + 4x = 4x(x + 1)$. Check: $4x(x+1) = 4x^2 + 4x$.
+- **Forgetting the number one when taking out a factor.** You write $4x^2 + 4x = 4x \cdot x$. Reason: when a whole term is equal to the common factor, what remains is not nothing but $1$. Correct: $4x^2 + 4x = 4x(x + 1)$. Check: $4x(x+1) = 4x^2 + 4x$.
 - **The factorisation is not complete.** You write $6x^2 - 9x = 3(2x^2 - 3x)$ or stop at $x^4 - 16 = (x^2-4)(x^2+4)$. Reason: you did not take out the greatest common factor (including the variable), or you did not look whether any factor can be factorised further. Correct: $6x^2 - 9x = 3x(2x - 3)$ and $x^4 - 16 = (x-2)(x+2)(x^2+4)$.
 - **Wrong sign when taking out a minus.** You write $-x^2 + 4x = -x(x + 4)$. Reason: when you take out $-x$, the signs of both terms in the brackets are reversed. Correct: $-x^2 + 4x = -x(x - 4)$. Check: $-x \cdot x = -x^2$ and $-x \cdot (-4) = 4x$.
 - **Mixing up the formulas.** You write $x^2 + 9 = (x+3)^2$ or $x^2 - 9 = (x-3)^2$. Reason: $(x+3)^2 = x^2 + 6x + 9$ has a middle term, a difference of squares does not, and $x^2 + 9$ cannot be factorised. Correct: $x^2 - 9 = (x-3)(x+3)$, while the expression $x^2 + 9$ stays unfactorised.

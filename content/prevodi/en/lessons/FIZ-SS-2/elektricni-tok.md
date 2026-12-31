@@ -168,7 +168,7 @@ Ohm's law in the form with $I$ on the left: $I = \dfrac{U}{R}$
 1. Ohm's law links all three quantities, so we rearrange it for the current: $I = \dfrac{U}{R}$.
 2. We substitute: $I = \dfrac{230\,\text{V}}{46\,\Omega} = 5\,\text{A}$.
 3. We check that it makes sense: at $230\,\text{V}$ and $5\,\text{A}$ the resistance would indeed be $\dfrac{230}{5} = 46\,\Omega$. ✓
-4. Answer: a current of $5\,\text{A}$ flows through the hairdryer. This is considerably less than the current at which a household fuse trips (usually $10\,\text{A}$ or $16\,\text{A}$), so it is safe to plug in the hairdryer.
+4. Answer: a current of $5\,\text{A}$ flows through the hairdryer. This is considerably less than the current at which a household circuit breaker trips (usually $10\,\text{A}$ or $16\,\text{A}$), so it is safe to plug in the hairdryer.
 
 ### Example 3: a fuse determines the smallest resistance (the reverse question)
 

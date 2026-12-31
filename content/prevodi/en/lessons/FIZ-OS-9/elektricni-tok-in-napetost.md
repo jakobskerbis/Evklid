@@ -8,7 +8,7 @@ avtor: AI
 
 On the bottom of a kettle it says $230\,\mathrm{V}$. In a kitchen scale there is a $3\,\mathrm{V}$ button cell. On the phone charger lying next to the toaster it says $5\,\mathrm{V}$ and $2\,\mathrm{A}$.
 
-The kettle boils a litre of water in three minutes. The scale runs for several months on a single button cell. What is it that flows along the kettle's cable so much more than through the scale? And what do the letters V and A mean?
+The kettle boils a litre of water in three minutes. The scale runs for several months on a single button cell. What is it that flows through the kettle's cable in so much greater amounts than through the scale? And what do the letters V and A mean?
 
 Once you can measure current and voltage, you will understand the labels on appliances, choose the right battery and build a circuit safely in experiments.
 

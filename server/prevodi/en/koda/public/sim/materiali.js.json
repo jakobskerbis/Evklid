@@ -1,3 +1,9 @@
 {
-"kovina":"metal"
+"steklo":"glass",
+"kovina":"metal",
+"merilnik":"meter",
+"dno":"bottom",
+"plamen":"flame",
+"les":"wood",
+"zrna":"seeds"
 }

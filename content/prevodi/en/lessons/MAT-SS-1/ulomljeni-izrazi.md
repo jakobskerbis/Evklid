@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Musicians calculate with fractions all the time, even though they do not think about it. A bar in four-four time is filled exactly by a half note and two quarter notes: $\dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{4} = 1$.
+Musicians calculate with fractions all the time, even though they do not think about it. A bar in four-four time is filled exactly by a minim (half note) and two crotchets (quarter notes): $\dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{4} = 1$.
 
 The second situation looks completely different. A band in the studio has not chosen the tempo yet. The tempo $t$ tells us how many beats they play in one minute, so one beat lasts $\dfrac{60}{t}\,\text{s}$ and half a beat $\dfrac{30}{t}\,\text{s}$. The drummer plays one beat and then another half beat. How long does this take? In total $\dfrac{60}{t} + \dfrac{30}{t} = \dfrac{90}{t}$ seconds, so at a tempo of $120$ this is $0.75\,\text{s}$.
 
@@ -297,7 +297,7 @@ We add two fractions with equal denominators by adding the numerators and keepin
 
 ## Drugače: Z analogijo
 
-**The common denominator as a grid in recording software.** In music recording software you divide a beat into equal little squares; this is the grid. A triplet eighth note lasts $\dfrac{1}{3}$ of a beat, a sixteenth note $\dfrac{1}{4}$ of a beat. You cannot place a sixteenth note on a grid of thirds, nor a triplet eighth note on a grid of quarters. A grid of twelfths suits both: the triplet eighth note takes up $4$ squares, the sixteenth note $3$. Together this is $7$ squares out of $12$, so $\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{7}{12}$ of a beat.
+**The common denominator as a grid in recording software.** In music recording software you divide a beat into equal little squares; this is the grid. A triplet quaver (eighth note) lasts $\dfrac{1}{3}$ of a beat, a semiquaver (sixteenth note) $\dfrac{1}{4}$ of a beat. You cannot place a semiquaver on a grid of thirds, nor a triplet quaver on a grid of quarters. A grid of twelfths suits both: the triplet quaver takes up $4$ squares, the semiquaver $3$. Together this is $7$ squares out of $12$, so $\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{7}{12}$ of a beat.
 
 The common denominator is the coarsest grid on which both fractions fall. For $\dfrac{1}{x} + \dfrac{1}{y}$ this is a grid of $xy$ squares: the first fraction takes up $y$ squares, the second $x$, together $\dfrac{x+y}{xy}$.
 

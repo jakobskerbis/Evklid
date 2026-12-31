@@ -141,7 +141,7 @@ taking out a common factor, then $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$
 
 **Rešitev:**
 
-1. The common factor of both terms is $2a$, because $D(2, 54) = 2$ and $a$ appears at least to the first power: $2a(a^3 + 27)$.
+1. The common factor of both terms is $2a$, because the highest common factor of the two coefficients is 2 (written $D(2, 54) = 2$) and $a$ appears at least to the first power: $2a(a^3 + 27)$.
 2. The bracket contains a sum of cubes: $27 = 3^3$.
 3. $a^3 + 27 = (a + 3)(a^2 - 3a + 9)$; the middle term has the opposite sign.
 4. The factor $a^2 - 3a + 9$ is the second bracket of the sum of cubes formula, so it cannot be factorised further with real numbers.

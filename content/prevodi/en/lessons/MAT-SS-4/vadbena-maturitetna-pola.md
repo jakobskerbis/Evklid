@@ -73,7 +73,7 @@ Because the marks in them are the safest: they are short and often need one tool
 - **Bor** writes only “$x = 10$”: up to $1$ mark.
 - **Cene** writes $x - 1 = 3^2$, so $x = 11$: $1$ mark.
 
-What do you notice? The marks do not stand by the final number but by the **steps**. The instructions on the paper require the path to the result to be clearly written down with intermediate calculations and conclusions, so Bor, with a correct result but no working, loses most of the marks or all of them. Cene made a mistake in the last calculation, but the set-up is correct and the examiner gives a mark for it.
+What do you notice? The marks are given not for the final number but for the **steps**. The instructions on the paper require the path to the result to be clearly written down with intermediate calculations and conclusions, so Bor, with a correct result but no working, loses most of the marks or all of them. Cene made a mistake in the last calculation, but the set-up is correct and the examiner gives a mark for it.
 
 The rules for writing follow from this:
 
@@ -180,8 +180,8 @@ $3 \cdot 36 - \frac{216}{3} = 108 - 72 = 36$, the water level rises by $36\,\mat
 
 ## Pogoste napake
 
-- **Working in order to the very end.** “It is question 3's turn until I solve it.” This way the clock eats up the easy marks at the end of the paper. Fix: the skip rule; after twice the time mark the question and come back at the end.
-- **Only the result.** “The result is correct, so I get all the marks.” The marks stand by the steps, and without written working you can lose most of the marks or all of them. Fix: write down the set-up, the intermediate results and the conclusion.
+- **Working in order to the very end.** “I am on question 3 and I am staying on it until I solve it.” This way the clock eats up the easy marks at the end of the paper. Fix: the skip rule; after twice the time mark the question and come back at the end.
+- **Only the result.** “The result is correct, so I get all the marks.” The marks are given for the steps, and without written working you can lose most of the marks or all of them. Fix: write down the set-up, the intermediate results and the conclusion.
 - **An answer to a different question.** “I calculated $t = 6$, that is the answer.” The question asks “at what time”, so the last step is missing. Fix: before answering read the question once more and write a sentence with a unit.
 - **A forgotten condition.** When you multiply by a denominator or work with logarithms, you may get a solution that does not solve the original equation. Fix: substitute every solution back or check the conditions.
 - **“No a), no b).”** With a wrong or missing a), a student gives up on the whole question. Part b) is often independent, and you get marks for the method even with a wrong intermediate result. Fix: always try all the parts.

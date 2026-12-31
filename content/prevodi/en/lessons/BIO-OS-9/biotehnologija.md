@@ -154,7 +154,7 @@ $N = N_0 \cdot 2^n$, then $t = n \cdot t_\mathrm{d}$
 5. The plasmid with the gene is copied before each division, so every new bacterium has it.
 6. Answer: in $6\,\mathrm{h}$ and $40\,\mathrm{min}$ more than a million bacteria are formed, all making insulin.
 
-### Example 4 – now you: dough in the warm and in the cold
+### Example 4 – your turn: dough in the warm and in the cold
 
 You divide dough into two equal bowls. The first stands in a warm kitchen at $30\,\mathrm{°C}$, where the yeast cells double every $90\,\mathrm{min}$. The second stands in a cold pantry at $15\,\mathrm{°C}$, where they double every $3\,\mathrm{h}$. After $6\,\mathrm{h}$, how many times more yeast cells are there in the warm bowl than in the cold one?
 

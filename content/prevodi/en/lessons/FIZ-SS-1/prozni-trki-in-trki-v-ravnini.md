@@ -66,7 +66,7 @@ $$\Delta p = 2 \cdot 0.0027 \cdot 10 = 0.054$$
 In the oblique bounce it was $0.027\,\mathrm{N\,s}$: the ball only “grazes” the wall.
 :::
 
-**2. Elastic collision: what else is conserved (advanced topic, Paper 2).** On an air track in the school laboratory, glider 1 hits the stationary glider 2 at a speed of $0.6\,\mathrm{m/s}$. The bumpers are made of elastic springs. The measured velocities before the collision ($v$) and after it ($v'$) in $\mathrm{m/s}$:
+**2. Elastic collision: what else is conserved (advanced topic, Matura Paper 2).** On an air track in the school laboratory, glider 1 hits the stationary glider 2 at a speed of $0.6\,\mathrm{m/s}$. The bumpers are made of elastic springs. The measured velocities before the collision ($v$) and after it ($v'$) in $\mathrm{m/s}$:
 
 | $m_1$; $m_2$ [kg] | $v_1$; $v_2$ | $v_1'$; $v_2'$ |
 |---|---|---|
@@ -84,7 +84,7 @@ $$\frac{m_1 v_1^2}{2} + \frac{m_2 v_2^2}{2} = \frac{m_1 v_1'^2}{2} + \frac{m_2 v
 
 Collisions of billiard balls, steel balls and coins are almost elastic.
 
-**3. Relative velocity (advanced topic, Paper 2).** Look at the table once more. Before the collision the gliders approach each other at $0.6\,\mathrm{m/s}$ and after it they separate at $0.6\,\mathrm{m/s}$, in all three rows. We used this rule in the lesson “Momentum” to describe an elastic collision. Now let us show that it follows from the two conservation laws. We rearrange the equations above so that the quantities of body 1 are on the left (we also multiply the energy equation by 2):
+**3. Relative velocity (advanced topic, Matura Paper 2).** Look at the table once more. Before the collision the gliders approach each other at $0.6\,\mathrm{m/s}$ and after it they separate at $0.6\,\mathrm{m/s}$, in all three rows. We used this rule in the lesson “Momentum” to describe an elastic collision. Now let us show that it follows from the two conservation laws. We rearrange the equations above so that the quantities of body 1 are on the left (we also multiply the energy equation by 2):
 
 $$m_1 (v_1 - v_1') = m_2 (v_2' - v_2)$$
 
@@ -114,7 +114,7 @@ Smaller, and it points backwards. $v_1' = \frac{2.3 - 8.5}{10.8}\,v_1 \approx -0
 
 In the simulation “Elastic collision: velocities and kinetic energy” below, choose the elastic collision and set $m_1 = 1\,\mathrm{kg}$, $v_1 = 3\,\mathrm{m/s}$, $m_2 = 5\,\mathrm{kg}$ and $v_2 = 0$. Predict with the two expressions above: $v_1' = -2\,\mathrm{m/s}$, $v_2' = 1\,\mathrm{m/s}$. Run it and check that the kinetic energy shown is $4.5\,\mathrm{J}$ before and after the collision.
 
-**4. Collisions in a plane (advanced topic, Paper 2).** When the coins fly apart sideways, the law of conservation of momentum holds for vectors. Two vectors are equal when both of their components are equal. So we choose the axes $x$ and $y$ and write the conservation law **for each component separately**:
+**4. Collisions in a plane (advanced topic, Matura Paper 2).** When the coins fly apart sideways, the law of conservation of momentum holds for vectors. Two vectors are equal when both of their components are equal. So we choose the axes $x$ and $y$ and write the conservation law **for each component separately**:
 
 $$p_{1x} + p_{2x} = p_{1x}' + p_{2x}'$$
 
@@ -282,14 +282,14 @@ $v_A = \frac{16087}{1200} \approx 13.4\,\mathrm{m/s}$, which is approximately $4
 
 - The impulse–momentum theorem is a vector law: $\vec F\,\Delta t = \Delta\vec p = m\,\vec v' - m\,\vec v$.
 - Oblique bounce off a wall: the parallel component stays, the perpendicular one reverses; $\Delta p = 2\,m\,v_\perp$, perpendicularly away from the wall.
-- **Elastic collision** (advanced topic, Paper 2): momentum and kinetic energy are conserved.
+- **Elastic collision** (advanced topic, Matura Paper 2): momentum and kinetic energy are conserved.
 - In an elastic collision the speed of separation equals the speed of approach:
 
 $$v_1 - v_2 = v_2' - v_1'$$
 
 - Equal masses exchange velocities; a light body bounces off a very heavy one with an equal and opposite velocity.
 - In an inelastic collision part of the kinetic energy is converted into internal energy.
-- **Collision in a plane** (advanced topic, Paper 2): momentum is conserved in the $x$ and $y$ components; the size comes from Pythagoras' theorem, the direction from the tangent.
+- **Collision in a plane** (advanced topic, Matura Paper 2): momentum is conserved in the $x$ and $y$ components; the size comes from Pythagoras' theorem, the direction from the tangent.
 
 ## Drugače: Korak za korakom s številkami
 

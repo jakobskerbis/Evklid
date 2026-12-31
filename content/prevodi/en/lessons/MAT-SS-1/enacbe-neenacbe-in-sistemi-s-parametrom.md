@@ -185,7 +185,7 @@ For $a > 0$ we divide by a positive number and the sign stays: $t \le \dfrac{15}
 ## Pogoste napake
 
 - **“I divide by $m - 2$ and that's it.”** The sign stays only when the divisor is positive. Anyone who writes $x > \dfrac{4}{m-2}$ for all $m$ has exactly the opposite solutions for $m < 2$. Correction: deal with a positive and a negative coefficient separately.
-- **Forgetting the case when the coefficient is $0$.** You must not divide by an expression with a parameter until you have excluded the values for which it is equal to $0$. Correction: first find these values and solve for them directly.
+- **Forgetting the case when the coefficient is $0$.** You must not divide by an expression with a parameter until you have excluded the values for which it is equal to $0$. Correction: first find these values and deal with those cases separately.
 - **“$0 \cdot x > b$ never has a solution.”** Wrong: for $b < 0$ the inequality $0 > b$ holds for every $x$. Watch strictness too: $0 > 0$ is not true, $0 \ge 0$ is true.
 - **“$0 = 0$ means $x = 0$.”** In a system or an equation, the equality $0 = 0$ says that every $x$ satisfies it (the lines coincide), not that $x = 0$. And $0 = 8$ means that there is no solution.
 - **Cancelling without a condition.** Anyone who simply cancels $2 - m$ in $(2 - m)(2 + m)y = 2(2 - m)$ loses the case $m = 2$ with infinitely many solutions.

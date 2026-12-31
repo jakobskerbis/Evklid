@@ -2,6 +2,10 @@
 "Povleci oglišča A, B in C.":"Drag the vertices A, B and C.",
 "Trikotnik z očrtano in včrtano krožnico":"Triangle with its circumscribed and inscribed circles",
 "Trikotnik z višino na stranico c":"Triangle with the height to side c",
+"lik":"shape",
+"druga":"the second",
+"izbor":"selection",
+"ploskev":"surface",
 "\\text{trikotnik}":"\\text{triangle}",
 "oglišča ležijo na isti premici":"the vertices lie on the same line",
 "Oglišče ⟨1⟩: premikaj ga po mreži":"Vertex ⟨1⟩: move it on the grid"

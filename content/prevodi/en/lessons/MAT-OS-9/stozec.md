@@ -171,7 +171,7 @@ $v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a leg, so
 
 **The lateral surface once more.** We cut the sector into a very large number of narrow triangles with their vertex at the centre. Each has a height of almost $s$. Their bases together make up the arc $2\pi r$. So the sum of the areas is $\frac{2\pi r \cdot s}{2} = \pi r s$. The sector therefore behaves like a triangle with base $2\pi r$ and height $s$.
 
-**Why a third?** A cone fits a regular pyramid more and more closely as the number of sides of its base becomes very large. For each such pyramid $V = \frac{O \cdot v}{3}$, so it holds for the cone too. A rigorous proof goes beyond the ninth grade, but the experiment of pouring water confirms the formula.
+**Why a third?** A cone fits a regular pyramid more and more closely as the number of sides of its base becomes very large. For each such pyramid $V = \frac{O \cdot v}{3}$, so it holds for the cone too. A rigorous proof goes beyond Year 9, but the experiment of pouring water confirms the formula.
 
 **The equilateral cone.** Because $s = 2r$, we have $\frac{r}{s} = \frac{1}{2}$ and the unrolled lateral surface is a semicircle ($180^\circ$). The lateral surface area is $\pi r \cdot 2r = 2\pi r^2$ and the surface area is $\pi r^2 + 2\pi r^2 = 3\pi r^2$.
 

@@ -8,7 +8,7 @@ avtor: AI
 
 A puzzle to start with. A weather station in Ljubljana measured an average midday temperature of $20\,°\mathrm{C}$ over five April days. Four of these five days were warmer than $20\,°\mathrm{C}$. Is this even possible? Before you read on, try to find five such temperatures.
 
-A solution exists: $22$, $23$, $24$, $25$ and $6\,°\mathrm{C}$. A single cold day, when a front came through, pulls the average down. If you hear only “an average of $20\,°\mathrm{C}$”, you imagine five similar days, but in reality four were warm and one was freezing.
+A solution exists: $22$, $23$, $24$, $25$ and $6\,°\mathrm{C}$. A single cold day, when a front came through, pulls the average down. If you hear only “an average of $20\,°\mathrm{C}$”, you imagine five similar days, but in reality four were warm and one was cold.
 
 So a single number is not always enough. Weather forecasters, biologists and doctors collect data, organise them, draw them and choose the **average** that honestly tells us what is “usual”. We call this process a **statistical investigation**.
 
@@ -71,7 +71,7 @@ Greater. The median is $0\,\mathrm{mm}$, because more than half of the days are 
 **5. Which average should you choose?**
 
 - Use the **mean** when the data are numbers without strong outliers.
-- Use the **median** when some value is a strong outlier (one freezing day, one storm).
+- Use the **median** when some value is a strong outlier (one cold day, one storm).
 - Use the **mode** when the data are not numbers or when you want the most frequent value.
 
 ## Rešeni primeri
@@ -205,7 +205,7 @@ In the summer Tina helped her grandfather, who is an observer at a weather stati
 
 Tina added up all the temperatures and divided by seven. “An average of $17$ degrees,” she said. Her grandfather smiled: “But do you know that on Wednesday morning it was only $3$ degrees, because it hailed during the night? On the other days it was around $19$.”
 
-Tina arranged the temperatures from lowest to highest and looked at the middle one, the fourth in order. It was $19$. “The median tells you what a usual morning was like,” she realised. “But the mean was spoiled by a single freezing Wednesday.”
+Tina arranged the temperatures from lowest to highest and looked at the middle one, the fourth in order. It was $19$. “The median tells you what a usual morning was like,” she realised. “But the mean was spoiled by a single cold Wednesday.”
 
 In the end she drew a line graph for her grandfather. On it the drop on Wednesday could be seen at first glance. The neighbour understood at once, without any calculating.
 

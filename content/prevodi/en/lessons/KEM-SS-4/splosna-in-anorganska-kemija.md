@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-After a storm put a clean glass on the balcony and catch some rainwater in it. Fill another glass with tap water (in the Karst or in a place where the water runs through limestone). Dip an indicator strip into both, or add a few drops of red cabbage juice.
+After a storm put a clean glass on the balcony and catch some rainwater in it. Fill another glass with tap water (in the Karst, a limestone region of Slovenia, or in any place where the water runs through limestone). Dip an indicator strip into both, or add a few drops of red cabbage juice.
 
 The result is surprising: rainwater has a pH of around $5.6$, tap water around $7.5$. So water that falls from the sky is more acidic than water that has run through rocks. Why?
 

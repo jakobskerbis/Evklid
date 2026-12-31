@@ -114,7 +114,7 @@ From the egg to capping, $t_\text{j}$ and $t_\text{l}$ pass; from capping to eme
 :::premisli
 On what date will the young bee emerge? Check it with the total development time too.
 ---
-$10 + 12 = 22$, so 22 May. Preizkus: from 1 May $21$ days pass, $1 + 21 = 22$.
+$10 + 12 = 22$, so 22 May. Check: from 1 May $21$ days pass, $1 + 21 = 22$.
 :::
 
 ## Pogoste napake

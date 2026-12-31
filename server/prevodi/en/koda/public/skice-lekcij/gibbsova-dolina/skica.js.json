@@ -1,5 +1,7 @@
 {
 "ξ (delež ⟨1⟩)":"ξ (fraction of ⟨1⟩)",
+"brez":"none",
+"dno":"bottom",
 "čisti ⟨1⟩":"pure ⟨1⟩",
 "od 20 delcev: ⟨1⟩ × ⟨2⟩, ⟨3⟩ × ⟨4⟩":"of 20 particles: ⟨1⟩ × ⟨2⟩, ⟨3⟩ × ⟨4⟩",
 "Zmes: ⟨1⟩ delcev ⟨2⟩, ⟨3⟩ delcev ⟨4⟩. Q ⟨5⟩, K ⟨6⟩.":"Mixture: ⟨1⟩ particles of ⟨2⟩, ⟨3⟩ particles of ⟨4⟩. Q ⟨5⟩, K ⟨6⟩.",

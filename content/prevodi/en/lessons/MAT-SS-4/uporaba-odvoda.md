@@ -40,7 +40,7 @@ It equals $0$. To the left of the peak the gradients are positive, to the right 
 
 $$y = f(a) + f'(a)\,(x - a)$$
 
-For the croissants the revenue is $R(x) = 500x - 200x^2$ and $R'(x) = 500 - 400x$. At a price of $1\,€$ we have $R'(1) = 100$. The tangent there is $y = 300 + 100(x - 1)$, or $y = 100x + 200$. The number $100$ tells us: for a small price increase the revenue rises by approximately $100\,€$ per euro of price increase, that is approximately $1\,€$ per cent.
+For the croissants the revenue is $R(x) = 500x - 200x^2$ and $R'(x) = 500 - 400x$. At a price of $1\,€$ we have $R'(1) = 100$. The tangent there is $y = 300 + 100(x - 1)$, or $y = 100x + 200$. The number $100$ tells us: for a small price increase the revenue rises by approximately $100\,€$ per euro of price increase, that is, by approximately $1\,€$ for every cent.
 
 **The normal.** The normal is the line through the point of tangency, perpendicular to the tangent. The product of the gradients of perpendicular lines is $-1$, so for $k_t = f'(a) \ne 0$ the normal has gradient $k_n = -\frac{1}{k_t}$ and equation
 

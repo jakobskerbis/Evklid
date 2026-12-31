@@ -102,7 +102,7 @@ Pregnancy lasts about $40$ weeks, counted from the first day of the last menstru
 | HIV infection | virus | medicines suppress it but do not cure it |
 | genital herpes | virus | medicines ease the symptoms |
 
-Many infections have no symptoms for a long time. Unnoticed chlamydia can cause infertility, and HPV can cause cervical cancer. Protection comes from a **condom** (the only contraceptive that protects against infection), **vaccination against HPV** (in Slovenia it is offered to girls and boys in Year 6 of primary school) and testing whenever there is any suspicion.
+Many infections have no symptoms for a long time. Unnoticed chlamydia can cause infertility, and HPV can cause cervical cancer. Protection comes from a **condom** (the only contraceptive that protects against infection), **vaccination against HPV** (in Slovenia it is offered to girls and boys in the sixth year of primary school, at the age of about 11) and testing whenever there is any suspicion.
 
 *Preveri:* Does the contraceptive pill protect against chlamydia? *(No, it only prevents pregnancy.)*
 

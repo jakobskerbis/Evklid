@@ -362,7 +362,7 @@ In the simulation “Special points of a triangle” change the shape of the tri
 
 **Centre of the circumscribed circle.** A transmitter for three villages that should be equally far from all of them is placed at the intersection of the perpendicular bisectors of two of the lines joining the villages. If the triangle of the villages is obtuse, this place is outside the triangle.
 
-**Centre of the inscribed circle.** In a triangular square between three roads, this is the place that is equally far from all three edges. The largest round fountain you can put in the square has the radius $r$.
+**Centre of the inscribed circle.** In a triangular plaza between three roads, this is the place that is equally far from all three edges. The largest round fountain you can put in the plaza has the radius $r$.
 
 **Rigidity.** A bicycle frame and a roof truss are made of triangles: by the SSS theorem three rods determine a single shape, whereas a quadrilateral made of rods deforms.
 

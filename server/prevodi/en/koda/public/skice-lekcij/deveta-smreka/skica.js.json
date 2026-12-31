@@ -7,12 +7,16 @@
 "pod":"below",
 "⟨1⟩. Naklon se ne spremeni⟨2⟩":"⟨1⟩. The gradient does not change⟨2⟩",
 ", premica se le ⟨1⟩.":", the line only shifts in that direction.",
+"dvigne":"rises",
 "spusti":"drop it",
 "⟨1⟩. Naklon se komaj spremeni.":"⟨1⟩. The gradient barely changes.",
 "⟨1⟩. Ena sama smreka je premico skoraj poravnala, zveza osmih se v r ne vidi več.":"⟨1⟩. A single spruce has almost levelled the line, and r no longer shows the relationship of the eight.",
 "⟨1⟩. Premica se je nagnila ⟨2⟩⟨3⟩.":"⟨1⟩. The line has tilted ⟨2⟩⟨3⟩.",
+"navzgor":"up",
+"navzdol":"down",
 " in zdaj pada":" and is now falling",
 "višina [m]":"height [m]",
 "nova":"new",
+"stara":"old",
 "premer ⟨1⟩ cm, višina ⟨2⟩ m, r = ⟨3⟩":"diameter ⟨1⟩ cm, height ⟨2⟩ m, r = ⟨3⟩"
 }

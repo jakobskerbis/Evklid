@@ -8,5 +8,7 @@
 "Del ob (1, −1) hitro izgine, del ob (1, 1) pa raste. Zato na koncu ⟨1⟩.":"The component along (1, −1) quickly disappears, while the component along (1, 1) grows. So in the end ⟨1⟩.",
 "slika":"picture",
 "⟨1⟩ leta, x = ⟨2⟩, y = ⟨3⟩":"⟨1⟩ years, x = ⟨2⟩, y = ⟨3⟩",
-" Točka je že zunaj slike.":" The point is already outside the picture."
+"⟨1⟩ leta":"⟨1⟩ years",
+" Točka je že zunaj slike.":" The point is already outside the picture.",
+"nazaj":"back"
 }

@@ -1,10 +1,13 @@
 {
+"kroglo":"the ball",
+"palica":"rod",
 "Palica":"Rod",
 "palico":"rod",
 "plošča":"plate",
 "Plošča":"Plate",
 "ploščo":"plate",
 "napoved":"prediction",
+"jeklo":"steel",
 "Silnice se pokažejo po vožnji.":"The field lines appear after the run.",
 "Zemljino":"Earth's",
 "polje ↓":"field ↓",
@@ -14,6 +17,7 @@
 "Graf odklona ob vožnji čolna čez telo. Krogla z relativno permeabilnostjo 300 da 40,3 nanotesla. ⟨1⟩":"A graph of the deviation as the boat passes over the object. A sphere with relative permeability 300 gives 40.3 nanotesla. ⟨1⟩",
 "Izbrano telo da ⟨1⟩.":"The chosen object gives ⟨1⟩.",
 "Napoved je ⟨1⟩ nT.":"The prediction is ⟨1⟩ nT.",
+"pot":"route",
 "⟨1⟩⟨2⟩ z μᵣ = ⟨3⟩: kolikšen odklon pokaže magnetometer 2,00 m nad njenim središčem?":"⟨1⟩⟨2⟩ with μᵣ = ⟨3⟩: what deviation does the magnetometer show 2.00 m above its centre?",
 "Čoln stoji.":"The boat is at rest.",
 "Čoln pelje čez telo …":"The boat is passing over the object …",
@@ -21,6 +25,7 @@
 ", to je ⟨1⟩-kratnik odklona krogle z μᵣ = 300.":", which is ⟨1⟩ times the deviation of a sphere with μᵣ = 300.",
 " Tvoja napoved: ⟨1⟩ nT.":" Your prediction: ⟨1⟩ nT.",
 "Nadaljuj":"Continue",
+"Ustavi":"Stop",
 "nova":"new",
 "meri":"measures"
 }

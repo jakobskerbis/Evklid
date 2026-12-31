@@ -90,7 +90,7 @@ We add $32 + 8 + 4 + 1 = 45$. So $101101_{(2)}$ is the number $45$.
 
 $$a = q \cdot b + r, \quad 0 \le r < b$$
 
-For $b = 2$ the remainder $r$ can only be $0$ or $1$, so exactly a binary digit. Why is it the **last** digit? All the place values except $1$ are even, so a number is even exactly when its last digit is $0$. The quotient $q$ has all the other digits, just moved one place to the right: $45 = 101101_{(2)}$ divided by $2$ gives the quotient $22 = 10110_{(2)}$ and the remainder $1$, so the last one simply drops off. That is why you divide the quotient by $2$ again and so get the second-to-last digit. You repeat until you get the quotient $0$. You **read the remainders from bottom to top**, because the first remainder is the last digit.
+For $b = 2$ the remainder $r$ can only be $0$ or $1$, so exactly a binary digit. Why is it the **last** digit? All the place values except $1$ are even, so a number is even exactly when its last digit is $0$. The quotient $q$ has all the other digits, just moved one place to the right: $45 = 101101_{(2)}$ divided by $2$ gives the quotient $22 = 10110_{(2)}$ and the remainder $1$, so the final digit simply drops off. That is why you divide the quotient by $2$ again and so get the second-to-last digit. You repeat until you get the quotient $0$. You **read the remainders from bottom to top**, because the first remainder is the last digit.
 
 :::premisli
 A number written in binary ends in two zeros. What do you know for certain about this number? Why?
@@ -159,7 +159,7 @@ The largest binary number with $k$ digits is all ones: $2^k - 1$.
 1. The largest is $11111111_{(2)}$, all ones.
 2. We add up the place values: $128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255$. Faster: the number that is $1$ larger would be $100000000_{(2)}$, which is $2^8 = 256$, so $2^8 - 1 = 255$.
 3. Because $300 > 255$, eight bits are not enough.
-4. How many digits would we need? We have $256 \le 300 < 512$, so the highest one is in the place with value $256 = 2^8$, which is the ninth place.
+4. How many digits would we need? We have $256 \le 300 < 512$, so the leading digit is in the place with value $256 = 2^8$, which is the ninth place.
 5. We check with a sum of powers: $300 = 256 + 32 + 8 + 4$, so $100101100_{(2)}$, which really has $9$ digits.
 6. Answer: with $8$ bits it can send at most $255$; for $300$ km it needs $9$ bits.
 

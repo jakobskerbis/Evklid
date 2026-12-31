@@ -231,7 +231,7 @@ You meet chi-squared when tossing a coin. In $100$ tosses you expect $50$ heads.
 + The standard error is roughly halved, the standard deviation stays about the same.
 - Both stay the same.
 ~ The standard deviation does stay about the same, but the standard error decreases because the mean of more measurements is more precise.
-> $\mathrm{SE} = \dfrac{s}{\sqrt{n}}$: a four times larger $n$ means a $\mathrm{SE}$ half the size.
+> $\mathrm{SE} = \dfrac{s}{\sqrt{n}}$: when $n$ is four times as large, $\mathrm{SE}$ is halved.
 
 ? In a cross we expect the ratio $3 : 1$. Out of $100$ offspring there are $70$ and $30$. Solution: (1) $E = 75$ and $25$. (2) $\chi^2 = \dfrac{25}{75} + \dfrac{25}{25} \approx 1.33$. (3) There are two categories, so there are $2$ degrees of freedom and the critical value is $5.99$. (4) Since $1.33$ is smaller than the critical value, we do not reject the null hypothesis. Which step is wrong?
 - Step (1)

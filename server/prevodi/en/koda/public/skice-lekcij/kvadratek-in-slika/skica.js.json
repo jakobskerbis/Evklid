@@ -8,6 +8,7 @@
 "Slika je skoraj kvadrat, zavrten za ⟨1⟩⟨2⟩ in raztegnjen približno s faktorjem ⟨3⟩.":"The image is almost a square, rotated by ⟨1⟩⟨2⟩ and stretched by a factor of about ⟨3⟩.",
 " v smeri urnega kazalca":" clockwise",
 "0; brez smeri":"0; no direction",
+"ime":"name",
 "veljata le v 0":"hold only at 0",
 "veljata":"hold",
 "ne veljata":"do not hold",

@@ -1,6 +1,9 @@
 {
 "Povleci oglišča A, B in C.":"Drag the vertices A, B and C.",
 "Točke v ravnini: razdalja, razpolovišče in ploščina trikotnika":"Points in the plane: distance, midpoint and area of a triangle",
+"lik":"shape",
+"izbor":"selection",
+"druga":"the second",
 "\\text{ploščina } \\triangle ABC":"\\text{area of } \\triangle ABC",
 "\\text{orientacija}":"\\text{orientation}",
 "pozitivna ↺ (nasprotno urinemu kazalcu)":"positive ↺ (anticlockwise)",

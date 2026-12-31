@@ -296,7 +296,7 @@ Check with the height: the height $12$ to the side $14$ divides it into $5$ and 
 
 ## Preveri se
 
-? Which formula does not belong with the others, because it does not give the area of any triangle?
+? Which formula does not belong with the others, because it does not give the area of every triangle?
 - $S = \sqrt{s(s - a)(s - b)(s - c)}$
 ~ This is Heron's formula; it holds for every triangle.
 - $S = r \cdot s$
@@ -325,7 +325,7 @@ Check with the height: the height $12$ to the side $14$ divides it into $5$ and 
 
 ? (no calculator) Read the sides from the drawing and calculate the radius $R$ of the circumcircle (in cm).
 :::risba skica
-opis: An isosceles triangle with base 12 cm and legs of 10 cm each. The vertices are A(0, 0), B(12, 0) and C(6, 8).
+opis: An isosceles triangle with base 12 cm and two equal sides of 10 cm each. The vertices are A(0, 0), B(12, 0) and C(6, 8).
 območje: -1; -1,5 .. 13; 9
 enota: 22
 lik: 0; 0 -> 12; 0 -> 6; 8 | modra

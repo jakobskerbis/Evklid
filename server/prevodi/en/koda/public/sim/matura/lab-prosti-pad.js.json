@@ -1,0 +1,8 @@
+{
+"Težni pospešek s prostim padom":"Acceleration due to gravity from free fall",
+"Določi težni pospešek g. Jekleno kroglico spuščaj z elektromagnetom. Najprej naravnaj vrata, da gre žarek skozi sredino kroglice (pomagaj si s povečavo od zgoraj). Izmeri čas padca pri vsaj petih različnih višinah, od največ 0,5 m do vsaj 1,5 m. Pri vsaj treh višinah meritev ponovi in vzemi povprečje. Nariši graf h(t²) in iz naklona premice izračunaj g. Oceni napako meritve.":"Determine the acceleration due to gravity g. Release the steel ball with the electromagnet. First align the gate so that the beam passes through the middle of the ball (use the magnified view from above). Measure the time of fall for at least five different heights, from at most 0.5 m to at least 1.5 m. For at least three heights repeat the measurement and take the mean. Draw the graph h(t²) and calculate g from the gradient of the line. Estimate the error of the measurement.",
+"Kroglico si spustil z vsaj petih različnih višin":"You released the ball from at least five different heights",
+"Višine segajo od največ 0,5 m do vsaj 1,5 m":"The heights range from at most 0.5 m to at least 1.5 m",
+"Pri vsaj treh višinah si meritev ponovil":"You repeated the measurement for at least three heights",
+"Vrata si naravnal: žarek gre skozi sredino kroglice (v = D/Δt se ujema z 2h/t)":"You aligned the gate: the beam passes through the middle of the ball (v = D/Δt agrees with 2h/t)"
+}

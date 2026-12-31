@@ -1,5 +1,12 @@
 {
 "stopinj":"degrees",
+"stopinje":"degree",
+"evrov":"euros",
+"evra":"euros",
 "odstotkov":"percent",
-"uri":"hours"
+"odstotka":"percent",
+"odstotke":"percent",
+"ure":"hours",
+"uri":"hours",
+"ura":"hour"
 }

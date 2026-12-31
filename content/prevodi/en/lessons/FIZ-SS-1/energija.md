@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-On a trip to the Vrata valley you are standing under the Peričnik waterfall. The lower fall drops about $49\,\mathrm{m}$, the upper one only about $15\,\mathrm{m}$ (geodetic survey 2018–19; older guidebooks give $52\,\mathrm{m}$ and $16\,\mathrm{m}$). Your classmate Nika looks at both falls and is convinced: “The lower one is more than three times as high, so the water at its bottom rushes three times as fast.” It sounds logical. But is it true? By the end of the lesson you will have checked it with a pencil, without measuring.
+On a trip to the Vrata valley in the Slovenian Alps you are standing under the Peričnik waterfall. The lower fall drops about $49\,\mathrm{m}$, the upper one only about $15\,\mathrm{m}$ (geodetic survey 2018–19; older guidebooks give $52\,\mathrm{m}$ and $16\,\mathrm{m}$). Your classmate Nika looks at both falls and is convinced: “The lower one is more than three times as high, so the water at its bottom rushes three times as fast.” It sounds logical. But is it true? By the end of the lesson you will have checked it with a pencil, without measuring.
 
 A force acting on a body during a displacement does work $A = F s \cos\alpha$ ($\alpha$ is the angle between the force and the displacement). Bodies near the Earth are acted on by their weight $F_g = mg$.
 
@@ -68,7 +68,7 @@ For a spring with $k = 200\,\mathrm{N/m}$, stretched (or compressed) by $0.10\,\
 | $5\,\mathrm{m}$ | $17.1\,\mathrm{m/s}$ | $4.9\,\mathrm{J}$ | $14.7\,\mathrm{J}$ |
 | $0$ | $19.8\,\mathrm{m/s}$ | $0$ | $19.6\,\mathrm{J}$ |
 
-Add $W_p$ and $W_k$ in each row. The sum is always $19.6\,\mathrm{J}$. As much potential energy as the branch loses, so much kinetic energy it gains.
+Add $W_p$ and $W_k$ in each row. The sum is always $19.6\,\mathrm{J}$. The branch gains exactly as much kinetic energy as it loses potential energy.
 
 :::premisli
 At what height does the branch have equal kinetic and potential energy? Predict without calculating.

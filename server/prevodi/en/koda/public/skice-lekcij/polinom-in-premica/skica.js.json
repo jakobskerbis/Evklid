@@ -2,6 +2,7 @@
 "<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-valuemin=\"⟨1⟩\" aria-valuemax=\"⟨2⟩\" aria-label=\"Popravek meritve pri raztezku ⟨3⟩ v MPa\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-valuemin=\"⟨1⟩\" aria-valuemax=\"⟨2⟩\" aria-label=\"Correction of the reading at strain ⟨3⟩ in MPa\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/></g>",
 "napetost (MPa)":"stress (MPa)",
 "polinom 4. stopnje":"polynomial of degree 4",
+"premica":"line",
 "raztezek (v tisočinkah)":"strain (in thousandths)",
 "popravek meritve (MPa)":"correction of the reading (MPa)",
 "⟨1⟩ MPa, meritev je ⟨2⟩ MPa":"⟨1⟩ MPa, the reading is ⟨2⟩ MPa",

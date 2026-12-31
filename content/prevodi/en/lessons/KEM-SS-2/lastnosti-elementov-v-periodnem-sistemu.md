@@ -32,7 +32,7 @@ Between the two groups, a stepped line runs through the periodic table from boro
 
 Metals occupy the left and middle part of the table, non-metals the top right corner, and metalloids are a narrow strip between them.
 
-**3. Why properties change in an orderly way.** Take period 3. From sodium to chlorine, one proton is added to the nucleus each time, while the new electron goes into the same, third shell. A nucleus with a larger charge attracts the outer electrons more strongly. The table shows the consequences, with two quantities that you know from year 1. **Ionisation energy** is the energy needed to remove the most weakly bound electron from an atom in the gaseous state. **Electronegativity** tells you how strongly an atom in a bond attracts the shared pair of electrons.
+**3. Why properties change in an orderly way.** Take period 3. From sodium to chlorine, one proton is added to the nucleus each time, while the new electron goes into the same, third shell. A nucleus with a larger charge attracts the outer electrons more strongly. The table shows the consequences, with two quantities that you know from the first year. **Ionisation energy** is the energy needed to remove the most weakly bound electron from an atom in the gaseous state. **Electronegativity** tells you how strongly an atom in a bond attracts the shared pair of electrons.
 
 | Element | Atomic radius [pm] | 1st ionisation energy [kJ/mol] | Electronegativity |
 |---|---|---|---|

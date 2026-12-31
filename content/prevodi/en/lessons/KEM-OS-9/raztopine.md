@@ -177,7 +177,7 @@ You find similar information on packaging: milk, juices, cleaning products and c
 
 ## Drugače: Bolj natančno
 
-The mass fraction and the mass concentration are linked by the density of the solution $\rho = \dfrac{m(\text{solution})}{V(\text{solution})}$. We expand the fraction for $\gamma$ by $m(\text{solution})$:
+The mass fraction and the mass concentration are linked by the density of the solution $\rho = \dfrac{m(\text{solution})}{V(\text{solution})}$. We multiply the top and bottom of the fraction for $\gamma$ by $m(\text{solution})$:
 
 $$\gamma = \frac{m(\text{solute})}{m(\text{solution})} \cdot \frac{m(\text{solution})}{V(\text{solution})}$$
 

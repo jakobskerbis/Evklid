@@ -1,4 +1,5 @@
 {
+"voda":"water",
 "Cev s premerom ⟨1⟩ mm; povprečna hitrost je ⟨2⟩ m/s, profil hitrosti je ⟨3⟩.":"Pipe of diameter ⟨1⟩ mm; the mean speed is ⟨2⟩ m/s, the velocity profile is ⟨3⟩.",
 "raven, ob steni strm":"flat, steep at the wall",
 "<text transform=\"translate(⟨1⟩ ⟨2⟩) rotate(-90)\" class=\"ob\">prehodno</text>⟨3⟩":"<text transform=\"translate(⟨1⟩ ⟨2⟩) rotate(-90)\" class=\"ob\">transitional</text>⟨3⟩",

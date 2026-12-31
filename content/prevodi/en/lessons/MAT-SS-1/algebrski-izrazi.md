@@ -81,7 +81,7 @@ The result is a difference of squares. Example: $(2x + 5)(2x - 5) = 4x^2 - 25$.
 
 In the simulation also set a = 3 and b = −3: the rectangles $3x$ and $-3x$ cancel out (the red parts have negative area), so $(x + 3)(x - 3) = x^2 - 9$ remains.
 
-**8. Cube of a binomial.** Build a large cube with an edge of $3$ cubes out of sugar cubes. You need $3^3 = 27$ cubes, not $2^3 + 1^3 = 9$. Split the edge into $2 + 1$ and take the cube apart: you get a $2 \cdot 2 \cdot 2 = 8$ cube, three slabs of $2 \cdot 2 \cdot 1$ (altogether $12$), three rods of $2 \cdot 1 \cdot 1$ (altogether $6$) and one single cube. Indeed $8 + 12 + 6 + 1 = 27$.
+**8. Cube of a binomial.** Build a large cube with an edge of $3$ cubes out of sugar cubes. You need $3^3 = 27$ cubes, not $2^3 + 1^3 = 9$. Split the edge into $2 + 1$ and take the cube apart: you get a cube $2 \cdot 2 \cdot 2 = 8$, three slabs of $2 \cdot 2 \cdot 1$ (altogether $12$), three rods of $2 \cdot 1 \cdot 1$ (altogether $6$) and one single cube. Indeed $8 + 12 + 6 + 1 = 27$.
 
 The calculation gives the same. We derive the cube from the square: $(a + b)^3 = (a + b)^2(a + b) = (a^2 + 2ab + b^2)(a + b)$. We multiply every term by every term: $a^3 + a^2b + 2a^2b + 2ab^2 + ab^2 + b^3$. We collect like terms:
 

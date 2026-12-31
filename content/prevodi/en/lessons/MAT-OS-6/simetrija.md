@@ -82,7 +82,7 @@ Letters are shapes too. The letter **A** (without decorations) has $1$ axis, a v
 :::premisli
 Why is the diagonal of a rectangle that is not a square not an axis of symmetry, while the diagonal of a square is?
 ---
-Reflection preserves lengths. In the diagonal, the longer side would be mapped onto the shorter one, which is not possible, so after folding a corner sticks out beyond the shape. In a square the sides are equally long, so the halves cover each other.
+Reflection preserves lengths. Reflected in the diagonal, the longer side would have to land on the shorter one, which is not possible, so after folding a corner sticks out beyond the shape. In a square the sides are equally long, so the halves cover each other.
 :::
 
 **6. Writing it with symbols.** Let us return to reflecting a single point. If a point is at distance $d$ from the axis, its image is at distance $d' = d$ from the axis. The distance between the point and its image is twice as large:

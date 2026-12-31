@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-You are building a wooden woodshed and choosing a coating. An anti-mould coating costs $18\,\text{€}$ per litre, ordinary linseed oil $7\,\text{€}$. You need $3$ litres, so the difference is $3 \cdot 11\,\text{€} = 33\,\text{€}$. The shop assistant says that the more expensive coating is “proven” to protect wood better. How could you check this yourself, instead of taking his word for it?
+You are building a wooden shed for firewood and choosing a coating. An anti-mould coating costs $18\,\text{€}$ per litre, ordinary linseed oil $7\,\text{€}$. You need $3$ litres, so the difference is $3 \cdot 11\,\text{€} = 33\,\text{€}$. The shop assistant says that the more expensive coating is “proven” to protect wood better. How could you check this yourself, instead of taking his word for it?
 
 Mould is a fungus, so it is a living organism, and you can study its growth as a biologist. Biologists answer such questions with a planned investigation. You use the same steps for yeast in dough, the germination of seeds or the testing of medicines. Once you have mastered them, you can also judge whether a claim in an advert or online has been tested at all.
 
@@ -88,7 +88,7 @@ independent = what we change on purpose; dependent = what we measure; controlled
 2. He measures the height of the dough, which results from the activity of the yeast, so this is the dependent variable.
 3. The mass of the flour and yeast, the volume of the water and the time $60\,\text{min}$ are controlled conditions.
 4. Three bowls at each temperature are the repeats.
-5. Answer: the independent variable is the temperature of the water, the dependent one the height of the dough; the research question is “Does the temperature of the water affect the height of the risen dough?”.
+5. Answer: the independent variable is the temperature of the water, the dependent one the height of the dough; the research question is “Does the temperature of the water affect the height of the risen dough?”
 
 ### Example 2: from measurements to a graph
 

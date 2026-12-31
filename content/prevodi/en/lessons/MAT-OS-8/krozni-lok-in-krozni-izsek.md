@@ -143,7 +143,7 @@ $\alpha = \dfrac{1}{4} \cdot 360^\circ = 90^\circ$. The area of the circle is $3
 ## Pogoste napake
 
 - **Not dividing by $360^\circ$.** A pupil calculates $l = 60 \cdot 2\pi r$, thinking that the angle tells us “how many times” to take the circumference. This gives an arc longer than the whole circle, which is impossible. The angle only tells us what part of the full angle the sector covers: always start with the fraction $\dfrac{\alpha}{360^\circ}$.
-- **Circumference and area swapped.** They take $\pi r^2$ for the arc and $2\pi r$ for the sector. An arc is a line and a sector is a surface, so the arc goes with the circumference and the sector with the area. Check the unit: the arc in $\text{cm}$, the sector in $\text{cm}^2$.
+- **Circumference and area swapped.** The pupil takes $\pi r^2$ for the arc and $2\pi r$ for the sector. An arc is a line and a sector is a surface, so the arc goes with the circumference and the sector with the area. Check the unit: the arc in $\text{cm}$, the sector in $\text{cm}^2$.
 - **Diameter instead of radius.** If the problem gives the diameter $d$ and the pupil uses it as $r$, the arc comes out twice as long and the sector four times as large. First calculate $r = d : 2$.
 - **“Twice the radius, twice the sector.”** In the area the radius is squared, so for the same angle twice the radius gives a sector four times as large. Only the arc becomes twice as long.
 - **A full angle of $180^\circ$.** If you divide by $180^\circ$, you get an arc twice as long as it should be, and when looking for the angle, half of the correct angle. $180^\circ$ is a straight angle, half of a circle; the full angle measures $360^\circ$.

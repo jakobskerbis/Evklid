@@ -1,8 +1,10 @@
 {
+"voda":"water",
 "meja sistema":"system boundary",
 "para pred njo":"steam ahead of it",
 "ves kilogram":"the whole kilogram",
 "pot (m)":"distance (m)",
+"sila":"force",
 "Toplota za izteklo paro: <tspan class=\"k\">⟨1⟩ kJ</tspan>":"Heat for the steam that has left: <tspan class=\"k\">⟨1⟩ kJ</tspan>",
 "Samo notranja energija: <tspan class=\"k\">⟨1⟩ kJ</tspan>":"Internal energy only: <tspan class=\"k\">⟨1⟩ kJ</tspan>",
 "Pri tlaku ⟨1⟩ bar je izteklo ⟨2⟩ kg pare. Sila ⟨3⟩ kN na poti ⟨4⟩ m opravi ⟨5⟩ kJ dela.":"At a pressure of ⟨1⟩ bar, ⟨2⟩ kg of steam has flowed out. A force of ⟨3⟩ kN over a distance of ⟨4⟩ m does ⟨5⟩ kJ of work.",

@@ -10,7 +10,7 @@ Scene one: a guitarist is buying new strings. The website says that the vibratin
 
 Scene two: your favourite song lasts $210$ seconds, but the player on your phone shows $3{:}30$.
 
-At first sight the two scenes have nothing in common. In one we measure length, in the other time. But they hide the same idea: **the same quantity is written with two different units.** There is only one string, and the song lasts equally long. Only the number and the unit next to it have changed. With a larger unit (centimetre, minute) the number is smaller, with a smaller unit (millimetre, second) it is larger.
+At first sight the two scenes have nothing in common. In one we measure length, in the other time. But they hide the same idea: **the same quantity is written with two different units.** There is only one string, and the song is just as long in both cases. Only the number and the unit next to it have changed. With a larger unit (centimetre, minute) the number is smaller, with a smaller unit (millimetre, second) it is larger.
 
 Going from one unit to another is called **converting units**. You need it whenever data come in different units: when you put together a playlist for a party, check whether a speaker cable will be long enough, or measure out water into glasses.
 
@@ -196,7 +196,7 @@ $1200 : 1000 = 1.2$, so you use $1.2\,\text{l}$ of water. The decimal point move
 
 Think of notes in music. A semibreve lasts as long as two minims, a minim as long as two crotchets, a crotchet as long as two quavers.
 
-You can fill a bar that lasts one semibreve with $4$ crotchets or with $8$ quavers. Shorter notes mean more notes, but the bar is still equally long.
+You can fill a bar that lasts one semibreve with $4$ crotchets or with $8$ quavers. Shorter notes mean more notes, but the bar is still just as long.
 
 It is exactly the same with units. A smaller unit is like a shorter note: you need more of them to fill the same quantity. The only difference is in the factor. For notes the factor between neighbouring values is $2$, for length it is $10$, for time $60$.
 

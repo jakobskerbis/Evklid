@@ -123,7 +123,7 @@ Only the cross $Ss \times Ss$ gives the phenotype ratio $3 : 1$; among the offsp
 5. $\dfrac{2}{3} \cdot 412 \approx 275$.
 6. Answer: both parents were heterozygotes $Ss$; among the smooth kernels there are probably about $275$ heterozygotes.
 
-### Example 4 – now you: tomatoes from the garden
+### Example 4 – your turn: tomatoes from the garden
 
 In tomatoes the allele for red fruit ($R$) is dominant over the allele for yellow fruit ($r$). A gardener has a plant with red fruit and does not know whether it is $RR$ or $Rr$. She pollinates it with pollen from a plant with yellow fruit. $24$ plants grow from the seeds: $12$ with red and $12$ with yellow fruit. What is the genotype of the red plant?
 

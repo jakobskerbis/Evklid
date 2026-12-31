@@ -325,7 +325,7 @@ Damping lengthens the period very slightly: for the plank with $q = 0.8$, only b
 
 ? The graph shows the amplitude of a shelf in a workshop as a function of the frequency at which a drilling machine shakes it. What is the natural frequency of the shelf?
 :::risba graf
-opis: The resonance curve of the shelf. The horizontal axis is the driving frequency from 0 to 10 Hz, the vertical axis is the amplitude from 0 to 10 mm. The curve starts at 1 mm, reaches its highest peak of 9 mm above 6 Hz and then falls below 1 mm.
+opis: The resonance curve of the shelf. The horizontal axis is the driving frequency from 0 to 10 Hz, the vertical axis is the amplitude from 0 to 10 mm. The curve starts at 1 mm, reaches its highest peak of 9 mm at 6 Hz and then falls below 1 mm.
 x: 0 .. 10 | 1 | ν [Hz]
 y: 0 .. 10 | 1 | amplitude [mm]
 f: 1/sqrt((1-(x/6)^2)^2+(x/54)^2) | modra debelo | 0 .. 9
@@ -333,7 +333,7 @@ f: 1/sqrt((1-(x/6)^2)^2+(x/54)^2) | modra debelo | 0 .. 9
 = 6 Hz | 0.2
 ~ 9 | This is the height of the peak, that is, the amplitude in millimetres. You read the frequency on the horizontal axis below the peak.
 ~ 10 | This is the end of the horizontal axis. The natural frequency is where the amplitude is greatest.
-> The amplitude is greatest at resonance, when $\nu = \nu_0$. The peak of the curve lies above $6\,\mathrm{Hz}$.
+> The amplitude is greatest at resonance, when $\nu = \nu_0$. The peak of the curve is at $6\,\mathrm{Hz}$.
 
 ? The amplitude of a pendulum decreases with every oscillation by $10\,\%$ of its previous value. Estimate after how many oscillations the amplitude will be about half the initial one. Enter a whole number.
 = 7 | 6 do 7

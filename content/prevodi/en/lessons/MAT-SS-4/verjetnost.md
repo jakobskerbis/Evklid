@@ -115,7 +115,7 @@ Check: are “the first egg is whole” and “the second egg is whole” indepe
 
 A bag contains a red, a blue and a green ball. We draw one without looking. List all the events of this experiment and give the probability of each.
 
-**Podatki:** sample space $\{R, M, Z\}$, $3$ equally likely outcomes
+**Podatki:** sample space $\{R, M, Z\}$ (R red, M blue, Z green), $3$ equally likely outcomes
 **Iščemo:** all the events and their probabilities
 
 :::formula

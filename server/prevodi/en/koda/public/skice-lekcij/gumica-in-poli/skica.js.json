@@ -4,6 +4,7 @@
 "Gumica gre skozi pol ⟨1⟩: tam funkcija ni definirana in integrala po taki poti ni.":"The rubber band passes through the pole ⟨1⟩: the function is not defined there and the integral along such a path does not exist.",
 "Gumica objame ⟨1⟩: integral je ⟨2⟩, kakršnakoli že je njena oblika.":"The rubber band encloses ⟨1⟩: the integral is ⟨2⟩, whatever its shape.",
 "Gumica ne objame nobenega pola: integral je 0, kakršnakoli že je njena oblika.":"The rubber band encloses no pole: the integral is 0, whatever its shape.",
+"pola":"poles",
 "nobeden":"none",
 "⟨1⟩ od sredine":"⟨1⟩ from the centre",
 "pol poti":"half the path",

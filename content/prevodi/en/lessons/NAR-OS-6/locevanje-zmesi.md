@@ -16,7 +16,7 @@ Recycling plants therefore grind up the phones and separate the pieces step by s
 
 **The basic idea.** The components of a mixture keep their properties. You separate them by finding a property in which they **differ**: particle size, density, solubility in water, boiling point. Each method makes use of one such difference.
 
-*Preveri:* Why can you not separate a mixture whose components have all their properties the same? *(Because then there is no difference for the method to use.)*
+*Preveri:* Why can you not separate a mixture whose components all have exactly the same properties? *(Because then there is no difference for the method to use.)*
 
 **1. Sieving.** A sieve has holes of a certain size. Smaller particles fall through, larger ones stay on the sieve. In this way you separate sand from pebbles or flour from raisins. In phone recycling, sieves sort the ground pieces by size.
 

@@ -49,7 +49,7 @@ Check this in the simulation below (Upthrust and Archimedes' principle): slowly 
 | forces (object completely under water) | densities | what happens |
 |---|---|---|
 | upthrust larger than weight | object less dense than the liquid | it rises to the surface |
-| upthrust equal to weight | equal densities | it hovers |
+| upthrust equal to weight | equal densities | it stays suspended |
 | upthrust smaller than weight | object denser than the liquid | it sinks |
 
 An object that rises stops at the surface when just enough of its volume is under water for the upthrust to be equal to its weight. The forces are then balanced. That is why a piece of wood floats half submerged, and an iceberg almost completely submerged.
@@ -121,7 +121,7 @@ $F_{b} = \rho_t \cdot g \cdot V$ and $F_g = m \cdot g$; the object does not sink
 3. Weight: $F_g = 0.37 \cdot 9.81 \approx 3.63\,\mathrm{N}$.
 4. The weight is larger than the upthrust, so the can sinks.
 5. Largest mass: the upthrust must be at least equal to the weight, so the mass of the can must be at most equal to the mass of the displaced water, $m_{max} = 1000\,\mathrm{kg/m^3} \cdot 0.00036\,\mathrm{m^3} = 0.36\,\mathrm{kg}$.
-6. Answer: the regular cola sinks. In order not to sink, the can may have a mass of at most $360\,\mathrm{g}$ (then it just hovers); the diet one, which without sugar is lighter by more than $10\,\mathrm{g}$, manages this.
+6. Answer: the regular cola sinks. In order not to sink, the can may have a mass of at most $360\,\mathrm{g}$ (then it just stays suspended); the diet one, which without sugar is lighter by more than $10\,\mathrm{g}$, manages this.
 
 ### Example 4: now you
 
@@ -160,7 +160,7 @@ $F_{b} \approx 0.62\,\mathrm{N}$. That is more than the weight $0.59\,\mathrm{N}
 - Archimedes' principle: the upthrust is equal to the weight of the displaced liquid, $F_{b} = \rho_t \cdot g \cdot V$.
 - The upthrust depends on the density of the liquid and the volume of the submerged part, not on the weight of the object and not on depth (once the object is completely under water).
 - Newton meter: the upthrust is the difference between the readings in air and in the liquid.
-- A completely submerged object rises if the upthrust is larger than its weight, hovers if the forces are equal, and sinks if the upthrust is smaller. A floating object is in equilibrium: $F_{b} = F_g$.
+- A completely submerged object rises if the upthrust is larger than its weight, stays suspended if the forces are equal, and sinks if the upthrust is smaller. A floating object is in equilibrium: $F_{b} = F_g$.
 
 ## Drugače: Z analogijo
 

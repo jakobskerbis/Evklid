@@ -159,7 +159,7 @@ $r = h_2 - h_1$; $\Delta r = \Delta h_1 + \Delta h_2$; $\delta_r = \dfrac{\Delta
 
 ### Example 2: body mass index
 
-The body mass index (BMI, symbol ITM in the formulas) is the mass divided by the square of the height. A patient has a mass of $(64.0 \pm 0.5)\,\mathrm{kg}$ and a height of $(1.72 \pm 0.01)\,\mathrm{m}$. Calculate her BMI with its error.
+The body mass index (BMI) is the mass divided by the square of the height. A patient has a mass of $(64.0 \pm 0.5)\,\mathrm{kg}$ and a height of $(1.72 \pm 0.01)\,\mathrm{m}$. Calculate her BMI with its error.
 
 **Podatki:** $m = 64.0\,\mathrm{kg}$; $\Delta m = 0.5\,\mathrm{kg}$; $h = 1.72\,\mathrm{m}$; $\Delta h = 0.01\,\mathrm{m}$
 **Iščemo:** $\mathrm{BMI}$ and $\Delta\mathrm{BMI}$

@@ -1,1 +1,12 @@
-{}
+{
+"katoda":"cathode",
+"anoda":"anode",
+"leva cev, 8×":"left tube, 8×",
+"desna cev, 8×":"right tube, 8×",
+"varovalka!":"fuse!",
+"ampermeter":"ammeter",
+"napajalnik 0–12 V":"power supply 0–12 V",
+"čas teče ×⟨1⟩":"time runs ×⟨1⟩",
+"lupa":"magnifying glass",
+"pok!":"pop!"
+}

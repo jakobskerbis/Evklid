@@ -65,7 +65,7 @@ The magnifying glass makes each line longer but does not turn it. The arms stay 
 | reflex | between $180^\circ$ and $360^\circ$ | the outer side of the elbow |
 | full | $360^\circ$ | a whole turn on a swivel chair |
 
-A right angle is the boundary between acute and obtuse angles, so it is neither acute nor obtuse. We mark it with an arc and a dot inside it.
+A right angle is the boundary between acute and obtuse angles, so it is neither acute nor obtuse. We mark it with an arc and a dot inside it (British books usually use a small square).
 
 Two arms always determine two angles, which together measure $360^\circ$; if one is acute, right or obtuse, the other is reflex. Unless stated otherwise, by $\angle AVB$ we mean the angle that is not larger than a straight angle.
 

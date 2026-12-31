@@ -14,7 +14,7 @@ At first sight the two have nothing in common: one concerns the eyes, the other 
 
 ## Razlaga
 
-**Wrong idea 1: “There is one gene for every trait. Some people have a gene for music, others don't.”** For most traits this is not true. From the previous lesson you know inheritance with one gene and two alleles: the trait has only a few clearly separate forms. In humans such traits are colour blindness, haemophilia, the AB0 blood groups (one gene with three alleles: A, B and 0) and one form of deafness from birth.
+**Wrong idea 1: “There is one gene for every trait. Some people have a gene for music, others don't.”** For most traits this is not true. From the previous lesson you know inheritance with one gene and two alleles: the trait has only a few clearly separate forms. In humans such traits are colour blindness, haemophilia, the ABO blood groups (one gene with three alleles: A, B and O) and one form of deafness from birth.
 
 But height, skin colour or musical talent do not have two or three forms. People can be $150\,\mathrm{cm}$, $163\,\mathrm{cm}$ or $178\,\mathrm{cm}$ tall, and everything in between. Such traits are **polygenic traits** (traits of many genes): each gene contributes a little, and the environment has a strong effect as well. For height this is nutrition, for music it is practice.
 
@@ -157,7 +157,7 @@ A deaf child is $gg$: one $g$ comes from the mother and one from the father. The
 5. The first child being deaf does not change the probability for the second: every fertilisation is a new event.
 6. Answer: both parents are $Gg$; the second child will be able to hear with a probability of $75\,\%$.
 
-### Example 4 – now you: a karyogram
+### Example 4 – your turn: a karyogram
 
 A laboratory examines cells from the amniotic fluid. In the karyogram it counts $47$ chromosomes, with three at pair 21. The sperm cell had the usual $23$ chromosomes. How many chromosomes did the egg cell have, and what is the condition?
 
@@ -190,7 +190,7 @@ $n_1 = 47 - 23 = 24$. The egg cell had two chromosomes 21, because the pair did 
 
 ## Povzetek
 
-- Single-gene traits have clearly separate forms (colour blindness, haemophilia, AB0 blood groups). Polygenic traits (height, skin colour, musical talent) have all the intermediate degrees and are strongly affected by the environment.
+- Single-gene traits have clearly separate forms (colour blindness, haemophilia, ABO blood groups). Polygenic traits (height, skin colour, musical talent) have all the intermediate degrees and are strongly affected by the environment.
 - Sex chromosomes: woman $XX$, man $XY$. The genes for colour blindness and haemophilia are on $X$; the alleles that cause them are recessive.
 - A man with one recessive allele has the trait; a woman $X^B X^b$ is a carrier. A son gets $X$ from his mother and $Y$ from his father.
 - Carrier mother and healthy father: half of the sons have the trait, half of the daughters are carriers.

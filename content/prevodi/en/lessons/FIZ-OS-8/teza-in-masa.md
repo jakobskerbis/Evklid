@@ -14,7 +14,7 @@ Once you can tell them apart, you also understand why an astronaut on the Moon e
 
 ## Razlaga
 
-**1. Mass, which you already know.** Mass $m$ tells you how much matter there is in an object. We measure it in kilograms ($\mathrm{kg}$) with a balance. On a balance with two pans we compare the object with weights of known mass. The mass of an object is the same everywhere: in the kitchen, on the top of Triglav or on the Moon.
+**1. Mass, which you already know.** Mass $m$ tells you how much matter there is in an object. We measure it in kilograms ($\mathrm{kg}$) with a balance. On a balance with two pans we compare the object with weights of known mass. The mass of an object is the same everywhere: in the kitchen, on the top of Triglav (Slovenia's highest mountain) or on the Moon.
 
 **2. A new quantity: gravitational force.** The Earth attracts all objects towards its centre, even when it is not touching them. That is why an apple falls when you let go of it. We call this force the **gravitational force** or **force of gravity** and denote it by $F_g$. We often simply call it **weight**. Because it is a force, we measure it in newtons ($\mathrm{N}$), and it has a direction: vertically downwards.
 

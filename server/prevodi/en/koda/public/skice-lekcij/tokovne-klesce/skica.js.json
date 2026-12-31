@@ -2,6 +2,7 @@
 "slika":"picture",
 "<g class=\"prijem zica\" tabindex=\"0\" role=\"slider\" aria-label=\"Žica\"><circle class=\"baker\"/><circle class=\"pika\" r=\"4.5\"/></g>⟨1⟩":"<g class=\"prijem zica\" tabindex=\"0\" role=\"slider\" aria-label=\"Wire\"><circle class=\"baker\"/><circle class=\"pika\" r=\"4.5\"/></g>⟨1⟩",
 "<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-label=\"Krog ⟨1⟩ na zanki\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><text y=\"4.5\" class=\"k sr stev\">⟨2⟩</text></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-label=\"Circle ⟨1⟩ on the loop\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><text y=\"4.5\" class=\"k sr stev\">⟨2⟩</text></g>",
+"naprej":"forward",
 "vodoravno ⟨1⟩ mm, navpično ⟨2⟩ mm":"horizontal ⟨1⟩ mm, vertical ⟨2⟩ mm",
 "Zanka poteka skozi žico. Šteje le tok na njeni notranji strani, zato se vsota tu spreminja.":"The loop passes through the wire. Only the current on its inner side counts, so the sum changes here.",
 "Žica je zunaj zanke. Polje na zanki ni nič, a prispevka v smeri polja in proti njemu se izničita.":"The wire is outside the loop. The field on the loop is not zero, but the contributions along the field and against it cancel.",

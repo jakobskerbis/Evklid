@@ -1,1 +1,7 @@
-{}
+{
+"Predvajaj":"Play",
+"Ustavi":"Stop",
+"⟨1⟩: premikaj s puščicami":"⟨1⟩: move with the arrow keys",
+"⟨1⟩: premikaj konec s puščicami":"⟨1⟩: move the end with the arrow keys",
+"Vlečna točka: premikaj jo s puščicami":"Drag point: move it with the arrow keys"
+}

@@ -12,7 +12,7 @@ What force really carries you forwards if the wind is blowing in your face? And 
 
 ## Razlaga
 
-**1. Four experiments.** We attach two force meters to a small cart on a table and pull with them. Then we remove both and use a third force meter to find one single force that has the same effect on the cart as the first two together. The results:
+**1. Four experiments.** We attach two newton meters to a small cart on a table and pull with them. Then we remove both and use a third newton meter to find one single force that has the same effect on the cart as the first two together. The results:
 
 | Forces | Directions | One force with the same effect |
 |---|---|---|

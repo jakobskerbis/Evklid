@@ -179,7 +179,7 @@ The analogy has its limits: the cells in a tissue are more alike than the player
 - **Variables.** The factor we change on purpose in an experiment (the drink) is the *independent variable*. What we measure (the centimetres the ruler falls) is the *dependent variable*. Everything we keep the same (the time of day, the hall, the warm-up) are the *control variables*.
 - **Blind experiment.** The players did not know what they were drinking, so expectations did not affect the result. Just the feeling “I drank something special” can improve a performance.
 - **Random allocation.** We divide the individuals into groups by drawing lots, so that all the best ones do not end up in one group.
-- **Repeatability.** A conclusion is accepted only when others repeat the experiment and get a similar result.
+- **Reproducibility.** A conclusion is accepted only when others repeat the experiment and get a similar result.
 - **Levels below the cell.** The cell is the smallest *living* unit. It is made up of organelles (tiny parts of the cell with different tasks), and these are made of molecules and atoms, which are not themselves alive.
 
 ## Preveri se

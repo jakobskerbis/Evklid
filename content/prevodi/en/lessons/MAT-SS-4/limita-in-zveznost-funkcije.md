@@ -58,7 +58,7 @@ It follows that for a polynomial you get the limit simply by substituting. For e
 **5. The indeterminate form $\frac{0}{0}$.** If substituting gives $\dfrac{0}{0}$, this is not a number and not an answer. It is an **indeterminate form**: a sign that we must first rewrite the expression. The most common ways are:
 
 - factorise the numerator and the denominator and cancel the common factor $(x - a)$; we may do this because $x \ne a$;
-- with roots, expand the fraction, for example by $\sqrt{x} + 2$, to get a difference of squares in the numerator.
+- with roots, multiply the numerator and the denominator, for example by $\sqrt{x} + 2$, to get a difference of squares in the numerator.
 
 Only then do we substitute $x = a$.
 
@@ -195,13 +195,13 @@ Calculate $\lim\limits_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}$.
 **Iščemo:** $\lim\limits_{x \to 4} f(x)$
 
 :::formula
-We expand the fraction by $\sqrt{x} + 2$: $(\sqrt{x} - 2)(\sqrt{x} + 2) = x - 4$.
+We multiply the numerator and the denominator by $\sqrt{x} + 2$: $(\sqrt{x} - 2)(\sqrt{x} + 2) = x - 4$.
 :::
 
 **Rešitev:**
 
 1. Substitute $x = 4$: $\sqrt{4} - 2 = 0$ and $4 - 4 = 0$. Again $\frac{0}{0}$.
-2. Expand by $\sqrt{x} + 2$. The numerator becomes $x - 4$ and the fraction $\dfrac{x - 4}{(x - 4)(\sqrt{x} + 2)}$.
+2. Multiply the numerator and the denominator by $\sqrt{x} + 2$. The numerator becomes $x - 4$ and the fraction $\dfrac{x - 4}{(x - 4)(\sqrt{x} + 2)}$.
 3. Cancel and substitute yourself, then check:
 
 :::premisli
@@ -227,7 +227,7 @@ $$\lim\limits_{x \to a} f(x) = L$$
 - The value $f(a)$ does not affect the limit.
 - The limit exists when the left-hand and right-hand limits are equal.
 - The limit of a sum, difference, product and quotient (denominator $\ne 0$) is the sum, difference, product and quotient of the limits.
-- $\frac{0}{0}$ and $\frac{\infty}{\infty}$ are **indeterminate forms**: factorise and cancel, expand the fraction when there are roots, divide by the highest power.
+- $\frac{0}{0}$ and $\frac{\infty}{\infty}$ are **indeterminate forms**: factorise and cancel, multiply the numerator and the denominator by the conjugate when there are roots, divide by the highest power.
 
 $$\lim\limits_{x \to 0} \frac{\sin x}{x} = 1$$
 
@@ -252,7 +252,7 @@ $$\lim\limits_{x \to a} f(x) = f(a)$$
 
 **Postopek**
 1. For an elementary function substitute $a$; if you get a number, that is the limit.
-2. With $\frac{0}{0}$ factorise and cancel; with roots expand the fraction.
+2. With $\frac{0}{0}$ factorise and cancel; with roots multiply the numerator and the denominator by the conjugate.
 3. With $\frac{\infty}{\infty}$ divide by the highest power.
 4. At a joining point compare the left-hand limit, the right-hand limit and $f(a)$.
 
@@ -300,7 +300,7 @@ d) Calculate $\lim\limits_{x \to \infty} f(x)$ and write down the equation of th
 
 ### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
 
-The function is given
+Consider the function
 
 $$f(x) = \begin{cases} \dfrac{\sin 2x}{x}, & x < 0 \\[2mm] \dfrac{b\,(\sqrt{x + 4} - 2)}{x}, & x > 0 \end{cases}$$
 
@@ -315,7 +315,7 @@ d) For $b$ and $f(0)$ from c) write down where $f$ is continuous, and calculate 
 
 1. a) For $x < 0$ multiply and divide the fraction by $2$: $\dfrac{\sin 2x}{x} = 2 \cdot \dfrac{\sin 2x}{2x}$. Now the denominator contains the same angle $2x$ as the sine. As $x \to 0$, also $2x \to 0$, so by the known limit $\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1$, with $2x$ in place of $x$, the fraction $\dfrac{\sin 2x}{2x}$ approaches $1$. ($\dfrac{\sin 2x}{x}$ itself does not approach $1$, because the angle in the sine ($2x$) is not equal to the denominator ($x$).)
 2. a) $\lim\limits_{x \to 0^-} f(x) = 2 \cdot 1 = 2$.
-3. b) Substituting gives $\frac{0}{0}$, so we expand the fraction by $\sqrt{x + 4} + 2$: $\dfrac{b\,(\sqrt{x + 4} - 2)(\sqrt{x + 4} + 2)}{x\,(\sqrt{x + 4} + 2)} = \dfrac{b\,(x + 4 - 4)}{x\,(\sqrt{x + 4} + 2)}$.
+3. b) Substituting gives $\frac{0}{0}$, so we multiply the numerator and the denominator by $\sqrt{x + 4} + 2$: $\dfrac{b\,(\sqrt{x + 4} - 2)(\sqrt{x + 4} + 2)}{x\,(\sqrt{x + 4} + 2)} = \dfrac{b\,(x + 4 - 4)}{x\,(\sqrt{x + 4} + 2)}$.
 4. b) Cancel $x$ (in the limit $x \ne 0$): what is left is $\dfrac{b}{\sqrt{x + 4} + 2}$.
 5. b) $\lim\limits_{x \to 0^+} f(x) = \dfrac{b}{\sqrt{4} + 2} = \dfrac{b}{4}$.
 6. c) $f$ is continuous at $0$ if $f(0)$ is defined, the limit at $0$ exists (the left-hand and right-hand limits are equal) and it is equal to $f(0)$.
@@ -324,7 +324,7 @@ d) For $b$ and $f(0)$ from c) write down where $f$ is continuous, and calculate 
 9. d) For $x > 0$ we have $f(x) = \dfrac{8}{\sqrt{x + 4} + 2}$. The denominator grows beyond all bounds, so $\lim\limits_{x \to \infty} f(x) = 0$.
 10. Answer: the left-hand limit is $2$, the right-hand limit $\frac{b}{4}$; $f$ is continuous at $0$ for $b = 8$ and $f(0) = 2$; it is then continuous on $\mathbb{R}$, and its limit at infinity is $0$.
 
-**Točkovanje:** a) 1 mark for writing it with $\dfrac{\sin 2x}{2x}$ (using $\lim\limits_{x \to 0} \frac{\sin x}{x} = 1$ for the angle $2x$) and 1 mark for the result $2$; b) 1 mark for expanding by $\sqrt{x + 4} + 2$, 1 mark for the simplified expression $\dfrac{b}{\sqrt{x + 4} + 2}$, 1 mark for $\dfrac{b}{4}$; c) 1 mark for the continuity condition (left-hand limit = right-hand limit = $f(0)$), 1 mark for $b = 8$, 1 mark for $f(0) = 2$; d) 1 mark for continuity on $\mathbb{R}$ with a justification and 1 mark for the limit $0$.
+**Točkovanje:** a) 1 mark for writing it with $\dfrac{\sin 2x}{2x}$ (using $\lim\limits_{x \to 0} \frac{\sin x}{x} = 1$ for the angle $2x$) and 1 mark for the result $2$; b) 1 mark for multiplying the numerator and the denominator by $\sqrt{x + 4} + 2$, 1 mark for the simplified expression $\dfrac{b}{\sqrt{x + 4} + 2}$, 1 mark for $\dfrac{b}{4}$; c) 1 mark for the continuity condition (left-hand limit = right-hand limit = $f(0)$), 1 mark for $b = 8$, 1 mark for $f(0) = 2$; d) 1 mark for continuity on $\mathbb{R}$ with a justification and 1 mark for the limit $0$.
 
 ### Oral question 1
 
@@ -354,7 +354,7 @@ For $0 < x < \frac{\pi}{2}$ we compare the areas of two triangles and a circular
 
 Imagine a violin recording with a scratch lasting a fraction of a second: a single sound sample is missing. A sound editing program easily replaces it. It looks at the samples just before the scratch and just after it, and if both approach the same value, it inserts that value. That is exactly what a limit is: a value determined by the neighbourhood, even when the point itself is missing. Such a scratch is a **hole** that we patch.
 
-It is different when a musician suddenly jumps to another note in the middle of a tone. The samples on the left approach one value, those on the right another. No “repaired” value makes the transition smooth. This is a **jump**: the left-hand and right-hand limits differ.
+It is different when a musician suddenly jumps to another note in the middle of a note. The samples on the left approach one value, those on the right another. No “repaired” value makes the transition smooth. This is a **jump**: the left-hand and right-hand limits differ.
 
 The third possibility is a microphone that you bring close to a loudspeaker, so that it starts to whistle louder and louder, without limit. This is like a **pole**: the values grow beyond all bounds and no number patches the hole.
 

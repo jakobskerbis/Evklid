@@ -37,7 +37,7 @@ stolpec: thick, after | 180
 stolpec: thin, after | 90
 :::
 
-This really happened: on the island of Daphne Major in $1977$, the husband and wife team of the Grants measured that it was mainly finches with thicker beaks that survived the drought.
+This really happened: on the island of Daphne Major in $1977$, the biologists Peter and Rosemary Grant, a married couple, took measurements showing that it was mainly finches with thicker beaks that survived the drought.
 
 :::premisli
 What kind of beaks will the chicks that hatch after the drought have? Make a prediction and say why.
@@ -197,7 +197,7 @@ $N = 20 \cdot 512 = 10\,240$. They are all descendants of resistant ones, so the
 
 **A sieve.** Shake sand with grains of different sizes through a sieve. The grains are the variation in the population, the sieve is the environment. The sieve does not make a new grain, it only selects among the existing ones; new grains come from mutations. If you change the sieve, for example a dry year for a rainy one, different grains pass through.
 
-**Dialects.** Slovenia is small, yet it has more than $40$ dialects. Mountains once separated the valleys, so words changed in their own way in each of them. Someone from Prekmurje and someone from Primorska find it hard to understand each other's dialect, although the language has the same origin. In species it is alleles that change instead of words. The comparison has a limit: you can learn a language, but not genes.
+**Dialects.** Slovenia is small, yet it has more than $40$ dialects. Mountains once separated the valleys, so words changed in their own way in each of them. Someone from Prekmurje (in the far north-east) and someone from Primorska (in the west) find it hard to understand each other's dialect, although the language has the same origin. In species it is alleles that change instead of words. The comparison has a limit: you can learn a language, but not genes.
 
 ## Drugače: Bolj natančno
 

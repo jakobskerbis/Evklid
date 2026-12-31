@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-On a mountain trail across Pokljuka you photograph a penny bun mushroom, a spruce and a chamois. Which two of these living things are the closest relatives? Most people say: the mushroom and the spruce. Both grow out of the ground, and neither moves.
+On a mountain trail across Pokljuka, a forested plateau in the Slovenian Alps, you photograph a penny bun mushroom, a spruce and a chamois. Which two of these living things are the closest relatives? Most people say: the mushroom and the spruce. Both grow out of the ground, and neither moves.
 
 The answer is wrong. The penny bun is a closer relative of the chamois than of the spruce. It sounds strange, but this is what cell structure, the way of feeding and the comparison of DNA show.
 

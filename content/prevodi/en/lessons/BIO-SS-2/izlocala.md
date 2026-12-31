@@ -55,7 +55,7 @@ In the simulation “Nitrogenous wastes of animals” below, sort the animals by
 | second convoluted tubule | **secretion** (adding): $\mathrm{H^+}$ and $\mathrm{K^+}$ ions and some medicines also pass into the urine |
 | collecting duct | as much water is returned as the hormone ADH determines (more about it below); the final urine forms |
 
-In the simulation “3D: Nephron” below, follow the yellow droplets from the glomerulus to the collecting duct (“Collecting ducts” in the model) and find the parts from the table (in the model the first convoluted tubule is called “Proximal tubule” and the second “Distal convoluted tubule”; Bowman's capsule is labelled “Bowman's capsule”). Notice that the loop of Henle reaches from the cortex deep into the medulla. In the simulation “3D: Kidney”, turn on “Cross-section” and in the list of parts choose the cortex, the pyramids of the medulla and the renal pelvis, from which the ureter leads.
+In the simulation “3D: Nephron” below, follow the yellow droplets from the glomerulus to the collecting duct (“Collecting ducts” in the model) and find the parts from the table (in the model the first convoluted tubule is called “Proximal tubule” and the second “Distal convoluted tubule”). Notice that the loop of Henle reaches from the cortex deep into the medulla. In the simulation “3D: Kidney”, turn on “Cross-section” and in the list of parts choose the cortex, the pyramids of the medulla and the renal pelvis, from which the ureter leads.
 
 The fluid that enters Bowman's capsule is called **primary urine** or filtrate. In diabetes there is so much glucose in the blood that the tubules cannot return all of it, so it appears in the urine.
 

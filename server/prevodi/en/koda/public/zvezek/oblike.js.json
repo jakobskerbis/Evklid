@@ -1,6 +1,13 @@
 {
+"prazno":"empty",
 "namen":"purpose",
 "postopek":"procedure",
+"meritve":"measurements",
 "ugotovitve":"findings",
-"datum":"date"
+"datum":"date",
+"krog":"circle",
+"pravokotnik":"rectangle",
+"mnogokotnik":"polygon",
+"elipsa":"ellipse",
+"daljica":"line segment"
 }

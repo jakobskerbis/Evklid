@@ -10,7 +10,7 @@ In a chemist's shop you pick up two products. The first is a hand sanitiser, and
 
 If you look at the molecular formulae, you are in for a surprise: both substances have the formula $\mathrm{C_2H_6O}$. The same atoms, the same number, the same molar mass. And yet one substance boils at $78\,^\circ\mathrm{C}$ and the other at $-24\,^\circ\mathrm{C}$.
 
-At the petrol station you choose between $95$- and $100$-octane petrol and pay more for the better one. The standard for octane number $100$ is a branched octane (2,2,4-trimethylpentane). Unbranched octane has the same formula $\mathrm{C_8H_{18}}$, but it burns in jerks in the engine and has an octane number below zero.
+At the petrol station you choose between $95$- and $100$-octane petrol and pay more for the better one. The standard for octane number $100$ is a branched octane (2,2,4-trimethylpentane). Unbranched octane has the same formula $\mathrm{C_8H_{18}}$, but it burns in sudden bursts in the engine and has an octane number below zero.
 
 Both stories hide the same idea. In organic chemistry **structure determines properties**. This is the thread running through all the material for the Matura: names, functional groups, isomerism and reactions.
 

@@ -4,6 +4,7 @@
 "<b>Opazi:</b> napaka trapezov se zmanjša približno 4-krat, napaka parabol približno 16-krat. Na drugem grafu imata zato črti različna naklona: to je red metode.":"<b>Notice:</b> the error of the trapezia becomes about 4 times smaller, the error of the parabolas about 16 times smaller. That is why the lines on the second graph have different gradients: this is the order of the method.",
 "<b>Opazi:</b> obe napaki se zmanjšata le približno 3-krat, parabolam višji red ne pomaga. Koren ima pri 0 neomejene odvode, zato izreka o napaki zanj ne veljata.":"<b>Notice:</b> both errors become only about 3 times smaller, the higher order does not help the parabolas. The square root has unbounded derivatives at 0, so the error theorems do not apply to it.",
 "<small>Temneje osenčeno na prvem grafu: del ploščine, ki ga trapezi zgrešijo. Drugi graf ima obe osi v logaritemskem merilu: vsaka črta navzdol pomeni desetkrat manjšo napako.</small>":"<small>Shaded darker on the first graph: the part of the area that the trapezia miss. The second graph has both axes on a logarithmic scale: each line down means an error ten times smaller.</small>",
+"trapezi":"trapezia",
 "parabole":"parabolas",
 "Krivulja, pod njo ⟨1⟩ trapezov⟨2⟩.":"A curve, below it ⟨1⟩ trapezia⟨2⟩.",
 "; zadnji pas nima para za parabolo":"; the last strip has no partner for a parabola",

@@ -5,6 +5,7 @@
 "Par je desno od navpične osi: vsak nihaj je ⟨1⟩-kratnik prejšnjega. Nihanje narašča.":"The pair is to the right of the vertical axis: each swing is ⟨1⟩ times the previous one. The oscillation grows.",
 "levo: zamira":"left: dies away",
 "desno: narašča":"right: grows",
+"par":"pair",
 "Ničle v kompleksni ravnini":"Zeros in the complex plane",
 "čas (ms)":"time (ms)",
 "Odmik napetosti na izhodu":"Deviation of the output voltage",

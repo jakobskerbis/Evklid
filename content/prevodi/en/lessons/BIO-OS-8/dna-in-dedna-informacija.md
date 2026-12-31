@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Mash three ripe strawberries in a plastic bag. Add a teaspoon of washing-up liquid, a pinch of salt and half a glass of water, then gently knead the mixture for two minutes. Strain it through a coffee filter into a narrow glass. Slowly pour the same amount of ice-cold methylated spirit down the side of the glass. Do this step in class with your teacher, because the spirit is flammable. In a few minutes white, slimy threads collect at the boundary between the two liquids.
+Mash three ripe strawberries in a plastic bag. Add a teaspoon of washing-up liquid, a pinch of salt and half a glass of water, then gently knead the mixture for two minutes. Strain it through a coffee filter into a narrow glass. Slowly pour the same amount of ice-cold methylated spirits down the side of the glass. Do this step in class with your teacher, because the spirit is flammable. In a few minutes white, slimy threads collect at the boundary between the two liquids.
 
 These threads are **DNA** from millions of strawberry cells. The washing-up liquid dissolved the membranes of the cells and nuclei. DNA does not dissolve in cold alcohol, so it clumps together into visible threads.
 
@@ -20,7 +20,7 @@ DNA is also a code in which the order counts. But it differs from writing in sev
 
 | Property | Writing in a book | The code in DNA |
 |---|---|---|
-| characters | 25 letters | 4 nucleotides: A, T, C, G |
+| characters | 25 letters (Slovenian alphabet) | 4 nucleotides: A, T, C, G |
 | lines | one | two paired strands |
 | who reads it | a person | a cell |
 | language | each nation has its own | the same for all living things |
@@ -192,7 +192,7 @@ $4 \cdot 4 \cdot 4 = 64$ triplets. This is more than 20, so they are enough; som
 The chromosomes from one nucleus can be arranged in pairs by size. Below are three pairs out of the 23 that a human has.
 
 :::risba skica
-opis: Three pairs of chromosomes as upright rectangles. In each pair the left chromosome is from the mother, marked M and solid, and the right one is from the father, marked O and dashed. The two chromosomes in a pair are equally long, while the pairs get shorter and shorter from left to right.
+opis: Three pairs of chromosomes as upright rectangles. In each pair the left chromosome is from the mother, marked M and solid, and the right one is from the father, marked O (from the Slovenian word for father, oče) and dashed. The two chromosomes in a pair are equally long, while the pairs get shorter and shorter from left to right.
 območje: 0; 0 .. 8; 5
 enota: 38
 pravokotnik: 0,8; 1 .. 1,4; 4,2 | modra polno
@@ -215,7 +215,7 @@ napis: 6,8; 2,8 | pair 3 | sredina
 Read the picture like this:
 
 - Each pair consists of two chromosomes with the same genes in the same places. So the gene for the same characteristic is in the nucleus twice.
-- The solid chromosome (M) came with the egg cell, the dashed one (O) with the sperm cell. The two versions of a gene can differ, so a characteristic can be more like the mother's or the father's.
+- The solid chromosome (M) came with the egg cell, the dashed one (O, from the Slovenian word *oče*, father) with the sperm cell. The two versions of a gene can differ, so a characteristic can be more like the mother's or the father's.
 - An egg cell and a sperm cell contain only one chromosome from each pair. In the picture that would mean just one rectangle per pair.
 
 ## Drugače: Iz vsakdanjega življenja

@@ -192,7 +192,7 @@ podnapis: tin B: 4 × 4
 
 Run your finger around the edge of each one. For A you make $6 + 2 + 6 + 2 = 16$ steps, for B $4 + 4 + 4 + 4 = 16$ steps. The edges are equally long.
 
-Now count the squares. A has $12$ of them, B has $16$. The square tin holds more batter, although its edge is equally long.
+Now count the squares. A has $12$ of them, B has $16$. The square tin holds more batter, although its edge is the same length.
 
 So you count the perimeter **along the edge** (line segments), and the area **inside** (squares).
 

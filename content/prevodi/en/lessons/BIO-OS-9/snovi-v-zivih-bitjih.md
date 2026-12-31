@@ -53,7 +53,7 @@ The best-known simple carbohydrate (sugar) is glucose $\mathrm{C_6H_{12}O_6}$. P
 
 **Proteins** differ from both of these in containing nitrogen. They are made of chains of smaller units, **amino acids**, of which there are $20$ kinds. Muscles, hair and nails are made of proteins. Special proteins, **enzymes**, speed up the chemical reactions in cells. From the experiment with an enzyme and temperature you already know that an enzyme works fastest at around body temperature.
 
-**DNA** (deoxyribonucleic acid, in Slovenian also *DNK*) differs from proteins in containing phosphorus. It is a very long molecule in the cell nucleus, in which it is written which proteins the cell should make. You will find out more about it in the next lesson.
+**DNA** (deoxyribonucleic acid, in Slovenian also *DNK*) differs from proteins in containing phosphorus. It is a very long molecule in the cell nucleus that holds the instructions for which proteins the cell should make. You will find out more about it in the next lesson.
 
 :::premisli
 In a sample taken from cells a laboratory technician finds carbon, hydrogen, oxygen, nitrogen and phosphorus. A classmate guesses: “Fat or protein.” Is he right? Which substance from the table really fits?

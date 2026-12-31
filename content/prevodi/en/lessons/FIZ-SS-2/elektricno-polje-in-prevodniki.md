@@ -28,7 +28,7 @@ Let the second charge be positive too, $e_2 = +4\,\mathrm{nAs}$. Predict the fie
 Zero. Each charge still gives $4 \cdot 10^4\,\mathrm{N/As}$, but the field of the second one now points away from it, towards $e_1$. The arrows are equally long and opposite, so they cancel out.
 :::
 
-**2. Field of several charges (specialist knowledge, Paper 2).** Each charge creates its own field as if the others were not there. The field at a point is the **vector sum** of the contributions (the **principle of superposition**):
+**2. Field of several charges (advanced topic, Matura Paper 2).** Each charge creates its own field as if the others were not there. The field at a point is the **vector sum** of the contributions (the **principle of superposition**):
 
 $$\vec{E} = \vec{E}_1 + \vec{E}_2 + \ldots$$
 
@@ -65,7 +65,7 @@ podnapis: The vertical components of E₁ and E₂ cancel out, the horizontal on
 
 We calculate the numbers for this picture in Example 2. In the simulation “Field of two charges” below, choose “+ and +” and find the point where the arrow of the force on the test charge vanishes.
 
-**3. Field of a charged plate (specialist knowledge, Paper 2).** Let the charge be spread evenly over a large plate. Every bit of charge has a partner, symmetric about the perpendicular from the point to the plate; their contributions parallel to the plate cancel out. So the field lines come out of the plate perpendicularly, parallel to each other and on both sides.
+**3. Field of a charged plate (advanced topic, Matura Paper 2).** Let the charge be spread evenly over a large plate. Every bit of charge has a partner, symmetric about the perpendicular from the point to the plate; their contributions parallel to the plate cancel out. So the field lines come out of the plate perpendicularly, parallel to each other and on both sides.
 
 From the lesson Electric field you know that the field strength is proportional to the density of the field lines and that “$e/\varepsilon_0$ field lines” come out of a charge $e$. In a capacitor all of them went through the area $S$ between the plates. A single plate sends them to both sides, through a total area $2S$:
 
@@ -108,7 +108,7 @@ napis: 8,5; 1,6 | E = 0 | sredina
 podnapis: Between the plates the fields add up, outside they cancel out.
 :::
 
-**4. Equipotential surfaces (specialist knowledge, Paper 2).** On an **equipotential surface** all points have the same voltage relative to a chosen zero. The voltage between any two of its points is zero, so the field does no work when a charge moves along the surface: $A_e = eU = 0$. But the force does act; the work is zero only if the force is perpendicular to every displacement along the surface. That is why **field lines are everywhere perpendicular to equipotential surfaces.**
+**4. Equipotential surfaces (advanced topic, Matura Paper 2).** On an **equipotential surface** all points have the same voltage relative to a chosen zero. The voltage between any two of its points is zero, so the field does no work when a charge moves along the surface: $A_e = eU = 0$. But the force does act; the work is zero only if the force is perpendicular to every displacement along the surface. That is why **field lines are everywhere perpendicular to equipotential surfaces.**
 
 In a uniform field the surfaces are planes parallel to the plates. Because $U = Ed$, they are equally spaced for equal steps of voltage.
 

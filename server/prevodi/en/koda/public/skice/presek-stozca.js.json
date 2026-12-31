@@ -1,8 +1,14 @@
 {
+"Krožnica":"Circle",
 "Elipsa":"Ellipse",
 "Hiperbola":"Hyperbola",
 "Skozi vrh":"Through the apex",
+"točka":"point",
 "par premic":"pair of lines",
+"premica":"line",
+"krožnica":"circle",
+"elipsa":"ellipse",
+"hiperbola":"hyperbola",
 "Povleci, da zavrtiš stožec.":"Drag to rotate the cone.",
 "Stožnice kot presek stožca z ravnino":"Conic sections as intersections of a cone and a plane",
 "Prerez: skrij del stožca nad ravnino":"Section: hide the part of the cone above the plane",
@@ -11,8 +17,10 @@
 "Vrsta preseka":"Type of section",
 " · Nagni in premakni ravnino":" · Tilt and move the plane",
 "naklon τ (°)":"inclination τ (°)",
+"višina h":"height h",
 "polovični kot α (°)":"half-angle α (°)",
 "3D pogled v tem brskalniku ni na voljo (WebGL).":"The 3D view is not available in this browser (WebGL).",
 "3D pogled stožca in ravnine; povleci ali uporabi puščice za vrtenje":"3D view of the cone and the plane; drag or use the arrow keys to rotate",
+"izbor":"selection",
 "Ustavi predvajanje":"Stop playback"
 }

@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-An app on your phone tells you that it is $4.0\,\mathrm{km}$ from the car park to the mountain hut. The sign at the hut says $4.3\,\mathrm{km}$. On the same day the navigation for the drive from Gorenjska to the sea shows $105\,\mathrm{km}$, while the counter in the car shows $105.3\,\mathrm{km}$ at the end.
+An app on your phone tells you that it is $4.0\,\mathrm{km}$ from the car park to the mountain hut. The sign at the hut says $4.3\,\mathrm{km}$. On the same day the navigation for the drive from Gorenjska (the Alpine north-west of Slovenia) to the sea shows $105\,\mathrm{km}$, while the counter in the car shows $105.3\,\mathrm{km}$ at the end.
 
 Both times the phone was wrong by $0.3\,\mathrm{km}$. But was the error equally bad? On a hike $300\,\mathrm{m}$ of extra walking is a noticeable difference, while on the drive to the sea almost nobody notices it.
 
@@ -30,7 +30,7 @@ For $\pi$ to three decimal places the dropped digit is $5$, so the $1$ increases
 
 *A one-line check:* round $2.71828$ to two decimal places. Solution: $2.72$, because the dropped digit is $8$.
 
-**2. Rounding to place values.** We round large numbers to tens, hundreds or thousands. Triglav is $2864\,\mathrm{m}$ high. To the nearest hundred this is $2900\,\mathrm{m}$, to the nearest thousand $3000\,\mathrm{m}$. We fill the places cut off with zeros so that the number keeps its size: $29$ would be wrong.
+**2. Rounding to place values.** We round large numbers to tens, hundreds or thousands. Triglav, the highest mountain in Slovenia, is $2864\,\mathrm{m}$ high. To the nearest hundred this is $2900\,\mathrm{m}$, to the nearest thousand $3000\,\mathrm{m}$. We fill the places cut off with zeros so that the number keeps its size: $29$ would be wrong.
 
 We always round from the **original** number, never in several steps. The number $2.449$ to one decimal place is $2.4$. If you first round to $2.45$ and then once more, you get the wrong result $2.5$.
 
@@ -90,7 +90,7 @@ The rule is an **estimate**, not an exact equality. Let us check it on the meado
 - exactly: lower limit $39.5 \cdot 24.5 = 967.75$, upper limit $40.5 \cdot 25.5 = 1032.75$, the error of $S$ is up to $32.75\,\mathrm{m^2}$;
 - estimate: lower limit $1000 - 32.5 = 967.5$, upper limit $1000 + 32.5 = 1032.5$, the error of $S$ is $32.5\,\mathrm{m^2}$.
 
-Estimate: $\delta a + \delta b = \dfrac{0.5}{40} + \dfrac{0.5}{25} = 0.0325$, that is, $3.25\,\%$ of $1000\,\mathrm{m^2}$, which is $32.5\,\mathrm{m^2}$. The exact limit is $1032.75 - 1000 = 32.75\,\mathrm{m^2}$. The difference $0.25\,\mathrm{m^2}$ is exactly $0.5 \cdot 0.5$, a small corner that the estimate leaves out (see “Drugače: In a picture”).
+Estimate: $\delta a + \delta b = \dfrac{0.5}{40} + \dfrac{0.5}{25} = 0.0325$, that is, $3.25\,\%$ of $1000\,\mathrm{m^2}$, which is $32.5\,\mathrm{m^2}$. The exact limit is $1032.75 - 1000 = 32.75\,\mathrm{m^2}$. The difference $0.25\,\mathrm{m^2}$ is exactly $0.5 \cdot 0.5$, a small corner that the estimate leaves out (see the section “In a picture”).
 
 :::premisli
 Suppose that only the side $a$ was measured $0.5\,\mathrm{m}$ too short. Predict: by how many square metres is the area wrong? What does this tell you about adding absolute errors for a product?

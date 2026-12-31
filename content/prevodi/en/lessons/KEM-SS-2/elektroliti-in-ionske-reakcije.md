@@ -81,7 +81,7 @@ No. The new combinations are $\mathrm{KNO_3}$ and $\mathrm{Na_2SO_4}$, both solu
 | $\mathrm{H_3PO_4}$ | phosphoric(V) | phosphate |
 | $\mathrm{H_2CO_3}$ | carbonic | carbonate |
 
-**Hydrogen salts** still have hydrogen in the anion that the acid has not donated: $\mathrm{NaHCO_3}$ is sodium hydrogencarbonate, $\mathrm{NaHSO_4}$ sodium hydrogensulfate, $\mathrm{KH_2PO_4}$ potassium dihydrogenphosphate. We name the ions in the same way: $\mathrm{H_2SO_4}$ donates one proton to form the **hydrogensulfate ion** $\mathrm{HSO_4^-}$, and donates both to form the sulfate ion $\mathrm{SO_4^{2-}}$.
+**Acid salts** still have hydrogen in the anion that the acid has not donated: $\mathrm{NaHCO_3}$ is sodium hydrogencarbonate, $\mathrm{NaHSO_4}$ sodium hydrogensulfate, $\mathrm{KH_2PO_4}$ potassium dihydrogenphosphate. We name the ions in the same way: $\mathrm{H_2SO_4}$ donates one proton to form the **hydrogensulfate ion** $\mathrm{HSO_4^-}$, and donates both to form the sulfate ion $\mathrm{SO_4^{2-}}$.
 
 **Hydrates** have water bound in the crystal, which we write with a dot: $\mathrm{CuSO_4 \cdot 5\,H_2O}$ is copper(II) sulfate pentahydrate (blue vitriol), $\mathrm{Na_2CO_3 \cdot 10\,H_2O}$ sodium carbonate decahydrate. When heated, blue vitriol loses its water of crystallisation and turns white; with water it turns blue again.
 

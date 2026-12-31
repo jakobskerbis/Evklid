@@ -15,7 +15,7 @@ We call such problems **combinatorial situations**: choosing an appointment at t
 
 ## Razlaga
 
-**1. A tree for appointments.** A dentist has free appointments on Tuesday and on Thursday, each day at $8.$, $10.$ and $12.$ o’clock. How many appointments can you choose from? Draw a picture:
+**1. A tree for appointments.** A dentist has free appointments on Tuesday and on Thursday, each day at $8$, $10$ and $12$ o’clock. How many appointments can you choose from? Draw a picture:
 
 :::risba skica
 opis: Tree diagram. From the starting point on the left there are two branches, to Tuesday and to Thursday. From each day there are three branches, to 8, 10 and 12 o’clock. On the right there are six branch ends, and each end is one appointment.
@@ -198,7 +198,7 @@ $1$ exercise remains, so there are $N = 3 \cdot 2 \cdot 1 = 6$ orders: SQB, SBQ,
 - **Adding instead of multiplying.** With 3 T-shirts and 2 pairs of trousers some people calculate $3 + 2 = 5$. This is the number of items of clothing, not of outfits. Every T-shirt goes with every pair of trousers, so there are $3 \cdot 2 = 6$ outfits.
 - **Overlooking the condition that a choice is not repeated.** The number of two-digit numbers made from the digits $1$, $2$, $3$ without repetition is not $3 \cdot 3 = 9$ but $3 \cdot 2 = 6$. *Correct:* at every step ask yourself which choices are still available.
 - **Zero in the first place.** $05$ is not a two-digit number, it is the number $5$. *Correct:* zero may not go in the first place, so there is one choice fewer there.
-- **Counting pairs twice.** With handshakes or “everyone against everyone” matches, AB and BA are the same pair; if you count both, you get twice too many. *Correct:* connect each person only with those who come after them in the list, or divide the number you get by $2$.
+- **Counting pairs twice.** With handshakes or “everyone against everyone” matches, AB and BA are the same pair; if you count both, you get twice as many as there really are. *Correct:* connect each person only with those who come after them in the list, or divide the number you get by $2$.
 
 ## Povzetek
 

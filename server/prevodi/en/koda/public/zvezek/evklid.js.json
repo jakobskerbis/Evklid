@@ -1,8 +1,10 @@
 {
 "korak":"step",
 "tabela":"table",
+"povezava":"connection",
 "pod":"below",
 "nad":"above",
+"center":"centre",
 "funkcija: y = ⟨1⟩⟨2⟩":"function: y = ⟨1⟩⟨2⟩",
 " (x v radianih)":" (x in radians)",
 " (x v stopinjah)":" (x in degrees)",

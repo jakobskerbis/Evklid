@@ -108,7 +108,7 @@ Negative. Friction points opposite to the direction of motion, so it slows the m
 
 $$P = \frac{A}{t}$$
 
-The unit of power is the **watt**: $1\,\text{W} = 1\,\text{J/s}$. We often use $1\,\text{kW} = 1000\,\text{W}$. Watt's horsepower is about $746\,\text{W}$. In Slovenia we use the metric horsepower (KM): $1\,\text{hp} \approx 736\,\text{W}$.
+The unit of power is the **watt**: $1\,\text{W} = 1\,\text{J/s}$. We often use $1\,\text{kW} = 1000\,\text{W}$. Watt's horsepower is about $746\,\text{W}$. In Slovenia we use the metric horsepower (symbol KM): $1\,\text{hp} \approx 736\,\text{W}$.
 
 :::risba graf
 opis: Work done against time for two technicians. Miha (dashed line) reaches 300 J in 2 s, then the work stays at 300 J. Ana (solid line) reaches 300 J in {t} s. A steeper line means greater power.
