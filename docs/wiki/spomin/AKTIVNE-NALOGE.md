@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `70acecad7e`. Vsebina nazadnje spremenjena: 2026-12-31 04:17 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `70acecad7e`. Vsebina nazadnje spremenjena: 2026-12-31 04:37 UTC.
 
 ## Koordinator profila B
 
 - **Stanje:** DEJAVNA; **profil:** B; **področje:** fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B; [Koordinator profila B](niti/koordinator-profila-b.md)
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
-- **Naslednji korak:** STATTERMO: pregled, študentsko branje, objava brez kartice; dokazi Lean: PR in kartica j; par 9 (kvantni plini, kristalne strukture)
-- **Veja:** `claude/fakultetne-lekcije-4` na `b791a8ae1bf2`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026)
+- **Naslednji korak:** STATTERMO: študentsko branje, objava brez kartice; #1726: kartica j; par 9 (kvantni plini, kristalne strukture)
+- **Veja:** `claude/fakultetne-lekcije-4` na `6dd9283c8cad`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (odprt, CI teče)
 
 ## Prevedi cel Evklid v angleščino
 
@@ -120,6 +120,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) Dokazi Lean za 8 fakultetnih lekcij (matematika, statistika, prenos toplote) · veja `claude/lean-fakulteta-2`
 - [#1717](https://github.com/jakobskerbis/Evklid/pull/1717) 3D ikone brez povezave tudi po menjavi sloga (AUDIT-387) · veja `claude/project-thread-fkdbjx`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`

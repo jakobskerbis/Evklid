@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1726,
+   "title": "Dokazi Lean za 8 fakultetnih lekcij (matematika, statistika, prenos toplote)",
+   "draft": false,
+   "head": {
+    "ref": "claude/lean-fakulteta-2"
+   }
+  },
+  {
    "number": 1717,
    "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
    "draft": false,
@@ -219,7 +227,8 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "**spor z main**, CI zelen"
+  "1717": "**spor z main**, CI zelen",
+  "1726": "CI teče"
  },
  "objavljeno": "a515457cd960",
  "neobjavljeno": [
