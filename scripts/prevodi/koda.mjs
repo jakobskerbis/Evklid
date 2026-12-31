@@ -44,7 +44,10 @@ function besednjak() {
   const vs = vsota(S), ve = vsota(E);
   const sl = [...S].filter(([, k]) => k > 1).map(([b]) => b);
   const en = [...E].filter(([b, k]) => k > 1 && k / ve > ((S.get(b) || 0) / vs) * 0.7).map(([b]) => b);
-  fs.writeFileSync(shramba, JSON.stringify({ sl, en }));
+  const zacasno = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "evklid-besednjak-")), "b.json");
+  fs.writeFileSync(zacasno, JSON.stringify({ sl, en }), { flag: "wx", mode: 0o600 });
+  fs.renameSync(zacasno, shramba); // naenkrat: vzporedni prevajalec nikoli ne prebere pol datoteke
+  fs.rmSync(path.dirname(zacasno), { recursive: true, force: true });
   return (BESEDE = { sl: new Set(sl), en: new Set(en) });
 }
 
@@ -274,7 +277,8 @@ export function sestavi(datoteka, txt, { kljuci = null } = {}) {
     }
     videni.add(b.kljuc);
     if (m[3].trim() === "=") continue; // oznaka ali enako: ostane
-    const r = preveriPrevod(b.kljuc, m[3].replace(b.mozna && b.pod ? new RegExp(`\\s*⟦${b.pod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}⟧\\s*$`) : /$^/, ""), { prisilno: m[2].includes("!"), vzorec: b.pod === "vzorec" });
+    const brezPod = b.mozna && b.pod ? m[3].replace(new RegExp(`\\s*⟦${b.pod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}⟧\\s*$`), "") : m[3];
+    const r = preveriPrevod(b.kljuc, brezPod, { prisilno: m[2].includes("!"), vzorec: b.pod === "vzorec" });
     napake.push(...r.napake.map((x) => `${m[1]}: ${x}`));
     opozorila.push(...r.opozorila.map((x) => `${m[1]}: ${x}`));
     if (!r.napake.length) slovar[b.kljuc] = r.en;

@@ -75,7 +75,7 @@ function izloci(mapa, vse) {
   }
   paketi.forEach((t, i) => {
     const f = path.join(mapa, `${String(i + 1).padStart(2, "0")}.txt`);
-    fs.writeFileSync(f, t.map((s, j) => `${j + 1}|${s.replace(/\n/g, " ")}`).join("\n") + "\n");
+    fs.writeFileSync(f, t.map((s, j) => `${j + 1}|${s.replace(/\n/g, " ")}`).join("\n") + "\n", { flag: "wx", mode: 0o600 }); // stare pakete smo zgoraj pobrisali
     console.log(f, t.length, "vrstic", fs.statSync(f).size, "B");
   });
 }
