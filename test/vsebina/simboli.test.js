@@ -108,7 +108,13 @@ test("pokončna enota ali diferencial ni oznaka lekcije (kg/m³: m ni masa)", ()
 test("absolutna vrednost v opombi ostane, v drugih stolpcih je \\lvert … \\rvert", () => {
   const { list } = parseSymbolsBlock("q | količnik | | | vrsta konvergira pri $|q| < 1$\nJ | determinanta | J = 1 | m | |J| pove povečanje");
   assert.deepEqual(list.map((g) => g.note), ["vrsta konvergira pri $|q| < 1$", "|J| pove povečanje"]);
-  // »|« v imenu, zvezi ali enoti razdeli vrstico na napačne stolpce: v opombi ostane lih »|« ali v imenu lih »$«.
+  // »|« v imenu, zvezi ali enoti razdeli vrstico na napačne stolpce: v opombi ostane lih »|«, v imenu lih »$« ali pa se
+  // zveza konča sredi izraza.
+  const razbitaVrstica = (v) => {
+    const [, ime, zveza = "", , ...opomba] = v.split("|");
+    return (opomba.length > 0 && opomba.length % 2 === 0) || (ime.split("$").length - 1) % 2 === 1 || /[=+\-·(]\s*$/.test(zveza) || (opomba.length > 2 && /\\cdot\s*$/.test(zveza));
+  };
+  for (const v of ["r | razdalja $|x - a|$ | |", "x | ime | r = |a|", "x | ime | r = |a| | J | opomba", "E | ime | E = e_0|U| | J"]) assert.ok(razbitaVrstica(v), v);
   const content = path.join(import.meta.dirname, "..", "..", "content");
   const napake = [];
   for (const dir of ["lessons", "prevodi/en/lessons"])
@@ -116,8 +122,7 @@ test("absolutna vrednost v opombi ostane, v drugih stolpcih je \\lvert … \\rve
       const re = new RegExp(SYMBOLS_BLOCK_RE.source, [...new Set(`${SYMBOLS_BLOCK_RE.flags}g`)].join(""));
       for (const [blok] of fs.readFileSync(path.join(content, dir, f), "utf8").matchAll(re))
         for (const v of blok.split("\n").filter((x) => x.includes("|"))) {
-          const [, ime, , , ...opomba] = v.split("|");
-          if (opomba.length % 2 === 0 && opomba.length || (ime.split("$").length - 1) % 2) napake.push(`${dir}/${f}: ${v}`);
+          if (razbitaVrstica(v)) napake.push(`${dir}/${f}: ${v}`);
         }
     }
   assert.deepEqual(napake, []);

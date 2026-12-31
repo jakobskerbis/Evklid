@@ -337,7 +337,7 @@ Check: on the lateral surface $\vec q \cdot \vec n = 20 \cdot 0.10 = 2\,\mathrm{
 
 ## Povzetek
 
-- **Line integral** (work): we substitute the parametrisation into the field and take the dot product with the derivative,
+- **Line integral** (work): we substitute the parametrisation into the field and take the dot product with its derivative,
 $$\int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt.$$
 - **Potential field:** the work is $\varphi(B) - \varphi(A)$, along a closed curve zero.
 - **The flux** through a surface is calculated with the normal $\vec r_u \times \vec r_v$, for a graph $(-g_x, -g_y, 1)$.
