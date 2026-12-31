@@ -143,7 +143,7 @@ function clockLike(ans, s) {
 
 // Količnik dveh števil: »5:4«, »5 : 4«, »5÷4«, »5/4«, »2,5 : 0,5«, po želji z enoto (»3/4 m«).
 // Vrne { value, unit } ali null (ni natanko en znak za deljenje med dvema številoma, npr. »Odgovor: 5«, »2:3:4«).
-function parseQuotient(input, { dot = false } = {}) {
+function parseQuotient(input, { dot = false, izraz = null } = {}) {
   const s = westernDigits(String(input).trim()).replace(/−/g, "-");
   if ((s.match(DIV_ALL) || []).length !== 1) return null;
   const [l, r] = s.split(DIV).map((x) => x.trim());
@@ -152,7 +152,10 @@ function parseQuotient(input, { dot = false } = {}) {
   // »12:3=4«: zapisan je cel račun, ne količnik (ni ga mogoče preveriti kot količnik).
   // »2/1e8«: e za številom je znanstveni zapis, ne enota (izraz prebere exprValue)
   if (!a || !b || a.unit || !/^[+-]?\s*\d/.test(r) || b.unit.includes("=") || /^[eE][+-]?\d/.test(b.unit)) return null;
-  return { value: a.value / b.value, unit: b.unit };
+  // »6/2+1«, »6:2^2«, »6/2·4«, »6/2!«: račun za imenovalcem ni enota; racun: vrednost celega izraza, če jo exprValue
+  // izračuna (»:« in »÷« kot »/«), sicer kot prej (AUDIT-393)
+  const racun = /^[\d+\-−*/·×:÷^²³⁰¹⁴⁵⁶⁷⁸⁹⁻√∛π()!.,\[\]{}|]/u.test(b.unit) ? izraz?.(s.replace(/[:÷]/g, "/")) ?? null : null;
+  return { value: a.value / b.value, unit: b.unit, racun };
 }
 
 // Znanstveni zapis: »2,5·10^3«, »2,5 × 10^(-3) m«, »1,2*10⁻⁴ kg«, »3x10^8 m/s« (tipka ×10ⁿ na tipkovnici).
@@ -213,6 +216,8 @@ function powerValue(input, dot) {
   const v = Number(m[1].replace(",", ".")) ** n;
   return Number.isFinite(v) ? v : null;
 }
+const CALC_FULLY = { kind: "format", code: "chk.calcFully", message: "Vrednost je prava. Izračunaj jo še do konca in vpiši eno samo število." };
+const EXPRESSION = { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
 function exprValue(input, math, { own = true, dot = false } = {}) {
   if (!math) return own ? powerValue(input, dot) : null;
   try {
@@ -302,7 +307,8 @@ function checkNumber(ans, input, opts = {}) {
     if (sameValue(ans, v)) return { kind: "format", code: "chk.calcFully", message: "Vrednost je prava. Izračunaj jo še do konca in vpiši eno samo število." };
     return { kind: "wrong", ...diagnose(ans, { value: v, decimals: 6, unit: "" }) };
   }
-  const q = clockLike(ans, s) ? null : parseQuotient(input, { dot: !!ans.dot });
+  const q = clockLike(ans, s) ? null : parseQuotient(input, { dot: !!ans.dot, izraz: (t) => exprValue(t, opts.math) });
+  if (q?.racun != null && !ans.unit) return sameValue(ans, q.racun) ? CALC_FULLY : EXPRESSION;
   if (q) {
     // Količnik je zapisan prav, a število je treba še izračunati (»Izračunaj 5 : 4« z odgovorom »5 : 4« ne velja).
     // Vrsta »format« ne šteje kot napačen poskus.
@@ -335,9 +341,9 @@ function checkNumber(ans, input, opts = {}) {
     if (v !== null) {
       // S π je točen zapis pravilen kot pri »2π« (»2π/3«, »π/4«).
       if (/π|\\pi/.test(s) && sameValue(ans, v)) return checkConverted(ans, { value: v, decimals: effDecimals(v), unit: "" });
-      if (sameValue(ans, v)) return { kind: "format", code: "chk.calcFully", message: "Vrednost je prava. Izračunaj jo še do konca in vpiši eno samo število." };
+      if (sameValue(ans, v)) return CALC_FULLY;
       // Tudi brez števila na začetku (»(8)«, »√50«): sicer bi učenec brez poskusov ugibal, dokler ne dobi »Vrednost je prava«.
-      return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
+      return EXPRESSION;
     }
     // izraz brez vrednosti (0⁻¹, 5·ln(0), 5^(1/0)) ali brez modula math (ustno, uganka: »3√2« pri 3): ne beri samo števila na
     // začetku (AUDIT-302, AUDIT-327); brez math je »5√7« pri 7 še naprej napačen
