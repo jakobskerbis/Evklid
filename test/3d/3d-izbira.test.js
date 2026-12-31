@@ -195,6 +195,8 @@ test("atlas: podrobni nabor (telo-hd) se v brskalniku naloži brez napak, tudi k
     const napake = [];
     const nalozeni = new Set();
     p.on("pageerror", (e) => napake.push(String(e)));
+    // Napako ene plasti atlas ujame in jo samo izpiše (ali naloži lažji nabor), zato šteje tudi izpis.
+    p.on("console", (m) => /3D atlas:/.test(m.text()) && napake.push(m.text()));
     p.on("response", (r) => {
       const m = r.url().match(/\/modeli\/(telo[^/]*)\/(\w+)\.glb/);
       if (m) nalozeni.add(`${m[1]}/${m[2]} ${r.status()}`);
