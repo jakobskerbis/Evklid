@@ -234,6 +234,8 @@ import Evklid.Lekcije.UNI_ULFKKT_MAT.Vektorji
 import Evklid.Lekcije.UNI_ULFKKT_MAT.VerjetnostInStatistika
 import Evklid.Lekcije.UNI_ULFKKT_MAT.Vrste
 import Evklid.Lekcije.UNI_ULFKKT_MAT.ZaporedjaInLimite
+import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.InterpolacijaInAproksimacija
+import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.NumericnoIntegriranje
 import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.ResevanjeNelinearnihEnacb
 import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.NumericnoResevanjeDiferencialnihEnacb
 import Evklid.Lekcije.UNI_ULFKKT_NUMVAR.NumericnoResevanjeSistemov
@@ -261,8 +263,10 @@ import Evklid.Lekcije.UNI_ULFMF_LOGIKA.PredikatniRacun
 import Evklid.Lekcije.UNI_ULFMF_LOGIKA.RelacijeInFunkcije
 import Evklid.Lekcije.UNI_ULFMF_WDM2.RodovneFunkcije
 import Evklid.Lekcije.UNI_ULFMF_XDS1.DelneUrejenostiInMreze
+import Evklid.Lekcije.UNI_ULFS_ANDE.SistemiDiferencialnihEnacb
 import Evklid.Lekcije.UNI_ULFS_INTFOUR.LaplaceovaTransformacija
 import Evklid.Lekcije.UNI_ULFS_LAVA.GradientDivergencaInRotor
+import Evklid.Lekcije.UNI_ULFS_LAVA.KrivuljniInPloskovniIntegrali
 import Evklid.Lekcije.UNI_ULFS_PDEKOMPL.LinearnoProgramiranje
 import Evklid.Lekcije.UNI_ULNTF_TMAT2.UporabaDolocenegaIntegrala
 import Evklid.Lekcije.UNI_UMFNM_NANA1.IzrekiOSrednjiVrednosti
@@ -499,8 +503,10 @@ import Evklid.Generatorji.FizElektrika
 import Evklid.Generatorji.FizToplota
 import Evklid.Generatorji.FizValovanje
 import Evklid.Generatorji.FizJedro
+import Evklid.Lekcije.UNI_ULBF_ASTAT.AnalizaVariance
 import Evklid.Lekcije.UNI_ULBF_CPEDO.VodaVTleh
 import Evklid.Lekcije.UNI_ULBF_DPEDOL.KemijskeLastnostiTal
+import Evklid.Lekcije.UNI_ULFE_MAT3.LinearneDiferencialneEnacbeVisjegaReda
 import Evklid.Lekcije.UNI_ULFE_MERITVE.MerjenjeUpornostiInImpedance
 import Evklid.Lekcije.UNI_ULFE_MERITVE.Osciloskop
 import Evklid.Lekcije.UNI_ULFE_OE1.Kapacitivnost
@@ -543,7 +549,9 @@ import Evklid.Lekcije.UNI_ULFKKT_KEMIJA.Topnost
 import Evklid.Lekcije.UNI_ULFKKT_KEMIJA.ZgradbaAtoma
 import Evklid.Lekcije.UNI_ULFKKT_KI1.Hidrostatika
 import Evklid.Lekcije.UNI_ULFKKT_KI1.ViskoznostInReynoldsovoStevilo
+import Evklid.Lekcije.UNI_ULFKKT_KI2.KonvekcijaInPrestopToplote
 import Evklid.Lekcije.UNI_ULFKKT_KI2.PrevodToplote
+import Evklid.Lekcije.UNI_ULFKKT_KI2.ToplotniPrenosniki
 import Evklid.Lekcije.UNI_ULFKKT_MATINZ.KristalnaZgradbaKovin
 import Evklid.Lekcije.UNI_ULFKKT_MATINZ.MehanskeLastnostiMaterialov
 import Evklid.Lekcije.UNI_ULFKKT_MATINZ.Polimeri
