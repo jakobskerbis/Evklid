@@ -1752,7 +1752,18 @@ function system(parts, env) {
   }
 }
 
-/** TeX rezultata sistema. */
-export function systemTex(r, comma = true, mode = "auto") {
-  return r.unknowns.map((u, j) => `${u} = ${plainTex(r.values[j], comma, mode)}`).join(",\\quad ");
+/** TeX rezultata sistema: brez zaokroževanja na 10⁻⁹ (10⁹ + 0,5 ni 10⁹ + 1, 1 + 5·10⁻¹⁰ ni 1; AUDIT-384). */
+export function systemTex(res, comma = true, mode = "auto") {
+  const tex = (v, j) => {
+    const r = Math.abs(v - Math.round(v));
+    // blizu celega, a nad šumom rešitve (res.sum[j], vsaj 10⁻¹²): toliko decimalk, da zapis vrednosti ne spremeni; le v
+    // samodejni obliki in ne za majhna števila (tam ostane zapis z 10ⁿ)
+    const sum = Math.max(1e-12 * Math.max(1, Math.abs(v)), res.sum?.[j] ?? 0);
+    if (mode !== "auto" || Math.abs(v) < 1e-3 || !(r < 1e-9 * Math.max(1, Math.abs(v))) || r <= sum) return plainTex(v, comma, mode);
+    let d = 1;
+    while (d < 15 && Math.abs(Number(v.toFixed(d)) - v) > sum) d++;
+    const t = v.toFixed(d).replace(/0+$/, "").replace(/\.$/, "");
+    return comma ? t.replace(".", "{,}") : t;
+  };
+  return res.unknowns.map((u, j) => `${u} = ${tex(res.values[j], j)}`).join(",\\quad ");
 }

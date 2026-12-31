@@ -5149,6 +5149,14 @@
    "h": "9fb3d0e7e1a3",
    "o": "D"
   },
+  "UNI-ULFKKT-KVANT/perturbacijska-teorija#p0": {
+   "h": "8af05cdba868",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/perturbacijska-teorija#p1": {
+   "h": "a9520f0f100a",
+   "o": "D"
+  },
   "UNI-ULFKKT-KVANT/spin#p1": {
    "h": "28bd0eb1f61f",
    "o": "D"
@@ -5728,6 +5736,23 @@
    "h": "36da06aea47a",
    "o": "D"
   },
+  "UNI-ULFMF-MODERNA1/spin-in-vecelektronski-atomi#p1": {
+   "h": "be49a584fc97",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA1/vodikov-atom-in-kvantna-stevila#p1": {
+   "h": "e66030a6981c",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov#p0": {
+   "h": "2978116b4da2",
+   "o": "I",
+   "r": "sklic na krivulji s slike v lekciji"
+  },
+  "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov#p1": {
+   "h": "fbdb1be23592",
+   "o": "D"
+  },
   "UNI-ULFMF-NMIKROEK/ponudba-in-povprasevanje#p1": {
    "h": "7e9b90f05341",
    "o": "D"
@@ -5777,6 +5802,36 @@
    "h": "e23fa534efc6",
    "o": "I",
    "r": "dolg seznam podatkov, brez skice omrežja ga na glas ni mogoče slediti"
+  },
+  "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev#p0": {
+   "h": "8e553156db30",
+   "o": "D"
+  },
+  "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev#p1": {
+   "h": "7d2b5e1314c5",
+   "o": "D",
+   "k": [
+    "Ne. Kinetična energija nima zgornje meje, zato je z več energije dostopnih več stanj in $\\Omega$ z energijo vedno raste",
+    "Odvod entropije po energiji ostane pozitiven"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/particijska-funkcija#p0": {
+   "h": "ce87675aab4f",
+   "o": "D",
+   "k": [
+    "Odloča prosta energija oblike",
+    "Vsota po $g$ stanjih z energijo $\\varepsilon$ je $g\\,\\mathrm e^{-\\varepsilon/(k_BT)}$, zato je $F = \\varepsilon - k_BT\\ln g$",
+    "Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\\ln g$ povečuje s temperaturo"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/particijska-funkcija#p1": {
+   "h": "68eeb33b0b82",
+   "o": "D",
+   "k": [
+    "Rotacijski razmiki so navadno mnogo manjši od $k_BT$, zato vrtenje prispeva polni $k_B$ poleg $\\frac{3}{2}k_B$ gibanja",
+    "Nihajni kvant lahkih dvoatomnih molekul je pri sobni temperaturi mnogo večji od $k_BT$",
+    "Skoraj vse molekule so v najnižjem nihajnem stanju in toplota ga skoraj ne spremeni"
+   ]
   },
   "UNI-ULFMF-WDM2/rodovne-funkcije#p0": {
    "h": "a8e77ae48805",
