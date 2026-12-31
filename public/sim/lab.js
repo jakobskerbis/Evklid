@@ -6,7 +6,7 @@ import { icon } from "../icons.js";
 
 // Prevodi: public/i18n.js naložimo šele v brskalniku (preizkusi v Node uvozijo ta modul brez njega); do tedaj slovensko.
 let t = (k, v = {}) => String(SL[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
-if (typeof document !== "undefined") import("../i18n.js").then((m) => (t = m.t)).catch(() => {});
+const prevodi = typeof document === "undefined" ? null : import("../i18n.js").then((m) => (t = m.t)).catch(() => {});
 
 // Ura, ki teče v realnem času in se ustavi, ko simulacije ni več na strani.
 // Ne uporablja requestAnimationFrame, ker meritve tečejo tudi pri »manj gibanja« (ni animacije, le odčitki).
@@ -88,6 +88,7 @@ export function dataGraph({ W = 340, H = 220, x, y, xLabel, yLabel, xStep, yStep
   // Legenda je hkrati vklop in izklop: vsaka vrsta meritev, njena premica in mreža (public/sim/prikaz.js za ostale grafe).
   const legend = h("figcaption", { class: "lab-legend", role: "group" });
   wrap.append(legend);
+  prevodi?.then(() => legend.setAttribute("aria-label", t("sim.layers"))); // prvi izris je lahko pred prevodi
   if (formula) wrap.append(h("p", { class: "lab-graph-formula", html: `Formula: ${formula}` }));
   let A = null, last = [], legSig = "";
   const off = new Set();

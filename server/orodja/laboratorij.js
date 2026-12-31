@@ -4,7 +4,7 @@
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
 import { hasEngine } from "../../public/sim/index.js";
 import { getTopic, getPath, pathKeyFor } from "../vsebina/curriculum.js";
-import { potPrikaza } from "../vsebina/prevod-prikaza.js";
+import { naslovSim, potPrikaza, simulacijaPrikaza } from "../vsebina/prevod-prikaza.js";
 import { jezikTeka } from "../prevodi/sporocila.js";
 
 const SUBJECT_ORDER = ["FIZ", "KEM", "NAR", "BIO"];
@@ -33,7 +33,9 @@ export function labList(myPath = "") {
         })
         .filter(Boolean)
         .sort((a, b) => a.rank - b.rank);
-      return { key: x.key, id: x.id, opts: x.opts, subject: x.subject, title: x.title, desc: x.desc, topics, rank: Math.min(9, ...topics.map((t) => t.rank)) };
+      // Naslov, opis in napisi poskusa so v angleščini iz istega slovarja kot simulacije v lekciji.
+      const d = simulacijaPrikaza(x, jezikTeka());
+      return { key: x.key, id: x.id, opts: d.opts, subject: x.subject, title: d.title, desc: naslovSim(x.desc, jezikTeka()), topics, rank: Math.min(9, ...topics.map((t) => t.rank)) };
     })
     .filter((x) => x.topics.length);
   const mine = (s) => (s === mySubj ? 0 : 1);
