@@ -83,7 +83,12 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
   // v CI (sličica celega telesa traja več sekund) en sam prelet traja več kot minuto – od tod občasni padci.
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   try {
+    // Kot šibkejša naprava (deviceMemory < 4): nižja kakovost in lažji nabor telo. S podrobnim je v CI ena sličica s kožo trajala nad 10 s.
+    // Izbiranje je v obeh naborih ista koda; lego delov v obeh preveri atlas-zaobljenost.test.js.
+    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "deviceMemory", { get: () => 3 }));
     const p = await ctx.newPage();
+    const podrobni = [];
+    p.on("request", (r) => /\/telo-hd\//.test(r.url()) && podrobni.push(r.url()));
     const napake = [];
     p.on("pageerror", (e) => napake.push(String(e)));
     await p.goto(`${base}/3d#atlas`, { waitUntil: "load" });
@@ -133,7 +138,7 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
       await p.locator("canvas").first().focus();
       const prej = await p.evaluate(() => window.__tipke);
       await p.keyboard.press("Home");
-      await p.waitForFunction((n) => window.__tipke > n, prej, { timeout: 10000 });
+      await p.waitForFunction((n) => window.__tipke > n, prej, { timeout: 30000 }); // enako kot pri spustu: dogodek čaka na konec sličice
       await brezPreleta();
       assert.equal(await p.evaluate(() => window.__atlas.izbran), null, "izbira ni počiščena");
     };
@@ -166,6 +171,7 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
     const tretji = await tap(prsi, "tretji tap");
     assert.equal(tretji, null, `tretji tap ne počisti izbire (izbrano: ${tretji})`);
     assert.deepEqual(napake, []);
+    assert.deepEqual(podrobni, [], "preizkus nalaga podrobni nabor");
   } finally {
     await ctx.close();
     await browser.close();
