@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: "3D"
 veja: lab-izbira
-commit: "37f22e1ca2a8"
+commit: "9b3da9644af5"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T01:23Z
+posodobljeno: 2026-12-31T01:28Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-PR za nezanesljivi test/3d/3d-izbira.test.js (lažji nabor telo) odprt, teče pregled in CI
+PR #1724 (9b3da9644): test izbire v atlasu z lažjim naborom telo + nov test nalaganja telo-hd; pregled 1 opravljen (sme se združiti), najdba o pokritosti popravljena, CI teče
 
 ## Naslednji korak
 
-po pregledu in zelenem CI združi (samo test); 31. 12. ob 5:20 preveri atlas, laboratorij in gumb v živo ter sporoči j
+ko je CI zelen, združi #1724; 31. 12. ob 5:20 preveri atlas, laboratorij in gumb v živo ter sporoči j
 
 ## Neizvedeno in znane napake
 
