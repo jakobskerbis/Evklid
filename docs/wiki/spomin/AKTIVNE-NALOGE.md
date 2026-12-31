@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3bd1c842f3`. Vsebina nazadnje spremenjena: 2026-12-31 12:19 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3bd1c842f3`. Vsebina nazadnje spremenjena: 2026-12-31 15:31 UTC.
+
+## Prevedi cel Evklid v angleščino
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
+- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
+- **Naslednji korak:** Popravki, testi, neodvisen pregled, PR, združitev (objava ponoči)
+- **Veja:** `claude/project-thread-kz8mvz` na `3bd1c842f3a4`
 
 ## Popravi nezanesljive teste v CI
 
@@ -10,13 +17,6 @@
 - **Naslednji korak:** 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), izid zapiši v docs/wiki/Preizkusi.md.
 - **Veja:** `claude/project-thread-vz5jiw` na `3bd1c842f3a4`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (združen 31. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
-
-## Prevedi cel Evklid v angleščino
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
-- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Čaka izbiro j na kartici: popravek napak v slovenskih izvirnikih (seznam v /mnt/project-files/evklid/prevod-en/napake-v-slovenskih-izvirnikih.md)
-- **Veja:** `claude/project-thread-kz8mvz` na `22fd4dbc9a53`
 
 ## Vzpostavi trajni projektni spomin Evklida
 
