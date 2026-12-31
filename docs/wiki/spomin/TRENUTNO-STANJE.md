@@ -5,11 +5,11 @@
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 6. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `4dfde2e24e08`. **Odprtih PR:** 23.
+- **Objava:** na evklid.app teče `a515457cd960`. **Odprtih PR:** 23.
 
 ## Združeno, a še ne objavljeno
 
-- Nezanesljivi preizkusi: skrbnikova prijava, geslo računa in povabilo počakajo na dogodek (#1723)
+- Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)
 
 ## Niti
 
