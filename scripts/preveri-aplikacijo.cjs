@@ -1138,7 +1138,6 @@ async function okna(p, label) {
   await screen(p, `klepet-funkcija-${label}`);
   await click(p, "#view-chat .bug-box .rep-send", { wait: 100 });
   await poslano(p, "#view-chat .bug-box", "skrbnikova zahteva za novo funkcijo");
-  await obvestiloIzgine(p);
   await p.fill("#input", "Pokaži periodni sistem");
   await click(p, "#send", { wait: 300 });
   await expectVisible(p, '.okno[data-view="graph"] #graph-slot .pse, .okno[data-view="graph"] #graph-slot > *', "kalkulator v oknu po ukazu inštruktorju", 8000);

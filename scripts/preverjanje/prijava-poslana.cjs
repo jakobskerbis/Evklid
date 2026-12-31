@@ -6,7 +6,8 @@ async function poslano(p, okvir, kaj) {
   if (await p.locator(okvir).count()) throw new Error(`${kaj} se ni poslala`);
 }
 
-// »Hvala« po prijavi (3,5 s, app.js toast) ne sme ostati na posnetku naslednjega zaslona: postavilo se je ob prejšnjem.
+// »Hvala« po prijavi (3,5 s, app.js toast) naj ne bo na posnetku naslednjega obrazca: aplikacija ga po premiku vsebine
+// prestavi v okoli 200 ms (okna.js placeToast), pregled pa lahko izmeri prekrivanje prej.
 const obvestiloIzgine = (p) =>
   p
     .waitForFunction(() => {
