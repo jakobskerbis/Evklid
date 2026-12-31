@@ -3,7 +3,6 @@
 // 2) Ob prehodu OŠ → SŠ ali SŠ → fakulteta: kaj je na novi ravni novega,
 //    in (brez naročnine) povezava do paketov v zavihku Račun.
 import { icon } from "./icons.js";
-import { levelLabel } from "./level-picker.js";
 import { stopnja, rang } from "./stopnja.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -104,6 +103,7 @@ export function renderWelcome(box, o) {
 export function renderSuggestion(box, o) {
   const s = o.suggestion;
   if (!s || lsGet(lsKey(o.studentId, s.schoolYear))) return false;
+  const levelLabel = o.levelLabel || String;
   const label = levelLabel(s.label); // v angleščini »Grade 8« (vrednost s strežnika je slovenska)
   const loc = label.replace(/razred$/, "razredu").replace(/letnik$/, "letniku");
   const q = s.stageUp === "SS" ? "Greš letos v srednjo šolo?" : s.stageUp === "UNI" ? "Si se vpisal na fakulteto?" : `Si zdaj v ${esc(loc)}?`;

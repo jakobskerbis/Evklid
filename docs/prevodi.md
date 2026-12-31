@@ -46,7 +46,7 @@ Imena spojin in izotopov, ki jih generator sestavi iz kosov (`heks` + `an`, `cez
 
 ## Pomnilnik in zagon
 
-Angleški generatorji nalog (~20 MB kopice) se naložijo šele ob prvi zahtevi angleškega učenca (`server/prevodi/leno.js`). Po
+Angleški generatorji nalog (~20 MB kopice) se naložijo šele ob prvi zahtevi angleškega učenca (`server/practice/naloge-en-leno.js`). Po
 zagonu ločen proces samo pripravi prevedeno kodo na disku (`/tmp/evklid-prevod-<uid>`), da prvo nalaganje traja ~0,5 s.
 
 ## Ko spremeniš slovensko besedilo

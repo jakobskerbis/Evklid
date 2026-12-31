@@ -105,7 +105,7 @@ import { mountVajaIzLista } from "./napredek/vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
 import { appVersion, vendorVersion, liveStaticVersion } from "./jedro/razlicica.js";
 import { entryPage } from "./jedro/vstopna-stran.js";
-import { oznakaPrevodov, prevedeniModuliPot } from "./jedro/prevodi-strezi.js"; import { angleskiGeneratorji } from "./prevodi/leno.js";
+import { oznakaPrevodov, prevedeniModuliPot } from "./jedro/prevodi-strezi.js"; import { angleskiGeneratorji } from "./practice/naloge-en-leno.js";
 import { landingPage } from "./jedro/pristajalna-takoj.js";
 import { zacetniPodatki, zacetniPodatkiKlic } from "./jedro/zacetni-podatki.js";
 import { potTakoj } from "./jedro/pot-takoj.js";

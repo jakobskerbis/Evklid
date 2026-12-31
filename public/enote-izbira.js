@@ -342,7 +342,7 @@ export function preveriOdgovor(check, answer, input, opts) {
   if (!answer?.dot || input == null || !["number", "fraction"].includes(answer.type)) return check(answer, input, opts);
   const en = brezLocilTisocic(input);
   const r = check(answer, en, opts);
-  if (en === String(input) || r.kind === "correct") return r;
+  if (en === String(input) || r.kind === "correct" || /,000(?!\d)/.test(input)) return r; // »1,000« je tisoč, ne 1 na tri mesta: napaka za faktor 1000 ni prav
   const dob = check(answer, input, opts);
   return dob.kind === "correct" || (dob.kind === "rounding" && r.kind !== "rounding") ? dob : r;
 }

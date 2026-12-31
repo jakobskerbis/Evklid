@@ -55,7 +55,7 @@ function poDelih(s) {
   return besedaEn(s);
 }
 const sestavljene = (s) => (jeSlovensko(s) ? s.split("\n").map((x) => (jeSlovensko(x) ? poDelih(x) : x)).join("\n") : s);
-/** Naloži prevedene generatorje (enkrat; pred prvo zahtevo angleškega učenca, server/prevodi/leno.js). */
+/** Naloži prevedene generatorje (enkrat; pred prvo zahtevo angleškega učenca, server/practice/naloge-en-leno.js). */
 export function naloziAngleske() {
   return (nalaganje ||= uvoziEn(path.join(KOREN, "server", "practice", "index.js")).then(
     (m) => (izlociAngleske(), (en = m)),

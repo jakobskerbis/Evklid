@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { analiziraj, pretvori } from "../../server/prevodi/pretvornik.js";
 import { KORAKI } from "../../public/sim/lab-vodeno-koraki.js";
 
-const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SIM = path.join(KOREN, "public/sim");
 const slovar = (f) => {
   const p = path.join(KOREN, "server/prevodi/en/koda/public/sim", `${f}.json`);

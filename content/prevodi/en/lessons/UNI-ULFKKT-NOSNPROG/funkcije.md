@@ -407,5 +407,5 @@ print(x, y)
 \text{losses} | number of losses | | – | a loss brings 0 points
 \text{percentage} | percentage of shots made | \text{percentage} = \dfrac{100 \cdot \text{made}}{\text{shots}} | \% | rounded to one decimal place
 \text{made} | number of shots made | | – | parameter of the function percentage
-\text{meti} | number of all shots | | – | for $\text{shots} = 0$ the function returns 0
+\text{shots} | number of all shots | | – | for $\text{shots} = 0$ the function returns 0
 :::

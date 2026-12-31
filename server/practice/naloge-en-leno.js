@@ -11,16 +11,18 @@ import path from "node:path";
 import { fork } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { contentLanguage } from "../../public/i18n/languages.js";
-import { angleskeNalozene, naloziAngleske } from "../practice/naloga-en.js";
-import { KOREN } from "./moduli.js";
-import { jezikZahteve } from "./sporocila.js";
+import { angleskeNalozene, naloziAngleske } from "./naloga-en.js";
+import { KOREN } from "../prevodi/moduli.js";
+import { jezikZahteve } from "../prevodi/sporocila.js";
 
+const NAJVEC_CAKANJA = 15000; // obtičal proces ne sme zadržati zahtev: koda se potem pripravi sproti
+const cas = (ms) => new Promise((ok) => setTimeout(ok, ms).unref());
 let priprava = null; // obljuba: koda generatorjev je na disku (ali pa je proces končal in se pripravi sproti)
 /** Pripravi prevedeno kodo na disku v ločenem procesu z nizko prednostjo (enkrat; server/index.js po zagonu). */
 export function ogrejPrevode() {
   if (priprava || !fs.existsSync(path.join(KOREN, "server", "prevodi", "en", "koda"))) return priprava;
   return (priprava = new Promise((ok) => {
-    const p = fork(fileURLToPath(new URL("./ogrevanje.js", import.meta.url)), { execArgv: ["--max-old-space-size=160"], stdio: ["ignore", "ignore", "inherit", "ipc"] });
+    const p = fork(fileURLToPath(new URL("../prevodi/ogrevanje.js", import.meta.url)), { execArgv: ["--max-old-space-size=160"], stdio: ["ignore", "ignore", "inherit", "ipc"] });
     p.unref();
     p.channel?.unref();
     try {
@@ -32,7 +34,7 @@ export function ogrejPrevode() {
   }));
 }
 /** Naloži angleške generatorje (enkrat); če proces še pripravlja kodo, počaka nanj, da ta nit ni zasedena. */
-export const naloziGeneratorje = () => Promise.resolve(priprava).then(naloziAngleske);
+export const naloziGeneratorje = () => Promise.race([Promise.resolve(priprava), cas(NAJVEC_CAKANJA)]).then(naloziAngleske);
 
 const UCENEC = /^\/api\/students\/(\d+)\/./;
 const RAZRED = /^\/api\/teacher\/classes\/\d+\/gradiva/; // delovni list za razred (?lang=en)

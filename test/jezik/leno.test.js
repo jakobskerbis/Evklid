@@ -1,4 +1,4 @@
-// Angleški generatorji nalog (server/prevodi/leno.js) se naložijo šele ob prvem angleškem učencu; že njegova prva naloga je
+// Angleški generatorji nalog (server/practice/naloge-en-leno.js) se naložijo šele ob prvem angleškem učencu; že njegova prva naloga je
 // angleška. Slovenski učenec in stran brez učenca jih ne naložita (pomnilnik strežnika).
 import test from "node:test";
 import assert from "node:assert/strict";

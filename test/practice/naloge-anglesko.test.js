@@ -78,6 +78,7 @@ test("angleški odgovor: decimalna pika, vejica za tisočice in slovenska decima
   assert.equal(vrsta({ value: 1234 }, "1.234"), "wrong");
   assert.equal(vrsta({ value: 1234 }, "1,235"), "wrong");
   // Slovenska naloga: preverjanje dobi izvirni vnos.
+  assert.equal(vrsta({ value: 1 }, "1,000"), "wrong", "1,000 je tisoč");
   assert.equal(preveriOdgovor(checkAnswer, { type: "number", value: 1.234 }, "1,234", {}).kind, "correct");
   assert.equal(preveriOdgovor(checkAnswer, { type: "number", value: 1234 }, "1,234", {}).kind, "wrong");
   for (const x of ["0,123", "1,23", "1,2345", "2,3,4", "1,234,56"]) assert.equal(brezLocilTisocic(x), x);
