@@ -169,7 +169,8 @@ self.addEventListener("message", (e) => {
         // (naslov je brez različice, max-age teden), ki bi ostala v VENDOR do naslednje nove knjižnice. Tako je iPad dobil
         // star three.module.js ob novem three.core.js (27. 11. 2026). »no-cache«: strežnik preveri (ETag, 304 brez telesa).
         const pot = new URL(u, self.location.origin).pathname;
-        const res = await fetch(u, cache !== statics ? { cache: "no-cache" } : APP_FILE.test(pot) ? { cache: "force-cache" } : undefined).catch(() => null);
+        // Tudi 3D ikone: v brskalniku so dan (max-age) z glavo prejšnje različice, taka kopija bi bila takoj spet zavržena.
+        const res = await fetch(u, cache !== statics || pot.startsWith("/ikone-3d/") ? { cache: "no-cache" } : APP_FILE.test(pot) ? { cache: "force-cache" } : undefined).catch(() => null);
         if (res?.ok) await put(cache, u, res);
       }),
     ).finally(() => e.ports?.[0]?.postMessage("ok")), // stran pošilja seznam po kosih (public/app.js predpomni)
