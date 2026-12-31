@@ -19,5 +19,6 @@
 "Napisana goriščna razdalja je lahko do 2 % napačna (ocena); prava je skrita in jo izmeriš.":"The marked focal length may be up to 2 % wrong (estimate); the true one is hidden and you measure it.",
 "Kdaj je slika »ostra«, je ocena: slika se zdi ostra, dokler je zamegljen rob ožji od približno pol milimetra. Zato je ostra slika v majhnem območju leg zaslona, ne le v eni točki.":"When the image is “sharp” is an estimate: it looks sharp as long as the blurred edge is narrower than approximately half a millimetre. So the image is sharp over a small range of screen positions, not just at one point.",
 "Sredina leče in puščice je lahko do 1 mm stran od oznake na jahaču (ocena).":"The centre of the lens and of the arrow may be up to 1 mm away from the mark on the carriage (estimate).",
-"Slika na zaslonu je enako svetla, ne glede na to, kako velika je; v resnici je večja slika temnejša.":"The image on the screen is equally bright whatever its size; in reality a larger image is dimmer."
+"Slika na zaslonu je enako svetla, ne glede na to, kako velika je; v resnici je večja slika temnejša.":"The image on the screen is equally bright whatever its size; in reality a larger image is dimmer.",
+"akril":"acrylic"
 }

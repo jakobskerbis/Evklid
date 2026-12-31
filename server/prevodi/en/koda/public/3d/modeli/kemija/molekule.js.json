@@ -95,11 +95,13 @@
 "tetraedrična":"tetrahedral",
 "trikotna piramidalna":"trigonal pyramidal",
 "trikotna bipiramidalna":"trigonal bipyramidal",
+"gugalnica":"see-saw",
 "oblika črke T":"T-shaped",
 "oktaedrična":"octahedral",
 "kvadratna piramidalna":"square pyramidal",
 "kvadratna ravninska":"square planar",
 "nič":"no",
+"dva":"two",
 "tri":"three",
 "štiri":"four",
 "pet":"five",
@@ -118,8 +120,8 @@
 "Osrednji atom ⟨1⟩ veže ⟨2⟩ in ⟨3⟩; vsi elektronski pari okoli njega se odbijajo in tako določijo obliko.":"The central ⟨1⟩ atom binds ⟨2⟩ and ⟨3⟩; all the electron pairs around it repel each other and so determine the shape.",
 "Osrednji kisikov atom veže dva atoma in ima en prosti elektronski par; zunanja kisikova atoma sta enakovredna: elektroni dvojne vezi in naboj so razporejeni po obeh vezeh.":"The central oxygen atom binds two atoms and has one lone pair; the two outer oxygen atoms are equivalent: the electrons of the double bond and the charge are spread over both bonds.",
 "Kisikovi atomi so enakovredni: elektroni dvojne vezi in naboj so razporejeni po vseh vezeh.":"The oxygen atoms are equivalent: the electrons of the double bond and the charge are spread over all the bonds.",
-"Osrednji atom ":"Central atom: ",
-"Atomi ":"Atoms: ",
+"Osrednji atom":"Central atom:",
+"Atomi":"Atoms:",
 "enojno vez tvori en skupni elektronski par":"a single bond is formed by one shared electron pair",
 "dvojno vez tvorita dva skupna para (dve vzporedni palčki)":"a double bond is formed by two shared pairs (two parallel sticks)",
 "trojno vez tvorijo trije skupni pari (tri palčke)":"a triple bond is formed by three shared pairs (three sticks)",
@@ -150,5 +152,7 @@
 "Formula in molska masa":"Formula and molar mass",
 "Oblika (VSEPR)":"Shape (VSEPR)",
 "Polarnost":"Polarity",
-"dva":"two"
+"⟨1⟩ – ⟨2⟩":"⟨1⟩ – ⟨2⟩",
+"Atom":"Atom:",
+"en":"one"
 }

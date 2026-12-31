@@ -13,6 +13,7 @@
 "vrnil je ustavljene atome":"it brought back the stopped atoms",
 "novo stanje":"a new state",
 "slaba izbira na začetku":"a poor selection at the start",
+"pol":"electrode",
 "Tvoja napoved":"Your prediction",
 "Drži.":"Correct.",
 "Ne drži.":"Not correct.",
@@ -41,8 +42,11 @@
 "Pošlji 1000 atomov":"Send 1000 atoms",
 "Vstavi x in pošlji atome":"Insert x and send the atoms",
 "Vstavi in pošlji atome":"Insert and send the atoms",
+"kot":"angle",
 "⟨1⟩ stopinj od osi z":"⟨1⟩ degrees from the z axis",
+"konec":"end",
 "Ustavi":"Stop",
 "Nadaljuj":"Continue",
-"nova":"new"
+"nova":"new",
+"Os analizatorja ⟨1⟩ od ⟨2⟩":"Axis of analyser ⟨1⟩ of ⟨2⟩"
 }

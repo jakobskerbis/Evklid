@@ -127,6 +127,7 @@
 "Sila je masa krat pospešek, ne deljeno.":"Force is mass times acceleration, not divided.",
 "Maso in pospešek zmnoži, ne seštej.":"Multiply mass and acceleration, do not add them.",
 "Drugi Newtonov zakon: $F = m \\cdot a$.":"Newton's second law: $F = m \\cdot a$.",
+"delo":"work",
 "S silo $⟨1⟩\\ \\mathrm{N}$ potiskamo zaboj $⟨2⟩\\ \\mathrm{m}$ daleč v smeri sile. Koliko dela opravimo?":"We push a crate with a force of $⟨1⟩\\ \\mathrm{N}$ over a distance of $⟨2⟩\\ \\mathrm{m}$ in the direction of the force. How much work do we do?",
 "Delo je sila krat pot, ne deljeno s potjo.":"Work is force times distance, not divided by distance.",
 "Silo in pot zmnoži, ne seštej.":"Multiply force and distance, do not add them.",

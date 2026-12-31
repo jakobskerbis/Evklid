@@ -77,6 +77,7 @@
 "v vrsti ⟨1⟩":"in the sequence ⟨1⟩",
 "deljivo ⟨1⟩ ⟨2⟩":"divisible by ⟨2⟩",
 "⟨1⟩ ⟨2⟩ ⟨3⟩. ⟨4⟩ Kdo zmaga, če ⟨5⟩ igrata najbolje?":"⟨1⟩ there are ⟨3⟩. ⟨4⟩ Who wins if both of them play as well as possible?",
+"je":"is",
 "sta":"are",
 "⟨1⟩ lahko pusti slab kup, zato ⟨2⟩ ne more zmagati.":"⟨1⟩ can leave a bad pile, so ⟨2⟩ cannot win.",
 "⟨1⟩ začne pri slabem kupu: kar koli vzame, ⟨2⟩ dopolni do ⟨3⟩.":"⟨1⟩ starts with a bad pile: whatever ⟨1⟩ takes, ⟨2⟩ makes it up to ⟨3⟩.",

@@ -1,9 +1,11 @@
 {
 "napoved":"prediction",
+"konec":"end",
 "Ustavi":"Stop",
 "Nadaljuj":"Continue",
 "desno":"right",
 "polje":"field",
+"tok":"current",
 "zanka, s = ⟨1⟩ mm":"loop, s = ⟨1⟩ mm",
 "Prerez kondenzatorja. Zanka s polmerom ⟨1⟩ mm je okoli levega vodnika, dno ploskve je ⟨2⟩.":"Cross-section of the capacitor. A loop of radius ⟨1⟩ mm goes round the left wire; the bottom of the surface is ⟨2⟩.",
 "prevodni":"conduction",
@@ -51,5 +53,6 @@
 "teče":"flows",
 "v prostor med ploščama":"into the space between the plates",
 "Izprazni":"Discharge",
-"Vklopi tok":"Switch on the current"
+"Vklopi tok":"Switch on the current",
+"1,00 mA":"1.00 mA"
 }

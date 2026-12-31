@@ -1,4 +1,7 @@
 {
+"/Progo si izravnal z libelo/":"/You levelled the track with the spirit level/",
+"/trenje je izravnano/":"/friction is compensated/",
+"/podložka je premajhna|proga je preveč nagnjena/":"/the shim is too thin|the track is tilted too much/",
 "Drugi Newtonov zakon: pospešek, sila in masa":"Newton's second law: acceleration, force and mass",
 "Voziček na vodoravni progi vleče obešalo z utežmi prek škripca. Izmeril boš, kako je pospešek vozička odvisen od sile in kako od mase.":"A trolley on a horizontal track is pulled by a hanger with masses over a pulley. You will measure how the acceleration of the trolley depends on the force and how it depends on the mass.",
 "Pokazal si, da je pospešek sorazmeren s silo in obratno sorazmeren z maso: a = F/m. Preklopi na »Prosto« in postavi vrata 2 na 105 cm: kaj se zgodi z izmerjenim pospeškom in zakaj?":"You have shown that the acceleration is proportional to the force and inversely proportional to the mass: a = F/m. Switch to “Free” and place gate 2 at 105 cm: what happens to the measured acceleration and why?",
@@ -14,6 +17,7 @@
 "vrvica pripeta":"string attached",
 "spust":"release",
 "vrvica pripeta na voziček":"string attached to the trolley",
+"/potisk/":"/push/",
 "Izravnaj trenje s podložko":"Compensate for friction with the shim",
 "Drsnik »podložka pod levo nogo« nastavi na približno 3 mm in pritisni »Spusti voziček«. Ko se voziček ustavi, dnevnik primerja Δt₁ in Δt₂. Podložko popravljaj, dokler v dnevniku ne piše »trenje je izravnano«.":"Set the slider “shim under the left foot” to about 3 mm and press “Release the trolley”. When the trolley stops, the log compares Δt₁ and Δt₂. Keep adjusting the shim until the log says “friction is compensated”.",
 "Če se voziček ustavlja (Δt₂ je večji od Δt₁), podložko povečaj. Če pospešuje, jo zmanjšaj. Hitrost potiska je vsakič malo drugačna, zato preizkus po potrebi ponovi.":"If the trolley is slowing down (Δt₂ is greater than Δt₁), raise the shim. If it is speeding up, lower it. The speed of the push is slightly different each time, so repeat the test if necessary.",
@@ -24,6 +28,7 @@
 "Vklopi »vrvica pripeta na voziček« in pri »spust« izberi »elektromagnet«. Podložke ne spreminjaj več.":"Turn on “string attached to the trolley” and under “release” choose “electromagnet”. Do not change the shim any more.",
 "Časovnik meri »vrata 1 → 2«: čas med vratoma in kako dolgo zastavica zastira vsaka vrata.":"The timer measures “gate 1 → 2”: the time between the gates and how long the flag blocks each gate.",
 "Elektromagnet spusti voziček iz mirovanja, brez sunka. Iz časa, ko 20 mm široka zastavica zastira žarek, dobiš hitrosti v₁ in v₂, iz njiju in razdalje med vratoma pa pospešek.":"The electromagnet releases the trolley from rest, without a push. From the time for which the 20 mm wide flag blocks the beam you get the speeds v₁ and v₂, and from these and the distance between the gates the acceleration.",
+"/elektromagnet/":"/electromagnet/",
 "Izmeri prvi pospešek":"Measure the first acceleration",
 "Na obešalu (10 g) je ena utežica, pet jih je na vozičku. Pritisni »Spusti voziček«, počakaj, da pelje skozi obe vrati, in pritisni »Zapiši meritev«.":"There is one mass on the hanger (10 g) and there are five on the trolley. Press “Release the trolley”, wait until it has passed through both gates and press “Record measurement”.",
 "Sila, ki pospešuje voziček in obešalo, je teža obešala z utežico. V tabeli je skupna masa vsega, kar se giblje: voziček, utežice in obešalo.":"The force that accelerates the trolley and the hanger is the weight of the hanger with its mass. The table shows the total mass of everything that moves: the trolley, the masses and the hanger.",
@@ -37,6 +42,7 @@
 "Pod grafom je vprašanje »Sklep«. Poglej točke in izračun naklona ter izberi pravilen odgovor.":"Below the graph there is the question “Conclusion”. Look at the points and the calculation of the gradient and choose the correct answer.",
 "Kolikokrat se poveča pospešek, ko silo podvojiš?":"By what factor does the acceleration increase when you double the force?",
 "Naklon premice a(F) je 1/m. Masa iz naklona je malo večja od skupne mase, ker sila zavrti tudi kolesa in škripec.":"The gradient of the line a(F) is 1/m. The mass from the gradient is slightly larger than the total mass, because the force also makes the wheels and the pulley rotate.",
+"/pri stalni skupni masi/":"/when the total mass is constant/",
 "Spremeni maso pri stalni sili":"Change the mass at constant force",
 "Utežic ne prestavljaj več. Pri »palice 250 g« izberi 1, spusti voziček in zapiši meritev, nato enako z 2 palicama. Pri »prikaži« izberi »a(1/m)«.":"Do not move the masses any more. Under “250 g bars” choose 1, release the trolley and record the measurement, then do the same with 2 bars. Under “show” choose “a(1/m)”.",
 "Podložke ni treba spreminjati: kotalni upor in komponenta teže sta oba sorazmerna z maso, zato trenje ostane izravnano.":"You do not need to change the shim: the rolling resistance and the component of the weight are both proportional to the mass, so friction stays compensated.",
@@ -46,5 +52,6 @@
 "Zakaj si utežice prestavljal?":"Why did you move the masses?",
 "Odgovori na drugo vprašanje »Sklep«.":"Answer the second “Conclusion” question.",
 "Kaj se zgodi s skupno maso, če utežico vzameš iz škatle?":"What happens to the total mass if you take a mass from the box?",
-"Pri poskusu spreminjaš eno količino, drugo držiš stalno. Samo tako vidiš, kaj spremeni pospešek.":"In an experiment you change one quantity and keep the others constant. Only then can you see what changes the acceleration."
+"Pri poskusu spreminjaš eno količino, drugo držiš stalno. Samo tako vidiš, kaj spremeni pospešek.":"In an experiment you change one quantity and keep the others constant. Only then can you see what changes the acceleration.",
+"/iz škatle/":"/from the box/"
 }

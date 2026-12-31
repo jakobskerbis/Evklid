@@ -103,6 +103,7 @@
 "<p>Pri polovični nevtralizaciji (⟨1⟩ mL, turkizna pika) velja pH = p⟨2⟩ = ⟨3⟩. Tam je raztopina pufer.</p>":"<p>At half-neutralisation (⟨1⟩ mL, turquoise dot) pH = p⟨2⟩ = ⟨3⟩. There the solution is a buffer.</p>",
 "noben od ponujenih":"none of those offered",
 "dodan ⟨1⟩":"⟨1⟩ added",
+"titrant":"titrant",
 "titracija":"titration",
 "c analita":"c of analyte",
 "indikator":"indicator",
@@ -113,6 +114,7 @@
 "Delci ⟨1⟩":"Particles ⟨1⟩",
 "Delci A":"Particles A",
 "<p>A + B → C. Preostalo delcev A: <b>⟨1⟩</b> od ⟨2⟩. Trkov A–B: ⟨3⟩, uspešnih: <b>⟨4⟩</b>⟨5⟩.</p>\n      <p class=\"muted\">Reagirajo le delci, ki trčijo z dovolj veliko energijo (vsaj aktivacijsko energijo). Višja temperatura pomeni hitrejše delce in več uspešnih trkov, večja koncentracija več trkov, katalizator pa zniža aktivacijsko energijo.</p>":"<p>A + B → C. Particles A left: <b>⟨1⟩</b> of ⟨2⟩. A–B collisions: ⟨3⟩, successful: <b>⟨4⟩</b>⟨5⟩.</p>\n      <p class=\"muted\">Only particles that collide with enough energy (at least the activation energy) react. A higher temperature means faster particles and more successful collisions, a higher concentration means more collisions, and a catalyst lowers the activation energy.</p>",
+"temperatura":"temperature",
 "delcev A in B":"particles A and B",
 "Primerjaj, koliko časa traja, da zreagira polovica delcev A pri 10 °C in pri 90 °C. Kaj naredi katalizator?":"Compare how long it takes for half of the particles A to react at 10 °C and at 90 °C. What does the catalyst do?",
 "Sistem je v ravnotežju: obe reakciji potekata enako hitro.":"The system is in equilibrium: both reactions run at the same rate.",
@@ -173,5 +175,6 @@
 "napetost vira":"source voltage",
 "galvanski člen":"galvanic cell",
 "elektroliza":"electrolysis",
-"Sestavi člen z največjo napetostjo. Pri elektrolizi vode primerjaj, koliko mehurčkov nastaja na vsaki elektrodi.":"Build the cell with the highest voltage. In the electrolysis of water, compare how many bubbles form at each electrode."
+"Sestavi člen z največjo napetostjo. Pri elektrolizi vode primerjaj, koliko mehurčkov nastaja na vsaki elektrodi.":"Build the cell with the highest voltage. In the electrolysis of water, compare how many bubbles form at each electrode.",
+"TE":"EP"
 }

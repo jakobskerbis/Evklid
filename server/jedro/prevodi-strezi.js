@@ -1,11 +1,13 @@
-// Prevedeni moduli za brskalnik: /pot.js?l=en (server/prevodi/moduli.js), skrčeni in stisnjeni enkrat na vsebino.
+// Prevedeni moduli za brskalnik: /pot.js?l=en (server/prevodi/moduli.js), skrčeni in stisnjeni enkrat na vsebino. Enako
+// slike lekcij (.html) in podatki 3D (.json), ki imajo slovar; brez slovarja gre naprej navadna datoteka.
 import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { pickEncoding } from "./compress.js";
-import { KOREN, modulZaBrskalnik, nastaviGraf, prevedenNaslov } from "../prevodi/moduli.js";
+import { KOREN, modulZaBrskalnik, nastaviGraf, podatkiZaBrskalnik, prevedenNaslov } from "../prevodi/moduli.js";
 export { oznakaPrevodov } from "../prevodi/moduli.js";
 
+const VRSTE = { ".js": "text/javascript; charset=utf-8", ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8" };
 const NAJVEC = 8 * 1024 * 1024; // stisnjena vsebina in ključi v pomnilniku; izpuščeno se pripravi znova
 const NAJVEC_VNOSOV = 1500; // modulov v public/ je okrog 700, vsak v največ dveh zapisih (br, gzip)
 const NAJDALJSA_POT = 200;
@@ -32,15 +34,15 @@ export function prevedeniModuliPot({ version, skrci = null, odvisnosti = null })
     bajtov = 0;
   };
   const pripravi = async (rel, enc) => {
-    const koda = rel === "lene-odvisnosti.js" && odvisnosti ? odvisnostiEn(String((await odvisnosti()).raw)) : modulZaBrskalnik(rel);
+    const koda = !rel.endsWith(".js") ? podatkiZaBrskalnik(rel) : rel === "lene-odvisnosti.js" && odvisnosti ? odvisnostiEn(String((await odvisnosti()).raw)) : modulZaBrskalnik(rel);
     if (koda === null) return null;
     let raw = Buffer.from(koda);
-    if (skrci) raw = (await skrci(raw, path.join(KOREN, "public", rel)).catch(() => null)) || raw;
+    if (skrci && rel.endsWith(".js")) raw = (await skrci(raw, path.join(KOREN, "public", rel)).catch(() => null)) || raw;
     const body = raw.length < 1024 ? raw : await stisni(raw, enc);
     return { body, enc: body === raw ? null : enc, etag: `"${crypto.createHash("sha1").update(raw).digest("base64url").slice(0, 20)}${body === raw || !enc ? "" : `-${enc}`}"` };
   };
   const pot = async (req, res, next) => {
-    if (req.query.l !== "en" || (req.method !== "GET" && req.method !== "HEAD") || !req.path.endsWith(".js")) return next();
+    if (req.query.l !== "en" || (req.method !== "GET" && req.method !== "HEAD") || !VRSTE[path.extname(req.path)]) return next();
     let naslov;
     try {
       naslov = decodeURIComponent(req.path);
@@ -80,7 +82,7 @@ export function prevedeniModuliPot({ version, skrci = null, odvisnosti = null })
       } else shramba.delete(k), shramba.set(k, x);
       const m = await x.p;
       if (!m) return next();
-      res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+      res.setHeader("Content-Type", VRSTE[path.extname(req.path)]);
       res.setHeader("Cache-Control", "no-cache");
       res.setHeader("Vary", "Accept-Encoding");
       res.setHeader("ETag", m.etag);

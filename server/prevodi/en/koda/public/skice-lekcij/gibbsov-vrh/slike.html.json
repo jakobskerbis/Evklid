@@ -1,0 +1,17 @@
+{
+"Skica: Napetost stikala iz harmonikov":"Sketch: Voltage of a switch from harmonics",
+"<b class=\"ime\">Napetost stikala iz harmonikov</b>":"<b class=\"ime\">Voltage of a switch from harmonics</b>",
+"<b>Napovej:</b> ali vrh ob preklopu izgine, če dodaš dovolj harmonikov?":"<b>Predict:</b> does the peak at the switching point disappear if you add enough harmonics?",
+"Povečaj število harmonikov, nato posamezne izklopi s pritiskom na stolpec.":"Increase the number of harmonics, then switch individual ones off by pressing their bar.",
+"<b>Cela perioda:</b> 12 V in vklopljeni harmoniki":"<b>Whole period:</b> 12 V and the harmonics that are on",
+"<b>Povečava tik po preklopu</b> (prvih 0,3 ms)":"<b>Close-up just after switching</b> (first 0.3 ms)",
+"Vklopljeni lihi harmoniki:":"Odd harmonics that are on:",
+"Prvih šest: frekvenca v Hz in amplituda v V":"First six: frequency in Hz and amplitude in V",
+"Posamezni harmoniki":"Individual harmonics",
+"Najvišja vrednost vsote":"Highest value of the sum",
+"Presežek glede na skok":"Overshoot relative to the jump",
+"Trajanje vrha nad 24 V":"Time the peak is above 24 V",
+"Odstopanje na sredini (0,5 ms)":"Deviation in the middle (0.5 ms)",
+"<b>Opazi:</b> na sredini ravnega dela napaka izginja, vrh ob preklopu pa se samo oži in pomika k preklopu. Njegova višina se ustali pri 26,1 V, približno 9 % skoka nad 24 V. Zato konvergenca ni enakomerna.":"<b>Notice:</b> in the middle of the flat part the error vanishes, while the peak at the switching point only gets narrower and moves towards the switching point. Its height settles at 26.1 V, about 9 % of the jump above 24 V. That is why the convergence is not uniform.",
+"Prazni krogi na povečavi so vrhovi že preizkušenih vsot prvih nekaj harmonikov.":"The empty circles in the close-up are the peaks of the sums of the first few harmonics that you have already tried."
+}

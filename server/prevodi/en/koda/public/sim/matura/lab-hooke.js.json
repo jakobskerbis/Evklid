@@ -4,5 +4,6 @@
 "Začetni odčitek brez uteži si zapisal z očesom v višini kazalca pri mirni vzmeti":"You recorded the initial reading without masses with your eye level with the pointer and the spring at rest",
 "Meril si pri vsaj petih različnih masah, največja vsaj 200 g":"You measured for at least five different masses, the largest at least 200 g",
 "Noben odčitek ni bil zapisan s poševnim pogledom ali pri nihajoči vzmeti":"No reading was taken from an angle or while the spring was oscillating",
-"Točke ležijo na premici skozi izhodišče (vzmet ni preobremenjena)":"The points lie on a straight line through the origin (the spring is not overloaded)"
+"Točke ležijo na premici skozi izhodišče (vzmet ni preobremenjena)":"The points lie on a straight line through the origin (the spring is not overloaded)",
+"vzmet":"spring"
 }

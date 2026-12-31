@@ -4,6 +4,7 @@
 "ponoči":"at night",
 "2 dni brez hrane":"2 days without food",
 "citosol":"cytosol",
+"matriks":"matrix",
 "zavira":"inhibits",
 "ne zavira":"does not inhibit",
 "✕ prekinjeno":"✕ broken",
@@ -25,5 +26,9 @@
 "ACC dela, malonil-CoA je veliko: sinteza teče, CPT1 je skoraj zaprt.":"ACC is working, there is plenty of malonyl-CoA: synthesis is running, CPT1 is almost closed.",
 "Malonil-CoA ni, CPT1 je odprt. Acetil-CoA je preveč za citratni cikel, zato gre večina v ketonska telesa.":"There is no malonyl-CoA, CPT1 is open. There is too much acetyl-CoA for the citric acid cycle, so most of it goes into ketone bodies.",
 "Malonil-CoA je malo in CPT1 se odpira. Prvi presežek acetil-CoA že gre v ketonska telesa.":"There is little malonyl-CoA and CPT1 is opening. The first surplus of acetyl-CoA is already going into ketone bodies.",
-"Malonil-CoA pada, CPT1 se počasi odpira. Citratni cikel in sinteza še porabita ves acetil-CoA.":"Malonyl-CoA is falling, CPT1 is slowly opening. The citric acid cycle and synthesis still use up all the acetyl-CoA."
+"Malonil-CoA pada, CPT1 se počasi odpira. Citratni cikel in sinteza še porabita ves acetil-CoA.":"Malonyl-CoA is falling, CPT1 is slowly opening. The citric acid cycle and synthesis still use up all the acetyl-CoA.",
+"acil-CoA":"acyl-CoA",
+"malonil-CoA":"malonyl-CoA",
+"acetil-CoA":"acetyl-CoA",
+"β-oksidacija":"β-oxidation"
 }

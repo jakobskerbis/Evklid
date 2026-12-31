@@ -1,0 +1,15 @@
+{
+"Skica: Vejitev in omejevanje v mizarstvu":"Sketch: branch and bound in a carpentry workshop",
+"<b class=\"ime\">Kateri podproblem najprej?</b>":"<b class=\"ime\">Which subproblem first?</b>",
+"Mizarstvo išče največji <i>z</i> = 3<i>x</i> + 2<i>y</i> med celimi točkami. <b>Napovej:</b> koliko podproblemov bo treba rešiti?":"The workshop is looking for the largest <i>z</i> = 3<i>x</i> + 2<i>y</i> among the integer points. <b>Predict:</b> how many subproblems will have to be solved?",
+"Izberi odprt podproblem v drevesu in veji po <i>x</i> ali <i>y</i>.":"Choose an open subproblem in the tree and branch on <i>x</i> or <i>y</i>.",
+"Veji po <i>x</i>":"Branch on <i>x</i>",
+"Veji po <i>y</i>":"Branch on <i>y</i>",
+"Začni znova":"Start again",
+"Znova":"Again",
+"<b>Drevo podproblemov</b>":"<b>Tree of subproblems</b>",
+"Rešenih":"Solved",
+"Rekord":"Record",
+"Najvišja odprta meja":"Highest open bound",
+"<b>Opazi:</b> črtasti pas, ki ga vejitev izreže, nima nobene cele točke. Rekord na sliki potegne črto <i>z</i> = rekord: podproblem, ki je ves pod njo, zapremo brez vejitve. Čim prej najdeš dober rekord, tem manjše je praviloma drevo.":"<b>Notice:</b> the striped band that branching cuts out contains no integer point. The record draws the line <i>z</i> = record in the picture: a subproblem that lies entirely below it is closed without branching. The sooner you find a good record, the smaller the tree usually is."
+}

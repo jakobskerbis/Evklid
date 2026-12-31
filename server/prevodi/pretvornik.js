@@ -3,11 +3,13 @@
 // Zakaj tako: brez podvojene kode in brez sprememb v modulih, ki jih urejajo druge niti. Modul brez slovarja je nespremenjen.
 //   - predloga `Masa je ${m} kg` ima v slovarju ključ »Masa je ⟨1⟩ kg«; izrazi se izračunajo v istem vrstnem redu,
 //   - navaden niz zamenjamo v kodi samo, če zanesljivo ni ključ ali oznaka; sicer ostane slovenski in se prevede ob
-//     izpisu (public/prevod-kode.js: vstavljen izraz v predlogi, join, textContent …), zato se logika nikoli ne spremeni.
+//     izpisu (public/prevod-kode.js: vstavljen izraz v predlogi, join, textContent …), zato se logika nikoli ne spremeni,
+//   - koda, ki bere besedilo z zaslona (vodeni poskusi): regularni izraz ima v slovarju ključ »/S propipeto si/« z angleškim
+//     izrazom, niz gre skozi kotNaZaslonu(niz) (public/sim/kot-na-zaslonu.js). Test: test/jezik/koda-bere-zaslon.test.js.
 // Orodje za prevajalce: scripts/prevodi/koda.mjs. Testi: test/vsebina/prevod-kode.test.js.
 import { parse } from "acorn";
 
-export const RAZLICICA = 1; // del predpomnilnika prevedenih modulov (server/prevodi/moduli.js)
+export const RAZLICICA = 3; // del predpomnilnika prevedenih modulov (server/prevodi/moduli.js)
 const IME = "ŧ";
 
 const PRIMERJAVE = new Set(["===", "!==", "==", "!=", "in"]);
@@ -18,6 +20,7 @@ const OZNAKE = new Set(
   toggle contains split match matchAll test getItem setItem removeItem getContext getPropertyValue setProperty localeCompare
   toLocaleLowerCase toLocaleUpperCase toLocaleString toLocaleDateString normalize postMessage prepare require import fetch exec log warn error`.split(/\s+/),
 );
+const NA_PLATNO = new Set(["fillText", "strokeText", "measureText"]);
 const DOM_LASTNOSTI = new Set(["textContent", "innerText", "title", "placeholder", "ariaLabel", "alt"]);
 const DOM_ATRIBUTI = new Set(["aria-label", "title", "placeholder", "alt", "aria-description", "aria-roledescription", "aria-valuetext", "data-tip"]);
 const DOM_KLICI = new Set(["append", "prepend", "replaceChildren", "createTextNode", "before", "after"]);
@@ -25,6 +28,7 @@ const BESEDILNI_KLJUCI = new Set(["label", "title", "aria-label", "ariaLabel", "
 // Lastnosti in klici, katerih nizi so oznake (id teme, slog, naslov), tudi če so iz več besed.
 const KLJUCI_OZNAK = new Set("id ids type kind topic topics subject path cls class className style css href src url tag icon ikona fill stroke color barva font key method headers unitId".split(" "));
 const KLICI_OZNAK = /(?:Ids?|^topics?|^teme?|^pathOf)$/;
+const KOT_NA_ZASLONU = "kotNaZaslonu"; // public/sim/kot-na-zaslonu.js: koda, ki bere besedilo z zaslona, ga išče prevedenega
 const PREDPONE = "ŧŧ"; // ime pomožnega uvoza
 
 const jeNiz = (n) => n?.type === "Literal" && typeof n.value === "string";
@@ -60,6 +64,7 @@ export function analiziraj(src, { streznik = false } = {}) {
   const primerjani = new Set();
   const predloge = [];
   const nizi = [];
+  const vzorci = []; // regularni izrazi: ključ v slovarju je /vzorec/zastavice (koda, ki preizkuša prevedeno besedilo)
   const preizkusi = []; // pogoji na začetku, koncu ali vzorcu niza: x.startsWith("dan"), /na$/.test(x)
   const popravki = []; // { start, end, vrsta, … } ne glede na slovar: ločila, ponori, uvozi
 
@@ -121,6 +126,10 @@ export function analiziraj(src, { streznik = false } = {}) {
       else nizi.push({ node: n, kljuc: n.value, pod: st.kljuc || null });
       return;
     }
+    if (n.regex) {
+      vzorci.push({ node: n, kljuc: `/${n.regex.pattern}/${n.regex.flags}` });
+      return;
+    }
     if (jePredloga(n)) {
       if (st.oznaka || KLJUCI_OZNAK.has(st.kljuc)) {
         for (const e of n.expressions) obdelaj(e, {});
@@ -143,6 +152,12 @@ export function analiziraj(src, { streznik = false } = {}) {
         if (!jeNiz(n.source) && !jePredloga(n.source)) obdelaj(n.source, { oznaka: true });
         return;
       case "TaggedTemplateExpression":
+        // String.raw`…\\text{vzorca}…`: ključ je surovo besedilo (kot v LaTeX-u); brez prevoda ostane nespremenjen
+        if (n.tag.type === "MemberExpression" && n.tag.object.name === "String" && n.tag.property.name === "raw" && !st.oznaka) {
+          const p = izDelov(n, n.quasi.quasis.flatMap((q, i) => (i < n.quasi.expressions.length ? [q.value.raw, n.quasi.expressions[i]] : [q.value.raw])));
+          p.surova = true;
+          predloge.push(p);
+        }
         for (const e of n.quasi.expressions) obdelaj(e, {});
         return;
       case "BinaryExpression": {
@@ -228,6 +243,8 @@ export function analiziraj(src, { streznik = false } = {}) {
         // setAttribute(ime, vrednost) v pomožnih funkcijah (kit.js h, s): prevede se le vidno ime lastnosti
         if (ime === "setAttribute" && a.length === 2 && a[0].type === "Identifier") popravki.push({ start: a[1].start, end: a[1].end, vrsta: "lastnost", ime: a[0].name, node: a[1] });
         if (DOM_KLICI.has(ime) && !streznik) for (const x of a) if (x.type !== "SpreadElement" && !jeNiz(x) && !jePredloga(x)) popravki.push({ start: x.start, end: x.end, vrsta: "ponor", node: x });
+        // besedilo na platnu (napisi v 3D, meritve): izmerjena širina mora veljati za prevedeni napis
+        if (NA_PLATNO.has(ime) && !streznik && a[0] && a[0].type !== "SpreadElement") popravki.push({ start: a[0].start, end: a[0].end, vrsta: "ponor", node: a[0] });
         if (ime === "join" && n.callee.type === "MemberExpression" && !n.optional && !n.callee.optional && a.length === 1 && jeNiz(a[0]) && /[ ,;\n]/.test(a[0].value)) {
           popravki.push({ start: n.start, end: n.end, vrsta: "join", polje: n.callee.object, locilo: a[0] });
           nizi.push({ node: a[0], kljuc: a[0].value, pod: null });
@@ -242,6 +259,7 @@ export function analiziraj(src, { streznik = false } = {}) {
           const re = new RegExp(vzorec.pattern, vzorec.flags.replace(/[gy]/g, ""));
           preizkusi.push((x) => re.test(x));
         }
+        if (ime === KOT_NA_ZASLONU && !streznik && n.callee.type === "Identifier") for (const x of a) popravki.push({ start: x.start, end: x.end, vrsta: "ponor", node: x });
         const oznaka = (OZNAKE.has(ime) && (n.callee.type !== "Identifier" || /^(?:require|prepare|fetch)$/.test(ime))) || KLICI_OZNAK.test(ime || "") || /^(?:RegExp|URL|Error|TypeError|Worker|CustomEvent|Event)$/.test(ime || "") || lastnost(n.callee?.object) === "classList" || (n.callee?.type === "MemberExpression" && n.callee.object.name === "document" && ime !== "createTextNode");
         for (const x of a) obdelaj(x, { oznaka: oznaka && (jeNiz(x) || jePredloga(x) || x.type === "ArrayExpression") });
         return;
@@ -250,6 +268,8 @@ export function analiziraj(src, { streznik = false } = {}) {
         const l = lastnost(n.left);
         obdelaj(n.left, {});
         if (l && DOM_LASTNOSTI.has(l) && n.operator === "=" && !streznik) popravki.push({ start: n.right.start, end: n.right.end, vrsta: "ponor", node: n.right });
+        // innerHTML = spremenljivka: besedilo, ki ga je koda prej preizkusila in je zato ostalo slovensko
+        if (l === "innerHTML" && n.operator === "=" && !streznik && !jeNiz(n.right) && !jePredloga(n.right)) popravki.push({ start: n.right.start, end: n.right.end, vrsta: "ponor", node: n.right });
         obdelaj(n.right, { oznaka: /^(?:className|id|type|href|src|htmlFor|cssText|name|rel|role|d|transform|fill|stroke)$/.test(l || "") && (jeNiz(n.right) || jePredloga(n.right)), kljuc: l });
         return;
       }
@@ -266,7 +286,7 @@ export function analiziraj(src, { streznik = false } = {}) {
     const presledek = /\S\s+\S/.test(x.kljuc);
     x.neposredno = !x.oznaka && (presledek || BESEDILNI_KLJUCI.has(x.pod)) && !(streznik && !presledek);
   }
-  return { ast, src, predloge, nizi, popravki, kljuci, primerjani };
+  return { ast, src, predloge, nizi, popravki, vzorci, kljuci, primerjani };
 }
 
 // Je izraz znotraj besedila HTML (ne v znački)? Za neprevedene predloge z oznakami.
@@ -307,6 +327,7 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
       urejanja.push({ start: p.node.start, end: p.node.end, red: 1, v: () => (p.izrazi.length ? klic("f", JSON.stringify(prevod), ...arg()) : JSON.stringify(prevod)) });
       continue;
     }
+    if (p.surova) continue;
     // Sestavljen niz, ki ga koda potem preizkuša (o.startsWith("realna")), ostane slovenski in se prevede ob izpisu.
     if (streznik && a.nizi.some((x) => x.preizkusen && x.node.start >= p.node.start && x.node.end <= p.node.end)) continue;
     const html = p.kljuc.includes("<");
@@ -328,6 +349,12 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
     if (x.neposredno && !samoPonori) urejanja.push({ start: x.node.start, end: x.node.end, red: 2, v: () => JSON.stringify(slovar[x.kljuc]) });
     else besede[x.kljuc] = slovar[x.kljuc];
   }
+  // Vpisi, ki jih je kdo dodal ročno (ključ predmeta { Luna: 1.62 }, izpisan z Object.entries): prevedejo se ob izpisu.
+  if (!samoUvoz && !streznik) {
+    const znani = new Set([...a.nizi, ...a.predloge].map((x) => x.kljuc));
+    for (const k in slovar) if (!znani.has(k) && !/⟨\d+⟩|^\/.*\/[a-z]*$/.test(k) && ima(k)) besede[k] = slovar[k];
+  }
+  for (const x of a.vzorci) if (!samoUvoz && ima(x.kljuc)) urejanja.push({ start: x.node.start, end: x.node.end, red: 2, v: () => slovar[x.kljuc] });
   for (const x of a.popravki) {
     if (x.vrsta === "in") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => '" and $1"' });
     else if (x.vrsta === "pika") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => '"."' });
@@ -366,7 +393,7 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
   // Strežnik: besede, ki še nimajo prevoda, da angleška naloga z vstavljeno slovensko besedo ostane slovenska (server/practice/naloga-en.js).
   const manjka = new Set();
   if (streznik)
-    for (const x of [...a.nizi, ...a.predloge])
+    for (const x of [...a.nizi, ...a.predloge.filter((p) => !p.surova)])
       if (!ima(x.kljuc)) for (const b of x.kljuc.replace(/\$[^$]*\$/g, " ").replace(/[\w.]*[\\/_-][\w./-]*/g, " ").match(/(?<!\p{L})\p{Ll}{2,}(?!\p{L})/gu) || []) manjka.add(b);
   const telo = obseg(0, src.length);
   const uvozna = `import { prevajalec as ${PREDPONE} } from ${JSON.stringify(pomoc)}; const ${IME} = ${PREDPONE}(${JSON.stringify(besede)}${manjka.size ? `, ${JSON.stringify([...manjka].join(" "))}` : ""}); `;

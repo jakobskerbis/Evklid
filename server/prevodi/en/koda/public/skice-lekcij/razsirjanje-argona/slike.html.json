@@ -1,0 +1,15 @@
+{
+"Skica: Tja in nazaj po stopnicah":"Sketch: There and back in steps",
+"<b class=\"ime\">Tja in nazaj po stopnicah</b>":"<b class=\"ime\">There and back in steps</b>",
+"<b>Napovej:</b> argon se razširi z 10 na 1 bar in ga nato po istih stopnicah stisneš nazaj. Ali dobiš vloženo delo povrnjeno?":"<b>Predict:</b> argon expands from 10 to 1 bar, and then you compress it back by the same steps. Do you get back the work you put in?",
+"Povleci kroge (ali uporabi puščici gor in dol), nato dodaj stopnice.":"Drag the circles (or use the up and down arrow keys), then add steps.",
+"Število stopnic <i>n</i> =":"Number of steps <i>n</i> =",
+"Enaka razmerja tlakov":"Equal pressure ratios",
+"Pokaži vrnitev":"Show the return",
+"Razširjanje: plin odda delo":"Expansion: the gas gives out work",
+"Vrnitev: plin prejme delo":"Return: the gas receives work",
+"Razlika, ki jo kopel dobi kot toploto":"The difference, which the bath gets as heat",
+"Reverzibilno, v obe smeri":"Reversible, in both directions",
+"<b>Opazi:</b> z dodajanjem stopnic oddano delo raste, delo za vrnitev pa pada. Obe se bližata isti vrednosti. Šele tam se plin in kopel vrneta v začetno stanje brez izgube, zato spremembo imenujemo reverzibilna.":"<b>Notice:</b> as you add steps, the work given out grows and the work for the return falls. Both approach the same value. Only there do the gas and the bath return to the initial state without a loss, which is why we call the change reversible.",
+"1 mol argona pri 298 K. Osenčeno: delo, ki ga plin odda. Črtasto med črtkano potjo vrnitve in stopnicami: delo, ki ga moraš za vrnitev še doložiti. Število ob krogu je zunanji tlak v barih.":"1 mol of argon at 298 K. Shaded: the work that the gas gives out. Striped, between the dashed return path and the steps: the work you still have to add for the return. The number at a circle is the external pressure in bar."
+}

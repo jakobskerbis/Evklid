@@ -1,4 +1,5 @@
 {
+"delo":"work",
 "⟨1⟩<p>Delo opravi le komponenta sile v smeri premika (F∥ = ⟨2⟩ N). ⟨3⟩</p>\n       <p class=\"muted\">Delo je ploščina pod grafom F∥(s). Enota: 1 J = 1 N · 1 m.</p>":"⟨1⟩<p>Only the component of the force in the direction of the displacement does work (F∥ = ⟨2⟩ N). ⟨3⟩</p>\n       <p class=\"muted\">Work is the area under the F∥(s) graph. Unit: 1 J = 1 N · 1 m.</p>",
 "Sila je pravokotna na premik, zato <b>ne opravi dela</b>.":"The force is perpendicular to the displacement, so it <b>does no work</b>.",
 "Sila kaže v smeri premika, zato vsa opravlja delo.":"The force points in the direction of the displacement, so all of it does work.",
@@ -16,6 +17,7 @@
 "Teci po stopnicah (4× hitreje)":"Run up the stairs (4× faster)",
 "Ustavi":"Stop",
 "Koliko časa potrebuješ, da po stopnicah do višine 10 m razviješ moč 1 kW?":"How long can you take to climb the stairs to a height of 10 m if you are to develop a power of 1 kW?",
+"majica":"T-shirt",
 "skupaj":"total",
 "energija [kJ]":"energy [kJ]",
 "<p>Višina ⟨1⟩ m, hitrost ⟨2⟩ m/s.</p>⟨3⟩<p>⟨4⟩</p>\n       <p class=\"muted\">Na dnu je hitrost največja: v = √(2gh) = ⟨5⟩ m/s (brez trenja). E<sub>p</sub> = mgh, E<sub>k</sub> = mv²/2, m = ⟨6⟩ kg.</p>":"<p>Height ⟨1⟩ m, speed ⟨2⟩ m/s.</p>⟨3⟩<p>⟨4⟩</p>\n       <p class=\"muted\">The speed is greatest at the bottom: v = √(2gh) = ⟨5⟩ m/s (without friction). E<sub>p</sub> = mgh, E<sub>k</sub> = mv²/2, m = ⟨6⟩ kg.</p>",
@@ -27,6 +29,7 @@
 "Toplota Q":"Heat Q",
 "Proga":"Track",
 "začetna višina":"starting height",
+"trenje":"friction",
 "brez":"none",
 "Spusti":"Release",
 "Na začetek":"To the start",

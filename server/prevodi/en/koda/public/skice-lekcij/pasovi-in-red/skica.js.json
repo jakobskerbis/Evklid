@@ -9,6 +9,7 @@
 "Krivulja, pod njo ⟨1⟩ trapezov⟨2⟩.":"A curve, below it ⟨1⟩ trapezia⟨2⟩.",
 "; zadnji pas nima para za parabolo":"; the last strip has no partner for a parabola",
 " in parabole nad pari pasov":" and parabolas over pairs of strips",
+"napaka":"error",
 "število pasov n":"number of strips n",
 "Napaki v logaritemskem merilu za n = ⟨1⟩.":"The errors on a logarithmic scale for n = ⟨1⟩.",
 "n ni sod":"n is not even",
@@ -18,5 +19,6 @@
 "Pol manjši korak kot pri n = ⟨1⟩: napaka trapezov je manjša ⟨2⟩, ":"Half the step of n = ⟨1⟩: the error of the trapezia is ⟨2⟩ smaller, ",
 "za parabole pa primerjave ni, ker ⟨1⟩ ni sodo število.":"but there is no comparison for the parabolas because ⟨1⟩ is not an even number.",
 "napaka parabol ⟨1⟩.":"the error of the parabolas ⟨1⟩.",
-" Vrednosti in napaki so v MW·min.</small>":" The values and errors are in MW·min.</small>"
+" Vrednosti in napaki so v MW·min.</small>":" The values and errors are in MW·min.</small>",
+"⟨1⟩-krat":"⟨1⟩ times"
 }

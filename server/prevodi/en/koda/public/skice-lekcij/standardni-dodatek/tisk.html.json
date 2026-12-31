@@ -1,0 +1,10 @@
+{
+"Napetost proti logaritmu koncentracije fluorida. Točka 1 pred dodatkom je pri 100 mV, točka 2 po dodatku pri 68,1 mV.":"Voltage against the logarithm of the fluoride concentration. Point 1 before the addition is at 100 mV, point 2 after the addition at 68.1 mV.",
+"koncentracija F⁻ (mol/L)":"concentration of F⁻ (mol/L)",
+"elektroda zdaj":"electrode now",
+"Z umeritvene premice 1470 mg/kg, s standardnim dodatkom od 1400 do 1560 mg/kg.":"From the calibration line 1470 mg/kg, by standard addition from 1400 to 1560 mg/kg.",
+"deklaracija 1450":"declared 1450",
+"fluorid (mg/kg), črta: ±1 mV":"fluoride (mg/kg), bar: ±1 mV",
+"z umeritvene premice":"from the calibration line",
+"s standardnim dodatkom":"by standard addition"
+}

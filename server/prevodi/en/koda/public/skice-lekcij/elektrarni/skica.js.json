@@ -9,5 +9,6 @@
 "Kovarianca je negativna: veter pretežno blaži nihanje sonca. Disperzija vsote je ⟨1⟩, vsota disperzij pa 10,8.":"The covariance is negative: the wind mostly smooths out the variation of solar. The variance of the sum is ⟨1⟩, while the sum of the variances is 10.8.",
 "Kovarianca je pozitivna: veter pretežno ojača nihanje sonca. Disperzija vsote je ⟨1⟩, vsota disperzij pa 10,8.":"The covariance is positive: the wind mostly amplifies the variation of solar. The variance of the sum is ⟨1⟩, while the sum of the variances is 10.8.",
 "tabela":"table",
-"skupaj":"total"
+"skupaj":"total",
+"8 + 2,8 + 2 · ⟨1⟩":"8 + 2.8 + 2 · ⟨1⟩"
 }

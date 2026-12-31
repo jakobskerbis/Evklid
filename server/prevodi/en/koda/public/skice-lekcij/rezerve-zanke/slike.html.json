@@ -1,0 +1,20 @@
+{
+"Skica: Koliko zakasnitve prenese zanka":"Sketch: How much delay can a loop take",
+"<b class=\"ime\">Koliko zakasnitve prenese zanka</b>":"<b class=\"ime\">How much delay can a loop take</b>",
+"Zanka nastavlja nagib lopatice vetrnice. Senzorju dodaš zakasnitev τ, ojačenje pustiš pri 15. <b>Napovej:</b> katera krivulja Bodejevega diagrama se premakne in katera ostane? Pri kolikšni τ začne nihanje naraščati?":"A loop sets the pitch of a wind turbine blade. You add a delay τ to the sensor and leave the gain at 15. <b>Predict:</b> which curve of the Bode plot moves and which stays? At what τ do the oscillations start to grow?",
+"Bode":"Bode",
+"Nyquist":"Nyquist",
+"<b>Bodejev diagram</b> odprte zanke":"<b>Bode plot</b> of the open loop",
+"<b>Nyquistov diagram</b> odprte zanke":"<b>Nyquist plot</b> of the open loop",
+"<b>Odziv zaprte zanke</b> na skok za 1°":"<b>Response of the closed loop</b> to a step of 1°",
+"Ojačenje <i>K</i>:":"Gain <i>K</i>:",
+"Zakasnitev τ:":"Delay τ:",
+"Fazna rezerva":"Phase margin",
+"Amplitudna rezerva":"Gain margin",
+"Prehodna frekvenca":"Crossover frequency",
+"Meja za <i>K</i> pri tej τ":"Limit for <i>K</i> at this τ",
+"Dodatna τ do meje":"Extra τ to the limit",
+"Prenihaj":"Overshoot",
+"<b>Opazi:</b> zakasnitev amplitudne krivulje ne premakne, spusti le fazo, bolj pri višjih frekvencah. Ojačenje naredi obratno: dvigne amplitudo, faze ne spremeni. Ko povečuješ eno ali drugo, se Nyquistova krivulja stabilne zanke bliža točki −1.":"<b>Notice:</b> a delay does not move the magnitude curve, it only lowers the phase, more so at higher frequencies. The gain does the opposite: it raises the magnitude and does not change the phase. As you increase one or the other, the Nyquist curve of a stable loop approaches the point −1.",
+"Modra je povsod fazna rezerva (tam je amplituda 1), oranžna amplitudna rezerva (tam je faza −180°). Nyquistov diagram kaže del za pozitivne frekvence, puščica smer naraščajoče ω. Zakasnitev je v senzorju, zato se lopatica na skok odzove takoj.":"Blue is the phase margin everywhere (where the magnitude is 1), orange the gain margin (where the phase is −180°). The Nyquist plot shows the part for positive frequencies; the arrow shows the direction of increasing ω. The delay is in the sensor, so the blade responds to the step immediately."
+}

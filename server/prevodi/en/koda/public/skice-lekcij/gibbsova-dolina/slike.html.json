@@ -1,0 +1,19 @@
+{
+"Skica: Naklon doline in višina krajišč":"Sketch: Slope of the valley and height of the ends",
+"<b class=\"ime\">Naklon doline in višina krajišč</b>":"<b class=\"ime\">Slope of the valley and height of the ends</b>",
+"<b>Napovej:</b> čisti B je 2 kJ višje od čistega A. Ali iz A sploh nastane kaj B?":"<b>Predict:</b> pure B is 2 kJ higher than pure A. Does any B form from A at all?",
+"Kroglico vleci po dolini, krajišče »čisti B« pa gor in dol.":"Drag the ball along the valley, and the end “pure B” up and down.",
+"<b>Dolina <i>G</i>(<i>ξ</i>)</b> za 1 mol zmesi (kJ)":"<b>Valley <i>G</i>(<i>ξ</i>)</b> for 1 mol of mixture (kJ)",
+"Dolina Gibbsove energije":"Valley of the Gibbs energy",
+"Standardna reakcijska Gibbsova energija (višina čistega B)":"Standard reaction Gibbs energy (height of pure B)",
+"Sestava zmesi ξ":"Composition of the mixture ξ",
+"<b>Zmes in lestvica <i>Q</i></b> (razdelek pomeni faktor 10)":"<b>Mixture and the <i>Q</i> scale</b> (one division means a factor of 10)",
+"Sestava <i>ξ</i>":"Composition <i>ξ</i>",
+"Reakcija naj steče":"Let the reaction run",
+"Razlika višin Δ<sub>r</sub><i>G</i>°":"Height difference Δ<sub>r</sub><i>G</i>°",
+"Naklon Δ<sub>r</sub><i>G</i>":"Slope Δ<sub>r</sub><i>G</i>",
+"Trenutni <i>Q</i>":"Current <i>Q</i>",
+"Konstanta <i>K</i>":"Constant <i>K</i>",
+"<b>Opazi:</b> kroglica spreminja samo naklon in <i>Q</i>, krajišče pa Δ<sub>r</sub><i>G</i>°, <i>K</i> in lego dna. Na dnu je naklon nič, puščica Δ<sub>r</sub><i>G</i>° pa praviloma ne.":"<b>Notice:</b> the ball changes only the slope and <i>Q</i>, while the end changes Δ<sub>r</sub><i>G</i>°, <i>K</i> and the position of the bottom. At the bottom the slope is zero, but the arrow Δ<sub>r</sub><i>G</i>° usually is not.",
+"Tangenta seka levi rob pri <i>μ</i><sub>A</sub>, desnega pri <i>μ</i><sub>B</sub>; razlika teh višin je Δ<sub>r</sub><i>G</i>. V zmesi je <i>Q</i> = <i>ξ</i>/(1 − <i>ξ</i>). Izziv: nastavi Δ<sub>r</sub><i>G</i>° = +6 kJ/mol in poišči zmes, v kateri B še vedno nastaja.":"The tangent cuts the left edge at <i>μ</i><sub>A</sub> and the right edge at <i>μ</i><sub>B</sub>; the difference between these heights is Δ<sub>r</sub><i>G</i>. In the mixture <i>Q</i> = <i>ξ</i>/(1 − <i>ξ</i>). Challenge: set Δ<sub>r</sub><i>G</i>° = +6 kJ/mol and find a mixture in which B still forms."
+}

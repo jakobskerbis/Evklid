@@ -1,8 +1,10 @@
 {
 "limita":"limit",
+"vrednost":"value",
 "enote":"units",
 "sklep":"conclusion",
 "korak":"step",
+"napaka":"error",
 "trditev ni predmet":"the claim is not an object",
 "id manjka":"the id is missing",
 "besedilo manjka":"the text is missing",

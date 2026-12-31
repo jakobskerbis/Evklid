@@ -18,7 +18,7 @@
 "<p>Vitezi vedno govorijo resnico, oprode vedno lažejo. Klikni osebo, da zamenjaš njeno vrsto. ⟨1⟩</p>":"<p>Knights always tell the truth, knaves always lie. Click a person to switch their kind. ⟨1⟩</p>",
 "<b class=\"ok-text\">Vse izjave so skladne: to je rešitev!</b>":"<b class=\"ok-text\">All the statements are consistent: this is the solution!</b>",
 "Najdi razporeditev brez protislovij.":"Find an arrangement without contradictions.",
-"<table class=\"demo-table atoms\"><tr>⟨1⟩<th>skladno</th></tr>⟨2⟩</table><p class=\"muted\">Sistematično preverjanje vseh možnosti (V = vitez, O = oproda) je zanesljiva metoda pri logičnih nalogah.</p>":"<table class=\"demo-table atoms\"><tr>⟨1⟩<th>consistent</th></tr>⟨2⟩</table><p class=\"muted\">Checking all the possibilities systematically (V = knight, O = knave) is a reliable method for logic puzzles.</p>",
+"<table class=\"demo-table atoms\"><tr>⟨1⟩<th>skladno</th></tr>⟨2⟩</table><p class=\"muted\">Sistematično preverjanje vseh možnosti (V = vitez, O = oproda) je zanesljiva metoda pri logičnih nalogah.</p>":"<table class=\"demo-table atoms\"><tr>⟨1⟩<th>consistent</th></tr>⟨2⟩</table><p class=\"muted\">Checking all the possibilities systematically (K = knight, N = knave) is a reliable method for logic puzzles.</p>",
 "uganka":"puzzle",
 "uganka ⟨1⟩":"puzzle ⟨1⟩",
 "pokaži tabelo vseh možnosti":"show the table of all possibilities",
@@ -48,6 +48,7 @@
 "Računalnik je vzel ⟨1⟩. ⟨2⟩":"The computer took ⟨1⟩. ⟨2⟩",
 "<b>Računalnik je zmagal.</b> Poskusi znova.":"<b>The computer has won.</b> Try again.",
 "Na potezi si ti.":"It is your turn.",
+"konec":"end",
 "<b class=\"ok-text\">Zmagal si!</b>":"<b class=\"ok-text\">You have won!</b>",
 "Vzemi ⟨1⟩":"Take ⟨1⟩",
 "žetonov":"counters",
@@ -161,5 +162,6 @@
 "⟨1⟩<p>Število ⟨2⟩! je deljivo s ⟨3⟩<sup>⟨4⟩</sup>, ne pa s ⟨5⟩<sup>⟨6⟩</sup>. Vsak večkratnik ⟨7⟩ prispeva eno piko, vsak večkratnik ⟨8⟩² še eno, … (Legendrova formula).</p>\n       <p class=\"muted\">⟨9⟩</p>":"⟨1⟩<p>The number ⟨2⟩! is divisible by ⟨3⟩<sup>⟨4⟩</sup> but not by ⟨5⟩<sup>⟨6⟩</sup>. Every multiple of ⟨7⟩ contributes one dot, every multiple of ⟨8⟩² one more, … (Legendre's formula).</p>\n       <p class=\"muted\">⟨9⟩</p>",
 "Ker je dvojk več kot petic, ima ⟨1⟩! na koncu natanko ⟨2⟩ ničel.":"There are more factors of two than of five, so ⟨1⟩! ends in exactly ⟨2⟩ zeros.",
 "Pri p = 5 dobiš število ničel na koncu n!.":"For p = 5 you get the number of zeros at the end of n!.",
-"S koliko ničlami se konča 50!? Zakaj ima 25 dve piki pri p = 5?":"How many zeros does 50! end in? Why does 25 have two dots for p = 5?"
+"S koliko ničlami se konča 50!? Zakaj ima 25 dve piki pri p = 5?":"How many zeros does 50! end in? Why does 25 have two dots for p = 5?",
+"V O":"K N"
 }

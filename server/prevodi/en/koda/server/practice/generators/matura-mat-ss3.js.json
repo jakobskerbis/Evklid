@@ -22,6 +22,7 @@
 "\\text{sekajoči: ena skupna točka}":"\\text{intersecting: one common point}",
 "\\text{mimobežni: ni skupne ravnine}":"\\text{skew: no common plane}",
 "leži":"lies",
+"vzporedna":"parallel",
 "premica leži v ravnini":"the line lies in the plane",
 "premica je vzporedna z ravnino (nimata skupne točke)":"the line is parallel to the plane (they have no common point)",
 "premica seka ravnino v eni točki":"the line intersects the plane at one point",

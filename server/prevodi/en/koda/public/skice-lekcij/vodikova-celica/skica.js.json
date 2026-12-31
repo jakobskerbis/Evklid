@@ -1,5 +1,6 @@
 {
 "breme":"load",
+"vir":"source",
 "brez toka":"no current",
 "plin":"gas",
 "anoda":"anode",
@@ -8,6 +9,7 @@
 "pozitivni":"positive",
 "oksidacija":"oxidation",
 "redukcija":"reduction",
+"pol":"electrode",
 "odda toploto":"gives off heat",
 "vzame toploto":"takes in heat",
 "brez toplote":"no heat",
@@ -33,5 +35,7 @@
 "odda":"gives off",
 "prejme":"receives",
 "vzame":"takes in",
-"⟨1⟩ volta":"⟨1⟩ volts"
+"⟨1⟩ volta":"⟨1⟩ volts",
+"1,23 V":"1.23 V",
+"1,48 V":"1.48 V"
 }

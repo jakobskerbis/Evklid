@@ -1,5 +1,6 @@
 {
 "Osnovno":"Basic",
+"krat":"times",
 "oklepaj":"brackets",
 "na kvadrat":"squared",
 "na kub":"cubed",
@@ -13,8 +14,10 @@
 "logaritem z osnovo":"logarithm with base",
 "indeks 1":"subscript 1",
 "indeks 2":"subscript 2",
+"kot":"angle",
 "pravokotno":"perpendicular",
 "vzporedno":"parallel",
+"trikotnik":"triangle",
 "sprememba":"change",
 "Analiza":"Calculus",
 "nedoločeni integral":"indefinite integral",
@@ -60,5 +63,6 @@
 "stopinja Celzija":"degree Celsius",
 "molska masa":"molar mass",
 "množinska koncentracija":"amount concentration",
+"odstotek":"percentage",
 "analiza":"analysis"
 }

@@ -115,6 +115,7 @@
 "ničli":"zeros",
 "ničle":"zeros",
 "ničel":"zeros",
+"je":"is",
 "sta":"are",
 "števka":"digit",
 "To je najmanjše število s toliko števkami. Največje ima same enice.":"This is the smallest number with that many digits. The largest one consists only of ones.",

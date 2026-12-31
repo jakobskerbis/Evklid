@@ -60,6 +60,7 @@
 "izkoristek":"efficiency",
 "Iz svojih meritev izračunaj delo <i>W</i>, toploto <i>Q</i> in izkoristek grelca η (v odstotkih).":"From your measurements calculate the work <i>W</i>, the heat <i>Q</i> and the efficiency of the heater η (in per cent).",
 "<details class=\"lab-top-podatki\"⟨1⟩><summary>Namig: podatki iz tvojih meritev</summary><p><i>m</i> = ⟨2⟩ kg, <i>T</i>₁ = ⟨3⟩ °C, <i>T</i>₂ = ⟨4⟩ °C (najvišja po izklopu), <i>U</i> = ⟨5⟩ V in <i>I</i> = ⟨6⟩ A (povprečje med segrevanjem), <i>t</i> = ⟨7⟩ s, <i>c</i> = 4182 J/(kg·K).</p></details>":"<details class=\"lab-top-podatki\"⟨1⟩><summary>Hint: data from your measurements</summary><p><i>m</i> = ⟨2⟩ kg, <i>T</i>₁ = ⟨3⟩ °C, <i>T</i>₂ = ⟨4⟩ °C (highest after switching off), <i>U</i> = ⟨5⟩ V and <i>I</i> = ⟨6⟩ A (mean during heating), <i>t</i> = ⟨7⟩ s, <i>c</i> = 4182 J/(kg·K).</p></details>",
+"eta":"efficiency",
 "Zakaj je izkoristek grelca manjši od 100 %?":"Why is the efficiency of the heater less than 100 %?",
 "Del električnega dela segreje čašo, grelec in termometer, del toplote pa uide v zrak skozi steno, dno in gladino (tudi z izhlapevanjem).":"Part of the electrical work heats the beaker, the heater and the thermometer, and part of the heat escapes into the air through the wall, the bottom and the surface (also by evaporation).",
 "Električna energija se v grelcu skoraj v celoti spremeni v toploto, a vsa ne ostane v vodi. Steklena čaša (~110 g) prejme okoli desetino toplote, ki jo prejme 200 g vode, zrak pa še nekaj. Pokrov zmanjša izhlapevanje, mešanje pa da pravo končno temperaturo, zato je izmerjeni izkoristek večji.":"In the heater almost all of the electrical energy turns into heat, but not all of it stays in the water. The glass beaker (~110 g) takes in about a tenth of the heat that 200 g of water takes in, and the air takes some more. A lid reduces evaporation and stirring gives the true final temperature, so the measured efficiency is higher.",
@@ -269,6 +270,8 @@
 "Graf":"Graph",
 "prikaži":"show",
 "Boylov zakon: pri stalni temperaturi in stalni množini plina je ⟨1⟩ (iz ⟨2⟩). Hitra sprememba: ⟨3⟩, κ = 1,40 za zrak. Toplotna difuzivnost zraka 2,2·10⁻⁵ m²/s (20 °C). Zračni tlak: standardna atmosfera (ISO 2533) za 295 m. 1 kPa · 1 L = 1 J. Ocene: zrak v cevki in senzorju, delež adiabatne spremembe, napaka skale in senzorja, največja sila roke.":"Boyle's law: at constant temperature and constant amount of gas ⟨1⟩ (from ⟨2⟩). Fast change: ⟨3⟩, κ = 1.40 for air. Thermal diffusivity of air 2.2·10⁻⁵ m²/s (20 °C). Air pressure: standard atmosphere (ISO 2533) for 295 m. 1 kPa · 1 L = 1 J. Estimates: air in the tube and the sensor, fraction of the adiabatic change, error of the scale and the sensor, maximum force of the hand.",
+"pV = \\text{konst.}":"pV = \\text{const.}",
+"TV^{\\kappa - 1} = \\text{konst.}":"TV^{\\kappa - 1} = \\text{const.}",
 "Bat izvleci na 40 mL in zapri ventil. Zapiši tlak, nato bat po 5 mL potiskaj do 20 mL; po vsakem koraku počakaj, da se tlak ustali. Nariši p(1/V) in izračunaj pV. Kaj se zgodi s tlakom, ko bat izvlečeš na 60 mL?":"Pull the plunger out to 40 mL and close the valve. Record the pressure, then push the plunger in by 5 mL at a time down to 20 mL; after each step wait for the pressure to settle. Plot p(1/V) and calculate pV. What happens to the pressure when you pull the plunger out to 60 mL?",
 "Zaprti zrak stisneš na pol manjšo prostornino (npr. s 40 mL na 20 mL) in počakaš, da se tlak ustali. Kolikokrat večji bo tlak? Napovej, preden začneš meriti.":"You compress the trapped air to half its volume (e.g. from 40 mL to 20 mL) and wait for the pressure to settle. How many times higher will the pressure be? Make a prediction before you start measuring.",
 "npr. 3":"e.g. 3",
@@ -307,5 +310,6 @@
 "soba ~⟨1⟩ °C, zračni tlak ~98 kPa":"room ~⟨1⟩ °C, air pressure ~98 kPa",
 "Brizga 60 mL, bat na ⟨1⟩ mL, s cevko in ventilom na senzorju tlaka. Ventil je ⟨2⟩.":"60 mL syringe, plunger at ⟨1⟩ mL, connected by a tube and a valve to a pressure sensor. The valve is ⟨2⟩.",
 "zaprt":"closed",
-"odprt proti zraku":"open to the air"
+"odprt proti zraku":"open to the air",
+"-krat":"-fold"
 }

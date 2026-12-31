@@ -354,6 +354,7 @@
 "trigonalno bipiramidalna":"trigonal bipyramidal",
 "oktaedrična":"octahedral",
 "nihajna (oblika gugalnice)":"seesaw-shaped",
+"T-oblika":"T-shaped",
 "kvadratno planarna":"square planar",
 "kvadratno piramidalna":"square pyramidal",
 "nima nevezanih elektronskih parov":"has no lone pairs",
@@ -480,6 +481,5 @@
 "Vzorec apnenca z maso ⟨1⟩ g raztopimo v ⟨2⟩ mL klorovodikove kisline s koncentracijo ⟨3⟩ mol/L (kislina je v prebitku). Prebitek kisline titriramo z raztopino NaOH s koncentracijo ⟨4⟩ mol/L in porabimo ⟨5⟩ mL. Kolikšen je masni delež $\\mathrm{CaCO_3}$ v vzorcu? ⟨6⟩. ⟨7⟩":"We dissolve a sample of limestone with a mass of ⟨1⟩ g in ⟨2⟩ mL of hydrochloric acid with a concentration of ⟨3⟩ mol/L (the acid is in excess). We titrate the excess acid with NaOH solution with a concentration of ⟨4⟩ mol/L and use ⟨5⟩ mL. What is the mass fraction of $\\mathrm{CaCO_3}$ in the sample? ⟨6⟩. ⟨7⟩",
 "Povratna titracija: od vse dodane kisline odštej tisto, ki je ostala (titrirana z NaOH). Razlika je reagirala s $\\mathrm{CaCO_3}$ v razmerju 2 : 1.":"Back titration: from all the acid added, subtract the acid that was left over (titrated with NaOH). The difference reacted with the $\\mathrm{CaCO_3}$ in the ratio 2 : 1.",
 "Vsa kislina: $⟨1⟩$ mmol, prebitek: $⟨2⟩ \\cdot ⟨3⟩ = ⟨4⟩$ mmol, reagiralo je $⟨5⟩$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ⟨6⟩$ mmol, $m = ⟨7⟩$ g, $w = \\dfrac{⟨8⟩}{⟨9⟩} \\cdot 100\\,\\% ⟨10⟩$.":"All the acid: $⟨1⟩$ mmol, excess: $⟨2⟩ \\cdot ⟨3⟩ = ⟨4⟩$ mmol, reacted: $⟨5⟩$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ⟨6⟩$ mmol, $m = ⟨7⟩$ g, $w = \\dfrac{⟨8⟩}{⟨9⟩} \\cdot 100\\,\\% ⟨10⟩$.",
-"bor":"boron",
-"T-oblika":"T-shaped"
+"bor":"boron"
 }

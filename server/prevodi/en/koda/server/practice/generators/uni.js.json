@@ -55,6 +55,7 @@
 "$f_x = ⟨1⟩$, vrednost $⟨2⟩$":"$f_x = ⟨1⟩$, value $⟨2⟩$",
 "$f_y = ⟨1⟩$, vrednost $⟨2⟩$":"$f_y = ⟨1⟩$, value $⟨2⟩$",
 "Izdelek je pokvarjen z verjetnostjo $⟨1⟩$, neodvisno od drugih. Kolikšna je verjetnost, da ⟨2⟩ med $⟨3⟩$ izdelki natanko $⟨4⟩$ ⟨5⟩? Zaokroži ⟨6⟩.":"A product is defective with probability $⟨1⟩$, independently of the others. What is the probability that exactly $⟨4⟩$ of $⟨3⟩$ products will be ⟨5⟩? Round ⟨6⟩.",
+"je":"is",
 "sta":"are",
 "pokvarjen":"defective",
 "pokvarjena":"faulty",

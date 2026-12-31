@@ -12,9 +12,11 @@
 "jedro":"nucleus",
 "kost":"bone",
 "kri":"blood",
+"matriks":"matrix",
 "koloid":"colloid",
 "sklenina":"enamel",
 "kloroplast":"chloroplast",
 "bakterija":"bacterium",
-"mioglobin":"myoglobin"
+"mioglobin":"myoglobin",
+"rob":"edge"
 }

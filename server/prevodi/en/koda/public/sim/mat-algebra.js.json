@@ -65,5 +65,7 @@
 "Prva premica":"First line",
 "Druga premica":"Second line",
 "Presečišče":"Point of intersection",
-"Nastavi premici tako, da sistem nima rešitve. Kaj morata imeti enako?":"Set the lines so that the system has no solution. What must they have in common?"
+"Nastavi premici tako, da sistem nima rešitve. Kaj morata imeti enako?":"Set the lines so that the system has no solution. What must they have in common?",
+"<b>pravilna</b>":"<b>true</b>",
+"<b>nepravilna</b>":"<b>false</b>"
 }

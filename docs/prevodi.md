@@ -19,6 +19,7 @@ Angleščina je britanska, decimalno ločilo je pika.
 | vmesnik | `public/i18n/ui/en.json` | `t("ključ")` | ročno, vseh 6 živih jezikov |
 | lekcije, listi s formulami, gradiva | `content/prevodi/en/<lessons, formulas, gradiva>/…md` | strežnik izbere datoteko (`server/vsebina/prevod-prikaza.js`) | `scripts/prevodi/lekcije.mjs` |
 | besedila v kodi: naloge, simulacije, laboratorij, 3D, igre | `server/prevodi/en/koda/<pot>.json` | modul se ob strežbi prevede (`server/prevodi/pretvornik.js`, `moduli.js`; v brskalniku `X.js?l=en`) | `scripts/prevodi/koda.mjs` |
+| slike in skice lekcij, podatki 3D (organi, atlas, viri) | `server/prevodi/en/koda/public/<pot>.html.json`, `….json.json` | datoteka se ob strežbi prevede (`server/prevodi/html.js`; v brskalniku `X.html?l=en`, `X.json?l=en`, naslov da `public/i18n-podatki.js`); tisk: `server/vsebina/skice.js` | `scripts/prevodi/skice.mjs` (slike) |
 | imena predmetov, sklopov, tem, fakultet | `server/vsebina/imena-tem/en.json`, `en-faks.json` | `imeEn()` v `server/prevodi/imena.js` | `scripts/prevodi/imena.mjs` |
 | sporočila strežnika, e-pošta | `server/prevodi/en/sporocila.json`, `posta.json` | na izhodu odgovora JSON (`server/prevodi/sporocila.js`) | ročno |
 | javne strani | `server/prevodi/en/strani.json` | `server/jedro/strani-en.js` | `scripts/prevodi/strani.mjs` |
@@ -55,10 +56,16 @@ zagonu ločen proces samo pripravi prevedeno kodo na disku (`/tmp/evklid-prevod-
    `izloci <izvor.md> <izhod.txt>`, prevedi vrstice `št|besedilo`, `sestavi <izvor.md> <prevod.txt>`.
 2. **Koda (naloge, simulacije):** `node scripts/prevodi/koda.mjs stanje`, nato `izloci` in `sestavi`. Nov niz brez prevoda se
    pokaže slovensko.
-3. **Sporočilo strežnika:** dodaj vrstico v `sporocila.json`; `⟨1⟩` je mesto za vrednost. Če ni v polju `error`, dodaj polje v
-   `server/prevodi/polja.js`.
-4. **Javna stran:** `node scripts/prevodi/strani.mjs` pokaže, kaj manjka; test `test/jezik/strani-en.test.js` pade, če manjka.
-5. **Ime teme ali predmeta:** `node scripts/prevodi/imena.mjs stanje`.
+   Koda, ki **bere** besedilo z zaslona (vodeni in maturitetni poskusi, poudarki v dnevniku), primerja s
+   `kotNaZaslonu("…")` (`public/sim/kot-na-zaslonu.js`) ali z regularnim izrazom; oba imata v slovarju svoj angleški par
+   (ključ izraza se začne z `/`). Enako zapiši kratice, ki so v slovenščini ena črka: strani neba `kotNaZaslonu("S V J Z")`.
+   Preverja `test/jezik/koda-bere-zaslon.test.js`.
+3. **Slika ali skica lekcije:** `node scripts/prevodi/skice.mjs stanje`, `sestavi <paket> <datoteka>`, nato `tisk`; opisi
+   v `organi-3d/*.json`, `viri.json` in `atlas-imena.json`: dopolni slovar ob njih. Preverja `test/jezik/podatki-en.test.js`.
+4. **Sporočilo strežnika:** dodaj vrstico v `sporocila.json`; `⟨1⟩` je mesto za vrednost. Če ni v polju
+   `error`, dodaj polje v `server/prevodi/polja.js`.
+5. **Javna stran:** `node scripts/prevodi/strani.mjs` pokaže, kaj manjka; test `test/jezik/strani-en.test.js` pade, če manjka.
+6. **Ime teme ali predmeta:** `node scripts/prevodi/imena.mjs stanje`.
 
 Pravila za prevajalca: `scripts/prevodi/NAVODILA.md` (lekcije) in `scripts/prevodi/NAVODILA-KODA.md` (koda). Prevaja in pregleda
 Opus ali Fable; plačanih klicev API ni.
@@ -67,5 +74,5 @@ Opus ali Fable; plačanih klicev API ni.
 
 - fakultetne lekcije, lekcije za tekmovanja, del gradiv (miselni vzorci, poskusi, projekti, videi) in del imen fakultetnih predmetov (v delu),
 - deli besedil v nalogah, simulacijah, laboratoriju in 3D, ki jih našteje `koda.mjs stanje` (v delu),
-- ustni izpit z AI (`ustno.js`), deljeni kvizi in naloge pilota, imena delov v 3D atlasu (`public/3d/atlas-imena.json`),
+- ustni izpit z AI (`ustno.js`), deljeni kvizi in naloge pilota, opisi redkejših delov v 3D atlasu (raven 3 v `public/3d/atlas-imena.json`; angleški učenec vidi ime brez opisa),
 - izpitne pole RIC, literatura, imena izdelkov v Stripu, predračun, skrbniški zasloni.

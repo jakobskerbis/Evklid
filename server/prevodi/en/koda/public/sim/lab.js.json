@@ -9,7 +9,9 @@
 "Sklep":"Conclusion",
 "Začni znova":"Start again",
 "Meritve s prejšnjega obiska so obnovljene.":"Measurements from your last visit have been restored.",
+"krat":"times",
 "tvoja napoved⟨1⟩":"your prediction⟨1⟩",
+" v ⟨1⟩":" in ⟨1⟩",
 "Zapiši napoved":"Record prediction",
 "tvoja napoved":"your prediction",
 "Napoved":"Prediction",
@@ -39,5 +41,8 @@
 "Rešitev iz tvojih meritev: <b>⟨1⟩</b>. Postopek je v izračunu zgoraj.":"Solution from your measurements: <b>⟨1⟩</b>. The working is in the calculation above.",
 "Vpiši število⟨1⟩ (npr. 98,5).":"Enter a number⟨1⟩ (e.g. 98.5).",
 "<b>Ne čisto.</b> ⟨1⟩":"<b>Not quite.</b> ⟨1⟩",
-"Kaj je poenostavljeno in od kod so podatki?":"What is simplified, and where do the data come from?"
+"Kaj je poenostavljeno in od kod so podatki?":"What is simplified, and where do the data come from?",
+"/^(|·|–|-|—|izberi\\b.*|– ?izberi.*|\\.\\.\\.|…)$/i":"/^(|·|–|-|—|(?:choose|select)\\b.*|– ?(?:choose|select).*|\\.\\.\\.|…)$/i",
+" [⟨1⟩]":" [⟨1⟩]",
+"/^ohm(ov|a)?$/i":"/^ohm(s|a)?$/i"
 }

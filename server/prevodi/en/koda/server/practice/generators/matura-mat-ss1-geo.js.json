@@ -40,6 +40,7 @@
 "Smerni koeficient iz splošne oblike je $-\\frac{a}{b}$: pazi na predznak.":"The gradient from the general form is $-\\frac{a}{b}$: watch the sign.",
 "Premica $q$ gre skozi točko $T⟨1⟩$ in je ⟨2⟩ premici $⟨3⟩$. Kolikšna je začetna vrednost $n$ premice $q$? Vpiši ulomek ali celo število.":"The line $q$ passes through the point $T⟨1⟩$ and is ⟨2⟩ to the line $⟨3⟩$. What is the y-intercept $n$ of the line $q$? Enter a fraction or an integer.",
 "pravokotna":"perpendicular",
+"vzporedna":"parallel",
 "Najprej iz splošne oblike določi smerni koeficient dane premice, nato smerni koeficient ⟨1⟩.":"First find the gradient of the given line from its general form, then the gradient of the ⟨1⟩.",
 "pravokotnice":"perpendicular line",
 "vzporednice":"parallel line",
@@ -292,6 +293,7 @@
 "\\text{vrstni red}":"\\text{order}",
 "\\text{analiza} \\to \\text{opis} \\to \\text{načrtovanje} \\to \\text{diskusija}":"\\text{analysis} \\to \\text{description} \\to \\text{construction} \\to \\text{discussion}",
 "Analiza: skica in zveze med podatki.\nOpis: zaporedje korakov.\nNačrtovanje: risanje z ravnilom in šestilom.\nDiskusija: število rešitev.":"Analysis: a sketch and the relations between the given data.\nDescription: the sequence of steps.\nConstruction: drawing with a ruler and compasses.\nDiscussion: the number of solutions.",
+"trikotnik":"triangle",
 "paralelogram":"parallelogram",
 "trapez":"trapezium",
 "deltoid":"kite",
@@ -363,7 +365,5 @@
 "Razdalja $C$ od drugega kraka kota $30^\\circ$ je $\\frac{b}{2}$. Dve rešitvi sta, ko je $a$ med to razdaljo in $b$.":"The distance of $C$ from the other arm of the angle $30^\\circ$ is $\\frac{b}{2}$. There are two solutions when $a$ is between this distance and $b$.",
 "\\frac{b}{2} < a < b \\to 2 \\text{ rešitvi}":"\\frac{b}{2} < a < b \\to 2 \\text{ solutions}",
 "$h = \\frac{b}{2} = ⟨1⟩$\nDve rešitvi pri $⟨2⟩ < a < ⟨3⟩$.\nTo velja za $a = ⟨4⟩$.":"$h = \\frac{b}{2} = ⟨1⟩$\nTwo solutions when $⟨2⟩ < a < ⟨3⟩$.\nThis is true for $a = ⟨4⟩$.",
-"opis":"description",
-"trikotnik":"triangle",
-"vzporedna":"parallel"
+"opis":"description"
 }

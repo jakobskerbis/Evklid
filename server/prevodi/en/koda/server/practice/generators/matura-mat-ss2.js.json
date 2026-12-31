@@ -294,6 +294,7 @@
 "\\text{število celih } d":"\\text{number of integers } d",
 "y = |f(x)|: \\text{ del pod osjo } x \\text{ prezrcališ navzgor}":"y = |f(x)|: \\text{ reflect the part below the } x \\text{-axis upwards}",
 "Graf $y = |x^2 - ⟨1⟩|$ ima ničli $\\pm\\sqrt{⟨2⟩}$ in lokalni vrh $(0, ⟨3⟩)$.\nPremica $y = d$ ga seka v štirih točkah natanko za $0 < d < ⟨4⟩$.\nPri $d = 0$ sta rešitvi $2$, pri $d = ⟨5⟩$ pa $3$.\nCela števila $d$: od $1$ do $⟨6⟩$, teh je $⟨7⟩$.":"The graph $y = |x^2 - ⟨1⟩|$ has zeros $\\pm\\sqrt{⟨2⟩}$ and a local peak $(0, ⟨3⟩)$.\nThe line $y = d$ crosses it at four points exactly when $0 < d < ⟨4⟩$.\nAt $d = 0$ the number of solutions is $2$, and at $d = ⟨5⟩$ it is $3$.\nIntegers $d$: from $1$ to $⟨6⟩$, there are $⟨7⟩$ of them.",
+"in":"yne",
 "$|A| = d$ pomeni $A = d$ ali $A = -d$. Upoštevaj obe možnosti.":"$|A| = d$ means $A = d$ or $A = -d$. Consider both possibilities.",
 "Pri $x^2 = ⟨1⟩ - d = 0$ je rešitev ena sama, $x = 0$.":"When $x^2 = ⟨1⟩ - d = 0$ there is only one solution, $x = 0$.",
 "Enačba $x^2 = ⟨1⟩ - d$ nima realne rešitve, ker je desna stran negativna.":"The equation $x^2 = ⟨1⟩ - d$ has no real solution, because the right-hand side is negative.",
@@ -451,6 +452,7 @@
 "Najmanjša":"Smallest",
 "teh treh vrednosti":"these three values",
 "vrednosti v krajiščih":"the values at the endpoints",
+"$ in $x = ":"$ and $x = ",
 "Vstopnica za poletno gledališko predstavo na prostem stane $⟨1⟩\\ \\text{€}$, pri tej ceni ⟨2⟩ $⟨3⟩$ ⟨4⟩. Vsak evro podražitve odvrne $⟨5⟩$ ⟨6⟩, vsak evro pocenitve pa privabi $⟨7⟩$ ⟨8⟩.":"A ticket for an open-air summer theatre performance costs $⟨1⟩\\ \\text{€}$; at this price $⟨3⟩$ ⟨4⟩ ⟨2⟩. Every euro added to the price puts off $⟨5⟩$ ⟨6⟩, and every euro taken off attracts $⟨7⟩$ more.",
 "pride":"comes",
 "prideta":"come",
@@ -465,6 +467,7 @@
 "nove":"new",
 "novih":"new",
 "Dnevna izposoja kajaka stane $⟨1⟩\\ \\text{€}$, pri tej ceni ⟨2⟩ v poletnem mesecu $⟨3⟩$ ⟨4⟩. Vsak evro podražitve zmanjša število izposoj za $⟨5⟩$, vsak evro pocenitve pa ga poveča za $⟨6⟩$.":"Renting a kayak for a day costs $⟨1⟩\\ \\text{€}$; at this price there ⟨2⟩ $⟨3⟩$ ⟨4⟩ in a summer month. Every euro added to the price reduces the number of rentals by $⟨5⟩$, and every euro taken off increases it by $⟨6⟩$.",
+"je":"are",
 "sta":"are",
 "izposoja":"rental",
 "izposoji":"rentals",
@@ -690,7 +693,5 @@
 "Ploščina ne more biti negativna: pomnoži s $k^2$.":"An area cannot be negative: multiply by $k^2$.",
 "Središčni razteg s $|k| \\ne 1$ spremeni velikost lika.":"An enlargement with $|k| \\ne 1$ changes the size of the shape.",
 "Najprej izračunaj ploščino trikotnika $ABC$ (pravokotni trikotnik). Središče raztega na ploščino slike ne vpliva.":"First calculate the area of triangle $ABC$ (a right-angled triangle). The centre of enlargement does not affect the area of the image.",
-"$|AB| = ⟨1⟩$, $|AC| = ⟨2⟩$, kot pri $A$ je pravi: $S = \\dfrac{⟨3⟩ \\cdot ⟨4⟩}{2} = ⟨5⟩$\n$S' = k^2 \\cdot S = ⟨6⟩ \\cdot ⟨7⟩ = ⟨8⟩$":"$|AB| = ⟨1⟩$, $|AC| = ⟨2⟩$, the angle at $A$ is a right angle: $S = \\dfrac{⟨3⟩ \\cdot ⟨4⟩}{2} = ⟨5⟩$\n$S' = k^2 \\cdot S = ⟨6⟩ \\cdot ⟨7⟩ = ⟨8⟩$",
-"je":"are",
-"$ in $x = ":"$ and $x = "
+"$|AB| = ⟨1⟩$, $|AC| = ⟨2⟩$, kot pri $A$ je pravi: $S = \\dfrac{⟨3⟩ \\cdot ⟨4⟩}{2} = ⟨5⟩$\n$S' = k^2 \\cdot S = ⟨6⟩ \\cdot ⟨7⟩ = ⟨8⟩$":"$|AB| = ⟨1⟩$, $|AC| = ⟨2⟩$, the angle at $A$ is a right angle: $S = \\dfrac{⟨3⟩ \\cdot ⟨4⟩}{2} = ⟨5⟩$\n$S' = k^2 \\cdot S = ⟨6⟩ \\cdot ⟨7⟩ = ⟨8⟩$"
 }

@@ -18,6 +18,7 @@
 "vpadni kot α (zasuk diska)":"angle of incidence α (rotation of the disc)",
 "zamik laserja od središča":"offset of the laser from the centre",
 "kot merim od":"I measure the angle from",
+"normala":"normal",
 "vpadne pravokotnice":"the normal",
 "ploskev":"surface",
 "ploskve":"the surface",
@@ -80,6 +81,7 @@
 "nazaj":"back",
 "a in b merim":"I measure a and b",
 "od sredine leče":"from the centre of the lens",
+"konec":"end",
 "od začetka tračnice (0 mm)":"from the start of the rail (0 mm)",
 "Poglej skozi lečo":"Look through the lens",
 "1. Leča":"1. Lens",
@@ -115,6 +117,7 @@
 "<p>Leča ⟨1⟩⟨2⟩mm: iz ⟨3⟩ ⟨4⟩ ⟨5⟩, ⟨6⟩.</p>":"<p>Lens ⟨1⟩⟨2⟩mm (number of measurements: ⟨3⟩): ⟨5⟩, ⟨6⟩.</p>",
 "meritve":"measurements",
 "meritev":"measurements",
+"f = \\text{povprečje } \\frac{ab}{a + b} = ⟨1⟩":"f = \\text{mean } \\frac{ab}{a + b} = ⟨1⟩",
 "<p>Leča ⟨1⟩⟨2⟩mm: iz ⟨3⟩ ⟨4⟩ izračunaj goriščno razdaljo in jo preveri spodaj.</p>":"<p>Lens ⟨1⟩⟨2⟩mm (number of measurements: ⟨3⟩): calculate the focal length from your measurements and check it below.</p>",
 "pogled na zaslon (povečano)":"view of the screen (magnified)",
 "ostra":"sharp",
@@ -125,5 +128,6 @@
 "tračnica 1 m, skala v cm":"rail 1 m, scale in cm",
 "na tračnici":"on the rail",
 "slika ostra":"image sharp",
-"Optična klop 1 m: predmet pri ⟨1⟩ mm, leča f = ⟨2⟩ mm pri ⟨3⟩ mm, zaslon pri ⟨4⟩ mm. Slika na zaslonu je ⟨5⟩.":"Optical bench 1 m: object at ⟨1⟩ mm, lens f = ⟨2⟩ mm at ⟨3⟩ mm, screen at ⟨4⟩ mm. The image on the screen is ⟨5⟩."
+"Optična klop 1 m: predmet pri ⟨1⟩ mm, leča f = ⟨2⟩ mm pri ⟨3⟩ mm, zaslon pri ⟨4⟩ mm. Slika na zaslonu je ⟨5⟩.":"Optical bench 1 m: object at ⟨1⟩ mm, lens f = ⟨2⟩ mm at ⟨3⟩ mm, screen at ⟨4⟩ mm. The image on the screen is ⟨5⟩.",
+"slika [mm]":"image [mm]"
 }

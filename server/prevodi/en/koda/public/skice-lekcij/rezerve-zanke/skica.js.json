@@ -1,4 +1,6 @@
 {
+"meja":"bound",
+"faza":"phase",
 "Bodejev diagram: amplituda je 1 pri ⟨1⟩ na sekundo, tam je fazna rezerva ⟨2⟩ stopinje; faza −180 stopinj je pri ⟨3⟩ na sekundo, tam je amplitudna rezerva ⟨4⟩.":"Bode plot: the amplitude is 1 at ⟨1⟩ per second, where the phase margin is ⟨2⟩ degrees; the phase is −180 degrees at ⟨3⟩ per second, where the gain margin is ⟨4⟩.",
 "Nyquistov diagram: krivulja seka negativno realno os pri ⟨1⟩, enotski krog pa ⟨2⟩ stopinje ⟨3⟩ negativno realno osjo.":"Nyquist plot: the curve crosses the negative real axis at ⟨1⟩, and the unit circle ⟨2⟩ degrees ⟨3⟩ the negative real axis.",
 "nad":"above",

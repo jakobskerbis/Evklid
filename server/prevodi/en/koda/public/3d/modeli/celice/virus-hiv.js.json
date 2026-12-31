@@ -9,6 +9,7 @@
 "Pecelj bodice, zasidran v ovojnico; po vezavi zlije ovojnico virusa z membrano celice, da kapsida pride v celico.":"The stalk of the spike, anchored in the envelope; after binding it fuses the envelope of the virus with the cell membrane so that the capsid can enter the cell.",
 "Sladkorni ščit (glikani)":"Sugar shield (glycans)",
 "Verige sladkorjev, ki prekrivajo skoraj vso površino gp120; imunski sistem jih ima za lastne, zato protitelesa bodice težko prepoznajo.":"Chains of sugars that cover almost the whole surface of gp120; the immune system takes them for the body's own, so antibodies find it hard to recognise the spikes.",
+"matriks":"matrix",
 "Matriksni protein (p17)":"Matrix protein (p17)",
 "Nesklenjena mreža trimerov tik pod ovojnico, ki ovojnico podpira in v njej zadrži bodice.":"An incomplete lattice of trimers just below the envelope, which supports the envelope and holds the spikes in it.",
 "Kapsida (p24)":"Capsid (p24)",
@@ -25,7 +26,7 @@
 "Encim, ki razreže dolge verige virusnih beljakovin na posamezne beljakovine, da virus dozori; zdravila proti HIV ga pogosto zavirajo.":"The enzyme that cuts long chains of viral proteins into individual proteins so that the virus matures; drugs against HIV often inhibit it.",
 "izbira":"selection",
 "Prikaz":"View",
-"Prerez":"Section",
+"Prerez":"Cross-section",
 "Cel virus":"Whole virus",
 "zrna":"seeds",
 "celica":"cell"

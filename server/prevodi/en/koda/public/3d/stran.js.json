@@ -1,5 +1,6 @@
 {
 "mikroskop":"microscope",
 "levo":"left",
-"desno":"right"
+"desno":"right",
+"napaka":"error"
 }

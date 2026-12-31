@@ -54,8 +54,12 @@
 "Oblika A · ⟨1⟩ · steblo iz 10 baznih parov + zanka UUCG":"Form A · ⟨1⟩ · stem of 10 base pairs + UUCG loop",
 "Oblika B · ⟨1⟩ · premer 2,0 nm⟨2⟩":"Form B · ⟨1⟩ · diameter 2.0 nm⟨2⟩",
 " · ⟨1⟩ ⟨2⟩ od ⟨3⟩ parov":" · ⟨2⟩ of ⟨3⟩ pairs ⟨1⟩",
+"odprt":"open",
 "odprta":"open",
 "odprti":"open",
 "odprtih":"open",
-"Zaporedje":"Sequence"
+"Zaporedje":"Sequence",
+"5′-konec":"5′ end",
+"3′-konec":"3′ end",
+"⟨1⟩ (⟨2⟩)":"⟨1⟩ (⟨2⟩)"
 }

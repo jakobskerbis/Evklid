@@ -17,8 +17,12 @@
 "Črpalka stoji: Q je preblizu ravnotežja, ATP da premalo.":"The pump has stopped: Q is too close to equilibrium, ATP provides too little.",
 "Črpalka dela, rezerve je ⟨1⟩ kJ/mol. ⟨2⟩":"The pump is working, the reserve is ⟨1⟩ kJ/mol. ⟨2⟩",
 "Spremenil si samo ⟨1⟩.":"You changed only ⟨1⟩.",
+"milimola na liter":"millimoles per litre",
+"mol na liter":"moles per litre",
 "ni, manjka ⟨1⟩":"none, ⟨1⟩ short",
 "Q je ⟨1⟩, ravnotežje pri 1,4 · 10⁵. ATP da ⟨2⟩ kJ/mol, črpalka potrebuje ⟨3⟩ kJ/mol. Črpalka ⟨4⟩.":"Q is ⟨1⟩, equilibrium is at 1.4 · 10⁵. ATP provides ⟨2⟩ kJ/mol, the pump needs ⟨3⟩ kJ/mol. Pump: ⟨4⟩.",
 "dela":"working",
-"stoji":"stopped"
+"stoji":"stopped",
+"⟨1⟩-krat":"⟨1⟩ times",
+"0,1 µmol/L":"0.1 µmol/L"
 }

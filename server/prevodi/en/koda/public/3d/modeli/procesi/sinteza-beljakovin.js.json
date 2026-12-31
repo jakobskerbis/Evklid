@@ -13,6 +13,7 @@
 "glicin":"glycine",
 "center":"centre",
 "vezava":"connection",
+"konec":"end",
 "jedro":"nucleus",
 "citoplazma":"cytoplasm",
 "promotor":"promoter",
@@ -78,5 +79,6 @@
 "Oznake":"Labels",
 "Kaj se dogaja":"What is happening",
 "Kodon → antikodon → aminokislina":"Codon → anticodon → amino acid",
-"Veriga":"Chain"
+"Veriga":"Chain",
+"RNA-polimeraza":"RNA polymerase"
 }

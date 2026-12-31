@@ -18,6 +18,7 @@
 "U-jedro z jarmom":"U-core with yoke",
 "brez":"none",
 "žebelj":"nail",
+"U-jedro":"U-core",
 "napajalnik":"power supply",
 "ampermeter":"ammeter",
 "termometer":"thermometer",
@@ -29,6 +30,7 @@
 "⟨1⟩ (dolga tuljava: ⟨2⟩; ta je kratka, polje v sredini je manjše)":"⟨1⟩ (long coil: ⟨2⟩; this one is short, so the field in the middle is weaker)",
 "Gostota magnetnega polja v odvisnosti od števila ovojev":"Magnetic flux density against the number of turns",
 "Gostota magnetnega polja vzdolž osi tuljave":"Magnetic flux density along the axis of the coil",
+"tuljava":"coil",
 "Na stojalo si vpel tuljavo s ⟨1⟩ ovoji.":"You mounted the coil with ⟨1⟩ turns on the stand.",
 "ploščici pod jarmom":"spacers under the yoke",
 "plastični ploščici pod jarmom":"plastic spacers under the yoke",
@@ -81,6 +83,7 @@
 "Meritve":"Measurements",
 "Graf":"Graph",
 "prikaži":"show",
+"/nasič|B–H/":"/saturat|B–H/",
 "Polje debele tuljave na osi (integral Biot–Savartovega zakona), μ0 = 1,2566·10⁻⁶ T m/A (CODATA 2018). Tuljave po katalogu LD Didactic (562 13/14/15: 250, 500, 1000 ovojev; 0,6/2,5/9,5 Ω; 5/2,5/1,25 A). Baker α = 0,0039 /K (CRC). Zemeljsko polje v Ljubljani 48 µT, inklinacija 63° (WMM2025). Teslameter ±(2 % + 1 digit) (ocena po šolskih teslametrih). Ocene: krivulja B–H in remanenca železa, razmagnetilni faktor, sila na sponke, toplotna upornost navitja, termično varovalo.":"Field of a thick coil on its axis (integral of the Biot–Savart law), μ0 = 1.2566·10⁻⁶ T m/A (CODATA 2018). Coils from the LD Didactic catalogue (562 13/14/15: 250, 500, 1000 turns; 0.6/2.5/9.5 Ω; 5/2.5/1.25 A). Copper α = 0.0039 /K (CRC). Earth's field in Ljubljana 48 µT, inclination 63° (WMM2025). Teslameter ±(2 % + 1 digit) (estimate based on school teslameters). Estimates: B–H curve and remanence of iron, demagnetising factor, force on the paper clips, thermal resistance of the winding, thermal cut-out.",
 "Priključi tuljavo, vklopi tok in dvigni sponke. Koliko sponk dvigne tuljava s 1000 ovoji pri 0,5 A in koliko pri 1 A? Koliko jih dvigne z železno palico? Zamenjaj priključka na tuljavi: kam zdaj kaže igla kompasa?":"Connect the coil, switch on the current and lift the paper clips. How many paper clips does the coil with 1000 turns lift at 0.5 A, and how many at 1 A? How many does it lift with the iron rod? Swap the connections on the coil: where does the compass needle point now?",
 "Nastavi ničlo teslametra, sondo postavi v sredino tuljave (z = 0) in izmeri B pri več tokih za vse tri tuljave. Je B sorazmerna z N·I? Nato vstavi železno palico in izmeri polje ob njenem koncu. Koliko sponk dvigne tuljava brez jedra in koliko z jedrom?":"Zero the teslameter, put the probe in the middle of the coil (z = 0) and measure B at several currents for all three coils. Is B proportional to N·I? Then insert the iron rod and measure the field at its end. How many paper clips does the coil lift without a core, and how many with one?",
@@ -193,6 +196,7 @@
 "višina":"height",
 "višina vodnika":"height of the conductor",
 "v reži":"in the gap",
+"rob":"edge",
 "na robu reže":"at the edge of the gap",
 "nad":"above",
 "1 cm nad magnetom":"1 cm above the magnet",
@@ -324,5 +328,9 @@
 "južni":"south",
 "senzor ±⟨1⟩ V, ⟨2⟩ Hz":"sensor ±⟨1⟩ V, ⟨2⟩ Hz",
 "galvanometer: ni zapisa":"galvanometer: no trace",
-"⟨1⟩ ms/razdelek":"⟨1⟩ ms/division"
+"⟨1⟩ ms/razdelek":"⟨1⟩ ms/division",
+"⟨1⟩ ov., ⟨2⟩⟨3⟩":"⟨1⟩ turns, ⟨2⟩⟨3⟩",
+"⟨1⟩ ov., ⟨2⟩, ⟨3⟩ A":"⟨1⟩ turns, ⟨2⟩, ⟨3⟩ A",
+"S V J Z":"N E S W",
+"POSNETEK ×0,1":"SLOW MOTION ×0.1"
 }

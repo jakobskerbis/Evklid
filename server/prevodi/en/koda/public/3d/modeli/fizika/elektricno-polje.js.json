@@ -2,6 +2,7 @@
 "Električno polje":"Electric field",
 "Silnice in ekvipotencialne ploskve točkastega naboja, dipola, dveh enakih nabojev in ploščatega kondenzatorja, izračunane iz Coulombovega zakona. Preizkusni naboj pokaže silo F = q·E in kako ga polje pospeši (poenostavitve: naboji mirujejo, teža preizkusnega naboja je zanemarjena, plošči sta enakomerno nabiti).":"Field lines and equipotential surfaces of a point charge, a dipole, two equal charges and a parallel-plate capacitor, calculated from Coulomb's law. A test charge shows the force F = q·E and how the field accelerates it (simplifications: the charges are at rest, the weight of the test charge is neglected, the plates are uniformly charged).",
 "Spusti preizkusni naboj; nato vklopi ekvipotencialne ploskve in preveri, da so pravokotne na silnice.":"Release the test charge; then switch on the equipotential surfaces and check that they are perpendicular to the field lines.",
+"rob":"edge",
 "Točkasti naboj":"Point charge",
 "dipol":"dipole",
 "Dipol (+q in −q)":"Dipole (+q and −q)",

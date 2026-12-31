@@ -11,6 +11,7 @@
 "zaporedno":"series",
 "zaporedna":"series",
 "vzporedno":"parallel",
+"vzporedna":"parallel",
 "mešana":"mixed",
 "vezava":"connection",
 "število elementov":"number of components",
@@ -39,7 +40,7 @@
 "Skupna upornost":"Total resistance",
 "Zaporedno: <i>I</i> je povsod enak, <i>U</i> = <i>U</i>₁ + <i>U</i>₂, <i>R</i> = <i>R</i>₁ + <i>R</i>₂. Vzporedno: <i>U</i> je na vseh vejah enak, <i>I</i> = <i>I</i>₁ + <i>I</i>₂, 1/<i>R</i> = 1/<i>R</i>₁ + 1/<i>R</i>₂ (Kirchhoffova zakona). Upori ±5 %, 0,5 W; žarnica 6 V / 0,1 A; natančnost merilnikov iz navodil šolskega multimetra s 3½ mesta; varovalke IEC 60127-2 (F).":"Series: <i>I</i> is the same everywhere, <i>U</i> = <i>U</i>₁ + <i>U</i>₂, <i>R</i> = <i>R</i>₁ + <i>R</i>₂. Parallel: <i>U</i> is the same across all branches, <i>I</i> = <i>I</i>₁ + <i>I</i>₂, 1/<i>R</i> = 1/<i>R</i>₁ + 1/<i>R</i>₂ (Kirchhoff's laws). Resistors ±5 %, 0.5 W; bulb 6 V / 0.1 A; accuracy of the meters from the manual of a 3½-digit school multimeter; fuses IEC 60127-2 (F).",
 "Veži dva upornika zaporedno in izmeri napetost na vsakem in na napajalniku. Kaj opaziš? Nato ju veži vzporedno in izmeri tok v vsaki veji in v glavnem vodu. Z dvema žarnicama primerjaj svetlost pri zaporedni in vzporedni vezavi, potem eno odvij (»prazno podnožje«). Kaj se zgodi z drugo?":"Connect two resistors in series and measure the voltage across each one and across the power supply. What do you notice? Then connect them in parallel and measure the current in each branch and in the main wire. With two bulbs, compare the brightness in series and in parallel, then unscrew one of them (“empty socket”). What happens to the other?",
-"meš.":"mix.",
+"meš.":"mixed",
 "glavni vod":"main wire",
 "veja ⟨1⟩":"branch ⟨1⟩",
 "na napajalniku (!)":"across the power supply (!)",
@@ -104,6 +105,7 @@
 "Poskusi upogniti":"Try to bend it",
 "Zapiši v tabelo":"Record in the table",
 "snov":"substance",
+"tok":"current",
 "površina":"surface",
 "upogib":"bending",
 "skupina":"group",
@@ -170,5 +172,9 @@
 "Žarnica":"Bulb",
 "aluminij":"aluminium",
 "prevodnost":"conductivity",
-"Pok! V ampermetru je pregorela varovalka 200 mA. Za večje tokove uporabi priključek 10 A.":"Pop! The 200 mA fuse in the ammeter has blown. For larger currents use the 10 A socket."
+"Pok! V ampermetru je pregorela varovalka 200 mA. Za večje tokove uporabi priključek 10 A.":"Pop! The 200 mA fuse in the ammeter has blown. For larger currents use the 10 A socket.",
+"zap.":"series",
+"vzp.":"parallel",
+"4,5 V":"4.5 V",
+"3,8 V":"3.8 V"
 }

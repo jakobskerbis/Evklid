@@ -15,6 +15,7 @@ Input: `number|text`. Output: the **same numbers**, one line each, no blank line
 - `12?|word` may be an internal name instead of a text. Is it a word a pupil could read? Translate it. An id, file, CSS class, key (`telo/zenski.glb`, `lab-voda`)? Answer `12|=`. A trailing `⟦tip⟧` only names the place in the code; leave it out.
 - Very short texts count too: `⟨1⟩ je ⟨2⟩.` → `⟨1⟩ is ⟨2⟩.`, ` v $n$` → ` in $n$`. One missing »je« keeps the whole exercise Slovenian. Before a noun that the program puts in, write `a(n) ⟨1⟩`; it becomes "a" or "an".
 - `=` also means "same in English" (`Mol`, `Kripton (Kr)` when nothing changes).
+- `12?|/^Zapisano/` is a regular expression that the code tests on text shown on the screen: write the expression that matches the **English** text of that place (`/^Recorded/`), with the same groups and flags. Look up the English text in the dictionary of the module that shows it. `test/jezik/koda-bere-zaslon.test.js` checks this.
 - `12!|text`: only when the numbers must differ (»3 krat« → "three times").
 
 ## Things that break the app if you get them wrong
@@ -35,4 +36,5 @@ Do not run git, do not change other files. Final message: files done, files not 
 
 ## Review
 Reviewer: read the pairs side by side (`koda-in` and `koda-out`), check meaning, terms, numbers, units, that values fit the sentence and options stay different; correct the out file and run `sestavi` again.
+Pictures of lessons (`public/skice-lekcij/*/slike.html`) have their own tool: `scripts/prevodi/skice.mjs`. A dictionary entry added by hand (a word that the tool does not list, e.g. `"S V J Z": "N E S W"`) stays while the text exists in the code.
 After all batches: `sestavi-vse /tmp/prevod/koda-out` (repeated texts), `preveri 20` (same numbers and answers in both languages), `stanje` (what is left).

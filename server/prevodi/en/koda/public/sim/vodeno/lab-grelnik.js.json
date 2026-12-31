@@ -1,4 +1,9 @@
 {
+"/^V čaši je sveža voda/":"/^There is fresh tap water/",
+"/^Tehtnica:/":"/^Balance:/",
+"/^Grelec je vklopljen/":"/^The heater is on/",
+"/^Grelec je izklopljen/":"/^The heater is off/",
+"/^Voda ni premešana/":"/^The water has not been stirred/",
 "grelec je potopljen v vodo":"heater is immersed in the water",
 "napetost napajalnika":"power supply voltage",
 "omejitev toka":"current limit",
@@ -46,6 +51,7 @@
 "Odgovori na vprašanje »Sklep« pod izračunom.":"Answer the question “Conclusion” below the calculation.",
 "Kaj se poleg vode še segreje? Kam gre para nad gladino?":"What else warms up besides the water? Where does the vapour above the surface go?",
 "Energija se ne izgubi, le del toplote dobijo čaša, grelec in zrak. Zato je izmerjeni izkoristek manjši od 100 %.":"Energy is not lost, but some of the heat goes to the beaker, the heater and the air. This is why the measured efficiency is less than 100 %.",
+"/izkoristek grelca manjši/":"/efficiency of the heater less/",
 "Ponovi s pokrovom in z mešanjem":"Repeat with a lid and with stirring",
 "Znova natoči 200 g vode in jo stehtaj. Vklopi »pokrov na čaši« in »mešaj z mešalno palčko«, nato vklopi grelec pri 12 V.":"Pour in 200 g of water again and weigh it. Turn on “lid on the beaker” and “stir with a stirring rod”, then switch on the heater at 12 V.",
 "Pri ponovitvi spremeniš le pokrov in mešanje. Masa vode, napetost in čas segrevanja ostanejo enaki, sicer izkoristkov ne moreš primerjati.":"When you repeat it, change only the lid and the stirring. The mass of water, the voltage and the heating time stay the same, otherwise you cannot compare the efficiencies.",
@@ -55,5 +61,6 @@
 "Izklopi in znova izračunaj izkoristek":"Switch off and calculate the efficiency again",
 "Po približno 5 minutah izklopi grelec, zapiši najvišjo temperaturo in izračunaj nov izkoristek. Vpiši ga v »tvoj rezultat« in pritisni »Preveri moj račun«.":"After about 5 minutes switch off the heater, record the highest temperature and calculate the new efficiency. Enter it in “your result” and press “Check my calculation”.",
 "Pokrov in mešanje pusti vklopljena do konca.":"Leave the lid and the stirring on until the end.",
-"S pokrovom manj toplote uide skozi gladino in z izhlapevanjem, zato je izkoristek večji. Mešanje vodi toplote ne doda, le termometer kaže povprečno temperaturo. Masa vode, napetost in čas segrevanja so bili enaki, zato lahko izkoristka primerjaš.":"With a lid less heat escapes through the surface and by evaporation, so the efficiency is higher. Stirring does not add heat to the water, it only makes the thermometer show the average temperature. The mass of water, the voltage and the heating time were the same, so you can compare the efficiencies."
+"S pokrovom manj toplote uide skozi gladino in z izhlapevanjem, zato je izkoristek večji. Mešanje vodi toplote ne doda, le termometer kaže povprečno temperaturo. Masa vode, napetost in čas segrevanja so bili enaki, zato lahko izkoristka primerjaš.":"With a lid less heat escapes through the surface and by evaporation, so the efficiency is higher. Stirring does not add heat to the water, it only makes the thermometer show the average temperature. The mass of water, the voltage and the heating time were the same, so you can compare the efficiencies.",
+"/,/":"/[.,]/"
 }

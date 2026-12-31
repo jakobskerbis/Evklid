@@ -97,8 +97,8 @@
 "Katero število je večje: 0,5 ali 0,45? Nastavi obe in primerjaj pobarvano ploskev.":"Which number is larger: 0.5 or 0.45? Set both and compare the coloured area.",
 "<tr><td>⟨1⟩ : ⟨2⟩</td><td>= ⟨3⟩</td><td>ostanek ⟨4⟩</td></tr>":"<tr><td>⟨1⟩ : ⟨2⟩</td><td>= ⟨3⟩</td><td>remainder ⟨4⟩</td></tr>",
 "začetek":"start",
-"v krogcih so ostanki, zunaj števke za vejico":"remainders are in the circles, digits after the decimal point outside",
-"v krogcih so ostanki, ob puščicah števke za vejico":"remainders are in the circles, digits after the decimal point by the arrows",
+"v krogcih so ostanki, zunaj števke za vejico":"circles: remainders; outside: decimal digits",
+"v krogcih so ostanki, ob puščicah števke za vejico":"circles: remainders; arrows: decimal digits",
 "⟨1⟩<p>⟨2⟩</p>\n       <p class=\"muted\">⟨3⟩ Možnih ostankov je le ⟨4⟩, zato se mora nekdaj ponoviti.</p>\n       <table class=\"demo-table\"><tr><th>deljenje</th><th>števka</th><th></th></tr>⟨5⟩</table>":"⟨1⟩<p>⟨2⟩</p>\n       <p class=\"muted\">⟨3⟩ There are only ⟨4⟩ possible remainders, so one of them must repeat at some point.</p>\n       <table class=\"demo-table\"><tr><th>division</th><th>digit</th><th></th></tr>⟨5⟩</table>",
 "Ostanek ⟨1⟩ se ponovi, zato se od tu naprej ponavljajo iste števke: perioda ima ⟨2⟩ ⟨3⟩.":"The remainder ⟨1⟩ repeats, so from here on the same digits repeat: the period has ⟨2⟩ ⟨3⟩.",
 "števko":"digit",
@@ -168,6 +168,7 @@
 "vsota":"sum",
 "Vsota dveh števil":"Sum of two numbers",
 "Nariši si trak tudi na papir, ko rešuješ besedilno nalogo. Kaj vse lahko razbereš s traku, preden računaš?":"Draw a bar on paper too when you solve a word problem. What can you read from the bar before you calculate?",
+"kozarec":"glass",
 "kozarca":"glasses",
 "kozarce":"glasses",
 "kozarcev":"glasses",
@@ -197,6 +198,8 @@
 "⟨1⟩<p>Odstotek pomeni »od sto«: ⟨2⟩ % = ⟨3⟩/100 = ⟨4⟩. Osnova je <b>⟨5⟩</b>, delež <b>⟨6⟩</b>.</p>\n       <p>Obratno: če je ⟨7⟩ enako ⟨8⟩ %, je 1 % enako ⟨9⟩, 100 % pa ⟨10⟩.</p>⟨11⟩":"⟨1⟩<p>Per cent means “out of a hundred”: ⟨2⟩ % = ⟨3⟩/100 = ⟨4⟩. The base is <b>⟨5⟩</b>, the part is <b>⟨6⟩</b>.</p>\n       <p>The other way round: if ⟨7⟩ is ⟨8⟩ %, then 1 % is ⟨9⟩ and 100 % is ⟨10⟩.</p>⟨11⟩",
 "povečamo":"increased",
 "zmanjšamo":"decreased",
+"odstotek":"percentage",
+"osnova":"base",
 "sprememba":"change",
 "Cena 80 € se poveča za 20 %, nato zmanjša za 20 %. Ali je spet 80 €? Preveri z drsnikom.":"A price of €80 goes up by 20 %, then down by 20 %. Is it €80 again? Check with the slider.",
 "naravni":"natural",
@@ -291,6 +294,7 @@
 "m (mili)":"m (milli)",
 "µ (mikro)":"µ (micro)",
 "količina":"quantity",
+"vrednost":"value",
 "iz enote":"from unit",
 "v enoto":"to unit",
 "Enoti sta enaki.":"The units are the same.",
@@ -302,5 +306,6 @@
 "Vsaka stopnica pomeni faktor ⟨1⟩⟨2⟩.":"Each step means a factor of ⟨1⟩⟨2⟩.",
 " (ploščinske enote: 10 · 10)":" (units of area: 10 · 10)",
 " (prostorninske enote: 10 · 10 · 10)":" (units of volume: 10 · 10 · 10)",
-"Koliko cm² je 1 m²? Zakaj ni 100? Nariši si kvadrat 1 m × 1 m in ga razdeli na kvadratke po 1 dm.":"How many cm² is 1 m²? Why not 100? Draw a square 1 m × 1 m and divide it into small squares of 1 dm."
+"Koliko cm² je 1 m²? Zakaj ni 100? Nariši si kvadrat 1 m × 1 m in ga razdeli na kvadratke po 1 dm.":"How many cm² is 1 m²? Why not 100? Draw a square 1 m × 1 m and divide it into small squares of 1 dm.",
+"⟨1⟩\\,\\%\\text{ od } ⟨2⟩ = \\frac{⟨3⟩}{100}\\cdot ⟨4⟩ = ⟨5⟩":"⟨1⟩\\,\\%\\text{ of } ⟨2⟩ = \\frac{⟨3⟩}{100}\\cdot ⟨4⟩ = ⟨5⟩"
 }

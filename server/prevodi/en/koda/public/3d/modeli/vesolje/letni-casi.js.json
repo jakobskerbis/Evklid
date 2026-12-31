@@ -1,6 +1,4 @@
 {
-"⟨1⟩. ⟨2⟩":"⟨1⟩ ⟨2⟩",
-"⟨1⟩. ⟨2⟩.":"⟨1⟩/⟨2⟩",
 "Letni časi":"Seasons",
 "Zemlja kroži okoli Sonca z nagnjeno osjo, ki ves čas kaže proti Severnici. Izberi dan v letu in poglej, kako visoko je opoldne Sonce v Ljubljani in kako dolg je dan.":"The Earth orbits the Sun with a tilted axis that always points towards Polaris. Choose a day of the year and see how high the Sun is at noon in Ljubljana and how long the day is.",
 "premer Zemljine tirnice ≈ 300 milijonov km":"diameter of the Earth's orbit ≈ 300 million km",
@@ -23,6 +21,7 @@
 "pomlad":"spring",
 "poletje":"summer",
 "jesen":"autumn",
+"zima":"winter",
 "Sonce":"the Sun",
 "Zemlja":"Earth",
 "proti Severnici":"towards Polaris",
@@ -59,5 +58,9 @@
 "⟨1⟩ milijona km (najbližje 3. januarja, najdlje 6. julija)":"⟨1⟩ million km (closest on 3 January, farthest on 6 July)",
 "Točke leta ⟨1⟩":"Points of the year ⟨1⟩",
 "Merilo":"Scale",
-"ni v merilu: Zemlja in Sonce sta močno povečana, razdalja med njima pa zelo skrajšana":"not to scale: the Earth and the Sun are greatly enlarged, and the distance between them is greatly shortened"
+"ni v merilu: Zemlja in Sonce sta močno povečana, razdalja med njima pa zelo skrajšana":"not to scale: the Earth and the Sun are greatly enlarged, and the distance between them is greatly shortened",
+"⟨1⟩. ⟨2⟩":"⟨1⟩ ⟨2⟩",
+"⟨1⟩. ⟨2⟩.":"⟨1⟩/⟨2⟩",
+"J S":"S N",
+"h = 90° − 46,05° ⟨1⟩ ⟨2⟩° = ⟨3⟩°":"h = 90° − 46.05° ⟨1⟩ ⟨2⟩° = ⟨3⟩°"
 }

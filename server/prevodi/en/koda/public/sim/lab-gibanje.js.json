@@ -148,6 +148,7 @@
 "teče":"running",
 "premer":"diameter",
 "višina":"height",
+"krogla":"sphere",
 "Prosti pad: ⟨1⟩ na ⟨2⟩, svetlobna vrata ⟨3⟩ cm niže, žarek ⟨4⟩ mm iz navpičnice.":"Free fall: ⟨1⟩ on the ⟨2⟩, light gate ⟨3⟩ cm lower, beam ⟨4⟩ mm off the vertical.",
 "elektromagnetu":"electromagnet",
 "kleščah":"clamp",
@@ -185,6 +186,7 @@
 "4. Vrata in časovnik":"4. Gates and timer",
 "5. Zapiši":"5. Record",
 "Drugi Newtonov zakon za voziček in obešalo: ⟨1⟩, <i>g</i> = 9,806 m/s². Uteži razreda M3 (OIML R111-1). Pospešek iz hitrosti na vratih: ⟨2⟩. Ocene: kotalni upor, vztrajnost koles in škripca, trenje v ležaju, višina mize 90 cm.":"Newton's second law for the trolley and the hanger: ⟨1⟩, <i>g</i> = 9.806 m/s². Masses of class M3 (OIML R111-1). Acceleration from the speeds at the gates: ⟨2⟩. Estimates: rolling resistance, inertia of the wheels and the pulley, friction in the bearing, table height 90 cm.",
+"a = \\frac{m_\\mathrm{o}g - F_\\mathrm{tr}}{M + m_\\mathrm{o} + (I_\\mathrm{k} + I_\\text{š})/r^2}":"a = \\frac{m_\\mathrm{o}g - F_\\mathrm{tr}}{M + m_\\mathrm{o} + (I_\\mathrm{w} + I_\\mathrm{p})/r^2}",
 "Najprej izravnaj trenje. Nato utežice eno za drugo prestavljaj z vozička na obešalo in vsakič izmeri pospešek. Je graf a(F) premica skozi izhodišče? Kaj pokaže naklon? Kaj se zgodi, če vrata 2 postaviš na 105 cm?":"First compensate for friction. Then move the masses one by one from the trolley to the hanger and measure the acceleration each time. Is the graph a(F) a line through the origin? What does the gradient show? What happens if you put gate 2 at 105 cm?",
 "Na vozičku ni več utežic.":"There are no more masses on the trolley.",
 "Na vozičku ⟨1⟩ × 10⟨2⟩g⟨3⟩, na obešalu 10⟨4⟩g + ⟨5⟩ × 10⟨6⟩g = <b>⟨7⟩⟨8⟩g</b>, v škatli ⟨9⟩. Skupaj v gibanju: <b>⟨10⟩⟨11⟩g</b>.":"On the trolley ⟨1⟩ × 10⟨2⟩g⟨3⟩, on the hanger 10⟨4⟩g + ⟨5⟩ × 10⟨6⟩g = <b>⟨7⟩⟨8⟩g</b>, in the box ⟨9⟩. Total in motion: <b>⟨10⟩⟨11⟩g</b>.",
@@ -273,5 +275,6 @@
 "ŠTOPARICA":"STOPWATCH",
 "Nihalo: ⟨1⟩ na niti, dolžina ⟨2⟩ cm, odmik ⟨3⟩°. ⟨4⟩":"Pendulum: ⟨1⟩ on a string, length ⟨2⟩ cm, displacement ⟨3⟩°. ⟨4⟩",
 "Niha.":"It is swinging.",
-"Miruje v odmaknjeni legi.":"It is at rest in the displaced position."
+"Miruje v odmaknjeni legi.":"It is at rest in the displaced position.",
+"POSNETEK ×0,1":"SLOW MOTION ×0.1"
 }

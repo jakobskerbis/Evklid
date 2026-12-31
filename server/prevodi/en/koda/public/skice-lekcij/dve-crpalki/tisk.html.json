@@ -1,0 +1,12 @@
+{
+"cev":"tube",
+"Črpalki ob času 0,00 s: A 50,0 J, cev 5,3 J, B 0,0 J.":"The pumps at time 0.00 s: A 50.0 J, pipe 5.3 J, B 0.0 J.",
+"odmik A [mm]":"displacement A [mm]",
+"odmik B [mm]":"displacement B [mm]",
+"cev 5,3 J":"pipe 5.3 J",
+"Načina ob času 0,00 s: 1. način 25,0 J, 2. način 30,3 J.":"The modes at time 0.00 s: mode 1 25.0 J, mode 2 30.3 J.",
+"1. način: skupaj [mm]":"mode 1: together [mm]",
+"2. način: nasprotno [mm]":"mode 2: opposite [mm]",
+"1. način 25,0 J":"mode 1 25.0 J",
+"2. način 30,3 J":"mode 2 30.3 J"
+}

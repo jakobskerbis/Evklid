@@ -225,6 +225,7 @@
 "Koncentrirana raztopina ⟨1⟩ ima masni delež $⟨2⟩$ $⟨3⟩\\ \\%$ in gostoto $⟨4⟩$.":"A concentrated solution of ⟨1⟩ has a mass fraction of $⟨2⟩$ of $⟨3⟩\\ \\%$ and a density of $⟨4⟩$.",
 "Vzemimo $V = 1\\ \\mathrm{L} = 1000\\ \\mathrm{mL}$: $m_{raztopine} = \\rho V = ⟨1⟩ \\cdot 1000\\ \\mathrm{g} = ⟨2⟩$":"Take $V = 1\\ \\mathrm{L} = 1000\\ \\mathrm{mL}$: $m_\\text{solution} = \\rho V = ⟨1⟩ \\cdot 1000\\ \\mathrm{g} = ⟨2⟩$",
 "$m(⟨1⟩) = w \\cdot m_{raztopine} = ⟨2⟩ \\cdot ⟨3⟩ ⟨4⟩$":"$m(⟨1⟩) = w \\cdot m_\\text{solution} = ⟨2⟩ \\cdot ⟨3⟩ ⟨4⟩$",
+"$n = \\dfrac{m}{M} ⟨1⟩$ v $1\\ \\mathrm{L}$":"$n = \\dfrac{m}{M} ⟨1⟩$ in $1\\ \\mathrm{L}$",
 "⟨1⟩ Kolikšna je njena množinska koncentracija? ⟨2⟩. ⟨3⟩":"⟨1⟩ What is its amount concentration? ⟨2⟩. ⟨3⟩",
 "Gostota je v g/mL: preračunaj na 1 L = 1000 mL.":"The density is in g/mL: convert to 1 L = 1000 mL.",
 "Upoštevaj gostoto: 1 L raztopine nima mase 1000 g.":"Take the density into account: 1 L of the solution does not have a mass of 1000 g.",
@@ -314,6 +315,5 @@
 "Koliko miligramov ⟨1⟩ ($⟨2⟩$) moramo raztopiti v vodi, da dobimo $⟨3⟩$ raztopine s pH $⟨4⟩$ pri $25\\ {}^\\circ\\mathrm{C}$? ⟨5⟩. ⟨6⟩":"How many milligrams of ⟨1⟩ ($⟨2⟩$) do we have to dissolve in water to obtain $⟨3⟩$ of a solution with a pH of $⟨4⟩$ at $25\\ {}^\\circ\\mathrm{C}$? ⟨5⟩. ⟨6⟩",
 "Iz pH dobiš $[\\mathrm{H_3O^+}]$; za bazo potrebuješ $[\\mathrm{OH^-}]$ iz pOH.":"From the pH you get $[\\mathrm{H_3O^+}]$; for the base you need $[\\mathrm{OH^-}]$ from the pOH.",
 "Rezultat pretvori iz g v mg.":"Convert the result from g to mg.",
-"Iz pH izračunaj pOH in koncentracijo hidroksidnih ionov.":"Calculate the pOH and the concentration of hydroxide ions from the pH.",
-"$n = \\dfrac{m}{M} ⟨1⟩$ v $1\\ \\mathrm{L}$":"$n = \\dfrac{m}{M} ⟨1⟩$ in $1\\ \\mathrm{L}$"
+"Iz pH izračunaj pOH in koncentracijo hidroksidnih ionov.":"Calculate the pOH and the concentration of hydroxide ions from the pH."
 }

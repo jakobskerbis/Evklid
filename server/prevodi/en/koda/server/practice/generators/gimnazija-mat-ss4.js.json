@@ -76,6 +76,7 @@
 "stole":"chairs",
 "stolov":"chairs",
 "Razred, v katerem ⟨1⟩ $⟨2⟩$ ⟨3⟩, izbira predsednika, tajnika in blagajnika. Na koliko načinov lahko izbere?":"A class of $⟨2⟩$ ⟨3⟩ is electing a president, a secretary and a treasurer. In how many ways can it choose them?",
+"je":"is",
 "sta":"are",
 "dijak":"student",
 "dijaka":"students",
@@ -649,6 +650,5 @@
 "Od vseh ekip odštej tiste, v katerih sta oba.":"From all the teams, subtract those that include both.",
 "Vseh ekip: $\\dbinom{⟨1⟩}{⟨2⟩} = ⟨3⟩$\nEkip z obema: $\\dbinom{⟨4⟩}{⟨5⟩} = ⟨6⟩$\n$N = ⟨7⟩ - ⟨8⟩ = ⟨9⟩$":"All teams: $\\dbinom{⟨1⟩}{⟨2⟩} = ⟨3⟩$\nTeams with both: $\\dbinom{⟨4⟩}{⟨5⟩} = ⟨6⟩$\n$N = ⟨7⟩ - ⟨8⟩ = ⟨9⟩$",
 "\\text{vstavljenih} = ⟨1⟩":"\\text{inserted} = ⟨1⟩",
-"je":"is",
 "juh":"soups"
 }

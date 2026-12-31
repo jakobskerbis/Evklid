@@ -1,9 +1,12 @@
 {
+"/^Nadel si si zaščitna očala/":"/^You put on your safety goggles/",
+"/Pena je prelila bučko|Pena je prišla v cevko|Zamašek je izletel/":"/The foam overflowed the flask|Foam got into the tube|The bung (?:has )?(?:flew|shot|popped|blew|flown|blown)/",
 "Masa sode bikarbone v vzorcu":"Mass of baking soda in a sample",
 "V bučki na tehtnici je vzorec sode bikarbone (NaHCO₃) neznane mase, manjše od 1,5 g. Nadeni si zaščitna očala in v bučko nalij presežek kisline, na primer 30 mL kisa. Bučka naj ostane odprta. Maso bučke zapisuj, dokler se ne ustali, vsaj 5 minut po začetku reakcije. Iz izgube mase izračunaj maso NaHCO₃ v vzorcu in oceni napako meritve.":"The flask on the balance contains a sample of baking soda (NaHCO₃) of unknown mass, less than 1.5 g. Put on your safety goggles and pour an excess of acid into the flask, for example 30 mL of vinegar. Leave the flask open. Record the mass of the flask until it settles, for at least 5 minutes after the start of the reaction. From the loss of mass calculate the mass of NaHCO₃ in the sample and estimate the error of the measurement.",
 "Zaščitna očala si nadel, preden si nalil kislino":"You put on your safety goggles before you poured in the acid",
 "Kisline je bilo dovolj za ves vzorec (presežek)":"There was enough acid for the whole sample (excess)",
 "Bučka je bila odprta in nič se ni prelilo":"The flask was open and nothing spilled over",
 "zamašek":"bung",
+"brez zamaška":"no bung",
 "Maso si zapisoval vsaj 5 minut po začetku reakcije":"You recorded the mass for at least 5 minutes after the start of the reaction"
 }

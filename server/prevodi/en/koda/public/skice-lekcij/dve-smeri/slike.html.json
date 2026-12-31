@@ -1,0 +1,16 @@
+{
+"Skica: En začetek, dve gibanji":"Sketch: One start, two motions",
+"<b class=\"ime\">En začetek, dve gibanji</b>":"<b class=\"ime\">One start, two motions</b>",
+"<b>Naloga:</b> poišči začetek, iz katerega se umirita <b>obe</b> odstopanji. Koliko je takih začetkov?":"<b>Task:</b> find a start from which <b>both</b> deviations settle down. How many such starts are there?",
+"Povleci krog (ali uporabi puščice), nato premakni čas.":"Drag the circle (or use the arrow keys), then change the time.",
+"Fazna ravnina podjetij A in B":"Phase plane of companies A and B",
+"Začetek (x, y); levo in desno spreminjata x, gor in dol y":"Start (x, y); left and right change x, up and down change y",
+"Čas <i>t</i> =":"Time <i>t</i> =",
+"Nazaj na (3, 1)":"Back to (3, 1)",
+"Del":"Part",
+"Začetek":"Start",
+"Faktor":"Factor",
+"Zdaj":"Now",
+"<b>Opazi:</b> puščici se nikoli ne zasukata, le daljšata ali krajšata se, vsaka s svojim faktorjem. Pot točke je ukrivljena samo zato, ker sta faktorja različna.":"<b>Notice:</b> the arrows never turn, they only get longer or shorter, each with its own factor. The path of the point is curved only because the factors are different.",
+"Odstopanji sta v milijonih evrov, čas v letih. Majhna prazna kroga: dolžini puščic na začetku. Pikčasto: posebni smeri.":"The deviations are in millions of euros, time is in years. Small empty circles: the lengths of the arrows at the start. Dotted: special directions."
+}

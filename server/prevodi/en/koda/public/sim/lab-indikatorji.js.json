@@ -89,6 +89,7 @@
 "obarvan":"coloured",
 "suh":"dry",
 "v vzorcu":"in the sample",
+"zunaj":"outside",
 "sprana":"rinsed",
 "neoprana":"not rinsed",
 "rdeče zelje":"red cabbage",
@@ -194,5 +195,7 @@
 "Šest epruvet v vodnih kopelih: ⟨1⟩.":"Six test tubes in water baths: ⟨1⟩.",
 ", kapljica ⟨1⟩":", drop ⟨1⟩",
 "ploščica z jodovico: zadnje kapljice":"spotting tile with iodine solution: last drops",
-"slina":"saliva"
+"slina":"saliva",
+"⟨1⟩⟨2⟩":"⟨1⟩⟨2⟩",
+"⟨1⟩⟨2⟩⟨3⟩":"⟨1⟩⟨2⟩⟨3⟩"
 }

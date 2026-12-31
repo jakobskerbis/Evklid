@@ -1,7 +1,7 @@
 {
 "Rdeča krvnička (eritrocit)":"Red blood cell (erythrocyte)",
 "Dvojno vbočena ploščica s premerom 7,8 µm; oblika je izračunana iz enačbe Evansa in Funga. Zrela rdeča krvnička nima jedra in mitohondrijev, zato je v njej več prostora za hemoglobin, ki veže kisik. Molekule hemoglobina in sladkorne verige so močno povečane.":"A biconcave disc with a diameter of 7.8 µm; its shape is calculated from the equation of Evans and Fung. A mature red blood cell has no nucleus or mitochondria, so it has more room for haemoglobin, which binds oxygen. The haemoglobin molecules and the sugar chains are greatly enlarged.",
-"Izberi »Prerez« in z »Mere« primerjaj debelino krvničke ob robu in na sredini.":"Choose “Section” and use “Dimensions” to compare the thickness of the red blood cell at the edge and in the middle.",
+"Izberi »Prerez« in z »Mere« primerjaj debelino krvničke ob robu in na sredini.":"Choose “Cross-section” and use “Dimensions” to compare the thickness of the red blood cell at the edge and in the middle.",
 "membrana":"membrane",
 "Celična membrana":"Cell membrane",
 "Tanka prožna ovojnica iz dveh plasti maščob z beljakovinami; krvnička se z njo zvije in stisne skozi kapilare, ki so ožje od nje. Okno v njej je prozorno, debelina povečana.":"A thin flexible covering made of two layers of lipids with proteins; it lets the red blood cell bend and squeeze through capillaries that are narrower than the cell itself. The window in it is transparent, its thickness is enlarged.",
@@ -31,7 +31,7 @@
 "Prikaz":"View",
 "ena":"one",
 "Ena celica":"One cell",
-"Prerez":"Section",
+"Prerez":"Cross-section",
 "Skupek":"Group",
 "Mere":"Dimensions",
 "premer ⟨1⟩ µm · rob ⟨2⟩ µm · sredina ⟨3⟩ µm":"diameter ⟨1⟩ µm · edge ⟨2⟩ µm · middle ⟨3⟩ µm",

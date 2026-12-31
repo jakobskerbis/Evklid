@@ -5,6 +5,7 @@
 "Samo drugi način: črpalki nihata nasprotno in enako močno. Energija se med njima ne seli.":"Only the second mode: the pumps oscillate in opposite directions and equally strongly. No energy moves between them.",
 "Vzbujena sta oba načina. Po ⟨1⟩ s si črpalki zamenjata amplitudi: A gre ⟨2⟩ na ⟨3⟩ mm, B ⟨4⟩ na ⟨5⟩ mm.⟨6⟩":"Both modes are excited. After ⟨1⟩ s the pumps swap amplitudes: A goes from ⟨5⟩ to ⟨3⟩ mm, B from ⟨3⟩ to ⟨5⟩ mm.⟨6⟩",
 " Na sliki je šele začetek.":" The picture shows only the beginning.",
+"vzmet":"spring",
 "cev":"tube",
 "brez cevi":"no pipe",
 "odmik A":"displacement A",
@@ -21,5 +22,6 @@
 "ni selitve":"no transfer",
 "⟨1⟩ milimetrov":"⟨1⟩ millimetres",
 "Spusti":"Release",
-"Ustavi":"Stop"
+"Ustavi":"Stop",
+"1,4 s":"1.4 s"
 }

@@ -11,6 +11,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { enaBarva, kljucSkice, razcleniPaket, senca } from "../../public/skice-lekcij/paket.js";
 import { BRAND } from "../brand.js";
+import { prevediHtml } from "../prevodi/html.js";
+import { slovar } from "../prevodi/moduli.js";
 import { drawingText } from "../../public/risbe-izris.js";
 
 export const SKICE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../public/skice-lekcij");
@@ -23,7 +25,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 // Datoteke paketa v pomnilniku; znova le, ko se datoteka spremeni (kot lekcije: server/vsebina/textbook.js readLesson).
 const datoteke = new Map();
-function beri(pot, obdelaj = (s) => s) {
+function beri(pot, obdelaj = (s) => s, kljuc = pot) {
   let fd;
   try {
     fd = fs.openSync(pot, "r");
@@ -33,16 +35,22 @@ function beri(pot, obdelaj = (s) => s) {
   // Čas in vsebina iz iste odprte datoteke: zamenjava med branjem ne more shraniti nove vsebine pod starim časom.
   try {
     const mtime = fs.fstatSync(fd).mtimeMs;
-    const prej = datoteke.get(pot);
+    const prej = datoteke.get(kljuc);
     if (prej?.mtime === mtime) return prej.v;
     const v = obdelaj(fs.readFileSync(fd, "utf8"));
-    datoteke.set(pot, { mtime, v });
+    datoteke.set(kljuc, { mtime, v });
     return v;
   } finally {
     fs.closeSync(fd);
   }
 }
-const paket = (ime, datoteka) => beri(path.join(SKICE_DIR, ime, datoteka), razcleniPaket);
+// Angleško besedilo slik; slovar tiska ima samo odseke, ki jih slike.html nima (scripts/prevodi/skice.mjs).
+const slovarSlik = (ime) => ({ ...slovar(path.join(SKICE_DIR, ime, "slike.html")), ...slovar(path.join(SKICE_DIR, ime, "tisk.html")) });
+const paket = (ime, datoteka, jezik = "sl") => {
+  const pot = path.join(SKICE_DIR, ime, datoteka);
+  if (jezik !== "en") return beri(pot, razcleniPaket);
+  return beri(pot, (s) => razcleniPaket(prevediHtml(s, slovarSlik(ime))), `${pot}?en`);
+};
 
 // Barve za tisk: strani za tisk nimajo barv aplikacije (public/style.css), papir je svetel. Slika je ožja, da na stran
 // gre še besedilo. Slog pride za skupnim (osnova.css), da ga preglasi.
@@ -52,8 +60,8 @@ const SLOG_TISK =
 const vVrstico = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, " ").trim();
 
 function zaTisk({ paket: p, ime }, jezik) {
-  const slike = paket(p, "slike.html");
-  let telo = paket(p, "tisk.html")?.slike.get(ime) ?? slike?.slike.get(ime);
+  const slike = paket(p, "slike.html", jezik);
+  let telo = paket(p, "tisk.html", jezik)?.slike.get(ime) ?? slike?.slike.get(ime);
   if (!telo) return "";
   const slog = `${beri(path.join(SKICE_DIR, "osnova.css"))}\n${SLOG_TISK}\n${beri(path.join(SKICE_DIR, p, "slog.css"))}`;
   if (JE_SKICA.test(telo)) telo = telo.replace(/<\/(section|div)>$/, `<p class="v-aplikaciji">${jezik === "en" ? "This sketch moves in the app" : "Skica se premika v aplikaciji"} ${esc(BRAND.name)}.</p></$1>`);

@@ -1,0 +1,15 @@
+{
+"Skica: Kdaj zanka sama zaniha":"Sketch: When a loop starts oscillating by itself",
+"<b class=\"ime\">Kdaj zanka sama zaniha</b>":"<b class=\"ime\">When a loop starts oscillating by itself</b>",
+"<b>Napovej:</b> kam se pomaknejo ničle, ko zanka odmike popravlja močneje, in pri katerem ojačenju odmik ne zamre več?":"<b>Predict:</b> where do the roots move when the loop corrects deviations more strongly, and at what gain does the deviation no longer die away?",
+"Povečuj <i>K</i>, nato poskusi še z dvema členoma.":"Increase <i>K</i>, then try it with two stages as well.",
+"Ojačenje zanke <i>K</i> =":"Loop gain <i>K</i> =",
+"Dva člena":"Two stages",
+"Trije členi":"Three stages",
+"Par ničel":"Pair of roots",
+"Realna ničla":"Real root",
+"Trajanje nihaja":"Duration of one oscillation",
+"Naslednji nihaj : prejšnji":"Next oscillation : previous one",
+"<b>Opazi:</b> realni del para določa, ali nihanje zamira, imaginarni del pa, kako hitro niha. Pri treh členih večji <i>K</i> spreminja oboje, pri dveh samo hitrost.":"<b>Notice:</b> the real part of the pair decides whether the oscillation dies away, and the imaginary part how fast it oscillates. With three stages a larger <i>K</i> changes both, with two only the speed.",
+"Na začetku je odmik na zadnjem kondenzatorju 1, na drugih 0. Drobno pikčasto: poti ničel, ko <i>K</i> raste od 0. Črtkano pri odzivu: ovojnica nihajočega dela. Krivulja, ki preseže 2, je odrezana.":"At the start the deviation on the last capacitor is 1 and on the others 0. Finely dotted: the paths of the roots as <i>K</i> grows from 0. Dashed in the response: the envelope of the oscillating part. A curve that goes above 2 is cut off."
+}

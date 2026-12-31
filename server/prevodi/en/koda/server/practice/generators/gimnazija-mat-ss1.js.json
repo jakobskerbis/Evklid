@@ -46,6 +46,7 @@
 "V preteklost: število bakterij je bilo manjše, zato deliš.":"Going into the past: there were fewer bacteria, so you divide.",
 "V eni uri se kultura podvoji večkrat.":"In one hour the culture doubles several times.",
 "Število bakterij v kulturi se podvoji ⟨1⟩. Zdaj ⟨2⟩ v kulturi $⟨3⟩$ ⟨4⟩. Koliko bakterij je bilo v kulturi pred ⟨5⟩?":"The number of bacteria in a culture doubles ⟨1⟩. The culture now contains $⟨3⟩$ ⟨4⟩. How many bacteria were in the culture ⟨5⟩ ago?",
+"je":"is",
 "sta":"are",
 "bakterija":"bacterium",
 "bakteriji":"bacteria",
@@ -167,6 +168,7 @@
 "\\dfrac{A}{B} \\text{ je definiran} \\iff B \\ne 0":"\\dfrac{A}{B} \\text{ is defined} \\iff B \\ne 0",
 "$⟨1⟩$ za vsak realni $x$":"$⟨1⟩$ for every real $x$",
 "Imenovalec je 0 pri $x = ⟨1⟩$":"The denominator is 0 at $x = ⟨1⟩$",
+"$ in $x = ":"$ and $x = ",
 "Imenovalec ni nikoli 0.":"The denominator is never 0.",
 "Izključenih števil: $⟨1⟩$":"Number of excluded values: $⟨1⟩$",
 "Za katero vrednost $x$ ima izraz $E = ⟨1⟩$ vrednost $⟨2⟩$?":"For which value of $x$ does the expression $E = ⟨1⟩$ have the value $⟨2⟩$?",
@@ -222,6 +224,7 @@
 "Koliko ur potrebuje drugi stroj sam?":"How many hours does the second machine need alone?",
 "uri":"hours",
 "urah":"hours",
+"⟨1⟩ v ⟨2⟩, ⟨3⟩ v ⟨4⟩. ⟨5⟩":"⟨1⟩ in ⟨2⟩, ⟨3⟩ in ⟨4⟩. ⟨5⟩",
 "Skupni čas ni povprečje obeh časov; skupaj delata hitreje kot vsak posebej.":"The time together is not the average of the two times; together they work faster than either one alone.",
 "Vsota $\\dfrac{1}{a} + \\dfrac{1}{b}$ je del dela v eni uri; čas je njena obratna vrednost.":"The sum $\\dfrac{1}{a} + \\dfrac{1}{b}$ is the fraction of the work done in one hour; the time is its reciprocal.",
 "Rezultat je v urah; pretvori ga v minute.":"The result is in hours; convert it to minutes.",
@@ -341,7 +344,5 @@
 "To je le števka desetic; vprašanje je celo število.":"This is only the tens digit; the question asks for the whole number.",
 "Naj bo $x$ števka desetic in $y$ števka enic. Število je $10x + y$, z zamenjanima števkama $10y + x$.":"Let $x$ be the tens digit and $y$ the units digit. The number is $10x + y$, and with the digits swapped $10y + x$.",
 "$(10y + x) - (10x + y) = ⟨1⟩$, torej $9(y - x) = ⟨2⟩$, $y - x = ⟨3⟩$":"$(10y + x) - (10x + y) = ⟨1⟩$, so $9(y - x) = ⟨2⟩$, $y - x = ⟨3⟩$",
-"Število: $⟨1⟩$":"Number: $⟨1⟩$",
-"⟨1⟩ v ⟨2⟩, ⟨3⟩ v ⟨4⟩. ⟨5⟩":"⟨1⟩ in ⟨2⟩, ⟨3⟩ in ⟨4⟩. ⟨5⟩",
-"$ in $x = ":"$ and $x = "
+"Število: $⟨1⟩$":"Number: $⟨1⟩$"
 }

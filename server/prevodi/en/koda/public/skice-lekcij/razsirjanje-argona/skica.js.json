@@ -2,6 +2,7 @@
 "tlak (bar)":"pressure (bar)",
 "prostornina (L)":"volume (L)",
 "začetek":"start",
+"konec":"end",
 "izoterma: tlak plina":"isotherm: gas pressure",
 "⟨1⟩ bar, plin se razširi do ⟨2⟩ litra":"⟨1⟩ bar, the gas expands to ⟨2⟩ litres",
 "Zunanji tlak je ves čas 1 bar. Za vrnitev v enem koraku ga moraš dvigniti na 10 bar, zato vložiš desetkrat toliko dela.":"The external pressure is 1 bar all the time. To return in one step you must raise it to 10 bar, so you put in ten times as much work.",
