@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `19ded467ef`. Vsebina nazadnje spremenjena: 2026-12-31 08:00 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6f13cd5aa2`. Vsebina nazadnje spremenjena: 2026-12-31 08:49 UTC.
 
 ## Prevedi cel Evklid v angleščino
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
 - **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Pregled unc1-6, zelen CI, združi z [nujno], preveri evklid.app, nato ostanki (docs/prevodi.md)
-- **Veja:** `(ločen HEAD)` na `a755971b8dc8`
+- **Naslednji korak:** Preveri evklid.app kot angleški učenec, sporoči j; nato ostanki: lastne izpitne pole, razrezi v strani-en.js linearno, napake v slovenskih izvirnikih v register
+- **Veja:** `claude/project-thread-kz8mvz` na `cba4e186ee66`
 
 ## Prenovi vizualne elemente Evklida
 
@@ -98,7 +98,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 
@@ -120,7 +120,6 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1729](https://github.com/jakobskerbis/Evklid/pull/1729) [nujno] Evklid v angleščini, prvi del: lekcije OŠ in SŠ, naloge, simulacije, 3D, strani · veja `claude/project-thread-kz8mvz`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
