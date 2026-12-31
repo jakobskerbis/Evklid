@@ -1,5 +1,5 @@
 ---
-izvirnik: ce0079cb405e
+izvirnik: 7869cce99f32
 stanje: preverjeno
 avtor: AI
 ---
@@ -125,6 +125,13 @@ The areas after each week form a geometric sequence: $P_n = P_0 \cdot q^n$
 
 A student who writes the sequence $3$, $9$, $27$, $81$, $243$ and counts four steps also gets all three marks: every correct and clearly written path earns marks.
 
+:::simboli
+P_0 | initial covered area | | m^2 |
+P_n | covered area after $n$ weeks | P_n = P_0 \cdot q^n | m^2 |
+q | ratio (how many times the area increases in a week) | | – |
+n | number of weeks | | – |
+:::
+
 ### Example 2: an autumn day, shorter structured question, 7 marks, Paper 1
 
 The air temperature on an autumn day between 6:00 and 18:00 is described by the function $T(t) = -\frac{1}{4}t^2 + 3t + 2$, where $t$ is the time in hours since 6:00 and $T$ is the temperature in $°\mathrm{C}$.
@@ -154,6 +161,12 @@ Greatest value: $T'(t) = 0$. Quadratic inequality: zeros, then the sign.
 
 In b) Rok wrote “$t = 6$, it is warmest at 6:00”, and in c) he wrote only $4 < t < 8$ as the answer. By this mark scheme he gets $1 + 2 + 2 = 5$ out of $7$ marks. His calculations were correct, but he lost both of the last marks because he did not answer the question “when”.
 
+:::simboli
+T | air temperature | T(t) = -\frac{1}{4}t^2 + 3t + 2 | °C |
+T' | derivative of the temperature with respect to time | | °C/h |
+t | time in hours | | h |
+:::
+
 ### Example 3 (harder): river level after a downpour, Paper 1
 
 During a downpour the level of a river changes at a rate of $v(t) = 6t - t^2$ centimetres per hour, where $t$ is the time in hours since the start of the downpour. For how long does the level rise, and by how many centimetres does it go up in this time?
@@ -176,6 +189,14 @@ The water level rises where $v(t) > 0$. The rise: $\Delta h = \int_a^b v(t)\,dt$
 What is $\left[3t^2 - \frac{t^3}{3}\right]_0^6$, and by how much does the water level rise?
 ---
 $3 \cdot 36 - \frac{216}{3} = 108 - 72 = 36$, the water level rises by $36\,\mathrm{cm}$. Does it make sense: the greatest rate is $v(3) = 9\,\mathrm{cm/h}$, so in six hours the rise is less than $6 \cdot 9 = 54\,\mathrm{cm}$. The result $36\,\mathrm{cm}$ is below this limit.
+:::
+
+:::simboli
+v | rate of change of the water level | v(t) = 6t - t^2 | cm/h |
+t | time in hours | | h |
+\Delta h | rise of the water level | \Delta h = \int_a^b v(t)\,dt | cm |
+a, b | limits of the integral (start and end time) | | h |
+d | differential sign in the integral ($dt$) | | |
 :::
 
 ## Pogoste napake
@@ -278,6 +299,11 @@ The polynomial $p(x) = x^3 + ax^2 - 4x - 4$ is divisible by $x - 2$. Find $a$ an
 
 **Točkovanje:** $1$ mark for $a = 1$, $1$ mark for the factorisation (or Horner's method), $1$ mark for all three zeros.
 
+:::simboli
+p | polynomial | p(x) = x^3 + ax^2 - 4x - 4 | |
+a | coefficient of $x^2$ in the polynomial | | – |
+:::
+
 ### Question 5: short question, 2 marks, Paper 1 (no calculator)
 
 In an arithmetic sequence $a_3 = 7$ and $a_8 = 22$. Calculate the first term and the common difference of the sequence.
@@ -289,6 +315,15 @@ In an arithmetic sequence $a_3 = 7$ and $a_8 = 22$. Calculate the first term and
 3. Answer: $a_1 = 1$ and $d = 3$.
 
 **Točkovanje:** $1$ mark for the system of equations, $1$ mark for $a_1 = 1$ and $d = 3$.
+
+:::simboli
+a_n | general ($n$-th) term of the sequence | a_n = a_1 + (n - 1)d | – |
+a_1 | first term of the sequence | | – |
+a_3 | third term of the sequence | a_3 = a_1 + 2d | – |
+a_8 | eighth term of the sequence | a_8 = a_1 + 7d | – |
+d | common difference of the sequence | d = a_{n+1} - a_n | – |
+n | position of the term in the sequence | | – |
+:::
 
 ### Question 6: short question, 3 marks, Paper 1 (no calculator)
 
@@ -303,6 +338,11 @@ For which values of the parameter $m$ are the vectors $\vec a = (m, 2, -1)$ and 
 5. Answer: the vectors are perpendicular for $m = -4$ and for $m = 2$.
 
 **Točkovanje:** $1$ mark for the condition $\vec a \cdot \vec b = 0$, $1$ mark for the equation $m^2 + 2m - 8 = 0$, $1$ mark for both solutions.
+
+:::simboli
+m | parameter (the real number we are looking for) | | – |
+\vec a, \vec b | given vectors | | |
+:::
 
 ### Question 7: short question, 2 marks, Paper 1 (no calculator)
 
@@ -410,6 +450,14 @@ c) The forester has $155$ seedlings and uses all of them. How many rows does he 
 
 **Točkovanje:** a) $1$ mark; b) $1$ mark for the sum formula with $a_1$ and $d$ substituted, $1$ mark for simplifying; c) $1$ mark for the quadratic equation, $1$ mark for the solutions, $1$ mark for choosing $n = 10$ with an answer.
 
+:::simboli
+a_1 | number of spruces in the first row (first term) | | – |
+a_{10} | number of spruces in the tenth row | a_{10} = a_1 + 9d | – |
+d | how many more spruces each next row has (common difference) | | – |
+n | number of rows | | – |
+S_n | total number of spruces in the first $n$ rows | S_n = \frac{n}{2}\big(2a_1 + (n - 1)d\big) | – |
+:::
+
 ### Question 13: shorter structured question, 7 marks, Paper 1 (no calculator)
 
 The points $A(1, 2, 0)$, $B(2, 3, 0)$ and $C(1, 3, 1)$ are given.
@@ -448,6 +496,10 @@ d) Calculate the sum of all the coefficients of the expansion. (1 mark)
 
 **Točkovanje:** a) $1$ mark for the binomial theorem, $1$ mark for the power $x^{12 - 3k}$; b) $1$ mark for $k = 4$, $1$ mark for $240$; c) $1$ mark for $k = 3$, $1$ mark for $-160$; d) $1$ mark.
 
+:::simboli
+k | index of the term in the expansion, from $0$ to $6$ | | – | the first term has $k = 0$
+:::
+
 ### Question 15 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The functions $f(x) = \sin x$ and $g(x) = \sin 2x$ are given on the interval $[0, \pi]$.
@@ -470,6 +522,14 @@ c) Calculate the area of the region enclosed by the graphs of the functions $f$ 
 10. Answer: the solutions of the equation are $0$, $\frac{\pi}{3}$ and $\pi$; the graph of $g$ lies above the graph of $f$ on $\left(0, \frac{\pi}{3}\right)$; the area of the region is $\frac{5}{2}$.
 
 **Točkovanje:** a) $1$ mark for $\sin x\,(2 \cos x - 1) = 0$, $1$ mark for $0$ and $\pi$, $1$ mark for $\frac{\pi}{3}$; b) $1$ mark for the sign of the difference $g - f$, $1$ mark for the interval $\left(0, \frac{\pi}{3}\right)$; c) $1$ mark for splitting into two integrals with the right order of the functions, $1$ mark for the antiderivative, $1$ mark for $S_1 = \frac{1}{4}$, $1$ mark for $S_2 = \frac{9}{4}$, $1$ mark for $S = \frac{5}{2}$.
+
+:::simboli
+S | area of the region between the graphs | S = S_1 + S_2 | |
+S_1 | area of the left part (where the graph of $g$ is on top) | | |
+S_2 | area of the right part (where the graph of $f$ is on top) | | |
+F | antiderivative of the difference $g - f$ | F(x) = -\frac{1}{2}\cos 2x + \cos x | |
+d | differential sign in the integral ($dx$) | | |
+:::
 
 ### Question 16 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
@@ -494,6 +554,13 @@ d) From which term onwards do the terms of the sequence differ from the limit by
 **Točkovanje:** a) $1$ mark for the method, $1$ mark for the limit $2$; b) $1$ mark for the difference $a_{n+1} - a_n$, $1$ mark for the numerator $5$, $1$ mark for the conclusion; c) $1$ mark for the lower bound $\frac{3}{4}$, $1$ mark for the upper bound $2$ with a justification; d) $1$ mark for the inequality $\frac{5}{n + 3} < \frac{1}{100}$, $1$ mark for $n > 497$, $1$ mark for the answer $498$.
 
 Paper 2: $90$ minutes, with a basic calculator (no graphic or programmable one) and with a formula sheet. At Ordinary Level you answer Questions 17–30 ($60$ marks: $8$ short ones for $20$ and $6$ shorter structured ones for $40$), at Higher Level Questions 25–32 ($60$ marks). Keep intermediate results unrounded in the calculator and round only the final result, in the way the question requires.
+
+:::simboli
+a_n | general ($n$-th) term of the sequence | a_n = \frac{2n + 1}{n + 3} | – |
+a_{n+1} | the term after $a_n$ | | – |
+a_1 | first term of the sequence | | – |
+n | position of the term in the sequence | | – |
+:::
 
 ### Question 17: short question, 3 marks, Paper 2 (with a calculator)
 
@@ -521,6 +588,12 @@ In the year $2020$ a town had $12\,400$ inhabitants, and in $2025$ it had $13\,9
 
 **Točkovanje:** 1 mark for $a \approx 1.02310$; 1 mark for the prediction $17\,466$ (a result obtained with the rounded $a$ is also accepted).
 
+:::simboli
+N | number of inhabitants | N(t) = 12\,400 \cdot a^t | – |
+a | yearly growth factor (how many times the population grows in one year) | | – |
+t | number of years since $2020$ | | year |
+:::
+
 ### Question 19: short question, 3 marks, Paper 2 (with a calculator)
 
 The acidity of a solution is measured by $\text{pH} = -\log c$, where $c$ is the concentration of hydrogen ions in $\text{mol/l}$.
@@ -538,6 +611,14 @@ b) We dilute the solution so that the pH increases by $1.5$. By what factor does
 
 **Točkovanje:** a) 1 mark for $\text{pH} \approx 4.49$. b) 1 mark for the factor $10^{1.5} \approx 31.6$ and 1 mark for the concentration $1.01 \cdot 10^{-6}\,\text{mol/l}$.
 
+:::simboli
+c | concentration of hydrogen ions | | mol/l |
+c_1 | concentration before the dilution | | mol/l |
+c_2 | concentration after the dilution | | mol/l |
+a | number in front of the power in scientific notation | | – | $1 \leq a < 10$
+k | exponent of the power of $10$ in scientific notation | | – |
+:::
+
 ### Question 20: short question, 2 marks, Paper 2 (with a calculator)
 
 For eight days in a row Maja counted the push-ups she did: $12$, $15$, $11$, $18$, $14$, $16$, $13$, $19$. Calculate the arithmetic mean $\bar x$ and the standard deviation $\sigma$ of these eight data (divide the sum of the squared deviations by the number of data $N = 8$; round to two decimal places) and find how many of the data lie in the interval $(\bar x - \sigma, \bar x + \sigma)$.
@@ -552,6 +633,12 @@ For eight days in a row Maja counted the push-ups she did: $12$, $15$, $11$, $18
 
 **Točkovanje:** 1 mark for $\bar x = 14.75$ and $\sigma \approx 2.63$; 1 mark for the interval and $4$ data. The deviation $2.82$ (dividing by $N - 1$) does not earn the first mark; if you use it correctly to find the interval and $5$ data, the second mark for the method remains.
 
+:::simboli
+\bar x | arithmetic mean of the data | | – |
+\sigma | standard deviation of the data | | – |
+N | number of data values | | – |
+:::
+
 ### Question 21: short question, 3 marks, Paper 2 (with a calculator)
 
 A regular nonagon is inscribed in a circle with radius $5\,\text{cm}$. Calculate the side length and the area of the nonagon and what percentage of the area of the circle the nonagon covers. Round all the results to two decimal places.
@@ -565,6 +652,12 @@ A regular nonagon is inscribed in a circle with radius $5\,\text{cm}$. Calculate
 5. Answer: the side is approximately $3.42\,\text{cm}$ long, the area is approximately $72.31\,\text{cm}^2$, the nonagon covers approximately $92.07\,\%$ of the circle.
 
 **Točkovanje:** 1 mark for the side $3.42\,\text{cm}$, 1 mark for the area $72.31\,\text{cm}^2$ and 1 mark for the proportion $92.07\,\%$.
+
+:::simboli
+r | radius of the circle (also the leg of each triangle) | | cm |
+a | side of the nonagon | a = 2r \sin 20^\circ | cm |
+S | area of the nonagon | S = 9 \cdot \frac{r^2 \sin 40^\circ}{2} | cm^2 |
+:::
 
 ### Question 22: short question, 2 marks, Paper 2 (with a calculator)
 
@@ -595,6 +688,15 @@ The ellipse with equation $\dfrac{x^2}{16} + \dfrac{y^2}{9} = 1$ is given. The p
 
 **Točkovanje:** 1 mark for the foci, 1 mark for the distances $5.32$ and $2.68$ and 1 mark for the angle $74.7^\circ$.
 
+:::simboli
+a | semi-major axis of the ellipse | | |
+b | semi-minor axis of the ellipse | | |
+e | linear eccentricity (distance from the centre to a focus) | e = \sqrt{a^2 - b^2} | |
+F_1, F_2 | foci of the ellipse | | |
+T | point on the ellipse with abscissa $2$ | | |
+\varphi | angle between the segments from $T$ to the foci | | ° |
+:::
+
 ### Question 24: short question, 2 marks, Paper 2 (with a calculator)
 
 A cylindrical can has a volume of $0.5\,\text{l}$ and a height of $11\,\text{cm}$. Calculate the radius of the base (round to the nearest millimetre) and the surface area of the can (round to the nearest square centimetre).
@@ -606,6 +708,13 @@ A cylindrical can has a volume of $0.5\,\text{l}$ and a height of $11\,\text{cm}
 3. Answer: the radius is approximately $3.8\,\text{cm}$, the surface area is approximately $354\,\text{cm}^2$.
 
 **Točkovanje:** 1 mark for the radius $3.8\,\text{cm}$ and 1 mark for the surface area $354\,\text{cm}^2$ (with the rounded $r = 3.8\,\text{cm}$ we also accept $353\,\text{cm}^2$).
+
+:::simboli
+V | volume of the cylinder | V = \pi r^2 v | cm^3 |
+r | radius of the base | | cm |
+v | height of the cylinder | | cm |
+P | surface area of the cylinder | P = 2\pi r^2 + 2\pi r v | cm^2 |
+:::
 
 ### Question 25: shorter structured question, 7 marks, Paper 2 (with a calculator)
 
@@ -628,6 +737,16 @@ d) Calculate the distance from the vertex $A$ to the side $BC$. Round the result
 5. Answer: $|BC| \approx 74.1\,\text{m}$, $\angle ABC \approx 45.2^\circ$, the area is approximately $22.35\,\text{a}$, the distance from $A$ to $BC$ is approximately $60.4\,\text{m}$.
 
 **Točkovanje:** a) 1 mark for the set-up with the cosine rule, 1 mark for $74.1\,\text{m}$; b) 1 mark for the set-up with the sine rule (or the cosine rule), 1 mark for $45.2^\circ$; c) 1 mark for $S \approx 2234.6\,\text{m}^2$, 1 mark for $22.35\,\text{a}$; d) 1 mark for $60.4\,\text{m}$.
+
+:::simboli
+a | side $BC$ | | m |
+b | side $AC$ | | m |
+c | side $AB$ | | m |
+\alpha | angle at vertex $A$ | | ° |
+\beta | angle at vertex $B$ | | ° |
+S | area of the triangle | S = \frac{bc \sin \alpha}{2} | m^2 |
+v_a | height to side $a$ | v_a = \frac{2S}{a} | m |
+:::
 
 ### Question 26: shorter structured question, 6 marks, Paper 2 (with a calculator)
 
@@ -652,6 +771,13 @@ d) Calculate the rate of change of the temperature at time $t = 0$. Round the re
 
 **Točkovanje:** a) 1 mark for $90\,^\circ\text{C}$; b) 1 mark for the equation $e^{-10k} = \frac{38}{68}$ with taking logarithms, 1 mark for $k \approx 0.0582$; c) 1 mark for $t = \frac{1}{k}\ln\frac{68}{18}$, 1 mark for $22.8$ minutes; d) 1 mark for $T'(0) \approx -3.96\,^\circ\text{C/min}$.
 
+:::simboli
+T | temperature of the tea | T(t) = 22 + 68 \cdot e^{-kt} | °C |
+T' | rate of change of the temperature (derivative with respect to time) | T'(t) = -68k\,e^{-kt} | °C/min |
+t | time in minutes | | min |
+k | cooling constant | | 1/min | a larger $k$ means faster cooling
+:::
+
 ### Question 27: shorter structured question, 7 marks, Paper 2 (with a calculator)
 
 The cross-section of an irrigation channel is described by the parabola $y = 0.08x^2 - 2$ between its zeros (the units on both axes are metres, the $x$-axis is the water surface when the channel is full). The channel is $250\,\text{m}$ long.
@@ -674,6 +800,13 @@ d) Calculate the angle that the bank of the channel makes with the horizontal at
 6. Answer: width $10\,\text{m}$, depth $2\,\text{m}$; the cross-section measures approximately $13.33\,\text{m}^2$; there are approximately $3333\,\text{m}^3$ of water in the channel; the bank makes an angle of approximately $38.7^\circ$ with the horizontal.
 
 **Točkovanje:** a) 1 mark for the width $10\,\text{m}$ and the depth $2\,\text{m}$; b) 1 mark for the integral with limits $-5$ and $5$ and the right sign, 1 mark for the antiderivative, 1 mark for $13.33\,\text{m}^2$; c) 1 mark for $3333\,\text{m}^3$; d) 1 mark for $y'(5) = 0.8$ and 1 mark for the angle $38.7^\circ$.
+
+:::simboli
+S | area of the cross-section of the canal | | m^2 |
+V | volume of water in the full canal | V = S \cdot 250 | m^3 |
+\varphi | angle of inclination of the tangent at the edge of the canal | \tan \varphi = 0.8 | ° |
+d | differential sign in the integral ($dx$) | | |
+:::
 
 ### Question 28: shorter structured question, 6 marks, Paper 2 (with a calculator)
 
@@ -718,6 +851,14 @@ c) Calculate the greatest volume (round to the nearest cubic centimetre) and the
 
 **Točkovanje:** a) 1 mark for $r^2 = 400 - h^2$, 1 mark for $V(h)$ with the domain $0 < h < 20$; b) 1 mark for the derivative, 1 mark for $h \approx 11.55\,\text{cm}$ and 1 mark for justifying the maximum; c) 1 mark for $3225\,\text{cm}^3$, 1 mark for the angle $109.5^\circ$.
 
+:::simboli
+s | slant height of the cone | | cm |
+h | height of the cone | | cm |
+r | radius of the base | r^2 = s^2 - h^2 | cm |
+V | volume of the cone | V = \frac{\pi r^2 h}{3} | cm^3 |
+\varphi | apex angle of the axial section | \tan \frac{\varphi}{2} = \frac{r}{h} | ° |
+:::
+
 ### Question 30: shorter structured question, 7 marks, Paper 2 (with a calculator)
 
 A bank pays interest on deposits at an annual rate of $3.2\,\%$ (compound interest).
@@ -741,6 +882,14 @@ d) Instead of a single deposit you deposit $100\,\text{€}$ every month at the 
 7. Answer: a) $9664.25\,\text{€}$; b) $p_k \approx 0.2628\,\%$; c) after $23$ years; d) $7914.94\,\text{€}$.
 
 **Točkovanje:** a) 1 mark for $9664.25\,\text{€}$; b) 1 mark for $r_{12} = \sqrt[12]{1.032}$, 1 mark for $0.2628\,\%$; c) 1 mark for $n \ge \frac{\ln 2}{\ln 1.032} \approx 22.01$ and 1 mark for the answer $23$ years; d) 1 mark for the sum of the geometric sequence, 1 mark for $7914.94\,\text{€}$.
+
+:::simboli
+K_6 | balance after $6$ years | | € |
+r_{12} | monthly growth factor | r_{12}^{12} = 1.032 | – |
+p_k | equivalent monthly interest rate | p_k = (r_{12} - 1) \cdot 100\,\% | \% |
+n | number of years | | year |
+S_{72} | balance right after the $72$nd deposit | | € |
+:::
 
 ### Question 31 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
@@ -770,6 +919,19 @@ d) Write the equation of the tangent $t$ to the circle $K$ at the point $A$ and 
 
 **Točkovanje:** a) 1 mark for writing $(x - 3)^2 + (y - 2)^2 = 25$, 1 mark for $S(3, 2)$ and $r = 5$; b) 1 mark for the quadratic equation $y^2 - 7y + 10 = 0$ (or equivalent), 1 mark for $A(7, 5)$ and $B(-2, 2)$; c) 1 mark for the segment formula with the angle in radians, 1 mark for $\varphi \approx 143.13^\circ$ and 1 mark for $23.73$; d) 1 mark for the equation of the tangent, 1 mark for the angle $71.57^\circ$ and 1 mark for finding that the angle is half the central angle.
 
+:::simboli
+K | circle | | |
+p | line that intersects the circle | | |
+t | tangent to the circle at the point $A$ | | |
+S | centre of the circle | | |
+r | radius of the circle | | |
+\varphi | central angle $ASB$ | | ° | in the formula for the area of the segment it is in radians
+S_o | area of the circular segment | S_o = \frac{r^2}{2}(\varphi - \sin \varphi) | | angle in radians
+k_t | slope of the tangent | | – |
+k_p | slope of the line $p$ | | – |
+\delta | angle between the tangent and the line | \tan \delta = \left\lvert \frac{k_p - k_t}{1 + k_p k_t} \right\rvert | ° |
+:::
+
 ### Question 32 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 The concentration of a drug in the blood $t$ hours after taking it is described by the function $c(t) = 10t \cdot e^{-0.5t}$ (in $\text{mg/l}$), $t \ge 0$.
@@ -794,12 +956,26 @@ c) The average concentration during the first $6$ hours is $\bar c = \dfrac{1}{6
 
 **Točkovanje:** a) 1 mark for the derivative, 1 mark for $t = 2$ with a justification of the maximum, 1 mark for $7.36\,\text{mg/l}$; b) 1 mark for $c(7)$ and $c(8)$ with a justification (continuity, change of sign), 1 mark for the first step of bisection, 1 mark for the interval $[7, 7.25]$; c) 1 mark for the choice of $u$ and $dv$, 1 mark for the antiderivative, 1 mark for the value of the integral $4 - 16e^{-3}$, 1 mark for $\bar c \approx 5.34\,\text{mg/l}$.
 
+:::simboli
+c | concentration of the medicine in the blood | c(t) = 10t \cdot e^{-0.5t} | mg/l |
+c' | rate of change of the concentration (derivative with respect to time) | | |
+\bar c | average concentration in the first $6$ hours | \bar c = \frac{1}{6} \int_0^6 c(t)\,dt | mg/l |
+t | time after taking the medicine, in hours | | h |
+u, v | functions in integration by parts | \int u\,dv = uv - \int v\,du | |
+C | constant of integration | | |
+d | differential sign in the integral ($dt$) | | |
+:::
+
 ### Oral question 1
 
 :::premisli
 Define the logarithm and explain why the logarithm of a negative number is not defined.
 ---
 For $a > 0$, $a \neq 1$ and $x > 0$, $\log_a x$ is the exponent $y$ for which $a^y = x$. The power $a^y$ with a positive base is positive for every real $y$, so no power equals a negative number or $0$. That is why the logarithm is defined only for positive arguments, and why with logarithmic equations we always check the condition that the argument is positive.
+:::
+
+:::simboli
+a | base of the logarithm and of the power | | – | $a > 0$ and $a \neq 1$
 :::
 
 ### Oral question 2
@@ -810,12 +986,25 @@ When does a rational function have a horizontal asymptote, and how do you find i
 A rational function is the quotient of two polynomials. If the degree of the numerator is less than the degree of the denominator, the horizontal asymptote is $y = 0$. If the degrees are equal, the asymptote is $y = \frac{a}{b}$, where $a$ and $b$ are the leading coefficients of the numerator and the denominator. If the degree of the numerator is greater, there is no horizontal asymptote; if it is greater by $1$, the asymptote is an oblique line. The graph may also cross the horizontal asymptote, which we check with the equation $f(x) = \frac{a}{b}$.
 :::
 
+:::simboli
+a | leading coefficient of the numerator | | – |
+b | leading coefficient of the denominator | | – |
+:::
+
 ### Oral question 3
 
 :::premisli
 Derive the formula for the sum of the first $n$ terms of an arithmetic sequence.
 ---
 We write the sum twice, once from the first term forwards and once from the last term backwards: $S_n = a_1 + a_2 + \dots + a_n$ and $S_n = a_n + a_{n-1} + \dots + a_1$. We add the terms in the same positions: each pair has the sum $a_1 + a_n$, because one term increases by $d$ when the other decreases by $d$. There are $n$ pairs, so $2S_n = n(a_1 + a_n)$ and $S_n = \frac{n}{2}(a_1 + a_n)$. With $a_n = a_1 + (n - 1)d$ we also get $S_n = \frac{n}{2}\big(2a_1 + (n - 1)d\big)$.
+:::
+
+:::simboli
+S_n | sum of the first $n$ terms of the sequence | S_n = \frac{n}{2}(a_1 + a_n) | – |
+a_1 | first term of the sequence | | – |
+a_n | $n$-th (last) term in the sum | a_n = a_1 + (n - 1)d | – |
+d | common difference of the sequence | | – |
+n | number of terms | | – |
 :::
 
 ## Drugače: Korak za korakom s številkami
@@ -896,17 +1085,6 @@ stolpec: Question 4 | 5
 :::simboli
 m | time for a question | m = 1.5 \cdot k | min | minute-and-a-half rule
 k | number of marks of the question | | – |
-P_0 | initial covered area | | m^2 |
-P_n | covered area after $n$ weeks | P_n = P_0 \cdot q^n | m^2 |
-q | ratio (how many times the area increases in a week) | | – |
-n | number of weeks | | – |
-T | air temperature | T(t) = -\frac{1}{4}t^2 + 3t + 2 | °C |
-T' | derivative of the temperature with respect to time | | °C/h |
-t | time in hours | | h |
-v | rate of change of the water level | v(t) = 6t - t^2 | cm/h |
-\Delta h | rise of the water level | \Delta h = \int_a^b v(t)\,dt | cm |
-a, b | limits of the integral (start and end time) | | h |
-d | differential sign in the integral ($dt$) | | |
 :::
 
 <<RACUN

@@ -10,6 +10,7 @@ Koda: `public/formula-data.js` (slovar, `validIn`, `definitionsIn`), `public/ric
 ## 1. Vrstni red virov pomena
 
 1. **Oznake lekcije** (`:::simboli`, `content/lessons/README.md`): kar lekcija našteje, velja v vsej lekciji
+   (blok v podrazdelku `###` pa le v njem in namesto oznak lekcije, `public/obseg-oznak.js`)
    in pri nalogah, namigih in klepetu o odprti temi. Imajo prednost pred vsem drugim.
 2. **Definicija v istem besedilu** (kartica, naloga, razdelek lekcije, sporočilo inštruktorja):
    - »Naj bo $x_0 = …$«, »Označimo $…$«, »Vpeljemo/Uvedemo/Vzemimo $X = …$«, »kjer je $D = b^2 - 4ac$« velja

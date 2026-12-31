@@ -124,6 +124,13 @@ Površine po tednih so geometrijsko zaporedje: $P_n = P_0 \cdot q^n$
 
 Dijak, ki zapiše zaporedje $3$, $9$, $27$, $81$, $243$ in prešteje štiri korake, prav tako dobi vse tri točke: točkuje se vsaka pravilna in jasno zapisana pot.
 
+:::simboli
+P_0 | začetna pokrita površina | | m^2 |
+P_n | pokrita površina po $n$ tednih | P_n = P_0 \cdot q^n | m^2 |
+q | količnik (kolikokrat se površina poveča v tednu) | | – |
+n | število tednov | | – |
+:::
+
 ### Primer 2: jesenski dan, krajša strukturirana naloga, 7 točk, pola 1
 
 Temperaturo zraka v jesenskem dnevu med 6. in 18. uro opisuje funkcija $T(t) = -\frac{1}{4}t^2 + 3t + 2$, kjer je $t$ čas v urah od 6. ure, $T$ pa temperatura v $°\mathrm{C}$.
@@ -153,6 +160,12 @@ Največja vrednost: $T'(t) = 0$. Kvadratna neenačba: ničle, nato predznak.
 
 Rok je pri b) napisal »$t = 6$, najtopleje je ob 6. uri«, pri c) pa je za odgovor zapisal samo $4 < t < 8$. Po tem točkovniku dobi $1 + 2 + 2 = 5$ od $7$ točk. Računal je pravilno, a obe zadnji točki je izgubil, ker ni odgovoril na vprašanje »kdaj«.
 
+:::simboli
+T | temperatura zraka | T(t) = -\frac{1}{4}t^2 + 3t + 2 | °C |
+T' | odvod temperature po času | | °C/h |
+t | čas v urah | | h |
+:::
+
 ### Primer 3 (težji): vodostaj po nalivu, pola 1
 
 Med nalivom se vodostaj reke spreminja s hitrostjo $v(t) = 6t - t^2$ centimetrov na uro, kjer je $t$ čas v urah od začetka naliva. Koliko časa vodostaj narašča in za koliko centimetrov se v tem času dvigne?
@@ -175,6 +188,14 @@ Vodostaj narašča, kjer je $v(t) > 0$. Dvig: $\Delta h = \int_a^b v(t)\,dt$
 Koliko je $\left[3t^2 - \frac{t^3}{3}\right]_0^6$ in za koliko se dvigne vodostaj?
 ---
 $3 \cdot 36 - \frac{216}{3} = 108 - 72 = 36$, vodostaj se dvigne za $36\,\mathrm{cm}$. Smiselnost: največja hitrost je $v(3) = 9\,\mathrm{cm/h}$, v šestih urah torej manj kot $6 \cdot 9 = 54\,\mathrm{cm}$. Rezultat $36\,\mathrm{cm}$ je pod to mejo.
+:::
+
+:::simboli
+v | hitrost spreminjanja vodostaja | v(t) = 6t - t^2 | cm/h |
+t | čas v urah | | h |
+\Delta h | dvig vodostaja | \Delta h = \int_a^b v(t)\,dt | cm |
+a, b | meji integrala (začetni in končni čas) | | h |
+d | oznaka diferenciala v integralu ($dt$) | | |
 :::
 
 ## Pogoste napake
@@ -277,6 +298,11 @@ Polinom $p(x) = x^3 + ax^2 - 4x - 4$ je deljiv z $x - 2$. Določite $a$ in vse n
 
 **Točkovanje:** $1$ točka za $a = 1$, $1$ točka za razcep (ali Hornerjev algoritem), $1$ točka za vse tri ničle.
 
+:::simboli
+p | polinom | p(x) = x^3 + ax^2 - 4x - 4 | |
+a | koeficient polinoma pri $x^2$ | | – |
+:::
+
 ### Naloga 5: kratka naloga, 2 točki, pola 1 (brez računala)
 
 V aritmetičnem zaporedju je $a_3 = 7$ in $a_8 = 22$. Izračunajte prvi člen in diferenco zaporedja.
@@ -288,6 +314,15 @@ V aritmetičnem zaporedju je $a_3 = 7$ in $a_8 = 22$. Izračunajte prvi člen in
 3. Odgovor: $a_1 = 1$ in $d = 3$.
 
 **Točkovanje:** $1$ točka za sistem enačb, $1$ točka za $a_1 = 1$ in $d = 3$.
+
+:::simboli
+a_n | splošni ($n$-ti) člen zaporedja | a_n = a_1 + (n - 1)d | – |
+a_1 | prvi člen zaporedja | | – |
+a_3 | tretji člen zaporedja | a_3 = a_1 + 2d | – |
+a_8 | osmi člen zaporedja | a_8 = a_1 + 7d | – |
+d | diferenca zaporedja | d = a_{n+1} - a_n | – |
+n | zaporedna številka člena | | – |
+:::
 
 ### Naloga 6: kratka naloga, 3 točke, pola 1 (brez računala)
 
@@ -302,6 +337,11 @@ Za katere vrednosti parametra $m$ sta vektorja $\vec a = (m, 2, -1)$ in $\vec b 
 5. Odgovor: vektorja sta pravokotna za $m = -4$ in za $m = 2$.
 
 **Točkovanje:** $1$ točka za pogoj $\vec a \cdot \vec b = 0$, $1$ točka za enačbo $m^2 + 2m - 8 = 0$, $1$ točka za obe rešitvi.
+
+:::simboli
+m | parameter (iskano realno število) | | – |
+\vec a, \vec b | dana vektorja | | |
+:::
 
 ### Naloga 7: kratka naloga, 2 točki, pola 1 (brez računala)
 
@@ -409,6 +449,14 @@ c) Gozdar ima $155$ sadik in porabi vse. Koliko vrst zasadi? (3 točke)
 
 **Točkovanje:** a) $1$ točka; b) $1$ točka za formulo za vsoto z vstavljenima $a_1$ in $d$, $1$ točka za poenostavitev; c) $1$ točka za kvadratno enačbo, $1$ točka za rešitvi, $1$ točka za izbiro $n = 10$ z odgovorom.
 
+:::simboli
+a_1 | število smrek v prvi vrsti (prvi člen zaporedja) | | – |
+a_{10} | število smrek v deseti vrsti | a_{10} = a_1 + 9d | – |
+d | za koliko smrek je v vsaki naslednji vrsti več (diferenca) | | – |
+n | število vrst | | – |
+S_n | število vseh smrek v prvih $n$ vrstah | S_n = \frac{n}{2}\big(2a_1 + (n - 1)d\big) | – |
+:::
+
 ### Naloga 13: krajša strukturirana naloga, 7 točk, pola 1 (brez računala)
 
 Dane so točke $A(1, 2, 0)$, $B(2, 3, 0)$ in $C(1, 3, 1)$.
@@ -447,6 +495,10 @@ d) Izračunajte vsoto vseh koeficientov razvoja. (1 točka)
 
 **Točkovanje:** a) $1$ točka za binomski izrek, $1$ točka za potenco $x^{12 - 3k}$; b) $1$ točka za $k = 4$, $1$ točka za $240$; c) $1$ točka za $k = 3$, $1$ točka za $-160$; d) $1$ točka.
 
+:::simboli
+k | zaporedna številka člena v razvoju, od $0$ do $6$ | | – | prvi člen ima $k = 0$
+:::
+
 ### Naloga 15 (višja raven): strukturirana naloga, 10 točk, pola 1 (brez računala)
 
 Dani sta funkciji $f(x) = \sin x$ in $g(x) = \sin 2x$ na intervalu $[0, \pi]$.
@@ -469,6 +521,14 @@ c) Izračunajte ploščino lika, ki ga grafa funkcij $f$ in $g$ omejujeta na int
 10. Odgovor: rešitve enačbe so $0$, $\frac{\pi}{3}$ in $\pi$; graf $g$ leži nad grafom $f$ na $\left(0, \frac{\pi}{3}\right)$; ploščina lika je $\frac{5}{2}$.
 
 **Točkovanje:** a) $1$ točka za $\sin x\,(2 \cos x - 1) = 0$, $1$ točka za $0$ in $\pi$, $1$ točka za $\frac{\pi}{3}$; b) $1$ točka za predznak razlike $g - f$, $1$ točka za interval $\left(0, \frac{\pi}{3}\right)$; c) $1$ točka za razdelitev na dva integrala s pravim vrstnim redom funkcij, $1$ točka za primitivno funkcijo, $1$ točka za $S_1 = \frac{1}{4}$, $1$ točka za $S_2 = \frac{9}{4}$, $1$ točka za $S = \frac{5}{2}$.
+
+:::simboli
+S | ploščina lika med grafoma | S = S_1 + S_2 | |
+S_1 | ploščina levega dela lika (kjer je graf $g$ zgoraj) | | |
+S_2 | ploščina desnega dela lika (kjer je graf $f$ zgoraj) | | |
+F | primitivna funkcija razlike $g - f$ | F(x) = -\frac{1}{2}\cos 2x + \cos x | |
+d | oznaka diferenciala v integralu ($dx$) | | |
+:::
 
 ### Naloga 16 (višja raven): strukturirana naloga, 10 točk, pola 1 (brez računala)
 
@@ -493,6 +553,13 @@ d) Od katerega člena naprej se členi zaporedja od limite razlikujejo za manj k
 **Točkovanje:** a) $1$ točka za postopek, $1$ točka za limito $2$; b) $1$ točka za razliko $a_{n+1} - a_n$, $1$ točka za števec $5$, $1$ točka za sklep; c) $1$ točka za spodnjo mejo $\frac{3}{4}$, $1$ točka za zgornjo mejo $2$ z utemeljitvijo; d) $1$ točka za neenačbo $\frac{5}{n + 3} < \frac{1}{100}$, $1$ točka za $n > 497$, $1$ točka za odgovor $498$.
 
 Pola 2: $90$ minut, z osnovnim računalom (brez grafičnega in programirljivega) in s prilogo s formulami. Na osnovni ravni rešiš Naloge 17–30 ($60$ točk: $8$ kratkih za $20$ in $6$ krajših strukturiranih za $40$), na višji ravni Naloge 25–32 ($60$ točk). Vmesne rezultate hrani v računalu nezaokrožene, zaokroži šele končni rezultat, in to tako, kot zahteva naloga.
+
+:::simboli
+a_n | splošni ($n$-ti) člen zaporedja | a_n = \frac{2n + 1}{n + 3} | – |
+a_{n+1} | člen, ki sledi členu $a_n$ | | – |
+a_1 | prvi člen zaporedja | | – |
+n | zaporedna številka člena | | – |
+:::
 
 ### Naloga 17: kratka naloga, 3 točke, pola 2 (z računalom)
 
@@ -520,6 +587,12 @@ Mesto je imelo leta $2020$ $12\,400$ prebivalcev, leta $2025$ pa $13\,900$. Pred
 
 **Točkovanje:** 1 točka za $a \approx 1{,}02310$; 1 točka za napoved $17\,466$ (sprejmemo tudi rezultat, dobljen z zaokroženim $a$).
 
+:::simboli
+N | število prebivalcev | N(t) = 12\,400 \cdot a^t | – |
+a | letni faktor rasti (kolikokrat se število prebivalcev poveča v enem letu) | | – |
+t | število let od leta $2020$ | | leto |
+:::
+
 ### Naloga 19: kratka naloga, 3 točke, pola 2 (z računalom)
 
 Kislost raztopine merimo s $\text{pH} = -\log c$, kjer je $c$ koncentracija vodikovih ionov v $\text{mol/l}$.
@@ -537,6 +610,14 @@ b) Raztopino razredčimo, da se pH poveča za $1{,}5$. Kolikokrat se zmanjša ko
 
 **Točkovanje:** a) 1 točka za $\text{pH} \approx 4{,}49$. b) 1 točka za faktor $10^{1{,}5} \approx 31{,}6$ in 1 točka za koncentracijo $1{,}01 \cdot 10^{-6}\,\text{mol/l}$.
 
+:::simboli
+c | koncentracija vodikovih ionov | | mol/l |
+c_1 | koncentracija pred redčenjem | | mol/l |
+c_2 | koncentracija po redčenju | | mol/l |
+a | število pred potenco v znanstvenem zapisu | | – | $1 \leq a < 10$
+k | eksponent potence števila $10$ v znanstvenem zapisu | | – |
+:::
+
 ### Naloga 20: kratka naloga, 2 točki, pola 2 (z računalom)
 
 Maja je osem dni zapored štela sklece, ki jih je naredila: $12$, $15$, $11$, $18$, $14$, $16$, $13$, $19$. Izračunajte aritmetično sredino $\bar x$ in standardni odklon $\sigma$ teh osmih podatkov (vsoto kvadratov odklonov delite s številom podatkov $N = 8$; zaokrožite na dve decimalni mesti) ter ugotovite, koliko podatkov leži na intervalu $(\bar x - \sigma, \bar x + \sigma)$.
@@ -551,6 +632,12 @@ Maja je osem dni zapored štela sklece, ki jih je naredila: $12$, $15$, $11$, $1
 
 **Točkovanje:** 1 točka za $\bar x = 14{,}75$ in $\sigma \approx 2{,}63$; 1 točka za interval in $4$ podatke. Odklon $2{,}82$ (deljenje z $N - 1$) ne dobi prve točke; če z njim pravilno določiš interval in $5$ podatkov, druga točka za postopek ostane.
 
+:::simboli
+\bar x | aritmetična sredina podatkov | | – |
+\sigma | standardni odklon podatkov | | – |
+N | število podatkov | | – |
+:::
+
 ### Naloga 21: kratka naloga, 3 točke, pola 2 (z računalom)
 
 Pravilni devetkotnik je včrtan v krog s polmerom $5\,\text{cm}$. Izračunajte dolžino stranice in ploščino devetkotnika ter kolikšen odstotek ploščine kroga pokriva devetkotnik. Vse rezultate zaokrožite na dve decimalni mesti.
@@ -564,6 +651,12 @@ Pravilni devetkotnik je včrtan v krog s polmerom $5\,\text{cm}$. Izračunajte d
 5. Odgovor: stranica meri približno $3{,}42\,\text{cm}$, ploščina je približno $72{,}31\,\text{cm}^2$, devetkotnik pokriva približno $92{,}07\,\%$ kroga.
 
 **Točkovanje:** 1 točka za stranico $3{,}42\,\text{cm}$ in po 1 točka za ploščino $72{,}31\,\text{cm}^2$ ter za delež $92{,}07\,\%$.
+
+:::simboli
+r | polmer kroga (tudi krak trikotnika) | | cm |
+a | stranica devetkotnika | a = 2r \sin 20^\circ | cm |
+S | ploščina devetkotnika | S = 9 \cdot \frac{r^2 \sin 40^\circ}{2} | cm^2 |
+:::
 
 ### Naloga 22: kratka naloga, 2 točki, pola 2 (z računalom)
 
@@ -594,6 +687,15 @@ Dana je elipsa z enačbo $\dfrac{x^2}{16} + \dfrac{y^2}{9} = 1$. Točka $T$ lež
 
 **Točkovanje:** 1 točka za gorišči, 1 točka za razdalji $5{,}32$ in $2{,}68$ ter 1 točka za kot $74{,}7^\circ$.
 
+:::simboli
+a | velika polos elipse | | |
+b | mala polos elipse | | |
+e | linearna ekscentričnost (razdalja od središča do gorišča) | e = \sqrt{a^2 - b^2} | |
+F_1, F_2 | gorišči elipse | | |
+T | točka na elipsi z absciso $2$ | | |
+\varphi | kot med daljicama od točke $T$ do gorišč | | ° |
+:::
+
 ### Naloga 24: kratka naloga, 2 točki, pola 2 (z računalom)
 
 Pločevinka valjaste oblike ima prostornino $0{,}5\,\text{l}$ in višino $11\,\text{cm}$. Izračunajte polmer osnovne ploskve (zaokrožite na milimeter) in površino pločevinke (zaokrožite na kvadratni centimeter).
@@ -605,6 +707,13 @@ Pločevinka valjaste oblike ima prostornino $0{,}5\,\text{l}$ in višino $11\,\t
 3. Odgovor: polmer meri približno $3{,}8\,\text{cm}$, površina je približno $354\,\text{cm}^2$.
 
 **Točkovanje:** 1 točka za polmer $3{,}8\,\text{cm}$ in 1 točka za površino $354\,\text{cm}^2$ (z zaokroženim $r = 3{,}8\,\text{cm}$ sprejmemo tudi $353\,\text{cm}^2$).
+
+:::simboli
+V | prostornina valja | V = \pi r^2 v | cm^3 |
+r | polmer osnovne ploskve | | cm |
+v | višina valja | | cm |
+P | površina valja | P = 2\pi r^2 + 2\pi r v | cm^2 |
+:::
 
 ### Naloga 25: krajša strukturirana naloga, 7 točk, pola 2 (z računalom)
 
@@ -627,6 +736,16 @@ d) Izračunajte razdaljo od oglišča $A$ do stranice $BC$. Rezultat zaokrožite
 5. Odgovor: $|BC| \approx 74{,}1\,\text{m}$, $\angle ABC \approx 45{,}2^\circ$, ploščina je približno $22{,}35\,\text{a}$, razdalja od $A$ do $BC$ je približno $60{,}4\,\text{m}$.
 
 **Točkovanje:** a) 1 točka za nastavek s kosinusnim izrekom, 1 točka za $74{,}1\,\text{m}$; b) 1 točka za nastavek s sinusnim izrekom (ali kosinusnim), 1 točka za $45{,}2^\circ$; c) 1 točka za $S \approx 2234{,}6\,\text{m}^2$, 1 točka za $22{,}35\,\text{a}$; d) 1 točka za $60{,}4\,\text{m}$.
+
+:::simboli
+a | stranica $BC$ | | m |
+b | stranica $AC$ | | m |
+c | stranica $AB$ | | m |
+\alpha | kot pri oglišču $A$ | | ° |
+\beta | kot pri oglišču $B$ | | ° |
+S | ploščina trikotnika | S = \frac{bc \sin \alpha}{2} | m^2 |
+v_a | višina na stranico $a$ | v_a = \frac{2S}{a} | m |
+:::
 
 ### Naloga 26: krajša strukturirana naloga, 6 točk, pola 2 (z računalom)
 
@@ -651,6 +770,13 @@ d) Izračunajte hitrost spreminjanja temperature ob času $t = 0$. Rezultat zaok
 
 **Točkovanje:** a) 1 točka za $90\,^\circ\text{C}$; b) 1 točka za enačbo $e^{-10k} = \frac{38}{68}$ z logaritmiranjem, 1 točka za $k \approx 0{,}0582$; c) 1 točka za $t = \frac{1}{k}\ln\frac{68}{18}$, 1 točka za $22{,}8$ minute; d) 1 točka za $T'(0) \approx -3{,}96\,^\circ\text{C/min}$.
 
+:::simboli
+T | temperatura čaja | T(t) = 22 + 68 \cdot e^{-kt} | °C |
+T' | hitrost spreminjanja temperature (odvod po času) | T'(t) = -68k\,e^{-kt} | °C/min |
+t | čas v minutah | | min |
+k | konstanta ohlajanja | | 1/min | večji $k$ pomeni hitrejše ohlajanje
+:::
+
 ### Naloga 27: krajša strukturirana naloga, 7 točk, pola 2 (z računalom)
 
 Prečni prerez namakalnega kanala opisuje parabola $y = 0{,}08x^2 - 2$ med njenima ničlama (enote na obeh oseh so metri, os $x$ je gladina vode, ko je kanal poln). Kanal je dolg $250\,\text{m}$.
@@ -673,6 +799,13 @@ d) Izračunajte kot, ki ga brežina kanala oklepa z vodoravnico na robu kanala. 
 6. Odgovor: širina $10\,\text{m}$, globina $2\,\text{m}$; prerez meri približno $13{,}33\,\text{m}^2$; v kanalu je približno $3333\,\text{m}^3$ vode; brežina oklepa z vodoravnico kot približno $38{,}7^\circ$.
 
 **Točkovanje:** a) 1 točka za širino $10\,\text{m}$ in globino $2\,\text{m}$; b) 1 točka za integral z mejama $-5$ in $5$ in pravim predznakom, 1 točka za primitivno funkcijo, 1 točka za $13{,}33\,\text{m}^2$; c) 1 točka za $3333\,\text{m}^3$; d) 1 točka za $y'(5) = 0{,}8$ in 1 točka za kot $38{,}7^\circ$.
+
+:::simboli
+S | ploščina prereza kanala | | m^2 |
+V | prostornina vode v polnem kanalu | V = S \cdot 250 | m^3 |
+\varphi | naklonski kot tangente na robu kanala | \tan \varphi = 0{,}8 | ° |
+d | oznaka diferenciala v integralu ($dx$) | | |
+:::
 
 ### Naloga 28: krajša strukturirana naloga, 6 točk, pola 2 (z računalom)
 
@@ -717,6 +850,14 @@ c) Izračunajte največjo prostornino (zaokrožite na kubični centimeter) in ko
 
 **Točkovanje:** a) 1 točka za $r^2 = 400 - h^2$, 1 točka za $V(h)$ z definicijskim območjem $0 < h < 20$; b) 1 točka za odvod, 1 točka za $h \approx 11{,}55\,\text{cm}$ in 1 točka za utemeljitev maksimuma; c) 1 točka za $3225\,\text{cm}^3$, 1 točka za kot $109{,}5^\circ$.
 
+:::simboli
+s | stranica stožca | | cm |
+h | višina stožca | | cm |
+r | polmer osnovne ploskve | r^2 = s^2 - h^2 | cm |
+V | prostornina stožca | V = \frac{\pi r^2 h}{3} | cm^3 |
+\varphi | kot ob vrhu osnega preseka | \tan \frac{\varphi}{2} = \frac{r}{h} | ° |
+:::
+
 ### Naloga 30: krajša strukturirana naloga, 7 točk, pola 2 (z računalom)
 
 Banka obrestuje vloge z letno obrestno mero $3{,}2\,\%$ (obrestno obrestovanje).
@@ -740,6 +881,14 @@ d) Namesto enkratne vloge vsak mesec na koncu meseca vložite $100\,\text{€}$,
 7. Odgovor: a) $9664{,}25\,\text{€}$; b) $p_k \approx 0{,}2628\,\%$; c) po $23$ letih; d) $7914{,}94\,\text{€}$.
 
 **Točkovanje:** a) 1 točka za $9664{,}25\,\text{€}$; b) 1 točka za $r_{12} = \sqrt[12]{1{,}032}$, 1 točka za $0{,}2628\,\%$; c) 1 točka za $n \ge \frac{\ln 2}{\ln 1{,}032} \approx 22{,}01$ in 1 točka za odgovor $23$ let; d) 1 točka za vsoto geometrijskega zaporedja, 1 točka za $7914{,}94\,\text{€}$.
+
+:::simboli
+K_6 | stanje na računu po $6$ letih | | € |
+r_{12} | mesečni obrestovalni faktor | r_{12}^{12} = 1{,}032 | – |
+p_k | mesečna konformna obrestna mera | p_k = (r_{12} - 1) \cdot 100\,\% | \% |
+n | število let | | leto |
+S_{72} | stanje na računu takoj po $72.$ vlogi | | € |
+:::
 
 ### Naloga 31 (višja raven): strukturirana naloga, 10 točk, pola 2 (z računalom)
 
@@ -769,6 +918,19 @@ d) Zapišite enačbo tangente $t$ na krožnico $K$ v točki $A$ in izračunajte 
 
 **Točkovanje:** a) 1 točka za zapis $(x - 3)^2 + (y - 2)^2 = 25$, 1 točka za $S(3, 2)$ in $r = 5$; b) 1 točka za kvadratno enačbo $y^2 - 7y + 10 = 0$ (ali enakovredno), 1 točka za $A(7, 5)$ in $B(-2, 2)$; c) 1 točka za formulo za odsek s kotom v radianih, 1 točka za $\varphi \approx 143{,}13^\circ$ in 1 točka za $23{,}73$; d) 1 točka za enačbo tangente, 1 točka za kot $71{,}57^\circ$ in 1 točka za ugotovitev, da je kot polovica središčnega kota.
 
+:::simboli
+K | krožnica | | |
+p | premica, ki seka krožnico | | |
+t | tangenta na krožnico v točki $A$ | | |
+S | središče krožnice | | |
+r | polmer krožnice | | |
+\varphi | središčni kot $ASB$ | | ° | v formuli za ploščino odseka je v radianih
+S_o | ploščina krožnega odseka | S_o = \frac{r^2}{2}(\varphi - \sin \varphi) | | kot v radianih
+k_t | smerni koeficient tangente | | – |
+k_p | smerni koeficient premice $p$ | | – |
+\delta | kot med tangento in premico | \tan \delta = \left\lvert \frac{k_p - k_t}{1 + k_p k_t} \right\rvert | ° |
+:::
+
 ### Naloga 32 (višja raven): strukturirana naloga, 10 točk, pola 2 (z računalom)
 
 Koncentracijo zdravila v krvi $t$ ur po zaužitju opisuje funkcija $c(t) = 10t \cdot e^{-0{,}5t}$ (v $\text{mg/l}$), $t \ge 0$.
@@ -793,12 +955,26 @@ c) Povprečna koncentracija v prvih $6$ urah je $\bar c = \dfrac{1}{6} \int_0^6 
 
 **Točkovanje:** a) 1 točka za odvod, 1 točka za $t = 2$ z utemeljitvijo maksimuma, 1 točka za $7{,}36\,\text{mg/l}$; b) 1 točka za $c(7)$ in $c(8)$ z utemeljitvijo (zveznost, sprememba predznaka), 1 točka za prvi korak bisekcije, 1 točka za interval $[7; 7{,}25]$; c) 1 točka za izbiro $u$ in $dv$, 1 točka za primitivno funkcijo, 1 točka za vrednost integrala $4 - 16e^{-3}$, 1 točka za $\bar c \approx 5{,}34\,\text{mg/l}$.
 
+:::simboli
+c | koncentracija zdravila v krvi | c(t) = 10t \cdot e^{-0{,}5t} | mg/l |
+c' | hitrost spreminjanja koncentracije (odvod po času) | | |
+\bar c | povprečna koncentracija v prvih $6$ urah | \bar c = \frac{1}{6} \int_0^6 c(t)\,dt | mg/l |
+t | čas po zaužitju v urah | | h |
+u, v | funkciji pri integraciji po delih (per partes) | \int u\,dv = uv - \int v\,du | |
+C | integracijska konstanta | | |
+d | oznaka diferenciala v integralu ($dt$) | | |
+:::
+
 ### Ustno vprašanje 1
 
 :::premisli
 Definiraj logaritem in pojasni, zakaj logaritem negativnega števila ni definiran.
 ---
 Za $a > 0$, $a \neq 1$ in $x > 0$ je $\log_a x$ tisti eksponent $y$, za katerega velja $a^y = x$. Potenca $a^y$ s pozitivno osnovo je pozitivna za vsak realni $y$, zato nobena potenca ni enaka negativnemu številu ali $0$. Zato je logaritem definiran samo za pozitivne argumente, in zato pri logaritemskih enačbah vedno preverimo pogoj, da je argument pozitiven.
+:::
+
+:::simboli
+a | osnova logaritma in potence | | – | $a > 0$ in $a \neq 1$
 :::
 
 ### Ustno vprašanje 2
@@ -809,12 +985,25 @@ Kdaj ima racionalna funkcija vodoravno asimptoto in kako jo določiš?
 Racionalna funkcija je količnik dveh polinomov. Če je stopnja števca manjša od stopnje imenovalca, je vodoravna asimptota $y = 0$. Če sta stopnji enaki, je asimptota $y = \frac{a}{b}$, kjer sta $a$ in $b$ vodilna koeficienta števca in imenovalca. Če je stopnja števca večja, vodoravne asimptote ni; pri stopnji, večji za $1$, je asimptota poševna premica. Graf vodoravno asimptoto lahko tudi seka, kar preverimo z enačbo $f(x) = \frac{a}{b}$.
 :::
 
+:::simboli
+a | vodilni koeficient števca | | – |
+b | vodilni koeficient imenovalca | | – |
+:::
+
 ### Ustno vprašanje 3
 
 :::premisli
 Izpelji formulo za vsoto prvih $n$ členov aritmetičnega zaporedja.
 ---
 Vsoto zapišemo dvakrat, enkrat od prvega člena naprej in enkrat od zadnjega nazaj: $S_n = a_1 + a_2 + \dots + a_n$ in $S_n = a_n + a_{n-1} + \dots + a_1$. Seštejemo istoležne člene: vsak par ima vsoto $a_1 + a_n$, ker se en člen poveča za $d$, ko se drugi zmanjša za $d$. Parov je $n$, zato $2S_n = n(a_1 + a_n)$ in $S_n = \frac{n}{2}(a_1 + a_n)$. Z $a_n = a_1 + (n - 1)d$ dobimo še $S_n = \frac{n}{2}\big(2a_1 + (n - 1)d\big)$.
+:::
+
+:::simboli
+S_n | vsota prvih $n$ členov zaporedja | S_n = \frac{n}{2}(a_1 + a_n) | – |
+a_1 | prvi člen zaporedja | | – |
+a_n | $n$-ti (zadnji) člen v vsoti | a_n = a_1 + (n - 1)d | – |
+d | diferenca zaporedja | | – |
+n | število členov | | – |
 :::
 
 ## Drugače: Korak za korakom s številkami
@@ -895,17 +1084,6 @@ stolpec: Naloga 4 | 5
 :::simboli
 m | čas za nalogo | m = 1{,}5 \cdot k | min | pravilo minute in pol
 k | število točk naloge | | – |
-P_0 | začetna pokrita površina | | m^2 |
-P_n | pokrita površina po $n$ tednih | P_n = P_0 \cdot q^n | m^2 |
-q | količnik (kolikokrat se površina poveča v tednu) | | – |
-n | število tednov | | – |
-T | temperatura zraka | T(t) = -\frac{1}{4}t^2 + 3t + 2 | °C |
-T' | odvod temperature po času | | °C/h |
-t | čas v urah | | h |
-v | hitrost spreminjanja vodostaja | v(t) = 6t - t^2 | cm/h |
-\Delta h | dvig vodostaja | \Delta h = \int_a^b v(t)\,dt | cm |
-a, b | meji integrala (začetni in končni čas) | | h |
-d | oznaka diferenciala v integralu ($dt$) | | |
 :::
 
 <<RACUN

@@ -189,7 +189,7 @@ function* virLekcije(datoteke) {
       const c = viewCheck(c0);
       deli.push(c.q, ...(c.options || []), ...(c.items || []).map((x) => (typeof x === "string" ? x : x?.text ?? x?.t ?? "")), c.unit, c.answer, c.why, ...(c.wrong || []).map((w) => w.why));
     }
-    yield { mesto: rel(f), izvor, besedila: [...deli.filter((x) => typeof x === "string" && x.trim()).map((b) => ({ besedilo: b })), ...simboli(L.symbols || [])] };
+    yield { mesto: rel(f), izvor, besedila: [...deli.filter((x) => typeof x === "string" && x.trim()).map((b) => ({ besedilo: b })), ...simboli([...(L.sections || []).flatMap((s) => (s.oznake || []).flatMap((o) => o.symbols)), ...(L.symbols || [])])] };
   }
 }
 

@@ -2,7 +2,7 @@
 // Uporabljata ga scripts/vsebina/check-lesson.js in testi.
 import katex from "katex";
 import { napakaIzraza } from "../../public/mat/izris.js";
-import { parseLesson, expandFormulaBlocks, simsFor } from "./textbook.js";
+import { parseLesson, podrazdelek, expandFormulaBlocks, simsFor } from "./textbook.js";
 import { drawingErrors, DRAW_RE } from "./risbe.js";
 import { parseAnswerLine } from "../../public/preveri-se.js";
 import { getTopic } from "./curriculum.js";
@@ -290,6 +290,18 @@ export function checkLessonSource(src, topicId) {
 const DISPLAY_FORMULA_RE = /^[ \t]*:::[ \t]*formula[ \t]*\n([\s\S]*?)\n[ \t]*:::[ \t]*$/gm;
 const ALWAYS_KNOWN = new Set(["π"]);
 export function checkSymbols(body, err, warn) {
+  // Blok pred zadnjim velja samo v svojem podrazdelku ### (parseLesson): tam mora stati, biti edini in pokriti njegove formule.
+  const mesta = [...body.matchAll(SYMBOLS_BLOCK_RE)].slice(0, -1).map((m) => podrazdelek(body.slice(0, m.index)));
+  if (mesta.some((o) => !o)) warn("več blokov »:::simboli«; blok za eno nalogo stoji v njenem podrazdelku ###, drugi so združeni v enega na koncu lekcije");
+  const kje = mesta.filter(Boolean).map((o) => `${o.r}|${o.h}`);
+  if (new Set(kje).size < kje.length) warn("podrazdelek ### ima več blokov »:::simboli« ali pa se njegov naslov ponovi");
+  const deli = body.split(/^(?=###? )/m);
+  const zadnji = deli.findLastIndex((d) => d.match(SYMBOLS_BLOCK_RE));
+  const obsegi = deli.filter((d, i) => i !== zadnji && d.startsWith("### ") && d.match(SYMBOLS_BLOCK_RE));
+  for (const d of obsegi) checkSymbolsScope(d, err, (w) => warn(`${d.split("\n", 1)[0].slice(4, 40)}: ${w}`));
+  checkSymbolsScope(obsegi.length ? deli.filter((d) => !obsegi.includes(d)).join("") : body, err, warn);
+}
+function checkSymbolsScope(body, err, warn) {
   const blocks = [...body.matchAll(SYMBOLS_BLOCK_RE)];
   const keys = new Set();
   for (const [, block] of blocks) {
@@ -305,7 +317,6 @@ export function checkSymbols(body, err, warn) {
       g.keys.forEach((k) => keys.add(k));
     }
   }
-  if (blocks.length > 1) warn("več blokov »:::simboli«; združi jih v enega na koncu lekcije");
   const text = body.replace(SYMBOLS_BLOCK_RE, "");
   const display = [];
   text.replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => (display.push(t), ""));
