@@ -35,6 +35,13 @@ const stanje = (h) => {
   return "Zdaj rastejo vse tri, tudi RK4. Prava rešitev še vedno mirno ugaša.";
 };
 
+/** Opis slike za bralnik zaslona: le krivulje, ki so narisane. */
+export const opisSlike = (h, vklopljene) => {
+  const imena = { euler: "Eulerjevi", heun: "Heunovi", rk4: "RK4" };
+  const deli = vklopljene.map((k) => `${imena[k]} približki: ${opis(METODE[k](h * LAMBDA))}`);
+  return `Koncentracija v 30 urah pri koraku ${st(h, 1)} ure. Prava rešitev pojema od 8 proti 0.${deli.length ? ` ${deli.join("; ")}.` : ""}`;
+};
+
 export const SKICE = {};
 
 SKICE.metode = (root) => {
@@ -83,17 +90,16 @@ SKICE.metode = (root) => {
       svg.innerHTML = s;
     }
     const ure = `${st(h, 1)} ure`;
-    const opisi = Object.entries(METODE).map(([k, f]) => {
+    for (const [k, f] of Object.entries(METODE)) {
       const r = f(z);
       m(`f-${k}`, st(r, 3));
       m(`o-${k}`, opis(r));
       el.querySelector(`[data-m="o-${k}"]`).classList.toggle("pobeg", abs(r) >= 1 - 1e-9);
-      return `${{ euler: "Eulerjevi", heun: "Heunovi", rk4: "RK4" }[k]} približki: ${opis(r)}`;
-    });
+    }
     m("fp", st(exp(-z), 3));
     m("h", ure);
     drs.setAttribute("aria-valuetext", `korak ${ure}`);
-    svg.setAttribute("aria-label", `Koncentracija v 30 urah pri koraku ${ure}. Prava rešitev pojema od 8 proti 0. ${opisi.join("; ")}.`);
+    svg.setAttribute("aria-label", opisSlike(h, gumbi.filter((g) => g.getAttribute("aria-pressed") === "true").map((g) => g.dataset.g)));
     el.querySelector(".stanje").textContent = stanje(h);
   };
   drs.addEventListener("input", slika);

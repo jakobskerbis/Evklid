@@ -22,10 +22,32 @@ const polmer = (r, kot) => {
   const t = q - Math.floor(q);
   return r[i] + (r[(i + 1) % 4] - r[i]) * t * t * (3 - 2 * t);
 };
-// 1 = znotraj, 0 = zunaj, null = na gumici.
-const lega = ({ x, y, r }, p) => {
-  const d = polmer(r, atan2(-y, p - x)) - hypot(p - x, y);
-  return Math.abs(d) < 0.02 ? null : +(d > 0);
+/** Oddaljenost gumice od pola v smeri iz sredine: pozitivna, ko je pol znotraj. */
+export const odmik = ({ x, y, r }, p) => polmer(r, atan2(-y, p - x)) - hypot(p - x, y);
+/** 1 = znotraj, 0 = zunaj, null = na gumici. Na mreži desetink je najmanjši neničelni odmik 3 · 10⁻⁷. */
+export const lega = (g, p) => {
+  const d = odmik(g, p);
+  return Math.abs(d) < 1e-9 ? null : +(d > 0);
+};
+/** Točke na gumici od desnega ročaja naokrog; v je realni del integrala do točke (v enotah π). */
+export const potGumice = (g) => {
+  // Ob polu, ki je gumici zelo blizu, dodamo točko v njegovi smeri, da ga lomljenka ne pusti na napačni strani.
+  const blizu = POLA.filter((p) => Math.abs(odmik(g, p.z)) < 0.02).map((p) => (atan2(-g.y, p.z - g.x) + 2 * PI) % (2 * PI));
+  const koti = [...Array.from({ length: N + 1 }, (_, i) => (2 * PI * i) / N), ...blizu].sort((a, b) => a - b);
+  const tocke = [];
+  let dolzina = 0;
+  let kot = [0, 0];
+  for (const f of koti) {
+    const q = polmer(g.r, f);
+    const t = { x: g.x + q * cos(f), y: g.y + q * sin(f) };
+    const prej = tocke.at(-1);
+    if (prej) {
+      dolzina += hypot(t.x - prej.x, t.y - prej.y);
+      kot = kot.map((k, j) => k + v2pi(atan2(t.y, t.x - POLA[j].z) - atan2(prej.y, prej.x - POLA[j].z)));
+    }
+    tocke.push({ ...t, s: dolzina, v: (2 * kot[0] + 3 * kot[1]) / PI });
+  }
+  return { tocke, dolzina };
 };
 
 export const SKICE = {};
@@ -58,27 +80,16 @@ SKICE.gumica = (root) => {
     const izid = 2 * vsota; // v enotah π
     const pi = (n) => (n ? `${st(n, 0)}π` : "0");
 
-    const tocke = [];
-    let dolzina = 0;
-    let kot = [0, 0];
-    for (let i = 0; i <= N; i++) {
-      const f = (2 * PI * i) / N;
-      const q = polmer(g.r, f);
-      const t = { x: g.x + q * cos(f), y: g.y + q * sin(f) };
-      const prej = tocke.at(-1);
-      if (prej) {
-        dolzina += hypot(t.x - prej.x, t.y - prej.y);
-        kot = kot.map((k, j) => k + v2pi(atan2(t.y, t.x - POLA[j].z) - atan2(prej.y, prej.x - POLA[j].z)));
-      }
-      tocke.push({ ...t, s: dolzina, v: (2 * kot[0] + 3 * kot[1]) / PI });
-    }
+    const { tocke, dolzina } = potGumice(g);
+    const tik = POLA.filter((p, i) => lege[i] !== null && Math.abs(odmik(g, p.z)) < 0.02);
+    const mimo = tik.length ? ` Tik ob polu ${tik.map((p) => p.z).join(" in ")} gre, a ne skozenj.` : "";
 
     const objame = objeti.length === 2 ? "oba pola" : objeti.length ? `samo pol ${objeti[0].z}` : "";
     const opis = naPolu.length
       ? `Gumica gre skozi pol ${naPolu.map((p) => p.z).join(" in ")}: tam funkcija ni definirana in integrala po taki poti ni.`
       : objame
-        ? `Gumica objame ${objame}: integral je ${pi(izid)}, kakršnakoli že je njena oblika.`
-        : "Gumica ne objame nobenega pola: integral je 0, kakršnakoli že je njena oblika.";
+        ? `Gumica objame ${objame}: integral je ${pi(izid)}, kakršnakoli že je njena oblika.${mimo}`
+        : `Gumica ne objame nobenega pola: integral je 0, kakršnakoli že je njena oblika.${mimo}`;
     m("pola", naPolu.length ? "–" : objeti.map((p) => p.z).join(" in ") || "nobeden");
     m("res", naPolu.length ? "–" : vsota ? `${vsota}/<i>i</i>` : "0");
     m("int", naPolu.length ? "ga ni" : vsota ? `${pi(izid)} ≈ ${st(izid * PI, 1)}` : "0");
@@ -100,7 +111,7 @@ SKICE.gumica = (root) => {
     let s = "";
     for (const v of [-3, -2, -1, 1, 2, 3]) s += `<path class="mreza" d="M${r1(X(v))} 0V${H}M0 ${r1(Y(v))}H${W}"/>`;
     s += `<path class="os" d="M0 ${r1(Y(0))}H${W}M${r1(X(0))} 0V${H}"/>`;
-    s += `<path class="gumica" d="M${tocke.slice(0, N).map((t) => `${r1(X(t.x))} ${r1(Y(t.y))}`).join("L")}Z"/>`;
+    s += `<path class="gumica" d="M${tocke.slice(0, -1).map((t) => `${r1(X(t.x))} ${r1(Y(t.y))}`).join("L")}Z"/>`;
     for (const v of [-2, -1]) s += T(X(v), Y(0) + 25, st(v, 0), "sr mu ob");
     for (const v of [-2, -1, 1, 2]) s += T(X(0) + 16, Y(v) + 4.5, `${v === 1 ? "" : v === -1 ? "−" : st(v, 0)}i`, "mu ob");
     // Puščica kaže pozitivno smer obhoda.

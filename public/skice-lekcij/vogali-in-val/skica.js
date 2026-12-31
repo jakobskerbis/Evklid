@@ -27,6 +27,19 @@ const izTock = (t) =>
     return y1 + ((y2 - y1) * (x - x1)) / (x2 - x1);
   });
 
+/** Profil brez vogalov: povsod enak. (Pri u = 0 je to le ničla, ker konca sicer spustimo na nič.) */
+export const jeRaven = (f) => max(...f) - min(...f) < 1e-9;
+const VOGALI = { ostanejo: "ostanejo", pocasi: "počasi izginejo", takoj: "izginejo takoj" };
+/** Besedilo ob koncu časa; izbira = oddana napoved ali null. */
+export const izid = (raven, izbira) => {
+  if (raven) return "Profil je raven, zato vogalov ni: palica in struna ostaneta ves čas enaki.";
+  const z = "Palica: vogali so izginili takoj. Struna: ostali so in začetni profil je spet tu.";
+  if (!izbira) return z;
+  const a = izbira.topl === "takoj";
+  const b = izbira.val === "ostanejo";
+  return `${z} Tvoja napoved: v palici ${VOGALI[izbira.topl]}, na struni ${VOGALI[izbira.val]}. ${a && b ? "Drži oboje." : a ? "Drži za palico, za struno ne." : b ? "Drži za struno, za palico ne." : "Ne drži nobena od obeh."}`;
+};
+
 export const SKICE = {};
 
 SKICE.profil = (root) => {
@@ -143,28 +156,25 @@ SKICE.profil = (root) => {
     narisi("val", platna[1], uV, (v) => v.flatMap(([x]) => [x - p, x + p].map(vInterval)).map((x) => [x, uV(x)]));
   };
 
-  const VOGALI = { ostanejo: "ostanejo", pocasi: "počasi izginejo", takoj: "izginejo takoj" };
   const povej = () => {
+    const raven = jeRaven(f);
     let z;
-    if (napoved) z = izbira.topl && izbira.val ? "Napoved je oddana. Poženi obe enačbi." : "Izberi napoved za palico in za struno.";
+    if (napoved && raven) z = "Profil je raven, zato vogalov ni in napoved ni potrebna. Poženi obe enačbi.";
+    else if (napoved) z = izbira.topl && izbira.val ? "Napoved je oddana. Poženi obe enačbi." : "Izberi napoved za palico in za struno.";
     else if (anim) z = "Čas teče …";
     else if (s < 1) z = pavza ? "Ustavljeno. Čas lahko premikaš tudi z drsnikom." : "Začetni profil. Poženi obe enačbi.";
-    else {
-      z = `Palica: vogali so izginili takoj. Struna: ostali so in začetni profil je spet tu.`;
-      if (ocena) {
-        const a = izbira.topl === "takoj";
-        const b = izbira.val === "ostanejo";
-        z += ` Tvoja napoved: v palici ${VOGALI[izbira.topl]}, na struni ${VOGALI[izbira.val]}. ${a && b ? "Drži oboje." : a ? "Drži za palico, za struno ne." : b ? "Drži za struno, za palico ne." : "Ne drži nobena od obeh."}`;
-      }
-    }
+    else z = izid(raven, ocena ? izbira : null);
     el.querySelector(".stanje").textContent = z;
-    gumb("spusti").disabled = !(izbira.topl && izbira.val);
+    gumb("spusti").disabled = !raven && !(izbira.topl && izbira.val);
     // Onemogočen gumb izgubi fokus, zato ga ob koncu prej premaknemo na sosednjega.
     if (!napoved && !anim && s >= 1 && root.activeElement === gumb("pavza")) gumb("znova").focus({ preventScroll: true });
     gumb("pavza").disabled = !anim && s >= 1;
     gumb("pavza").textContent = anim ? "Ustavi" : mirno.matches ? "Naprej" : "Nadaljuj";
     for (const [k, v] of [["p", ime], ["r", prost ? "1" : "0"]]) for (const b of el.querySelectorAll(`[data-${k}]`)) b.setAttribute("aria-pressed", String(b.dataset[k] === v));
-    for (const b of el.querySelectorAll("[data-q]")) b.setAttribute("aria-pressed", String(izbira[b.dataset.q] === b.dataset.v));
+    for (const b of el.querySelectorAll("[data-q]")) {
+      b.setAttribute("aria-pressed", String(!raven && izbira[b.dataset.q] === b.dataset.v));
+      b.disabled = raven;
+    }
   };
 
   const ustavi = () => {
@@ -237,7 +247,7 @@ SKICE.profil = (root) => {
     });
   gumb("spusti").addEventListener("click", () => {
     napoved = false;
-    ocena = true;
+    ocena = !jeRaven(f);
     el.removeAttribute("data-napoved");
     spusti();
     gumb("pavza").focus({ preventScroll: true });

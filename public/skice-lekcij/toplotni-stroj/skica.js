@@ -11,6 +11,9 @@ const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s
 const P = (x, y, w, h, k, vec = "") => `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" class="${k}"${vec}/>`;
 const CRTE = ' fill="url(#ts-crte)"';
 
+/** Delo pri legi drsnika v: meja ni na lestvici, zato najbližja lega vedno pomeni natanko mejo, ne glede na vrstni red premikov. */
+export const deloPri = (v, meja) => (abs(v - meja) <= 0.0025 ? meja : v);
+
 export const SKICE = {};
 
 SKICE.stroj = (root) => {
@@ -18,14 +21,12 @@ SKICE.stroj = (root) => {
   const [tok, ent] = el.querySelectorAll(".oder svg");
   const d = Object.fromEntries([...el.querySelectorAll("input")].map((x) => [x.dataset.d, x]));
   const m = (k, v) => (el.querySelector(`[data-m="${k}"]`).textContent = v);
-  let w = PONUDBE.B;
-
-  const meja = () => 1 - (+d.c.value + 273.15) / (+d.h.value + 273.15);
 
   const slika = () => {
     const th = +d.h.value + 273.15;
     const tc = +d.c.value + 273.15;
-    const lim = meja();
+    const lim = 1 - tc / th;
+    const w = deloPri(+d.w.value, lim);
     const naMeji = abs(w - lim) < 1e-9;
     const ne = !naMeji && w > lim;
     const sh = (QH * KJ) / th;
@@ -96,18 +97,10 @@ SKICE.stroj = (root) => {
         : `Mogoče, vendar nastane ${st(dS, 2)} kJ/K entropije. Najboljši stroj bi dal še ${st(izg, 3)} kWh dela več.`;
   };
 
-  d.w.addEventListener("input", () => {
-    // Meja ni na lestvici drsnika: najbližja lega pomeni natanko mejo.
-    const v = +d.w.value;
-    w = abs(v - meja()) <= 0.0025 ? meja() : v;
-    slika();
-  });
-  d.h.addEventListener("input", slika);
-  d.c.addEventListener("input", slika);
+  for (const x of Object.values(d)) x.addEventListener("input", slika);
   el.querySelectorAll("button[data-g]").forEach((g) =>
     g.addEventListener("click", () => {
-      w = PONUDBE[g.dataset.g];
-      d.w.value = w;
+      d.w.value = PONUDBE[g.dataset.g];
       d.h.value = 90;
       d.c.value = 15;
       slika();

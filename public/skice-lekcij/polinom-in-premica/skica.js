@@ -1,4 +1,4 @@
-// Interaktivna skica lekcije o interpolaciji in aproksimaciji: pet meritev napetosti iz uvoda, polinom četrte stopnje
+// Interaktivna skica lekcije o interpolaciji in aproksimaciji: pet meritev napetosti iz uvoda, polinom največ četrte stopnje
 // skoznje in premica najmanjših kvadratov. Učenec popravi posamezno meritev za največ 10 MPa.
 const { round, min, max, abs } = Math;
 const MERITVE = [72, 138, 213, 279, 352]; // MPa pri raztezkih 1 … 5 (v tisočinkah)
@@ -12,7 +12,7 @@ const predznak = (v, d = 0) => (v > 0 ? "+" : "") + st(v, d);
 const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s}</text>`;
 
 /** Lagrangeov polinom skozi vseh pet točk. */
-const polinom = (y, x) => VOZLI.reduce((s, xi, i) => s + y[i] * VOZLI.reduce((l, xj) => (xj === xi ? l : (l * (x - xj)) / (xi - xj)), 1), 0);
+export const polinom = (y, x) => VOZLI.reduce((s, xi, i) => s + y[i] * VOZLI.reduce((l, xj) => (xj === xi ? l : (l * (x - xj)) / (xi - xj)), 1), 0);
 /** Premica najmanjših kvadratov: [začetna vrednost, naklon]. */
 const premica = (y) => {
   const n = VOZLI.length;
@@ -69,7 +69,7 @@ SKICE.napaka = (root) => {
     a += T(6, 13, "napetost (MPa)", "mu");
     // Imeni v prostih kotih grafa z vzorcem črte, da ju ne prekrije nobena lega krivulj.
     const lx = X(0) + 14;
-    a += `<path class="pol" d="M${r2(lx)} ${Y(700)}h26"/>` + T(lx + 33, Y(700) + 4.5, "polinom 4. stopnje", "k ob");
+    a += `<path class="pol" d="M${r2(lx)} ${Y(700)}h26"/>` + T(lx + 33, Y(700) + 4.5, "polinom največ 4. stopnje", "k ob");
     a += `<path class="pre" d="M${r2(lx)} ${Y(620)}h26"/>` + T(lx + 33, Y(620) + 4.5, "premica", "k ob");
     for (const x of [0, 1, 2, 3, 4, 5, 6]) a += T(X(x), Y(-250) + 15, x, "sr");
     a += T(desno, Y(-250) + 31, "raztezek (v tisočinkah)", "de mu");

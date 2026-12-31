@@ -12,7 +12,7 @@ const st = (v, d = 1) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, m
 const n = (v) => +v.toFixed(2);
 const T = (x, y, s, k = "") => `<text x="${n(x)}" y="${n(y)}" class="${k}">${s}</text>`;
 
-function racun(A, proti) {
+export function racun(A, proti) {
   const k = 1 / CT + (proti ? -1 : 1) / CH; // padec razlike na enoto prenesenega toka
   const E = Math.exp(-k * U * A);
   const D = TT1 - TH1;
@@ -25,6 +25,16 @@ function racun(A, proti) {
   const tok = (a) => (d1 * (1 - Math.exp(-k * U * a))) / k; // preneseno od levega konca do a
   return { F, tt2, th2, d1, d2, ln: (d1 - d2) / Math.log(d1 / d2), topla: (a) => TT1 - tok(a) / CT, hladna: (a) => levo + ((proti ? -1 : 1) * tok(a)) / CH };
 }
+
+/** Stavek o izstopnih temperaturah; ko je razlika premajhna za eno decimalko, ju izpiše na dve. */
+export const primerjava = (s, proti) => {
+  const nacin = proti ? "Protitok" : "Sotok";
+  if (Math.abs(s.th2 - s.tt2) < 0.1) return `${nacin}: izstopni temperaturi sta skoraj enaki, hladna voda ima ${st(s.th2, 2)} °C, topla ${st(s.tt2, 2)} °C.`;
+  const r = +s.th2.toFixed(1) - +s.tt2.toFixed(1); // ujema se z izpisanima temperaturama
+  return r > 0
+    ? `${nacin}: hladna voda izstopi za ${st(r)} K toplejša od izstopajoče tople.`
+    : `${nacin}: hladna voda izstopi za ${st(-r)} K hladnejša od izstopajoče tople.${proti ? "" : " Dodatna površina to razliko manjša, prehiteti pa je ne more."}`;
+};
 
 export const SKICE = {};
 
@@ -79,15 +89,9 @@ SKICE.smer = (root) => {
     m("k", `${st(s.d1)} in ${st(s.d2)} K`);
     m("l", `${st(s.ln)} K`);
     m("f", `${st(s.F / 1000, 2)} kW`);
-    const r = +s.th2.toFixed(1) - +s.tt2.toFixed(1); // ujema se z izpisanima temperaturama
     const nacin = proti ? "Protitok" : "Sotok";
     svg.setAttribute("aria-label", `${nacin}, površina ${st(A, 3)} m². Topla voda se ohladi s 60 °C na ${st(s.tt2)} °C, hladna se segreje s 15 °C na ${st(s.th2)} °C. Črtkana vodoravna črta je temperatura mešanice, 30 °C.`);
-    el.querySelector(".stanje").textContent =
-      Math.abs(r) < 0.05
-        ? `${nacin}: izstopni temperaturi sta praktično enaki, ${st(s.tt2)} °C.`
-        : r > 0
-          ? `${nacin}: hladna voda izstopi za ${st(r)} K toplejša od izstopajoče tople.`
-          : `${nacin}: hladna voda izstopi za ${st(-r)} K hladnejša od izstopajoče tople.${proti ? "" : " Dodatna površina to razliko manjša, prehiteti pa je ne more."}`;
+    el.querySelector(".stanje").textContent = primerjava(s, proti);
   };
 
   drs.addEventListener("input", slika);
