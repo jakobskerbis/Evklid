@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: B
 podrocje: fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B
 veja: claude/fakultetne-lekcije-4
-commit: "2da81b48a9ee"
+commit: "457908737045"
 pr: ["#1725", "#1726"]
 zacetek: 2026-12-31
-posodobljeno: 2026-12-31T05:00Z
+posodobljeno: 2026-12-31T05:18Z
 ---
 # Koordinator profila B
 
@@ -23,16 +23,14 @@ pravilnost za kvantni-plini, kristalne-strukture, linearna-vezja, izmenicni-tok;
 
 AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
 
-## Čaka j
-
-- 2026-12-31 04:37Z: združitev #1726 (8 dokazov Lean)
-
 ## Odobritve
 
 - 2026-12-31 05:00Z: j, kartica 31. 12. 2026: #1726 »Združi, ko je zelen«; AUDIT-371 »Popravi« (združitev na svoji kartici)
 
 ## Opravljeno
 
+- 2026-12-31 05:18Z: rešeno (čaka j): 2026-12-31 04:37Z: združitev #1726 (8 dokazov Lean)
+- 2026-12-31 05:18Z: #1726 združen 31. 12. (8 dokazov Lean)
 - 2026-12-31 05:00Z: rešeno (čaka j): 2026-12-31 04:01Z: odobritev popravkov AUDIT-371
 - 2026-12-31 04:57Z: #1727 združen 31. 12. (statistična termodinamika; 16 od 88 tem fizike na main)
 - 2026-12-31 04:37Z: 8 dokazov Lean: zvestoba, napad in ponovni pregled opravljeni
