@@ -9,7 +9,7 @@ stanje: osnutek
 - Triglyceride and wax
   - triglyceride: glycerol + three fatty acids
   - wax: one acid + an alcohol with a long chain
-  - mistake: a wax is not a solid fat
+  - careful: a wax is not a solid fat
 - Steroids
   - three six-membered rings and one five-membered ring
   - the skeleton has $17$ carbons, not $23$

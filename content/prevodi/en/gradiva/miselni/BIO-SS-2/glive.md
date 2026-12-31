@@ -16,7 +16,7 @@ stanje: osnutek
 - Moulds and mushrooms
   - mould: mycelium with spores
   - a mushroom is only the fruiting body
-  - mistake: the mould is cut off, the hyphae remain
+  - careful: the mould is cut off, the hyphae remain
 - Ways of life
   - wood decomposers
   - parasites: skin fungi, candidiasis

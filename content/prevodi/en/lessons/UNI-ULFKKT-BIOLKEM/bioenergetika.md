@@ -273,7 +273,7 @@ $\Delta G^{\circ\prime} = -zF\,\Delta E^{\circ\prime} = -RT\ln K'$, $\quad E = E
 
 The estimate is sensitive: from the directly measured $K' \approx 9 \cdot 10^{3}$ we obtain about $900$ at rest. The difference corresponds to a mere $0.013\,\mathrm{V}$ in $\Delta E^{\circ\prime}$. The fivefold drop is independent of the choice of $K'$, so the *change* in the ratio is more reliable than an individual value. However, this holds only at constant pH: during severe exertion the muscle becomes acidic, $K'$ increases and the actual drop is smaller.
 
-### Example 4: now you (the muscle in the magnet)
+### Example 4: your turn – the muscle in the magnet
 
 Let us return to the measurement from the introduction. Creatine kinase rapidly establishes the equilibrium phosphocreatine + ADP ⇌ creatine + ATP. How much free ADP is there in the muscle before and after squeezing the handle? Magnetic resonance does not detect it, because there is too little of it.
 
@@ -316,7 +316,7 @@ $$\Delta G = \Delta G^{\circ\prime} + RT\ln Q$$
 
 $$\Delta G^{\circ\prime} = -RT\ln K'$$
 
-- An **enzyme** speeds up the path to equilibrium but does not change $\Delta G$ and $K'$.
+- An **enzyme** speeds up the path to equilibrium but does not change $\Delta G$ or $K'$.
 - **ATP**: hydrolysis has $\Delta G^{\circ\prime} = -30.5\,\mathrm{kJ/mol}$, in the cell about $-50$ to $-60\,\mathrm{kJ/mol}$.
 - ATP is in the **middle** of the phosphate ladder, so it both accepts and gives phosphate.
 - **Coupled reactions** are linked by a common intermediate or enzyme; the $\Delta G$ values add up, the $K'$ values multiply.

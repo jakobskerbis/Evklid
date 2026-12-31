@@ -8,7 +8,7 @@ stanje: osnutek
   - receptor cell: receptor potential, then action potentials
 - Strength of the stimulus
   - $f = \dfrac{N}{t}$ in $\mathrm{Hz}$
-  - mistake: the impulse is not larger, only more frequent
+  - careful: the impulse is not larger, only more frequent
   - adaptation: the smell of a bakery soon fades
 - Eye
   - cornea, iris, lens, retina

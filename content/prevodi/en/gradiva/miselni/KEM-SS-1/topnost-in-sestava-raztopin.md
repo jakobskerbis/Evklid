@@ -7,7 +7,7 @@ stanje: osnutek
   - the greatest mass of a substance in $100\,\mathrm{g}$ of water
   - depends on temperature
   - saturated: $w = \dfrac{S}{S + 100\,\mathrm{g}}$
-  - mistake: $S = 36\,\mathrm{g}$ is not $w = 36\,\%$
+  - careful: $S = 36\,\mathrm{g}$ is not $w = 36\,\%$
 - Saturated solution
   - an unsaturated one can still dissolve more
   - supersaturated: a small crystal triggers crystallisation
@@ -23,7 +23,7 @@ stanje: osnutek
 - Conversions with density
   - $\gamma = w \cdot \rho$ in $\mathrm{g/L}$
   - $c = \dfrac{\gamma}{M}$
-  - put the density in in $\mathrm{g/L}$
+  - use the density in $\mathrm{g/L}$
 - Concentrating and mixing
   - the mass of the solute is conserved
   - $w = \dfrac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$

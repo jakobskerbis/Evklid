@@ -149,7 +149,7 @@ $a^3 = \dfrac{Z \cdot M}{N_\mathrm{A} \cdot \rho}$, $\quad a = 2(r_+ + r_-)$, $\
 7. Why less than $0.74$: the cation is larger than the octahedral hole ($0.414 \cdot 181\,\mathrm{pm} \approx 75\,\mathrm{pm}$), so it pushes the anions apart. The distance between neighbouring $\mathrm{Cl^-}$ ions is half the face diagonal, $\dfrac{a}{\sqrt2} \approx 398.7\,\mathrm{pm}$, more than $2r_- = 362\,\mathrm{pm}$: the anions do not touch.
 8. Answer: $a \approx 564\,\mathrm{pm}$, $r(\mathrm{Na^+}) \approx 101\,\mathrm{pm}$; the ratio $0.56$ does indeed correspond to CN 6. The ions occupy $65\,\%$ of the volume, because $\mathrm{Na^+}$ pushes the fcc arrangement of anions apart.
 
-### Example 4 – now you
+### Example 4: your turn
 
 $\mathrm{CsCl}$ has the lattice parameter $a = 412.3\,\mathrm{pm}$, and the radius of $\mathrm{Cl^-}$ is $181\,\mathrm{pm}$. What is the radius of $\mathrm{Cs^+}$, and does the radius ratio correspond to CN 8?
 

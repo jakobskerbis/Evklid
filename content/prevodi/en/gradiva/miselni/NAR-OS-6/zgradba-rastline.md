@@ -13,7 +13,7 @@ stanje: osnutek
 - Stem
   - holds leaves and flowers towards the light
   - carries water upwards, food downwards
-  - mistake: a potato is a tuber, an underground stem
+  - careful: a potato is a tuber, an underground stem
 - Annual rings
   - a trunk gets one annual ring every year
   - $N = \dfrac{r}{d}$, count from the centre to the bark

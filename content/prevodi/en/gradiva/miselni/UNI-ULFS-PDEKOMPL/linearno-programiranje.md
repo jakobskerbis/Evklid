@@ -1,0 +1,34 @@
+---
+izvirnik: 7eab61baa9aa
+avtor: AI
+stanje: osnutek
+---
+- Model
+  - objective function $z = 5x + 3y \to \max$
+  - the constraints are linear inequalities, $x, y \ge 0$
+  - careful: the product $xy$ is not allowed
+- Feasible region
+  - intersection of half-planes, a convex polygon
+  - vertices: intersections of the boundary lines
+- Graphical solution
+  - level lines $5x + 3y = c$, perpendicular to the gradient
+  - optimum at the vertex $(4, 2)$, $z = 26$
+  - parallel level line: a whole edge is optimal
+- Simplex method
+  - slack variables $s_1 = 6 - x - y$, $s_2 \ge 0$
+  - entering: a positive coefficient in the $z$ row
+  - leaving: the smallest quotient
+- End of the simplex method
+  - all the coefficients of non-basic variables $\le 0$
+  - $z = 26 - s_1 - 2s_2$
+  - mistake: “you stop at $(5, 0)$”
+- Dual problem
+  - $w = 6u + 10v \to \min$, the matrix is transposed
+  - weak duality $z \le w$, strong $z = w$
+  - mistake: coefficients from a row instead of a column
+- Complementary slackness
+  - $x_j > 0$: the dual constraint is an equality
+  - unused resource: shadow price $0$
+- Shadow prices
+  - $u = 1$ €/kg, $v = 2$ €/h
+  - they hold until the active constraint changes

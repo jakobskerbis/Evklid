@@ -1,0 +1,32 @@
+---
+izvirnik: 99c1a1a8fd0d
+avtor: AI
+stanje: osnutek
+---
+- Writing the system
+  - $A\vec{x} = \vec{b}$, augmented matrix $[A \mid \vec{b}]$
+  - homogeneous: $\vec{b} = \vec{0}$, always the solution $\vec{x} = \vec{0}$
+- Row operations
+  - swapping, multiplying by $\lambda \neq 0$, adding a multiple
+  - they do not change the set of solutions
+  - mistake: multiplying a row by $0$
+- Gaussian elimination
+  - echelon form, zeros below the pivots
+  - back substitution from the bottom up
+  - Gauss–Jordan: pivots $1$, zeros above them
+- Rank
+  - number of pivots in echelon form
+  - $\operatorname{rang} A \le \min(m, n)$
+- Kronecker–Capelli
+  - solvable $\iff \operatorname{rank}[A \mid \vec{b}] = \operatorname{rank} A$
+  - $r = n$: one solution; $r < n$: $n - r$ parameters
+  - row $[0 \; 0 \; 0 \mid c]$, $c \neq 0$: contradiction
+- Structure of the solutions
+  - $\vec{x} = \vec{x}_p + \vec{x}_h$
+  - bound unknowns in the columns with pivots, the others free
+- Square system
+  - $\det A \neq 0$: exactly one solution $A^{-1}\vec{b}$
+  - Cramer: $x_i = \frac{\det A_i}{\det A}$
+- System with a parameter
+  - treat the case $a = 2$ separately
+  - $a = 2$, $b = 3$: solutions $(-3 + 7t,\ 2 - 3t,\ t)$

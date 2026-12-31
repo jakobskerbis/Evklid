@@ -15,7 +15,7 @@ stanje: osnutek
   - two planes: parallel or they intersect in a line
 - Line perpendicular to a plane
   - perpendicular to two intersecting lines
-  - mistake: one line is not enough
+  - careful: one line is not enough
 - Orthogonal projection
   - the foot of the perpendicular from a point
   - the projection of $AG$ is $AC$
@@ -24,6 +24,6 @@ stanje: osnutek
   - the angle between the line and its projection
   - $\tan\varphi = \frac{v}{p}$
   - cube: $\approx 35.26^\circ$
-- Sets of points (HL)
+- Sets of points (Higher Level)
   - from two points: perpendicular bisector plane
   - from a point: sphere; from a line: cylindrical surface

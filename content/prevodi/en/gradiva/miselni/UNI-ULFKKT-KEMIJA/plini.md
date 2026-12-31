@@ -1,0 +1,33 @@
+---
+izvirnik: 2f57141bf9ec
+avtor: AI
+stanje: osnutek
+---
+- State of a gas
+  - $p$ in $\mathrm{Pa}$, $V$ in $\mathrm{m^3}$, $T$ in $\mathrm{K}$
+  - $T/\mathrm{K} = t/^\circ\mathrm{C} + 273.15$
+  - $1\,\mathrm{atm} = 101\,325\,\mathrm{Pa}$
+- Gas laws
+  - Boyle: $pV = \text{const.}$ at constant $T$, $n$
+  - Gay-Lussac: $V/T = \text{const.}$
+  - Avogadro: $V/n = \text{const.}$
+- Ideal gas equation
+  - $pV = nRT$, $R = 8.314\,\mathrm{J/(mol\,K)}$
+  - constant amount: $p_1V_1/T_1 = p_2V_2/T_2$
+  - mistake: “$\mathrm{kPa}$ together with $\mathrm{m^3}$”
+- Molar volume
+  - $V_m = RT/p \approx 22.4\,\mathrm{L/mol}$
+  - holds only at $0\,^\circ\mathrm{C}$ and $101.325\,\mathrm{kPa}$
+- Density and molar mass
+  - $M = \rho RT/p$
+  - $\mathrm{CO_2}$ denser than air, helium less dense
+- Dalton's law
+  - $p = \sum_i p_i$, $p_i = n_iRT/V$
+  - $p_i = x_i\,p$: mole fraction, not mass fraction
+- Gas over water
+  - $p(\text{gas}) = p - p(\mathrm{H_2O})$
+  - water at $25\,^\circ\mathrm{C}$: $3.17\,\mathrm{kPa}$
+- Limits of the model
+  - good at low $p$ and high $T$
+  - $v_\mathrm{rms} = \sqrt{3RT/M}$
+  - high pressure: van der Waals equation

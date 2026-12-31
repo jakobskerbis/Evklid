@@ -167,7 +167,7 @@ $E^\circ_\text{cell} = E^\circ_\text{oxidising agent} - E^\circ_\text{reducing a
 9. $\mathrm{Cr^{3+}/Cr^{2+}}$: $-0.41\,\mathrm{V} < 0.54\,\mathrm{V}$, so $\mathrm{Cr^{3+}}$ does not oxidise iodide ($E^\circ_\text{cell} = -0.41\,\mathrm{V} - 0.54\,\mathrm{V} = -0.95\,\mathrm{V}$); the cycle does not close.
 10. Answer: both steps have $E^\circ_\text{cell} > 0$ ($1.24\,\mathrm{V}$ and $0.23\,\mathrm{V}$), and the $\Delta G^\circ$ of the steps adds up to $-283.7\,\mathrm{kJ/mol}$; iron acts as a homogeneous catalyst because it changes its number $+2 \rightleftharpoons +3$ and lies between $0.54$ and $2.01\,\mathrm{V}$. The $\mathrm{Cr^{3+}/Cr^{2+}}$ couple does not satisfy this condition.
 
-### Example 4: now you
+### Example 4: your turn
 
 The ion $[\mathrm{Cu(H_2O)_6}]^{2+}$ has a broad absorption peak at approximately $800\,\mathrm{nm}$. Calculate $\Delta_\mathrm{o}$ in $\mathrm{kJ/mol}$ and explain the colour of blue vitriol.
 
@@ -240,7 +240,7 @@ State precisely what a catalyst changes and what it does not, and prove that it 
 
 **Rešitev:**
 
-1. A catalyst offers a path with a lower activation energy and is regenerated at the end. It does not change $\Delta H^\circ$, $\Delta G^\circ$ and $K$, but it increases the rate of both directions.
+1. A catalyst offers a path with a lower activation energy and is regenerated at the end. It does not change $\Delta H^\circ$, $\Delta G^\circ$ or $K$, but it increases the rate of both directions.
 2. Thermodynamic proof: $\Delta G^\circ$ is a state function, dependent only on the initial and final states, so $K = e^{-\Delta G^\circ/RT}$ is the same along every path.
 3. Kinetic proof: $K = k_+/k_-$. Both directions pass through the same transition state, so $E_{\mathrm{a},+} - E_{\mathrm{a},-} = \Delta H$ is the same for both paths, and both activation energies are lowered by the same $\delta$.
 4. $\dfrac{k_+^\text{kat}}{k_-^\text{kat}} = \dfrac{A_+ e^{-(E_{\mathrm{a},+} - \delta)/RT}}{A_- e^{-(E_{\mathrm{a},-} - \delta)/RT}} = \dfrac{k_+}{k_-} = K$.
@@ -263,7 +263,7 @@ Why does calcium stay at $+2$ while manganese does not? Look at the successive i
 | Ca | $590$ | $1145$ | $4912$ |
 | Mn | $717$ | $1509$ | $3248$ |
 
-1. In Ca $I_3$ is more than four times larger than $I_2$: the third electron comes from the inner $3p$ shell. The lattice or hydration energy does not cover this, so $\mathrm{Ca^{3+}}$ is not formed.
+1. In Ca $I_3$ is more than four times larger than $I_2$: the third electron comes from the inner $3p$ subshell. The lattice or hydration energy does not cover this, so $\mathrm{Ca^{3+}}$ is not formed.
 2. In Mn $I_3$ is only approximately twice as large as $I_2$: the third electron is still a $3d$ valence electron.
 3. In Mn the increase remains moderate right up to the seventh electron, and then comes the jump (an inner shell). That is why the highest number is $+7$.
 4. Highly charged ions such as $\mathrm{Mn^{7+}}$ do not actually exist. High numbers are stable only in covalent oxoanions such as $\mathrm{MnO_4^-}$, where oxygen “shares” the charge.

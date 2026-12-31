@@ -17,7 +17,7 @@ stanje: osnutek
 - Reflex arc
   - receptor, sensory neuron, interneuron, motor neuron, effector
   - $t = \dfrac{s}{v}$, e.g. $0.8\,\mathrm{m}$ at $20\,\mathrm{m/s}$ is $40\,\mathrm{ms}$
-  - mistake: the command does not come from the brain
+  - careful: the command does not come from the brain
 - Parts of the brain
   - cerebrum: cortex, perception, voluntary movements, learning
   - cerebellum: coordination of movements, balance

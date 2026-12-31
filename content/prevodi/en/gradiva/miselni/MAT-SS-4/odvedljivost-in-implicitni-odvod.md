@@ -17,11 +17,11 @@ stanje: osnutek
   - jump, hole, pole
   - a discontinuous function is never differentiable
 - Differentiable implies continuous
-  - higher level
+  - Higher Level
   - at a point and on an interval
   - the converse does not hold: $|x|$
 - Implicit derivative
-  - higher level
+  - Higher Level
   - $(y^2)' = 2y\,y'$
   - the derivative of the constant on the right is $0$
 - Tangent to a circle

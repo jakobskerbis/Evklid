@@ -11,7 +11,7 @@ stanje: osnutek
   - carried by insects or the wind
 - Fertilisation
   - male sex cell and egg cell
-  - mistake: a pollinated flower is not yet fertilised
+  - careful: a pollinated flower is not yet fertilised
   - sexual reproduction: the offspring differ
 - Seed and fruit
   - the ovule becomes a seed

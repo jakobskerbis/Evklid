@@ -8,7 +8,7 @@ stanje: osnutek
   - the orientation is reversed
 - Axis of symmetry
   - square $4$, rectangle $2$, parallelogram $0$
-  - mistake: the diagonal of a rectangle is not an axis
+  - careful: the diagonal of a rectangle is not an axis
 - Rotation
   - $|OP'| = |OP|$, the orientation stays
   - smallest angle $\dfrac{360^\circ}{k}$
@@ -25,4 +25,4 @@ stanje: osnutek
   - $4$ squares: $5$ figures, $7$ pieces without reflection
 - Chessboard colouring
   - a domino covers one black and one white
-  - mistake: matching area is not enough
+  - careful: matching area is not enough

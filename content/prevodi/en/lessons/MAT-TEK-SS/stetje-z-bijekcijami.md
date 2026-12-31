@@ -145,7 +145,7 @@ Stars and bars: $R = \binom{n+k-1}{k-1}$ for $n$ identical objects in $k$ boxes 
 3. For $6$ birdhouses and $4$ trees: $n = 6$, $k = 4$, $R = \binom{9}{3} = 84$.
 4. Answer: there are $84$ arrangements.
 
-### Example 4 – your turn: trees with a limited load
+### Example 4: your turn – trees with a limited load
 
 An ornithologist has $10$ identical birdhouses and $3$ trees. She can hang at most $4$ birdhouses on a tree. In how many ways can she arrange them if she hangs all of them?
 

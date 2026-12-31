@@ -9,7 +9,7 @@ stanje: osnutek
 - Genetic diversity
   - alleles among individuals of the same species
   - apple varieties, dog breeds
-  - mistake: varieties are not different species
+  - careful: varieties are not different species
 - Species diversity
   - number of different species
   - each species is counted once

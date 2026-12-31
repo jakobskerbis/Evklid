@@ -169,7 +169,7 @@ $\mathrm{pH} = \mathrm{p}K_a + \log\dfrac{n(\mathrm{A^-})}{n(\mathrm{HA})}$, equ
 7. With an added amount $y$ we have $\dfrac{0.080 + y}{0.100 - y} = 1.8$, so $0.080 + y = 0.180 - 1.8\,y$ and $2.8\,y = 0.100$, $y \approx 0.036\,\mathrm{mol}$.
 8. Answer: the buffer has a pH of approximately $4.65$ and, after adding $\mathrm{NaOH}$, $4.74$; in pure water the same addition would raise the pH from $7.00$ to $12.00$. The buffer stays below the limit $\mathrm{pH} = 5.00$ as long as we add at most about $0.036\,\mathrm{mol}$ of $\mathrm{NaOH}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 At sea level the pH of Eva's blood is determined by the buffer $\mathrm{H_2CO_3/HCO_3^-}$ with $\mathrm{p}K_a = 6.1$ and the ratio $[\mathrm{HCO_3^-}] : [\mathrm{H_2CO_3}] = 20 : 1$. At $3400\,\mathrm{m}$ she breathes faster, so in the first few hours $[\mathrm{H_2CO_3}]$ falls to $80\,\%$ of its previous value, while $[\mathrm{HCO_3^-}]$ stays the same. What is the pH of her blood at sea level and at altitude?
 

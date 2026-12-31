@@ -1,0 +1,31 @@
+---
+izvirnik: a930a40e7855
+avtor: AI
+stanje: osnutek
+---
+- Friction loss
+  - $\Delta p_\mathrm{fr} = f\,\frac{L}{D}\,\frac{\rho v^2}{2}$ (Darcy–Weisbach)
+  - follows from the balance of pressure and wall shear
+  - head: $h_\mathrm{fr} = \Delta p_\mathrm{fr}/(\rho g)$
+- Friction factor
+  - laminar: $f = 64/\mathrm{Re}$, no roughness
+  - turbulent: depends on $\mathrm{Re}$ and $\varepsilon/D$
+  - careful: Fanning's is a quarter of Darcy's
+- Moody chart
+  - laminar, transitional, fully rough region
+  - fully rough: $f$ is constant
+  - calculation: Swamee–Jain, for smooth pipes Blasius
+- Local losses
+  - $\Delta p_\mathrm{loc} = K\rho v^2/2$
+  - bend $0.9$, entrance $0.5$, exit $1.0$
+  - sudden expansion: $\rho(v_1 - v_2)^2/2$
+- Energy equation
+  - Bernoulli with a pump, a turbine and losses
+  - $h_\mathrm{loss} = (f\,L/D + \sum K)\,v^2/(2g)$
+  - closed loop: the height drops out
+- Effect of diameter
+  - given flow rate, constant $f$: $\Delta p_\mathrm{fr} \propto Q^2/D^5$
+  - twice the diameter: 32 times less, laminar 16 times
+- Order of the calculation
+  - flow rate, velocity, $\mathrm{Re}$, $f$, loss, power
+  - unknown flow rate: repeat with a new $f$

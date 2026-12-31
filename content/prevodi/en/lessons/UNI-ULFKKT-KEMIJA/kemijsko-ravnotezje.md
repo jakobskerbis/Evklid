@@ -131,7 +131,7 @@ $K_c = \dfrac{[\mathrm{NO_2}]^2}{[\mathrm{N_2O_4}]}$
 
 1. Expression: the product $\mathrm{NO_2}$ has the coefficient $2$, so it is squared in the numerator.
 2. Substitute: $K_c = \dfrac{(0.0120)^2}{0.0400} = \dfrac{1.44 \cdot 10^{-4}}{0.0400} = 3.6 \cdot 10^{-3}$.
-3. Answer: $K_c = 3.6 \cdot 10^{-3}$ (expressed in $\mathrm{mol/L}$, see “In more detail”); since $K_c \ll 1$, the equilibrium mixture at this temperature is mostly $\mathrm{N_2O_4}$.
+3. Answer: $K_c = 3.6 \cdot 10^{-3}$ (expressed in $\mathrm{mol/L}$, see “More precisely”); since $K_c \ll 1$, the equilibrium mixture at this temperature is mostly $\mathrm{N_2O_4}$.
 
 ### Example 2
 
@@ -185,9 +185,9 @@ $Q = \dfrac{[\mathrm{PCl_3}][\mathrm{Cl_2}]}{[\mathrm{PCl_5}]}$, comparison of $
 9. Increasing the volume lowers the pressure; the equilibrium shifts to the side with more gas molecules, that is, to the right.
 10. Answer: the reaction proceeds to the right until $[\mathrm{PCl_5}] = 0.0889\,\mathrm{mol/L}$ and $[\mathrm{PCl_3}] = [\mathrm{Cl_2}] = 0.0611\,\mathrm{mol/L}$ ($\alpha = 11.1\,\%$); $K_p \approx 1.83$; at $[\mathrm{Cl_2}] = 0.0840\,\mathrm{mol/L}$ the system would already be in equilibrium; a larger volume increases the decomposition of $\mathrm{PCl_5}$ further.
 
-### Example 4 – now you
+### Example 4: your turn
 
-Tilen's bottle of sparkling water is closed and, at $25\,^\circ\mathrm{C}$, in equilibrium $\mathrm{CO_2(g) \rightleftharpoons CO_2(aq)}$ at a pressure of $\mathrm{CO_2}$ above the water of $3.0\,\mathrm{bar}$. In terms of activities (see “In more detail”) the constant is $K = \dfrac{[\mathrm{CO_2(aq)}]/c^\circ}{p_{\mathrm{CO_2}}/p^\circ} = 0.034$. When he opens the bottle, the air above the water has $p_{\mathrm{CO_2}} = 4.0 \cdot 10^{-4}\,\mathrm{bar}$. The dissolution of $\mathrm{CO_2}$ in water is exothermic. In which direction does the process proceed, and what is the concentration of dissolved $\mathrm{CO_2}$ once the new equilibrium is established?
+Tilen's bottle of sparkling water is closed and, at $25\,^\circ\mathrm{C}$, in equilibrium $\mathrm{CO_2(g) \rightleftharpoons CO_2(aq)}$ at a pressure of $\mathrm{CO_2}$ above the water of $3.0\,\mathrm{bar}$. In terms of activities (see “More precisely”) the constant is $K = \dfrac{[\mathrm{CO_2(aq)}]/c^\circ}{p_{\mathrm{CO_2}}/p^\circ} = 0.034$. When he opens the bottle, the air above the water has $p_{\mathrm{CO_2}} = 4.0 \cdot 10^{-4}\,\mathrm{bar}$. The dissolution of $\mathrm{CO_2}$ in water is exothermic. In which direction does the process proceed, and what is the concentration of dissolved $\mathrm{CO_2}$ once the new equilibrium is established?
 
 **Podatki:** $K = 0.034$ (at $25\,^\circ\mathrm{C}$), $p_{\mathrm{CO_2}} = 3.0\,\mathrm{bar}$ (closed), $p_{\mathrm{CO_2}} = 4.0 \cdot 10^{-4}\,\mathrm{bar}$ (open), $c^\circ = 1\,\mathrm{mol/L}$, $p^\circ = 1\,\mathrm{bar}$, dissolution exothermic ($\Delta H < 0$)
 **Iščemo:** $[\mathrm{CO_2(aq)}]$ in the closed bottle, the direction of the process after opening, the new equilibrium $[\mathrm{CO_2(aq)}]$
@@ -314,7 +314,7 @@ We compress the equilibrium mixture from Example 1 ($[\mathrm{N_2O_4}] = 0.0400\
 
 **The thermodynamic constant.** With stoichiometric numbers $\nu_i$ (positive for products, negative for reactants), $K = \prod_i a_i^{\nu_i}$ has no unit; $K_c$ from Example 1 is numerically equal to the constant with concentrations divided by $c^\circ = 1\,\mathrm{mol/L}$. At higher concentrations, instead of $c_i/c^\circ$ we write $\gamma_i c_i/c^\circ$ with the activity coefficient $\gamma_i$, which tends to $1$ in dilute solutions.
 
-**The graph of $\ln K$ against $1/T$.** From $\ln K = -\frac{\Delta_\mathrm{r}H^\circ}{RT} + \frac{\Delta_\mathrm{r}S^\circ}{R}$ it follows that the graph is a straight line with slope $-\Delta_\mathrm{r}H^\circ/R$ and intercept $\Delta_\mathrm{r}S^\circ/R$. In this way, from measurements of $K$ at several temperatures, we determine the enthalpy and entropy of reaction in the laboratory.
+**The graph of $\ln K$ against $1/T$.** From $\ln K = -\frac{\Delta_\mathrm{r}H^\circ}{RT} + \frac{\Delta_\mathrm{r}S^\circ}{R}$ it follows that the graph is a straight line with gradient $-\Delta_\mathrm{r}H^\circ/R$ and intercept $\Delta_\mathrm{r}S^\circ/R$. In this way, from measurements of $K$ at several temperatures, we determine the enthalpy and entropy of reaction in the laboratory.
 
 **The kinetic view.** For a reaction that is elementary in both directions, $v_\to = k_\to[\mathrm{A}][\mathrm{B}]$ and $v_\leftarrow = k_\leftarrow[\mathrm{C}][\mathrm{D}]$. At equilibrium $v_\to = v_\leftarrow$, so $K_c = k_\to/k_\leftarrow$. A catalyst lowers the activation energy equally in both directions, so the ratio $k_\to/k_\leftarrow$ does not change.
 

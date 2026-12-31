@@ -22,7 +22,7 @@ stanje: osnutek
 - Isothermal process
   - $\Delta W_n = 0$, so $Q = -A$
   - isotherm: $pV$ constant
-  - mistake: isothermal does not mean without heat
+  - careful: isothermal does not mean without heat
 - Specific heat capacities
   - $c_p - c_v = \dfrac{R}{M}$
   - monatomic: $c_v = \dfrac{3R}{2M}$

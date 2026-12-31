@@ -365,7 +365,7 @@ w | mass fraction of the organic matter mixed in | | – | KIK = (1 − w) KIK_r
 V | base saturation | V = \dfrac{\text{base cations}}{\mathrm{KIK}} \cdot 100\,\% | \% | above 50 % eutric, below 50 % dystric soil
 n | amount of charge of the exchangeable cations | | cmol(+)/kg | n(+), per kilogram of soil
 n_\mathrm{Ca} | amount of exchangeable calcium | n_\mathrm{Ca} = \dfrac{n(+)}{2} | cmol/kg | Ca²⁺ carries two charges
-m_\mathrm{Ca} | mass of exchangeable calcium per kilogram of soil | m_\mathrm{Ca} = n_\mathrm{Ca} \cdot M | g/kg | multiply by m_tal for the mass per hectare
+m_\mathrm{Ca} | mass of exchangeable calcium per kilogram of soil | m_\mathrm{Ca} = n_\mathrm{Ca} \cdot M | g/kg | multiply by the mass of soil for the mass per hectare
 M | molar mass of calcium | | g/mol | 40.08 g/mol
 m_\mathrm{fus} | mass of soil | m_\mathrm{fus} = A \cdot h \cdot \rho | kg
 A | area | | m^2 | 1 ha = 10 000 m²

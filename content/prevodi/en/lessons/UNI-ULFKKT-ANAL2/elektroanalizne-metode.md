@@ -410,7 +410,7 @@ f: 602 + 59,2*log(((0,02*x - 0,24)/(50 + x) + sqrt(((0,02*x - 0,24)/(50 + x))^2 
 + In step 2: the slope for an ion with charge $+2$ is $29.6\,\mathrm{mV}$.
 - In step 3: he should have used $e^x$ instead of $10^x$.
 ~ The slope $59.2\,\mathrm{mV}$ already applies to the base-10 logarithm, so $10^x$ is the correct inverse function.
-> $\log(c/c_s) = 14.8/29.6 = 0.50$, i.e. $c = 3.2 \cdot 10^{-3}\,\mathrm{mol/L}$. The student's result is almost half as large as it should be.
+> $\log(c/c_s) = 14.8/29.6 = 0.50$, i.e. $c = 3.2 \cdot 10^{-3}\,\mathrm{mol/L}$. The student's result is too small by almost half.
 
 ? Compare the theoretical slopes of the electrodes at $25\,^\circ\mathrm{C}$ and arrange them from the most positive to the most negative.
 1. sodium, $\mathrm{Na^+}$

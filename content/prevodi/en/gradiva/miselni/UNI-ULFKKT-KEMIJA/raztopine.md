@@ -1,0 +1,34 @@
+---
+izvirnik: f917defc072d
+avtor: AI
+stanje: osnutek
+---
+- Basic concepts
+  - solvent, solute, homogeneous mixture
+  - a saturated solution determines the solubility
+- Expressing composition
+  - $c = n/V$ of solution, unit $\mathrm{mol/L}$
+  - $b = n/m$ of solvent, unit $\mathrm{mol/kg}$
+  - $w$, $\gamma$ and $x_i$
+- Converting
+  - $c = w\rho/M$
+  - basis: $1\,\mathrm{L}$ or $100\,\mathrm{g}$ of solution
+  - mistake: density in $\mathrm{g/mL}$ instead of $\mathrm{g/L}$
+- Preparation and dilution
+  - $m = cVM$, make up to the mark in a volumetric flask
+  - $c_1V_1 = c_2V_2$, $V_2$ is the final volume
+  - we pour acid into water
+- Colligative properties
+  - what counts is the number of particles, not the kind
+  - Raoult: $p = x_1\,p^*$
+  - $\Delta T_t = iK_kb$, $\Delta T_v = iK_eb$
+- Van 't Hoff factor
+  - $i = 1 + \alpha(\nu - 1)$
+  - glucose $1$, $\mathrm{NaCl}$ ideally $2$
+- Osmotic pressure
+  - $\Pi = icRT$
+  - $c$ in $\mathrm{mol/m^3}$ gives $\Pi$ in $\mathrm{Pa}$
+  - equal $\Pi$: isotonic solutions
+- Molar mass of the solute
+  - $M = K_k\,m_2/(\Delta T_t\,m_1)$
+  - water: $K_k = 1.86\,\mathrm{K\,kg/mol}$

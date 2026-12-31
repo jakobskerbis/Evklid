@@ -8,7 +8,7 @@ stanje: osnutek
   - Cube: all edges equal, $a = b = c$
 - Net
   - Cube: $6$ congruent squares, $11$ different nets
-  - Mistake: a $2 \times 2$ square is not part of any net of a cube
+  - Careful: a $2 \times 2$ square is not part of any net of a cube
 - Surface area
   - Area of the net, unit $\text{cm}^2$
   - Cube: $P = 6 \cdot a^2$

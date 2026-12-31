@@ -217,7 +217,7 @@ Draw a horizontal arrow for the current $I$. In a series connection the current 
 
 Place $U_L$ at the end of $U_R$. The arrow from the start of $U_R$ to the end of $U_L$ is the source voltage $U$. You get a right-angled triangle; the angle $\varphi$ is at the vertex where $U_R$ starts.
 
-Divide all the sides by the current $I$: you get the triangle $R$, $X$, $Z$. Multiply them all by the current $I$: you get the triangle $P$, $Q$, $S$. The three triangles are similar, so they have the same angle $\varphi$. For the mixer in Example 2 the sides are in the ratio $3 : 4 : 5$.
+Divide all the sides by the current $I$: you get the triangle $R$, $X$, $Z$. Multiply the sides of the voltage triangle by the current $I$: you get the triangle $P$, $Q$, $S$. The three triangles are similar, so they have the same angle $\varphi$. For the mixer in Example 2 the sides are in the ratio $3 : 4 : 5$.
 
 ## Drugače: Uporaba v stroki
 

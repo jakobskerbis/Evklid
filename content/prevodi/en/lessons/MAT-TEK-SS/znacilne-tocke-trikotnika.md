@@ -151,7 +151,7 @@ $|AV| = 2\,|OM_a|$, and we get the distance $|OM_a|$ with Pythagoras' theorem in
 4. Independence of $A$: the points $O$ and $M_a$ are already determined by the circle and the chord $BC$, and we did not use the vertex $A$ in the calculation at all. When $A$ moves along the circle, $V$ moves too, but the distance stays the same: all acute triangles with this circumcircle and this side $BC$ have $|AV| = 6$.
 5. Answer: the orthocentre is $6$ units from the vertex $A$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 An acute triangle has a circumcircle with the radius $13$, and the side $BC$ measures $24$. Calculate $|AV|$.
 

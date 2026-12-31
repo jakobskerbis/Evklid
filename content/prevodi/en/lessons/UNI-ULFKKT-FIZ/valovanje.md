@@ -152,7 +152,7 @@ Observer at rest: $\nu_\mathrm{p} = \nu\,\dfrac{c}{c - v_i}$, $\nu_\mathrm{o} = 
 5. The cyclist is in front of the ambulance, where the wavelength is shortened: $\lambda' = (c - v_i)/\nu = c/\nu_\mathrm{p} = 340/760\,\mathrm{m} \approx 0.447\,\mathrm{m}$. The cyclist meets the wavefronts with relative speed $c + v_o = 346\,\mathrm{m/s}$, so $\nu_\mathrm{k} = (c + v_o)/\lambda' = 346 \cdot 760/340\,\mathrm{Hz} \approx 773\,\mathrm{Hz}$.
 6. Answer: the ambulance is travelling at approximately $26.5\,\mathrm{m/s}$ (about $95\,\mathrm{km/h}$), the siren emits a frequency of approximately $701\,\mathrm{Hz}$, and the cyclist hears approximately $773\,\mathrm{Hz}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In a music shop the shop assistant is tuning a ukulele for a customer. The A string has a length of $0.35\,\mathrm{m}$ between its supports and a linear density of $0.40\,\mathrm{g/m}$, and its fundamental frequency should be $440\,\mathrm{Hz}$. With what force must it be stretched? By what percentage must the force be increased to raise the note by a semitone (a frequency $1.059$ times higher)?
 
@@ -244,7 +244,7 @@ Justify whether an observer hears the same frequency if the source approaches an
 
 ## Drugače: Na sliki
 
-The first three normal modes of a string fixed at both ends (V = node, H = antinode):
+The first three normal modes of a string fixed at both ends (N = node, A = antinode):
 
 :::risba graf
 opis: The first three normal modes of a string fixed at both ends, drawn one below another as the envelopes of a standing wave; the horizontal axis is the position x/l from 0 to 1. For n = 1 the nodes are at the ends and the antinode is in the middle, l = λ/2. For n = 2 the nodes are at 0, 1/2 and 1, the antinodes at 1/4 and 3/4, l = λ. For n = 3 the nodes are at 0, 1/3, 2/3 and 1, the antinodes at 1/6, 1/2 and 5/6, l = 3λ/2.
@@ -256,37 +256,37 @@ mreža: ne
 črta: 0; 8 -> 1; 8 | siva
 f: 8 + sin(pi*x) | modra | 0 .. 1
 f: 8 - sin(pi*x) | modra črtkano | 0 .. 1
-točka: 0; 8 | V | pod levo
-točka: 1; 8 | V | pod desno
-napis: 0,5; 9,45 | H
+točka: 0; 8 | N | pod levo
+točka: 1; 8 | N | pod desno
+napis: 0,5; 9,45 | A
 napis: -0,12; 8 | n = 1 | levo
 napis: 1,13; 8 | l = λ/2 | desno
 črta: 0; 5 -> 1; 5 | siva
 f: 5 + sin(2*pi*x) | modra | 0 .. 1
 f: 5 - sin(2*pi*x) | modra črtkano | 0 .. 1
-točka: 0; 5 | V | pod levo
+točka: 0; 5 | N | pod levo
 točka: 0,5; 5
-napis: 0,5; 4,3 | V
-točka: 1; 5 | V | pod desno
-napis: 0,25; 6,5 | H
-napis: 0,75; 6,5 | H
+napis: 0,5; 4,3 | N
+točka: 1; 5 | N | pod desno
+napis: 0,25; 6,5 | A
+napis: 0,75; 6,5 | A
 napis: -0,12; 5 | n = 2 | levo
 napis: 1,13; 5 | l = λ | desno
 črta: 0; 2 -> 1; 2 | siva
 f: 2 + sin(3*pi*x) | modra | 0 .. 1
 f: 2 - sin(3*pi*x) | modra črtkano | 0 .. 1
-točka: 0; 2 | V | pod levo
+točka: 0; 2 | N | pod levo
 točka: 0,3333; 2
 točka: 0,6667; 2
-napis: 0,3333; 1,1 | V
-napis: 0,6667; 1,1 | V
-točka: 1; 2 | V | pod desno
-napis: 0,1667; 3,5 | H
-napis: 0,5; 3,5 | H
-napis: 0,8333; 3,5 | H
+napis: 0,3333; 1,1 | N
+napis: 0,6667; 1,1 | N
+točka: 1; 2 | N | pod desno
+napis: 0,1667; 3,5 | A
+napis: 0,5; 3,5 | A
+napis: 0,8333; 3,5 | A
 napis: -0,12; 2 | n = 3 | levo
 napis: 1,13; 2 | l = 3λ/2 | desno
-podnapis: A string fixed at both ends: V = node, H = antinode
+podnapis: A string fixed at both ends: N = node, A = antinode
 :::
 
 A closed pipe (closed on the left, open on the right):
@@ -301,22 +301,22 @@ mreža: ne
 črta: 0; 3,8 -> 0; 6,2 | debelo
 f: 5 + sin(pi*x/2) | modra | 0 .. 1
 f: 5 - sin(pi*x/2) | modra črtkano | 0 .. 1
-točka: 0; 5 | V | pod levo
-napis: 1; 6,5 | H
+točka: 0; 5 | N | pod levo
+napis: 1; 6,5 | A
 napis: -0,12; 5 | n = 1 | levo
 napis: 1,06; 5 | l = λ/4 | desno
 črta: 0; 2 -> 1; 2 | siva
 črta: 0; 0,8 -> 0; 3,2 | debelo
 f: 2 + sin(3*pi*x/2) | modra | 0 .. 1
 f: 2 - sin(3*pi*x/2) | modra črtkano | 0 .. 1
-točka: 0; 2 | V | pod levo
+točka: 0; 2 | N | pod levo
 točka: 0,6667; 2
-napis: 0,6667; 1,1 | V
-napis: 0,3333; 3,5 | H
+napis: 0,6667; 1,1 | N
+napis: 0,3333; 3,5 | A
 napis: 1; 3,5 | H
 napis: -0,12; 2 | n = 2 | levo
 napis: 1,06; 2 | l = 3λ/4 | desno
-podnapis: A pipe closed on the left (thick line) and open on the right: V = node, H = antinode
+podnapis: A pipe closed on the left (thick line) and open on the right: N = node, A = antinode
 :::
 
 Picture the Doppler effect as circular wavefronts that the source emits every period. For a source at rest the circles are concentric. When the source moves to the right, the centre of each new circle is further to the right, so the circles in front of the source are crowded together (shorter wavelength, higher frequency) and those behind it are spread out.

@@ -8,8 +8,8 @@ stanje: osnutek
   - example: the range of a transmitter on a map
 - Centre form
   - $(x - p)^2 + (y - q)^2 = r^2$
-  - mistake: $x + 2$ means $p = -2$
-  - mistake: on the right is $r^2$, not $r$
+  - careful: $x + 2$ means $p = -2$
+  - careful: on the right is $r^2$, not $r$
 - General form
   - $x^2 + y^2 + Dx + Ey + F = 0$
   - complete the square

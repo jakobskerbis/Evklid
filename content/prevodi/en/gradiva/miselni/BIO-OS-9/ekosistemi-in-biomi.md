@@ -6,7 +6,7 @@ stanje: osnutek
 - Parts of an ecosystem
   - abiotic: light, water, temperature, soil
   - producers, consumers, decomposers
-  - mistake: fungi are not producers
+  - careful: fungi are not producers
 - Food web
   - grass → hare → fox
   - the arrow shows where the food goes

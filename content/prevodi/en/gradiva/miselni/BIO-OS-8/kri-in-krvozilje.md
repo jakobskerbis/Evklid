@@ -6,7 +6,7 @@ stanje: osnutek
 - Blood circulates
   - the heart pumps about $7000$ L per day
   - the body has only about $5$ L of blood
-  - mistake: blood is not used up
+  - careful: blood is not used up
 - Components of blood
   - plasma carries dissolved substances
   - red blood cells: haemoglobin, no nucleus
@@ -14,7 +14,7 @@ stanje: osnutek
 - Blood vessels
   - arteries away from the heart, veins to the heart
   - capillaries: exchange of substances with cells
-  - mistake: venous blood is not blue
+  - careful: venous blood is not blue
 - Heart
   - two atria, two ventricles
   - valves let blood through in one direction

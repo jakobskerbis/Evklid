@@ -160,7 +160,7 @@ $n = \dfrac{m}{M}$; going back to the reactant you divide by $\eta$, from the pu
 4. Pure carbide is only part of the sample, so we need more of the sample: $\dfrac{33.68}{0.800} = 42.1$, so $m_\mathrm{sample} = 42.1\,\mathrm{g}$.
 5. Answer: the caver needs $42.1\,\mathrm{g}$ of technical-grade carbide. Checking that it makes sense: the result is larger than the mass of pure carbide, as it must be.
 
-### Example 4: now you – Luka's chalk
+### Example 4: your turn – Luka's chalk
 
 Luka tips $5.00\,\mathrm{g}$ of the chalk into a beaker and pours in a solution containing $6.0\,\mathrm{g}$ of $\mathrm{HCl}$. When the bubbling stops, the mass of the contents of the beaker has decreased by $2.30\,\mathrm{g}$. Talc does not react. What is the mass fraction of $\mathrm{MgCO_3}$ in the chalk?
 

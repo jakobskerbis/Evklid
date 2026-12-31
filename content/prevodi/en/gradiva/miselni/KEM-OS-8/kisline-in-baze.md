@@ -6,7 +6,7 @@ stanje: osnutek
 - Acids
   - give an acidic solution with water
   - $\mathrm{HCl}$, $\mathrm{H_2SO_4}$, $\mathrm{CH_3COOH}$
-  - mistake: not every substance with H in its formula is an acid
+  - careful: not every substance with H in its formula is an acid
 - Bases
   - give a basic (alkaline) solution with water
   - hydroxides: $\mathrm{NaOH}$, $\mathrm{KOH}$, $\mathrm{Ca(OH)_2}$

@@ -48,7 +48,7 @@ Down the group the atomic radius increases, and the outer electron is further fr
 :::premisli
 Why does sodium never have the oxidation number $+2$ in compounds? The second ionisation energy of sodium is $4562\,\mathrm{kJ/mol}$.
 ---
-After giving up the first electron, $\mathrm{Na^+}$ has the configuration of neon. The second electron would have to come from the inner, filled $2\mathrm{p}$ shell, which is close to the nucleus and only slightly shielded. $I_2$ is therefore almost ten times larger than $I_1$. No lattice or hydration energy can repay this energy.
+After giving up the first electron, $\mathrm{Na^+}$ has the configuration of neon. The second electron would have to come from the inner, filled $2\mathrm{p}$ subshell, which is close to the nucleus and only slightly shielded. $I_2$ is therefore almost ten times larger than $I_1$. No lattice or hydration energy can repay this energy.
 :::
 
 **The Born–Haber cycle.** The **lattice enthalpy** $\Delta_\mathrm{L}H$ is the change in enthalpy when 1 mole of an ionic solid is formed from gaseous ions, e.g. $\mathrm{M^+(g) + X^-(g) \to MX(s)}$; in this convention it is negative. We cannot measure it directly; we calculate it using Hess's law. Because enthalpy is a state function, the path from the elements to $\mathrm{MX(s)}$ via gaseous atoms and ions is equivalent to direct formation:
@@ -167,7 +167,7 @@ $\mathrm{LiH + H_2O \to LiOH + H_2}$, $\mathrm{CaH_2 + 2\,H_2O \to Ca(OH)_2 + 2\
 6. $2.017 - 1.425 \approx 0.592\,\mathrm{mol}$ of $\mathrm{H_2}$ is missing; because LiH gives hydrogen in the ratio $1:1$, we need $0.592\,\mathrm{mol}$ of LiH, which is $0.592 \cdot 7.95 \approx 4.71\,\mathrm{g}$.
 7. Answer: $\mathrm{LiH}$ is more favourable; we need about $16\,\mathrm{g}$ of it, but about $42\,\mathrm{g}$ of $\mathrm{CaH_2}$. With $30.0\,\mathrm{g}$ of $\mathrm{CaH_2}$ we must add about another $4.7\,\mathrm{g}$ of LiH.
 
-### Example 4: now you
+### Example 4: your turn
 
 In a lime kiln we heat $1.00\,\mathrm{kg}$ of pure limestone $\mathrm{CaCO_3}$ until it decomposes completely. How much quicklime $\mathrm{CaO}$ is formed and what mass of $\mathrm{CO_2}$ escapes?
 

@@ -19,7 +19,7 @@ stanje: osnutek
   - the litre and the hour are not SI units
 - Prefixes
   - kilo $1000$, centi $0.01$, milli $0.001$
-  - mistake: $1\,\mathrm{mm}$ is not $1000\,\mathrm{m}$ but $0.001\,\mathrm{m}$
+  - careful: $1\,\mathrm{mm}$ is not $1000\,\mathrm{m}$ but $0.001\,\mathrm{m}$
 - Converting
   - to a smaller unit we multiply
   - time by $60$: $1.5\,\mathrm{h} = 90\,\mathrm{min}$

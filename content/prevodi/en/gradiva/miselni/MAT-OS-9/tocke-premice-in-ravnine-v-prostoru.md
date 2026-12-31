@@ -18,7 +18,7 @@ stanje: osnutek
   - They meet in a line of intersection, for example $BC$
 - Perpendicular to a plane
   - Perpendicular to two lines through the piercing point
-  - Mistake: one perpendicular line is not enough
+  - Careful: one perpendicular line is not enough
 - Distance of a point from a plane
   - Length of the perpendicular to its foot
   - A slanted segment is always longer

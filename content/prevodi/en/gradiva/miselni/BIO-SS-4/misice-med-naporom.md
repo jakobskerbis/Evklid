@@ -14,7 +14,7 @@ stanje: osnutek
 - Calcium as a switch
   - the sarcoplasmic reticulum releases $\mathrm{Ca^{2+}}$
   - troponin moves tropomyosin, actin is free
-  - mistake: calcium is not a fuel
+  - careful: calcium is not a fuel
 - Aerobic pathway
   - glycolysis, then mitochondrion and oxygen
   - about $30$ ATP per glucose

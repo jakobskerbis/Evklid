@@ -22,4 +22,4 @@ stanje: osnutek
 - Test for an extremum
   - $f'(a) = 0$, $f''(a) > 0$: minimum
   - $f'(a) = 0$, $f''(a) < 0$: maximum
-  - $f''(a) = 0$: the test does not decide
+  - $f''(a) = 0$: the test is inconclusive

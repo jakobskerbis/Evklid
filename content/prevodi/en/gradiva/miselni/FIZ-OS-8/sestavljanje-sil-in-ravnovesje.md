@@ -22,7 +22,7 @@ stanje: osnutek
 - Equilibrium of two forces
   - equally large, opposite, on the same line
   - the resultant is zero
-  - mistake: equilibrium does not mean no forces
+  - careful: equilibrium does not mean no forces
 - Equilibrium in nature
   - an apple on a branch: the stalk balances its weight
   - $F_g = m \cdot g$

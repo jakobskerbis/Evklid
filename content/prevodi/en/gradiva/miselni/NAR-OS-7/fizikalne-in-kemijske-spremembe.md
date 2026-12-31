@@ -12,7 +12,7 @@ stanje: osnutek
   - reactants → products
 - Signs of a reaction
   - gas, new colour, light
-  - mistake: the bubbles in boiling are water
+  - careful: the bubbles in boiling are water
 - Burning
   - a fast reaction with oxygen
   - fuel, oxygen, high temperature

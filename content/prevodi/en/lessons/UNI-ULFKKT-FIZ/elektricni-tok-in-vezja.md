@@ -158,7 +158,7 @@ $\tau = RC$, $U_C(t) = U_g(1 - e^{-t/\tau})$, $I(t) = \dfrac{U_g}{R}e^{-t/\tau}$
 6. $W = \tfrac{1}{2} \cdot 4.7 \cdot 10^{-5}\,\mathrm{F} \cdot (9.0\,\mathrm{V})^2 \approx 1.9 \cdot 10^{-3}\,\mathrm{J}$.
 7. Answer: the time constant is $4.7\,\mathrm{s}$; the voltage reaches $5.0\,\mathrm{V}$ after approximately $3.8\,\mathrm{s}$, when a current of $40\,\mu\mathrm{A}$ is flowing; the charged capacitor stores approximately $1.9\,\mathrm{mJ}$ of energy. For $10\,\mathrm{s}$ she would need a resistance of about $260\,\mathrm{k}\Omega$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A capacitor of capacitance $10\,\mu\mathrm{F}$, charged to $12\,\mathrm{V}$, is disconnected from the source and discharged through a resistor of $220\,\mathrm{k}\Omega$. What is the voltage across the capacitor after $3.0\,\mathrm{s}$?
 

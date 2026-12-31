@@ -6,10 +6,10 @@ stanje: osnutek
 - A jump spoils the conclusion
   - account: $-30$ € → $+50$ €, never $0$ €
   - first check continuity on $[a, b]$
-- Zero theorem
+- Bolzano's theorem
   - $f(a) \cdot f(b) < 0$ ⇒ a zero on $(a, b)$
   - at least one zero, possibly more
-  - mistake: equal signs, so there is no zero
+  - mistake: same signs, so there is no zero
 - Intermediate values
   - takes every value between $f(a)$ and $f(b)$
   - the counter on a petrol pump shows every amount

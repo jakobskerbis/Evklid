@@ -136,7 +136,7 @@ The quadratic residues modulo $3$ are $0$ and $1$.
 4. The sum has the remainder $2$, but a square never does, so the sum cannot be a square.
 5. Answer: the sum of the squares of three consecutive integers is never a perfect square (for $n = 1, 2, 3, 4$ we get $5$, $14$, $29$, $50$).
 
-### Fourth example – your turn
+### Fourth example: your turn
 
 Does the equation $x^2 - 5y = 3$ have any solution in integers?
 

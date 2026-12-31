@@ -6,7 +6,7 @@ stanje: osnutek
 - Isomers
   - the same molecular formula, a different structure
   - butane and 2-methylpropane, $\mathrm{C_4H_{10}}$
-  - mistake: butane and butene are not isomers
+  - careful: butane and butene are not isomers
   - structural (connections) and stereo (space)
 - Chain isomerism
   - a different carbon skeleton

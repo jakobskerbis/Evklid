@@ -6,7 +6,7 @@ stanje: osnutek
 - Ecological factors
   - abiotic: temperature, light, oxygen, pH, salinity
   - biotic: predators, parasites, competitors, food
-  - mistake: skin pH is not a biotic factor
+  - careful: skin pH is not a biotic factor
 - Tolerance curve
   - minimum, optimum, maximum
   - E. coli: $8$, $37$ and $48\,^\circ\mathrm{C}$

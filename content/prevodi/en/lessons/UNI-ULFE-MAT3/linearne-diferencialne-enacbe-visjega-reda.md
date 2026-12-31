@@ -399,7 +399,7 @@ napis: -3,2; 2,4 | dies away | sredina
 napis: 1,5; 0,6 | grows | sredina
 :::
 
-With two stages the roots move from $-1$ vertically up and down, so they never reach the imaginary axis. With three, two of the rays are inclined to the right and cross the axis. The picture thus explains the puzzle from the beginning without formulae for the solutions. Control designers call it a **root locus** plot.
+With two stages the roots move from $-1$ vertically up and down, so they never reach the imaginary axis. With three, two of the rays are inclined to the right and cross the axis. The picture thus explains the puzzle from the beginning without formulas for the solutions. Control designers call it a **root locus** plot.
 
 ## Drugače: Uporaba v stroki
 

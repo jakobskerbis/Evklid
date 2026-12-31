@@ -22,7 +22,7 @@ stanje: osnutek
   - closed in a drought: less photosynthesis
 - The pull from above
   - like drinking through a straw
-  - mistake: the root is not a pump
+  - careful: the root is not a pump
 - Measuring water use
   - a cylinder with oil: $V = V_1 - V_2$
   - petroleum jelly shows where the stomata are

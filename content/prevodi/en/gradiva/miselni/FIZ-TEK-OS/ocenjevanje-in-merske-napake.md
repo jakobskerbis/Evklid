@@ -8,7 +8,7 @@ stanje: osnutek
   - result to one or two figures
 - Reading
   - precise to the smallest division
-  - look at right angles, no parallax
+  - look at the scale at right angles, no parallax
 - Mean
   - $\bar{x} = \dfrac{x_1 + x_2 + \dots + x_n}{n}$
   - not necessarily equal to any of the measurements

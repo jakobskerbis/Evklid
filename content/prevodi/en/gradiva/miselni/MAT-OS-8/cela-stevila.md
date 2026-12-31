@@ -8,7 +8,7 @@ stanje: osnutek
   - $0$ is neither positive nor negative
 - Number line
   - positive to the right of $0$, negative to the left
-  - building plan: the line stood upright
+  - building plan: the number line set upright
 - Opposite numbers
   - equally far from $0$, on opposite sides
   - $-(-4) = 4$, $a + (-a) = 0$

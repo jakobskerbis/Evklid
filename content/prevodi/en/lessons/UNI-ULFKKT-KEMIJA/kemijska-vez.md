@@ -168,7 +168,7 @@ $\Delta H_f^\circ = \Delta H_{\mathrm{sub}}(\mathrm{M}) + I(\mathrm{M}) + \tfrac
 5. The sum of all the endothermic steps is $107 + 496 + 121 = 724\,\mathrm{kJ/mol}$, and electron gain returns only $349\,\mathrm{kJ/mol}$. The overall process becomes exothermic only because of the attraction of the ions in the lattice: $|\Delta H_{\mathrm{mr}}| = 786\,\mathrm{kJ/mol}$ exceeds the net cost $375\,\mathrm{kJ/mol}$ by $411\,\mathrm{kJ/mol}$.
 6. Answer: the lattice enthalpy of $\mathrm{NaCl}$ is $-786\,\mathrm{kJ/mol}$; forming the gaseous ions from the atoms costs $+147\,\mathrm{kJ/mol}$, and the ionic compound is stable because of the large lattice enthalpy.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Sucrose molecules contain $\mathrm{C{-}H}$, $\mathrm{C{-}O}$ and $\mathrm{O{-}H}$ bonds. Rank them by polarity and explain which forces link sugar with water. Electronegativities: $\chi(\mathrm{H}) = 2.20$, $\chi(\mathrm{C}) = 2.55$, $\chi(\mathrm{O}) = 3.44$.
 

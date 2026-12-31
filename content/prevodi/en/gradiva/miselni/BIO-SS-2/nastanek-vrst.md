@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Biological species
   - mating in nature, fertile offspring
-  - mistake: appearance does not decide (broccoli, cauliflower)
+  - careful: appearance does not decide (broccoli, cauliflower)
 - Reproductive isolation
   - before fertilisation: space, time, behaviour, structure
   - after fertilisation: mule, $63$ chromosomes, infertile

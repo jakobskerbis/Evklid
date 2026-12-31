@@ -20,7 +20,7 @@ stanje: osnutek
 - Limit
   - in every neighbourhood, all the terms from some point on
   - $\lim\limits_{n \to \infty} \frac{1}{n} = 0$
-  - mistake: getting closer is not yet a limit
+  - careful: getting closer is not yet a limit
 - Convergence
   - a convergent sequence is bounded
   - a monotonic and bounded sequence is convergent

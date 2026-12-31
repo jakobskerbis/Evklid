@@ -14,7 +14,7 @@ stanje: osnutek
 - Analogy
   - same function, different origin
   - convergence: dolphin and shark
-  - mistake: a similar shape is not relatedness
+  - careful: a similar shape is not relatedness
 - Embryology
   - pharyngeal arches and a tail in the embryo
   - the embryo never breathes with gills
@@ -30,4 +30,4 @@ stanje: osnutek
   - first upright walking, then a larger brain
 - Overall conclusion
   - independent evidence shows the same family tree
-  - mistake: gaps in the fossil record are not counter-evidence
+  - careful: gaps in the fossil record are not counter-evidence

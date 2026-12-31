@@ -1,0 +1,33 @@
+---
+izvirnik: 58498770c341
+avtor: AI
+stanje: osnutek
+---
+- Buckling
+  - a slender compressed bar bows out sideways
+  - the stiffness $EI$ decides, not the strength
+  - mistake: “you check only $\sigma = F/A$”
+- Critical force
+  - the smallest force with a curved equilibrium position
+  - $F < F_{kr}$ stable, $F > F_{kr}$ unstable
+- Euler's formula
+  - $F_{kr} = \pi^2 E I/L^2$ for a pinned bar
+  - from $w'' + k^2 w = 0$, $kL = n\pi$
+  - steel $d = 10\,\mathrm{mm}$, $L = 1\,\mathrm{m}$: $969\,\mathrm{N}$
+- Effective length
+  - $L_u = \beta L$, $F_{kr} = \pi^2 E I/L_u^2$
+  - $\beta$: cantilever $2$, pinned $1$
+  - fixed–pinned $\approx 0.7$, fixed–fixed $0.5$
+- The weaker axis
+  - always the smallest $I$, circle $I = \pi d^4/64$
+  - mistake: the polar $J = 2I$ instead of $I$
+  - different supports: calculate both directions
+- Slenderness
+  - $\lambda = L_u/i$, $i = \sqrt{I/A}$
+  - $\sigma_{kr} = \pi^2 E/\lambda^2$
+- Validity of Euler
+  - $\lambda \ge \lambda_P = \pi\sqrt{E/\sigma_P}$, steel about $100$
+  - short bars: Tetmajer or Eurocode 3
+- What helps
+  - a larger $I$ or a shorter $L_u$
+  - more expensive steel does not: $E \approx 200\,\mathrm{GPa}$

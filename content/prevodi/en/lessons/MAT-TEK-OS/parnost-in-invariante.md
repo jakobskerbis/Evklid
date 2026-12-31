@@ -38,7 +38,7 @@ Odd. All the terms are odd and there are $5$ of them, which is an odd number. As
 **5. Colouring squares.** In problems on a grid we colour the squares in order to notice an invariant. The most common is the **chessboard colouring**: two neighbouring squares always have different colours. On a chessboard:
 
 :::risba skica
-opis: An 8 by 8 chessboard with the chessboard colouring: the squares are alternately white (B, not coloured) and dark (T, coloured), with white at the top left. Two neighbouring squares always have different colours.
+opis: An 8 by 8 chessboard with the chessboard colouring: the squares are alternately white (W, not coloured) and dark (D, coloured), with white at the top left. Two neighbouring squares always have different colours.
 območje: 0; 0 .. 8; 8
 enota: 30
 pravokotnik: 0; 7 .. 1; 8 | ozadje
@@ -123,71 +123,71 @@ pravokotnik: 7; 0 .. 8; 1 | ozadje
 črta: 7; 0 -> 7; 8 | siva
 črta: 0; 8 -> 8; 8 | siva
 črta: 8; 0 -> 8; 8 | siva
-napis: 0,5; 7,5 | B
-napis: 1,5; 7,5 | T
-napis: 2,5; 7,5 | B
-napis: 3,5; 7,5 | T
-napis: 4,5; 7,5 | B
-napis: 5,5; 7,5 | T
-napis: 6,5; 7,5 | B
-napis: 7,5; 7,5 | T
-napis: 0,5; 6,5 | T
-napis: 1,5; 6,5 | B
-napis: 2,5; 6,5 | T
-napis: 3,5; 6,5 | B
-napis: 4,5; 6,5 | T
-napis: 5,5; 6,5 | B
-napis: 6,5; 6,5 | T
-napis: 7,5; 6,5 | B
-napis: 0,5; 5,5 | B
-napis: 1,5; 5,5 | T
-napis: 2,5; 5,5 | B
-napis: 3,5; 5,5 | T
-napis: 4,5; 5,5 | B
-napis: 5,5; 5,5 | T
-napis: 6,5; 5,5 | B
-napis: 7,5; 5,5 | T
-napis: 0,5; 4,5 | T
-napis: 1,5; 4,5 | B
-napis: 2,5; 4,5 | T
-napis: 3,5; 4,5 | B
-napis: 4,5; 4,5 | T
-napis: 5,5; 4,5 | B
-napis: 6,5; 4,5 | T
-napis: 7,5; 4,5 | B
-napis: 0,5; 3,5 | B
-napis: 1,5; 3,5 | T
-napis: 2,5; 3,5 | B
-napis: 3,5; 3,5 | T
-napis: 4,5; 3,5 | B
-napis: 5,5; 3,5 | T
-napis: 6,5; 3,5 | B
-napis: 7,5; 3,5 | T
-napis: 0,5; 2,5 | T
-napis: 1,5; 2,5 | B
-napis: 2,5; 2,5 | T
-napis: 3,5; 2,5 | B
-napis: 4,5; 2,5 | T
-napis: 5,5; 2,5 | B
-napis: 6,5; 2,5 | T
-napis: 7,5; 2,5 | B
-napis: 0,5; 1,5 | B
-napis: 1,5; 1,5 | T
-napis: 2,5; 1,5 | B
-napis: 3,5; 1,5 | T
-napis: 4,5; 1,5 | B
-napis: 5,5; 1,5 | T
-napis: 6,5; 1,5 | B
-napis: 7,5; 1,5 | T
-napis: 0,5; 0,5 | T
-napis: 1,5; 0,5 | B
-napis: 2,5; 0,5 | T
-napis: 3,5; 0,5 | B
-napis: 4,5; 0,5 | T
-napis: 5,5; 0,5 | B
-napis: 6,5; 0,5 | T
-napis: 7,5; 0,5 | B
-podnapis: T = dark square (coloured), B = white square (not coloured).
+napis: 0,5; 7,5 | W
+napis: 1,5; 7,5 | D
+napis: 2,5; 7,5 | W
+napis: 3,5; 7,5 | D
+napis: 4,5; 7,5 | W
+napis: 5,5; 7,5 | D
+napis: 6,5; 7,5 | W
+napis: 7,5; 7,5 | D
+napis: 0,5; 6,5 | D
+napis: 1,5; 6,5 | W
+napis: 2,5; 6,5 | D
+napis: 3,5; 6,5 | W
+napis: 4,5; 6,5 | D
+napis: 5,5; 6,5 | W
+napis: 6,5; 6,5 | D
+napis: 7,5; 6,5 | W
+napis: 0,5; 5,5 | W
+napis: 1,5; 5,5 | D
+napis: 2,5; 5,5 | W
+napis: 3,5; 5,5 | D
+napis: 4,5; 5,5 | W
+napis: 5,5; 5,5 | D
+napis: 6,5; 5,5 | W
+napis: 7,5; 5,5 | D
+napis: 0,5; 4,5 | D
+napis: 1,5; 4,5 | W
+napis: 2,5; 4,5 | D
+napis: 3,5; 4,5 | W
+napis: 4,5; 4,5 | D
+napis: 5,5; 4,5 | W
+napis: 6,5; 4,5 | D
+napis: 7,5; 4,5 | W
+napis: 0,5; 3,5 | W
+napis: 1,5; 3,5 | D
+napis: 2,5; 3,5 | W
+napis: 3,5; 3,5 | D
+napis: 4,5; 3,5 | W
+napis: 5,5; 3,5 | D
+napis: 6,5; 3,5 | W
+napis: 7,5; 3,5 | D
+napis: 0,5; 2,5 | D
+napis: 1,5; 2,5 | W
+napis: 2,5; 2,5 | D
+napis: 3,5; 2,5 | W
+napis: 4,5; 2,5 | D
+napis: 5,5; 2,5 | W
+napis: 6,5; 2,5 | D
+napis: 7,5; 2,5 | W
+napis: 0,5; 1,5 | W
+napis: 1,5; 1,5 | D
+napis: 2,5; 1,5 | W
+napis: 3,5; 1,5 | D
+napis: 4,5; 1,5 | W
+napis: 5,5; 1,5 | D
+napis: 6,5; 1,5 | W
+napis: 7,5; 1,5 | D
+napis: 0,5; 0,5 | D
+napis: 1,5; 0,5 | W
+napis: 2,5; 0,5 | D
+napis: 3,5; 0,5 | W
+napis: 4,5; 0,5 | D
+napis: 5,5; 0,5 | W
+napis: 6,5; 0,5 | D
+napis: 7,5; 0,5 | W
+podnapis: D = dark square (coloured), W = white square (not coloured).
 :::
 
 Each domino covers two neighbouring squares, so **one dark and one white**. If we place $k$ dominoes, they cover $k$ dark and $k$ white squares. For a covering, the numbers of dark and white squares must be equal.
@@ -272,7 +272,7 @@ Chessboard colouring: a jump to a neighbouring square always changes the colour.
 5. Since there are as many beetles as squares, two beetles in one place mean that some other square is empty.
 6. Answer: no, after the jump at least one square is empty and at least one has two or more beetles.
 
-### Example 4 – now you
+### Example 4: your turn
 
 From a $7 \times 7$ board we cut out the square right next to a corner (in the same row as the corner). Can we cover the remaining squares with $1 \times 2$ dominoes?
 

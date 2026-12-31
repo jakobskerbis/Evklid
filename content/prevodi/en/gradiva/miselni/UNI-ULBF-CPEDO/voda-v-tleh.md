@@ -1,0 +1,31 @@
+---
+izvirnik: af1c99c0a871
+avtor: AI
+stanje: osnutek
+---
+- Water potential
+  - $\Psi = \Psi_m + \Psi_o + \Psi_g$, unit kPa
+  - free pure water has $0$
+  - water flows towards the more negative $\Psi$
+- Gravitational water
+  - pores above $10\,\mathrm{\mu m}$, drains away in $1$–$3$ days
+  - saturated soil: roots without air
+- Field capacity
+  - $-10$ to $-33\,\mathrm{kPa}$, pF $2$–$2.5$
+  - careful: PK is not the maximum water content
+- Wilting point
+  - $-1500\,\mathrm{kPa}$, pF $4.2$
+  - pores below $0.2\,\mathrm{\mu m}$: water unavailable
+- Plant-available water
+  - $\mathrm{RDV} = (\theta_{PK} - \theta_{TV}) \cdot z$
+  - $1\,\mathrm{mm} = 1\,\mathrm{L/m^2}$
+  - $\theta = w \cdot \rho_v/\rho_{\text{water}}$
+- Effect of texture
+  - RDV: sand $7\,\%$, loam $18\,\%$, clay $16\,\%$
+  - clay: TV as much as $28\,\%$
+- The pF scale
+  - $\mathrm{pF} = \log_{10} h$, $h$ in cm
+  - $10\,\mathrm{cm} \approx 1\,\mathrm{kPa}$
+- Salts in the soil
+  - $\Psi_o = -i\,c\,R\,T$
+  - $0.154\,\mathrm{mol/L}$ NaCl: about $-750\,\mathrm{kPa}$

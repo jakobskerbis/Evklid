@@ -242,7 +242,7 @@ Every oxidising agent oxidises all the reducing agents that lie to its left on t
 
 ## Drugače: Uporaba v stroki
 
-- **Oxygen and BOD.** The Winkler method is the reference method for dissolved oxygen; laboratories use it to check optical and electrochemical oxygen probes. The biochemical oxygen demand ($\mathrm{BPK_5}$) is obtained as the difference in oxygen before and after a five-day incubation of the sample in the dark at $20\,^\circ\mathrm{C}$.
+- **Oxygen and BOD.** The Winkler method is the reference method for dissolved oxygen; laboratories use it to check optical and electrochemical oxygen probes. The biochemical oxygen demand ($\mathrm{BOD_5}$) is obtained as the difference in oxygen before and after a five-day incubation of the sample in the dark at $20\,^\circ\mathrm{C}$.
 - **Organic load of water.** The permanganate index of drinking water is permanganometry: the sample is boiled with a known excess of $\mathrm{KMnO_4}$ in $\mathrm{H_2SO_4}$, then oxalate is added and its excess is back-titrated with permanganate. For waste water the chemical oxygen demand (COD) is determined with dichromate, and the excess is titrated with $\mathrm{Fe^{2+}}$ using ferroin.
 - **Food.** The peroxide value of oils (the degree of rancidity) is iodometry: peroxides release iodine from $\mathrm{KI}$, and this is titrated with thiosulfate.
 - **Pharmacy.** Ascorbic acid in active ingredients and tablets is determined by iodimetry with starch, and water in active ingredients by Karl Fischer titration, in which iodine oxidises $\mathrm{SO_2}$ only in the presence of water.

@@ -21,7 +21,7 @@ stanje: osnutek
 - Forces and properties
   - molecular low melting point, covalent very high
   - ionic conducts only as a melt or solution
-  - mistake: when ice melts the molecules stay whole
+  - careful: when ice melts the molecules stay whole
 - Diamond and graphite
   - allotropy: the same element, a different lattice
   - diamond: CN $4$, hard, does not conduct
@@ -29,7 +29,7 @@ stanje: osnutek
 - Coordination number
   - $\mathrm{NaCl}$: $6$, $\mathrm{CsCl}$: $8$
   - metals: $12$ or $8$
-  - mistake: CN is not the number of ions in the formula
+  - careful: CN is not the number of ions in the formula
 - Radius ratio
   - $r_+/r_-$ from $0.414$ to $0.732$: CN $6$
   - above $0.732$: CN $8$

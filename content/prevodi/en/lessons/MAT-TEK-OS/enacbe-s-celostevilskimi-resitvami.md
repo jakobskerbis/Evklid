@@ -8,7 +8,7 @@ avtor: AI
 
 Two stories from a trip:
 
-- On holiday Ana is buying tickets: $3$ € each for the city bus, $5$ € each for the train. Altogether she spends exactly $31$ €. How many tickets of each kind did she buy?
+- On holiday Ana is buying tickets: €$3$ each for the city bus, €$5$ each for the train. Altogether she spends exactly €$31$. How many tickets of each kind did she buy?
 - Miha is putting together a circular walk on a map of hiking trails. The sections between the huts are $3\,\mathrm{km}$ or $5\,\mathrm{km}$ long, and he wants to walk exactly $31\,\mathrm{km}$. How many sections of each length should he choose?
 
 The stories are different, but the calculation is the same: we are looking for numbers $x$ and $y$ for which $3x + 5y = 31$. One equation with two unknowns usually has infinitely many solutions. But here we cannot buy $2.5$ tickets or walk $-1$ sections. It is precisely this restriction, that the solutions are **integers**, that turns an indeterminate problem into a puzzle that can be solved. There are many such problems in competitions, and you tackle all of them with the same tools: **setting limits** and **trying values**.
@@ -17,7 +17,7 @@ The stories are different, but the calculation is the same: we are looking for n
 
 **First let us solve Ana's problem completely.** Let $x$ be the number of bus tickets and $y$ the number of train tickets. Both numbers are integers and non-negative.
 
-Ana cannot buy many train tickets: on their own they already cost $5y$ €, and this must not exceed $31$, so $y$ is at most $6$. For each $y$ from $0$ to $6$ we calculate how much money is left for the bus and check whether it is a multiple of $3$:
+Ana cannot buy many train tickets: on their own they already cost $5y$ euros, and this must not exceed $31$, so $y$ is at most $6$. For each $y$ from $0$ to $6$ we calculate how much money is left for the bus and check whether it is a multiple of $3$:
 
 | $y$ | left over $31 - 5y$ | divisible by $3$? | $x$ |
 |---|---|---|---|
@@ -42,7 +42,7 @@ There are two solutions: $7$ bus and $2$ train tickets, or $2$ bus and $5$ train
 :::premisli
 Compare the solutions $(7, 2)$ and $(2, 5)$: by how much does $x$ change, and by how much $y$? Why does the amount not change, and is there a third solution?
 ---
-$5 \cdot 3 = 15$ and $3 \cdot 5 = 15$: both bundles cost $15$ €. From the solution $(7, 2)$ you take away $5$ bus tickets and add $3$ train tickets, and you get $(2, 5)$. Another such step would give $x = -3$, which is not allowed, so there are no other solutions.
+$5 \cdot 3 = 15$ and $3 \cdot 5 = 15$: both bundles cost €$15$. From the solution $(7, 2)$ you take away $5$ bus tickets and add $3$ train tickets, and you get $(2, 5)$. Another such step would give $x = -3$, which is not allowed, so there are no other solutions.
 :::
 
 **When there is no solution at all.** Take $6x + 9y = 31$. Both terms on the left-hand side are divisible by $3$, so the sum is divisible by $3$ too. But the number $31$ is not divisible by $3$. The equation has no integer solution, not even a negative one, and there is no need to try values at all. So in every problem ask yourself first: do the coefficients have a common divisor that does not divide the right-hand side?
@@ -78,9 +78,9 @@ $4x + 3y = 23$, $x, y$ integers and non-negative
 
 ### Example 2: cable-car tickets
 
-A group of day trippers paid $65$ € for the cable car. An adult ticket costs $7$ €, a child ticket $4$ €. There were more children than adults. How many adults and how many children were there?
+A group of day trippers paid €$65$ for the cable car. An adult ticket costs €$7$, a child ticket €$4$. There were more children than adults. How many adults and how many children were there?
 
-**Podatki:** adult $7$ €, child $4$ €; altogether $65$ €; more children than adults
+**Podatki:** adult €$7$, child €$4$; altogether €$65$; more children than adults
 **Iščemo:** the number of adults $x$ and children $y$
 
 :::formula
@@ -117,7 +117,7 @@ There are $x \cdot y$ squares and $2x + 2y$ sides on the boundary; the equation 
 6. $x = 4$: $4y = 8 + 2y$, so $y = 4$. We check: $4 \cdot 4 = 16$ and $8 + 8 = 16$.
 7. Answer: the park measures $3 \times 6$ or $4 \times 4$ squares.
 
-### Example 4 – now you: a cycling tour
+### Example 4: your turn – a cycling tour
 
 A cycling tour of Slovenia is $500\,\mathrm{km}$ long. It is made up of short stages of $40\,\mathrm{km}$ and long ones of $55\,\mathrm{km}$. How many short stages and how many long stages are there?
 
@@ -161,7 +161,7 @@ The values of $100 - 11y$ are $100, 78, 56, 34, 12$. Only $56$ for $y = 4$ is di
 
 ## Drugače: Z analogijo
 
-Imagine an exchange counter at a railway station. For $5$ bus tickets at $3$ € each it gives you, at no extra charge, $3$ train tickets at $5$ € each, since both are worth $15$ €. If you have one basket of tickets worth $31$ €, you can get all the others by exchanging:
+Imagine an exchange counter at a railway station. For $5$ bus tickets at €$3$ each it gives you, at no extra charge, $3$ train tickets at €$5$ each, since both are worth €$15$. If you have one basket of tickets worth €$31$, you can get all the others by exchanging:
 
 - $(7, 2)$ → you exchange $5$ bus tickets for $3$ train tickets → $(2, 5)$;
 - the next exchange would require another $5$ bus tickets, but you have only $2$.
@@ -180,7 +180,7 @@ The product of two integers is $4$: the possibilities are $1 \cdot 4$, $2 \cdot 
 
 ## Preveri se
 
-? Ana buys tickets at $3$ € and $5$ € and spends $31$ €, so $3x + 5y = 31$. Which pair is a solution of the problem?
+? Ana buys tickets at €$3$ and €$5$ and spends €$31$, so $3x + 5y = 31$. Which pair is a solution of the problem?
 - $x = 2.5$, $y = 4.7$
 ~ It satisfies the equation, but you cannot buy half tickets. In a Diophantine problem only integers count.
 - $x = 12$, $y = -1$
@@ -202,10 +202,10 @@ The product of two integers is $4$: the possibilities are $1 \cdot 4$, $2 \cdot 
 
 ? What happens to the number of non-negative solutions if in $3x + 5y = 31$ you increase the right-hand side by $15$ (to $3x + 5y = 46$)?
 - It stays the same.
-~ The extra $15$ € makes one more exchange of $5$ bus tickets for $3$ train tickets possible.
+~ The extra €$15$ makes one more exchange of $5$ bus tickets for $3$ train tickets possible.
 + It increases by $1$.
 - It doubles.
-~ $46$ is not twice $31$, and the number of solutions grows only slowly with the amount, by one for every $15$ €.
+~ $46$ is not twice $31$, and the number of solutions grows only slowly with the amount, by one for every €$15$.
 - It increases by $15$.
 ~ $15$ is the cost of one bundle, not the number of new solutions. One bundle brings one new solution.
 > The solutions are $(12, 2)$, $(7, 5)$, $(2, 8)$: three instead of two.

@@ -1,0 +1,32 @@
+---
+izvirnik: 42e582c71ca6
+avtor: AI
+stanje: osnutek
+---
+- Titration curve
+  - analyte in the beaker, titrant from the burette
+  - pH as a function of $V_\mathrm{b}$, S-shaped
+  - HCl: jump from $3.7$ to $10.3$
+- Strong acid
+  - before the EP: $c(\mathrm{H_3O^+}) = \frac{c_\mathrm{k}V_\mathrm{k} - c_\mathrm{b}V_\mathrm{b}}{V_\mathrm{k} + V_\mathrm{b}}$
+  - after the EP the excess $\mathrm{OH^-}$ in the total volume
+  - at the EP $\mathrm{pH} = 7$ at $25\,^\circ\mathrm{C}$
+- Equivalence point
+  - $\frac{n(\mathrm{T})}{\nu_\mathrm{T}} = \frac{n(\mathrm{A})}{\nu_\mathrm{A}}$
+  - ratio $1:1$: $c_\mathrm{k}V_\mathrm{k} = c_\mathrm{b}V_\mathrm{b,EP}$
+  - the end point is observed, the EP is calculated
+- Weak acid
+  - start: $c(\mathrm{H_3O^+}) \approx \sqrt{K_\mathrm{a}c}$, if $c/K_\mathrm{a} > 100$
+  - buffer: $\mathrm{pH} = \mathrm{p}K_\mathrm{a} + \log\frac{c(\mathrm{A^-})}{c(\mathrm{HA})}$
+  - half of the EP: $\mathrm{pH} = \mathrm{p}K_\mathrm{a}$
+- pH at the EP
+  - $K_\mathrm{a}K_\mathrm{b} = K_\mathrm{w}$
+  - $\mathrm{pH} = 7 + \tfrac12\mathrm{p}K_\mathrm{a} + \tfrac12\log c(\mathrm{A^-})$
+  - acetic acid: $8.73$, not $7$
+- Indicator
+  - changes colour at $\mathrm{p}K_\mathrm{a}(\mathrm{HIn}) \pm 1$
+  - the range must lie within the jump
+  - acetic acid: phenolphthalein, not methyl orange
+- Typical mistakes
+  - “a weak acid uses less base”: the EP volume is the same
+  - too much indicator uses up titrant

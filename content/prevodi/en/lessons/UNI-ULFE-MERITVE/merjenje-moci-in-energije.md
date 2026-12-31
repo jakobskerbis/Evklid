@@ -35,7 +35,7 @@ The picture contains three things that determine all power measurement:
 - for some of the time it is **negative**: the load is then returning energy to the grid;
 - its **mean** ($500\,\mathrm{W}$) is half the product $UI = 1000\,\mathrm{VA}$.
 
-A meter that simply multiplied the readings of a voltmeter and an ammeter would charge twice too much here.
+A meter that simply multiplied the readings of a voltmeter and an ammeter would charge twice as much as it should here.
 
 **Definition.** The **instantaneous power** is $p(t) = u(t)\,i(t)$. The **active power** $P$ is its mean over the period $T$:
 
@@ -421,7 +421,7 @@ State Blondel's theorem precisely and prove it for three conductors. Then, for a
 3. We average over a period. The first term gives the reading of the wattmeter in L1, the second the reading of the wattmeter in L3.
 4. For a balanced load $\underline U_{12}$ leads $\underline U_1$ by $30^\circ$, while the current $\underline I_1$ lags by $\varphi$. The angle between them is $\varphi + 30^\circ$, so $P_1 = U_L I\cos(\varphi + 30^\circ)$.
 5. Similarly $\underline U_{32}$ lags behind $\underline U_3$ by $30^\circ$, so $P_3 = U_L I\cos(\varphi - 30^\circ)$.
-6. The addition formulae give the sum $P_3 + P_1 = \sqrt{3}\,U_L I\cos\varphi$. The difference contains the factor $2\sin 30^\circ = 1$, so $P_3 - P_1 = U_L I\sin\varphi$.
+6. The addition formulas give the sum $P_3 + P_1 = \sqrt{3}\,U_L I\cos\varphi$. The difference contains the factor $2\sin 30^\circ = 1$, so $P_3 - P_1 = U_L I\sin\varphi$.
 7. We divide: $\tan\varphi = \sqrt{3}\,\dfrac{P_3 - P_1}{P_3 + P_1}$.
 8. Answer about the converter: the theorem holds, because the proof uses only Kirchhoff's law for instantaneous values and nowhere a sinusoidal shape. The equation for $\tan\varphi$ does not hold, however, because it is derived from phasors, that is for sinusoidal quantities and a balanced load. The wattmeters must also have a sufficiently wide frequency range.
 

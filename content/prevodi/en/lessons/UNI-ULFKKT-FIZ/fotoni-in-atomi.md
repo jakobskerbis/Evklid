@@ -156,7 +156,7 @@ $W_k = e_0U$, $h\nu = W_m - W_n = 13.6\,\mathrm{eV}\left(\dfrac{1}{n^2} - \dfrac
 8. The line at $486\,\mathrm{nm}$ has the energy $1240/486\,\mathrm{eV} \approx 2.55\,\mathrm{eV} = 13.6\,(1/4 - 1/16)\,\mathrm{eV}$, so it is the transition $4 \to 2$. We must excite $n = 4$, so $e_0U_4 \ge 12.75\,\mathrm{eV}$ and $U_4 = 12.75\,\mathrm{V}$.
 9. Answer: the electrons excite the atoms at most to $n = 3$; the gas emits three lines, $103\,\mathrm{nm}$ and $122\,\mathrm{nm}$ in the UV and the visible red one at $656\,\mathrm{nm}$. For the blue-green line the voltage must be at least $12.75\,\mathrm{V}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 We illuminate an unknown metal with ultraviolet light of wavelength $300\,\mathrm{nm}$. The current of ejected electrons ceases at a stopping voltage of $2.00\,\mathrm{V}$. What are the work function of the metal and its threshold wavelength? Would red light with a wavelength of $650\,\mathrm{nm}$ also eject electrons?
 

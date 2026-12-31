@@ -10,7 +10,7 @@ stanje: osnutek
 - Auxin
   - moves to the shaded side
   - the shaded side grows faster
-  - mistake: the lit side does not grow faster
+  - careful: the lit side does not grow faster
 - Plant hormones
   - gibberellins stem growth, cytokinins division
   - abscisic acid closes the stomata

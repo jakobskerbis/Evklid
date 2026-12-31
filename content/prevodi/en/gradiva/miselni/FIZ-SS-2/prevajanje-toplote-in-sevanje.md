@@ -9,7 +9,7 @@ stanje: osnutek
 - Conduction
   - collisions of particles, the substance stays put
   - $P = \dfrac{\lambda S \Delta T}{d}$
-  - put the thickness in in metres
+  - use the thickness in metres
 - Thermal conductivity
   - $\lambda$ in $\mathrm{W/(m\,K)}$
   - copper $400$, fat $0.2$, air $0.025$

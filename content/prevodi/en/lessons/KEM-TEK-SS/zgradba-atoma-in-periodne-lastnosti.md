@@ -147,7 +147,7 @@ The energy per atom $E = \dfrac{E_{\mathrm{i},1}}{N_\mathrm{A}}$; the photon ene
 4. The yellow light has $589\,\mathrm{nm} > 241\,\mathrm{nm}$, so less energy per photon. It can only excite the atom ($3s \rightarrow 3p$); it cannot ionise it.
 5. Answer: sodium is ionised by light with a wavelength of up to $241\,\mathrm{nm}$ (a frequency of at least $1.24 \cdot 10^{15}\,\mathrm{Hz}$); its own yellow light does not ionise it.
 
-### Example 4: now you
+### Example 4: your turn
 
 Determine the electronegativity of chlorine from bond energies: $D(\mathrm{H{-}Cl}) = 431\,\mathrm{kJ/mol}$, $D(\mathrm{H{-}H}) = 436\,\mathrm{kJ/mol}$, $D(\mathrm{Cl{-}Cl}) = 242\,\mathrm{kJ/mol}$, $\chi(\mathrm{H}) = 2.20$.
 

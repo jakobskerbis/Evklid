@@ -12,7 +12,7 @@ stanje: osnutek
 - Aluminium
   - bauxite, Bayer process, $\mathrm{Al_2O_3}$
   - electrolysis of the melt in cryolite, about 950 °C
-  - mistake: cryolite is not the ore
+  - careful: cryolite is not the ore
 - Acids and ammonia
   - contact process: $\mathrm{SO_3}$ into oleum, $\mathrm{V_2O_5}$
   - Haber–Bosch: high pressure, 450 °C a compromise

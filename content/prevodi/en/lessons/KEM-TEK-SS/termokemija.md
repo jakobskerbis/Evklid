@@ -170,7 +170,7 @@ Hess's law: $\Delta H = 4\,\Delta H_1 - \Delta H_2$, then $Q = n\,|\Delta H|$
 6. $Q = 22.72 \cdot 164.9 \approx 3746.5\,\mathrm{kJ}$.
 7. Answer: the reaction is exothermic, $\Delta H = -164.9\,\mathrm{kJ/mol}$; for a kilogram of $\mathrm{CO_2}$ the cooling system must remove approximately $3.75\,\mathrm{MJ}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The first large rockets used ethanol as fuel. In a bomb calorimeter with heat capacity $C_\mathrm{cal} = 10.00\,\mathrm{kJ/K}$, $1.000\,\mathrm{g}$ of ethanol $\mathrm{C_2H_5OH}$ burns and the temperature rises by $2.970\,\mathrm{K}$. What is the enthalpy of combustion of ethanol? Neglect here the difference between the heat at constant volume and at constant pressure.
 

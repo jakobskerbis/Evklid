@@ -148,7 +148,7 @@ $G\dfrac{mM_Z}{r^2} = m\omega^2 r$, $\omega = \dfrac{2\pi}{T}$ $\Rightarrow$ $r 
 8. $\varphi_{\max} = \arccos 0.1511 \approx 81.3^\circ$.
 9. Answer: the orbit has a radius of approximately $42\,160\,\mathrm{km}$, and the satellite is approximately $35\,790\,\mathrm{km}$ above the surface and moves at a speed of approximately $3.07\,\mathrm{km/s}$. On its meridian it can be seen up to a latitude of about $81^\circ$, which is why geostationary satellites do not cover the polar regions.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A carton of milk of mass $1.0\,\mathrm{kg}$ lies on the conveyor belt at a checkout. The cashier starts the belt, which accelerates uniformly and reaches a speed of $0.40\,\mathrm{m/s}$ in $0.50\,\mathrm{s}$. The coefficient of static friction between the packaging and the belt is $0.35$. What static friction force acts on the carton, and does the carton slip on the belt? Take $g = 9.81\,\mathrm{m/s^2}$.
 

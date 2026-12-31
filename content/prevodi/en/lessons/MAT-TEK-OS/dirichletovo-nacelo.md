@@ -108,7 +108,7 @@ The boxes are the pairs $\{1, 20\}, \{2, 19\}, \dots, \{10, 11\}$; each pair has
 4. Is $10$ enough? No: we choose $1, 2, \dots, 10$. The largest sum of two of them is $9 + 10 = 19$, which is less than $21$.
 5. Answer: we must choose at least $11$ numbers; with $10$ numbers a pair is not yet guaranteed.
 
-### Example 4 – now you: three measurements
+### Example 4: your turn – three measurements
 
 On three days a weather station measures the morning temperature in whole degrees (it may also be below zero). Prove that among the three measurements there are two whose sum is even.
 

@@ -15,7 +15,7 @@ stanje: osnutek
 - Decibels
   - $L = 10\,\mathrm{dB} \cdot \log \dfrac{j}{j_0}$
   - $+10\,\mathrm{dB}$: ten times the intensity
-  - mistake: $60\,\mathrm{dB}$ is not twice $30\,\mathrm{dB}$
+  - careful: $60\,\mathrm{dB}$ is not twice $30\,\mathrm{dB}$
 - Doppler effect
   - approaching: $\nu' = \nu\,\dfrac{c}{c - v}$, higher pitch
   - moving away: $c + v$, lower pitch

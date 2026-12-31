@@ -163,7 +163,7 @@ $Z_\mathrm{eff} = Z - S$, $\quad S = 0.35\,N_{n} + 0.85\,N_{n-1} + 1.00\,N_{\le 
 7. $Z_\mathrm{eff}(2p, \mathrm{Na^+}) = 11 - 4.15 = 6.85$, which is $6.85/2.20 \approx 3.1$ times more than for the $3s$ electron; in addition, the electron in the shell $n = 2$ is closer to the nucleus. Together the two effects explain why $I_2/I_1 = 4562/496 \approx 9.2$.
 8. Answer: $Z_\mathrm{eff}(\mathrm{Na}) \approx 2.2$, $Z_\mathrm{eff}(\mathrm{Cl}) \approx 6.1$; the larger effective charge in chlorine explains the smaller atom and the larger ionisation energy. A $2p$ electron in $\mathrm{Na^+}$ feels $Z_\mathrm{eff} \approx 6.9$ and is closer to the nucleus, so $I_2$ is almost ten times larger than $I_1$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 The aluminosilicate glass of a screen contains $\mathrm{Si{-}O}$ and $\mathrm{Al{-}O}$ bonds. Use the difference in electronegativity to estimate the character of both and find out which is more ionic.
 

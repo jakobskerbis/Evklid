@@ -10,7 +10,7 @@ stanje: osnutek
 - Non-contact forces
   - weight $F_\mathrm{g} = m\,g$, downwards
   - magnetic and electric force
-  - mistake: weight is not mass
+  - careful: weight is not mass
 - Contact forces
   - normal force, perpendicular to the surface
   - force of a rope along the rope, spring force
@@ -26,4 +26,4 @@ stanje: osnutek
 - Resolution
   - $F_x = F\cos\alpha$, $F_y = F\sin\alpha$
   - cosine belongs to the side next to the angle
-  - mistake: do not add the components like plain numbers
+  - careful: do not add the components like plain numbers

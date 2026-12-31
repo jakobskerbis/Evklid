@@ -17,7 +17,7 @@ This observation is called **Dirichlet's principle** (also the pigeonhole princi
 Let us start with a picture. We distribute $5$ coins among the $4$ pockets of a jacket in any way we like.
 
 :::risba skica
-opis: Four pockets, labelled Ž1 to Ž4. There is one coin in each pocket. The fifth coin is in pocket Ž1, which therefore has 2 coins.
+opis: Four pockets, labelled Ž1 to Ž4 (from žep, the Slovenian word for pocket). There is one coin in each pocket. The fifth coin is in pocket Ž1, which therefore has 2 coins.
 območje: 0; 0 .. 9; 3,6
 enota: 34
 pravokotnik: 0,3; 0,4 .. 2,1; 2,4 | modra
@@ -118,7 +118,7 @@ The boxes are the pairs of prices $\{c, 21 - c\}$; $N = n + 1$
 
 1. We group the prices into pairs with the sum $21$: $\{1, 20\}$, $\{2, 19\}$, …, $\{10, 11\}$. There are $n = 10$ boxes.
 2. If you choose $11$ items, two of them are in the same pair, so together they cost €$21$.
-3. Ten is not enough: for the items from €$1$ to €$10$ the largest sum of two is €$10 + 9 = 19$.
+3. Ten is not enough: for the items from €$1$ to €$10$ the largest sum of two is $10 + 9 = 19$ euros.
 4. Answer: you must choose $11$ items.
 
 ### Example 3 (harder): ten receipts
@@ -232,7 +232,7 @@ The same thought with an average: $13$ coins in $4$ pockets mean $3.25$ coins pe
 + $12$
 - $21$
 ~ These are all the items on the shelf; you do not need to take that many. The boxes are pairs, so one item more than there are boxes is enough.
-> The pairs $\{1, 21\}$, …, $\{10, 12\}$ and the single price €$11$ give $11$ boxes. With $11$ items €$1$ to €$11$ still works, but the twelfth completes a pair.
+> The pairs $\{1, 21\}$, …, $\{10, 12\}$ and the single price €$11$ give $11$ boxes. With $11$ items it is still possible to have no pair (choose €$1$ to €$11$), but the twelfth item completes one.
 
 ? The picture shows $9$ coins in $5$ boxes. How many more coins must you add, wherever you put them, so that some box definitely has at least $3$ coins?
 :::risba skica

@@ -11,7 +11,7 @@ stanje: osnutek
   - gut, pond, meadow
 - Abiotic factors
   - light, temperature, water, oxygen, soil
-  - mistake: fungi in the soil are alive
+  - careful: fungi in the soil are alive
 - Population and community
   - population: all the individuals of one species
   - community: all the populations together

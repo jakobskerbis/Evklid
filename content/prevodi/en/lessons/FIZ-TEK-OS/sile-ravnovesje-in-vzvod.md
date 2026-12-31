@@ -266,7 +266,7 @@ napis: 1,25; 0,5 | 25 cm | nad
 
 ? An advertising screen in a phone shop has a weight of $50\,\mathrm{N}$. It hangs on two equally long strings that make an angle of $120^\circ$ with each other. What is the tension force in each string?
 = 50 N | 0.5
-~ 25 | Half of the weight is right only if the strings hung vertically. At an angle, part of the force of each string is used for pulling sideways.
+~ 25 | Half of the weight would be right only if the strings hung vertically. At an angle, part of the force of each string is used for pulling sideways.
 ~ 100 | The resultant of the two strings must be equal to the weight, not to twice the weight.
 > The resultant of the forces of the strings must be $50\,\mathrm{N}$ upwards. Two equal forces at an angle of $120^\circ$ have a resultant equal to each of them, so the tension force in each string is $50\,\mathrm{N}$.
 

@@ -6,7 +6,7 @@ stanje: osnutek
 - Growth of bacteria
   - $n = \dfrac{t}{t_d}$, $N = N_0 \cdot 2^n$
   - $1$ bacterium, $3$ h at $20$ min each: $512$
-  - mistake: six doublings are not “times 6”
+  - careful: six doublings are not “times 6”
 - Skin and inflammation
   - the skin is the first barrier
   - a wound turns red and swells, white blood cells arrive

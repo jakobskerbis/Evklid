@@ -12,7 +12,7 @@ stanje: osnutek
 - Forces between molecules
   - the C–X bond is polar: dipole-dipole
   - alcohol: hydrogen bonds, higher boiling point
-  - mistake: a larger mass does not always mean a higher boiling point
+  - careful: a larger mass does not always mean a higher boiling point
 - Behaviour in water
   - short alcohols mix with water
   - halogenoalkanes are insoluble in water

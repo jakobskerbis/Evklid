@@ -22,7 +22,7 @@ stanje: osnutek
 - Complete metamorphosis
   - egg → larva → pupa → adult animal
   - butterfly, bee, fly, furniture beetle
-  - mistake: a pupa does not sleep, the body is rebuilt
+  - careful: a pupa does not sleep, the body is rebuilt
 - Development time
   - $t = t_\text{j} + t_\text{l} + t_\text{b}$
   - worker bee: $3 + 6 + 12 = 21$ days

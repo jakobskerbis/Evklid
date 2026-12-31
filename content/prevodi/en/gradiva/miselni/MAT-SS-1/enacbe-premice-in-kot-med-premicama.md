@@ -3,7 +3,7 @@ izvirnik: a5c07f7734a6
 avtor: AI
 stanje: osnutek
 ---
-- Slope-intercept form
+- Gradient-intercept form
   - $y = kx + n$
   - $(0, n)$ on the $y$-axis
 - General form

@@ -14,7 +14,7 @@ stanje: osnutek
 - Muscles only pull
   - they contract, the tendon pulls the bone
   - pairs: the biceps bends, the triceps straightens
-  - mistake: a muscle does not push
+  - careful: a muscle does not push
 - Movement in water
   - water supports, but resists strongly
   - streamlined shape, trunk and tail

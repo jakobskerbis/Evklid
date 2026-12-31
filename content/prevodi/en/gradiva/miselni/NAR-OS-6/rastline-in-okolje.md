@@ -6,7 +6,7 @@ stanje: osnutek
 - Adaptation
   - an inherited characteristic that helps survival
   - ask: what is there too little of?
-  - mistake: a plant does not adapt in weeks
+  - careful: a plant does not adapt in weeks
 - Dry environment
   - cactus: a store of water in the stem
   - spines are modified leaves
@@ -24,4 +24,4 @@ stanje: osnutek
 - Importance of plants
   - producers: all the food of animals comes from plants
   - oxygen, home, shelter, nectar
-  - mistake: a fox needs plants too
+  - careful: a fox needs plants too

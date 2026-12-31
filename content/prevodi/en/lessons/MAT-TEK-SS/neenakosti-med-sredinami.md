@@ -179,7 +179,7 @@ $u + w \ge 2\sqrt{uw}$ for $u, w > 0$
 4. Equality would have to hold in all three steps at the same time: $a = b$, $b = c$ and $c = a$, so $a = b = c$. Check for $a = b = c = 1$: $2 \cdot 2 \cdot 2 = 8$.
 5. Answer: the inequality holds for all positive $a$, $b$, $c$; equality exactly when $a = b = c$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Positive numbers $x$ and $y$ have the sum $x + y = 1$. Find the smallest value of $\frac{1}{x} + \frac{1}{y}$.
 

@@ -88,7 +88,7 @@ For ideal gases the mole fraction equals the volume fraction: air contains about
 
 **6. A gas collected over water.** When we collect a gas (e.g. $\mathrm{H_2}$ or $\mathrm{O_2}$) by displacing water, the vessel contains saturated water vapour as well as the gas. The measured pressure is the sum: $p = p(\text{gas}) + p(\mathrm{H_2O})$. The saturated vapour pressure of water depends only on temperature (at $25\,^\circ\mathrm{C}$ approximately $3.17\,\mathrm{kPa}$) and is read from tables.
 
-**7. The limits of the ideal gas.** The model assumes that the molecules have no volume of their own and do not attract each other. It is good at low pressures and high temperatures. From the same assumptions the **kinetic theory** (derivation in Problem 2) calculates the pressure from the collisions of the molecules with the wall. For $N$ molecules of mass $m$ and mean square speed $\langle v^2 \rangle$ it gives $pV = \tfrac13 Nm\langle v^2 \rangle$. Comparison with $pV = nRT$ gives the average kinetic energy of a molecule $\tfrac12 m\langle v^2 \rangle = \tfrac32 k_BT$ (Boltzmann constant $k_B = R/N_A$, $N_A$ is the Avogadro constant) and the root-mean-square speed $v_\mathrm{rms} = \sqrt{3RT/M}$. Temperature is therefore a measure of the kinetic energy of the molecules. At high pressures and low temperatures (close to liquefaction) we use models of real gases, e.g. the van der Waals equation (see “In more detail”).
+**7. The limits of the ideal gas.** The model assumes that the molecules have no volume of their own and do not attract each other. It is good at low pressures and high temperatures. From the same assumptions the **kinetic theory** (derivation in Problem 2) calculates the pressure from the collisions of the molecules with the wall. For $N$ molecules of mass $m$ and mean square speed $\langle v^2 \rangle$ it gives $pV = \tfrac13 Nm\langle v^2 \rangle$. Comparison with $pV = nRT$ gives the average kinetic energy of a molecule $\tfrac12 m\langle v^2 \rangle = \tfrac32 k_BT$ (Boltzmann constant $k_B = R/N_A$, $N_A$ is the Avogadro constant) and the root-mean-square speed $v_\mathrm{rms} = \sqrt{3RT/M}$. Temperature is therefore a measure of the kinetic energy of the molecules. At high pressures and low temperatures (close to liquefaction) we use models of real gases, e.g. the van der Waals equation (see “More precisely”).
 
 ## Rešeni primeri
 
@@ -152,7 +152,7 @@ $n_i = m_i/M_i$, $x_i = n_i/n$, $p = \dfrac{nRT}{V}$, $p_i = x_i\,p = \dfrac{n_i
 8. The partial pressure of oxygen stays at $125\,\mathrm{kPa}$, because $n(\mathrm{O_2})$, $V$ and $T$ are the same; the fraction of oxygen, however, falls to $0.500/2.0036 \approx 0.250$, and indeed $0.250 \cdot 500\,\mathrm{kPa} = 125\,\mathrm{kPa}$.
 9. Answer: $x(\mathrm{He}) \approx 0.667$ and $x(\mathrm{O_2}) \approx 0.333$, the partial pressures are approximately $249\,\mathrm{kPa}$ and $125\,\mathrm{kPa}$, and the total pressure is $374\,\mathrm{kPa}$. We must add about $14.1\,\mathrm{g}$ of nitrogen; the partial pressure of oxygen stays at $125\,\mathrm{kPa}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In a party shop a cylinder of helium for balloons costs $60\,€$. The cylinder has a volume of $10.0\,\mathrm{L}$ and a pressure of $2.00 \cdot 10^4\,\mathrm{kPa}$ at $20\,^\circ\mathrm{C}$. How many balloons of $5.00\,\mathrm{L}$ each can we fill at $101\,\mathrm{kPa}$ and $25\,^\circ\mathrm{C}$ if $10.0\,\mathrm{L}$ of helium (under these conditions) remains in the cylinder? How much does the helium in one balloon cost?
 

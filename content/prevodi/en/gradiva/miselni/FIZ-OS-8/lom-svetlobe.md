@@ -12,7 +12,7 @@ stanje: osnutek
 - Optically denser substance
   - refraction towards the normal, $\beta < \alpha$
   - air, water, glass: optically denser and denser
-  - mistake: oil has a lower density but is optically denser
+  - careful: oil has a lower density but is optically denser
 - Optically less dense substance
   - refraction away from the normal, $\beta > \alpha$
   - a coin in a cup seems higher

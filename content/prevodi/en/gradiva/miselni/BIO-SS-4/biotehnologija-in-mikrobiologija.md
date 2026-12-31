@@ -6,7 +6,7 @@ stanje: osnutek
 - Prokaryotes
   - bacteria: nucleoid, plasmids, peptidoglycan
   - archaea: different lipids, extreme environments
-  - mistake: archaea are not old bacteria
+  - careful: archaea are not old bacteria
 - Protozoa and viruses
   - protozoa: single-celled eukaryotes, e.g. paramecium
   - virus: DNA or RNA in a capsid

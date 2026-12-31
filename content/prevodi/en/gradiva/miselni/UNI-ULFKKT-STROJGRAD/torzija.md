@@ -1,0 +1,31 @@
+---
+izvirnik: 69ad88741782
+avtor: AI
+stanje: osnutek
+---
+- Shear
+  - $\tau = G\gamma$, steel $G = 80\,\mathrm{GPa}$
+  - $\gamma = \rho\varphi/L$, angle in radians
+- Distribution of stress
+  - $\tau = T\rho/J$, zero on the axis
+  - careful: $\tau = T/A$ does not hold
+  - a brittle material breaks at $45^\circ$ because of tension
+- Polar second moment of area
+  - circle $J = \pi d^4/32$, unit $\mathrm{mm^4}$
+  - tube $J = \pi(D^4 - d^4)/32$
+  - $J = 2I$, do not confuse it with $I$
+- Greatest stress
+  - $\tau_{\max} = \dfrac{16T}{\pi d^3} = T/W_\mathrm{p}$
+  - $d$ is the diameter, not the radius
+- Angle of twist
+  - $\varphi = \dfrac{TL}{GJ}$, stiffness $GJ$
+  - to degrees with $180^\circ/\pi$
+- Sizing
+  - $\tau_{\max} \le \tau_\mathrm{dop}$ and $\varphi/L \le \theta_\mathrm{dop}$
+  - torque from power: $T = \dfrac{P}{2\pi n}$
+  - $\tau_{\max} \propto 1/d^3$, $\varphi \propto 1/d^4$
+- Hollow shaft
+  - the core carries little, contributes little to $J$
+  - for the same mass it transmits a greater torque
+- Shaft fixed at both ends
+  - $T_A = \dfrac{Tb}{a+b}$, $T_B = \dfrac{Ta}{a+b}$

@@ -212,7 +212,7 @@ $m = \gamma V_\mathrm{r}$; $c = \dfrac{\gamma}{M}$; $c_\mathrm{osm} = i\,c$
 
 ### Example 2: an erythrocyte in distilled water
 
-What osmotic pressure would be needed at $37\,^\circ\mathrm{C}$ to hold back an erythrocyte of osmolarity $300\,\mathrm{mOsm/L}$ immersed in distilled water, so that water would not enter it?
+What osmotic pressure would an erythrocyte of osmolarity $300\,\mathrm{mOsm/L}$, immersed in distilled water, have to withstand at $37\,^\circ\mathrm{C}$ so that water would not enter it?
 
 **Podatki:** $c_\mathrm{osm} = 300\,\mathrm{mOsm/L} = 300\,\mathrm{mol/m^3}$, $T = 37\,^\circ\mathrm{C} = 310.15\,\mathrm{K}$, $R = 8.314\,\mathrm{J/(mol\,K)}$, pure water outside
 **Iščemo:** the osmotic pressure $\Pi$

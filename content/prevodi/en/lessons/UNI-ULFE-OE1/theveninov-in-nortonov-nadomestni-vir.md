@@ -318,7 +318,7 @@ The Thévenin and Norton circuits are thus two ways of drawing the same line: by
 - $0.2\,\Omega$
 ~ You substituted the current in milliamperes: $\frac{0.8}{4} = 0.2$. In amperes it is $\frac{0.8}{0.004} = 200\,\Omega$.
 + $200\,\Omega$, and the power is then $0.8\,\mathrm{mW}$
-- with the smallest possible load, because the current is greatest
+- with the smallest possible load resistance, because the current is greatest
 ~ In a short circuit the voltage is zero, and so the power is zero too.
 > $R_\mathrm{Th} = \frac{0.8}{0.004} = 200\,\Omega$ and $P_\mathrm{max} = \frac{0.8^2}{4 \cdot 200} = 0.8\,\mathrm{mW}$.
 

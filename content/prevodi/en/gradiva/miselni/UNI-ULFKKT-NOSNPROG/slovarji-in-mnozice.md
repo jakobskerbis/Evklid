@@ -1,0 +1,32 @@
+---
+izvirnik: 460206d3590a
+avtor: AI
+stanje: osnutek
+---
+- Dictionary
+  - pairs `key: value`, type `dict`
+  - keys distinct and hashable
+  - `1`, `1.0`, `True` are the same key
+- Reading and writing
+  - `d[k] = v` adds or overwrites
+  - missing key: `KeyError`
+  - `d.get(k, 0)` does not change the dictionary
+- Counting occurrences
+  - `counter[s] = counter.get(s, 0) + 1`
+  - the sum of the values is the length $n$
+  - mistake: “always `= 1` in the loop”
+- Set
+  - each element once, no indices
+  - the empty one is `set()`, not `{}`
+  - `len(set(values))` counts the distinct ones
+- Set operations
+  - union `a | b`, intersection `a & b`
+  - difference `a - b`, symmetric `a ^ b`
+  - `a <= b` means $a \subseteq b$
+- Inclusion and exclusion
+  - $|a \cup b| = |a| + |b| - |a \cap b|$
+  - flu and a cold: $4 + 4 - 2 = 6$
+- Hash table
+  - `hash(x)` determines the place in memory
+  - `x in m` for a set is on average independent of its size
+  - a list as a key: `TypeError`

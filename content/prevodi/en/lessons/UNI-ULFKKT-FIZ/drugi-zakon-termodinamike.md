@@ -152,7 +152,7 @@ $m_1c(T_1 - T_k) = m_2q_t + m_2c(T_k - T_0)$; $\Delta S = m_1c\ln\dfrac{T_k}{T_1
 6. Total: $\Delta S = -328.2 + 244.6 + 149.4 \approx +65.8\,\mathrm{J/K}$. The ice receives heat at a lower temperature than that at which the hot water gives it out, so its entropy increases by more than the entropy of the hot water decreases.
 7. Answer: the final temperature is approximately $53\,^\circ\mathrm{C}$, and the total entropy increases by approximately $66\,\mathrm{J/K}$. Since $\Delta S > 0$ in an isolated system, the process is irreversible.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In winter $1.0\,\mathrm{kJ}$ of heat passes through the wall of a house from a room at $20\,^\circ\mathrm{C}$ to the outside air at $-5\,^\circ\mathrm{C}$. By how much does the total entropy of the room and the outside air change? The room and the outside air are so large that their temperatures do not change.
 

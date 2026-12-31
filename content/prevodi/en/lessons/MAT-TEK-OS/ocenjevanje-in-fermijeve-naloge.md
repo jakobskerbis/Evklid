@@ -65,7 +65,7 @@ We extend the same way of thinking to questions without data:
 The result is rarely exact, but it almost always has the right order of magnitude, even though each single estimate is a little off. Find out why for yourself.
 
 :::premisli
-In a Fermi chain one estimate is twice too large and another is half what it should be. What happens to the result? And what if both are twice too large?
+In a Fermi chain one estimate is twice what it should be and another is half what it should be. What happens to the result? And what if both are twice what they should be?
 ---
 In the first case the errors cancel out, because $2 \cdot \dfrac{1}{2} = 1$. In the second the result is $4$ times too large, which is still close to the right order of magnitude. But a single estimate that is off by a factor of $10$ moves the result by a whole order of magnitude. So watch out above all for big misses.
 :::
@@ -144,7 +144,7 @@ $1\,\text{t} = 10^6\,\text{g}$
 4. Lorries: $230 : 20 = 11.5$. There is no such thing as half a lorry, and the rest of the load has to go somewhere too, so we round **up**.
 5. Answer: the coins weigh about $230$ t, and we need $12$ lorries.
 
-### Example 4 (now you): bread for all of Slovenia
+### Example 4: your turn – bread for all of Slovenia
 
 How many euros a year do all Slovenian households spend on bread? Use these assumptions: about $2 \cdot 10^6$ people live in Slovenia, a household has $2$ people on average, a household buys one loaf every $2$ days, a loaf costs €$2$, a year has $365$ days.
 

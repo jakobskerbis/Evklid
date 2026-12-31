@@ -13,14 +13,14 @@ stanje: osnutek
 - Pteridophytes
   - ferns, horsetails, clubmosses
   - roots, stem, leaves with vessels
-  - mistake: the brown clusters are sori, not seeds
+  - careful: the brown clusters are sori, not seeds
 - Water for fertilisation
   - mosses and pteridophytes grow in damp places
   - spore: one cell without a food store
 - Gymnosperms
   - naked seeds on the scales of a cone
   - spruce, pine, fir, larch
-  - mistake: a cone is not a fruit
+  - careful: a cone is not a fruit
 - Angiosperms
   - flower, the ovary becomes a fruit
   - maple, apple tree, wheat, dandelion

@@ -14,7 +14,7 @@ stanje: osnutek
 - Build-up of toxins
   - DDT and mercury stay in fat
   - highest in predators at the top of the chain
-  - mistake: the $10\,\%$ rule applies to energy
+  - careful: the $10\,\%$ rule applies to energy
 - Ozone hole
   - ozone in the stratosphere absorbs UV-B
   - CFCs break it down; banned in 1987

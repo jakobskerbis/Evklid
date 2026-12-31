@@ -12,7 +12,7 @@ stanje: osnutek
 - Mineral substances
   - ions N, P, K, Mg
   - active transport uses ATP
-  - mistake: fertiliser is not food
+  - careful: fertiliser is not food
 - Osmosis in the root
   - water into the more concentrated solution
   - turgor, plasmolysis with salt

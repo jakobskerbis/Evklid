@@ -96,7 +96,7 @@ Replication begins at the **origin of replication** (ori). From there two forks 
 - **helicase** opens up the strands (it consumes ATP);
 - **SSB proteins** protect the separated single strands;
 - **topoisomerase** (gyrase in bacteria) relieves the torsional strain ahead of the fork;
-- **primase** makes a short starting section of RNA, a **starter oligonucleotide** (primer);
+- **primase** makes a short starting section of RNA, the **primer** (a starter oligonucleotide);
 - **DNA polymerase** extends the new strand.
 
 DNA polymerase has two limitations. First, it can add a nucleotide only to a free 3'-OH group, so it needs a primer. Second, the strand grows only in the $5' \to 3'$ direction.

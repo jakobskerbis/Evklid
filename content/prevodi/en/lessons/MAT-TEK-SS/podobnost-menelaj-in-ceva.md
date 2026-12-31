@@ -154,7 +154,7 @@ Ceva for $D$, $E$, $F$ and Menelaus for $Q$, $E$, $F$, both with the product of 
 
 Notice: $\frac{BQ}{QC} = \frac{BD}{DC}$. The point $Q$ divides $BC$ from the outside in the same ratio as $D$ does from the inside. If $D$ were the midpoint, $EF$ would be parallel to $BC$.
 
-### Example 4 – your turn: a bypass
+### Example 4: your turn – a bypass
 
 The road $BC$ is $6\,\mathrm{km}$ long. A straight bypass crosses the road $AB$ at $F$, where $AF : FB = 1 : 2$, the road $CA$ at $E$, where $CE : EA = 3 : 1$, and the line $BC$ at $D$. Where is $D$?
 

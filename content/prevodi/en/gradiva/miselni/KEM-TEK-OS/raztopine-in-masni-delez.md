@@ -22,4 +22,4 @@ stanje: osnutek
   - the average only works for equal masses
 - Pearson square
   - $m_1 : m_2 = (w - w_2) : (w_1 - w)$
-  - 25 % and 5 % to get 10 %: ratio 1 : 3
+  - 25% and 5% to get 10%: ratio 1 : 3

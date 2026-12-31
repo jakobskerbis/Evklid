@@ -163,7 +163,7 @@ $\mathrm{pI} = \dfrac{\mathrm{p}K_\text{before} + \mathrm{p}K_\text{after}}{2}$,
 7. Average charge: $z = +1 - 0.930 - 0.183 \approx -0.11$. It is small and negative, which agrees with $\mathrm{pH} = 3.00$ being slightly above $\mathrm{pI} = 2.77$.
 8. Answer: the $\mathrm{pI}$ of aspartate is approximately $2.77$; at $\mathrm{pH}\ 7$ it has a charge of approximately $-1$, and at $\mathrm{pH} = 3.00$ $z \approx -0.11$.
 
-### Example 4: now you
+### Example 4: your turn
 
 Lysine has $\mathrm{p}K_1 = 2.18$ ($\alpha$-COOH), $\mathrm{p}K_2 = 8.95$ ($\alpha$-$\mathrm{NH_3^+}$) and $\mathrm{p}K_R = 10.53$ ($\varepsilon$-$\mathrm{NH_3^+}$ in the side chain). Calculate $\mathrm{pI}$.
 

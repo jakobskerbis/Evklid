@@ -205,7 +205,7 @@ The display extends to $f_s/2 = 50\,\mathrm{kHz}$. The interference at $75\,\mat
 ## Pogoste napake
 
 - **Forgetting the probe setting.** A 10:1 probe on an input set for 1:1 shows a voltage ten times too small. Before we read, we check whether the oscilloscope knows which probe is connected.
-- **$U_{pp}$ instead of $U_p$.** From the height from bottom to top we get $U_{pp}$; the peak value is half of this, and the r.m.s. value of a sine wave a further $\sqrt{2}$ times smaller. Anyone who takes $92\,\mathrm{V}/\sqrt{2}$ gets twice too much.
+- **$U_{pp}$ instead of $U_p$.** From the height from bottom to top we get $U_{pp}$; the peak value is half of this, and the r.m.s. value of a sine wave a further $\sqrt{2}$ times smaller. Anyone who takes $92\,\mathrm{V}/\sqrt{2}$ gets a value twice as large as it should be.
 - **Bandwidth equal to the signal frequency.** “An oscilloscope with $100\,\mathrm{MHz}$ is enough for a $100\,\mathrm{MHz}$ sine wave” is not true: at $B$ the amplitude is already $29\,\%$ too small, and a square wave needs even higher harmonics. The rule: $B$ at least $3$ to $5$ times above the highest important frequency.
 - **A higher $f_s$ for a better spectral resolution.** The FFT resolution is $1/T_z$; it is determined by the length of the window, not by the density of the samples.
 - **Two grounds at different points.** The grounds of the two channels are connected inside the oscilloscope (and through earthing to the mains). If we attach the ground clip of a probe to a point that is not at the circuit's ground, we short-circuit it.

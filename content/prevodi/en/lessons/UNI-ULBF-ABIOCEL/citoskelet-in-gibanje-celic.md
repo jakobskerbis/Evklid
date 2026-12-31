@@ -171,7 +171,7 @@ $c = (72.7 + 1.4) / 11.6 \approx 6.4\,\mu\mathrm{M}$. The critical concentration
 - **Intermediate filaments as a track for motors.** They are non-polar and do not bind nucleotides, so they have no motors; their function is mechanical strength.
 - **Mixed-up motors and directions.** Kinesin moves mostly towards the plus end (towards the periphery), dynein towards the minus end (towards the centrosome), and myosin along actin, not along microtubules.
 - **GTP hydrolysis drives growth.** Hydrolysis is not needed for a dimer to attach; bound GTP keeps the dimer straight. Hydrolysis after attachment makes disassembly (catastrophe) possible.
-- **ATP energy per mole instead of per molecule.** $50\,\mathrm{kJ/mol}$ must be divided by the Avogadro number before you compare it with the work of one step.
+- **ATP energy per mole instead of per molecule.** $50\,\mathrm{kJ/mol}$ must be divided by the Avogadro constant before you compare it with the work of one step.
 
 ## Povzetek
 
@@ -311,7 +311,7 @@ d | step length | | nm | $8\,\mathrm{nm}$ for kinesin
 W | work of one step | W = F d | J
 \Delta G | Gibbs free energy of ATP hydrolysis | | kJ/mol
 \Delta G_1 | Gibbs free energy per molecule | \Delta G_1 = \frac{\Delta G}{N_\mathrm{A}} | J
-N_\mathrm{A} | Avogadro number | | mol^{-1}
+N_\mathrm{A} | Avogadro constant | | mol^{-1}
 \eta | efficiency | \eta = \frac{W}{\Delta G_1} | –
 k_\mathrm{B} | Boltzmann constant | | J/K
 T | temperature | | K

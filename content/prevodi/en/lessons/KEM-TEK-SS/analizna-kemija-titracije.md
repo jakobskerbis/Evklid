@@ -128,7 +128,7 @@ $n = 4 \cdot 4.475 \cdot 10^{-4} = 1.790 \cdot 10^{-3}\,\mathrm{mol}$, $m = 1.79
 
 - **“A weak acid uses up less titrant.”** Dissociation does not affect the volume used: the equilibrium keeps supplying new protons. You calculate with the total concentration of the acid, not with $[\mathrm{H_3O^+}]$.
 - **“At equivalence the pH is 7.”** Only for a strong acid and a strong base. Anyone who uses methyl orange for ethanoic acid stops too early and gets too low a concentration.
-- **A ratio of $1 : 1$ without the equation.** For $\mathrm{H_2SO_4}$ you get a concentration that is twice too large, for $\mathrm{Fe^{2+}}$ with permanganate an amount of iron that is five times too small. Balance the equation first, then read off the ratio.
+- **A ratio of $1 : 1$ without the equation.** For $\mathrm{H_2SO_4}$ you get a concentration twice as large as it should be, for $\mathrm{Fe^{2+}}$ with permanganate an amount of iron that is five times too small. Balance the equation first, then read off the ratio.
 - **Forgetting the aliquot or the dilution.** You titrated only a quarter of the solution, but the answer is for the whole sample. At the end, ask yourself: “For which volume does my $n$ apply?”
 - **Mixing mL and L.** In $c_\mathrm{A} = \dfrac{c_\mathrm{T} V_\mathrm{T}}{V_\mathrm{A}}$ the volume units cancel only if both are in mL or both in L. In $n = c \cdot V$, however, $V$ must be in litres.
 
@@ -156,7 +156,7 @@ Example: $10.00\,\mathrm{mL}$ of $\mathrm{H_2SO_4}$ uses up $15.00\,\mathrm{mL}$
 2. Amount of titrant: $n_\mathrm{T} = 0.1200 \cdot 0.01500 = 1.800 \cdot 10^{-3}\,\mathrm{mol}$.
 3. Amount of analyte: $n_\mathrm{A} = \dfrac{1}{2} \cdot 1.800 \cdot 10^{-3} = 9.000 \cdot 10^{-4}\,\mathrm{mol}$.
 4. Concentration: $c_\mathrm{A} = \dfrac{9.000 \cdot 10^{-4}\,\mathrm{mol}}{0.01000\,\mathrm{L}} = 0.09000\,\mathrm{mol/L}$.
-5. Check: without the factor $\dfrac{1}{2}$ you would get $0.1800\,\mathrm{mol/L}$, which is twice too much.
+5. Check: without the factor $\dfrac{1}{2}$ you would get $0.1800\,\mathrm{mol/L}$, which is twice as much as it should be.
 
 ## Preveri se
 

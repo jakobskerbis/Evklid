@@ -122,7 +122,7 @@ Compare $\dfrac{n}{\text{coefficient}}$; the smaller one is the limiting reactan
 5. Yield: $\eta = \dfrac{9.9\,\mathrm{g}}{11.0\,\mathrm{g}} \cdot 100\,\% = 90\,\%$.
 6. Answer: sulfur is in excess, $2.0\,\mathrm{g}$ of it is left. In theory $11.0\,\mathrm{g}$ of $\mathrm{FeS}$ is formed, and the yield is $90\,\%$.
 
-### Example 4: now you – a prediction for the oven
+### Example 4: your turn – a prediction for the oven
 
 Predict the result of the experiment from the introduction. How much sodium carbonate is left when $84\,\mathrm{g}$ of baking soda breaks down completely? How much mass do the gases carry away?
 

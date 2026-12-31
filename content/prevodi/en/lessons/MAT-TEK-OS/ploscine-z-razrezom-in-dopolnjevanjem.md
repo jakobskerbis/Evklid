@@ -113,7 +113,7 @@ Halves: $p_{ABP} + p_{CDP} = \dfrac{a \cdot v_1}{2} + \dfrac{a \cdot v_2}{2} = \
 4. We subtract the known part: $50 - 18 = 32$.
 5. Answer: the triangle on the side $CD$ has an area of $32\,\text{cm}^2$. The position of the point $P$ does not matter.
 
-### Example 4 – now you: a plaster stuck on at a slant
+### Example 4: your turn – a plaster stuck on at a slant
 
 A square plaster is stuck on at a slant. On the grid film it has the vertices $(1, 0)$, $(4, 1)$, $(3, 4)$ and $(0, 3)$. What is its area?
 

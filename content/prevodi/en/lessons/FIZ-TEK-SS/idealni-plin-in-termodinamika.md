@@ -8,7 +8,7 @@ avtor: AI
 
 Nika is the captain of a youth football team. On the evening before a winter match she pumps up the ball in a heated garage at $20\,°\mathrm{C}$, and the pressure gauge shows $0.90\,\mathrm{bar}$. The match will be in the morning at $-5\,°\mathrm{C}$, and the referee will reject any ball with less than $0.60\,\mathrm{bar}$. Will the ball hold up?
 
-Nika's brother has an answer straight away: “Pressure is proportional to temperature. The temperature goes from $20$ to $-5$, so the new pressure is $0.90 \cdot \frac{-5}{20}$ bar.” He gets a negative pressure, which is nonsense: the ball would have to collapse into something slightly less than nothing.
+Nika's brother has an answer straight away: “Pressure is proportional to temperature. The temperature goes from $20$ to $-5$, so the new pressure is $0.90 \cdot \frac{-5}{20}$ bar.” He gets a negative pressure, which is nonsense: the ball would have to collapse into something less than nothing.
 
 The idea that “pressure is proportional to temperature” is not wrong; what is wrong are the two numbers he put in. This lesson starts with temptations like this and corrects them. At the end you will be able to calculate the state of a gas, the work done by a gas, and where the heat taken in by a gas goes. This is the core of all competition problems with gases, from balls and gas cylinders to heat engines.
 

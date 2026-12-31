@@ -140,7 +140,7 @@ Find a pair of statements of which exactly one is always true; then all the othe
 
 6. Answer: Luka broke the vase.
 
-### Example 4 – now you
+### Example 4: your turn
 
 You meet A, B and C. A says: “There is exactly one knight among the three of us.” B says: “A is a knave.” C says: “B and I are of the same type.” Who is who?
 

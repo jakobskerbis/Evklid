@@ -7,7 +7,7 @@ stanje: osnutek
   - the willow gained about $75\,\mathrm{kg}$
   - the soil lost only about $60\,\mathrm{g}$
   - most of the mass is from air and water, not from the soil
-  - mistake: a plant does not feed on soil
+  - careful: a plant does not feed on soil
 - Photosynthesis
   - carbon dioxide + water → glucose + oxygen
   - only in light, in the green parts

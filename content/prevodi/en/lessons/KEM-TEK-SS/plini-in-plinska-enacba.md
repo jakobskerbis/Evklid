@@ -144,7 +144,7 @@ $p_i = x_i \, p$
 4. Depth: $\dfrac{437.5 - 100}{10} = 33.75$, so $33.75\,\mathrm{m}$.
 5. Answer: at $30\,\mathrm{m}$ the partial pressure of oxygen is $128\,\mathrm{kPa}$; the diver must not go deeper than about $33\,\mathrm{m}$ (we round down because this is a safety limit).
 
-### Example 4: now you – is muggy air really lighter?
+### Example 4: your turn – is muggy air really lighter?
 
 On a hot day the temperature is $30\,\mathrm{°C}$ and the pressure $101.3\,\mathrm{kPa}$. In the humid air the mole fraction of water is $0.030$, the rest is dry air. Compare the densities of dry and humid air.
 

@@ -125,7 +125,7 @@ The first prints `121212`, because `n` is the string `"12"` and `*` repeats a st
 
 ### Example 1 (easier)
 
-A shop has a product with a net price of $40.00$ €. It must add $22\,\%$ VAT and then give a $10\,\%$ discount. What does the program print?
+A shop has a product with a net price of €$40.00$. It must add $22\,\%$ VAT and then give a $10\,\%$ discount. What does the program print?
 
 ```python
 net = 40.00
@@ -204,7 +204,7 @@ $K = G\left(1 + \frac{p}{100}\right)^n$; precedence: `**` before `*`, and `/` be
 
 ### Example 4 – your turn
 
-A workshop has monthly fixed costs of $12\,500$ €. It sells a product for $25$ €, and the variable cost per piece is $17$ €. How many pieces must it sell to cover the fixed costs (the break-even point)? Write an expression in Python that gives a whole number of pieces.
+A workshop has monthly fixed costs of €$12\,500$. It sells a product for €$25$, and the variable cost per piece is €$17$. How many pieces must it sell to cover the fixed costs (the break-even point)? Write an expression in Python that gives a whole number of pieces.
 
 **Podatki:** `F = 12500` (€), `c = 25` (€/piece), `v = 17` (€/piece)
 **Iščemo:** the smallest whole number of pieces $q$ such that $q(c - v) \ge F$
@@ -215,14 +215,14 @@ $q = \frac{F}{c - v}$, rounded up: `(F + d - 1) // d` with `d = c - v`.
 
 **Rešitev:**
 
-1. The contribution of one piece is `c - v`, so `8` €.
+1. The contribution of one piece is `c - v`, so `8` euros.
 2. `F / (c - v)` is `1562.5`, which is not a whole number of pieces; we must round **up**.
 3. Write the expression following Example 2 and evaluate it. Why would `int(F / (c - v))` not be correct?
 
 :::premisli
 What is the expression, and how many pieces must be sold?
 ---
-`d = c - v`, `q = (F + d - 1) // d` gives `12507 // 8`, so `1563`. `int(1562.5)` would give `1562`, which brings in only $12\,496$ € and does not cover the costs.
+`d = c - v`, `q = (F + d - 1) // d` gives `12507 // 8`, so `1563`. `int(1562.5)` would give `1562`, which brings in only €$12\,496$ and does not cover the costs.
 :::
 
 ## Pogoste napake
@@ -291,7 +291,7 @@ print(5 + 3 // 2 ** 2 * 3 - 1, not 0 or 5, 4 % 3 ** 2)
 5. (c) Let us write $n = kq + r$ with $0 \le r < k$.
 6. If $r = 0$: $n + k - 1 = kq + (k - 1)$ and $0 \le k - 1 < k$, so the result is $q = \frac{n}{k} = \left\lceil \frac{n}{k} \right\rceil$.
 7. If $1 \le r \le k - 1$: $n + k - 1 = k(q + 1) + (r - 1)$ and $0 \le r - 1 < k$, so the result is $q + 1 = \left\lceil \frac{n}{k} \right\rceil$.
-8. Answer: yes, for all $n \ge 0$, $k \ge 1$ the expression gives rounding up; the proof is a separation of cases by the remainder.
+8. Answer: yes, for all $n \ge 0$, $k \ge 1$ the expression gives rounding up; the proof is by cases on the remainder.
 
 ## Drugače: Korak za korakom s številkami
 

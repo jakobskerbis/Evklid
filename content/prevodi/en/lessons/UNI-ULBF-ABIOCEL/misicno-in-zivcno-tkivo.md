@@ -313,7 +313,7 @@ The rectangles are the myelin sheaths (internodes), and between them is the bare
 
 ## Drugače: Uporaba v stroki
 
-**Diagnosing a heart attack.** Cardiac troponins I and T are forms of troponin found only in cardiac muscle. When cardiomyocytes die, more of them appears in the blood, so measuring troponin is the main laboratory test for a heart attack.
+**Diagnosing a heart attack.** Cardiac troponins I and T are forms of troponin found only in cardiac muscle. When cardiomyocytes die, the troponin level in the blood rises, so measuring it is the main laboratory test for a heart attack.
 
 **Ecotoxicology.** Inhibition of acetylcholinesterase in fish and mussels is a standard biomarker of pesticides in water. In honeybees, researchers are studying how sublethal doses of neonicotinoids disrupt orientation; for this reason the EU has banned the outdoor use of some neonicotinoids.
 

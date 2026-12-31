@@ -145,7 +145,7 @@ mass of crystals $=$ dissolved mass $-$ solubility at the lower temperature (for
 4. Value: $\frac{118}{100} \cdot 6\,€ = 7.08\,€$.
 5. Answer: Tim gets $118\,\mathrm{g}$ of pure $\mathrm{KNO_3}$, worth approximately $7\,€$. The impurity and $32\,\mathrm{g}$ of $\mathrm{KNO_3}$ stay in the solution.
 
-### Example 4: now you – a mixture from the shelf
+### Example 4: your turn – a mixture from the shelf
 
 A teacher prepares $50\,\mathrm{g}$ of a mixture of iron filings, sand and table salt. With a magnet you pick up $8\,\mathrm{g}$ of filings. You stir the rest into water and filter it; the dried sand on the filter has a mass of $30\,\mathrm{g}$. How much salt is there, and what is its mass fraction in the mixture?
 

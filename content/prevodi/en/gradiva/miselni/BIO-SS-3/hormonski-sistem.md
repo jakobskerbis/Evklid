@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Endocrine glands
   - no duct, the hormone goes into the blood
-  - mistake: salivary and sweat glands are exocrine
+  - careful: salivary and sweat glands are exocrine
 - Target cells
   - only cells with the receptor respond
   - the blood carries the hormone everywhere

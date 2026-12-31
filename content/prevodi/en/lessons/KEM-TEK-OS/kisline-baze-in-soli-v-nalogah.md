@@ -197,7 +197,7 @@ If one team brings more dancers, some of them are left without a partner. The so
 - **An indicator from the kitchen.** The juice of boiled red cabbage is purple. With vinegar it turns red, with a solution of washing powder greenish. This is how you can check at home whether a cleaning product is acidic or basic.
 - **Heartburn.** Heartburn tablets contain a base, for example magnesium hydroxide or calcium carbonate. They neutralise some of the stomach acid.
 - **Limescale.** You remove calcium carbonate from a kettle with vinegar or citric acid. The bubbles are carbon dioxide, and a soluble salt is formed.
-- **Swimming pool.** The maintenance staff measure the pH every day. If it is too high, they add an acid, if it is too low, a basic substance such as soda.
+- **Swimming pool.** The maintenance staff measure the pH every day. If it is too high, they add an acid, if it is too low, a basic substance such as washing soda.
 
 ## Preveri se
 

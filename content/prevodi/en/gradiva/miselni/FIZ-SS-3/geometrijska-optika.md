@@ -11,7 +11,7 @@ stanje: osnutek
   - water $1.33$, glass about $1.5$
 - Law of refraction
   - $n_1 \sin\alpha = n_2 \sin\beta$
-  - mistake: the angles are not proportional
+  - careful: the angles are not proportional
   - into an optically denser substance: towards the normal
 - Total internal reflection
   - $\sin\alpha_m = \dfrac{n_2}{n_1}$, water–air $48.8^\circ$

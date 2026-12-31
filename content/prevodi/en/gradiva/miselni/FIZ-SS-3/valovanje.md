@@ -11,7 +11,7 @@ stanje: osnutek
   - longitudinal: compressions and rarefactions, ultrasound
 - Wavelength
   - $\lambda$: from a crest to the next crest
-  - mistake: from crest to trough is $\frac{1}{2}\lambda$
+  - careful: from crest to trough is $\frac{1}{2}\lambda$
 - Wave speed
   - $c = \lambda \nu$, unit $\mathrm{m/s}$
   - ultrasound in tissue: $1540\,\mathrm{m/s}$

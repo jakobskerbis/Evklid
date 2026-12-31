@@ -24,4 +24,4 @@ stanje: osnutek
 - Water cycle
   - evaporation, transpiration, condensation, precipitation
 - Matter cycles, energy flows
-  - mistake: decomposers do not return energy
+  - careful: decomposers do not return energy

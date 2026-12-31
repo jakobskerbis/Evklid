@@ -12,7 +12,7 @@ stanje: osnutek
   - ice sinks in alcohol
 - Solubility
   - grams of substance per $100\,\mathrm{g}$ of water
-  - mistake: not per $100\,\mathrm{g}$ of solution
+  - careful: not per $100\,\mathrm{g}$ of solution
   - $\mathrm{KNO_3}$ steep curve, $\mathrm{NaCl}$ almost flat
 - Crystallisation
   - crystals = dissolved minus solubility at the lower temperature
@@ -27,4 +27,4 @@ stanje: osnutek
   - separating funnel, magnet, chromatography
 - Mixture of three substances
   - magnet, dissolving, filtration, evaporation
-  - mistake: salt does not stay on the filter
+  - careful: salt does not stay on the filter

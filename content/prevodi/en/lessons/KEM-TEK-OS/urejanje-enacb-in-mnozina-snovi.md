@@ -168,7 +168,7 @@ The ratio of the amounts equals the ratio of the coefficients: $\dfrac{n(\mathrm
 6. $\mathrm{O_2}$: the coefficients are $13$ and $2$, so $n(\mathrm{O_2}) = 0.50 \cdot \dfrac{13}{2} = 3.25\,\mathrm{mol}$.
 7. Answer: $2.0\,\mathrm{mol}$ of $\mathrm{CO_2}$ is formed, $3.25\,\mathrm{mol}$ of oxygen is used up.
 
-### Example 4: now you
+### Example 4: your turn
 
 Calcium hydroxide reacts with phosphoric acid: $\mathrm{Ca(OH)_2 + H_3PO_4 \rightarrow Ca_3(PO_4)_2 + H_2O}$. Balance the equation.
 

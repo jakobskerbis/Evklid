@@ -6,7 +6,7 @@ stanje: osnutek
 - Two-part name
   - genus + specific epithet: *Ursus arctos*
   - genus with a capital letter, epithet with a small one
-  - mistake: *arctos* on its own is not a species name
+  - careful: *arctos* on its own is not a species name
 - Linnaeus
   - Swedish naturalist, 1707–1778
   - Latin names, the same all over the world

@@ -174,7 +174,7 @@ $\rho = 3.482\,\mathrm{kg} / 0.00195\,\mathrm{m^3} \approx 1786\,\mathrm{kg/m^3}
 - **“More measurements mean more errors.”** The errors of individual measurements partly cancel out in the mean. The spread of an individual measurement ($s$) stays the same, while the uncertainty of the mean ($s/\sqrt n$) falls. Correction: distinguish $s$ from the confidence interval.
 - **“With more measurements $s$ decreases.”** The opposite mistake. The standard deviation describes the method, and by repeating we only estimate it more accurately. What becomes narrower is the confidence interval.
 - **Dividing by $n$ instead of $n-1$.** This gives an $s$ that is too small and an overly optimistic result. With few measurements the difference is large. Correction: for a sample of measurements always $n-1$.
-- **Forgetting $\sqrt n$ or $t$.** Anyone who writes $\bar x \pm s$ gives the spread of the measurements, not the confidence interval. Anyone who uses $1.96$ with three measurements gets an interval that is more than twice too narrow. Correction: $t$ from the table for $n - 1$ degrees of freedom.
+- **Forgetting $\sqrt n$ or $t$.** Anyone who writes $\bar x \pm s$ gives the spread of the measurements, not the confidence interval. Anyone who uses $1.96$ with three measurements gets an interval less than half as wide as it should be. Correction: $t$ from the table for $n - 1$ degrees of freedom.
 - **All the digits from the calculator.** Writing $(20.4625 \pm 0.0796)\,\mathrm{mL}$ claims that we know the ten-thousandths, although even the hundredths digit is uncertain. Correction: the uncertainty to one significant figure, the mean to the same decimal place.
 
 ## Povzetek

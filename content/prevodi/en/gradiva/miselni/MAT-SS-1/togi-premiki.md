@@ -18,7 +18,7 @@ stanje: osnutek
 - Rotation
   - the positive direction is anticlockwise
   - through $90^\circ$ about $O$: $(x, y) \mapsto (-y, x)$
-  - mistake: $(y, -x)$ is a rotation in the negative direction
+  - careful: $(y, -x)$ is a rotation in the negative direction
 - Orientation of a triangle
   - reflection in a line reverses it
   - translation, rotation and reflection in a point preserve it

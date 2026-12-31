@@ -9,7 +9,7 @@ stanje: osnutek
 - Triangle inequality
   - $|a - b| < c < a + b$
   - check the longest side
-  - mistake: the equality $3 + 4 = 7$ is not a triangle
+  - careful: the equality $3 + 4 = 7$ is not a triangle
 - Congruence
   - SSS, SAS, ASA, SSA
   - SAS: the angle between the sides

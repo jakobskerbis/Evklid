@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Colour and lustre
   - metals are shiny
-  - mistake: colour alone is misleading
+  - careful: colour alone is misleading
 - Smell
   - waft it towards your nose with your hand
 - Hardness

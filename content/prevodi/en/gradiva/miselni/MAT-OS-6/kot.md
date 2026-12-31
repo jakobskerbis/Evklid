@@ -24,4 +24,4 @@ stanje: osnutek
   - Missing to a straight angle: $180^\circ - \alpha$
 - Knee bend
   - $\alpha = 180^\circ - u$
-  - Mistake: a bend of $40^\circ$ is not an angle of $40^\circ$
+  - Careful: a bend of $40^\circ$ is not an angle of $40^\circ$

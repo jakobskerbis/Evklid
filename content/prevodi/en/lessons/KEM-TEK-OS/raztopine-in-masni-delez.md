@@ -136,7 +136,7 @@ The mixing cross: $m_1 : m_2 = (w - w_2) : (w_1 - w)$
 
 Without the cross: if $x$ is the mass of the $25$% solution, the equation $0.25x + 0.05\,(300 - x) = 30$ holds, which gives $x = 75$.
 
-### Example 4: now you – blue vitriol
+### Example 4: your turn – blue vitriol
 
 Crystal growth in weightlessness has been tested on the station. For such an experiment you dissolve $25\,\mathrm{g}$ of blue vitriol $\mathrm{CuSO_4 \cdot 5H_2O}$ in $75\,\mathrm{g}$ of water. What is the mass fraction of copper(II) sulfate $\mathrm{CuSO_4}$? Use $A_r$: Cu $64$, S $32$, O $16$, H $1$.
 

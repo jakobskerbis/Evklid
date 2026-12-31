@@ -1,0 +1,32 @@
+---
+izvirnik: 5371cbe243b4
+avtor: AI
+stanje: osnutek
+---
+- Dynamic equilibrium
+  - rates in both directions equal
+  - composition constant, the reaction does not stop
+- Equilibrium constant
+  - $K_c = \frac{[\mathrm{C}]^c[\mathrm{D}]^d}{[\mathrm{A}]^a[\mathrm{B}]^b}$, equilibrium concentrations
+  - we do not write solids and the solvent
+  - $\Delta_\mathrm{r}G^\circ = -RT\ln K$
+- Equilibrium of gases
+  - $K_p = K_c(RT)^{\Delta n}$
+  - $\Delta n$ counts only gases
+- Calculating with constants
+  - reversed reaction: $1/K$
+  - multiplication by $m$: $K^m$; sum: $K_1K_2$
+- Reaction quotient
+  - $Q < K$ to the right, $Q > K$ to the left
+  - the current concentrations go into $Q$
+- Equilibrium table
+  - initial, change, equilibrium
+  - $\mathrm{2\,HI}$: change $+2x$
+  - reject a negative concentration
+- Le Chatelier's principle
+  - smaller volume: towards fewer gas molecules
+  - catalyst, inert gas at constant $V$: no shift
+- Effect of temperature
+  - the only one that changes $K$
+  - van 't Hoff: $\ln\frac{K_2}{K_1} = -\frac{\Delta_\mathrm{r}H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$
+  - exothermic reaction: a higher $T$ lowers $K$

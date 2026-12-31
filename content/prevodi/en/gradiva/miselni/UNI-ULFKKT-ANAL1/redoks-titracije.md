@@ -1,0 +1,35 @@
+---
+izvirnik: 813d765a7e55
+avtor: AI
+stanje: osnutek
+---
+- Electron transfer
+  - the reducing agent gives up electrons, the oxidising agent accepts them
+  - $z_\mathrm{red}\,n(\text{reducing agent}) = z_\mathrm{ox}\,n(\text{oxidising agent})$
+  - mistake: “the ratio is always $1:1$”
+- The Nernst equation
+  - $E = E^\circ + \frac{0.0592\ \mathrm{V}}{n}\log\frac{[\mathrm{ox}]}{[\mathrm{red}]}$
+  - halfway through the titration $E = E^\circ$
+  - higher $E^\circ$: stronger oxidising agent
+- Equivalence point
+  - $E_\mathrm{EP} = \frac{E^\circ_\mathrm{Fe} + 5E^\circ_\mathrm{Mn}}{6} \approx 1.39\ \mathrm{V}$
+  - $\log K = \frac{z\,\Delta E^\circ}{0.0592\ \mathrm{V}}$
+  - the curve is asymmetric, the point is closer to $1.51\ \mathrm{V}$
+- Indicators
+  - self-indicator: $\mathrm{KMnO_4}$, permanent pink
+  - specific: starch with iodine, blue
+  - redox indicator: ferroin
+- Permanganometry
+  - $n(\mathrm{Fe^{2+}}) = 5\,n(\mathrm{MnO_4^-})$
+  - acidify with $\mathrm{H_2SO_4}$, not with $\mathrm{HCl}$
+  - standardisation with oxalate $2:5$, $60$–$70\,^\circ\mathrm{C}$
+- Iodometry
+  - the oxidising agent and excess $\mathrm{KI}$ release $\mathrm{I_2}$
+  - $n(\mathrm{S_2O_3^{2-}}) = 2\,n(\mathrm{I_2})$
+  - starch only once the colour is pale yellow
+- Iodimetry
+  - the titrant is iodine, the analyte a reducing agent
+  - example: vitamin C
+- Oxygen by the Winkler method
+  - $n(\mathrm{O_2}) = n(\mathrm{S_2O_3^{2-}})/4$
+  - mistake: dividing by $2$

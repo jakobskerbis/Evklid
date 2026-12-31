@@ -1,0 +1,32 @@
+---
+izvirnik: 8f1740fb348e
+avtor: AI
+stanje: osnutek
+---
+- What travels
+  - a disturbance and energy, the matter only oscillates
+  - transverse or longitudinal (sound in a gas)
+- Sinusoidal wave
+  - $s = s_0\sin(kx - \omega t)$, $k = 2\pi/\lambda$
+  - $c = \omega/k = \lambda\nu$
+  - careful: $c$ is not the speed of the particles
+- Wave equation
+  - $\partial^2 s/\partial t^2 = c^2\,\partial^2 s/\partial x^2$
+  - string: $c = \sqrt{F/\mu}$
+  - gas: $c = \sqrt{\kappa RT/M}$, air about $343\,\mathrm{m/s}$
+- Intensity and decibels
+  - point source: $j = P/(4\pi r^2)$
+  - $L = 10\,\mathrm{dB}\cdot\log_{10}(j/j_0)$, $j_0 = 10^{-12}\,\mathrm{W/m^2}$
+  - we add intensities, not levels
+- Superposition
+  - standing wave: $s = 2s_0\sin(kx)\cos(\omega t)$
+  - neighbouring nodes are $\lambda/2$ apart
+  - beats: $|\nu_1 - \nu_2|$
+- Natural frequencies
+  - string, open pipe: $\nu_n = nc/(2l)$
+  - closed pipe: $\nu_n = (2n-1)c/(4l)$
+  - closed pipe: only odd multiples
+- Doppler effect
+  - $\nu' = \nu(c + v_o)/(c - v_i)$
+  - approaching: speeds positive, higher note
+  - the source changes $\lambda$, the observer does not

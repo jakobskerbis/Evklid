@@ -8,7 +8,7 @@ stanje: osnutek
 - Competition
   - $-/-$, the same limited resource
   - cress with wheat: $d = \dfrac{m_0 - m}{m_0}$
-  - mistake: competition is not a fight
+  - careful: competition is not a fight
 - Predation
   - $+/-$, prey killed and eaten
   - predator and prey oscillate with a lag
@@ -21,7 +21,7 @@ stanje: osnutek
 - Symbiosis
   - living together closely for a long time
   - lichen, mycorrhiza (penny bun and spruce)
-  - mistake: it does not always mean benefit to both
+  - careful: it does not always mean benefit to both
 - Niche separation
   - same niche: one species displaces the other
   - songbirds in different parts of the tree crown

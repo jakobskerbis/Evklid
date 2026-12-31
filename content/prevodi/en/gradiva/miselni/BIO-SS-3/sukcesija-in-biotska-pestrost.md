@@ -11,7 +11,7 @@ stanje: osnutek
   - secondary: soil preserved, so faster
 - Climax community
   - stable, suits the climate and soil
-  - mistake: it is not necessarily the richest in species
+  - careful: it is not necessarily the richest in species
 - Species diversity
   - number of species and evenness
   - $p_i = \dfrac{n_i}{N}$
@@ -23,4 +23,4 @@ stanje: osnutek
 - Keystone species
   - a disproportionately large effect on the ecosystem
   - black woodpecker (tree holes), beaver (wetlands)
-  - mistake: the keystone species is not the most numerous one
+  - careful: the keystone species is not the most numerous one

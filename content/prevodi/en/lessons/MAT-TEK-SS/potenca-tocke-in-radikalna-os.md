@@ -142,7 +142,7 @@ $MT_1^2 = MA \cdot MB = MT_2^2$
 5. $AB = 12.5 - 2 = 10.5$.
 6. Answer: the line $AB$ bisects the common tangent, and the chord $AB$ is $10.5$ long.
 
-### Example 4 – your turn: the radical centre
+### Example 4: your turn – the radical centre
 
 The circle $k_1$ has the centre $(0, 0)$ and the radius $5$, $k_2$ the centre $(12, 0)$ and the radius $1$, $k_3$ the centre $(2, 6)$ and the radius $5$. Find the point from which the tangents to all three circles are equally long, and calculate their length.
 

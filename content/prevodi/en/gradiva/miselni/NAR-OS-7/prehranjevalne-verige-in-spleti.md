@@ -14,7 +14,7 @@ stanje: osnutek
   - an omnivore can have several orders
 - Decomposers
   - fungi and bacteria
-  - mistake: mould is not a producer
+  - careful: mould is not a producer
   - they return minerals to the soil
 - Food chain
   - the arrow shows the direction of the food

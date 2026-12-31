@@ -9,7 +9,7 @@ stanje: osnutek
 - Adaptation
   - condition of the environment → characteristic → benefit
   - structure of the body, functioning or behaviour
-  - mistake: an animal does not adapt because it wants to
+  - careful: an animal does not adapt because it wants to
 - Pond
   - still fresh water, shallow
   - pond skater, frog, water lily

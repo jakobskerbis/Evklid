@@ -10,7 +10,7 @@ stanje: osnutek
 - Unit watt
   - $1\,\mathrm{W} = 1\,\mathrm{J/s}$
   - time always in seconds
-  - mistake: $\mathrm{kWh}$ is energy
+  - careful: $\mathrm{kWh}$ is energy
 - Rearranged forms
   - $A = P \cdot t$
   - $t = \frac{A}{P}$

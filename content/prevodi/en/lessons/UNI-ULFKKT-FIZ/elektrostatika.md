@@ -178,7 +178,7 @@ $C = \dfrac{\varepsilon\varepsilon_0S}{d}$, $Q = CU$, $E = U/d$, in series $C' =
 10. The work of the field: $A = W - W' = 8.85 \cdot 10^{-7} - 5.53 \cdot 10^{-7}\,\mathrm{J} \approx 3.3 \cdot 10^{-7}\,\mathrm{J}$; the energy decreases because the field pulls the polarised slab in between the plates.
 11. Answer: before the insertion the capacitance is $177\,\mathrm{pF}$, the charge $17.7\,\mathrm{nC}$, the field strength $1.0 \cdot 10^5\,\mathrm{V/m}$ and the energy $0.89\,\mu\mathrm{J}$. After the insertion the capacitance is $283\,\mathrm{pF}$, the voltage $62.5\,\mathrm{V}$, the field $1.0 \cdot 10^5\,\mathrm{V/m}$ in the air and $2.5 \cdot 10^4\,\mathrm{V/m}$ in the dielectric, and the energy $0.55\,\mu\mathrm{J}$; the field has done about $0.33\,\mu\mathrm{J}$ of work. If the dielectric filled all the space, the voltage would drop to $25\,\mathrm{V}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 The cell membrane acts as a capacitor with a specific capacitance of $1.0\,\mu\mathrm{F/cm^2}$. At a resting voltage of $70\,\mathrm{mV}$ there is an excess of charge on each side of the membrane. How many excess singly charged ions are there on each square micrometre of the membrane?
 

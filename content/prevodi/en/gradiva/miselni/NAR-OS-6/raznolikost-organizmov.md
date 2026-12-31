@@ -13,7 +13,7 @@ stanje: osnutek
 - Fungi
   - no chlorophyll, they absorb food, they decompose
   - porcini mushroom, mould, yeasts
-  - mistake: mushrooms are not plants
+  - careful: mushrooms are not plants
 - Bacteria
   - one cell without a nucleus
   - division doubles the number: $1, 2, 4, 8$

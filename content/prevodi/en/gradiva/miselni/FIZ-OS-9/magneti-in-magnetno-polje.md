@@ -8,7 +8,7 @@ stanje: osnutek
   - a magnet cut in two has both poles again
 - Ferromagnetic materials
   - iron, steel, nickel, cobalt
-  - mistake: it does not attract aluminium and copper
+  - careful: it does not attract aluminium and copper
 - Magnetic field
   - field lines from the north pole to the south pole
   - dense at the poles, the field is strongest

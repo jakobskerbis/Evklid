@@ -57,7 +57,7 @@ $$p = \frac{1}{3}\frac{N}{V}m_0\langle v^2\rangle = \frac{2}{3}\frac{N}{V}\langl
 
 where the brackets $\langle\ \rangle$ denote the average over all molecules: $\langle v^2\rangle$ is the mean square speed and $\langle W_k\rangle = \tfrac{1}{2}m_0\langle v^2\rangle$ is the mean kinetic energy of the translational motion of one molecule.
 
-*Derivation (the container is a cube of side $L$).* A molecule with velocity component $v_x$ rebounds from the wall with $-v_x$ and transfers momentum $2m_0v_x$ to the wall. It returns to the same wall after a time $2L/v_x$, so its average force on the wall is $2m_0v_x/(2L/v_x) = m_0v_x^2/L$. All $N$ molecules exert a force $Nm_0\langle v_x^2\rangle/L$ on the area $L^2$, so $p = Nm_0\langle v_x^2\rangle/V$. Since all directions are equivalent, $\langle v_x^2\rangle = \tfrac{1}{3}\langle v^2\rangle$. (The derivation for a container of arbitrary shape is in the section “In more detail”.)
+*Derivation (the container is a cube of side $L$).* A molecule with velocity component $v_x$ rebounds from the wall with $-v_x$ and transfers momentum $2m_0v_x$ to the wall. It returns to the same wall after a time $2L/v_x$, so its average force on the wall is $2m_0v_x/(2L/v_x) = m_0v_x^2/L$. All $N$ molecules exert a force $Nm_0\langle v_x^2\rangle/L$ on the area $L^2$, so $p = Nm_0\langle v_x^2\rangle/V$. Since all directions are equivalent, $\langle v_x^2\rangle = \tfrac{1}{3}\langle v^2\rangle$. (The derivation for a container of arbitrary shape is in the section “More precisely”.)
 
 **5. The meaning of temperature.** Comparing the expression for the pressure with the ideal gas equation $pV = Nk_BT$, we obtain
 

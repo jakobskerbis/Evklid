@@ -49,7 +49,7 @@ For the top part you do not choose a brick *and* a roof, but one *or* the other.
 
 **Systematic listing.** Sometimes the branches of the tree do not all split in the same way. Then the product rule fails, and we list the possibilities, but in a strict order.
 
-Example: in a builders' merchant's you pay €$10$ with €$5$ notes and with €$2$ and €$1$ coins. In how many ways? Start with the largest piece and keep reducing its number:
+Example: at a builders' merchant you pay €$10$ with €$5$ notes and with €$2$ and €$1$ coins. In how many ways? Start with the largest piece and keep reducing its number:
 
 - two €$5$ notes: €$0$ is left, $1$ way;
 - one note: €$5$ is left, the number of €$2$ coins is $0$, $1$ or $2$, and €$1$ coins make up the rest: $3$ ways;
@@ -117,7 +117,7 @@ Put the sides in order $a \le b \le c$. The triangle exists if $a + b > c$.
 6. The groups are separated by the longest side, so we add: $1 + 2 + 4 = 7$.
 7. Answer: you can make $7$ different frames.
 
-### Example 4 – now you: a code for the garage
+### Example 4: your turn – a code for the garage
 
 The code of a garage lock has $3$ or $4$ digits. Each digit is from $1$ to $6$ and may be repeated. The last digit must be even. How many different codes are there?
 

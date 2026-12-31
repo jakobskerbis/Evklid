@@ -1,0 +1,31 @@
+---
+izvirnik: 9260cd1e9866
+avtor: AI
+stanje: osnutek
+---
+- Static and dynamic
+  - static element: $y = Ku$, immediately
+  - a dynamic one lags: $T y' + y = Ku$
+- Transfer function
+  - $G(s) = \dfrac{Y(s)}{U(s)}$, initial conditions zero
+  - a derivative becomes multiplication by $s$
+  - a property of the system, not of the input
+- First order
+  - pole $-1/T$, gain $K$
+  - after $T$ $63\,\%$, after $4T$ $98\,\%$
+  - mistake: “a larger $K$ is faster”
+- Second order
+  - poles $-\sigma \pm \mathrm{j}\omega_d$
+  - $\zeta < 1$: the response oscillates
+  - overshoot $M_p = e^{-\pi\sigma/\omega_d}$
+- Stability
+  - a bounded input gives a bounded output
+  - all poles have a negative real part
+  - third order: also the condition $a_2 a_1 > a_3 a_0$
+- Final value
+  - $y(\infty) = G(0)\,u_0$
+  - only for a stable system
+- Connecting blocks
+  - in series $G_1 G_2$, in parallel $G_1 + G_2$
+  - feedback: $\dfrac{G}{1 + GH}$
+  - the new poles solve $1 + GH = 0$

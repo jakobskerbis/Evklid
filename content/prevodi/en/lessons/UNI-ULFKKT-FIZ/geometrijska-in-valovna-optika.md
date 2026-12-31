@@ -35,7 +35,7 @@ Yes. The colour is determined by the frequency, and that does not change at the 
 
 $$n_1\sin\alpha = n_2\sin\beta.$$
 
-*Derivation* (Huygens' principle): a plane wavefront hits the boundary obliquely. In the time $t$ in which one of its edges still travels $c_1t$ in the first substance to the boundary, the elementary wave from the other edge, which has already reached the boundary, spreads to $c_2t$ in the second substance. The two distances are legs of right-angled triangles with a common hypotenuse $l$ on the boundary, so $c_1t = l\sin\alpha$ and $c_2t = l\sin\beta$. The quotient gives $\sin\alpha/\sin\beta = c_1/c_2 = n_2/n_1$.
+*Derivation* (Huygens' principle): a plane wavefront hits the boundary obliquely. In the time $t$ in which one of its edges still travels $c_1t$ in the first substance to the boundary, the elementary wave from the other edge, which has already reached the boundary, spreads to $c_2t$ in the second substance. The two distances are shorter sides of right-angled triangles with a common hypotenuse $l$ on the boundary, so $c_1t = l\sin\alpha$ and $c_2t = l\sin\beta$. The quotient gives $\sin\alpha/\sin\beta = c_1/c_2 = n_2/n_1$.
 
 On passing into an optically denser substance ($n_2 > n_1$) the ray is refracted **towards the normal**, and on passing into a rarer one **away from it**.
 
@@ -71,7 +71,7 @@ $$\Delta = m\lambda \;\;(\text{constructive}), \qquad \Delta = \left(m + \tfrac{
 
 $$d\sin\theta = m\lambda.$$
 
-*Derivation:* the screen is at a distance $L$; for $L \gg d$ the rays from the slits to the same point of the screen are almost parallel, so the path difference is the leg $d\sin\theta$ of a right-angled triangle with hypotenuse $d$. At small angles $y_m = L\tan\theta_m \approx L\sin\theta_m = m\lambda L/d$, so the fringes are evenly spaced at intervals of $\Delta y = \lambda L/d$.
+*Derivation:* the screen is at a distance $L$; for $L \gg d$ the rays from the slits to the same point of the screen are almost parallel, so the path difference is the shorter side $d\sin\theta$ of a right-angled triangle with hypotenuse $d$. At small angles $y_m = L\tan\theta_m \approx L\sin\theta_m = m\lambda L/d$, so the fringes are evenly spaced at intervals of $\Delta y = \lambda L/d$.
 
 **8. The diffraction grating.** A grating has many equally spaced slits with a **grating spacing** $d$ (e.g. $600$ slits per millimetre means $d = 1.67\,\mu\mathrm{m}$). The maxima are at the same angles as for two slits, $d\sin\theta = m\lambda$, but they are very narrow and bright. Since the angle of a maximum depends on $\lambda$, the grating splits light into a spectrum, which is why it is the heart of many spectrometers. The highest order is $m \le d/\lambda$, because $\sin\theta \le 1$.
 
@@ -151,7 +151,7 @@ $d\sin\theta_m = m\lambda$, $y_m = L\tan\theta_m$, $m_{\max} \le d/\lambda$
 8. $d/\lambda' = 1.667 \cdot 10^{-6}/6.32 \cdot 10^{-7} \approx 2.64$, so the red light gives only two orders on each side; a third would require $\sin\theta > 1$.
 9. Answer: the first-order and second-order maxima of the green light are at angles of approximately $18.6^\circ$ and $39.7^\circ$, on the screen $33.7\,\mathrm{cm}$ and $82.9\,\mathrm{cm}$ from the central spot; on each side we observe at most three orders (on a sufficiently large screen). The red laser has a wavelength of about $632\,\mathrm{nm}$ and gives only two orders.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In daylight the pupil of the eye has a diameter of $3.0\,\mathrm{mm}$. The eye is most sensitive to light with a wavelength of $550\,\mathrm{nm}$. What is the diffraction limit of resolution of the eye, and from what greatest distance can we still resolve two points that are $1.0\,\mathrm{mm}$ apart?
 
@@ -224,7 +224,7 @@ State the thin lens equation precisely with all its conditions and sign conventi
 
 1. Conditions: the lens is thin, the rays are paraxial, and there is the same substance on both sides. Signs: $a > 0$ for an object in front of the lens; $b > 0$ for a real image behind the lens, $b < 0$ for a virtual image in front of it; $f > 0$ for a converging lens, $f < 0$ for a diverging one.
 2. An object of height $y$ stands at a distance $a > f$, and an image of height $|y'|$ forms at a distance $b$. The ray through the centre is not refracted, so the similar triangles give $|y'|/y = b/a$.
-3. The ray parallel to the axis hits the lens at height $y$ and passes through the focus behind the lens; the similar triangles with legs $f$, $y$ and $b - f$, $|y'|$ give $|y'|/y = (b - f)/f$.
+3. The ray parallel to the axis hits the lens at height $y$ and passes through the focus behind the lens; the similar right-angled triangles with shorter sides $f$, $y$ and $b - f$, $|y'|$ give $|y'|/y = (b - f)/f$.
 4. We equate: $b/a = (b - f)/f$, so $bf = ab - af$; dividing by $abf$ gives $1/a + 1/b = 1/f$.
 5. Magnification: a real image is inverted, so $y'$ is negative and $M = y'/y = -b/a$; for virtual images and diverging lenses the same procedure with the sign convention gives the same equations.
 6. Diverging lens: $f < 0$ and $a > 0$, so $1/b = 1/f - 1/a < 0$ and $b < 0$ for every $a$. Since $1/|b| = 1/|f| + 1/a > 1/a$, we have $|b| < a$ and $0 < M < 1$.

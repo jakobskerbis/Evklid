@@ -13,7 +13,7 @@ stanje: osnutek
 - Line segment
   - two endpoints, length $|AB| = |BA|$
   - ruler: endpoint at the $0$ mark
-  - mistake: the edge of a counter is not a line, it is a line segment
+  - careful: the edge of a counter is not a line, it is a line segment
 - Parts of a line segment
   - $C$ on the segment: $|AB| = |AC| + |CB|$
   - midpoint: $|AM| = \dfrac{|AB|}{2}$

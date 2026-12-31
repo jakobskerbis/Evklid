@@ -268,7 +268,7 @@ For $k = 1$ it is $0.75$, for $k = 2$ it is $0.5$, and for $k = 10$ only $0.3$. 
 
 ? What happens to the advantage that haplodiploidy gives to raising sisters if the queen mates with several males?
 - It stays the same, because all the workers are daughters of the same queen.
-~ The relatedness through the queen does indeed remain, but sisters with a different father are related to her by only $0.25$.
+~ The relatedness through the queen does indeed remain, but sisters with a different father are related to a worker by only $0.25$.
 + It decreases; with just two equally successful fathers the average relatedness between sisters is $0.5$, the same as to a daughter.
 - It increases, because there is greater genetic diversity in the colony.
 ~ Genetic diversity can benefit the colony (e.g. in disease resistance), but the average relatedness between workers falls, it does not rise.

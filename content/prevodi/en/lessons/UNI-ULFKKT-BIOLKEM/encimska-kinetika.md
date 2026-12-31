@@ -176,7 +176,7 @@ Rearranged form: $[S] = \dfrac{\alpha K_\mathrm{M}\,v_0}{V_\mathrm{max} - v_0}$
 7. From $\alpha = 1 + [I]/K_\mathrm{i}$: $[I] = (\alpha - 1)K_\mathrm{i} = 2.5 \cdot 0.25\,\mathrm{mM} = 0.625\,\mathrm{mM}$. This is $K_\mathrm{i}(1 + [S]/K_\mathrm{M})$: the concentration for half inhibition depends on $[S]$.
 8. Answer: with the inhibitor $v_0 = 40\,\mu\mathrm{mol/min}$. For the original $72\,\mu\mathrm{mol/min}$ we need $[S] = 9\,\mathrm{mM}$, three times more than without the inhibitor (which is exactly $\alpha$). The rate is halved at $[I] \approx 0.63\,\mathrm{mM}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The same enzyme ($V_\mathrm{max} = 120\,\mu\mathrm{mol/min}$, $K_\mathrm{M} = 2\,\mathrm{mM}$, $[S] = 3\,\mathrm{mM}$) is instead inhibited by a non-competitive inhibitor with the concentration $[I] = K_\mathrm{i}$. What is the initial rate?
 

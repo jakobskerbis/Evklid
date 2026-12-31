@@ -15,7 +15,7 @@ stanje: osnutek
   - a nerve is a bundle of axons
 - Reflex
   - sensory cell → spinal cord → muscle
-  - mistake: the brain does not order the hand to pull away
+  - careful: the brain does not order the hand to pull away
 - Signal time
   - $t = \dfrac{s}{v}$
   - up to about $100\,\mathrm{m/s}$

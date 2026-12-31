@@ -1,0 +1,33 @@
+---
+izvirnik: 615cdeafb7f3
+avtor: AI
+stanje: osnutek
+---
+- System and state
+  - closed system: exchanges energy, not matter
+  - $W_n$ a state function, $Q$ and $A$ are not
+- Internal energy
+  - ideal gas: $\Delta W_n = nC_V\Delta T$ always
+  - careful: $nC_p\Delta T$ is the heat at constant $p$, not $\Delta W_n$
+- Work of a gas
+  - $A = -\int p\,\mathrm{d}V$, work received
+  - area under the curve $p(V)$
+  - litres into $\mathrm{m^3}$: $\mathrm{Pa\,m^3} = \mathrm{J}$
+- First law
+  - $\Delta W_n = Q + A$
+  - cyclic process: $Q + A = 0$
+  - engineering writes $\Delta U = Q - W$
+- Isochoric and isobaric
+  - isochoric: $A = 0$, $Q = nC_V\Delta T$
+  - isobaric: $A = -p\Delta V$, $Q = nC_p\Delta T$
+  - Mayer: $C_p = C_V + R$
+- Isothermal
+  - $\Delta W_n = 0$, $Q = -A$
+  - $A = -nRT\ln(V_2/V_1)$, natural logarithm
+- Adiabatic
+  - $Q = 0$, $pV^\kappa = \text{const.}$, $TV^{\kappa-1} = \text{const.}$
+  - $A = (p_2V_2 - p_1V_1)/(\kappa - 1)$
+  - diesel: a ratio of $10$ gives about $754\,\mathrm{K}$
+- Enthalpy
+  - $H = W_n + pV$
+  - constant pressure: $\Delta H = Q_p$

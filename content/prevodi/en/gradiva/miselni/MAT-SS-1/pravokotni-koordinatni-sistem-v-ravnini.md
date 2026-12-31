@@ -9,7 +9,7 @@ stanje: osnutek
 - Distance between two points
   - $d(A, B) = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$
   - Pythagoras' theorem for the shorter sides $|x_B - x_A|$, $|y_B - y_A|$
-  - mistake: $4 - (-2)$ is not $2$
+  - careful: $4 - (-2)$ is not $2$
 - Midpoint of a line segment
   - the mean of the coordinates of the endpoints
   - $x_S = \frac{x_A + x_B}{2}$

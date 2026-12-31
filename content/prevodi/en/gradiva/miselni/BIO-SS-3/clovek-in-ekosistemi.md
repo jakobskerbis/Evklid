@@ -13,7 +13,7 @@ stanje: osnutek
 - Invasive species
   - brought by humans, no natural enemies
   - signal crayfish, Japanese knotweed, ragweed
-  - mistake: a new species does not increase diversity
+  - careful: a new species does not increase diversity
 - Extinction
   - mostly from habitat destruction and fragmentation
   - also exploitation, climate, pollution, invasive species

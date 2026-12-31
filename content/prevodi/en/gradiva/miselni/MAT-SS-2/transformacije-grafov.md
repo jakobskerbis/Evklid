@@ -11,7 +11,7 @@ stanje: osnutek
   - the sensor reads $0.5$ too much: graph higher
 - Horizontal translation
   - $f(x - p)$: to the right by $p$
-  - mistake: a minus in the brackets is not left
+  - careful: a minus in the brackets is not left
   - breakfast $2$ h later: $m(t - 2)$
 - Reflection
   - $-f(x)$: in the $x$-axis

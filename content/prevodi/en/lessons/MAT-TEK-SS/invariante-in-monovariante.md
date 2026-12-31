@@ -212,7 +212,7 @@ The colours repeat in the cycle $0, 1, 2, 3$. Wherever in the row you lay a tile
 
 ? On a $4 \times 4$ floor two squares, marked with ×, are occupied. Can we cover the remaining squares with $1 \times 2$ tiles?
 :::risba skica
-opis: A floor of 4 × 4 squares, coloured like a chessboard. Each square has the letter B for white or Č for black. First row from the left: ×, Č, B, Č. Second row: Č, ×, Č, B. Third row: B, Č, B, Č. Fourth row: Č, B, Č, B. The occupied squares marked × are at the top left and the second square in the second row; both would be white.
+opis: A floor of 4 × 4 squares, coloured like a chessboard. Each square has the letter W for white or B for black. First row from the left: ×, B, W, B. Second row: B, ×, B, W. Third row: W, B, W, B. Fourth row: B, W, B, W. The occupied squares marked × are at the top left and the second square in the second row; both would be white.
 območje: 0; 0 .. 4; 4
 enota: 45
 mreža: da
@@ -225,21 +225,21 @@ pravokotnik: 3; 1 .. 4; 2 | siva ozadje
 pravokotnik: 0; 0 .. 1; 1 | siva ozadje
 pravokotnik: 2; 0 .. 3; 1 | siva ozadje
 napis: 0,5; 3,5 | × | sredina | debelo
-napis: 1,5; 3,5 | Č | sredina
-napis: 2,5; 3,5 | B | sredina
-napis: 3,5; 3,5 | Č | sredina
-napis: 0,5; 2,5 | Č | sredina
+napis: 1,5; 3,5 | B | sredina
+napis: 2,5; 3,5 | W | sredina
+napis: 3,5; 3,5 | B | sredina
+napis: 0,5; 2,5 | B | sredina
 napis: 1,5; 2,5 | × | sredina | debelo
-napis: 2,5; 2,5 | Č | sredina
-napis: 3,5; 2,5 | B | sredina
-napis: 0,5; 1,5 | B | sredina
-napis: 1,5; 1,5 | Č | sredina
-napis: 2,5; 1,5 | B | sredina
-napis: 3,5; 1,5 | Č | sredina
-napis: 0,5; 0,5 | Č | sredina
-napis: 1,5; 0,5 | B | sredina
-napis: 2,5; 0,5 | Č | sredina
-napis: 3,5; 0,5 | B | sredina
+napis: 2,5; 2,5 | B | sredina
+napis: 3,5; 2,5 | W | sredina
+napis: 0,5; 1,5 | W | sredina
+napis: 1,5; 1,5 | B | sredina
+napis: 2,5; 1,5 | W | sredina
+napis: 3,5; 1,5 | B | sredina
+napis: 0,5; 0,5 | B | sredina
+napis: 1,5; 0,5 | W | sredina
+napis: 2,5; 0,5 | B | sredina
+napis: 3,5; 0,5 | W | sredina
 :::
 - Yes, because $14$ squares remain, which is an even number.
 ~ An even number of squares is necessary but not enough. Count the colours too.

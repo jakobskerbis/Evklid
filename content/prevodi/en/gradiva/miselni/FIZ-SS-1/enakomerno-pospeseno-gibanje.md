@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Acceleration
   - constant: $a = \dfrac{\Delta v}{\Delta t}$, unit $\mathrm{m/s^2}$
-  - mistake: a large acceleration is not a high velocity
+  - careful: a large acceleration is not a high velocity
   - graph $a(t)$: a horizontal line
 - Graph v(t)
   - a straight line with gradient $a$

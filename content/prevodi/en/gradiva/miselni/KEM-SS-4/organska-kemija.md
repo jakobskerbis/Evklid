@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Structure determines properties
   - carbon forms four covalent bonds
-  - mistake: the formula alone does not tell you everything
+  - careful: the formula alone does not tell you everything
 - Isomers
   - same molecular formula, different structure
   - ethanol and methoxymethane, $\mathrm{C_2H_6O}$

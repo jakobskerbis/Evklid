@@ -14,7 +14,7 @@ stanje: osnutek
 - Breathing in and out
   - in: the diaphragm contracts, the chest expands
   - out: the muscles relax
-  - mistake: the lungs have no muscles
+  - careful: the lungs have no muscles
 - Gas exchange
   - diffusion in the alveoli
   - oxygen $21\,\%$ in inhaled air, $16\,\%$ in exhaled air

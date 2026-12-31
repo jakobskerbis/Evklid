@@ -184,7 +184,7 @@ $\mu = \sqrt{n(n+2)}\,\mu_\mathrm{B}$; tetrahedron: $\mathrm{LFSE} = (-0.6\,n_e 
 7. Isomers of $\mathrm{MA_2B_2}$: $1$ in a tetrahedron, $2$ in a square (*cis*, *trans*).
 8. Answer: tetrachloridonickelate(II) is tetrahedral ($e^4\,t_2^4$, LFSE $-0.8\,\Delta_\mathrm{t} \approx -0.36\,\Delta_\mathrm{o}$), tetracyanidonickelate(II) is square planar and diamagnetic. $[\mathrm{NiCl_2(CN)_2}]^{2-}$ would have one isomer as a tetrahedron and two as a square.
 
-### Example 4: now you
+### Example 4: your turn
 
 Calculate the constant of the exchange $[\mathrm{Ni(NH_3)_6}]^{2+} + 3\,\mathrm{en} \rightleftharpoons [\mathrm{Ni(en)_3}]^{2+} + 6\,\mathrm{NH_3}$ and its $\Delta G^\circ$ at $25\,^\circ\mathrm{C}$.
 
@@ -241,7 +241,7 @@ Answer the question from the introduction for $[\mathrm{PtCl_2(NH_3)_2}]$. (a) N
 
 **Rešitev:**
 
-1. (a) The ligands are neutral ones and two $\mathrm{Cl^-}$, and the complex is neutral: Pt(II). Pt is in group 10, so there are $10 - 2 = 8$ $d$ electrons. Name: diamminedichloridoplatinum(II).
+1. (a) Apart from the two $\mathrm{Cl^-}$ the ligands are neutral, and so is the complex: Pt(II). Pt is in group 10, so there are $10 - 2 = 8$ $d$ electrons. Name: diamminedichloridoplatinum(II).
 2. (b) In a tetrahedron all positions are adjacent: $1$ isomer. In a square there are $2$ (*cis*, *trans*). The very fact that cisplatin and transplatin both exist rules out a tetrahedron.
 3. (c) Tetrahedral $d^8$ would be $e^4\,t_2^4$ with two unpaired electrons, i.e. paramagnetic. Square $d^8$ has an empty $d_{x^2-y^2}$ and is diamagnetic. Pt is a $5d$ metal with a large splitting, so the square shape is favourable.
 4. (d) Fraction of the substituted form: $x = \frac{c(\text{aqua})}{c(\text{aqua}) + c(\text{cisplatin})} = \frac{K}{K + c(\mathrm{Cl^-})}$, because $\frac{c(\text{aqua})}{c(\text{cisplatin})} = \frac{K}{c(\mathrm{Cl^-})}$.
@@ -311,7 +311,7 @@ The colour wheel helps with colour: a complex with its absorption maximum in the
 
 ## Drugače: Bolj natančno
 
-**Ligand field theory.** The crystal field treats ligands as point charges and does not explain why neutral $\mathrm{CO}$ is a stronger ligand than $\mathrm{F^-}$. Molecular orbital theory explains this with π bonds: π-acceptor ligands ($\mathrm{CO}$, $\mathrm{CN^-}$) have empty π* orbitals that lower $t_{2g}$ and increase $\Delta_\mathrm{o}$; π-donor ligands ($\mathrm{Cl^-}$, $\mathrm{OH^-}$) with filled p orbitals raise $t_{2g}$ and reduce $\Delta_\mathrm{o}$. Hence the order of the spectrochemical series: π donors < pure σ donors < π acceptors.
+**Ligand field theory.** Crystal field theory treats ligands as point charges and does not explain why neutral $\mathrm{CO}$ is a stronger ligand than $\mathrm{F^-}$. Molecular orbital theory explains this with π bonds: π-acceptor ligands ($\mathrm{CO}$, $\mathrm{CN^-}$) have empty π* orbitals that lower $t_{2g}$ and increase $\Delta_\mathrm{o}$; π-donor ligands ($\mathrm{Cl^-}$, $\mathrm{OH^-}$) with filled p orbitals raise $t_{2g}$ and reduce $\Delta_\mathrm{o}$. Hence the order of the spectrochemical series: π donors < pure σ donors < π acceptors.
 
 **The 18-electron rule.** Carbonyl complexes of low-valent metals are stable when the sum of the $d$ electrons of the metal and the electrons donated by the ligands equals $18$: $[\mathrm{Ni(CO)_4}]$ has $10 + 4 \cdot 2 = 18$, $[\mathrm{Cr(CO)_6}]$ $6 + 6 \cdot 2 = 18$.
 

@@ -142,7 +142,7 @@ $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$ if $p$ is odd, $a \ne b$, $p \mid a - b$ 
 4. The smallest such $n$ is $81$. For $n = 27$ we have $v_3(7^{27} - 1) = 1 + 3 = 4$, which is not enough.
 5. Answer: $n = 81$. Without LTE you would calculate the remainders of the powers of the number $7$ modulo $243$; with LTE a few lines are enough.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Is $3^{64} - 1$ divisible by $2^{10} = 1024$? What is the highest power of two that divides it?
 

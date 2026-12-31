@@ -14,7 +14,7 @@ Rainwater contains almost no dissolved salts. As it seeps through karst terrain,
 
 **1. Complex.** A metal ion has empty orbitals and accepts electron pairs. A molecule or ion that donates an electron pair is a **ligand**. A **complex** is formed, for example $\mathrm{Cu^{2+}} + 4\,\mathrm{NH_3} \rightleftharpoons \mathrm{[Cu(NH_3)_4]^{2+}}$ (a deep blue solution). Ammonia binds through a single atom; such a ligand is **monodentate**.
 
-*Check:* which species is the electron-pair donor in $\mathrm{[Cu(NH_3)_4]^{2+}}$? *(The nitrogen in $\mathrm{NH_3}$.)*
+*Preizkus:* which species is the electron-pair donor in $\mathrm{[Cu(NH_3)_4]^{2+}}$? *(The nitrogen in $\mathrm{NH_3}$.)*
 
 **2. Formation constant.** The equilibrium $\mathrm{M} + \mathrm{L} \rightleftharpoons \mathrm{ML}$ is described by the **formation constant**
 
@@ -24,7 +24,7 @@ The expression contains equilibrium concentrations at constant temperature (in d
 
 *Claim:* $\beta_n = K_1 K_2 \cdots K_n$. *Proof:* in the product $\dfrac{[\mathrm{ML}]}{[\mathrm{M}][\mathrm{L}]} \cdot \dfrac{[\mathrm{ML_2}]}{[\mathrm{ML}][\mathrm{L}]} \cdots \dfrac{[\mathrm{ML}_n]}{[\mathrm{ML}_{n-1}][\mathrm{L}]}$ the intermediate species cancel, leaving $\dfrac{[\mathrm{ML}_n]}{[\mathrm{M}][\mathrm{L}]^n} = \beta_n$. Therefore $\log\beta_n = \log K_1 + \cdots + \log K_n$.
 
-*Check:* $K_1 = 10^4$, $K_2 = 10^3$. What is $\log \beta_2$? *(7: the logarithms add up.)*
+*Preizkus:* $K_1 = 10^4$, $K_2 = 10^3$. What is $\log \beta_2$? *(7: the logarithms add up.)*
 
 :::premisli
 Copper ions could be titrated with ammonia, since $\beta_4$ for $\mathrm{[Cu(NH_3)_4]^{2+}}$ is around $10^{13}$. Predict what the titration curve would look like and why this does not work in practice.
@@ -38,7 +38,7 @@ $$\mathrm{Ca^{2+} + Y^{4-} \rightleftharpoons CaY^{2-}} \qquad \mathrm{Al^{3+} +
 
 One step means one sharp jump. The titration therefore gives simply: $n(\mathrm{M}) = n(\mathrm{EDTA})$.
 
-*Check:* how many mol of EDTA does $1\ \mathrm{mol}$ of $\mathrm{Fe^{3+}}$ use up? *(1 mol.)*
+*Preizkus:* how many mol of EDTA does $1\ \mathrm{mol}$ of $\mathrm{Fe^{3+}}$ use up? *(1 mol.)*
 
 **4. EDTA is an acid.** We write it as $\mathrm{H_4Y}$ with $\mathrm{p}K_a$ values $2.00$; $2.69$; $6.13$; $10.37$. Only the fully deprotonated form $\mathrm{Y^{4-}}$ binds the metal. Its fraction among all the forms of unbound EDTA is
 
@@ -55,7 +55,7 @@ $$\alpha_{\mathrm{Y^{4-}}} = \frac{[\mathrm{Y^{4-}}]}{[\mathrm{EDTA}]'}, \qquad 
 
 Protons compete with the metal for the ligand. The more acidic the solution, the less $\mathrm{Y^{4-}}$ is available.
 
-*Check:* at which pH in the table is almost all the EDTA in the form $\mathrm{Y^{4-}}$? *(At 12.)*
+*Preizkus:* at which pH in the table is almost all the EDTA in the form $\mathrm{Y^{4-}}$? *(At 12.)*
 
 **5. Conditional constant.** At a chosen pH we combine the strength of the complex ($K_f$) and the fraction of free $\mathrm{Y^{4-}}$ ($\alpha_{\mathrm{Y^{4-}}}$) into the **conditional formation constant**
 
@@ -73,7 +73,7 @@ For $\mathrm{MgY^{2-}}$, $\log K_f = 8.79$. Predict whether the titration of mag
 It is not: $\log K'_f = 8.79 - 2.38 = 6.41$, which is below the limit of 8. At $\mathrm{pH}\ 10$ we have $8.79 - 0.52 = 8.27$ and the titration succeeds. A weaker complex needs a more basic solution.
 :::
 
-*Check:* why do we not simply titrate at $\mathrm{pH}\ 13$? *(From the chapter on solubility: $\mathrm{Mg(OH)_2}$ precipitates, and EDTA cannot reach it.)*
+*Preizkus:* why do we not simply titrate at $\mathrm{pH}\ 13$? *(From the chapter on solubility: $\mathrm{Mg(OH)_2}$ precipitates, and EDTA cannot reach it.)*
 
 **6. Indicator.** The end point is shown by a **metal indicator**, a dye that forms a coloured complex with the metal. At $\mathrm{pH}\ 10$ eriochrome black T (EBT) is blue when free and wine red when bound to magnesium. At the start the solution is red. EDTA first binds the free ions, and just before the equivalence point it also tears the metal out of its complex with the indicator. The solution turns blue. This works only if the complex of the metal with the indicator is **weaker** than its complex with EDTA.
 

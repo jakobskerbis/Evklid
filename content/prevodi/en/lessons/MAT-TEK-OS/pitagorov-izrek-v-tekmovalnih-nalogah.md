@@ -115,7 +115,7 @@ Pythagoras twice: $d^2 = a^2 + b^2$, then $D^2 = d^2 + c^2$
 4. We compare: $29\,\text{cm} < 30\,\text{cm}$.
 5. Answer: the spoon does not fit into the box, not even at a slant; it is $1\,\text{cm}$ too long.
 
-### Example 4 – now you: the shortest path past the worktop
+### Example 4: your turn – the shortest path past the worktop
 
 A cook is standing at the point $A$, which is $3\,\text{m}$ from the straight edge of the worktop. She has to put a plate on the worktop and then go to the point $B$, which is $5\,\text{m}$ from the same edge. The perpendicular projections of the points $A$ and $B$ onto the edge of the worktop are $6\,\text{m}$ apart. How long is the shortest path $A \to$ worktop $\to B$?
 

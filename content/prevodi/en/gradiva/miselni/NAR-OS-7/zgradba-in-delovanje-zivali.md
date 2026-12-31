@@ -10,7 +10,7 @@ stanje: osnutek
 - Different cells
   - muscle cell, nerve cell, red blood cell
   - the shape matches the job
-  - mistake: an elephant does not have larger cells
+  - careful: an elephant does not have larger cells
 - Tissue
   - similar cells, the same job
   - epithelial, muscle, nervous, connective

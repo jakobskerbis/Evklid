@@ -167,7 +167,7 @@ $m(\mathrm{C}) = m(\mathrm{CO_2}) \cdot \dfrac{A_r(\mathrm{C})}{M(\mathrm{CO_2})
 7. The OH group can be at the end or in the middle of the chain of three carbons. Methoxyethane has the same formula but is an ether, so it is ruled out.
 8. Answer: the cleaner contains propanol $\mathrm{C_3H_7OH}$, either propan-1-ol $\mathrm{CH_3CH_2CH_2OH}$ or propan-2-ol $\mathrm{CH_3CH(OH)CH_3}$. Burning does not tell them apart, because they have the same composition.
 
-### Example 4: now you
+### Example 4: your turn
 
 Ethyl ethanoate $\mathrm{CH_3COOCH_2CH_3}$ is a solvent in drum lacquer. Butanoic acid $\mathrm{CH_3CH_2CH_2COOH}$ smells of rancid butter. Are they isomers? What is the mass fraction of carbon in each?
 

@@ -32,7 +32,7 @@ $$j = \frac{P}{S}$$
 
 The unit is $\mathrm{W/m^2}$. The *spectral density* $j_\lambda = \dfrac{\mathrm{d}j}{\mathrm{d}\lambda}$ tells us how this flux is distributed over wavelengths; the area under the graph of $j_\lambda(\lambda)$ is the whole of $j$.
 
-*Hitra preverba:* does a piece of ice radiate? Yes, since its temperature is above absolute zero. It simply emits less than your hand, which is why your hand cools down near it.
+*Quick check:* does a piece of ice radiate? Yes, since its temperature is above absolute zero. It simply emits less than your hand, which is why your hand cools down near it.
 
 ### Step 2: the black body
 
@@ -42,7 +42,7 @@ Radiation that falls on a surface is partly absorbed, partly reflected and partl
 
 The best approximation is a small opening in a cavity at constant temperature. A ray that enters is reflected many times inside and is partly absorbed each time, so it almost never finds its way out. The radiation that comes out of the opening is *black-body radiation*. It depends **only on temperature**, not on the material or colour of the walls.
 
-*Hitra preverba:* is the pupil of the eye black because of a black pigment? No. It is an opening into a cavity: light enters it and is almost completely absorbed.
+*Quick check:* is the pupil of the eye black because of a black pigment? No. It is an opening into a cavity: light enters it and is almost completely absorbed.
 
 ### Step 3: a good absorber is a good emitter
 
@@ -92,7 +92,7 @@ For a small difference $T - T_o$ we factorise the expression: $T^4 - T_o^4 = (T^
 
 $$P_\mathrm{net} \approx 4\varepsilon\sigma S\bar T^3\,(T - T_o)$$
 
-*Hitra preverba:* how much does a body at the same temperature as the walls give out? It still emits $\varepsilon\sigma ST^4$, but it also receives just as much. The net flux is zero.
+*Quick check:* how much does a body at the same temperature as the walls give out? It still emits $\varepsilon\sigma ST^4$, but it also receives just as much. The net flux is zero.
 
 ### Step 5: where the peak is – Wien's law
 
@@ -266,9 +266,9 @@ So $T \approx 613\,\mathrm{K} = 340\,^\circ\mathrm{C}$.
 7. This does not contradict Kirchhoff: $a = 0.95$ holds at wavelengths of about $0.5\,\mu\mathrm{m}$, while $\varepsilon = 0.10$ holds at several micrometres, where the plate radiates.
 8. Answer: the Sun is at approximately $5770\,\mathrm{K}$ with its peak at $0.50\,\mu\mathrm{m}$. The black plate reaches about $110\,^\circ\mathrm{C}$ and the selective one about $340\,^\circ\mathrm{C}$; in reality slightly less, because the plate also loses heat by conduction through its supports.
 
-### Example 4: now you – a heating element for sintering
+### Example 4: your turn – a heating element for sintering
 
-In sintering, a powder grows together into a solid piece below its melting point. A silicon carbide heating element for such a furnace is tested before installation outside the furnace, in a room at room temperature. It gives out $1000\,\mathrm{W}$ by radiation and has a surface area of $0.020\,\mathrm{m^2}$ and an emissivity of $0.90$. Estimate the temperature of the element and $\lambda_\mathrm{m}$ if you neglect the radiation of the surroundings.
+In sintering, a powder bonds together into a solid piece below its melting point. A silicon carbide heating element for such a furnace is tested before installation outside the furnace, in a room at room temperature. It gives out $1000\,\mathrm{W}$ by radiation and has a surface area of $0.020\,\mathrm{m^2}$ and an emissivity of $0.90$. Estimate the temperature of the element and $\lambda_\mathrm{m}$ if you neglect the radiation of the surroundings.
 
 **Podatki:** $P = 1000\,\mathrm{W}$, $S = 0.020\,\mathrm{m^2}$, $\varepsilon = 0.90$, $\sigma = 5.67 \cdot 10^{-8}\,\mathrm{W/(m^2\,K^4)}$
 **Iščemo:** $T$ and $\lambda_\mathrm{m}$

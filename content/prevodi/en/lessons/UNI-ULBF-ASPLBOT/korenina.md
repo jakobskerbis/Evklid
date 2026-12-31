@@ -304,7 +304,7 @@ For the secondary structure, draw a wavy cambium between the star and the ovals 
 ~ The cambium produces a continuous ring of xylem inwards and phloem outwards.
 > The phellogen forms from the pericycle, so everything outside it dies.
 
-? You water a transplanted basil seedling for the kitchen window well, but the next day it wilts. Why?
+? You give a transplanted basil seedling for the kitchen window a good watering, but the next day it wilts. Why?
 - The water washed out the Casparian strip.
 ~ The strip is part of the cell wall and water does not wash it out.
 - It got too much water, so the roots no longer take any up.

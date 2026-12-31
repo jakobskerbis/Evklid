@@ -1,0 +1,31 @@
+---
+izvirnik: eef5011292e3
+avtor: AI
+stanje: osnutek
+---
+- Peptidoglycan
+  - NAG–NAM chains, peptide cross-links
+  - penicillin inhibits transpeptidases, lysozyme cleaves the chains
+  - withstands turgor pressure of up to 2 MPa
+- Gram-positive envelope
+  - thick peptidoglycan 20–80 nm
+  - teichoic acids, one membrane
+- Gram-negative envelope
+  - thin peptidoglycan in the periplasm
+  - outer membrane with LPS and porins
+  - lipid A is an endotoxin
+- Gram staining
+  - crystal violet, iodine, alcohol, safranin
+  - what decides is retention of the complex, not uptake
+  - exceptions: mycobacteria, mycoplasmas, archaea
+- Membrane
+  - bilayer with hopanoids; archaea ether lipids
+  - $\Delta p = \Delta\psi - Z\,\Delta\mathrm{pH}$
+- Flagellum
+  - filament, hook, L, P, MS, C rings
+  - rotary motor driven by protons
+  - run and tumble, chemotaxis
+- Endospore
+  - core with little water, Ca-DPA, SASP
+  - cortex and coat
+  - survives boiling; it is not reproduction

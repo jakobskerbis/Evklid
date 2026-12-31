@@ -19,7 +19,7 @@ stanje: osnutek
 - Monovariant
   - always changes in the same direction
   - a non-negative integer: at most $M$ moves
-  - mistake: real numbers can decrease forever
+  - careful: real numbers can decrease forever
 - Number of inversions
   - swapping neighbours in the wrong order reduces it by exactly $1$
   - $100$ chisels in reverse order: $4950$ swaps

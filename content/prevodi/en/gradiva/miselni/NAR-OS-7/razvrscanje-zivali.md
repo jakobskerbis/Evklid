@@ -19,7 +19,7 @@ stanje: osnutek
   - always read both statements
 - Structure, not environment
   - a whale and a bat are mammals
-  - mistake: a turtle is not an amphibian
+  - careful: a turtle is not an amphibian
 - Percentage
   - $d = \dfrac{N_\text{v}}{N} \cdot 100\,\%$
   - $3$ out of $50$ animals is $6\,\%$

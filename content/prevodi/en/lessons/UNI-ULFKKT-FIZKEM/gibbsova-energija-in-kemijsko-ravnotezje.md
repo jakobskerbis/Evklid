@@ -266,7 +266,7 @@ $$\frac{1}{T} = \frac{1}{298.15} + \frac{-7.208 - 10.126}{10\,885} = 1.762 \cdot
 
 7. Answer: $K$ falls from $2.5 \cdot 10^{4}$ to $9.9 \cdot 10^{-3}$, but at $500\,\mathrm{K}$ methanol is still being formed ($\Delta_\mathrm{r}G = -10.8\,\mathrm{kJ/mol}$). Above approximately $568\,\mathrm{K}$ ($295\,^\circ\mathrm{C}$) it would start to decompose. High pressure helps because it reduces $Q$, while heating only speeds up the reaction.
 
-### Example 4 – now you: the problem about the blood cell
+### Example 4: your turn – the problem about the blood cell
 
 Go back to the introduction: $\mathrm{G6P \rightleftharpoons F6P}$ in a red blood cell.
 

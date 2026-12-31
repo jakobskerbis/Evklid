@@ -9,11 +9,11 @@ stanje: osnutek
 - Direction of the scale
   - $\mathrm{pH} < 7$ acidic, $= 7$ neutral
   - lower pH, more acidic
-  - mistake: pH 0 is not “no acid”
+  - careful: pH 0 is not “no acid”
 - Factor of ten
   - one step, $10$ times more $\mathrm{H_3O^+}$
   - pH $5$ against $7$: $100$ times
-  - mistake: a difference of $2$ is not twice
+  - careful: a difference of $2$ is not twice
 - Measuring
   - indicator paper or red cabbage, approximately
   - pH meter precisely, calibrated first

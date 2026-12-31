@@ -1,0 +1,35 @@
+---
+izvirnik: f1af2190ccd0
+avtor: AI
+stanje: osnutek
+---
+- Monosaccharides
+  - aldoses and ketoses, $3$ to $7$ carbons
+  - D: $-\text{OH}$ on the last stereocentre on the right
+  - at most $2^n$ stereoisomers, there are $16$ aldohexoses
+- Ring and anomers
+  - pyranose: a hemiacetal at C1
+  - $\alpha$ below the plane, $\beta$ above it
+  - mutarotation: glucose at equilibrium about $64\,\%$ $\beta$
+- Glycosidic bond
+  - condensation, $M = nM_1 - (n-1)M(\text{H}_2\text{O})$
+  - reducing sugar: a free hemiacetal
+  - sucrose $\alpha 1 \leftrightarrow \beta 2$ is non-reducing
+- Polysaccharides
+  - starch, glycogen: $\alpha(1 \to 4)$, branches $\alpha(1 \to 6)$
+  - cellulose: $\beta(1 \to 4)$, straight fibres
+  - careful: the bond is different, not the monomer
+- Fatty acids
+  - notation $m{:}k$, e.g. oleic $18{:}1$
+  - a *cis* bond bends the chain, lower melting point
+- Triacylglycerols
+  - glycerol and three acids, three ester bonds
+  - $\text{US} = 3 \cdot 1000\,M(\text{KOH})/M(\text{TAG})$, in mg/g
+  - iodine value: g of $\text{I}_2$ per $100\,\text{g}$
+- Membrane
+  - phospholipid: polar head, two tails
+  - the bilayer is about $5\,\text{nm}$ thick
+  - cholesterol regulates fluidity
+- Energy store
+  - fat $37\,\text{kJ/g}$, carbohydrates $17\,\text{kJ/g}$
+  - glycogen a quick store, fat a long-term one

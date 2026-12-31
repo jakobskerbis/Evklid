@@ -142,7 +142,7 @@ $v_2 = v_1\left(\dfrac{d_1}{d_2}\right)^2$; $p_1 + \tfrac{1}{2}\rho v_1^2 + \rho
 6. The reverse question: a narrower pipe means a larger $v_2$ and therefore a lower $p_2$. The limiting case is $p_2 = p_{\min}$; we solve Bernoulli's equation for the kinetic term (with $\tfrac{1}{2}\rho v_1^2 = 320\,\mathrm{Pa}$): $\tfrac{1}{2}\rho v_2^2 = p_1 - p_{\min} + \tfrac{1}{2}\rho v_1^2 - \rho g(z_2 - z_1) = (300\,000 - 200\,000 + 320 - 58\,860)\,\mathrm{Pa} = 41\,460\,\mathrm{Pa}$.
 7. The largest permissible speed: $v_{2,\max} = \sqrt{2 \cdot 41\,460/1000}\,\mathrm{m/s} \approx 9.11\,\mathrm{m/s}$.
 8. From continuity, $d_1^2v_1 = d^2v_2$: $d_{\min} = 3.0\,\mathrm{cm} \cdot \sqrt{0.80/9.11} \approx 0.89\,\mathrm{cm}$.
-9. Answer: in the upper pipe the water flows at a speed of $3.2\,\mathrm{m/s}$ at a pressure of approximately $2.36 \cdot 10^5\,\mathrm{Pa}$; the pressure decreases mainly because of the height difference and less because of the greater speed. We may narrow the upper pipe to a diameter of about $0.89\,\mathrm{cm}$ at most, otherwise the pressure falls below $2.0 \cdot 10^5\,\mathrm{Pa}$.
+9. Answer: in the upper pipe the water flows at a speed of $3.2\,\mathrm{m/s}$ at a pressure of approximately $2.36 \cdot 10^5\,\mathrm{Pa}$; the pressure decreases mainly because of the height difference and less because of the greater speed. The diameter of the upper pipe must be at least about $0.89\,\mathrm{cm}$, otherwise the pressure falls below $2.0 \cdot 10^5\,\mathrm{Pa}$.
 
 ### Example 4: your turn
 

@@ -18,7 +18,7 @@ stanje: osnutek
 - Peptide bond
   - COOH + $\mathrm{NH_2}$, water splits off
   - we read from the N-terminus to the C-terminus
-  - mistake: Gly-Ala is not Ala-Gly
+  - careful: Gly-Ala is not Ala-Gly
 - Structure of proteins
   - the sequence determines the folding
   - conjugated: a non-protein part, haem in haemoglobin

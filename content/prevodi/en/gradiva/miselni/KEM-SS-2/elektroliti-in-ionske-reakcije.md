@@ -21,7 +21,7 @@ stanje: osnutek
 - Mass of a precipitate
   - $n = c \cdot V$, limiting reactant
   - $m = n \cdot M$
-  - mistake: $\mathrm{CaCl_2}$ gives two $\mathrm{Cl^-}$
+  - careful: $\mathrm{CaCl_2}$ gives two $\mathrm{Cl^-}$
 - Names
   - sulfate and sulfite, nitrate and nitrite
   - $\mathrm{NaHCO_3}$: sodium hydrogencarbonate

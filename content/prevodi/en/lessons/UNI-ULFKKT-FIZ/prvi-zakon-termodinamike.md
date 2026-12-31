@@ -147,7 +147,7 @@ $T_2 = T_1\left(\dfrac{V_1}{V_2}\right)^{\kappa - 1}$, $p_2 = p_1\left(\dfrac{V_
 7. The reverse question: we solve the equation $TV^{\kappa-1} = \text{const.}$ for the ratio, $V_1/V_2 = (800/300)^{1/0.40} = 2.667^{2.5} \approx 11.6$. The temperature grows only as the power $0.40$ of the compression ratio, so for a temperature $46\,\mathrm{K}$ higher we need a ratio $16\,\%$ larger.
 8. Answer: in adiabatic compression the air is heated to approximately $754\,\mathrm{K}$, the pressure rises to approximately $2.5 \cdot 10^6\,\mathrm{Pa}$, and the air receives approximately $378\,\mathrm{J}$ of work, all of which is stored in its internal energy. Isothermal compression would require only $230\,\mathrm{J}$ and give $10\,\mathrm{bar}$. For $800\,\mathrm{K}$ a compression ratio of about $11.6$ would be needed. The high temperature after adiabatic compression ignites the injected fuel.
 
-### Example 4 – now you
+### Example 4: your turn
 
 The pneumatic cylinder of a press in a workshop stands next to a stove. The air in it ($0.40\,\mathrm{mol}$, an ideal diatomic gas) is heated by $50\,\mathrm{K}$ at constant pressure. How much heat does it receive, by how much does its internal energy increase and how much work does it receive?
 

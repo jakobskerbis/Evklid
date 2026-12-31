@@ -12,7 +12,7 @@ stanje: osnutek
   - mistake: adding amounts from different years
 - Annuity payment
   - $a = G_0 \cdot \frac{r^n (r - 1)}{r^n - 1}$
-  - $4000$ €, $5\,\%$, $4$ years: $a \approx 1128.05$ €
+  - €$4000$, $5\,\%$, $4$ years: $a \approx 1128.05$ euros
   - do not round $r^n$ too early
 - Amortisation schedule
   - interest $o_k = D_{k-1} \cdot \frac{p}{100}$

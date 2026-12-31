@@ -130,7 +130,7 @@ $a^{p-1} \equiv 1 \pmod p$ if $p \nmid a$; from $(p-1) \mid 12$ it follows that 
 5. All five primes divide $n^{13} - n$. Because they are different, their product $2730$ divides it too. Check for $n = 2$: $2^{13} - 2 = 8190 = 3 \cdot 2730$.
 6. Answer: $2730 \mid n^{13} - n$ for every integer $n$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 For which natural numbers $n$ is $2^n - 1$ divisible by $7$? Is $2^n + 1$ ever divisible by $7$?
 

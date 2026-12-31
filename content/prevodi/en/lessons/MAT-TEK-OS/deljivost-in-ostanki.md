@@ -158,7 +158,7 @@ $36 = 4 \cdot 9$, the numbers $4$ and $9$ are coprime. The amount must be divisi
 5. A rucksack costs more than €$70$, so the second amount is ruled out.
 6. Answer: the bill shows €$2772$, and one rucksack costs €$77$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 What remainder does the product $2026 \cdot 2027 \cdot 2028$ give when divided by $9$?
 

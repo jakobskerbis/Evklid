@@ -1,0 +1,33 @@
+---
+izvirnik: 847e5c0437c3
+avtor: AI
+stanje: osnutek
+---
+- Partial sums
+  - $T_n(1) = \sum_{k \le n} \frac{1}{k!} \to e$
+  - $T_7(1) \approx 2.7183$
+- Radius of convergence
+  - $|x-a| < R$: absolute convergence
+  - $|x-a| > R$: divergence
+  - check the endpoints $a \pm R$ separately
+- Calculating the radius
+  - $\frac{1}{R} = \limsup \sqrt[n]{|a_n|}$
+  - $R = \lim \left|\frac{a_n}{a_{n+1}}\right|$, if the limit exists
+  - $\sum \frac{x^{n}}{n\,3^{n}}$: $R = 3$, interval $[-3, 3)$
+- Working term by term
+  - differentiation and integration preserve $R$
+  - $\arctan x = \sum (-1)^{n}\frac{x^{2n+1}}{2n+1}$
+- Taylor series
+  - $a_n = \frac{f^{(n)}(a)}{n!}$
+  - mistake: forgetting $n!$
+  - $a = 0$: Maclaurin series
+- Lagrange remainder
+  - $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}$
+  - equality only if the remainder tends to $0$
+  - counterexample $e^{-1/x^{2}}$
+- Well-known series
+  - $e^{x}$, $\sin x$, $\cos x$: $R = \infty$
+  - $\frac{1}{1-x}$, $\ln(1+x)$, $(1+x)^{\alpha}$: $R = 1$
+- The complex view
+  - the region of convergence is the disc $|z-a| < R$
+  - $\frac{1}{1+x^{2}}$: poles $\pm i$, $R = 1$

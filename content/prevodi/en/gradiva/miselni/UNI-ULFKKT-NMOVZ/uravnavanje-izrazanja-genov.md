@@ -1,0 +1,35 @@
+---
+izvirnik: ec8a5f0517ac
+avtor: AI
+stanje: osnutek
+---
+- Same genome
+  - cells differ in the genes they express
+  - constitutive and regulated genes
+  - the main switch is transcription
+- Operon
+  - promoter, operator, structural genes
+  - one polycistronic mRNA
+  - *lacI* lies outside the operon
+- Negative control of *lac*
+  - the repressor on the operator stops transcription
+  - allolactose is the inducer
+  - mistake: “lactose binds to DNA”
+- Cis and trans
+  - $lacI^-$ recessive, the repressor acts in trans
+  - $O^c$ cis-dominant
+  - $lacI^s$ dominant, non-inducible phenotype
+- Positive control
+  - little glucose: more cAMP, CAP–cAMP
+  - strong transcription: lactose yes, glucose no
+  - model: repressor $1000$ times, CAP $50$ times
+- Repressible *trp*
+  - tryptophan is the corepressor
+  - a lot of tryptophan: the operon is off
+- Eukaryotes
+  - general transcription factors, TATA sequence
+  - activators on enhancers, repressors on silencers
+  - combinatorial control
+- HIF and EPO
+  - little oxygen: HIF accumulates
+  - more transcription of the EPO gene

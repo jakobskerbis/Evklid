@@ -1,0 +1,32 @@
+---
+izvirnik: 240ed97762ee
+avtor: AI
+stanje: osnutek
+---
+- Work of a force
+  - $A = \int\vec{F}\cdot\mathrm{d}\vec{r}$, unit $\mathrm{J}$
+  - constant force: $A = Fs\cos\varphi$
+  - force perpendicular to the displacement: $A = 0$
+- Power
+  - $P = \mathrm{d}A/\mathrm{d}t = \vec{F}\cdot\vec{v}$, unit $\mathrm{W}$
+- Work–energy theorem
+  - $A_{\text{all forces}} = \Delta\left(\tfrac{1}{2}mv^2\right)$
+  - mistake: “the work of one force alone”
+- Potential energy
+  - only for conservative forces
+  - $mgh$, $\tfrac{1}{2}kx^2$, $-GmM/r$
+  - the zero is arbitrary, but the same throughout the calculation
+- Conservation of mechanical energy
+  - $\Delta W_k + \Delta W_p = A'$
+  - friction: $A' = -F_{fr}s < 0$
+- Momentum
+  - vector $\vec{G} = m\vec{v}$, unit $\mathrm{kg\,m/s}$
+  - impulse: $\Delta\vec{G} = \int\vec{F}\,\mathrm{d}t$
+  - conserved when there are no external forces
+- Collisions
+  - momentum is always conserved
+  - elastic, $m_2$ at rest: $v_2' = \dfrac{2m_1}{m_1 + m_2}\,v_1$
+  - perfectly inelastic, $m_2$ at rest: loss $\dfrac{m_2}{m_1 + m_2}$
+- Centre of mass
+  - $\vec{r}_{ms} = \sum m_i\vec{r}_i/\sum m_i$
+  - $m_{\text{tot}}\vec{a}_{ms} = \sum\vec{F}^{\text{zun}}$

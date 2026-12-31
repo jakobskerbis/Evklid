@@ -1,0 +1,31 @@
+---
+izvirnik: ed4b16165d0f
+avtor: AI
+stanje: osnutek
+---
+- Hardware and software
+  - hardware: the physical parts
+  - software: sequences of instructions
+- Processor
+  - control unit and arithmetic logic unit
+  - cycle: fetch, decode, execute
+  - $3\,\text{GHz}$: $3 \cdot 10^{9}$ clock cycles per second
+- RAM and storage
+  - RAM: fast, empty when switched off
+  - storage: slower, permanent
+  - careful: $128\,\text{GB}$ of storage is not RAM
+- Loading time
+  - $t = \dfrac{\text{amount}}{\text{speed}}$, unit s
+  - first convert GB to MB
+- Input and output
+  - sensor, keyboard: input
+  - screen, printer: output
+  - buses connect the parts
+- Operating system
+  - time slices: one round $= n \cdot$ slice
+  - shares out RAM, manages files, drivers
+  - system software and application software
+- Programming languages
+  - the processor understands only machine code
+  - compiler: the whole program in advance (C)
+  - interpreter: statement by statement (Python)

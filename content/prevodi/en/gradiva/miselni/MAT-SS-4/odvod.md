@@ -25,6 +25,6 @@ stanje: osnutek
 - Elementary functions
   - $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$
   - $(e^x)' = e^x$, $(\ln x)' = \frac{1}{x}$
-- Derivations (higher level)
+- Derivations (Higher Level)
   - the rules from the definition of the derivative
   - $(\tan x)' = \frac{1}{\cos^2 x}$, $(a^x)' = a^x \ln a$

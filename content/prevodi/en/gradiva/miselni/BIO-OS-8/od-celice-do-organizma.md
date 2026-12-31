@@ -20,7 +20,7 @@ stanje: osnutek
 - Organ system
   - several organs for one job
   - circulatory system: heart, blood vessels, blood
-  - mistake: the heart is not an organ system
+  - careful: the heart is not an organ system
 - Levels of organisation
   - cell → tissue → organ → organ system → organism
 - Life processes

@@ -12,7 +12,7 @@ stanje: osnutek
 - Tissues
   - growth: meristem, cambium
   - dermal, ground, supporting
-  - mistake: wood is not living tissue
+  - careful: wood is not living tissue
 - Xylem and phloem
   - xylem: dead tubes, water upwards
   - phloem: living sieve tubes, sugar

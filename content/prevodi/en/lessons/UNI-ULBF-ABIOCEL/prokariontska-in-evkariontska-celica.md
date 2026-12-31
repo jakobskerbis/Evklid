@@ -139,7 +139,7 @@ $V = N \cdot V_1$; $1\,\mathrm{mm} = 1000\,\mu\mathrm{m}$, so $1\,\mathrm{mm}^3 
 :::premisli
 How many $\mathrm{mm}^3$ do the bacteria take up, and how much does a billion bacteria cost?
 ---
-$V = \dfrac{10^{10}}{10^9}\,\mathrm{mm}^3 = 10\,\mathrm{mm}^3$, which is less than one drop of water. A billion bacteria cost €$\dfrac{0.40}{10} = 0.04$. Most of the capsule is therefore filled with bulking agents, not bacteria.
+$V = \dfrac{10^{10}}{10^9}\,\mathrm{mm}^3 = 10\,\mathrm{mm}^3$, which is less than one drop of water. A billion bacteria cost $\dfrac{0.40}{10} = 0.04$ euros. Most of the capsule is therefore filled with bulking agents, not bacteria.
 :::
 
 ## Pogoste napake
@@ -217,7 +217,7 @@ Explain, with reasons, whether each of the statements is true. (a) “A cell wit
 
 Long, long ago there was a larger cell that obtained its energy slowly and without oxygen. Its business was like a small shop with a single shop assistant. One day it took in a smaller bacterium, which used oxygen to get much more energy from food.
 
-Instead of digesting it, the cell kept it. It was like a company takeover: a large company bought a small one that had better technology. The new department still had its old instructions (circular DNA), its own machines ($70\mathrm{S}$ ribosomes) and its old fence (inner membrane), and around it it also got the new owner's fence (outer membrane).
+Instead of digesting it, the cell kept it. It was like a company takeover: a large company bought a small one that had better technology. The new department still had its old instructions (circular DNA), its own machines ($70\mathrm{S}$ ribosomes) and its old fence (inner membrane), and around the outside it also gained the new owner's fence (outer membrane).
 
 Over the generations the management moved most of the instructions to the head office, the nucleus. The department can no longer work on its own, since it gets all its parts from the company. And without it the company would not have enough energy for all its departments. In the ancestor of plants there was one more takeover, this time of a cyanobacterium that knew how to use light. It became the chloroplast.
 

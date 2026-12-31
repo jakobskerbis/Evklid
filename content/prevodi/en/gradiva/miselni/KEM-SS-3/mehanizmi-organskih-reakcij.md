@@ -14,7 +14,7 @@ stanje: osnutek
   - an electrophile accepts a pair: $\mathrm{H^+}$, $\mathrm{NO_2^+}$
   - a nucleophile donates a pair: $\mathrm{OH^-}$, $\mathrm{NH_3}$, $\mathrm{H_2O}$
   - radical: unpaired electron, pulls off a hydrogen
-  - mistake: $\mathrm{Cl\cdot}$ and $\mathrm{Cl^-}$ are different particles
+  - careful: $\mathrm{Cl\cdot}$ and $\mathrm{Cl^-}$ are different particles
 - Reaction scheme
   - reagent above the arrow, conditions below it
   - an intermediate only in the mechanism, an intermediate product can be isolated

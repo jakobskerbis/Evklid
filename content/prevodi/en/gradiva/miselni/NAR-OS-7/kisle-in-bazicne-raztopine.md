@@ -14,7 +14,7 @@ stanje: osnutek
 - The pH scale
   - from $0$ to $14$, $7$ is neutral
   - below $7$ acidic, above $7$ basic
-  - mistake: a higher pH is not more acidic
+  - careful: a higher pH is not more acidic
 - Measuring pH
   - cabbage juice only estimates
   - universal paper to a whole number

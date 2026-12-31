@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Excretion
   - substances from cells that have entered the blood
-  - mistake: faeces are egestion, not excretion
+  - careful: faeces are egestion, not excretion
 - Three excretory organs
   - kidneys: urine with urea, water and salts
   - lungs: carbon dioxide and water vapour

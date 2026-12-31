@@ -94,7 +94,7 @@ A coil has a winding resistance $R$ and an **inductive reactance** $X_L$. The re
 
 $$X_L = 2\pi f L$$
 
-Here $L$ is the inductance of the coil. $R$ and $X_L$ do not add up in the ordinary way, but like the legs of a right-angled triangle:
+Here $L$ is the inductance of the coil. $R$ and $X_L$ do not add up in the ordinary way, but like the two shorter sides of a right-angled triangle:
 
 $$Z = \sqrt{R^2 + X_L^2}$$
 
@@ -314,7 +314,7 @@ The result does not depend on frequency, so the Maxwell bridge is useful even if
 ? In a boiler room an apprentice calculates the inductance of a valve coil: (1) with a direct voltage he measures $R = 15\,\Omega$; (2) at $50\,\mathrm{Hz}$ he measures $Z = 80\,\Omega$; (3) $X_L = Z - R = 65\,\Omega$; (4) $L = X_L/(2\pi f)$. Which step is wrong?
 - Step (1), because a DC measurement tells us nothing about the coil.
 ~ It does: with direct current $X_L = 0$, so you measure precisely the winding resistance.
-+ Step (3), because $R$ and $X_L$ add up like the legs of a right-angled triangle: $X_L = \sqrt{Z^2 - R^2}$.
++ Step (3), because $R$ and $X_L$ add up like the two shorter sides of a right-angled triangle: $X_L = \sqrt{Z^2 - R^2}$.
 - Step (4), because he should divide by the frequency $f$ and not by $2\pi f$.
 ~ The reactance is $X_L = \omega L = 2\pi f L$, so dividing by $2\pi f$ is correct.
 > $X_L = \sqrt{80^2 - 15^2}\,\Omega \approx 78.6\,\Omega$ and not $65\,\Omega$, since $R$ and $X_L$ are perpendicular components of the impedance.

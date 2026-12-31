@@ -171,7 +171,7 @@ Amplitude $x_0e^{-\beta t}$, $\beta = b/(2m)$, $\omega = \sqrt{\omega_0^2 - \bet
 7. Critical damping requires $\beta = \omega_0$, so $b_k = 2m\omega_0 = 2 \cdot 0.50\,\mathrm{kg} \cdot 10\,\mathrm{s^{-1}} = 10\,\mathrm{kg/s}$, which is approximately $115$ times the actual $b$.
 8. Answer: the damping coefficient is approximately $0.087\,\mathrm{s^{-1}}$ and the drag coefficient approximately $0.087\,\mathrm{kg/s}$; in $8.0\,\mathrm{s}$ the weight makes approximately $12.7$ oscillations and loses approximately $0.19\,\mathrm{J}$ (three quarters) of its energy, and the amplitude falls to $1\,\%$ after approximately $53\,\mathrm{s}$. For critical damping we would need $b_k = 10\,\mathrm{kg/s}$, for example a weight in viscous oil.
 
-### Example 4 – now you
+### Example 4: your turn
 
 The diaphragm of a woofer together with its coil has a mass of $20\,\mathrm{g}$, and the elastic suspension pulls it back with a spring constant of $2000\,\mathrm{N/m}$. At what frequency does the loudspeaker oscillate most readily by itself, and what are the maximum speed and the maximum acceleration of the diaphragm when it oscillates with an amplitude of $2.0\,\mathrm{mm}$?
 

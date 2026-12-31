@@ -11,7 +11,7 @@ stanje: osnutek
   - for $2$ and $8$: $3.2$; $4$; $5$; $5.83$
 - Semicircle
   - the radius is $A$, the height at $C$ is $G$
-  - a leg is shorter than the hypotenuse
+  - a shorter side is less than the hypotenuse
 - Equality
   - exactly for $a = b$
   - check that it is allowed

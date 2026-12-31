@@ -16,7 +16,7 @@ In 2015 astronauts on the International Space Station grew and ate lettuce, and 
 
 ## Razlaga
 
-**Starting point: meristematic tissue.** You know the meristem from the previous topic. Its cells are small, with a thin cell wall, a large nucleus and dense cytoplasm, without a large vacuole. They divide. All the other cells of the plant arise from them.
+**Starting point: meristematic tissue.** You know the meristem from the previous topic. Its cells are small, with a thin cellulose wall, a large nucleus and dense cytoplasm, without a large vacuole. They divide. All the other cells of the plant arise from them.
 
 **Permanent tissue** is a tissue of cells that have stopped dividing and have **differentiated**: they have changed their shape and structure for one task. We will build up each permanent tissue from its differences from a meristematic cell.
 

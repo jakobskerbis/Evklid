@@ -6,7 +6,7 @@ stanje: osnutek
 - Common properties
   - lustre, conductivity, malleability and ductility
   - mercury is a liquid
-  - mistake: not every metal is hard and heavy
+  - careful: not every metal is hard and heavy
 - Positive ions
   - a metal loses its outer electrons
   - forms ionic compounds with non-metals, e.g. $\mathrm{NaCl}$

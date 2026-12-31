@@ -6,7 +6,7 @@ stanje: osnutek
 - Wien's law
   - $\lambda_{\max} T = k_\mathrm{W}$
   - $k_\mathrm{W} = 2.90\cdot10^{-3}\,\mathrm{m\,K}$
-  - mistake: red stars are not hot
+  - careful: red stars are not the hot ones
 - Stefan's law
   - $j = \sigma T^4$, unit $\mathrm{W/m^2}$
   - twice as high $T$: $16$ times as much

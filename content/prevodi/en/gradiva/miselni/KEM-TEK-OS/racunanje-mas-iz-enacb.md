@@ -20,4 +20,4 @@ stanje: osnutek
   - $\mathrm{Fe + S}$: 2.0 g of sulfur is left
 - Yield
   - $\eta = \frac{m_{\mathrm{act}}}{m_{\mathrm{theor}}} \cdot 100\,\%$
-  - never above 100 %
+  - never above 100%

@@ -137,7 +137,7 @@ isosceles triangle: equal angles at the base; exterior angle of a triangle $=$ s
 7. Check: $\angle ABC = 72^\circ$, made up of $\angle ABD = 36^\circ$ and $\angle DBC = 36^\circ$. In the triangle BCD: $36^\circ + 72^\circ + 72^\circ = 180^\circ$.
 8. Answer: the angle at A measures $36^\circ$.
 
-### Example 4 – now you: the question in reverse
+### Example 4: your turn – the question in reverse
 
 A stage for a chamber orchestra has the shape of a regular polygon. Its interior angle is $100^\circ$ larger than its exterior angle. How many vertices does the stage have?
 

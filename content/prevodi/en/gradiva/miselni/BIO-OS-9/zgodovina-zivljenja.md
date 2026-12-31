@@ -6,7 +6,7 @@ stanje: osnutek
 - Timeline
   - scale: $1$ m for $1$ million years
   - $d = \dfrac{t}{k}$
-  - mistake: $300\,000$ years is not $300$ m but $0.3$ m
+  - careful: $300\,000$ years is not $300$ m but $0.3$ m
 - Age of the Earth
   - approximately $4.6$ billion years
   - from the decay of uranium in rocks
@@ -29,4 +29,4 @@ stanje: osnutek
 - Origin of humans
   - common ancestor with chimpanzees, $6$ to $7$ million years ago
   - *Homo sapiens* in Africa $300\,000$ years ago
-  - mistake: humans did not live alongside dinosaurs
+  - careful: humans did not live alongside dinosaurs

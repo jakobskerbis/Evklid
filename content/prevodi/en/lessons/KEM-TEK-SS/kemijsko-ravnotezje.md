@@ -179,7 +179,7 @@ The fraction is $\dfrac{0.164}{1 + 0.164} \approx 0.141$, that is, about $14\,\%
 
 ## Pogoste napake
 
-- **“At equilibrium the concentrations are equal.”** The rates are equal, not the concentrations. For HI there is seven times more product at equilibrium than of each reactant. For a reaction of the type $\mathrm{A \rightleftharpoons B}$, equal concentrations would mean $K = 1$.
+- **“At equilibrium the concentrations are equal.”** The rates are equal, not the concentrations. For HI there is seven times as much product at equilibrium as of each reactant. For a reaction of the type $\mathrm{A \rightleftharpoons B}$, equal concentrations would mean $K = 1$.
 - **“At equilibrium the reaction stops.”** It looks that way on the graph, but the molecules keep converting in both directions. That is why an equilibrium responds immediately to every disturbance.
 - **“Adding a substance or a catalyst changes $K$.”** Adding a substance changes $Q$, not $K$; the mixture shifts back to the same $K$. A catalyst speeds up both directions equally. Only temperature changes the constant.
 - **The wrong values in the expression for $K$.** You must substitute the equilibrium concentrations, not the initial ones, with the coefficients as powers. In the initial – change – equilibrium table the changes are in the ratio of the coefficients: for $\mathrm{2\,HI}$ the change is $2x$, not $x$.

@@ -155,7 +155,7 @@ Swing after the collision: $h = l(1 - \cos\vartheta)$, $\tfrac{1}{2}(m + M)v'^2 
 5. The fraction in general: since $v' = mv/(m + M)$, we have $W_k' = \tfrac{1}{2}(m + M)v'^2 = \dfrac{(mv)^2}{2(m + M)}$ and $W_k = \dfrac{(mv)^2}{2m}$, so $W_k'/W_k = m/(m + M)$, and the fraction converted to internal energy is $\dfrac{M}{m + M} = \dfrac{2.0}{2.010} \approx 0.995$.
 6. Answer: the projectile arrived at a speed of approximately $400\,\mathrm{m/s}$, and in the collision approximately $99.5\,\%$ of its kinetic energy is converted to internal energy of the block and the projectile.
 
-### Example 4 – now you
+### Example 4: your turn
 
 We push a block of mass $0.50\,\mathrm{kg}$ against a spring with a spring constant of $200\,\mathrm{N/m}$, compress the spring by $10\,\mathrm{cm}$ and release the block. The surface is smooth. At what speed does the block leave the spring?
 

@@ -9,7 +9,7 @@ stanje: osnutek
 - Gravitational acceleration
   - $g \approx 9.8\,\mathrm{m/s^2}$, for calculations $10\,\mathrm{m/s^2}$
   - the speed grows by $g$ every second
-  - mistake: $g$ is not a speed
+  - careful: $g$ is not a speed
 - The same for all bodies
   - $a = \frac{m\,g}{m} = g$
   - a hammer and a nail land at the same time

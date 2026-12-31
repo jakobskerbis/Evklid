@@ -253,7 +253,7 @@ $$T = \frac{14\,240}{23.59 - 11.526} = 1180\,\mathrm{K}$$
 6. At $673.15\,\mathrm{K}$, below the melting point, we take the equation for the solid: $\ln p = 24.86 - 22.46 = 2.40$ and $p = 11\,\mathrm{Pa}$. The pressure in the furnace is lower, so the vapour is stable.
 7. Answer: the triple point is at $692.9\,\mathrm{K}$ and $21\,\mathrm{Pa}$, the boiling point at $1180\,\mathrm{K}$. In the furnace zinc sublimes before it even melts. Brass, an alloy of copper and zinc, therefore loses zinc near the surface in a vacuum; a protective gas helps.
 
-### Example 4 – now you: drying a frozen enzyme
+### Example 4: your turn – drying a frozen enzyme
 
 An enzyme that quickly degrades in solution is dried by **lyophilisation (freeze-drying)**: the solution is frozen and the ice is removed by sublimation. The sample is at $-40\,^\circ\mathrm{C}$. What is the highest pressure of water vapour in the chamber at which the ice still sublimes? We assign the ice the properties of pure water.
 

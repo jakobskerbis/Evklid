@@ -5,7 +5,7 @@ stanje: osnutek
 ---
 - Carbonyl group
   - double bond $\mathrm{C{=}O}$
-  - mistake: the $\mathrm{{-}OH}$ group is not a carbonyl group
+  - careful: the $\mathrm{{-}OH}$ group is not a carbonyl group
 - Aldehyde or ketone
   - aldehyde: $\mathrm{{-}CHO}$ at the end of the chain
   - ketone: C=O between two C atoms

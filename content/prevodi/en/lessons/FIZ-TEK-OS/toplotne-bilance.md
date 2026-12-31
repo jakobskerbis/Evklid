@@ -252,7 +252,7 @@ y: -20 .. 40 | 10 | T [°C]
 2. $25\,\mathrm{g}$ of ice at $0\,^\circ\mathrm{C}$
 3. $50\,\mathrm{g}$ of water at $0\,^\circ\mathrm{C}$
 4. $25\,\mathrm{g}$ of water at $0\,^\circ\mathrm{C}$
-> The final temperatures are approximately $8\,^\circ\mathrm{C}$; $17.8\,^\circ\mathrm{C}$; $24\,^\circ\mathrm{C}$ and $26.7\,^\circ\mathrm{C}$. Just $25\,\mathrm{g}$ of ice cools more than twice as much water does, because it takes a lot of heat as it melts.
+> The final temperatures are approximately $8\,^\circ\mathrm{C}$; $17.8\,^\circ\mathrm{C}$; $24\,^\circ\mathrm{C}$ and $26.7\,^\circ\mathrm{C}$. Just $25\,\mathrm{g}$ of ice cools the drink more than double that mass of water does, because it takes a lot of heat as it melts.
 
 ? Water at $60\,^\circ\mathrm{C}$ flows from a boiler. There is already $20\,\mathrm{kg}$ of water at $15\,^\circ\mathrm{C}$ in the bath. How many kilograms of hot water must you add for a bath at $36\,^\circ\mathrm{C}$? Ignore the bathtub and the air.
 = 17.5 kg | 0.1

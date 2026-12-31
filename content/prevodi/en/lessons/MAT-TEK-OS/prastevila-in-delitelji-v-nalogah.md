@@ -17,7 +17,7 @@ This is a problem about the **lowest common multiple**, which you know from scho
 - $90$: $90, 180, 270, 360, \dots$
 - $120$: $120, 240, 360, \dots$
 
-The first common one is $360$. The satellites will beep together again after $360$ minutes, that is after $6$ hours, at $2.00$ at night. For small numbers this way is perfectly good.
+The first common one is $360$. The satellites will beep together again after $360$ minutes, that is after $6$ hours, at $2.00$ in the morning. For small numbers this way is perfectly good.
 
 For the planets with $84$ and $90$ days, however, we would have to list $15$ multiples of the number $84$ before we got to a common one. With four-digit numbers listing is out of the question. We need a way that does not grow with the number.
 
@@ -60,7 +60,7 @@ The new way uses the factorisation. Let us take $72 = 2^3 \cdot 3^2$. Every divi
 | $2^2$ | $4$ | $12$ | $36$ |
 | $2^3$ | $8$ | $24$ | $72$ |
 
-There are $4$ rows, because the two has the exponent $3$ and we also count the exponent $0$. There are $3$ columns. The number of divisors is $4 \cdot 3 = 12$. In general: if $n = p^a \cdot q^b \cdot r^c$, then $n$ has exactly $(a + 1)(b + 1)(c + 1)$ divisors.
+There are $4$ rows, because the prime factor 2 has the exponent $3$ and we also count the exponent $0$. There are $3$ columns. The number of divisors is $4 \cdot 3 = 12$. In general: if $n = p^a \cdot q^b \cdot r^c$, then $n$ has exactly $(a + 1)(b + 1)(c + 1)$ divisors.
 
 :::premisli
 Which number has more divisors: $128 = 2^7$ or $210 = 2 \cdot 3 \cdot 5 \cdot 7$? Predict, then count with the formula.
@@ -92,7 +92,7 @@ If $n = p^a \cdot q^b \cdot r^c$, then $n$ has exactly $(a + 1)(b + 1)(c + 1)$ d
 
 ### Example 2: the alignment of planets
 
-Two planets orbit a star in the same direction. The first completes one orbit in $84$ days, the second in $90$ days. Today both are on the same line with the star, on the same side. After how many days will they be like this again for the first time? What is $D(84, 90)$ as well?
+Two planets orbit a star in the same direction. The first completes one orbit in $84$ days, the second in $90$ days. Today both are on the same line with the star, on the same side. After how many days will they be like this again for the first time? What is $D(84, 90)$?
 
 **Podatki:** orbital period of the first planet $84$ days, of the second $90$ days, they orbit in the same direction, today they are aligned
 **Iščemo:** $v(84, 90)$ in days and $D(84, 90)$
@@ -132,7 +132,7 @@ The number of divisors is $(a + 1)(b + 1)(c + 1)\cdots$. We give the larger expo
 7. The smallest of them is $60$. Check: $(2 + 1)(1 + 1)(1 + 1) = 12$.
 8. Answer: the crew must have at least $60$ people.
 
-### Example 4 – now you
+### Example 4: your turn
 
 For two different natural numbers $a$ and $b$ we have $D(a, b) = 12$ and $v(a, b) = 72$. Neither of them is equal to $12$ or $72$. Which numbers are they?
 
@@ -157,7 +157,7 @@ One number gets $2^2$ and $3^2$, the other $2^3$ and $3^1$: they are $36$ and $2
 
 ## Pogoste napake
 
-- **The forgotten $+1$.** “$72 = 2^3 \cdot 3^2$, so it has $3 \cdot 2 = 6$ divisors.” The exponent in a divisor can also be $0$ (the divisor $1$ contains no twos), so the two has $4$ possibilities, not $3$. Correct: $4 \cdot 3 = 12$.
+- **The forgotten $+1$.** “$72 = 2^3 \cdot 3^2$, so it has $3 \cdot 2 = 6$ divisors.” The exponent in a divisor can also be $0$ (the divisor $1$ contains no twos), so the exponent of the prime factor 2 has $4$ possibilities, not $3$. Correct: $4 \cdot 3 = 12$.
 - **Adding instead of multiplying.** “$(3 + 1) + (2 + 1) = 7$ divisors.” Every possibility for the two can be combined with every possibility for the three, so this is a table with $4$ rows and $3$ columns, not a line of $7$ cells.
 - **Counting $1$ as a prime.** Anyone who counts $1$ as a prime gets the factorisation “$12 = 1 \cdot 2^2 \cdot 3$” and adds an extra factor when counting the divisors. The number $1$ has a single divisor, so it is not prime and we do not write it in the factorisation.
 - **“$v$ is always the product.”** “$v(84, 90) = 84 \cdot 90 = 7560$.” This is a common multiple, but not the lowest one. The product is equal to $v$ only for coprime numbers. Otherwise $v = \dfrac{a \cdot b}{D}$, in our case $1260$.

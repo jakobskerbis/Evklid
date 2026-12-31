@@ -1,0 +1,35 @@
+---
+izvirnik: 5959e2cf1536
+avtor: AI
+stanje: osnutek
+---
+- Hydrogen
+  - $1\mathrm{s}^1$, non-metal; numbers $+1$, $0$, $-1$
+  - $I_1 = 1312\,\mathrm{kJ/mol}$, bond $436\,\mathrm{kJ/mol}$
+  - steam reforming of methane, electrolysis of water
+- Hydrides
+  - ionic, covalent, metallic
+  - $\mathrm{NaH + H_2O \to NaOH + H_2}$
+  - careful: in $\mathrm{NaH}$ hydrogen is not $+1$
+- Alkali metals
+  - $n\mathrm{s}^1$, always $+1$; soft, low melting points
+  - downwards: $I_1$ falls, reactivity rises
+  - $\mathrm{Li_2O}$, $\mathrm{Na_2O_2}$, $\mathrm{KO_2}$
+- Born–Haber cycle
+  - $\Delta_\mathrm{f}H = \Delta_\mathrm{sub}H + I_1 + \tfrac12 D + \Delta_\mathrm{eg}H + \Delta_\mathrm{L}H$
+  - lattice enthalpy negative, unit $\mathrm{kJ/mol}$
+- Alkaline earth metals
+  - $n\mathrm{s}^2$, always $+2$; harder, higher melting points
+  - Be covalent, amphoteric
+  - Mg only with hot water
+- Trends in group 2
+  - hydroxides: solubility rises downwards
+  - sulfates: solubility falls, $\mathrm{BaSO_4}$ insoluble
+  - carbonates: $T \approx \Delta_\mathrm{r}H/\Delta_\mathrm{r}S$ rises downwards
+- Diagonal relationship
+  - Li and Mg: nitride, decomposition of the carbonate
+  - similar charge density of the ions
+- Important compounds
+  - $\mathrm{CaCO_3 \to CaO \to Ca(OH)_2 \to CaCO_3}$
+  - water hardness: $\mathrm{Ca^{2+}}$, $\mathrm{Mg^{2+}}$; limescale
+  - 2 mol Na give 1 mol $\mathrm{H_2}$

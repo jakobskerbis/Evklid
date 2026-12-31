@@ -8,7 +8,7 @@ avtor: AI
 
 On a shelf in a shop there are two light bulbs that shine equally brightly. The traditional one says $60\,\mathrm{W}$, the LED only $9\,\mathrm{W}$. The LED is more expensive, yet it is still worth it. Why?
 
-Because no device makes use of all the energy you pay for. A device takes in energy in one form and converts it into others. Only part of it is **useful**; most of the rest turns into heat that we did not want. A car uses only about a quarter of the energy of its fuel for the driving itself: of the €$100$ you leave at the petrol station, about $75$ go into heat. Once you can calculate this part, you know how much you pay for nothing, and you can solve most competition problems about energy.
+Because no device makes use of all the energy you pay for. A device takes in energy in one form and converts it into others. Only part of it is **useful**; most of the rest turns into heat that we did not want. A car uses only about a quarter of the energy of its fuel for the driving itself: of the €$100$ you leave at the petrol station, about €$75$ goes into heat. Once you can calculate this part, you know how much you pay for nothing, and you can solve most competition problems about energy.
 
 ## Razlaga
 

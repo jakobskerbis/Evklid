@@ -120,7 +120,7 @@ $\text{proportion} = \dfrac{\text{mass of cement}}{\text{mass of mix}}$, so $\df
 5. We check: $\dfrac{8}{32} = 0.25$.
 6. Answer: he must add $2\,\mathrm{kg}$ of cement.
 
-### Example 4 – now you: the way back
+### Example 4: your turn – the way back
 
 A van takes material to a building site $60\,\mathrm{km}$ away. Because of heavy traffic its average speed on the way there is $30\,\mathrm{km/h}$. How fast must it drive back so that the average speed for the whole journey is $40\,\mathrm{km/h}$?
 

@@ -11,7 +11,7 @@ stanje: osnutek
   - hypothalamus: the centre for temperature and water
 - Negative feedback loop
   - response opposite to the deviation
-  - mistake: negative does not mean reduce
+  - careful: negative does not mean reduce
 - Antagonistic control
   - sweating versus shivering
   - insulin lowers glucose, glucagon raises it

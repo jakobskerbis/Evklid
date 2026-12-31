@@ -165,7 +165,7 @@ $J_1\omega_1 = J_2\omega_2$, $\omega = 2\pi\nu$, $W_k = \tfrac{1}{2}J\omega^2 = 
 7. The work of the muscles is the change in kinetic energy: $\Gamma = J_1\omega_1 = 6.0 \cdot \pi\,\mathrm{kg\,m^2/s} \approx 18.85\,\mathrm{kg\,m^2/s}$, $W_{k3} = \Gamma^2/(2J_3) = 18.85^2/3.0\,\mathrm{J} \approx 118.4\,\mathrm{J}$, so $A = 118.4\,\mathrm{J} - 29.6\,\mathrm{J} \approx 88.8\,\mathrm{J}$. The work grows as $1/J_3$, so each further reduction of $J$ costs more.
 8. Answer: the chair rotates at $1.5$ revolutions per second and the kinetic energy increases from $29.6\,\mathrm{J}$ to $88.8\,\mathrm{J}$; the difference, approximately $59\,\mathrm{J}$, is done as work by the student's muscles as they pull the weights towards the axis. For $2.0$ revolutions per second the student would have to reduce $J$ to $1.5\,\mathrm{kg\,m^2}$ and do approximately $88.8\,\mathrm{J}$ of work.
 
-### Example 4 – now you
+### Example 4: your turn
 
 To film a product in $360^\circ$ you place a phone in the centre of a turntable. The turntable is a solid homogeneous disc of mass $0.80\,\mathrm{kg}$ and radius $0.15\,\mathrm{m}$, and the phone has a moment of inertia of $2.0 \cdot 10^{-4}\,\mathrm{kg\,m^2}$ about the axis. The motor should uniformly spin up the turntable from rest to $0.25$ revolutions per second in $2.0\,\mathrm{s}$. What torque must the motor supply? Neglect friction.
 

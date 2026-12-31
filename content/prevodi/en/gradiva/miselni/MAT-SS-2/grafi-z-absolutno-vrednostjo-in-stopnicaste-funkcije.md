@@ -13,7 +13,7 @@ stanje: osnutek
   - the largest integer that is not greater than $x$
   - $\lfloor -2.7 \rfloor = -3$, not $-2$
 - Tariffs
-  - “every hour started”: filled dot on the right
+  - “per hour or part of an hour”: filled dot on the right
   - value: the height of the step above $x$
 - Absolute value by cases
   - (Higher Level) the zeros of the expressions divide the axis

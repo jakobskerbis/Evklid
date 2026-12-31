@@ -28,7 +28,7 @@ $$\delta W = -p_\mathrm{ex}\,A\,\mathrm{d}x = -p_\mathrm{ex}\,\mathrm{d}V$$
 
 $$W = -p_\mathrm{ex}(V_2 - V_1) \approx -2.23\,\mathrm{kJ}$$
 
-**4. In two steps.** First we set the external pressure to $4.00\,\mathrm{bar}$ and the gas expands to $6.19\,\mathrm{L}$; only then do we lower the pressure to $1.00\,\mathrm{bar}$. The two amounts of work are $-1.49\,\mathrm{kJ}$ and $-1.86\,\mathrm{kJ}$, in total $-3.34\,\mathrm{kJ}$ (the sum of the unrounded values). The start and the end are the same as before, but there is half as much work again.
+**4. In two steps.** First we set the external pressure to $4.00\,\mathrm{bar}$ and the gas expands to $6.19\,\mathrm{L}$; only then do we lower the pressure to $1.00\,\mathrm{bar}$. The two amounts of work are $-1.49\,\mathrm{kJ}$ and $-1.86\,\mathrm{kJ}$, in total $-3.34\,\mathrm{kJ}$ (the sum of the unrounded values). The start and the end are the same as before, but the gas does one and a half times as much work.
 
 :::risba graf
 opis: A p(V) diagram for one mole of argon at 298 K. The isotherm falls from the point 2.48 L and 10 bar to the point 24.8 L and 1 bar. Below it are two rectangles showing the work of expansion in two steps: the first at an external pressure of {p} bar up to a volume of {24,776/p} L, the second at 1 bar up to 24.8 L. The total work delivered by the gas is {0,1*(49,551-2,4776*p-24,776/p):.2} kJ. In the app the intermediate pressure is changed with a slider.
@@ -233,7 +233,7 @@ $$W_b = \frac{5}{2} \cdot 333.3 \cdot (231.43 - 300)\,\mathrm{J} \approx -57.1\,
 
 7. Answer: (a) $189\,\mathrm{K}$ and at most $92\,\mathrm{kJ}$ of work delivered, (b) $231\,\mathrm{K}$ and $57\,\mathrm{kJ}$. The upper limit corresponds to approximately $20\,\mathrm{g}$ of TNT, so vessels are preferably tested with water: it hardly compresses and does very little work on bursting.
 
-### Example 4: now you – air for coating tablets
+### Example 4: your turn – air for coating tablets
 
 A compressor in a pharmaceutical plant supplies air for spraying the coating onto tablets. For every $10.0\,\mathrm{mol}$ of air it compresses it isothermally and reversibly at $295\,\mathrm{K}$ from $1.00$ to $7.00\,\mathrm{bar}$. How much heat must the cooling water remove?
 

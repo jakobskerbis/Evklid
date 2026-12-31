@@ -6,7 +6,7 @@ stanje: osnutek
 - Growing tips
   - growth only in meristems; primary growth in length
   - division, then elongation of cells
-  - mistake: a nail in a trunk does not move up
+  - careful: a nail in a trunk does not move up
 - Secondary growth
   - cambium: wood inwards, bast outwards
   - annual ring: a light and a dark band, one year

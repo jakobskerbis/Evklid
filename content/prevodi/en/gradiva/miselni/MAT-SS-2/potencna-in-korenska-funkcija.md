@@ -18,7 +18,7 @@ stanje: osnutek
 - Negative exponent
   - $x^{-n} = \frac{1}{x^n}$, $D_f = \mathbb{R} \setminus \{0\}$
   - hyperbola, asymptotes $x = 0$ and $y = 0$
-  - mistake: $2^{-2}$ is not $-4$
+  - careful: $2^{-2}$ is not $-4$
 - Root function
   - $\sqrt[n]{x}$ is the inverse of $x^n$
   - graph reflected in $y = x$

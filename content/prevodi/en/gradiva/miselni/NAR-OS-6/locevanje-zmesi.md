@@ -12,7 +12,7 @@ stanje: osnutek
   - sediment at the bottom, you pour off the liquid
 - Filtration
   - the residue on the filter, the filtrate runs through
-  - mistake: a filter does not hold back dissolved salt
+  - careful: a filter does not hold back dissolved salt
 - Evaporation
   - the solvent escapes into the air, the solute stays
   - salt pans: salt from sea water

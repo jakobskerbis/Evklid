@@ -13,7 +13,7 @@ stanje: osnutek
 - Dominant and recessive
   - a dominant allele shows even if present once
   - a recessive one only in the pair $aa$
-  - mistake: dominant does not mean common
+  - careful: dominant does not mean common
 - Genotype and phenotype
   - genotype: the alleles written down, e.g. $Aa$
   - phenotype: the visible characteristic, a yellow seed

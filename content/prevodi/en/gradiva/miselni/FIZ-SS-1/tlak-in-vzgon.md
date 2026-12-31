@@ -13,7 +13,7 @@ stanje: osnutek
 - Total pressure
   - $p = p_0 + \rho\,g\,h$
   - every $10\,\mathrm{m}$ of water adds about $1\,\mathrm{bar}$
-  - mistake: twice as deep is not twice the total pressure
+  - careful: twice as deep is not twice the total pressure
 - Upthrust
   - difference between the pressures on the bottom and top faces
   - cube $0.10\,\mathrm{m}$: $29.4 - 19.6 = 9.8\,\mathrm{N}$
