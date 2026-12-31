@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b84e8305e6`. Vsebina nazadnje spremenjena: 2026-12-31 11:13 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b97775ecda`. Vsebina nazadnje spremenjena: 2026-12-31 11:24 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 24.
 
 ## Združeno, a še ne objavljeno
 
+- Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)
 - Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami (#1738)
 - Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) (#1735)
 
@@ -16,8 +17,8 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | #1737 objavljen, #1739 (varovalo prevodov) združen 31. 12., objava ponoči. Vse naročeno delo je končano. | Čaka izbiro j na kartici: popravek napak v slovenskih izvirnikih (seznam v /mnt/project-files/evklid/prevod-en/napake-v-slovenskih-izvirnikih.md) | 2026-12-31 11:24Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | Tedenski pregled 31. 12. končan: #1738 združen (b84e8305e), spletni wiki osvežen | Četrtek 7. 1. 2027 (10.47): tedenski in mesečni pregled s preizkusom izgube konteksta | 2026-12-31 11:13Z |
-| [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | #1737 (izpitne pole) združen in objavljen 31. 12.; PR #1739 (varovalo enakaVprasanja) odprt, pregled opravljen. Kartica j: popravek napak v slovenskih izvirnikih. | Združi #1739, ko je CI zelen (brez [nujno]); nato izvedi izbiro j na kartici (seznam v /mnt/project-files/evklid/prevod-en/napake-v-slovenskih-izvirnikih.md) | 2026-12-31 11:09Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih: #1732, #1734, #1735, #1736. V register so vpisane kot PRIPRAVLJENO. AUDIT-390 je znova odprt, … | 1. 1. po nočni objavi preveri 387, 389, 391 in 393–400 na evklid.app in jih zaključi v registru; preberi nove komentarje na #539 (po 8244037604) in #934 (po 8232332390). Nova, … | 2026-12-31 11:06Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | Odprtega dela ni; popravki pretvornika enot iz revizije so združeni | Čaka novo najdbo ali naročilo j | 2026-12-31 09:55Z |
 | [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md) | DEJAVNA | #1698 (manj kartic) je združen; odprtega dela ni | Ob novem trajnem navodilu j ga zapiši z ukazom odlocitev (velja takoj za oba profila); 6. 1. ob 9.00 naslednji tedenski krog 3D kosti (#587, NE ZDRUŽI) | 2026-12-31 09:55Z |
