@@ -324,3 +324,25 @@ export function offlineTask(task, answer, check = null) {
     : null;
   return { ...rest, hasUnit, units: right ? unitChoices(right, { subject: task.topicId || "", seed: task.text || "", accepts }) : [] };
 }
+
+// ---------- preverjanje odgovora pri angleški nalogi (answer.dot, server/practice/naloga-en.js) ----------
+// »1,234«, »1,234.5«: vejica loči tisočice; »1.234,5« je enoumno slovensko. Preverjanje (server/practice/check.js) prebere
+// vejico vedno kot decimalno, zato mu damo najprej zapis brez ločil tisočic, nato izvirnik: učenec, ki piše »1,234« za
+// 1.234, ima tudi prav. Brez pogleda nazaj v izrazu (Safari pred 16.4).
+export const brezLocilTisocic = (s) =>
+  String(s)
+    .replace(/(^|[^\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?![\d,]|\.\d+[.,]\d)/g, (_, pred, n) => pred + n.replace(/,/g, ""))
+    .replace(/(^|[^\d.,])([1-9]\d{0,2}(?:\.\d{3})+),(\d+)(?![\d.,])/g, (_, pred, n, d) => `${pred}${n.replace(/\./g, "")}.${d}`);
+/**
+ * @template {{ kind: string }} R
+ * @param {(answer: any, input: any, opts?: any) => R} check checkAnswer
+ * @returns {R}
+ */
+export function preveriOdgovor(check, answer, input, opts) {
+  if (!answer?.dot || input == null || !["number", "fraction"].includes(answer.type)) return check(answer, input, opts);
+  const en = brezLocilTisocic(input);
+  const r = check(answer, en, opts);
+  if (en === String(input) || r.kind === "correct") return r;
+  const dob = check(answer, input, opts);
+  return dob.kind === "correct" || (dob.kind === "rounding" && r.kind !== "rounding") ? dob : r;
+}

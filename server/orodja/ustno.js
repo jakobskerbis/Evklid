@@ -16,6 +16,7 @@ import path from "node:path";
 import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js";
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
+import { brezLocilTisocic } from "../../public/enote-izbira.js";
 import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -859,6 +860,18 @@ function spokenNumbers(s) {
 // Rezultat računske naloge (pregled A2): polje z rezultatom in vsa števila v prepisu; šteje najboljše ujemanje
 // (»Tok je 0,25 A, ker je napetost 3 V« je pravilno). »Napačno« od kode pred prikazom pregleda Sonnet.
 export function resultStatus(answerSpec, resultText, transcript) {
+  // Angleška naloga: »1,234.5« z ločilom tisočic in izvirni zapis, šteje boljši izid (public/enote-izbira.js).
+  if (answerSpec?.dot) {
+    const [r, t] = [resultText, transcript].map((x) => brezLocilTisocic(x || ""));
+    const en = statusRezultata(answerSpec, r, t);
+    if (en.status === "povedal" || (r === String(resultText || "") && t === String(transcript || ""))) return en;
+    const izvirno = statusRezultata(answerSpec, resultText, transcript);
+    return RANK_R[izvirno.status] > RANK_R[en.status] ? izvirno : en;
+  }
+  return statusRezultata(answerSpec, resultText, transcript);
+}
+const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
+function statusRezultata(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push({ text: String(resultText).trim(), final: true });
   const typed = tries.length > 0;
@@ -866,7 +879,6 @@ export function resultStatus(answerSpec, resultText, transcript) {
   // Neizračunan izraz (»teče 1/2 A«) je »delno« le kot končni odgovor, ne kot korak pred napačnim izidom.
   tries.push(...spokenNumbers(s).map((n) => ({ text: n.text, final: n.final && !typed })));
   if (!tries.length) return { status: "manjka", quote: "" };
-  const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
   let best = { status: "manjka", quote: "" };
   for (const { text: t, final } of tries.slice(0, 40)) {
     let r;

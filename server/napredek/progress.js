@@ -9,6 +9,7 @@ import { generateTask, hasGenerator, generatorIds, publicTask, hintSteps } from 
 import { zaPreverjanje } from "../practice/naloga-en.js";
 import { odtisIzdaje, spremenjenGenerator } from "../practice/odtis.js";
 import { checkAnswer } from "../practice/check.js";
+import { preveriOdgovor } from "../../public/enote-izbira.js";
 import * as MATH from "../../public/graph/math.js";
 import { CONTEST, TRAINING_TASKS, isCompetitionPath, topicsForYear } from "../izpiti/competition.js";
 import { isExamPath, mockPlan, scaledScore, examGrade, ravenKeeps, ravenProfila } from "../izpiti/exams.js";
@@ -1161,7 +1162,7 @@ export class Progress {
     const task = row.payload;
     // Pravilno pretvorjen rezultat (druga predpona) velja povsod, kjer besedilo ne zahteva enote (j, 17. 11. 2026).
     // math: cel zapis (»5√7«, »y = −9x + 6«) in izraz namesto števila; find: »b = 7« pri iskani količini b.
-    const res = checkAnswer(task.answer, input, { convert: true, ...zaPreverjanje(task), math: MATH });
+    const res = preveriOdgovor(checkAnswer, task.answer, input, { convert: true, ...zaPreverjanje(task), math: MATH });
     // code/params: prevod sporočila v jeziku vmesnika (message ostane slovenski).
     const out = { kind: res.kind, message: res.message || null, ...(res.code ? { code: res.code, params: res.params || {} } : {}) };
 
