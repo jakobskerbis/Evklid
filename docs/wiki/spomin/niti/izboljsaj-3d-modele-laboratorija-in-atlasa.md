@@ -3,11 +3,11 @@ nit: Izboljšaj 3D modele laboratorija in atlasa
 stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: lab-388
-commit: "6df93f1d9bed"
+veja: lab-388b
+commit: a45dccaec4d5
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T20:41Z
+posodobljeno: 2026-12-31T01:19Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-#1677, #1669 in #1720 združeni, čakajo na nočno objavo
+preverjam, zakaj je test/3d/3d-izbira.test.js v CI uspel šele v ponovitvi
 
 ## Naslednji korak
 
-31. 12. 5:20 preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho
+31. 12. 5:20 preveri #1677, #1669, #1720 v živo
 
 ## Neizvedeno in znane napake
 
@@ -36,6 +36,7 @@ prebral: 2026-12-30T20:05Z
 
 ## Opravljeno
 
+- 2026-12-31 01:19Z: #1722 (test AUDIT-388 brez časovne odvisnosti) združen 31. 12. 01:19 UTC
 - 2026-12-30 20:41Z: #1720 (AUDIT-388) združen v main 30. 12. 20:42 UTC, CI zelen
 - 2026-12-30 11:00Z: #1669 združen v main 30. 12. 11:00 UTC, CI zelen
 - 2026-12-30 10:49Z: #1677 združen v main (3ed02d931), CI zelen
@@ -49,4 +50,4 @@ prebral: 2026-12-30T20:05Z
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+Delovna mapa je čista. 2 commitov še ni na GitHubu.
