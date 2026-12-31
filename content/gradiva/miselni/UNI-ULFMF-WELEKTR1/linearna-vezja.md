@@ -10,7 +10,7 @@ stanje: osnutek
   - $U = U_\mathrm{Th} - R_\mathrm{Th}I$
   - dve meritvi na sponkah določita škatlo
 - Zvezni količini
-  - napetost kondenzatorja in tok tuljave
+  - napetost kondenzatorja in tok tuljave, če so vsi tokovi in napetosti končni
   - tok skozi upor lahko skoči
 - Pravilo treh števil
   - $x = x_\infty + (x_0 - x_\infty)\,\mathrm e^{-t/\tau}$

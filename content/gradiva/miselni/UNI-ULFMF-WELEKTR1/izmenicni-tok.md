@@ -15,12 +15,12 @@ stanje: osnutek
   - mejna frekvenca $\omega_m = \frac{1}{RC}$, tam $|H| = \frac{1}{\sqrt 2}$
 - Obremenitev
   - naslednja stopnja spremeni prejšnjo
-  - dva enaka filtra: tretjina namesto polovice
+  - dva enaka filtra: pri $\omega RC = 1$ tretjina namesto polovice
 - Zaporedna resonanca
   - $\omega_0 = \frac{1}{\sqrt{LC}}$
   - širina $\Delta\omega = \frac{\omega_0}{Q} = \frac{R}{L}$
 - Širina in čas
-  - $\Delta\omega\,\tau_E = 1$
+  - $\Delta\omega\,\tau_E = 1$, $\tau_E$ je čas pojemanja energije
   - ozek pas pomeni dolgo zvonjenje
 - Povprečna moč
   - $\bar P = \frac{1}{2}\operatorname{Re}(UI^*)$

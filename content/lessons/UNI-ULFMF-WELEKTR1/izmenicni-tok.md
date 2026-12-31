@@ -9,7 +9,7 @@ V hali za elektrolizo meriš temperaturo kopeli. Senzor daje majhno, počasi spr
 
 Koliko motnje ostane? Ugibaj, preden bereš naprej.
 
-Večina izračuna $0{,}71 \cdot 0{,}71 = 0{,}50$. Meritev pokaže $0{,}33$. Filtra sta brezhibna, merilnik tudi. Napačno je množenje. (Prizor je izmišljen, razmerja so izračunana.) Zakaj je tako, boš izračunal v Primeru 4. Potrebuješ le Kirchhoffova zakona, Theveninov izrek in eno kompleksno število za vsak element.
+Mikaven račun je $0{,}71 \cdot 0{,}71 = 0{,}50$. Meritev pokaže $0{,}33$. Filtra sta brezhibna, merilnik tudi. Napačno je množenje. (Prizor je izmišljen, razmerja so izračunana.) Zakaj je tako, boš izračunal v Primeru 4. Potrebuješ le Kirchhoffova zakona, Theveninov izrek in eno kompleksno število za vsak element.
 
 ## Razlaga
 
@@ -38,7 +38,7 @@ Dolžina kazalca je amplituda, kot je faza. Odvajanje po času pomeni množenje 
 
 **Izrek.** V linearnem vezju s stalnimi elementi naj vsi viri nihajo z isto $\omega$ in naj lastni odziv vezja (brez virov) zamre. Po dolgem času nihajo vse napetosti in tokovi z $\omega$, njihove kompleksne amplitude pa ustrezajo istim enačbam vezja, v katerih $\frac{\mathrm d}{\mathrm dt}$ nadomestimo z $\mathrm j\omega$.
 
-**Dokaz.** Enačbe vezja so linearne z realnimi koeficienti. Zato smemo namesto z $x_0\cos(\omega t + \varphi)$ računati s kompleksnim virom $X\,\mathrm e^{\mathrm j\omega t}$: realni del rešitve je rešitev za realni del vira. Nastavek $X\,\mathrm e^{\mathrm j\omega t}$ v vsakem členu pusti skupni faktor $\mathrm e^{\mathrm j\omega t}$, ki ga krajšamo, in ostanejo algebrske enačbe. Vsaka druga rešitev se razlikuje za lastni odziv, ta pa zamre. $\blacksquare$
+**Dokaz.** Enačbe vezja so linearne z realnimi koeficienti. Zato smemo namesto z $x_0\cos(\omega t + \varphi)$ računati s kompleksnim virom $X\,\mathrm e^{\mathrm j\omega t}$: realni del rešitve je rešitev za realni del vira. Nastavek $X\,\mathrm e^{\mathrm j\omega t}$ v vsakem členu pusti skupni faktor $\mathrm e^{\mathrm j\omega t}$, ki ga krajšamo, in ostanejo algebrske enačbe. Te imajo natanko eno rešitev: če bi jih brez virov rešila neničelna amplituda, bi vezje samo nihalo kot $\mathrm e^{\mathrm j\omega t}$ in lastni odziv ne bi zamrl. Vsaka druga rešitev se razlikuje za lastni odziv, ta pa zamre. $\blacksquare$
 
 Lastni odziv vezja RC zamre kot $\mathrm e^{-t/\tau}$. »Po dolgem času« torej pomeni po več $\tau$ iz prejšnje lekcije.
 
@@ -58,7 +58,7 @@ $|Z|$ je razmerje amplitud, $\arg Z = \varphi_u - \varphi_i$ je kot, za katerega
 
 $$Z_R = R, \qquad Z_C = \frac{1}{\mathrm j\omega C} = -\frac{\mathrm j}{\omega C}, \qquad Z_L = \mathrm j\omega L$$
 
-To je celotna tabela z začetka v treh izrazih. Kompleksne amplitude ustrezajo Kirchhoffovima zakonoma, zato veljajo vsa pravila za upore: zaporedne impedance seštejemo, pri vzporednih seštejemo obratne vrednosti, delilnik je delilnik. Tudi Theveninov izrek velja, z $U_\mathrm{Th}$ in $Z_\mathrm{Th}$ pri dani frekvenci, če ima vezje pri tej frekvenci eno samo rešitev.
+To je celotna tabela z začetka v treh izrazih. Kompleksne amplitude ustrezajo Kirchhoffovima zakonoma, zato veljajo vsa pravila za upore: zaporedne impedance seštejemo, pri vzporednih seštejemo obratne vrednosti, delilnik je delilnik. Tudi Theveninov izrek velja, z $U_\mathrm{Th}$ in $Z_\mathrm{Th}$ pri dani frekvenci, če ima vezje pri tej frekvenci in pri vsakem toku bremena eno samo rešitev.
 
 *Preizkus:* $R = 100\,\Omega$ zaporedno s kondenzatorjem, ki ima pri dani $\omega$ vrednost $Z_C = -100\,\mathrm j\,\Omega$? $Z = 100 - 100\,\mathrm j$, $|Z| \approx 141\,\Omega$, napetost za tokom zaostaja $45^\circ$.
 
@@ -113,7 +113,7 @@ Priključimo na izhod filtra breme $Z_b$. Po Theveninu je filter vir $H_nU_1$ z 
 
 $$H = H_n\,\frac{Z_b}{Z_\mathrm{Th} + Z_b}, \qquad Z_\mathrm{Th} = \frac{R}{1 + \mathrm j\omega\tau}$$
 
-Množiti prenosni funkciji $H_1H_2$ smemo le, če je vhodna impedanca druge stopnje mnogo večja od izhodne impedance prve. V uganki sta enakega reda velikosti. Rešitvi sta dve: druga stopnja z mnogo večjim $R$ in manjšim $C$ ali vmesni ojačevalnik z veliko vhodno impedanco.
+Množiti prenosni funkciji $H_1H_2$ smemo (približno) le, če je vhodna impedanca druge stopnje mnogo večja od izhodne impedance prve. V uganki sta enakega reda velikosti. Pogosti rešitvi sta druga stopnja z mnogo večjim $R$ in manjšim $C$ ali vmesni ojačevalnik z veliko vhodno impedanco.
 
 ### Resonanca: ozek filter
 
@@ -143,12 +143,14 @@ Dokaz in napetosti na elementih (pri resonanci $Q$-krat vhodna) so v lekciji *Re
 
 $$\tau_E = \frac{L}{R}, \qquad \Delta\omega\,\tau_E = 1$$
 
-Ozka črta pomeni dolgo zvonjenje. Tako lahko $Q$ izmeriš dvakrat: iz širine krivulje ali iz pojemanja po izklopu. Enako zvezo med širino in življenjskim časom srečaš pri spektralnih črtah.
+Pazi, kateri čas je to: *amplituda* pojema kot $\mathrm e^{-t/(2\tau_E)}$, torej z dvakrat daljšim časom $2L/R$. Zanjo je produkt s širino $2$, ne $1$.
+
+Ozka črta pomeni dolgo zvonjenje. Tako lahko $Q$ izmeriš dvakrat: iz širine krivulje ali iz pojemanja po izklopu. Enako zvezo med širino in življenjskim časom srečaš pri naravni širini spektralnih črt.
 
 :::premisli
 S filtrom želiš izločiti eno samo frekvenco iz zelo ozkega pasu, meritev pa mora biti hitra. Zakaj ne moreš imeti obojega?
 ---
-Ozek pas $\Delta\omega$ pomeni velik $Q$ in zato dolgo pojemanje, $\tau_E = 1/\Delta\omega$. Enako dolgo se amplituda ob vklopu šele vzpostavlja. Dokler ne mine več takih časov, izhod ne kaže ustaljene vrednosti. To ni pomanjkljivost elementov, saj velja za vsak tak krog.
+Ozek pas $\Delta\omega$ pomeni velik $Q$ in zato dolgo pojemanje, $\tau_E = 1/\Delta\omega$. Tudi ob vklopu se nihanje šele vzpostavlja, amplituda s časom $2\tau_E$. Dokler ne mine več takih časov, izhod ne kaže ustaljene vrednosti. To ni pomanjkljivost elementov, saj velja za vsak tak krog.
 :::
 
 ## Rešeni primeri
@@ -196,7 +198,7 @@ $|H_n| = \dfrac{1}{\sqrt{1 + \omega^2\tau^2}}$, $\quad$ z bremenom $\tau_b = \df
 
 ### Primer 3 (izpitna raven): kaj je v tuljavi
 
-Induktivni senzor lege je tuljava. Zaporedno z njo vežemo znani upor $R_0 = 100\,\Omega$ in vir z amplitudo $5{,}00\,\mathrm V$ pri $1000\,\mathrm{Hz}$. Na $R_0$ je amplituda $2{,}00\,\mathrm V$ in napetost zaostaja za virom $53{,}13^\circ$. (a) Določi upornost $R_L$ in induktivnost $L$ tuljave. (b) Kolikšen zaporedni kondenzator postavi resonanco pri $1000\,\mathrm{Hz}$? (c) Kolikšni sta pri njej amplitudi toka in napetosti na kondenzatorju? (d) Kako široka je resonanca? (e) Kovinski del pred senzorjem zmanjša $L$ za $2\,\%$ ($R_L$ naj se ne spremeni). Kaj se zgodi s fazo toka pri $1000\,\mathrm{Hz}$?
+Induktivni senzor lege je tuljava. Zaporedno z njo vežemo znani upor $R_0 = 100\,\Omega$ in vir z amplitudo $5{,}00\,\mathrm V$ pri $1000\,\mathrm{Hz}$. Na $R_0$ je amplituda $2{,}00\,\mathrm V$ in napetost zaostaja za virom $53{,}13^\circ$. (a) Določi upornost $R_L$ in induktivnost $L$ tuljave. (b) Kolikšen zaporedni kondenzator postavi resonanco pri $1000\,\mathrm{Hz}$? (c) Kolikšni sta pri njej amplitudi toka in napetosti na kondenzatorju? (d) Kako široka je resonanca? (e) Aluminijast del pred senzorjem zmanjša $L$ za $2\,\%$ ($R_L$ naj se ne spremeni). Kaj se zgodi s fazo toka pri $1000\,\mathrm{Hz}$?
 
 **Podatki:** $R_0 = 100\,\Omega$, vir $5{,}00\,\mathrm V$, na uporu $2{,}00\,\mathrm V$, zaostanek $53{,}13^\circ$, $f = 1000\,\mathrm{Hz}$
 **Iščemo:** $R_L$, $L$, $C$, tok in napetost pri resonanci, $\Delta f$, spremembo faze
@@ -274,7 +276,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Debelino plasti med naparevanjem spremlja nihajoča kremenova ploščica. Blizu resonance jo opiše zaporedni krog $L = 40\,\mathrm{mH}$, $C = 25\,\mathrm{fF}$, $R = 20\,\Omega$, ki mu je vzporedna kapacitivnost elektrod $C_0 = 5{,}0\,\mathrm{pF}$. (a) Izračunaj $\omega_0$, $f_0$, $Q$ in širino $\Delta f$ zaporednega kroga. (b) Kako dolgo pojema energija nihanja? (c) Pri kateri frekvenci nad $f_0$ se izničita tuljavina in *skupni* vpliv obeh kondenzatorjev (vzporedna resonanca)? $R$ zanemari. (d) Tanka plast deluje, kot da bi se ploščica zdebelila: $f_0$ se relativno zmanjša za toliko, za kolikor se relativno poveča masa na ploskev, ki je na začetku $88\,\mathrm{mg/cm^2}$. Kolikšna masa plasti zniža frekvenco za $500\,\mathrm{Hz}$? Kako debela je plast z gostoto $10\,\mathrm{g/cm^3}$? (Vsi podatki so izmišljeni.)
+Debelino plasti med naparevanjem spremlja nihajoča kremenova ploščica. V nalogi jo blizu resonance opišemo z modelom: zaporedni krog $L = 40\,\mathrm{mH}$, $C = 25\,\mathrm{fF}$, $R = 20\,\Omega$ in njemu vzporedna kapacitivnost elektrod $C_0 = 5{,}0\,\mathrm{pF}$. (a) Izračunaj $\omega_0$, $f_0$, $Q$ in širino $\Delta f$ zaporednega kroga. (b) Kako dolgo pojema energija nihanja? (c) Pri kateri frekvenci nad $f_0$ se izničita tuljavina in *skupni* vpliv obeh kondenzatorjev (vzporedna resonanca)? $R$ zanemari. (d) Vzemimo, da plast ploščico enakomerno prekriva, se z njo giblje kot togo telo in je mnogo lažja od nje. V modelu tedaj deluje, kot da bi se ploščica malo zdebelila: $f_0$ se relativno zmanjša za toliko, za kolikor se relativno poveča masa na ploskev, ki je na začetku $88\,\mathrm{mg/cm^2}$. Kolikšna masa plasti zniža frekvenco za $500\,\mathrm{Hz}$? Kako debela je plast z gostoto $10\,\mathrm{g/cm^3}$? (Vsi podatki so izmišljeni.)
 
 **Rešitev:**
 
@@ -302,7 +304,7 @@ Zaporedno vežemo upor $R$ in kondenzator $C$, za njima pa vzporedno vezavo enak
    $$y_{1,2} = \frac{\sqrt{13} \mp 3}{2} \approx 0{,}303;\ 3{,}303$$
    Razlika je $3$, zato je $\Delta\omega = \frac{3}{RC}$ in $Q = \frac{1}{3}$.
 5. (d) $f_0 = \dfrac{1}{2\pi \cdot 10^4 \cdot 3{,}3 \cdot 10^{-9}} \approx 4823$ (v $\mathrm{Hz}$); mejni frekvenci $4823 \cdot 0{,}303 \approx 1{,}46 \cdot 10^3$ in $4823 \cdot 3{,}303 \approx 1{,}59 \cdot 10^4$ (v $\mathrm{Hz}$).
-6. Odgovor: pasovni filter brez tuljave z vrhom $\frac{1}{3}$ pri $4{,}8\,\mathrm{kHz}$, od $1{,}5$ do $15{,}9\,\mathrm{kHz}$. Pas je zelo širok; za ozkega potrebujemo tuljavo, mehanski nihalnik ali ojačevalnik.
+6. Odgovor: pasovni filter brez tuljave z vrhom $\frac{1}{3}$ pri $4{,}8\,\mathrm{kHz}$, od $1{,}5$ do $15{,}9\,\mathrm{kHz}$. Pas je zelo širok; ozkega dobimo na primer s tuljavo, mehanskim nihalnikom ali ojačevalnikom.
 
 ### Naloga 3
 
@@ -360,9 +362,9 @@ To je Lorentzova krivulja, ista kot za naravno širino spektralne črte. Faza gr
 
 **Jedrska magnetna resonanca.** Vzorec je v tuljavi, ki je del uglašenega kroga LC. Dva nastavljiva kondenzatorja določita resonančno frekvenco in poskrbita, da je impedanca kroga $50\,\Omega$, enaka kot pri priključenih napravah. Tako gre skoraj vsa moč vira v krog in visokofrekvenčno polje v tuljavi je močno.
 
-**Merjenje šuma.** Pri merjenju toplotnega šuma upora signal potuje skozi ojačevalnik in pasovni filter, na primer od $1$ do $50\,\mathrm{kHz}$. Kapacitivnost kabla $C$ z uporom $R$ že sama deluje kot nizkoprepustni filter: kvadrat šumne napetosti zmanjša za faktor $1 + (2\pi fRC)^2$. To je $1/|H_n|^2$ iz te lekcije.
+**Merjenje šuma.** Pri merjenju toplotnega šuma upora signal potuje skozi ojačevalnik in pasovni filter, na primer od $1$ do $50\,\mathrm{kHz}$. Kapacitivnost kabla $C$ z uporom $R$ že sama deluje kot nizkoprepustni filter: kvadrat šumne napetosti pri frekvenci $f$ zmanjša za faktor $1 + (2\pi fRC)^2$. To je $1/|H_n|^2$ iz te lekcije.
 
-**Iskanje kovin.** V detektorju kovin je tuljava del nihajnega kroga. Kovina v bližini spremeni njeno induktivnost in s tem resonančno frekvenco, kot v Primeru 3.
+**Iskanje kovin.** V nekaterih detektorjih kovin je tuljava del nihajnega kroga. Kovina v bližini lahko spremeni njeno induktivnost in s tem resonančno frekvenco, kot v Primeru 3.
 
 ## Preveri se
 
@@ -439,13 +441,16 @@ f_p | frekvenca vzporedne resonance | f_p = f_0\sqrt{1 + \frac{C}{C_0}} | Hz
 Z | impedanca | Z = \frac{U}{I} | \Omega
 Z_R, Z_C, Z_L | impedanca upora, kondenzatorja, tuljave | | \Omega
 Z_b, Z_\mathrm{Th} | impedanca bremena, Theveninova impedanca | | \Omega
+Z_1, Z_2 | impedanca zaporednega in vzporednega dela (Naloga 2) | | \Omega
 Z_p | vzporedna vezava prvega kondenzatorja in druge stopnje | | \Omega
 R, R_0, R_L, R_b | upornost: upora, znanega upora, tuljave, bremena | | \Omega
-C, C_0 | kapacitivnost | | F
+C, C_0, C' | kapacitivnost: kondenzatorja, elektrod, zaporedne vezave obeh | | F
+q | naboj na kondenzatorju | | A\,s
 L | induktivnost | | H
 \tau, \tau_b | časovna konstanta, brez bremena in z njim | \tau = RC | s
 \tau_E | čas pojemanja energije | \tau_E = \frac{L}{R} | s
 H | prenosna funkcija | H = \frac{U_2}{U_1} | –
+H_1, H_2 | prenosni funkciji prve in druge stopnje | | –
 H_n, H_v | prenosna funkcija nizko- in visokoprepustnega filtra | | –
 Q | kvaliteta | Q = \frac{\omega_0L}{R} | –
 y, y_{1,2} | krožna frekvenca v enotah $1/(RC)$ | y = \omega RC | –

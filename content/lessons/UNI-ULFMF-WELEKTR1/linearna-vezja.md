@@ -74,7 +74,7 @@ in $p = ui$ je moč, ki jo element *prejme*.
 - **Zakon o tokovih:** vsota tokov, ki pritečejo v vozlišče, je nič.
 - **Zakon o napetostih:** vsota napetosti po sklenjeni zanki je nič.
 
-Zakona sta model, ne splošna resnica. Prvi zahteva, da se naboj v vozlišču ne nabira: ves nakopičeni naboj pripišemo kondenzatorjem. Drugi zahteva, da se magnetni pretok skozi zanko spreminja le znotraj elementov, ki jih opišemo kot tuljave. Oboje je smiselno, dokler je vezje majhno in signal počasen: čas potovanja signala čez vezje mora biti mnogo krajši od časa, v katerem se signal spremeni. Že svetloba v praznem prostoru potrebuje za meter $3{,}3\,\mathrm{ns}$. Pri nanosekundnih sunkih meter kabla ni več en kondenzator.
+Zakona sta model, ne splošna resnica. Prvi zahteva, da se naboj v vozlišču ne nabira: ves nakopičeni naboj pripišemo kondenzatorjem. Drugi zahteva, da se magnetni pretok skozi zanko spreminja le znotraj elementov, ki jih opišemo kot tuljave. Oboje je dober približek, če skozi zanke ne sega spremenljivo zunanje magnetno polje, vezje je majhno in signal počasen: čas potovanja signala čez vezje mora biti mnogo krajši od časa, v katerem se signal spremeni. Že svetloba v praznem prostoru potrebuje za meter $3{,}3\,\mathrm{ns}$. Pri nanosekundnih sunkih meter kabla ni več en kondenzator.
 
 Kako iz zakonov dobiš enačbe za večje vezje, je v lekciji *Metode analize vezij*.
 
@@ -106,6 +106,8 @@ Voltmeter je vzporeden $R_\mathrm{Th}$, zato je skupna upornost $\frac{12 \cdot 
 
 Če so tokovi in napetosti končni, sta zvezni napetost na kondenzatorju in tok skozi tuljavo: skok $u_C$ bi zahteval neskončen tok, skok $i_L$ neskončno napetost. Drugače povedano, energiji $\frac{1}{2}Cu_C^2$ in $\frac{1}{2}Li_L^2$ potrebujeta čas. *Drugi* tokovi in napetosti smejo skočiti.
 
+Pogoj odpove v modelu brez upora. Če idealni vir priključimo naravnost na prazen kondenzator ali sklenemo dva različno nabita kondenzatorja, model napove neskončen tok in skok $u_C$. Tok tuljave skoči, če mu z idealnim stikalom prekinemo vsako pot. V pravem vezju tak skok zgladijo upornost žic, iskra ali druge majhne lastnosti, ki jih je model izpustil.
+
 | | Kondenzator | Tuljava |
 |---|---|---|
 | zvezna količina | $u_C$ | $i_L$ |
@@ -133,7 +135,7 @@ $$t = \tau\ln\frac{x_0 - x_\infty}{x - x_\infty}$$
 
 *Preizkus:* polovica poti traja $\tau\ln 2 \approx 0{,}69\,\tau$, pot do $1\,\%$ razlike $\tau\ln 100 \approx 4{,}6\,\tau$.
 
-**Nazaj h kablu.** Modelirajmo ga čim bolj grobo, z enim uporom $R$ in enim kondenzatorjem $C$. V $\tau = RC$ napetosti vira ni. Dvakrat večja napetost vse vrednosti podvoji, *oblike* odziva pa ne spremeni. Pri dvakrat daljšem kablu sta dvakrat večja $R$ in $C$, zato je $\tau$ štirikrat večji. Pomagajo debelejša žica, debelejša izolacija ali krajši kabel, ne pa višja napetost.
+**Nazaj h kablu.** Modelirajmo ga čim bolj grobo, z enim uporom $R$ in enim kondenzatorjem $C$. V $\tau = RC$ napetosti vira ni. Dvakrat večja napetost vse vrednosti podvoji, *oblike* odziva pa ne spremeni. Pri dvakrat daljšem kablu sta dvakrat večja $R$ in $C$, zato je $\tau$ štirikrat večji. Pomagajo debelejša žica pri enako debeli izolaciji, debelejša izolacija ali krajši kabel. Višja napetost oblike odziva ne spremeni.
 
 :::premisli
 Zakaj velika upornost odziv kondenzatorja upočasni, odziv tuljave pa pospeši?
@@ -305,7 +307,7 @@ Mislimo si dve posodi z vodo. Visoka cisterna s stalno gladino je vir. Skozi cev
 - **Upor** je cev s peskom: pretok je sorazmeren z razliko gladin.
 - **Časovna konstanta:** širok valj in gosta cev pomenita počasno polnjenje. Bolj ko sta gladini blizu, počasnejši je tok. Od tod eksponentni zaključek.
 - **Dvakrat višja cisterna** požene dvakrat večji pretok, a mora valj napolniti dvakrat više. Čas do danega deleža je isti: to je zgodba telegrafskega kabla.
-- **Tuljava** je dolga široka cev brez peska, v kateri teče veliko vode. Voda ima vztrajnost. Če ventil na koncu hipoma zapreš, tlak zraste, kot napetost ob odklopu elektromagneta.
+- **Tuljava** je dolga cev brez peska, v kateri teče voda. Voda ima vztrajnost. Če ventil na koncu hipoma zapreš, tlak zraste, kot napetost ob odklopu elektromagneta.
 
 Kje primerjava odpove: naboja sta dveh predznakov, zato kondenzator nima »dna«, in pesek je dober zgled za upor le pri počasnem toku, ko je pretok sorazmeren z razliko tlakov.
 
@@ -329,7 +331,7 @@ To je difuzijska enačba, ista kot za prevajanje toplote. Značilni čas na razd
 
 **Superprevodni magneti.** Če del navitja izgubi superprevodnost, se tam sprošča toplota. Pri velikih magnetih zato pogosto uporabijo zaščito »zaznaj in izprazni«: na sponke je vezan zunanji upor, ki prevzame večino energije polja. Račun je Primer 2: tok pojema s časovno konstanto $L/R$, vroča točka se greje le kratek čas, omejitev pa je napetost na sponkah.
 
-**Merjenje Boltzmannove konstante.** Iz drobne šumne napetosti upora lahko določimo $k_B$. V študentski različici poskusa mora meritev upoštevati kapacitivnost stikalne škatle, kablov in vhoda predojačevalnika, ki sama prispeva $25\,\mathrm{pF}$. Z uporom sestavlja vezje RC kot naš film na kablu in zmanjša izmerjeno napetost. Študenti jo izmerijo posebej, v enaki postavitvi kot pri poskusu.
+**Merjenje Boltzmannove konstante.** Iz drobne šumne napetosti upora lahko določimo $k_B$. V študentski različici poskusa mora meritev upoštevati kapacitivnost stikalne škatle, kablov in vhoda predojačevalnika; vhod sam prispeva $25\,\mathrm{pF}$. Z uporom sestavlja vezje RC kot naš film na kablu in zmanjša izmerjeno napetost. Študenti jo izmerijo posebej, v enaki postavitvi kot pri poskusu.
 
 ## Preveri se
 
@@ -353,7 +355,8 @@ f: 10 - 8*exp(-x/3) | modra debelo
 :::
 = 3 ms | 2,7 do 3,3
 ~ 2,1 | To je čas do polovice poti (6 V). Do časovne konstante manjka še del: po τ je opravljenih 63 % poti.
-~ 4 | Morda si vzel 63 % od konca (6,3 V) ali 80 %. Pot od 2 do 10 V je dolga 8 V, po τ je napetost 2 + 0,63 · 8 V.
+~ 2,3 | Tu je napetost 6,3 V, torej 63 % končne vrednosti. Krivulja pa začne pri 2 V: po τ je opravljenih 63 % poti, napetost je 2 + 0,63 · 8 V.
+~ 4 | Tu je napetost že skoraj 8 V, opravljenih je 74 % poti. Po τ je napetost 2 + 0,63 · 8 V, torej približno 7 V.
 > Po času $\tau$ je opravljenih $63\,\%$ poti od $2$ do $10\,\mathrm V$: $2 + 0{,}632 \cdot 8 \approx 7{,}06\,\mathrm V$. To vrednost krivulja doseže pri $3\,\mathrm{ms}$.
 
 ? Superprevodni magnet praznimo skozi zunanji upor. Upornost tega upora podvojimo, začetni tok ostane enak. Kaj se zgodi?
@@ -379,9 +382,9 @@ f: 10 - 8*exp(-x/3) | modra debelo
 ? Razvrsti korake, s katerimi po preklopu določiš tok skozi upor v vezju z enim kondenzatorjem.
 1. Iz razmer pred preklopom določi napetost na kondenzatorju.
 2. Kondenzator nadomesti z virom te napetosti in izračunaj tok skozi upor tik po preklopu.
-3. Kondenzator prekini in izračunaj tok skozi upor po dolgem času.
-4. Izklopi vire, določi upornost, ki jo vidi kondenzator, in iz nje časovno konstanto.
-5. Tri števila vstavi v eksponentni izraz.
+3. Temu začetnemu toku dodaj še tok po dolgem času (kondenzator prekinjen) in časovno konstanto (viri izklopljeni).
+4. Vsa tri števila vstavi v eksponentni izraz.
+5. Iz dobljenega izraza izračunaj tok ob iskanem času.
 > Zvezna je $u_C$, zato je treba začeti pri njej. Tok skozi upor lahko ob preklopu skoči; njegovo začetno vrednost dobiš šele iz $u_C$.
 
 :::simboli
@@ -395,6 +398,7 @@ u_R, u_L | napetost na uporu, na tuljavi | | V
 u_0 | začetna napetost | | V
 u_+, u_- | največja in najmanjša napetost v ustaljenem nihanju | | V
 i, i_L | trenutni tok (skozi tuljavo) | | A
+p | moč, ki jo element prejme | p = ui | W
 i_C | tok v kondenzator | i_C = C\,\frac{\mathrm du_C}{\mathrm dt} | A
 i_0 | začetni tok | | A
 R, R_1, R_2, R_3 | upornost | | \Omega
