@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c569c3cfa4`. Vsebina nazadnje spremenjena: 2026-12-31 04:57 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c569c3cfa4`. Vsebina nazadnje spremenjena: 2026-12-31 05:00 UTC.
 
 ## Koordinator profila B
 
 - **Stanje:** DEJAVNA; **profil:** B; **področje:** fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B; [Koordinator profila B](niti/koordinator-profila-b.md)
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
-- **Naslednji korak:** skici, pregled, branje in objava teh štirih; #1726: kartica j; para 10 in 11
-- **Veja:** `claude/fakultetne-lekcije-4` na `2da81b48a9ee`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (odprt, za main, CI teče)
+- **Naslednji korak:** AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
+- **Veja:** `claude/fakultetne-lekcije-4` na `2da81b48a9ee`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (odprt, CI teče)
 
 ## Prevedi cel Evklid v angleščino
 
