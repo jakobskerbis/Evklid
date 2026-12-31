@@ -2,10 +2,10 @@
 nit: Prevedi cel Evklid v angleščino
 stanje: DEJAVNA
 profil: A
-veja: (ločen HEAD)
-commit: a755971b8dc8
+veja: claude/project-thread-kz8mvz
+commit: cba4e186ee66
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T08:00Z
+posodobljeno: 2026-12-31T08:49Z
 prebral: 2026-12-31T08:49Z
 ---
 # Prevedi cel Evklid v angleščino
@@ -16,11 +16,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-Prevedeno 100 % besedila; PR 1729 čaka CI (tudi CodeQL). Pregledano vse razen 114 fakultetnih lekcij (paketi 083-097, seznami unc1-6).
+#1729 (prevodi) in #1730 (koda, [nujno]) združena 31. 12. 2026; objava na evklid.app teče.
 
 ## Naslednji korak
 
-Pregled unc1-6, zelen CI, združi z [nujno], preveri evklid.app, nato ostanki (docs/prevodi.md)
+Preveri evklid.app kot angleški učenec, sporoči j; nato ostanki: lastne izpitne pole, razrezi v strani-en.js linearno, napake v slovenskih izvirnikih v register
 
 ## Navodila j v tej niti
 
@@ -28,4 +28,4 @@ Pregled unc1-6, zelen CI, združi z [nujno], preveri evklid.app, nato ostanki (d
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
+Delovna mapa je čista.
