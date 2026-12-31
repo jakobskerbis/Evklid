@@ -1,9 +1,7 @@
 // Prevedeni moduli za brskalnik: /pot.js?l=en (server/prevodi/moduli.js), skrčeni in stisnjeni enkrat na vsebino.
-import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
-import { Worker } from "node:worker_threads";
 import { pickEncoding } from "./compress.js";
 import { KOREN, modulZaBrskalnik, nastaviGraf, prevedenNaslov } from "../prevodi/moduli.js";
 export { oznakaPrevodov } from "../prevodi/moduli.js";
@@ -106,20 +104,3 @@ const PRENOS = /(<link rel="modulepreload" href=")(\/[^"?]+\.js)(")/g;
 export const vnaprejEn = (html) => html.replace(PRENOS, (_, a, u, b) => `${a}${prevedenNaslov(u)}${b}`);
 // /lene-odvisnosti.js?l=en: »export default { modul: [naslovi] }« z naslovi prevedenih modulov.
 const odvisnostiEn = (js) => js.replace(/"(\/[^"?]+\.js)"/g, (_, u) => JSON.stringify(prevedenNaslov(u)));
-
-/** Ob zagonu strežnika: pripravi prevedene module v niti v ozadju, nato naloži angleške generatorje nalog (nato). */
-export function ogrejPrevode(nato) {
-  if (!fs.existsSync(path.join(KOREN, "server", "prevodi", "en", "koda"))) return Promise.resolve(false);
-  return new Promise((ok) => {
-    const nit = new Worker(new URL("../prevodi/ogrevanje.js", import.meta.url), { workerData: { generatorji: true, brskalnik: true }, resourceLimits: { maxOldGenerationSizeMb: 160 } });
-    nit.unref();
-    nit.once("message", (moduli) => {
-      nastaviGraf(moduli);
-      ok(true);
-    });
-    nit.once("error", (e) => {
-      console.warn(`[evklid] prevodi kode: ${e?.message || e}`);
-      ok(false);
-    });
-  }).then((r) => Promise.resolve(nato?.()).then(() => r));
-}

@@ -105,7 +105,7 @@ import { mountVajaIzLista } from "./napredek/vaja-iz-lista.js";
 import { mountPriprave } from "./priprava/poti.js";
 import { appVersion, vendorVersion, liveStaticVersion } from "./jedro/razlicica.js";
 import { entryPage } from "./jedro/vstopna-stran.js";
-import { oznakaPrevodov, prevedeniModuliPot } from "./jedro/prevodi-strezi.js";
+import { oznakaPrevodov, prevedeniModuliPot } from "./jedro/prevodi-strezi.js"; import { angleskiGeneratorji } from "./prevodi/leno.js";
 import { landingPage } from "./jedro/pristajalna-takoj.js";
 import { zacetniPodatki, zacetniPodatkiKlic } from "./jedro/zacetni-podatki.js";
 import { potTakoj } from "./jedro/pot-takoj.js";
@@ -323,7 +323,7 @@ export function createApp(store, opts = {}) {
   const app = express();
   app.disable("x-powered-by");
   securityHeaders(app);
-  app.use(angleskaSporocila); // odgovori API v angleščini (glava X-Evklid-Jezik); pred vsemi potmi
+  app.use(angleskaSporocila, angleskiGeneratorji(store)); // odgovori API (glava X-Evklid-Jezik) in naloge v angleščini; pred vsemi potmi
   // Usmerjevalnik Expressa pot s poševnico na koncu ujema kot pot brez nje (/messages/ = /messages) in predpono
   // brez ozira na velike črke (/API = /api), vmesniki pred potmi (meje, lastništvo, zaklep računa, opravila po
   // izbrisu, Cache-Control) pa req.path preverjajo z regularnimi izrazi. Točka A1: nekanonične poti /api (predpona

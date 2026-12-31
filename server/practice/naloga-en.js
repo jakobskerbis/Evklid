@@ -23,7 +23,7 @@ function izlociAngleske() {
   for (const b of ENOTE) neprevedene.delete(b);
 }
 const ENOTE = "min mol mmol kmol rad bar atm cm mm dm km nm pm kg mg ml dl cl kn kj cal kcal ppm eur ct sr lm lx pi sin cos tan cot log ln lim max en de na ns ps fs µs µm µl µmol mv mw hz ev dpt ws mj".split(" ");
-/** Naloži prevedene generatorje (enkrat; ob zagonu v ozadju, sicer ob prvi angleški nalogi). */
+/** Naloži prevedene generatorje (enkrat; pred prvo zahtevo angleškega učenca, server/prevodi/leno.js). */
 export function naloziAngleske() {
   return (nalaganje ||= uvoziEn(path.join(KOREN, "server", "practice", "index.js")).then(
     (m) => (izlociAngleske(), (en = m)),
@@ -33,6 +33,7 @@ export function naloziAngleske() {
     },
   ));
 }
+export const angleskeNalozene = () => en !== null;
 // Prevedena različica tega modula (del grafa index.js?l=en) se ne sme nalagati znova.
 const PREVEDEN = /[?&]l=en/.test(import.meta.url);
 

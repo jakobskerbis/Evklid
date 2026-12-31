@@ -1,8 +1,7 @@
-// Nit v ozadju: pripravi prevedene module (razčlenjevanje ~5 MB kode generatorjev in modulov brskalnika vzame nekaj sekund),
-// da glavna nit pretvorjeno kodo samo prebere z diska (server/prevodi/moduli.js). Konča se sama.
-import { parentPort, workerData } from "node:worker_threads";
+// Ločen proces, ki po zagonu strežnika pripravi prevedene module na disku (razčlenjevanje ~5 MB kode generatorjev in modulov
+// brskalnika vzame nekaj sekund); strežnik jih potem samo prebere (server/prevodi/moduli.js, leno.js). Konča se sam.
 import { datotekeGeneratorjev, kodaZaStreznik, modulZaBrskalnik, prevedeniModuli } from "./moduli.js";
 
-if (workerData?.generatorji) for (const f of datotekeGeneratorjev()) kodaZaStreznik(f);
-if (workerData?.brskalnik) for (const rel of prevedeniModuli()) modulZaBrskalnik(rel);
-parentPort?.postMessage([...prevedeniModuli()]);
+for (const f of datotekeGeneratorjev()) kodaZaStreznik(f);
+process.send?.("generatorji", () => {}); // starš je lahko že končal
+for (const rel of prevedeniModuli()) modulZaBrskalnik(rel);
