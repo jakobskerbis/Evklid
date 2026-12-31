@@ -15,10 +15,10 @@ const razl = (v) => (v > 0 ? "+" : "") + st(v);
 const lande = ([L, S, J]) => (J ? 1 + (J * (J + 1) + S * (S + 1) - L * (L + 1)) / (2 * J * (J + 1)) : 0);
 // gor in dol: [L, S, J]
 const CRTE = {
-  d1: { gor: [1, 0.5, 0.5], dol: [0, 0.5, 0.5], tg: "²P~1/2", td: "²S~1/2", ime: "natrij D<sub>1</sub>, 589,592 nm" },
-  d2: { gor: [1, 0.5, 1.5], dol: [0, 0.5, 0.5], tg: "²P~3/2", td: "²S~1/2", ime: "natrij D<sub>2</sub>, 588,995 nm" },
-  cd: { gor: [2, 0, 2], dol: [1, 0, 1], tg: "¹D~2", td: "¹P~1", ime: "kadmij, 643,847 nm" },
-  fe: { gor: [2, 2, 0], dol: [1, 2, 1], tg: "⁵D~0", td: "⁵P~1", ime: "železo, 630,25 nm" },
+  d1: { gor: [1, 0.5, 0.5], dol: [0, 0.5, 0.5], tg: "²P~1/2", td: "²S~1/2", ime: "natrij D<sub>1</sub>, 589,592 nm", golo: "natrij D1, 589,592 nm" },
+  d2: { gor: [1, 0.5, 1.5], dol: [0, 0.5, 0.5], tg: "²P~3/2", td: "²S~1/2", ime: "natrij D<sub>2</sub>, 588,995 nm", golo: "natrij D2, 588,995 nm" },
+  cd: { gor: [2, 0, 2], dol: [1, 0, 1], tg: "¹D~2", td: "¹P~1", ime: "kadmij, 643,847 nm", golo: "kadmij, 643,847 nm" },
+  fe: { gor: [2, 2, 0], dol: [1, 2, 1], tg: "⁵D~0", td: "⁵P~1", ime: "železo, 630,25 nm", golo: "železo, 630,25 nm" },
 };
 const G = { "2/3": 2 / 3, "4/3": 4 / 3 };
 const zapisG = (g) => Object.keys(G).find((k) => abs(G[k] - g) < 1e-9) || st(g, g % 1 ? 1 : 0);
@@ -109,7 +109,7 @@ SKICE.zeeman = (root) => {
       return v;
     };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("aria-label", cakamo() ? `Nivoja črte (${c().ime.replace(/<.*?>/g, "")}) brez polja.` : faza === "tece" ? "Nivoja v magnetnem polju, slika se spreminja." : `Zgornji nivo ima ${2 * d.gor[2] + 1}, spodnji ${2 * d.dol[2] + 1} podnivojev; dovoljenih prehodov je ${d.prehodi.length}.`);
+    svg.setAttribute("aria-label", cakamo() ? `Nivoja črte (${c().golo}) brez polja.` : faza === "tece" ? "Nivoja v magnetnem polju, slika se spreminja." : `Zgornji nivo ima ${2 * d.gor[2] + 1}, spodnji ${2 * d.dol[2] + 1} podnivojev; dovoljenih prehodov je ${d.prehodi.length}.`);
     const brez = `<path class="pusc c9" d="M${r1((x0 + x1) / 2 + 8)} ${YG + 44}V${YD - 32}"/><path d="M${r1((x0 + x1) / 2 + 8)} ${YD - 24}l-4-9h8z" style="fill:var(--text)"/>`;
     g("nivoja").innerHTML = a + brez + (cakamo() ? `<g class="odg">${kaj(1, "pre", 1)}</g><g class="navod">${T((x2 + x3) / 2, 145, "?", "sr mu velik")}</g>` : kaj(B, smer, bledi));
   };
