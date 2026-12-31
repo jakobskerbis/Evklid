@@ -123,7 +123,7 @@ napis: 1,33; 0 | S | pod | rdeča
 
 Since the image is always reduced, a convex mirror shows a wide section of the surroundings: in a bauble on a Christmas tree you can see the whole room, and at a bend in a mountain road a traffic mirror shows a car behind the rock.
 
-**5. The mirror equation (advanced knowledge, Paper 2).** The same equation applies to a mirror as to a lens, and the same magnification:
+**5. The mirror equation (advanced topic, Matura Paper 2).** The same equation applies to a mirror as to a lens, and the same magnification:
 
 $$\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$$
 
@@ -180,7 +180,7 @@ $$D = \frac{1}{f}$$
 
 The unit is the **dioptre**, $1\,\mathrm{dpt} = 1\,\mathrm{m^{-1}}$. A converging lens has a positive power, a diverging one a negative power.
 
-In numbers (advanced knowledge, Paper 2): for a distant object $1/a \approx 0$, so the eye has $b = f = 0.017\,\mathrm{m}$ and a power of about $59\,\mathrm{dpt}$. For an object at $25\,\mathrm{cm}$ it needs
+In numbers (advanced topic, Matura Paper 2): for a distant object $1/a \approx 0$, so the eye has $b = f = 0.017\,\mathrm{m}$ and a power of about $59\,\mathrm{dpt}$. For an object at $25\,\mathrm{cm}$ it needs
 
 $$\frac{1}{f} = \frac{1}{0.25\,\mathrm{m}} + \frac{1}{0.017\,\mathrm{m}} \approx 63\,\mathrm{m^{-1}}$$
 
@@ -218,7 +218,7 @@ The cornea refracts strongly because the refractive index at the air–cornea bo
 
 ## Rešeni primeri
 
-### Example 1 (easier): the Moon in a reflecting telescope (advanced knowledge, Paper 2)
+### Example 1 (easier): the Moon in a reflecting telescope (advanced topic, Matura Paper 2)
 
 An amateur astronomer points a telescope with a concave mirror at the full Moon. The radius of curvature of the mirror is $1.20\,\mathrm{m}$. The Moon has a diameter of $3474\,\mathrm{km}$ and is $3.844 \cdot 10^{5}\,\mathrm{km}$ from the Earth. Where is the image of the Moon formed and what is its diameter?
 
@@ -238,7 +238,7 @@ $$S = \frac{3474 \cdot 0.60}{3.844 \cdot 10^{5}}\,\mathrm{m}$$
 $$S \approx 5.4 \cdot 10^{-3}\,\mathrm{m}$$
 4. Answer: a real, inverted image of the Moon is formed $0.60\,\mathrm{m}$ in front of the mirror and has a diameter of about $5.4\,\mathrm{mm}$.
 
-### Example 2: a roe deer in a traffic mirror (advanced knowledge, Paper 2)
+### Example 2: a roe deer in a traffic mirror (advanced topic, Matura Paper 2)
 
 At a bend in a forest road there is a convex traffic mirror with a radius of curvature of $2.0\,\mathrm{m}$. A roe deer $0.90\,\mathrm{m}$ tall stands $9.0\,\mathrm{m}$ in front of the mirror. Where is its image and how tall is it?
 
@@ -259,7 +259,7 @@ $$\frac{1}{b} = -\frac{1}{1.0\,\mathrm{m}} - \frac{1}{9.0\,\mathrm{m}}$$
 $$S = \frac{0.90 \cdot 0.90}{9.0}\,\mathrm{m} = 0.090\,\mathrm{m}$$
 5. Answer: the image of the deer is virtual and upright, $0.90\,\mathrm{m}$ behind the mirror and $9.0\,\mathrm{cm}$ tall, so ten times smaller than the deer.
 
-### Example 3 (harder): a long-sighted hiker and a map (advanced knowledge, Paper 2)
+### Example 3 (harder): a long-sighted hiker and a map (advanced topic, Matura Paper 2)
 
 A hiker is long-sighted: his near point is $1.00\,\mathrm{m}$ from the eye. He wants to read a map at a distance of $25\,\mathrm{cm}$. What power must his glasses have? Neglect the distance between the glasses and the eye.
 
@@ -371,14 +371,14 @@ puščica: -3; 0 -> -3; 1,2 | P | levo | zelena debelo
 ~ A magnified virtual image is given by a converging lens. In the drawing, the extensions meet lower than the top of the object.
 > The dashed extension and the ray through the centre meet $1.5$ units in front of the lens at a height of $0.6$ units, half the height of the object. The equation gives the same: $1/b = 1/(-3) - 1/3$, $b = -1.5$.
 
-? (Advanced knowledge, Paper 2.) A concave make-up mirror has a radius of curvature of $50\,\mathrm{cm}$. A face is $15\,\mathrm{cm}$ in front of the mirror. How many times larger is the image of the face than the face?
+? (Advanced topic, Matura Paper 2.) A concave make-up mirror has a radius of curvature of $50\,\mathrm{cm}$. A face is $15\,\mathrm{cm}$ in front of the mirror. How many times larger is the image of the face than the face?
 = 2.5 | 0.05
 ~ 1.4 | You took $f = r = 50\,\mathrm{cm}$. The focus is at half the radius: $f = 25\,\mathrm{cm}$.
 ~ 0.4 | The ratio is inverted: $S/P = |b|/a$, not $a/|b|$.
 ~ 0.63 | The sign: $1/b = 1/f - 1/a$, not $1/f + 1/a$.
 > $f = 25\,\mathrm{cm}$, $1/b = 1/25 - 1/15$, $b = -37.5\,\mathrm{cm}$ (a virtual image behind the mirror). Magnification $|b|/a = 37.5/15 = 2.5$.
 
-? (Advanced knowledge, Paper 2.) A short-sighted student sees sharply without glasses only up to $40\,\mathrm{cm}$. A classmate calculates her glasses: (1) The glasses must form an image of a distant object ($a$ very large) at the far point, so $b = -0.40\,\mathrm{m}$. (2) $1/f = 0 + 1/(-0.40\,\mathrm{m}) = -2.5\,\mathrm{m^{-1}}$. (3) $D = -2.5\,\mathrm{dpt}$. (4) A negative power means a converging lens, which brings objects closer. Which step is wrong?
+? (Advanced topic, Matura Paper 2.) A short-sighted student sees sharply without glasses only up to $40\,\mathrm{cm}$. A classmate calculates her glasses: (1) The glasses must form an image of a distant object ($a$ very large) at the far point, so $b = -0.40\,\mathrm{m}$. (2) $1/f = 0 + 1/(-0.40\,\mathrm{m}) = -2.5\,\mathrm{m^{-1}}$. (3) $D = -2.5\,\mathrm{dpt}$. (4) A negative power means a converging lens, which brings objects closer. Which step is wrong?
 - step (1)
 ~ Step (1) is correct: the image must be at the far point on the side of the object, so virtual with $b < 0$.
 - step (2)

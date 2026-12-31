@@ -34,11 +34,11 @@ p, q, r | different primes (prime factors of the number $n$) | | |
 :::simboli
 a, b | natural numbers (in a Diophantine equation, coefficients) | | | for the Euclidean algorithm $a \ge b$
 c | integer on the right-hand side of the equation | | |
-D | greatest common divisor | | | $D(a, b)$
-v | least common multiple | | | $v(a, b)$
+D | highest common factor (HCF) | | | $D(a, b)$
+v | lowest common multiple (LCM) | | | $v(a, b)$
 q | quotient when $a$ is divided by $b$ | | |
 r | remainder when $a$ is divided by $b$ | r = a - q b | |
-d | common divisor of the numbers $a$ and $b$ (in the solutions: $D(a, b)$) | | |
+d | common factor of the numbers $a$ and $b$ (in the solutions: $D(a, b)$) | | |
 x, y | integer unknowns | | | $x_0$, $y_0$: one solution
 t | any integer | | |
 k | integer obtained by completing the product | | |
@@ -68,7 +68,7 @@ k | exponent (a natural number) | | | for $\varphi(p^k)$ the exponent of the pri
 p | prime | | | $p_1, \dots, p_r$: the different prime factors of the number $m$
 r | number of different prime factors of the modulus $m$ | | |
 \varphi | Euler's totient function: how many numbers from $1$ to $m$ are coprime to $m$ | | |
-D | greatest common divisor | | |
+D | highest common factor (HCF) | | |
 \mathrm{ord} | order of the number $a$ modulo $m$: the smallest $k > 0$ for which $a^k \equiv 1$ | | |
 e | exponent for which $a^e \equiv 1$ | | |
 s | remainder of the exponent on division by $e$ | | |
@@ -203,7 +203,7 @@ R | Ramsey number | | | among $6$ people there are always $3$ mutual acquaintanc
 n | number of vertices (sides) of the polygon | | | for symmetry: how many times the figure coincides with itself in a full turn
 \alpha | interior angle (in a triangle, at vertex $A$) | | |
 \alpha' | exterior angle | | |
-a, b | legs (in a general triangle the sides $BC$ and $CA$; for a trapezium $a$ and $c$ are the parallel sides) | | |
+a, b | two shorter sides of a right-angled triangle (in a general triangle the sides $BC$ and $CA$; for a trapezium $a$ and $c$ are the parallel sides) | | |
 c | hypotenuse (side $AB$) | | |
 d | distance between points | | |
 \Delta x, \Delta y | differences between the coordinates of the points | | |

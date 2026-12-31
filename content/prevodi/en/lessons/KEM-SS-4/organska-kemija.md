@@ -8,7 +8,7 @@ avtor: AI
 
 In a chemist's shop you pick up two products. The first is a hand sanitiser, and the label says *ethanol*. The second is a hairspray, which lists *dimethyl ether* (methoxymethane in IUPAC terms) as the propellant. The sanitiser is a liquid and you pour it into your palm. The gas from the spray hisses out of the can and vanishes in an instant.
 
-If you look at the molecular formulae, you are in for a surprise: both substances have the formula $\mathrm{C_2H_6O}$. The same atoms, the same number, the same molar mass. And yet one substance boils at $78\,^\circ\mathrm{C}$ and the other at $-24\,^\circ\mathrm{C}$.
+If you look at the molecular formulas, you are in for a surprise: both substances have the formula $\mathrm{C_2H_6O}$. The same atoms, the same number, the same molar mass. And yet one substance boils at $78\,^\circ\mathrm{C}$ and the other at $-24\,^\circ\mathrm{C}$.
 
 At the petrol station you choose between $95$- and $100$-octane petrol and pay more for the better one. The standard for octane number $100$ is a branched octane (2,2,4-trimethylpentane). Unbranched octane has the same formula $\mathrm{C_8H_{18}}$, but it burns in sudden bursts in the engine and has an octane number below zero.
 
@@ -25,7 +25,7 @@ Substances with the same molecular formula and different structures are **isomer
 
 Correcting the mistake: a molecular formula tells you only *what* is in the molecule. For the properties you need the **structural** (or condensed structural) formula, which also tells you *how* it is joined together.
 
-**2. Hydrocarbons.** The simplest organic compounds are made of carbon and hydrogen. If there are only single bonds between the carbons, they are **alkanes** ($\mathrm{C_nH_{2n+2}}$), which are **saturated** because they cannot take up any more hydrogen. With one double bond they are **alkenes** ($\mathrm{C_nH_{2n}}$), with a triple bond **alkynes** ($\mathrm{C_nH_{2n-2}}$). These two groups are **unsaturated**. The formulae apply to molecules without rings.
+**2. Hydrocarbons.** The simplest organic compounds are made of carbon and hydrogen. If there are only single bonds between the carbons, they are **alkanes** ($\mathrm{C_nH_{2n+2}}$), which are **saturated** because they cannot take up any more hydrogen. With one double bond they are **alkenes** ($\mathrm{C_nH_{2n}}$), with a triple bond **alkynes** ($\mathrm{C_nH_{2n-2}}$). These two groups are **unsaturated**. The formulas apply to molecules without rings.
 
 The alkanes form a **homologous series**: each member has one $\mathrm{CH_2}$ group more than the one before. The properties change gradually:
 
@@ -164,7 +164,7 @@ $M = 4 \cdot 12 + 8 \cdot 1 + 2 \cdot 16 = 88\,\mathrm{g/mol}$, $m = 0.10\,\math
 
 - Carbon forms four covalent bonds and chains; structure determines properties.
 - Isomers: the same molecular formula, different structures (ethanol and methoxymethane, $\mathrm{C_2H_6O}$).
-- Alkanes $\mathrm{C_nH_{2n+2}}$ (saturated), alkenes $\mathrm{C_nH_{2n}}$, alkynes $\mathrm{C_nH_{2n-2}}$ (unsaturated); the formulae apply to molecules without rings. In a homologous series the boiling point rises with the length of the chain.
+- Alkanes $\mathrm{C_nH_{2n+2}}$ (saturated), alkenes $\mathrm{C_nH_{2n}}$, alkynes $\mathrm{C_nH_{2n-2}}$ (unsaturated); the formulas apply to molecules without rings. In a homologous series the boiling point rises with the length of the chain.
 - Functional groups: $-\mathrm{OH}$ alcohols, $\mathrm{C{=}O}$ ketones, $-\mathrm{COOH}$ carboxylic acids, $-\mathrm{COO}-$ esters. Hydrogen bonds raise the boiling point.
 - Reactions: addition (alkenes, bromine water), substitution (alkanes, light), elimination, esterification (equilibrium), combustion to $\mathrm{CO_2}$ and $\mathrm{H_2O}$.
 - From the mass fractions and the molar mass you find the molecular formula; in combustion $n(\mathrm{CO_2})$ = number of C times $n(\text{fuel})$.

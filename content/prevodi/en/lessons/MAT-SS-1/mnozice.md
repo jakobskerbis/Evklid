@@ -33,7 +33,7 @@ Both describe the same set. The order and repetition of elements do not matter: 
 
 Every set is a subset of itself ($A \subseteq A$), and the empty set is a subset of every set ($\emptyset \subseteq A$). Note the difference: the sign $\in$ connects an *element* with a set, while the sign $\subseteq$ connects a *set* with a set. That is why $2 \in \{1, 2, 3\}$, but $\{2\} \subseteq \{1, 2, 3\}$.
 
-All the subsets of a set $A$ together form its **power set** $\mathcal{P}(A)$. The set $\{a, b\}$ has the subsets $\emptyset$, $\{a\}$, $\{b\}$ and $\{a, b\}$, so $\mathcal{P}(\{a, b\}) = \{\emptyset, \{a\}, \{b\}, \{a, b\}\}$. (Higher level) A set with $n$ elements has exactly $2^n$ subsets, here $2^2 = 4$.
+All the subsets of a set $A$ together form its **power set** $\mathcal{P}(A)$. The set $\{a, b\}$ has the subsets $\emptyset$, $\{a\}$, $\{b\}$ and $\{a, b\}$, so $\mathcal{P}(\{a, b\}) = \{\emptyset, \{a\}, \{b\}, \{a, b\}\}$. (Higher Level) A set with $n$ elements has exactly $2^n$ subsets, here $2^2 = 4$.
 
 :::premisli
 Why is the empty set a subset of every set $A$? Use the implication “if $x \in \emptyset$, then $x \in A$” to help you.
@@ -62,7 +62,7 @@ In logic we have $\neg(A \wedge B) \equiv \neg A \vee \neg B$. Predict what the 
 $(A \cap B)^c = A^c \cup B^c$. An element is not in both at once exactly when it is missing from at least one. Conjunction changes into disjunction, intersection into union.
 :::
 
-**6. Rules (Higher level).**
+**6. Rules (Higher Level).**
 
 - Union and intersection are commutative: $A \cup B = B \cup A$ and $A \cap B = B \cap A$. The difference is not: usually $A \setminus B \neq B \setminus A$.
 - We can write a difference using a complement: $A \setminus B = A \cap B^c$.
@@ -125,7 +125,7 @@ Complement: $X^c = \{x \in \mathcal{U} \mid x \notin X\}$. Intersection and unio
 7. We also check by counting: $|A \cup B| = 6 + 4 - 2 = 8$, so $|(A \cup B)^c| = 12 - 8 = 4$. We do indeed have four elements.
 8. Answer: $A \cap B = \{6, 12\}$, $A \cup B = \{2, 3, 4, 6, 8, 9, 10, 12\}$ and $(A \cup B)^c = A^c \cap B^c = \{1, 5, 7, 11\}$.
 
-### Example 3 (harder, now it's your turn)
+### Example 3 (harder): your turn
 
 In a survey every student said which types of apps they use every day: for chat (set $K$), for short videos (set $V$) or for music (set $G$). Everyone uses at least one type. Chat is used by $22$ students, videos by $18$ and music by $15$. Chat and videos are used by $9$ students, chat and music by $7$, videos and music by $6$ (these include those who also use the third type). All three types are used by $3$ students. How many students took part, and how many use exactly one type?
 
@@ -143,7 +143,7 @@ $|K \cup V \cup G| = |K| + |V| + |G| - |K \cap V| - |K \cap G| - |V \cap G| + |K
 3. Exactly one type: from everyone in the circle we subtract the regions with two or three types already filled in. Only chat $22 - (6 + 4 + 3) = 22 - 13 = 9$, only videos $18 - (6 + 3 + 3) = 18 - 12 = 6$, only music $15 - (4 + 3 + 3) = 15 - 10 = 5$.
 4. Altogether: $9 + 6 + 5 + 6 + 4 + 3 + 3 = 36$ students.
 5. We check with the formula: $22 + 18 + 15 - 9 - 7 - 6 + 3 = 55 - 22 + 3 = 36$.
-6. Now it's your turn: from the third step calculate how many students use exactly one type of app.
+6. Your turn: from the third step calculate how many students use exactly one type of app.
 
 :::premisli
 How many students use exactly one type of app?
@@ -166,7 +166,7 @@ $9 + 6 + 5 = 20$. $36$ students took part, and $20$ of them use exactly one type
 - **Subset** $A \subseteq B$: every element of the set $A$ is also in $B$.
 - We always have $A \subseteq A$ and $\emptyset \subseteq A$.
 - All the subsets form the **power set** $\mathcal{P}(A)$.
-- (Higher level) A set with $n$ elements has $2^n$ subsets.
+- (Higher Level) A set with $n$ elements has $2^n$ subsets.
 
 | operation | the element is |
 |:-:|:-:|
@@ -178,7 +178,7 @@ $9 + 6 + 5 = 20$. $36$ students took part, and $20$ of them use exactly one type
 - Sets are **disjoint** if $A \cap B = \emptyset$.
 - Union and intersection are commutative, the difference is not.
 
-**De Morgan** (Higher level):
+**De Morgan** (Higher Level):
 
 $$(A \cup B)^c = A^c \cap B^c$$
 
@@ -196,8 +196,8 @@ $$|A \cup B| = |A| + |B| - |A \cap B|$$
 - $A \cup B$: in $A$ or in $B$; $A \cap B$: in $A$ and in $B$ (learn by heart)
 - $A \setminus B$: in $A$, not in $B$; $A^c$: in $\mathcal{U}$, not in $A$ (learn by heart)
 - $|A \cup B| = |A| + |B| - |A \cap B|$ (learn by heart)
-- Higher level: $(A \cup B)^c = A^c \cap B^c$ and $(A \cap B)^c = A^c \cup B^c$ (learn by heart)
-- Higher level: a set with $n$ elements has $2^n$ subsets (learn by heart)
+- Higher Level: $(A \cup B)^c = A^c \cap B^c$ and $(A \cap B)^c = A^c \cup B^c$ (learn by heart)
+- Higher Level: a set with $n$ elements has $2^n$ subsets (learn by heart)
 
 **Postopek**
 1. Determine the universal set $\mathcal{U}$ and list the elements of the given sets.
@@ -246,7 +246,7 @@ d) Is it true that $A \subseteq B$? Justify your answer. (1 mark)
 
 **Točkovanje:** a) 1 mark for $A$, 1 mark for $B$; b) 1 mark for the elements correctly entered in the intersection and in the regions “only $A$” and “only $B$”, 1 mark for the elements outside both circles; c) 1 mark for $A \cap B$ and $B \setminus A$, 1 mark for $(A \cup B)^c$; d) 1 mark for the answer “no” with the counterexample $2$.
 
-### Question 3 (Higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The universal set is $\mathcal{U} = \{1, 2, 3, \dots, 12\}$. Consider the sets $A = \{x \in \mathcal{U} \mid x \text{ divides } 12\}$, $B = \{x \in \mathcal{U} \mid x \text{ is an even number}\}$ and $C = \{x \in \mathcal{U} \mid x < 6\}$.
 
@@ -289,7 +289,7 @@ For finite sets we have $|A \cup B| = |A| + |B| - |A \cap B|$. The sum $|A| + |B
 ### Oral question 3
 
 :::premisli
-(Higher level) Write down De Morgan's laws for sets and justify one of them.
+(Higher Level) Write down De Morgan's laws for sets and justify one of them.
 ---
 De Morgan's laws are $(A \cup B)^c = A^c \cap B^c$ and $(A \cap B)^c = A^c \cup B^c$. An element $x$ is in $(A \cup B)^c$ exactly when it is not in $A$ and at the same time not in $B$. This means that $x \in A^c$ and $x \in B^c$, so $x \in A^c \cap B^c$. Since this holds for every element of the universal set, the sets $(A \cup B)^c$ and $A^c \cap B^c$ are equal.
 :::

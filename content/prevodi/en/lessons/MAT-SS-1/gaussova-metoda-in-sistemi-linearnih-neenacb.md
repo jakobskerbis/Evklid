@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests Gaussian elimination and systems of linear inequalities only at the higher level.*
+*(Higher Level) The Matura tests Gaussian elimination and systems of linear inequalities only at the Higher Level.*
 
 Scene one: after a basketball game the coach reads out the statistics. The team scored $30$ baskets and $58$ points in all. There were twice as many two-point baskets as successful free throws. How many three-pointers were there?
 
@@ -181,7 +181,7 @@ napis: 7,2; 7,6 | y = x | levo | rdeča
 6. The largest $y$: at $y = 5$ we would need $x > 5$ and $x \le 5$, which is impossible. At $y = 4$, $x = 5$ and $x = 6$ work.
 7. Answer: the region is the triangle in the drawing without the dashed side; the plan $(4, 4)$ does not work; the maximum is $4$ hours of strength training (for example with $5$ or $6$ hours of running).
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Solve the system $x - y + z = 1$, $2x + y - z = 5$, $4x - y + z = 7$.
 
@@ -232,10 +232,10 @@ You get $0 = 0$, so there are infinitely many solutions. We choose $z = t$: $y =
 ## Ponovitev
 
 **Formule**
-- Triangular form: remove $x$ from the 2nd and 3rd equations, then $y$ from the 3rd (by heart)
-- $0 = c$, $c \ne 0$: no solution; otherwise $0 = 0$: infinitely many solutions (by heart)
-- System of inequalities: the solution is the intersection (by heart)
-- $ax + by = c$ is the boundary; $\le$, $\ge$ solid, $<$, $>$ dashed (by heart)
+- Triangular form: remove $x$ from the 2nd and 3rd equations, then $y$ from the 3rd (learn by heart)
+- $0 = c$, $c \ne 0$: no solution; otherwise $0 = 0$: infinitely many solutions (learn by heart)
+- System of inequalities: the solution is the intersection (learn by heart)
+- $ax + by = c$ is the boundary; $\le$, $\ge$ solid, $<$, $>$ dashed (learn by heart)
 
 **Postopek**
 1. Use equivalent transformations to bring the system into triangular form.
@@ -251,7 +251,7 @@ You get $0 = 0$, so there are infinitely many solutions. We choose $z = t$: $y =
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 7 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 7 marks, Paper 1 (no calculator)
 
 The following system of equations is given
 
@@ -276,7 +276,7 @@ b) We replace the third equation with the equation $3x + 3z = 15$, and the first
 
 **Točkovanje:** a) 1 mark for the equations $y + z = 1$ and $y + 7z = 13$ ($x$ removed), 1 mark for the triangular form or $6z = 12$, 1 mark for $z = 2$ and $y = -1$, 1 mark for $x = 3$; b) 1 mark for the repeated equation $y + z = 1$, 1 mark for the row $0 = 0$ and the conclusion that there are infinitely many solutions, 1 mark for writing the solutions $(5 - t, 1 - t, t)$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 For a charity stall, students prepare $x$ trays of pastries and $y$ trays of sandwiches. At most $9$ trays fit on the stall. A tray of pastries takes $2$ hours of work and a tray of sandwiches $1$ hour, and they have at most $14$ hours available. They must prepare at least $2$ trays of sandwiches, and more than zero trays of pastries.
 
@@ -324,7 +324,7 @@ napis: 8,5; 2,5 | y = 2 | sredina | rdeča
 ### Oral question 1
 
 :::premisli
-(higher level) Describe Gaussian elimination for a system of three linear equations in three unknowns and list the allowed transformations.
+(Higher Level) Describe Gaussian elimination for a system of three linear equations in three unknowns and list the allowed transformations.
 ---
 We use equivalent transformations to bring the system into triangular form. With the first equation we remove $x$ from the second and third, then with the new second equation we remove $y$ from the third. From the last equation we calculate $z$, then by back substitution also $y$ and $x$. The allowed transformations are changing the order of the equations, multiplying an equation by a number other than $0$, and adding a multiple of one equation to another. These transformations do not change the set of solutions, and at the end we check in the original equations.
 :::
@@ -332,7 +332,7 @@ We use equivalent transformations to bring the system into triangular form. With
 ### Oral question 2
 
 :::premisli
-(higher level) In Gaussian elimination, how do we recognise that a system has no solution or has infinitely many solutions? Explain geometrically as well.
+(Higher Level) In Gaussian elimination, how do we recognise that a system has no solution or has infinitely many solutions? Explain geometrically as well.
 ---
 If during the elimination we get a row $0 = c$ with $c \ne 0$, the system has no solution, because no triple satisfies this equality. If there is no contradictory row but we get a row $0 = 0$, this row adds no condition and the system has infinitely many solutions. We then choose one unknown as the parameter $t$ and express the other two in terms of it (if there are two such rows, there are two parameters). Geometrically, each equation in three unknowns determines a plane in space. Three planes can have one common point, no common point or a common line (if they coincide, even the whole plane), which corresponds to one solution, no solution and infinitely many solutions.
 :::
@@ -340,7 +340,7 @@ If during the elimination we get a row $0 = c$ with $c \ne 0$, the system has no
 ### Oral question 3
 
 :::premisli
-(higher level) Explain how we solve a system of linear inequalities in two unknowns graphically, and justify the use of a test point.
+(Higher Level) Explain how we solve a system of linear inequalities in two unknowns graphically, and justify the use of a test point.
 ---
 Each inequality $ax + by < c$ in which $a$ and $b$ are not both $0$ has as its solution a half-plane bounded by the line $ax + by = c$. We draw the boundary solid for $\le$ or $\ge$ and dashed for $<$ or $>$, because the points on the boundary are solutions only for a non-strict inequality. We choose the side of the half-plane with a test point that is not on the line. The expression $ax + by - c$ has the same sign on the whole half-plane, since it could change sign only on the line. The solution of the system is the intersection of all the half-planes, which we check with a point in the interior.
 :::

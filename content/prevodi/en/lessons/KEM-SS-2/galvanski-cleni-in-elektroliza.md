@@ -240,7 +240,7 @@ $m = \dfrac{M \cdot I \cdot t}{z \cdot F}$, so $t = \dfrac{m \cdot z \cdot F}{M 
    $$t = \frac{1.00 \cdot 2 \cdot 96\,500}{63.55 \cdot 0.50} \approx 6074\,\mathrm{s}$$
 6. Answer: in half an hour, $0.296\,\mathrm{g}$ of copper is deposited on the key. For $1.00\,\mathrm{g}$ the current would have to flow for $6074\,\mathrm{s}$, about $101\,\mathrm{min}$.
 
-### Example 5: now you
+### Example 5: your turn
 
 A fence is made of galvanised steel. Where the zinc layer is scratched, zinc and iron are in contact in the rain. Which metal is the anode, and what is the voltage of such a cell?
 

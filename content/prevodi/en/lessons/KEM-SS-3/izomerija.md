@@ -16,7 +16,7 @@ Structure decides the boiling point and even whether a medicine works in the bod
 
 ## Razlaga
 
-We will build up the material in blocks. After each block there is a short test; answer it before you go on.
+We will build up the material in blocks. After each block there is a quick test; answer it before you go on.
 
 **Block 1: what an isomer is.** **Isomers** are compounds with the same molecular formula and a different structure. Both conditions must hold. Butane and 2-methylpropane are isomers: both are $\mathrm{C_4H_{10}}$, but the atoms are connected differently.
 
@@ -156,7 +156,7 @@ $M(\mathrm{C}_n\mathrm{H}_{2n+2}) = 12n + (2n + 2) = 14n + 2$
 4. The most branched one is 2,2-dimethylpropane. It is the most spherical and has the smallest contact surface and the weakest dispersion forces.
 5. Answer: the compound is pentane, 2-methylbutane or 2,2-dimethylpropane; 2,2-dimethylpropane has the lowest boiling point.
 
-### Example 4: now you
+### Example 4: your turn
 
 Does 3-methylhexane $\mathrm{CH_3{-}CH_2{-}CH(CH_3){-}CH_2{-}CH_2{-}CH_3}$ have enantiomers?
 

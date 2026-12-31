@@ -56,7 +56,7 @@ Why can the mean never be greater than the largest data value?
 In fair sharing nobody can get more than the richest one had. If every share were greater than the largest data value, the sum of the shares would be greater than the sum of the data, but the sum does not change when sharing.
 :::
 
-**6. The effect of an outlier.** Five friends get $10$, $12$, $8$, $10$ and $60$ euros of pocket money a week. The sum is $100$ €, the mean $100 : 5 = 20$ €. But four of the five get at most $12$ €. A single large value has raised the mean a lot. So with a mean, always look at the data themselves too.
+**6. The effect of an outlier.** Five friends get €$10$, €$12$, €$8$, €$10$ and €$60$ of pocket money a week. The sum is €$100$, the mean $100 : 5 = 20$ euros. But four of the five get at most €$12$. A single large value has raised the mean a lot. So with a mean, always look at the data themselves too.
 
 ## Rešeni primeri
 
@@ -123,7 +123,7 @@ sum of the data $= \bar{x} \cdot n$
 4. Let us check: $\dfrac{312 + 88}{5} = \dfrac{400}{5} = 80$.
 5. Answer: Nika must score $88$ points on the fifth test.
 
-### Example 4: now you
+### Example 4: your turn
 
 Five basketball players have an average height of $186\,\text{cm}$. The coach replaces a player who is $178\,\text{cm}$ tall with a player who is $193\,\text{cm}$ tall. What is the new average height of the team?
 
@@ -174,9 +174,9 @@ So the arithmetic mean is **the height at which the bars even out** when you mov
 
 ## Drugače: Iz vsakdanjega življenja
 
-Four friends go for a pizza. They pay the bill together, and each one puts in something: Ana $9$ €, Bor $6$ €, Cene $12$ € and Dana $5$ €. Altogether $32$ €. It would be fair for everyone to pay the same, that is $32 : 4 = 8$ €.
+Four friends go for a pizza. They pay the bill together, and each one puts in something: Ana €$9$, Bor €$6$, Cene €$12$ and Dana €$5$. Altogether €$32$. It would be fair for everyone to pay the same, that is $32 : 4 = 8$ euros.
 
-Who owes whom? Ana paid $1$ € too much, Cene $4$ € too much. Bor paid $2$ € too little, Dana $3$ € too little. The overpaid amount is $1 + 4 = 5$ €, the underpaid amount $2 + 3 = 5$ €. Bor and Dana together hand over $5$ €: Ana gets $1$ €, Cene $4$ €. Then everyone has paid exactly the mean.
+Who owes whom? Ana paid €$1$ too much, Cene €$4$ too much. Bor paid €$2$ too little, Dana €$3$ too little. The overpaid amount is $1 + 4 = 5$ euros, the underpaid amount $2 + 3 = 5$ euros. Bor and Dana together hand over €$5$: Ana gets €$1$, Cene €$4$. Then everyone has paid exactly the mean.
 
 The average fuel consumption of a car or the average speed on a trip works in a similar way: the actual values vary, and the mean tells you what the value would be if it were the same all the time.
 

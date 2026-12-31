@@ -149,7 +149,7 @@ $\mathrm{N_2H_4}$: equation $2x + 4 \cdot (+1) = 0$; $\mathrm{N_2O_4}$: equation
 5. There are two nitrogen atoms in $\mathrm{N_2O_4}$. Each goes down from $+4$ to $0$, so it gains $4$ electrons: $2 \cdot 4 = 8$ electrons in total.
 6. Answer: nitrogen has $-2$ in hydrazine, $+4$ in the tetroxide and $0$ in nitrogen gas. Hydrazine loses $8$ electrons, and the tetroxide gains exactly the same number. The match is no coincidence: electrons do not disappear, they only pass from one atom to another. We look at these reactions in the next lesson.
 
-### Example 4: now you
+### Example 4: your turn
 
 The clouds of Venus are made of droplets of sulfuric acid $\mathrm{H_2SO_4}$. Find the oxidation number of sulfur.
 

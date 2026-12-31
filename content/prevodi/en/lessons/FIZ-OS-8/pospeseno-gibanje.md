@@ -58,7 +58,7 @@ So the distance grows with the **square of the time**: twice the time means four
 
 In the simulation “Accelerated motion and graphs” below, set the initial speed to $0$ and the acceleration to $2\,\mathrm{m/s^2}$, choose the graph $v(t)$ and press “Drive”. Notice: the graph $v(t)$ is a straight line from the origin, while the dots showing the position of the car every second are further and further apart.
 
-**5. Falling without air.** A body that you let go of falls with uniform acceleration if air resistance can be neglected. This kind of falling is called **free fall**; you will learn about it in more detail in year 9. Its acceleration is $g$, the same $g$ that you know from weight: on Earth $9.81\,\mathrm{N/kg} = 9.81\,\mathrm{m/s^2}$, often rounded to $10\,\mathrm{m/s^2}$ in exercises. On the Moon $g$ is approximately $1.6\,\mathrm{m/s^2}$, on Mars approximately $3.7\,\mathrm{m/s^2}$. In the formulas we substitute $g$ for $a$.
+**5. Falling without air.** A body that you let go of falls with uniform acceleration if air resistance can be neglected. This kind of falling is called **free fall**; you will learn about it in more detail in Year 9 of primary school. Its acceleration is $g$, the same $g$ that you know from weight: on Earth $9.81\,\mathrm{N/kg} = 9.81\,\mathrm{m/s^2}$, often rounded to $10\,\mathrm{m/s^2}$ in exercises. On the Moon $g$ is approximately $1.6\,\mathrm{m/s^2}$, on Mars approximately $3.7\,\mathrm{m/s^2}$. In the formulas we substitute $g$ for $a$.
 
 ## Rešeni primeri
 
@@ -117,7 +117,7 @@ $s = \dfrac{g \cdot t^2}{2}$, hence $t^2 = \dfrac{2s}{g}$; then $v = g \cdot t$
 3. **(b) Moon.** $t^2 = \dfrac{2 \cdot 20}{1.6} = \dfrac{40}{1.6} = 25$, so $t = \sqrt{25} = 5\,\text{s}$. Speed at the ground: $v = g t = 1.6 \cdot 5 = 8\,\mathrm{m/s}$.
 4. **Answer.** On the Moon the stone falls for $5\,\text{s}$ and hits the bottom at a speed of $8\,\mathrm{m/s}$. On Earth it would fall from the same height for only $2\,\text{s}$ and land at $20\,\mathrm{m/s}$. Because the acceleration on the Moon is smaller, the stone falls for longer and lands at a lower speed.
 
-### Example 4: now you
+### Example 4: your turn
 
 Let us return to the rocket from the introduction. It accelerates from rest with an acceleration of $4\,\mathrm{m/s^2}$. What is its speed after $10\,\text{s}$ and how high is it then? Assume that the acceleration is the same all the time.
 

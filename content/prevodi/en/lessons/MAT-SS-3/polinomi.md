@@ -16,7 +16,7 @@ If you persevered, you found three moments: $t = 1$, $t = 2$ and $t = 3$. Two qu
 
 ## Razlaga
 
-We build up the material in blocks. Each block ends with a short test.
+We build up the material in blocks. Each block ends with a quick test.
 
 **Block 1: a polynomial.** The expression $f(t)$ from the puzzle is a **polynomial**: a sum of terms of the form number times a power of the variable with exponent $0, 1, 2, \dots$. In general we write it as
 
@@ -165,7 +165,7 @@ Integer zeros are among the divisors of the constant term; when you find a zero 
 6. The zero $t = -1$ is before the start of the correction, so it makes no sense in this problem.
 7. Answer: the probe is on its orbit $3$ minutes and $5$ minutes after the start of the correction.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Determine the quotient and the remainder when $p(x) = 2x^3 + x^2 - 8x + 1$ is divided by $x + 2$.
 
@@ -241,10 +241,10 @@ $$p(x) = q(x)\,k(x) + r(x)$$
 ## Ponovitev
 
 **Formule**
-- $p(x) = q(x)\,k(x) + r(x)$, remainder of lower degree (know by heart)
-- the remainder when dividing by $x - a$ is $p(a)$ (know by heart)
-- $p(a) = 0 \iff (x - a)$ divides $p(x)$ (know by heart)
-- for integer coefficients the integer zeros are divisors of the constant term $a_0$, with both signs (know by heart)
+- $p(x) = q(x)\,k(x) + r(x)$, remainder of lower degree (learn by heart)
+- the remainder when dividing by $x - a$ is $p(a)$ (learn by heart)
+- $p(a) = 0 \iff (x - a)$ divides $p(x)$ (learn by heart)
+- for integer coefficients the integer zeros are divisors of the constant term $a_0$, with both signs (learn by heart)
 
 **Postopek**
 1. Write down the coefficients of all the powers, with $0$ for the missing ones.
@@ -294,7 +294,7 @@ c) Determine the quotient and the remainder when the polynomial $p$ is divided b
 
 **Točkovanje:** a) 1 mark for $p(3) = 0$; b) 1 mark for the quotient $2x^2 + 3x - 2$, 1 mark for the zeros $\frac{1}{2}$ and $-2$, 1 mark for the factorisation into linear factors; c) 1 mark for the correct first step of the division, 1 mark for the quotient $2x - 3$, 1 mark for the remainder $-9x + 3$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 From a rectangular piece of cardboard measuring $16\,\mathrm{cm}$ by $10\,\mathrm{cm}$ we cut out equal squares with side $x$ (in centimetres) from all four corners and fold the edges up. This makes an open box.
 

@@ -160,7 +160,7 @@ $X \Rightarrow Y \;\equiv\; \neg Y \Rightarrow \neg X$ (contrapositive). The con
 5. The contrapositive is equivalent: $\neg(\neg B) \Rightarrow \neg A$, that is, $B \Rightarrow \neg A$.
 6. Answer: the colleague is wrong. The sentence equivalent to the rule is “If we pour concrete, it is not below $5\,^\circ\text{C}$ outside.”
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A bricklayer says: “It is not true that the wall is dry and level.” Does this mean the same as “The wall is not dry or the wall is not level”? Check whether $\neg(A \wedge B) \equiv \neg A \vee \neg B$ holds.
 

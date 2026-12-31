@@ -159,7 +159,7 @@ $n(\mathrm{glucose}) = \dfrac{n(\mathrm{ATP})}{\text{ATP per glucose}}$
 4. Comparison: $\dfrac{30}{2} = 15$. For the same work the anaerobic route uses $15$ times more glucose, so glycogen runs out quickly in sprints.
 5. Answer: anaerobically $30\,\mathrm{mmol}$ of glucose and $60\,\mathrm{mmol}$ of lactate, aerobically only $2\,\mathrm{mmol}$ of glucose.
 
-### Example 4 – now you: a rower's breathing
+### Example 4: your turn – a rower's breathing
 
 At rest a rower breathes in $12$ times per minute, $0.5\,\mathrm{L}$ each time. During a race he breathes in $40$ times per minute, $2.5\,\mathrm{L}$ each time. How many times does his minute ventilation increase?
 

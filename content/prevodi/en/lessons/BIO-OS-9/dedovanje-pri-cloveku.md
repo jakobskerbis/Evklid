@@ -157,7 +157,7 @@ A deaf child is $gg$: one $g$ comes from the mother and one from the father. The
 5. The first child being deaf does not change the probability for the second: every fertilisation is a new event.
 6. Answer: both parents are $Gg$; the second child will be able to hear with a probability of $75\,\%$.
 
-### Example 4 – your turn: a karyogram
+### Example 4: your turn – a karyogram
 
 A laboratory examines cells from the amniotic fluid. In the karyogram it counts $47$ chromosomes, with three at pair 21. The sperm cell had the usual $23$ chromosomes. How many chromosomes did the egg cell have, and what is the condition?
 

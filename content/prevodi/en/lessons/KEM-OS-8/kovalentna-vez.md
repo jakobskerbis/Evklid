@@ -148,7 +148,7 @@ $v = 8 - z$; each line is one shared pair, a double bond counts as two bonds
 5. We check carbon: $2 \cdot 4 = 8$. We check oxygen: $4 + 2 \cdot 2 = 8$.
 6. Answer: there are two double bonds in the $\mathrm{CO_2}$ molecule; carbon has no lone pairs, each oxygen has two.
 
-### Example 4: now you – nitrogen in racing tyres
+### Example 4: your turn – nitrogen in racing tyres
 
 Formula 1 tyres are filled with nitrogen $\mathrm{N_2}$ instead of air. What kind of bond joins the nitrogen atoms?
 

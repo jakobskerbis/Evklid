@@ -11,6 +11,7 @@
 "vsako število (graf leži na osi x)":"every number (the graph lies on the x-axis)",
 "ni je (graf je vzporeden z osjo x)":"there is none (the graph is parallel to the x-axis)",
 "kaj se zgodi z grafom, če k spremeniš v negativno število? Kateri k da premico, ki gre skozi (0, 0) in (2, 4)?":"what happens to the graph if you change k to a negative number? Which k gives the line through (0, 0) and (2, 4)?",
+"tri":"three",
 "<div class=\"demo-eq\">⟨1⟩</div>\n      <p><span class=\"dot dot-a\"></span> ⟨2⟩ + <span class=\"dot dot-b\"></span> ⟨3⟩ = <span class=\"dot dot-c\"></span> ⟨4⟩, zato je c = √⟨5⟩ ⟨6⟩.</p>\n      <p class=\"muted\">⟨7⟩</p>":"<div class=\"demo-eq\">⟨1⟩</div>\n      <p><span class=\"dot dot-a\"></span> ⟨2⟩ + <span class=\"dot dot-b\"></span> ⟨3⟩ = <span class=\"dot dot-c\"></span> ⟨4⟩, so c = √⟨5⟩ ⟨6⟩.</p>\n      <p class=\"muted\">⟨7⟩</p>",
 "Celoštevilske stranice: to je pitagorejska trojica.":"Whole-number sides: this is a Pythagorean triple.",
 "Hipotenuza ni celo število. Poišči a in b, pri katerih je (namig: 6 in 8, 5 in 12).":"The hypotenuse is not a whole number. Find a and b for which it is (hint: 6 and 8, 5 and 12).",

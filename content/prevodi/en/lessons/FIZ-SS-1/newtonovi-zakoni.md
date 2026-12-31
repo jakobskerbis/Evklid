@@ -210,7 +210,7 @@ puščica: 1,2; 6,86 -> 1,2; 7,7 | F_r = 84 N | desno | rdeča
 podnapis: The arrow of the normal force is 84 N longer than the arrow of the weight (the dashed line shows the height of 686 N); the excess is the resultant, which points upwards, in the direction of the acceleration.
 :::
 
-### Example 4 – now you: a rocket launch
+### Example 4: your turn – a rocket launch
 
 According to SpaceX data for the Falcon 9 Block 5, the rocket has a mass of $549\,\mathrm{t}$ at lift-off, and near the ground its engines push it upwards with a force of approximately $7.6\,\mathrm{MN}$. What is its acceleration at the first moment? Neglect air resistance, $g = 9.8\,\mathrm{m/s^2}$.
 

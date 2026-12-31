@@ -132,7 +132,7 @@ $\text{percentage} = \dfrac{n}{N} \cdot 100\,\%$
 4. We cannot be certain about the remaining $10$ seeds: they may have died, or they may need different conditions.
 5. Answer: the seeds were alive in a dormant state; $80\,\%$ were certainly alive.
 
-### Example 4: now you
+### Example 4: your turn
 
 The mountain hare in the Alps is greyish brown in summer and white in winter. Snow lies there for about five months, and the hare is hunted by the golden eagle and the fox, which search for prey by sight.
 

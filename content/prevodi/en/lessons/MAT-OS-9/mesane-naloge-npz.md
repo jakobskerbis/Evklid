@@ -10,7 +10,7 @@ The phone you want costs $300\,€$. In January the shop lowers its price by $20
 
 Most people say “yes” without calculating. The right answer is “no”: after the reduction it costs $240\,€$, and after the increase $288\,€$. The second time we calculated $20\,\%$ of a smaller base: of $240\,€$, not of $300\,€$.
 
-The problems in the NPZ (national assessment) are exactly like this. Each one takes something from several years of maths: percentages from Year 7, equations from Year 8, solids from Year 9. The traps are small: the wrong base, the diameter instead of the radius, a forgotten unit conversion. Below we go through all the topics in turn, using problems from building sites and the home workshop.
+The problems in the NPZ (national assessment) are exactly like this. Each one takes something from several years of maths: percentages from Year 7 of primary school, equations from Year 8, solids from Year 9. The traps are small: the wrong base, the diameter instead of the radius, a forgotten unit conversion. Below we go through all the topics in turn, using problems from building sites and the home workshop.
 
 ## Razlaga
 
@@ -40,9 +40,9 @@ The same: $300 \cdot 1.2 = 360$ and $360 \cdot 0.8 = 288$, so $288\,€$. In mul
 
 *Hitro vprašanje:* how much does it cost to hire it for $3$ days? *($15 \cdot 3 + 20 = 65\,€$.)*
 
-**Block 3: Pythagoras' theorem.** A bricklayer checks whether the corner of the foundations is a right angle like this: he measures $60\,\mathrm{cm}$ along one string and $80\,\mathrm{cm}$ along the other. The distance between the marks must be exactly $100\,\mathrm{cm}$, since $60^2 + 80^2 = 100^2$. The sketch in words: two legs at the corner and the hypotenuse slanting across it. The hypotenuse lies opposite the right angle and is always the longest side.
+**Block 3: Pythagoras' theorem.** A bricklayer checks whether the corner of the foundations is a right angle like this: he measures $60\,\mathrm{cm}$ along one string and $80\,\mathrm{cm}$ along the other. The distance between the marks must be exactly $100\,\mathrm{cm}$, since $60^2 + 80^2 = 100^2$. The sketch in words: two shorter sides at the corner and the hypotenuse slanting across it. The hypotenuse lies opposite the right angle and is always the longest side.
 
-*Hitro vprašanje:* the legs measure $6\,\mathrm{dm}$ and $8\,\mathrm{dm}$. How long is the hypotenuse? *($\sqrt{36 + 64} = 10\,\mathrm{dm}$.)*
+*Hitro vprašanje:* the two shorter sides measure $6\,\mathrm{dm}$ and $8\,\mathrm{dm}$. How long is the hypotenuse? *($\sqrt{36 + 64} = 10\,\mathrm{dm}$.)*
 
 **Block 4: solids and units.** The volume of a prism and a cylinder is the base area times the height: $V = O \cdot v$, for a cylinder $V = \pi r^2 v$. A pyramid and a cone have a third of that. Into the formula you always substitute the **radius**, not the diameter. Watch the units: between neighbouring units (mm, cm, dm, m) you convert lengths with $10$, areas with $100$, volumes with $1000$. We have $1\,\mathrm{m^2} = 10\,000\,\mathrm{cm^2}$ and $1\,\mathrm{dm^3} = 1\,\mathrm{L}$, so $1\,\mathrm{m^3} = 1000\,\mathrm{L}$.
 
@@ -70,15 +70,15 @@ A ladder is $5\,\mathrm{m}$ long. Its bottom end stands $1.4\,\mathrm{m}$ from t
 **Iščemo:** the height $b$ that the ladder reaches
 
 :::formula
-Pythagoras' theorem, we are looking for a leg: $b = \sqrt{c^2 - a^2}$
+Pythagoras' theorem, we are looking for a shorter side: $b = \sqrt{c^2 - a^2}$
 :::
 
 **Rešitev:**
 
 1. The ladder is the hypotenuse, because it lies opposite the right angle between the wall and the ground.
-2. $c^2 - a^2 = 25 - 1.96 = 23.04$, in $\mathrm{m^2}$. We subtract because we are looking for a leg.
+2. $c^2 - a^2 = 25 - 1.96 = 23.04$, in $\mathrm{m^2}$. We subtract because we are looking for a shorter side.
 3. $b = \sqrt{23.04} = 4.8$, so $4.8\,\mathrm{m}$.
-4. We check: $4.8\,\mathrm{m}$ is less than $5\,\mathrm{m}$, the leg is shorter than the hypotenuse.
+4. We check: $4.8\,\mathrm{m}$ is less than $5\,\mathrm{m}$, the side we found is shorter than the hypotenuse.
 5. Answer: the ladder reaches $4.8\,\mathrm{m}$ high.
 
 ### Example 2: tiles for a bathroom
@@ -148,14 +148,14 @@ $x = 75 : 15 = 5$ days. Check: $15 \cdot 5 + 20 = 95\,€$.
 - **Diameter instead of radius.** In $V = \pi r^2 v$ you substitute $40\,\mathrm{cm}$ instead of $20\,\mathrm{cm}$ and get four times too much concrete. First write down $r = d : 2$.
 - **Areas and volumes treated like lengths.** “$1\,\mathrm{m^2} = 100\,\mathrm{cm^2}$” is wrong. A square with side $1\,\mathrm{m}$ contains $100 \cdot 100 = 10\,000$ small squares with side $1\,\mathrm{cm}$.
 - **Rounding down with whole items.** $5.87$ boxes is not $5$ boxes. With bags, boxes, boards and buses you round up, otherwise you run out.
-- **Adding when looking for a leg.** For the ladder a pupil calculates $\sqrt{25 + 1.96}$ and gets more than $5\,\mathrm{m}$. A leg is shorter than the hypotenuse, so you subtract.
+- **Adding when looking for a shorter side.** For the ladder a pupil calculates $\sqrt{25 + 1.96}$ and gets more than $5\,\mathrm{m}$. The side you want is shorter than the hypotenuse, so you subtract.
 
 ## Povzetek
 
 - First read: data with units, a sketch, what we are looking for, which topic.
 - Percentages: a reduction of $20\,\%$ means multiplying by $0.8$, an increase of $20\,\%$ means multiplying by $1.2$; you multiply successive changes.
 - Linear function $y = kx + n$: $k$ is the change per unit, $n$ the y-intercept; when the value is known, you solve an equation.
-- Pythagoras' theorem: $c^2 = a^2 + b^2$; for a leg you subtract.
+- Pythagoras' theorem: $c^2 = a^2 + b^2$; for a shorter side you subtract.
 - Solids: $V = O \cdot v$ (prism, cylinder), a third of that (pyramid, cone); the radius goes into the formula.
 - Units: $1\,\mathrm{m^2} = 10\,000\,\mathrm{cm^2}$, $1\,\mathrm{m^3} = 1000\,\mathrm{L}$.
 - You round whole items (boxes, bags) up.
@@ -229,8 +229,8 @@ At handover compare the result with the sketch: a ladder cannot reach higher tha
 
 :::simboli
 c | hypotenuse (length of the ladder) | | | elsewhere c = 15x + 20 is the hire price in €
-a | leg (distance of the ladder from the wall) | | | in S = a · b the length of the rectangle
-b | leg (height reached by the ladder) | b = \sqrt{c^2 - a^2} | | in S = a · b the width of the rectangle
+a | shorter side (distance of the ladder from the wall) | | | in S = a · b the length of the rectangle
+b | shorter side (height reached by the ladder) | b = \sqrt{c^2 - a^2} | | in S = a · b the width of the rectangle
 S | area of a rectangular surface | S = a \cdot b | |
 r | radius of the column | r = \frac{d}{2} | |
 d | diameter of the column | | |

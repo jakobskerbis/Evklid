@@ -55,10 +55,10 @@ The point $T$ lies to the left of the $y$-axis and above the $x$-axis. So $\cos 
 
 | quadrant | $\sin$ | $\cos$ | $\tan$ |
 |---|---|---|---|
-| I. $0^\circ$–$90^\circ$ | $+$ | $+$ | $+$ |
-| II. $90^\circ$–$180^\circ$ | $+$ | $-$ | $-$ |
-| III. $180^\circ$–$270^\circ$ | $-$ | $-$ | $+$ |
-| IV. $270^\circ$–$360^\circ$ | $-$ | $+$ | $-$ |
+| I $0^\circ$–$90^\circ$ | $+$ | $+$ | $+$ |
+| II $90^\circ$–$180^\circ$ | $+$ | $-$ | $-$ |
+| III $180^\circ$–$270^\circ$ | $-$ | $-$ | $+$ |
+| IV $270^\circ$–$360^\circ$ | $-$ | $+$ | $-$ |
 
 **5. The reference angle.** The angle $150^\circ$ is $30^\circ$ away from the negative half of the $x$-axis. This acute angle between the moving arm and the $x$-axis is called the **reference angle**. The point for $150^\circ$ is the mirror image of the point for $30^\circ$ in the $y$-axis. So $\sin 150^\circ = \sin 30^\circ = \frac12$ and $\cos 150^\circ = -\cos 30^\circ = -\frac{\sqrt3}{2}$. In general: you get the **absolute value** from the reference angle and the **sign** from the quadrant.
 
@@ -211,10 +211,10 @@ $$\pi\,\text{rad} = 180^\circ,\quad 1\,\text{rad} \approx 57.3^\circ$$
 ## Ponovitev
 
 **Formule**
-- On the unit circle: $T(\cos\alpha, \sin\alpha)$ (know by heart)
-- $\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$ for $\cos\alpha \ne 0$ (know by heart)
-- $\sin^2\alpha + \cos^2\alpha = 1$ (know by heart)
-- $\pi\,\text{rad} = 180^\circ$, $1\,\text{rad} \approx 57.3^\circ$ (know by heart)
+- On the unit circle: $T(\cos\alpha, \sin\alpha)$ (learn by heart)
+- $\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$ for $\cos\alpha \ne 0$ (learn by heart)
+- $\sin^2\alpha + \cos^2\alpha = 1$ (learn by heart)
+- $\pi\,\text{rad} = 180^\circ$, $1\,\text{rad} \approx 57.3^\circ$ (learn by heart)
 
 **Postopek**
 1. Convert an angle in radians to degrees: $\frac{7\pi}{6} = 210^\circ$.
@@ -315,10 +315,10 @@ For each angle repeat the same four steps: quadrant, reference angle, both signs
 
 | angle | quadrant | acute angle | $(\cos, \sin)$ |
 |---|---|---|---|
-| $30^\circ$ | I. | $30^\circ$ | $(\frac{\sqrt3}{2}, \frac12)$ |
-| $150^\circ$ | II. | $30^\circ$ | $(-\frac{\sqrt3}{2}, \frac12)$ |
-| $210^\circ$ | III. | $30^\circ$ | $(-\frac{\sqrt3}{2}, -\frac12)$ |
-| $330^\circ$ | IV. | $30^\circ$ | $(\frac{\sqrt3}{2}, -\frac12)$ |
+| $30^\circ$ | I | $30^\circ$ | $(\frac{\sqrt3}{2}, \frac12)$ |
+| $150^\circ$ | II | $30^\circ$ | $(-\frac{\sqrt3}{2}, \frac12)$ |
+| $210^\circ$ | III | $30^\circ$ | $(-\frac{\sqrt3}{2}, -\frac12)$ |
+| $330^\circ$ | IV | $30^\circ$ | $(\frac{\sqrt3}{2}, -\frac12)$ |
 
 You get the reference angle like this: in quadrant II $180^\circ - \alpha$, in quadrant III $\alpha - 180^\circ$, in quadrant IV $360^\circ - \alpha$.
 

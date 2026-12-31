@@ -244,7 +244,7 @@ napis: 4,3; -0,3 | 26 kPa, −50 °C
 napis: 4,3; -0,85 | diameter 2.25 m
 :::
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 Let us return to the bottle from Kredarica. You close it at $75\,\mathrm{kPa}$ and $2\,^\circ\mathrm{C}$; in Ljubljana it is $98\,\mathrm{kPa}$ and $22\,^\circ\mathrm{C}$. What is the volume of the air in the bottle in Ljubljana?
 

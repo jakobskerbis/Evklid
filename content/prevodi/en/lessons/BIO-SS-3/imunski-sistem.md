@@ -155,7 +155,7 @@ $c = c_0 \cdot \left(\dfrac{1}{2}\right)^{n}$, where $n = \dfrac{t}{t_{1/2}}$ is
 3. Time: $t = 3 \cdot 4 = 12$ weeks.
 4. Answer: the injection protects him for about $12$ weeks. During this time the vaccine builds up active protection with memory cells, which takes over when the foreign antibodies disappear.
 
-### Example 4: now you
+### Example 4: your turn
 
 A person infected with HIV is not being treated. When the infection was discovered, they had $800$ helper T cells in a microlitre of blood, and every year they have on average $60$ fewer. We speak of AIDS below $200$ cells per microlitre. After how many years would AIDS develop?
 

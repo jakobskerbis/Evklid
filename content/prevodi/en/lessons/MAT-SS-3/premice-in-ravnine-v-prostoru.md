@@ -79,13 +79,13 @@ Predict: which is steeper relative to the face $ABCD$, the diagonal $AF$ of a la
 The diagonal $AF$. Both rise by $a$; the projection of $AF$ is the edge $AB$ of length $a$, while the projection of $AG$ is the longer diagonal $AC = a\sqrt{2}$. For $AF$ we have $\tan\varphi = 1$, so $45^\circ$; for $AG$ the angle is smaller, about $35^\circ$ (Example 2).
 :::
 
-**6. Sets of points in space (higher level).** For a circle you described the points by a condition on distance. In space the same conditions give surfaces:
+**6. Sets of points in space (Higher Level).** For a circle you described the points by a condition on distance. In space the same conditions give surfaces:
 
 - Equidistant from the points $A$ and $B$: in a plane the perpendicular bisector of the line segment $AB$, in space the **perpendicular bisector plane** of the line segment $AB$.
 - At a distance $r$ from the point $S$: in a plane a circle, in space a **sphere** (as a surface).
 - At a distance $r$ from the line $q$: in a plane two parallel lines, in space a **cylindrical surface** with axis $q$.
 
-(higher level) The perpendicular bisector plane passes through the midpoint of the line segment and is perpendicular to it. When a tumour is irradiated, the doctor determines the region of points that are at most $r$ from the centre of the tumour: this is a ball (a solid sphere), and its boundary is a sphere.
+(Higher Level) The perpendicular bisector plane passes through the midpoint of the line segment and is perpendicular to it. When a tumour is irradiated, the doctor determines the region of points that are at most $r$ from the centre of the tumour: this is a ball (a solid sphere), and its boundary is a sphere.
 
 ## Rešeni primeri
 
@@ -161,7 +161,7 @@ $\sin\varphi = \dfrac{v}{l}$, then $p = l\cos\varphi$
 3. Projection of the needle: $p = 16 \cos 30^\circ \approx 13.86\,\mathrm{mm}$.
 4. Answer: she must insert the needle at an angle of $30^\circ$; the point above the tip is approximately $13.9\,\mathrm{mm}$ from the insertion point.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A cuboid has the base $3\,\mathrm{cm} \times 4\,\mathrm{cm}$. Its space diagonal makes an angle of $60^\circ$ with the base. What is the height of the cuboid?
 
@@ -190,7 +190,7 @@ $c = d\tan 60^\circ = 5\sqrt{3} \approx 8.66\,\mathrm{cm}$.
 - **“One perpendicular is enough.”** The diagonal $AF$ is perpendicular to $AD$, but not to the face $ABCD$. The line must be perpendicular to two intersecting lines of the plane.
 - **Wrong projection.** For the angle between $AG$ and $ABCD$ many people take the edge $AB$ instead of the diagonal $AC$ and get $\tan\varphi = 1$, so $45^\circ$. First find where the perpendicular from the upper endpoint lands ($G \to C$), then join.
 - **“The projection is as long as the line segment.”** This holds only for a line segment parallel to the plane. Otherwise $p = l\cos\varphi$ is shorter, and at $90^\circ$ it is just a point.
-- (higher level) **A plane picture in space.** The points equidistant from two points are not a perpendicular bisector (a line), but a perpendicular bisector plane; the points at a distance $r$ from a line are not two parallel lines, but a cylindrical surface.
+- (Higher Level) **A plane picture in space.** The points equidistant from two points are not a perpendicular bisector (a line), but a perpendicular bisector plane; the points at a distance $r$ from a line are not two parallel lines, but a cylindrical surface.
 
 ## Povzetek
 
@@ -210,7 +210,7 @@ $$\tan\varphi = \frac{v}{p}$$
 
 - The space diagonal of a cube makes an angle $\approx 35.26^\circ$ with the base, whatever the edge.
 
-**Equidistant points** (higher level):
+**Equidistant points** (Higher Level):
 
 | From | Surface |
 |---|---|
@@ -221,9 +221,9 @@ $$\tan\varphi = \frac{v}{p}$$
 ## Ponovitev
 
 **Formule**
-- line $\perp$ plane $\iff$ line $\perp$ two intersecting lines of the plane (know by heart)
-- line segment $l$, projection $p$, distance $v$ of the endpoint from the plane: $\sin\varphi = \frac{v}{l}$, $\cos\varphi = \frac{p}{l}$, $\tan\varphi = \frac{v}{p}$ (know by heart)
-- projection: $p = l\cos\varphi$ (know by heart)
+- line $\perp$ plane $\iff$ line $\perp$ two intersecting lines of the plane (learn by heart)
+- line segment $l$, projection $p$, distance $v$ of the endpoint from the plane: $\sin\varphi = \frac{v}{l}$, $\cos\varphi = \frac{p}{l}$, $\tan\varphi = \frac{v}{p}$ (learn by heart)
+- projection: $p = l\cos\varphi$ (learn by heart)
 
 **Postopek**
 1. Sketch the solid and mark the line and the plane.
@@ -272,7 +272,7 @@ c) Calculate the angle between the space diagonal $AG$ and the plane of the late
 
 **Točkovanje:** a) 2 marks for all four edges (1 mark for two or three correct edges with no wrong one); b) 1 mark for the projection $AC = \sqrt{160}\,\mathrm{cm}$, 1 mark for $\varphi_1 \approx 13.34^\circ$; c) 1 mark for the justification that the projection of the vertex $G$ is the point $F$, 1 mark for $AG = 13\,\mathrm{cm}$, 1 mark for $\varphi_2 \approx 17.92^\circ$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The cube $ABCDEFGH$ has edge $4\,\mathrm{cm}$, base $ABCD$ and vertices $E$, $F$, $G$, $H$ above $A$, $B$, $C$, $D$ respectively. The point $S$ is the centre of the base.
 
@@ -389,7 +389,7 @@ točka: 2,1; 5,7 | H | nad
 ~ 59.0 | You took the edge $6\,\mathrm{dm}$ as the projection. The projection of the diagonal is the diagonal of the base, $10\,\mathrm{dm}$.
 > The diagonal of the base is $\sqrt{6^2 + 8^2} = 10\,\mathrm{dm}$, the same as the height. So $\tan\varphi = \frac{10}{10} = 1$ and $\varphi = 45^\circ$.
 
-? (higher level) How many vertices of the cube $ABCDEFGH$ lie on the perpendicular bisector plane of the line segment $AC$?
+? (Higher Level) How many vertices of the cube $ABCDEFGH$ lie on the perpendicular bisector plane of the line segment $AC$?
 = 4 | 0
 ~ 2 | You found only $B$ and $D$, as if this were the perpendicular bisector in the plane $ABCD$. The perpendicular bisector plane is perpendicular to $AC$ and also extends upwards, so it contains $F$ and $H$ as well.
 ~ 0 | The vertices $B$ and $D$ are equidistant from $A$ and $C$ (the edge $a$), so they lie on the perpendicular bisector plane.

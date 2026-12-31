@@ -148,7 +148,7 @@ $\Delta T = T_{\max} - T_{\min}$, the ratio of the widths is the quotient of the
 1. *Listeria*: $\Delta T = 45 - 0 = 45$, that is $45\,^\circ\mathrm{C}$.
 2. Gonococcus: $\Delta T = 38 - 30 = 8$, that is $8\,^\circ\mathrm{C}$.
 3. Ratio: $\dfrac{45}{8} \approx 5.6$. *Listeria* has a range more than five times wider, so it is a generalist, and the gonococcus is a specialist.
-4. Now you: compare the temperature of the fridge with the range of the gonococcus and decide.
+4. Your turn: compare the temperature of the fridge with the range of the gonococcus and decide.
 
 :::premisli
 May the swab for gonococci go into the fridge? Is food in the fridge safe from *Listeria*?

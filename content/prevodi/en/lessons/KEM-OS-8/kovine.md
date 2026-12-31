@@ -141,7 +141,7 @@ metal + water $\rightarrow$ hydroxide + hydrogen
 2. One $\mathrm{OH^-}$ ion cancels only one positive charge, so we need two: $\mathrm{Ca(OH)_2}$. The brackets show that the subscript $2$ applies to the whole $\mathrm{OH}$ group.
 3. Unbalanced equation: $\mathrm{Ca} + \mathrm{H_2O} \rightarrow \mathrm{Ca(OH)_2} + \mathrm{H_2}$.
 4. Hydrogen on the right: $2$ in $\mathrm{Ca(OH)_2}$ and $2$ in $\mathrm{H_2}$, altogether $2 + 2 = 4$.
-5. Now you: how many water molecules do you need on the left? Check oxygen and calcium too, and write the equation.
+5. Your turn: how many water molecules do you need on the left? Check oxygen and calcium too, and write the equation.
 
 :::premisli
 What is the balanced equation?

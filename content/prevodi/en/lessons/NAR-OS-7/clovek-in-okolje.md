@@ -124,7 +124,7 @@ $V = n \cdot V_1 \cdot t$, then $V_\text{d} = \dfrac{2}{100} \cdot V$
 3. With purification only $2$ litres out of every $100$ are lost: $V_\text{d} = \dfrac{2}{100} \cdot 360 = 7.2\,\mathrm{L}$.
 4. Answer: they have to bring only $7.2\,\mathrm{L}$ of water instead of $360\,\mathrm{L}$, which is $50$ times less. The Earth does the same: it purifies water by cycling it, but only if we do not pollute it faster than nature can clean it.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In an osprey, $8000\,\mu\mathrm{g}$ of poison per kilogram was measured. The chain is algae → water flea → small fish → pike → osprey. How much poison per kilogram was there in the algae?
 

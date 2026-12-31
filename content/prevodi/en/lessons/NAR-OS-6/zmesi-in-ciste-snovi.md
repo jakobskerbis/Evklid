@@ -129,7 +129,7 @@ $m_\mathrm{solvent} = m_\mathrm{solution} - m_\mathrm{solute}$
 4. If a chip were rinsed with tap water, such a white residue would be left on it after drying and would interfere with how it works.
 5. Answer: $499.8\,\mathrm{g}$ of water has evaporated. Tap water is a solution, so for chips they use water that is almost a pure substance.
 
-### Example 4 – now you: solder on a circuit board
+### Example 4: your turn – solder on a circuit board
 
 In $100\,\mathrm{g}$ of solder for phone circuit boards there is $96.5\,\mathrm{g}$ of tin and $3\,\mathrm{g}$ of silver, and the rest is copper. The metals are evenly mixed. What kind of substance is solder and how much copper is there in it?
 
@@ -144,7 +144,7 @@ $m_\mathrm{copper} = m - m_\mathrm{tin} - m_\mathrm{silver}$
 
 1. Solder is made of three metals, so it is not a pure substance but a mixture.
 2. You cannot tell the metals apart even with a microscope, so it is a homogeneous mixture, an alloy.
-3. Now you: calculate the mass of copper, then check.
+3. Your turn: calculate the mass of copper, then check.
 
 :::premisli
 How much copper is there in $100\,\mathrm{g}$ of solder?

@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests rational inequalities only at the higher level.*
+*(Higher Level) The Matura tests rational inequalities only at the Higher Level.*
 
 Solve $\frac{1}{x} < 1$. It looks easy: you multiply by $x$ and get $1 < x$. Now substitute $x = -2$. We have $\frac{1}{-2} = -0.5$, which is less than $1$. So the number $-2$ solves the inequality, although it is not greater than $1$. A calculation that looked correct has lost a whole heap of solutions.
 
@@ -179,7 +179,7 @@ $\dfrac{340}{340 - v} \ge \dfrac{17}{16}$
 6. Conversion: $20\,\mathrm{m/s} = 20 \cdot 3.6\,\mathrm{km/h} = 72\,\mathrm{km/h}$.
 7. Answer: the vehicle must drive at a speed of at least $20\,\mathrm{m/s}$ ($72\,\mathrm{km/h}$) and less than the speed of sound. Multiplying by $340 - v$ would give $v \ge 20$ and would also accept $v > 340$, where the ratio is negative and makes no sense.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Solve the inequality $\frac{x}{x + 2} > \frac{1}{x}$.
 
@@ -236,9 +236,9 @@ The fraction is positive where the numerator and the denominator have the same s
 ## Ponovitev
 
 **Formule**
-- form: $\dfrac{p(x)}{q(x)} > 0$ (or $<$, $\ge$, $\le$), right-hand side $0$ (know by heart)
-- the sign changes only at a zero or pole of odd order (know by heart)
-- $\le$, $\ge$: include the zeros; the poles never (know by heart)
+- form: $\dfrac{p(x)}{q(x)} > 0$ (or $<$, $\ge$, $\le$), right-hand side $0$ (learn by heart)
+- the sign changes only at a zero or pole of odd order (learn by heart)
+- $\le$, $\ge$: include the zeros; the poles never (learn by heart)
 
 **Postopek**
 1. Move everything to one side, so that the other is $0$.
@@ -254,7 +254,7 @@ The fraction is positive where the numerator and the denominator have the same s
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 7 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 7 marks, Paper 1 (no calculator)
 
 The functions $g(x) = \dfrac{x + 3}{x - 1}$ and $h(x) = x + 3$ are given.
 
@@ -283,7 +283,7 @@ c) Write down all $x$ for which the graph of the function $g$ lies below the gra
 
 **Točkovanje:** a) 1 mark for the equation $(x + 3)(x - 2) = 0$ with both solutions, 1 mark for both intersections; b) 1 mark for writing it as a single fraction $\dfrac{(x + 3)(2 - x)}{x - 1} \ge 0$, 1 mark for the zeros and the pole, 1 mark for the correct signs on the intervals, 1 mark for the solution with the correct endpoints; c) 1 mark for $(-3, 1) \cup (2, \infty)$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 2 (calculator allowed)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 2 (calculator allowed)
 
 The concentration of a medicine in the blood $t$ hours after it is taken is $c(t) = \dfrac{30t}{t^2 + 9}$ (in $\mathrm{mg/L}$), $t \ge 0$.
 
@@ -310,7 +310,7 @@ d) By solving the inequality $c(t) \le 5$ justify that the concentration never e
 ### Oral question 1
 
 :::premisli
-(higher level) Describe the procedure for solving a rational inequality and explain why we must not multiply it by the denominator.
+(Higher Level) Describe the procedure for solving a rational inequality and explain why we must not multiply it by the denominator.
 ---
 The denominator contains the unknown, so we do not know its sign; if we multiplied by a negative expression, the inequality sign would reverse, and we could lose or add solutions. So we move all the terms to one side, so that the other is $0$, and write the left-hand side as a single fraction $\frac{p(x)}{q(x)}$. We factorise the numerator and the denominator and find the zeros and poles, which divide the real line into intervals. With a sign table we determine the sign of the fraction on each interval and choose the intervals with the right sign. In a non-strict inequality we include the zeros, but never the poles.
 :::
@@ -318,7 +318,7 @@ The denominator contains the unknown, so we do not know its sign; if we multipli
 ### Oral question 2
 
 :::premisli
-(higher level) Justify why a rational function can change sign only at its zeros and poles, and explain when it does not change sign at such a point.
+(Higher Level) Justify why a rational function can change sign only at its zeros and poles, and explain when it does not change sign at such a point.
 ---
 The polynomials in the numerator and the denominator are continuous functions, so they can change sign only where they are equal to $0$. So between two neighbouring zeros or poles the sign of the fraction is constant, and we determine it with one test number. If $c$ is a zero or pole of order $m$, the fraction contains the factor $(x - c)^m$, while the other factors do not change sign at $c$; if $m$ is odd, this factor changes sign at $c$, so the fraction changes sign too. If the order is even, the factor $(x - c)^m$ is positive on both sides of the point $c$, so the sign of the fraction stays the same.
 :::
@@ -326,7 +326,7 @@ The polynomials in the numerator and the denominator are continuous functions, s
 ### Oral question 3
 
 :::premisli
-(higher level) Give an example of a rational inequality with one zero and one pole and explain which endpoints belong to the solution.
+(Higher Level) Give an example of a rational inequality with one zero and one pole and explain which endpoints belong to the solution.
 ---
 An example is $\frac{x + 2}{x - 1} \ge 0$ with the zero $-2$ and the pole $1$. The fraction is positive to the left of $-2$ and to the right of $1$, and negative between them. We include the zero $-2$, because the fraction there is $0$ and the inequality is not strict. We do not include the pole $1$, because the denominator there is $0$ and the fraction does not exist, so the solution is $(-\infty, -2] \cup (1, \infty)$.
 :::

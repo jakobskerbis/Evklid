@@ -147,7 +147,7 @@ The axis is the perpendicular bisector of line segment $AA'$. Every point on the
 
 1. The axis is the perpendicular bisector of line segment $AA'$, because this is how the mirror image is defined (section 2). We draw arcs with the same radius around $A$ and $A'$, greater than $10\,\text{cm} : 2 = 5\,\text{cm}$, e.g. $7\,\text{cm}$, and join their intersections.
 2. The axis bisects line segment $AA'$, so $d = 10\,\text{cm} : 2 = 5\,\text{cm}$.
-3. Now you: what is $\lvert TA'\rvert$? Do not measure, justify it by the position of point $T$.
+3. Your turn: what is $\lvert TA'\rvert$? Do not measure, justify it by the position of point $T$.
 
 :::premisli
 What is $\lvert TA'\rvert$? Why do you not need to know exactly where on the axis $T$ lies?

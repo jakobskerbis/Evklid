@@ -102,7 +102,7 @@ In the simulation below (Statistics: histogram and box plot) set the number of d
 
 **5. The normal distribution.** The bell curve you see is the graph of the **density of the normal distribution**. Compare the two point by point:
 
-- **Podatki:** a histogram has finitely many, the normal curve describes a random variable $X$.
+- **Data:** a histogram has finitely many data, the normal curve describes a random variable $X$.
 - **Proportion:** in a histogram it is the area of the bars, for the curve it is the area under the curve.
 - **Centre:** for a histogram $\bar x$, for the curve the expected value $\mu$.
 - **Spread:** for a histogram $\sigma$ of the data, for the curve the parameter $\sigma$.
@@ -196,7 +196,7 @@ $z = \dfrac{x - \mu}{\sigma}$, $P(X > x) = 0.5 - \Phi(z)$
 3. We convert the proportion into a number: $0.0668 \cdot 5000 = 334$.
 4. Answer: approximately $334$ phones ($6.7\,\%$) last more than $23$ hours.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 For the same phones ($\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$) calculate the probability that the battery lasts between $18$ and $24$ hours. From the table: $\Phi(1) \approx 0.3413$, $\Phi(2) \approx 0.4772$.
 
@@ -264,12 +264,12 @@ $$P(X > x) = 0.5 - \Phi(z)$$
 ## Ponovitev
 
 **Formule**
-- $\bar x = \frac{x_1 + x_2 + \dots + x_N}{N}$ (by heart)
+- $\bar x = \frac{x_1 + x_2 + \dots + x_N}{N}$ (learn by heart)
 - $\sigma = \sqrt{\frac{1}{N}\sum (x_i - \bar x)^2}$ (formula sheet)
-- interquartile range $Q_3 - Q_1$ (by heart)
-- $z = \frac{x - \mu}{\sigma}$ (by heart)
-- $P(X < x) = 0.5 + \Phi(z)$, $P(X > x) = 0.5 - \Phi(z)$ (by heart)
-- $68$–$95$–$99.7\,\%$ for $\mu \pm \sigma$, $\mu \pm 2\sigma$, $\mu \pm 3\sigma$ (by heart)
+- interquartile range $Q_3 - Q_1$ (learn by heart)
+- $z = \frac{x - \mu}{\sigma}$ (learn by heart)
+- $P(X < x) = 0.5 + \Phi(z)$, $P(X > x) = 0.5 - \Phi(z)$ (learn by heart)
+- $68$–$95$–$99.7\,\%$ for $\mu \pm \sigma$, $\mu \pm 2\sigma$, $\mu \pm 3\sigma$ (learn by heart)
 
 **Postopek**
 1. Sort the data by size.

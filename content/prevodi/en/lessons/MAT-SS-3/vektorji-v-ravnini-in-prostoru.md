@@ -161,7 +161,7 @@ $\vec v = \vec v_k + \vec v_r$, displacement $\vec s = t \cdot \vec v$
 4. The displacement is the vector $\vec v$ multiplied by the scalar $t$: $\vec s = 20 \cdot (1.2,\ 3) = (24,\ 60)\,\mathrm{m}$.
 5. Answer: the kayak moves at approximately $3.23\,\mathrm{m/s}$; the river carries it $24\,\mathrm{m}$ downstream along the bank.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In a computer game a character moves with only two commands: a step $\vec a = (1, 2)$ and a jump $\vec b = (3, -1)$. The character has to get from the origin to the point $(9, 4)$. How many times must it take a step and how many times a jump?
 
@@ -241,12 +241,12 @@ $$|\vec a + \vec b| \le |\vec a| + |\vec b|$$
 ## Ponovitev
 
 **Formule**
-- $\vec a + \vec b = (a_x + b_x,\ a_y + b_y,\ a_z + b_z)$ (by heart)
-- $k\vec a = (ka_x,\ ka_y,\ ka_z)$ (by heart)
-- $|\vec a| = \sqrt{a_x^2 + a_y^2 + a_z^2}$ (by heart)
-- $|k\vec a| = |k| \cdot |\vec a|$ (by heart)
-- $\overrightarrow{AB} = \vec r_B - \vec r_A$ (by heart)
-- collinear: $\vec b = k\vec a$ (by heart)
+- $\vec a + \vec b = (a_x + b_x,\ a_y + b_y,\ a_z + b_z)$ (learn by heart)
+- $k\vec a = (ka_x,\ ka_y,\ ka_z)$ (learn by heart)
+- $|\vec a| = \sqrt{a_x^2 + a_y^2 + a_z^2}$ (learn by heart)
+- $|k\vec a| = |k| \cdot |\vec a|$ (learn by heart)
+- $\overrightarrow{AB} = \vec r_B - \vec r_A$ (learn by heart)
+- collinear: $\vec b = k\vec a$ (learn by heart)
 
 **Postopek**
 1. Write the position vectors of the points or the vectors in components.

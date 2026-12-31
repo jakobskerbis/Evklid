@@ -160,7 +160,7 @@ Remainder: $1 - \dfrac{a}{b}$; part of the remainder: $\dfrac{1}{4} \cdot \text{
 5. We check: cinema €$36 : 3 = 12$, leaving €$24$; book €$24 : 4 = 6$, leaving €$24 - 6 = 18$. It is right.
 6. Answer: at the start Ana had €$36$ of pocket money.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In a forest, beech grows on $\dfrac{3}{5}$ of the area and spruce on $\dfrac{1}{2}$ of the remainder. Spruce covers $40\,\text{ha}$. What is the area of the forest?
 

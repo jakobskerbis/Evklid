@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests mathematical induction only at the higher level.*
+*(Higher Level) The Matura tests mathematical induction only at the Higher Level.*
 
 In the 16th century the Sicilian mathematician Francesco Maurolico was proving properties of the natural numbers, among them that the sum of the first odd numbers is always a perfect square. He was not satisfied with checking the rule for a few examples. He showed that if it holds for one number, it also holds for the next. A century later Blaise Pascal proved properties of his triangle in the same way, but the name **mathematical induction** became established only in the 19th century.
 
@@ -118,7 +118,7 @@ Induction with the base case at $n_0$: check $P(n_0)$, then the step $P(n) \Righ
 6. For $n \ge 5$ we have $(n - 1)^2 \ge 16$, so the difference is positive and $2^{n + 1} > (n + 1)^2$. (The difference is positive already from $n = 3$ onwards, since $2^2 - 2 > 0$; so the step holds for $n \ge 3$.)
 7. Answer: from round $5$ onwards doubling always brings more points. At $n = 3$ the statement is not true, so we may not place the base case at $n = 1$.
 
-### Example 4: now you
+### Example 4: your turn
 
 In the Towers of Hanoi you move a tower of $n$ discs to another peg; a larger disc may never lie on a smaller one. The smallest number of moves $H_n$ satisfies the relation $H_1 = 1$ and $H_{n + 1} = 2H_n + 1$: you move the top $n$ discs, then the largest one, then the $n$ discs again. Prove that $H_n = 2^n - 1$, and calculate $H_6$.
 
@@ -163,8 +163,8 @@ $H_{n + 1} = 2(2^n - 1) + 1 = 2^{n + 1} - 2 + 1 = 2^{n + 1} - 1$, which is $P(n 
 ## Ponovitev
 
 **Formule**
-- Base case: check $P(n_0)$, usually $n_0 = 1$ (by heart)
-- Step: from $P(n)$ derive $P(n + 1)$ for every $n \ge n_0$ (by heart)
+- Base case: check $P(n_0)$, usually $n_0 = 1$ (learn by heart)
+- Step: from $P(n)$ derive $P(n + 1)$ for every $n \ge n_0$ (learn by heart)
 
 **Postopek**
 1. Write down the statement $P(n)$ and check the base case $P(n_0)$.
@@ -180,7 +180,7 @@ $H_{n + 1} = 2(2^n - 1) + 1 = 2^{n + 1} - 2 + 1 = 2^{n + 1} - 1$, which is $P(n 
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 7 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 7 marks, Paper 1 (no calculator)
 
 A sequence is given recursively: $a_1 = 2$ and $a_{n+1} = 3a_n - 2$ for every natural number $n$.
 
@@ -200,7 +200,7 @@ c) Which term of the sequence is equal to $730$? (2 marks)
 
 **Točkovanje:** a) 1 mark for the terms $4, 10, 28, 82$, 1 mark for the conjecture $a_n = 3^{n-1} + 1$; b) 1 mark for the base case, 1 mark for writing down the hypothesis and the goal, 1 mark for the step using the hypothesis and the conclusion; c) 1 mark for the equation $3^{n-1} = 729$, 1 mark for the answer $n = 7$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 For every natural number $n$ let $S_n = \dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \ldots + \dfrac{1}{n(n + 1)}$.
 
@@ -227,7 +227,7 @@ d) For the sum $T_n = \dfrac{1}{1 \cdot 3} + \dfrac{1}{2 \cdot 4} + \ldots + \df
 ### Oral question 1
 
 :::premisli
-(higher level) Describe the principle of mathematical induction and explain why we need the base case and the induction step.
+(Higher Level) Describe the principle of mathematical induction and explain why we need the base case and the induction step.
 ---
 With mathematical induction we prove statements $P(n)$ that are supposed to hold for all natural numbers $n \ge n_0$. In the base case we check that $P(n_0)$ is true, usually $P(1)$. In the induction step we assume that $P(n)$ is true for some natural number $n$, and from this we derive $P(n + 1)$. The base case provides the start and the step the transfer to the next number, so the statement holds for $n_0$, $n_0 + 1$, $n_0 + 2$ and so on. Without the base case the step proves nothing, and without the step the statement holds only for the cases checked.
 :::
@@ -235,7 +235,7 @@ With mathematical induction we prove statements $P(n)$ that are supposed to hold
 ### Oral question 2
 
 :::premisli
-(higher level) Prove by mathematical induction that $1 + 2 + 2^2 + \ldots + 2^{n-1} = 2^n - 1$ for every natural number $n$.
+(Higher Level) Prove by mathematical induction that $1 + 2 + 2^2 + \ldots + 2^{n-1} = 2^n - 1$ for every natural number $n$.
 ---
 Base case: for $n = 1$ the left-hand side is $1$ and the right-hand side $2^1 - 1 = 1$, so the statement is true. Assume that for some natural number $n$ we have $1 + 2 + \ldots + 2^{n-1} = 2^n - 1$. For $n + 1$ we add the next term $2^n$ to the sum and by the hypothesis get $2^n - 1 + 2^n = 2 \cdot 2^n - 1 = 2^{n+1} - 1$. This is the statement for $n + 1$, so by the principle of mathematical induction it holds for all natural numbers.
 :::
@@ -243,7 +243,7 @@ Base case: for $n = 1$ the left-hand side is $1$ and the right-hand side $2^1 - 
 ### Oral question 3
 
 :::premisli
-(higher level) Give an example of a statement that holds only from some natural number onwards, and explain how we prove it by induction.
+(Higher Level) Give an example of a statement that holds only from some natural number onwards, and explain how we prove it by induction.
 ---
 An example is the inequality $n! > 2^n$, which holds for all $n \ge 4$ but not for $n = 3$, since $3! = 6 < 8$. We check the base case at $n = 4$, where $4! = 24 > 16 = 2^4$. In the step we assume $n! > 2^n$ for some $n \ge 4$ and get $(n + 1)! = (n + 1) \cdot n! > (n + 1) \cdot 2^n > 2 \cdot 2^n = 2^{n+1}$. Here we used $n + 1 > 2$, which is true for $n \ge 4$, so it follows from the base case and the step that the inequality holds for all $n \ge 4$.
 :::

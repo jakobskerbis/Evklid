@@ -127,7 +127,7 @@ The lower edge is at half the height of the eyes, the upper one halfway between 
 4. Height of the mirror: $z = 158\,\text{cm} - 76\,\text{cm} = 82\,\text{cm}$, which is indeed half of $164\,\text{cm}$.
 5. Answer: a mirror $82\,\text{cm}$ high is enough, with its lower edge $76\,\text{cm}$ and its upper edge $158\,\text{cm}$ above the floor. The cheaper mirror ($90\,\text{cm}$) is high enough, she just has to hang it correctly.
 
-### Example 4: now you
+### Example 4: your turn
 
 During a concert a laser beam hits a mirror beside the stage. The incident and reflected rays make an angle of $110^\circ$. What is the angle of incidence? What angle does the incident ray make with the mirror?
 

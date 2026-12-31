@@ -88,12 +88,12 @@ napis: 1,5; -0,9 | table | desno
 podnapis: The weight (Earth) and the normal force (table) are equal in size and opposite, so the resultant is zero. The dot is the point of application.
 :::
 
-**Resolution of forces.** This goes the other way: we replace one force with two **components** in chosen directions, usually the horizontal $F_x$ and the vertical $F_y$. You know this too: with a horizontal throw you split the velocity into $v_x$ and $v_y$. The components are the legs of a right-angled triangle, and the force is the hypotenuse.
+**Resolution of forces.** This goes the other way: we replace one force with two **components** in chosen directions, usually the horizontal $F_x$ and the vertical $F_y$. You know this too: with a horizontal throw you split the velocity into $v_x$ and $v_y$. The components are the two shorter sides of a right-angled triangle, and the force is the hypotenuse.
 
-For the calculation we need trigonometric functions in a right-angled triangle. The **adjacent** side lies next to the angle, the **opposite** side lies across from it. The **cosine** of an angle is the ratio of the adjacent side to the hypotenuse, the **sine** is the ratio of the opposite side to the hypotenuse, and the **tangent** is the ratio of the opposite side to the adjacent side (it gives us the angle from the two legs). In the familiar triangle with legs $3$ and $4$ and hypotenuse $5$, for the angle next to the leg $3$: $\cos\alpha = \frac{3}{5} = 0.6$, $\sin\alpha = \frac{4}{5} = 0.8$ and $\tan\alpha = \frac{4}{3}$, so $\alpha \approx 53^\circ$. Your calculator must be in degree mode (DEG). In RAD mode, for $\cos 30^\circ$ you get the wrong number $0.15$ instead of $0.87$.
+For the calculation we need trigonometric functions in a right-angled triangle. The **adjacent** side lies next to the angle, the **opposite** side lies across from it. The **cosine** of an angle is the ratio of the adjacent side to the hypotenuse, the **sine** is the ratio of the opposite side to the hypotenuse, and the **tangent** is the ratio of the opposite side to the adjacent side (it gives us the angle from the opposite and adjacent sides). In the familiar triangle with shorter sides $3$ and $4$ and hypotenuse $5$, for the angle next to the side $3$: $\cos\alpha = \frac{3}{5} = 0.6$, $\sin\alpha = \frac{4}{5} = 0.8$ and $\tan\alpha = \frac{4}{3}$, so $\alpha \approx 53^\circ$. Your calculator must be in degree mode (DEG). In RAD mode, for $\cos 30^\circ$ you get the wrong number $0.15$ instead of $0.87$.
 
 :::risba skica
-opis: Right-angled triangle of forces. The hypotenuse is the force F, which points from the bottom left vertex obliquely upwards at an angle alpha above the horizontal. The horizontal leg next to the angle is the adjacent side and measures F cos alpha. The vertical leg on the right, across from the angle, is the opposite side and measures F sin alpha. The angle alpha is marked with an arc.
+opis: Right-angled triangle of forces. The hypotenuse is the force F, which points from the bottom left vertex obliquely upwards at an angle alpha above the horizontal. The horizontal side next to the angle is the adjacent side and measures F cos alpha. The vertical side on the right, across from the angle, is the opposite side and measures F sin alpha. The angle alpha is marked with an arc.
 območje: -0,5; -0,8 .. 6; 2,6
 enota: 44
 puščica: 0; 0 -> 3; 2 | F (hypotenuse) | nad levo | oranžna debelo
@@ -197,7 +197,7 @@ $F_x = F\cos\alpha$, $F_y = F\sin\alpha$; vertically: $F_\mathrm{sur} = F_\mathr
 4. Vertically the phone is in equilibrium: $F_y$ and $F_\mathrm{sur}$ act upwards, the weight acts downwards. Therefore $F_\mathrm{sur} = 2.0\,\mathrm{N} - 1.0\,\mathrm{N} = 1.0\,\mathrm{N}$.
 5. Answer: the cable pulls horizontally with $1.7\,\mathrm{N}$ and lifts with $1.0\,\mathrm{N}$; the table therefore supports the phone with only about $1.0\,\mathrm{N}$, which is half its weight. Whether the phone stays in place or slides along the table depends on friction; we will deal with that later.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A drone flies forwards by tilting. The force of the propellers is $5.0\,\mathrm{N}$ and makes an angle of $20^\circ$ with the **vertical**. What is the vertical component, which keeps the drone in the air, and what is the horizontal one, which drives it forwards?
 
@@ -224,7 +224,7 @@ $F_y \approx 4.7\,\mathrm{N}$ and $F_x \approx 1.7\,\mathrm{N}$. Check: $4.7^2 +
 
 - **Always adding the magnitudes.** “$3\,\mathrm{N}$ and $4\,\mathrm{N}$ is $7\,\mathrm{N}$” holds only for forces in the same direction. Force is a vector, so the direction counts too. For perpendicular forces the resultant is $5\,\mathrm{N}$, for opposite forces $1\,\mathrm{N}$. Draw the arrows first.
 - **“The body is at rest, so no force acts on it.”** Weight and the normal force act on a phone on a table. Being at rest means that the **resultant** is zero, not that there are no forces. For every body that something is touching, look for the contact forces first, then add the weight.
-- **Adding the components to get the force.** For a force of $2.0\,\mathrm{N}$ at $30^\circ$ the components are $1.7\,\mathrm{N}$ and $1.0\,\mathrm{N}$; their sum $2.7\,\mathrm{N}$ is larger than the force. The components are the legs of a triangle, so $F_x^2 + F_y^2 = F^2$ holds.
+- **Adding the components to get the force.** For a force of $2.0\,\mathrm{N}$ at $30^\circ$ the components are $1.7\,\mathrm{N}$ and $1.0\,\mathrm{N}$; their sum $2.7\,\mathrm{N}$ is larger than the force. The components are the two shorter sides of a right-angled triangle, so $F_x^2 + F_y^2 = F^2$ holds.
 - **Swapping sine and cosine.** Cosine always goes with the side **next to the angle**. If the angle is measured from the vertical, the cosine goes with the vertical component, not the horizontal one. Before calculating, draw the triangle and mark the angle.
 - **Weight and mass are the same thing.** Mass is in $\mathrm{kg}$, weight in $\mathrm{N}$. A phone with a mass of $0.17\,\mathrm{kg}$ has a weight of $1.7\,\mathrm{N}$, not $0.17\,\mathrm{N}$.
 
@@ -287,7 +287,7 @@ točka: 0; 0
 - There is no mistake, the numbers are calculated correctly.
 ~ The arithmetic is indeed correct, but with the wrong trigonometric function. Check which side lies next to the angle.
 - The components should add up to $10\,\mathrm{N}$.
-~ The components are legs of a triangle, so they combine by Pythagoras' theorem, not by simple addition. Here their sum is $13.7\,\mathrm{N}$, more than $10\,\mathrm{N}$.
+~ The components are the two shorter sides of a right-angled triangle, so they combine by Pythagoras' theorem, not by simple addition. Here their sum is $13.7\,\mathrm{N}$, more than $10\,\mathrm{N}$.
 + Sine and cosine are swapped: the horizontal component lies next to the angle, so $F_x = 10\,\mathrm{N} \cdot \cos 60^\circ = 5.0\,\mathrm{N}$.
 > The angle $60^\circ$ is measured from the horizontal, so cosine belongs to the horizontal component: $F_x = 5.0\,\mathrm{N}$, $F_y \approx 8.7\,\mathrm{N}$. A steep cable lifts more than it pulls.
 

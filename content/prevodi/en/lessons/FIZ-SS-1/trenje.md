@@ -202,7 +202,7 @@ $\tan\alpha_\mathrm{m} = k_\mathrm{l}$, on the board $\tan\alpha = \dfrac{h}{d}$
 4. With the tea towel the limit is at $\tan\alpha_\mathrm{m}' = 0.70$. Because $d$ is the same, from $\dfrac{h'}{d} = 0.70$ it follows that $h' = 0.70 \cdot 36\,\mathrm{cm} \approx 25\,\mathrm{cm}$ (an angle of about $35^\circ$).
 5. Answer: $k_\mathrm{l} = 0.50$ (sliding at about $27^\circ$); with the tea towel the end has to be raised to about $25\,\mathrm{cm}$ before the salt shaker slides.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A cup with a mass of $0.25\,\mathrm{kg}$ slides along a tray tilted at $35^\circ$. The coefficient of kinetic friction is $0.40$. What is the acceleration of the cup?
 

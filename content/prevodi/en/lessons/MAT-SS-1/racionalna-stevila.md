@@ -22,11 +22,11 @@ We call the number $a$ the **numerator** and the number $b$ the **denominator**.
 
 $$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q}.$$
 
-**2. Expanding, simplifying and equality of fractions.** It may seem that fractions written with different numbers cannot be equal. But scoring $1$ out of $2$ throws is just as good as $3$ out of $6$. The same number can be written in many ways: $\dfrac{1}{2} = \dfrac{2}{4} = \dfrac{3}{6}$. We **expand** a fraction if we multiply the numerator and the denominator by the same number (different from $0$). We **simplify** a fraction if we divide them by the same number. The value does not change. Two fractions are equal when
+**2. Equivalent fractions, simplifying and equality of fractions.** It may seem that fractions written with different numbers cannot be equal. But scoring $1$ out of $2$ throws is just as good as $3$ out of $6$. The same number can be written in many ways: $\dfrac{1}{2} = \dfrac{2}{4} = \dfrac{3}{6}$. We get an **equivalent fraction** if we multiply the numerator and the denominator by the same number (different from $0$). We **simplify** a fraction if we divide them by the same number. The value does not change. Two fractions are equal when
 
 $$\frac{a}{b} = \frac{c}{d} \iff a \cdot d = b \cdot c.$$
 
-The fractions $\dfrac{6}{9}$ and $\dfrac{10}{15}$ are equal, because $6 \cdot 15 = 90 = 9 \cdot 10$. A fraction is **in its lowest terms** if the numerator and the denominator are coprime, that is, if their greatest common divisor is $D(a,b) = 1$. We simplify by the greatest common divisor: $D(18, 30) = 6$, so $\dfrac{18}{30} = \dfrac{3}{5}$. We write the sign in front of the fraction or in the numerator; the denominator should be positive: $-\dfrac{3}{5} = \dfrac{-3}{5}$.
+The fractions $\dfrac{6}{9}$ and $\dfrac{10}{15}$ are equal, because $6 \cdot 15 = 90 = 9 \cdot 10$. A fraction is **in its lowest terms** if the numerator and the denominator are coprime, that is, if their highest common factor (HCF) is $D(a,b) = 1$. We simplify by the HCF, written D(a, b): $D(18, 30) = 6$, so $\dfrac{18}{30} = \dfrac{3}{5}$. We write the sign in front of the fraction or in the numerator; the denominator should be positive: $-\dfrac{3}{5} = \dfrac{-3}{5}$.
 
 **3. Calculating with fractions.** It is most tempting to add the numerators and the denominators: $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{2}{5}$ (wrong). The result $0.4$ is smaller than $\dfrac{1}{2}$, so it cannot be right. A half and a third are pieces of different sizes. First we write them with pieces of the same size, with a **common denominator**: $\dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}$. The **reciprocal** of the fraction $\dfrac{c}{d}$ (for $c \neq 0$) is $\dfrac{d}{c}$, since their product is $1$.
 
@@ -34,14 +34,14 @@ The fractions $\dfrac{6}{9}$ and $\dfrac{10}{15}$ are equal, because $6 \cdot 15
 - **Product**, numerator times numerator, denominator times denominator: $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd}$. Example: $\dfrac{2}{3} \cdot \dfrac{3}{8} = \dfrac{6}{24} = \dfrac{1}{4}$.
 - **Quotient**, we multiply by the reciprocal: $\dfrac{a}{b} : \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$, $c \neq 0$. Example: $\dfrac{3}{4} : \dfrac{9}{8} = \dfrac{3}{4} \cdot \dfrac{8}{9} = \dfrac{2}{3}$.
 
-For the common denominator it is best to take the **least common multiple** $v(b,d)$, so that the numbers are smaller. Always simplify the result. A fraction with a numerator greater than its denominator can be written as a **mixed number**: $\dfrac{19}{12} = 1\dfrac{7}{12}$, which means $1 + \dfrac{7}{12}$ (not a product!). The sum, difference, product and quotient of two rational numbers (for the quotient the divisor is not $0$) are again rational numbers. So in $\mathbb{Q}$ division always works, in $\mathbb{Z}$ it does not.
+For the common denominator it is best to take the **lowest common multiple** (LCM), written $v(b,d)$, so that the numbers are smaller. Always simplify the result. A fraction with a numerator greater than its denominator can be written as a **mixed number**: $\dfrac{19}{12} = 1\dfrac{7}{12}$, which means $1 + \dfrac{7}{12}$ (not a product!). The sum, difference, product and quotient of two rational numbers (for the quotient the divisor is not $0$) are again rational numbers. So in $\mathbb{Q}$ division always works, in $\mathbb{Z}$ it does not.
 
 **4. Decimal form.** Many people think that every division ends sooner or later, like $5 : 8 = 0.625$. With Ana it did not. We convert a fraction to a decimal number by dividing the numerator by the denominator. We get two kinds of decimal form:
 
 - **terminating** decimal form: $\dfrac{3}{8} = 0.375$,
 - **recurring** decimal form, where a group of digits repeats endlessly: $\dfrac{1}{3} = 0.333\ldots = 0{,}\overline{3}$ and $\dfrac{5}{11} = 0{,}\overline{45}$. The bar marks the **recurring block**. If the recurring block does not start immediately after the decimal point, we call the digits before it the non-recurring part: $\dfrac{1}{6} = 0.1\overline{6}$.
 
-Every rational number has a terminating or recurring decimal form. When does it terminate? When a fraction **in its lowest terms** has only the primes $2$ and $5$ (or none) in the denominator. Then we can expand it to a denominator of $10$, $100$, $1000$, …, which are products of twos and fives only, e.g. $\dfrac{3}{8} = \dfrac{375}{1000}$. We call such a fraction a **decimal fraction**. The fraction $\dfrac{5}{12}$ is recurring, because $12 = 2 \cdot 2 \cdot 3$ and the prime $3$ occurs. Careful: the fraction $\dfrac{9}{15}$ has the factor $3$ in the denominator, but we can simplify it to $\dfrac{3}{5} = 0.6$, so it terminates. Always simplify first.
+Every rational number has a terminating or recurring decimal form. When does it terminate? When a fraction **in its lowest terms** has only the primes $2$ and $5$ (or none) in the denominator. Then we can write it as an equivalent fraction with a denominator of $10$, $100$, $1000$, …, which are products of twos and fives only, e.g. $\dfrac{3}{8} = \dfrac{375}{1000}$. We call such a fraction a **decimal fraction**. The fraction $\dfrac{5}{12}$ is recurring, because $12 = 2 \cdot 2 \cdot 3$ and the prime $3$ occurs. Careful: the fraction $\dfrac{9}{15}$ has the factor $3$ in the denominator, but we can simplify it to $\dfrac{3}{5} = 0.6$, so it terminates. Always simplify first.
 
 In the simulation below (“Recurring decimal form”) set the numerator to $1$ and the denominator first to $8$, then to $7$. Watch the column of remainders: with $8$ the remainder $0$ comes up and the division stops, while with $7$ the remainder $1$ returns after six steps and the digits start to repeat.
 
@@ -104,13 +104,13 @@ A pancake recipe needs $\dfrac{3}{4}$ of a litre of milk for the batter and $\df
 **Iščemo:** the total amount of milk $V$ (fraction and mixed number)
 
 :::formula
-We expand the fractions to the common denominator $v$ (the least common multiple of the denominators) and add the numerators: $\dfrac{a}{b} + \dfrac{c}{d} = \dfrac{a' + c'}{v}$, where $a'$ and $c'$ are the numerators of the expanded fractions
+We write the fractions with the common denominator $v$ (the lowest common multiple of the denominators) and add the numerators: $\dfrac{a}{b} + \dfrac{c}{d} = \dfrac{a' + c'}{v}$, where $a'$ and $c'$ are the numerators of the equivalent fractions
 :::
 
 **Rešitev:**
 
-1. The least common multiple of the numbers $4$ and $6$ is $v(4{,}6) = 12$.
-2. We expand: $\dfrac{3}{4} = \dfrac{3 \cdot 3}{4 \cdot 3} = \dfrac{9}{12}$ and $\dfrac{5}{6} = \dfrac{5 \cdot 2}{6 \cdot 2} = \dfrac{10}{12}$.
+1. The lowest common multiple of the numbers $4$ and $6$ is $v(4{,}6) = 12$.
+2. We write equivalent fractions: $\dfrac{3}{4} = \dfrac{3 \cdot 3}{4 \cdot 3} = \dfrac{9}{12}$ and $\dfrac{5}{6} = \dfrac{5 \cdot 2}{6 \cdot 2} = \dfrac{10}{12}$.
 3. We add: $V = \dfrac{9}{12} + \dfrac{10}{12} = \dfrac{19}{12}$. The fraction is in its lowest terms, because $19$ is prime and does not divide the number $12$.
 4. Mixed number: $19 = 1 \cdot 12 + 7$, so $\dfrac{19}{12} = 1\dfrac{7}{12}$.
 5. Answer: altogether you need $\dfrac{19}{12}\,\text{l} = 1\dfrac{7}{12}\,\text{l}$ of milk, which is approximately $1.58\,\text{l}$.
@@ -152,8 +152,8 @@ We convert the recurring number to a fraction and write all the numbers with a c
 
 1. We convert $x = 0{,}\overline{6}$: $10x = 6{,}\overline{6}$, we subtract $x$ and get $9x = 6$, so $x = \dfrac{6}{9} = \dfrac{2}{3}$.
 2. We write $-0.7 = -\dfrac{7}{10}$.
-3. The least common multiple of the denominators $5$, $3$, $10$ and $8$ is $v = 120$.
-4. We expand all the numbers to the denominator $120$:
+3. The lowest common multiple of the denominators $5$, $3$, $10$ and $8$ is $v = 120$.
+4. We write all the numbers with the denominator $120$:
    - $\dfrac{3}{5} = \dfrac{72}{120}$,
    - $-\dfrac{2}{3} = -\dfrac{80}{120}$,
    - $0{,}\overline{6} = \dfrac{2}{3} = \dfrac{80}{120}$,
@@ -163,7 +163,7 @@ We convert the recurring number to a fraction and write all the numbers with a c
 6. We have $-0.7 < -\dfrac{2}{3} < \dfrac{3}{5} < \dfrac{5}{8} < 0{,}\overline{6}$. The numbers of teams B and C are equally far from $0$, but the minus puts B far to the left.
 7. Answer: from worst to best the teams are D, B, A, E and C.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 For a team's proportion of wins the calculator shows $0.277777\ldots$ The team played $18$ matches. Write the proportion as a fraction in its lowest terms and find out how many matches the team won.
 
@@ -234,7 +234,7 @@ $$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q}$$
 
 $$\dfrac{a}{b} = \dfrac{c}{d} \iff ad = bc$$
 
-- We **simplify** by the greatest common divisor; the result should be in its lowest terms.
+- We **simplify** by the highest common factor (HCF); the result should be in its lowest terms.
 - **Sum and difference**: common denominator.
 - **Product**: $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd}$.
 - **Quotient**: multiply by the reciprocal.
@@ -306,7 +306,7 @@ d) The capacity of the tank is $360$ litres. How many litres of water were left 
 6. d) $\dfrac{19}{72} \cdot 360\,\text{l} = 19 \cdot 5\,\text{l} = 95\,\text{l}$.
 7. Answer: before the watering $\dfrac{19}{24}$ of the capacity was filled, after the watering $\dfrac{19}{72} = 0.263\overline{8}$ of the capacity (recurring form), which is $95$ litres of water.
 
-**Točkovanje:** a) 1 mark for expanding to a common denominator, 1 mark for $\dfrac{19}{24}$; b) 1 mark for the multiplication $\dfrac{1}{3} \cdot \dfrac{19}{24}$ (or the subtraction $\dfrac{19}{24} - \dfrac{2}{3} \cdot \dfrac{19}{24}$), 1 mark for $\dfrac{19}{72}$; c) 1 mark for the justification with the factorisation of the denominator $72 = 2^3 \cdot 3^2$, 1 mark for $0.263\overline{8}$; d) 1 mark for $95$ litres.
+**Točkovanje:** a) 1 mark for writing equivalent fractions with a common denominator, 1 mark for $\dfrac{19}{24}$; b) 1 mark for the multiplication $\dfrac{1}{3} \cdot \dfrac{19}{24}$ (or the subtraction $\dfrac{19}{24} - \dfrac{2}{3} \cdot \dfrac{19}{24}$), 1 mark for $\dfrac{19}{72}$; c) 1 mark for the justification with the factorisation of the denominator $72 = 2^3 \cdot 3^2$, 1 mark for $0.263\overline{8}$; d) 1 mark for $95$ litres.
 
 ### Oral question 1
 
@@ -321,7 +321,7 @@ A rational number is a number that we can write as a fraction $\dfrac{a}{b}$, wh
 :::premisli
 When does a fraction in its lowest terms have a terminating decimal form? Explain and give an example.
 ---
-A fraction in its lowest terms has a terminating decimal form exactly when the prime factorisation of its denominator contains only the primes $2$ and $5$. Then we expand the fraction to a denominator of $10$, $100$, $1000$ …, which are products of twos and fives only, for example $\dfrac{3}{8} = \dfrac{375}{1000} = 0.375$. Conversely, a number with $k$ decimal places is equal to a fraction with the denominator $10^k = 2^k \cdot 5^k$, so the denominator of the fraction in its lowest terms divides $10^k$ and has no prime factors other than $2$ and $5$. So if the denominator contains any other prime, the decimal form is not terminating but recurring, for example $\dfrac{1}{3} = 0{,}\overline{3}$. We have to simplify the fraction before we decide, since $\dfrac{9}{15} = \dfrac{3}{5} = 0.6$ has a terminating form, although the denominator $15$ contains the factor $3$.
+A fraction in its lowest terms has a terminating decimal form exactly when the prime factorisation of its denominator contains only the primes $2$ and $5$. Then we write it as an equivalent fraction with a denominator of $10$, $100$, $1000$ …, which are products of twos and fives only, for example $\dfrac{3}{8} = \dfrac{375}{1000} = 0.375$. Conversely, a number with $k$ decimal places is equal to a fraction with the denominator $10^k = 2^k \cdot 5^k$, so the denominator of the fraction in its lowest terms divides $10^k$ and has no prime factors other than $2$ and $5$. So if the denominator contains any other prime, the decimal form is not terminating but recurring, for example $\dfrac{1}{3} = 0{,}\overline{3}$. We have to simplify the fraction before we decide, since $\dfrac{9}{15} = \dfrac{3}{5} = 0.6$ has a terminating form, although the denominator $15$ contains the factor $3$.
 :::
 
 ### Oral question 3
@@ -349,7 +349,7 @@ Calculate $\left(\dfrac{2}{3} - \dfrac{5}{8}\right) : \dfrac{1}{4}$ and also wri
 
 | Step | What we do | Result |
 |---|---|---|
-| 1 | First the calculation in brackets. The least common multiple of $3$ and $8$ is $24$. | $\dfrac{2}{3} = \dfrac{16}{24}$, $\dfrac{5}{8} = \dfrac{15}{24}$ |
+| 1 | First the calculation in brackets. The lowest common multiple of $3$ and $8$ is $24$. | $\dfrac{2}{3} = \dfrac{16}{24}$, $\dfrac{5}{8} = \dfrac{15}{24}$ |
 | 2 | We subtract the numerators. | $\dfrac{16}{24} - \dfrac{15}{24} = \dfrac{1}{24}$ |
 | 3 | We replace division with multiplication by the reciprocal. | $\dfrac{1}{24} \cdot \dfrac{4}{1}$ |
 | 4 | We multiply and simplify by $4$. | $\dfrac{4}{24} = \dfrac{1}{6}$ |
@@ -382,14 +382,14 @@ The result is $\dfrac{1}{6} = 0.1\overline{6}$.
 ~ Larger numbers do not mean a larger fraction. With a larger denominator the whole is divided into more, smaller pieces, while the numerator counts the same number of pieces.
 + It decreases.
 - It stays the same.
-~ The value stays the same only when expanding, when we multiply the numerator and the denominator by the same number. Here only the denominator changes.
+~ The value stays the same only when we multiply the numerator and the denominator by the same number. Here only the denominator changes.
 > With the same positive numerator the greater fraction is the one with the smaller denominator, e.g. $\dfrac{1}{5} > \dfrac{1}{8}$. So a larger denominator means a smaller value.
 
 ? Nina compares $-\dfrac{3}{4}$ and $-\dfrac{2}{3}$. (1) The common denominator is $12$. (2) $-\dfrac{3}{4} = -\dfrac{9}{12}$ and $-\dfrac{2}{3} = -\dfrac{8}{12}$. (3) Since $9 > 8$, we have $-\dfrac{3}{4} > -\dfrac{2}{3}$. Which step is wrong?
 - Step (1)
 ~ $v(4, 3) = 12$, the step is correct.
 - Step (2)
-~ $\dfrac{3}{4} = \dfrac{9}{12}$ and $\dfrac{2}{3} = \dfrac{8}{12}$, the minus stays in front. The expansion is correct.
+~ $\dfrac{3}{4} = \dfrac{9}{12}$ and $\dfrac{2}{3} = \dfrac{8}{12}$, the minus stays in front. The equivalent fractions are correct.
 + Step (3)
 - All the steps are correct.
 ~ Nina compared the numbers without the minus. With negative numbers the smaller one is the one further from $0$.
@@ -467,8 +467,8 @@ vrednost: 19/72*360 | 95
 a | numerator of the fraction | | | integer
 b | denominator of the fraction | | | natural number
 c | numerator of the second fraction | | |
-a', c' | numerators of the fractions expanded to a common denominator | | |
+a', c' | numerators of the equivalent fractions with a common denominator | | |
 d | denominator of the second fraction | | |
-v | common denominator | | | least common multiple of the denominators
+v | common denominator | | | lowest common multiple (LCM) of the denominators
 p, q, r | rational numbers (order, density, laws of arithmetic operations) | | |
 :::

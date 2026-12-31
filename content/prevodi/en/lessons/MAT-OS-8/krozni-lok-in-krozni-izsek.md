@@ -115,7 +115,7 @@ $l = \dfrac{\alpha}{360^\circ} \cdot 2\pi r$
 4. The arc is a sixth of the circumference: $l = 42\,704\,\text{km} : 6 \approx 7117\,\text{km}$.
 5. Answer: in $15$ minutes the station travels approximately $7100\,\text{km}$. That is almost $8\,\text{km}$ every second.
 
-### Example 4 – now you: the angle from the arc length
+### Example 4: your turn – the angle from the arc length
 
 An arc of length $15.7\,\text{cm}$ belongs to a circle with radius $10\,\text{cm}$. Calculate the central angle and the area of the sector.
 
@@ -132,7 +132,7 @@ $p_i = \dfrac{\alpha}{360^\circ} \cdot \pi r^2$
 
 1. Circumference of the circle: $o = 2 \cdot 3.14 \cdot 10\,\text{cm} = 62.8\,\text{cm}$.
 2. Fraction: the arc is part of the circumference, $\dfrac{15.7}{62.8} = \dfrac{1}{4}$, since $4 \cdot 15.7 = 62.8$.
-3. Now you: use the fraction to calculate the angle $\alpha$, then also the area of the sector.
+3. Your turn: use the fraction to calculate the angle $\alpha$, then also the area of the sector.
 
 :::premisli
 What are $\alpha$ and $p_i$?

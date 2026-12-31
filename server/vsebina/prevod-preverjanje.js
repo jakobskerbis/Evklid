@@ -22,6 +22,7 @@ const jedro = (f, en) =>
     .replace(/^\$\$?|\$\$?$/g, "")
     .replace(/[.,\s]+$/, "")
     .replace(/\\operatorname\{(?:sl|tr)\}/g, "¤") // sled matrike
+    .replace(/\\mathrm\{AE\}/g, "\\mathrm{AU}") // astronomska enota
     .replace(/([_^])\{\s*\p{Ll}{3,}\s*\}/gu, "$1¤")
     .replace(/\\(?:operatorname|mathrm|text)\{tg\}|\\tg(?![a-zA-Z])/g, "\\tan ")
     .replace(/\\(?:operatorname|mathrm|text)\{ctg\}|\\ctg(?![a-zA-Z])/g, "\\cot ")
@@ -67,7 +68,7 @@ const besedila = (md) =>
 export function slovenskiOstanki(md) {
   const out = [];
   for (const vrstica of besedila(stripRacunBlocks(md)).split("\n")) {
-    const v = vrstica.replace(/\*\*|\bKI\b/g, ""); // KI je kalijev jodid
+    const v = vrstica.replace(/\*\*|\bKI\b|\bKi-67\b/g, ""); // KI je kalijev jodid, Ki-67 beljakovina
     const b = SL_BESEDE.exec(v)?.[0] || (/(?<!\p{L})\p{Ll}*[čšž]\p{Ll}*(?!\p{L})/u.exec(v.replace(/\*[^*\n]+\*/g, " ").replace(/[“"][^”"]*[”"]/g, " ")) || [])[0];
     if (b) out.push({ beseda: b, vrstica: v.trim().slice(0, 140) });
   }
@@ -141,8 +142,14 @@ export function primerjajPrevod(izvor, prevod) {
   if (fa.length !== fb.length) n(`formul ${fa.length} ≠ ${fb.length}`);
   const ostane = new Map();
   for (const f of fb) ostane.set(jedro(f, true), (ostane.get(jedro(f, true)) || 0) + 1);
+  // »$30\,000$ milijard« je v angleščini »$30$ trillion«.
+  const trilijoni = new Set([...tb.matchAll(/(\$[^$\n]+\$) trillion/g)].map((m) => jedro(m[1], true)));
+  const vTrilijonih = (f) => {
+    const x = jedro(f.replace(/\\,000(?=\$$)/, ""));
+    return x !== jedro(f) && ta.includes(`${f} milijard`) && trilijoni.has(x) ? x : "";
+  };
   for (const f of fa) {
-    const k = [jedro(f), jedro(besedeFormule(f))].find((x) => ostane.get(x)); // kratke besede v indeksih (F_tr → F_fr)
+    const k = [jedro(f), jedro(besedeFormule(f)), vTrilijonih(f)].find((x) => ostane.get(x)); // kratke besede v indeksih (F_tr → F_fr)
     if (k !== undefined) ostane.set(k, ostane.get(k) - 1);
     else (/^\$\d+\.?\$$/.test(f) ? opozorila.push.bind(opozorila) : n)(`formule ni v prevodu: ${f.slice(0, 90)}`);
   }

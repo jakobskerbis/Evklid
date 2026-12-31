@@ -144,7 +144,7 @@ final level $=$ initial level $+$ all the changes
 4. We check that it makes sense: the game took away less than the charging added, so the end must be above $41\,\%$.
 5. Answer: at the end the phone has $50\,\%$ battery.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Calculate $(-3)\cdot(-4) - 2\cdot(5 - 9) + (-20) : 4$.
 

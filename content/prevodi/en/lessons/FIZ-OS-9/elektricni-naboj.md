@@ -133,7 +133,7 @@ $N = \dfrac{e}{e_0}$; charge is conserved: the screen has a charge equal and opp
 3. The screen lost these electrons. As many as the cloth gains, the screen loses, so the screen is positive.
 4. Answer: $3 \cdot 10^{10}$ electrons jumped across, and the screen has a charge of $+4.8 \cdot 10^{-9}\,\mathrm{As}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 You rub balloon A against your hair and it gains $2 \cdot 10^{11}$ electrons. You rub balloon B against the same hair and it gains $1 \cdot 10^{11}$ electrons. Do the balloons repel or attract each other? What is the charge of balloon A?
 

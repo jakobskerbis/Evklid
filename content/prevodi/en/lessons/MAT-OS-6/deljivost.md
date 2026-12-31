@@ -119,7 +119,7 @@ Divisible by $3$: digit sum divisible by $3$. Even: last digit even.
 5. Check: $3 \cdot 158 = 474$, so $474$ really is divisible by $3$.
 6. Answer: $474$ doughnuts were ordered.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 There are $3*5$ sugar cubes in the pantry; the middle digit has been rubbed out. The cubes can be shared among $9$ cups with none left over. Which digit is missing, and how many cubes go into each cup?
 

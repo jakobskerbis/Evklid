@@ -128,7 +128,7 @@ Change only the independent variable; the control stands in the same conditions;
 4. A better plan: on the same, north side, alternate $5$ coated and $5$ uncoated boards of the same wood.
 5. Answer: the conclusion does not hold, because two things changed at the same time and there were no repeats; the improved experiment tests the hypothesis “If we treat a board with preservative, then under the same conditions it will be less mouldy than an untreated one”.
 
-### Example 4: now you
+### Example 4: your turn
 
 The line graph from Example 2 is a simple model of rising. What height of dough does it predict at $35\,^\circ\text{C}$, if you assume that the points lie on a straight line?
 
@@ -173,7 +173,7 @@ $h = \dfrac{3.0 + 4.5}{2} = 3.75\,\text{cm}$, rounded to about $3.8\,\text{cm}$.
 The layout of the experiment with the boards, seen from above. They all stand on the same shelf in the same cellar:
 
 :::risba skica
-opis: Nine boards, seen from above, in three rows of three. The first row, K, has no coating (control), the second, O, has linseed oil, and the third, P, has the anti-mould coating.
+opis: Nine boards, seen from above, in three rows of three. The first row, C, has no coating (the control), the second, O, has linseed oil, and the third, A, has the anti-mould coating.
 območje: 0; 0 .. 10; 3,2
 pravokotnik: 0,3; 2,25 .. 1,1; 2,95 | siva
 pravokotnik: 1,4; 2,25 .. 2,2; 2,95 | siva
@@ -184,15 +184,15 @@ pravokotnik: 2,5; 1,25 .. 3,3; 1,95 | oranžna
 pravokotnik: 0,3; 0,25 .. 1,1; 0,95 | zelena
 pravokotnik: 1,4; 0,25 .. 2,2; 0,95 | zelena
 pravokotnik: 2,5; 0,25 .. 3,3; 0,95 | zelena
-napis: 0,7; 2,6 | K
-napis: 1,8; 2,6 | K
-napis: 2,9; 2,6 | K
+napis: 0,7; 2,6 | C
+napis: 1,8; 2,6 | C
+napis: 2,9; 2,6 | C
 napis: 0,7; 1,6 | O
 napis: 1,8; 1,6 | O
 napis: 2,9; 1,6 | O
-napis: 0,7; 0,6 | P
-napis: 1,8; 0,6 | P
-napis: 2,9; 0,6 | P
+napis: 0,7; 0,6 | A
+napis: 1,8; 0,6 | A
+napis: 2,9; 0,6 | A
 napis: 3,6; 2,6 | no coating (control) | desno
 napis: 3,6; 1,6 | linseed oil | desno
 napis: 3,6; 0,6 | anti-mould coating | desno

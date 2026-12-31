@@ -123,7 +123,7 @@ $t = \dfrac{s}{v}$
 4. 12.30 plus $7$ hours is 19.30.
 5. Answer: the remains of lunch reach the large intestine at around 19.30. By then most of the nutrients have already been absorbed into the blood.
 
-### Example 4: your turn: how much of the energy comes from fats
+### Example 4: your turn – how much of the energy comes from fats
 
 The recommendation is that fats should provide at most around $30$ to $35\,\%$ of energy. What proportion of the energy of the sandwich from Example 2 comes from fats?
 

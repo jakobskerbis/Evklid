@@ -57,7 +57,7 @@ You can replace all three with the unitary method, which you already know: first
 
 In the simulation below (“Percentages on a grid and a double number line”), set the base to $250$ and the percentage to $60\,\%$. On the grid $60$ out of $100$ squares are coloured, and on the line you can read the part: $150$, exactly as many points as Maja's hero has.
 
-**Discount and price rise.** Another tempting mistake is hidden here: “a discount of $20\,\%$ means $20$ euros less”. No. A percentage is always a part of the base, and the base is the **original price**.
+**Discount and price rise.** Another tempting mistake is hidden here: “a discount of $20\,\%$ means €$20$ less”. No. A percentage is always a part of the base, and the base is the **original price**.
 
 - A discount of $p\,\%$: we pay $(100 - p)\,\%$ of the original price. For a discount of $20\,\%$ this is $80\,\%$, that is $0.8$ of the original price.
 - A price rise of $p\,\%$: the new price is $(100 + p)\,\%$ of the original. For a price rise of $20\,\%$ this is $120\,\%$, that is $1.2$ of the original price.
@@ -128,7 +128,7 @@ $o = \dfrac{d \cdot 100}{p}$
 5. Check: $25\,\%$ of $84\,\text{€}$ is $21\,\text{€}$, and $84 - 21 = 63$. ✓
 6. Answer: the boots cost $84\,\text{€}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The annual membership fee at a tennis club is $240\,\text{€}$. The club raises it by $15\,\%$. What is the new membership fee?
 
@@ -177,7 +177,7 @@ At first Zala wanted to say “Tilen, because he scored more”. Then she rememb
 
 “Jan, with $80\,\%$,” she told the coach. “Tilen has $75\,\%$.”
 
-After the match the club sold shirts at a discount of $20\,\%$. A shirt had cost $50\,\text{€}$ before. Zala did not subtract $20$ euros; she worked out $20\,\%$ of $50\,\text{€}$, which is $10\,\text{€}$, and paid $40\,\text{€}$. For both decisions she first asked herself the same thing: “What is the whole here?”
+After the match the club sold shirts at a discount of $20\,\%$. A shirt had cost $50\,\text{€}$ before. Zala did not subtract €$20$; she worked out $20\,\%$ of $50\,\text{€}$, which is $10\,\text{€}$, and paid $40\,\text{€}$. For both decisions she first asked herself the same thing: “What is the whole here?”
 
 ## Drugače: Korak za korakom s številkami
 
@@ -243,7 +243,7 @@ Always: at the top write what $100\,\%$ is, then go to $1\,\%$ and from there to
 - $57.60\,\text{€}$
 ~ This is $48\,\text{€}$ plus $20\,\%$ of $48\,\text{€}$. The discount was worked out from the original price, not from $48\,\text{€}$.
 - $68\,\text{€}$
-~ You added $20$ euros. A percentage is not an amount in euros.
+~ You added €$20$. A percentage is not an amount in euros.
 + $60\,\text{€}$
 - $38.40\,\text{€}$
 ~ You subtracted the discount once more. You are looking for the price before the discount, which is higher than $48\,\text{€}$.

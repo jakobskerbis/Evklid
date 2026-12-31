@@ -118,7 +118,7 @@ Gills take only oxygen that is dissolved in water. Oxygen moves by diffusion fro
 4. The fish therefore push water over their gills faster and rise to just below the surface, where oxygen from the air dissolves in the water.
 5. Answer: there is too little dissolved oxygen in boiled water, so the fish are suffocating. The water must be aerated before we put fish in it.
 
-### Example 3: how much air do you inhale in a kitchen (now you)
+### Example 3: how much air do you inhale in a kitchen (your turn)
 
 In a calm breath you inhale about $0.5\,\mathrm{L}$ of air, and you breathe in $15$ times per minute. There is $30\,\mathrm{m}^3$ of air in the kitchen, which is $30000\,\mathrm{L}$. How much air do you inhale in one minute and how much in one hour? How long would you need to inhale as much air as there is in the kitchen?
 
@@ -133,7 +133,7 @@ $V_\text{min} = V_\text{v} \cdot f$, then $t_\text{k} = \dfrac{V_\text{k}}{V_\te
 
 1. $V_\text{min} = 0.5\,\mathrm{L} \cdot 15 = 7.5\,\mathrm{L}$ per minute, because each breath brings half a litre.
 2. An hour has $60$ minutes: $V_\text{h} = 7.5\,\mathrm{L} \cdot 60 = 450\,\mathrm{L}$.
-3. Now you: divide the volume of the kitchen by $V_\text{min}$, then convert the result to hours.
+3. Your turn: divide the volume of the kitchen by $V_\text{min}$, then convert the result to hours.
 
 :::premisli
 How many minutes would you need, and how many hours is that?

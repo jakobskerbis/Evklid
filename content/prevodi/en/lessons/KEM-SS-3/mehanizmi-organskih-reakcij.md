@@ -8,7 +8,7 @@ avtor: AI
 
 The label on a bottle of olive oil says: “Store in a cool, dark place.” On a sunny windowsill the oil starts to smell rancid after a few weeks. Right next to it stands the table salt. It contains chlorine, a very reactive element, and yet nothing happens to it for years.
 
-What does light have to do with oil, and why does the chlorine in salt stay quiet? The answer is not *which* reaction takes place but *how*: how a bond breaks and which particle then attacks. Once you understand this, you can predict from the formulae of the substances what will form, and even how much of each product.
+What does light have to do with oil, and why does the chlorine in salt stay quiet? The answer is not *which* reaction takes place but *how*: how a bond breaks and which particle then attacks. Once you understand this, you can predict from the formulas of the substances what will form, and even how much of each product.
 
 ## Razlaga
 
@@ -244,7 +244,7 @@ substrate on the left, reagent above the arrow, conditions below it; double bond
 4. Step 2: the reagent is $\mathrm{NaOH}$ (nucleophile $\mathrm{OH^-}$), the conditions are water and heating. $\mathrm{OH^-}$ replaces the bromine on the partially positive carbon: **nucleophilic substitution**.
 5. Answer: step 1 is $A_E$, step 2 is $S_N$; the intermediate product is 2-bromopropane, the reactive intermediate is a secondary carbocation.
 
-### Example 3 – your turn: 2-methylpropane with chlorine
+### Example 3: your turn – 2-methylpropane with chlorine
 
 Camping stove cartridges also contain 2-methylpropane $\mathrm{(CH_3)_3CH}$. What share of 2-chloro-2-methylpropane forms when it is chlorinated in light ($25\,°\mathrm{C}$)?
 

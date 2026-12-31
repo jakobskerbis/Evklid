@@ -1,0 +1,31 @@
+---
+izvirnik: ed51dc931314
+avtor: AI
+stanje: osnutek
+---
+- Wien's law
+  - $\lambda_{\max} T = k_\mathrm{W}$
+  - $k_\mathrm{W} = 2.90\cdot10^{-3}\,\mathrm{m\,K}$
+  - mistake: red stars are not hot
+- Stefan's law
+  - $j = \sigma T^4$, unit $\mathrm{W/m^2}$
+  - twice as high $T$: $16$ times as much
+  - $T$ always in kelvins
+- Luminosity of a star
+  - $L = 4\pi R^2 \sigma T^4$
+  - Sun: $3.85\cdot10^{26}\,\mathrm{W}$
+  - a large cool star can radiate more
+- Energy flux density on the Earth
+  - $j = \dfrac{L}{4\pi d^2}$
+  - brightness in the sky is not luminosity
+- HR diagram
+  - luminosity against temperature
+  - main sequence, giants, white dwarfs
+- Fusion in the core
+  - four protons into a helium nucleus
+  - $0.71\,\%$ of the mass, $26.7\,\mathrm{MeV}$
+  - the Sun loses $4.3\cdot10^{9}\,\mathrm{kg}$ per second
+- Distances in the Universe
+  - a light year $= 9.46\cdot10^{15}\,\mathrm{m}$, a distance
+  - $1\,\mathrm{pc} = 3.26$ light years
+  - parallax: $d = 1/p$

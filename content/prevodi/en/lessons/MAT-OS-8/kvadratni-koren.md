@@ -164,7 +164,7 @@ Perimeter of a square: $o = 4a$
 4. The perimeter is between $4 \cdot 7.05 = 28.2$ and $4 \cdot 7.1 = 28.4$ kilometres.
 5. Answer: the side measures approximately $7.1\,\text{km}$ and the way round approximately $28\,\text{km}$. It is only slightly longer than for the reserve with an area of $49\,\text{km}^2$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A square rest area next to a motorway has an area of $300\,\text{m}^2$ on the plan. Without a calculator, estimate the length of its side to one decimal place.
 

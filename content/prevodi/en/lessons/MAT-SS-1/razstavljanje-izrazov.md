@@ -23,11 +23,11 @@ The difference is in the procedure: you can always multiply, but when factorisin
 
 **2. Taking out a common factor.** We read the distributive law $ab + ac = a(b + c)$ in the opposite direction. The procedure:
 
-1. Find the greatest common divisor of all the coefficients.
+1. Find the highest common factor (HCF) of all the coefficients.
 2. Take every variable that occurs in all the terms with its smallest exponent.
 3. The product of these two parts is the common factor. Divide each term by it and write the quotients in brackets.
 
-Example: in $12x^3y - 18x^2y^2$ the greatest common divisor of the coefficients is $6$, the variable $x$ has the smallest exponent $2$ and the variable $y$ has $1$. The common factor is $6x^2y$ and we have $12x^3y - 18x^2y^2 = 6x^2y(2x - 3y)$. If a whole bracket is a common factor, you take it out in the same way: $a(x+1) + b(x+1) = (a+b)(x+1)$.
+Example: in $12x^3y - 18x^2y^2$ the highest common factor of the coefficients is $6$, the variable $x$ has the smallest exponent $2$ and the variable $y$ has $1$. The common factor is $6x^2y$ and we have $12x^3y - 18x^2y^2 = 6x^2y(2x - 3y)$. If a whole bracket is a common factor, you take it out in the same way: $a(x+1) + b(x+1) = (a+b)(x+1)$.
 
 :::premisli
 What would happen to the second term if from $12x^3y - 18x^2y^2$ we took out $x^3$, which the first term has?
@@ -103,7 +103,7 @@ $ab + ac + ad = a(b + c + d)$
 
 **Rešitev:**
 
-1. The coefficients are $12$, $18$ and $6$. Their greatest common divisor is $6$.
+1. The coefficients are $12$, $18$ and $6$. Their highest common factor is $6$.
 2. The variable $a$ occurs with the exponents $2$, $1$, $1$ (the smallest is $1$), the variable $b$ with the exponents $1$, $2$, $1$ (the smallest is $1$). The common factor is $6ab$.
 3. We divide the individual terms: $12a^2b : 6ab = 2a$, $18ab^2 : 6ab = 3b$, $6ab : 6ab = 1$.
 4. We write: $12a^2b - 18ab^2 + 6ab = 6ab(2a - 3b + 1)$.
@@ -153,7 +153,7 @@ $ab + ac = a(b + c)$, $\quad ax + ay + bx + by = (a+b)(x+y)$, $\quad a^2 - b^2 =
 6. Check: $(x-3)(x+3) = x^2 - 9$, then $(x+2)(x^2-9) = x^3 + 2x^2 - 9x - 18$, and after multiplying by $2$ we get $2x^3 + 4x^2 - 18x - 36$. We also check for $x = 1$: the original expression is $2 + 4 - 18 - 36 = -48$, and the factorisation $2 \cdot 3 \cdot (-2) \cdot 4 = -48$.
 7. Answer: $2x^3 + 4x^2 - 18x - 36 = 2(x+2)(x-3)(x+3)$.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A square field of sunflowers has side $(x + 3)\,\mathrm{m}$, where $x > 3$. The farmer reduces it to a square with side $(x - 3)\,\mathrm{m}$. By how many square metres does the area decrease? Factorise and simplify the expression.
 
@@ -179,7 +179,7 @@ The first bracket is $x + 3 - x + 3 = 6$, the second $2x$, so the difference is 
 ## Pogoste napake
 
 - **Forgetting the number one when taking out a factor.** You write $4x^2 + 4x = 4x \cdot x$. Reason: when a whole term is equal to the common factor, what remains is not nothing but $1$. Correct: $4x^2 + 4x = 4x(x + 1)$. Check: $4x(x+1) = 4x^2 + 4x$.
-- **The factorisation is not complete.** You write $6x^2 - 9x = 3(2x^2 - 3x)$ or stop at $x^4 - 16 = (x^2-4)(x^2+4)$. Reason: you did not take out the greatest common factor (including the variable), or you did not look whether any factor can be factorised further. Correct: $6x^2 - 9x = 3x(2x - 3)$ and $x^4 - 16 = (x-2)(x+2)(x^2+4)$.
+- **The factorisation is not complete.** You write $6x^2 - 9x = 3(2x^2 - 3x)$ or stop at $x^4 - 16 = (x^2-4)(x^2+4)$. Reason: you did not take out the highest common factor (including the variable), or you did not look whether any factor can be factorised further. Correct: $6x^2 - 9x = 3x(2x - 3)$ and $x^4 - 16 = (x-2)(x+2)(x^2+4)$.
 - **Wrong sign when taking out a minus.** You write $-x^2 + 4x = -x(x + 4)$. Reason: when you take out $-x$, the signs of both terms in the brackets are reversed. Correct: $-x^2 + 4x = -x(x - 4)$. Check: $-x \cdot x = -x^2$ and $-x \cdot (-4) = 4x$.
 - **Mixing up the formulas.** You write $x^2 + 9 = (x+3)^2$ or $x^2 - 9 = (x-3)^2$. Reason: $(x+3)^2 = x^2 + 6x + 9$ has a middle term, a difference of squares does not, and $x^2 + 9$ cannot be factorised. Correct: $x^2 - 9 = (x-3)(x+3)$, while the expression $x^2 + 9$ stays unfactorised.
 - **Vieta's rule with the wrong signs.** For $x^2 - 5x + 6$ you write $(x+2)(x+3)$, because $2 \cdot 3 = 6$. Reason: you checked only the product and not the sum; $2 + 3 = 5$, not $-5$. Correct: you are looking for numbers with the sum $-5$ and the product $6$, which are $-2$ and $-3$, so $x^2 - 5x + 6 = (x-2)(x-3)$.
@@ -193,7 +193,7 @@ The first bracket is $x + 3 - x + 3 = 6$, the second $2x$, so the difference is 
 
 $$ab + ac = a(b + c)$$
 
-- Take the greatest common divisor of the coefficients and every variable with its smallest exponent.
+- Take the highest common factor (HCF) of the coefficients and every variable with its smallest exponent.
 - Watch out for a term that becomes $1$.
 
 **By grouping:**
@@ -228,7 +228,7 @@ $$x^2 + px + q = (x + a)(x + b)$$
 - $x^2 + px + q = (x + a)(x + b)$, $a + b = p$, $a \cdot b = q$ (learn by heart)
 
 **Postopek**
-1. Take out the greatest common factor.
+1. Take out the highest common factor.
 2. Count the terms: two, difference of squares; three, perfect square or Vieta; four, by grouping.
 3. Look at all the factors and factorise further.
 4. Check: multiply the factors back.
@@ -280,7 +280,7 @@ c) Using the factorisation, calculate the value of the expression for $x = 52$ w
 :::premisli
 What does it mean to factorise an algebraic expression, and when is the factorisation complete?
 ---
-To factorise an expression means to write it as a product of factors. Factorising is the reverse of multiplying, so we check that it is correct by multiplying the factors and getting the original expression. The factorisation is complete when no factor can be factorised any further. So we first take out the greatest common factor and then check each factor we get to see whether it can still be factorised.
+To factorise an expression means to write it as a product of factors. Factorising is the reverse of multiplying, so we check that it is correct by multiplying the factors and getting the original expression. The factorisation is complete when no factor can be factorised any further. So we first take out the highest common factor and then check each factor we get to see whether it can still be factorised.
 :::
 
 ### Oral question 2

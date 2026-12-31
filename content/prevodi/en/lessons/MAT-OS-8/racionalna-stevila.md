@@ -109,8 +109,8 @@ $\frac{a}{c} + \frac{b}{c} = \frac{a + b}{c}$ (first a common denominator)
 
 **Rešitev:**
 
-1. The denominators are $3$, $6$ and $4$. The lowest common multiple is $12$, so this is the common denominator.
-2. We expand: $\frac{2}{3} = \frac{8}{12}$, $\frac{5}{6} = \frac{10}{12}$, $\frac{1}{4} = \frac{3}{12}$.
+1. The denominators are $3$, $6$ and $4$. The lowest common multiple (LCM) is $12$, so this is the common denominator.
+2. We write equivalent fractions: $\frac{2}{3} = \frac{8}{12}$, $\frac{5}{6} = \frac{10}{12}$, $\frac{1}{4} = \frac{3}{12}$.
 3. We calculate with the numerators, the denominator stays: $\frac{8 - 10 + 3}{12} = \frac{1}{12}$.
 4. Answer: the value of the expression is $\frac{1}{12}$, which cannot be simplified any further.
 
@@ -133,7 +133,7 @@ $\bar{t} = (t_1 + t_2 + t_3) : 3$
 4. We check that it makes sense: the average lies between the lowest, $-3.5$, and the highest, $1.2$.
 5. Answer: the average morning temperature is $-1.7\,^\circ\mathrm{C}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Calculate $\left(-\frac{3}{4} + \frac{1}{2}\right) : \left(-\frac{1}{8}\right) - 3 \cdot \frac{5}{6}$.
 

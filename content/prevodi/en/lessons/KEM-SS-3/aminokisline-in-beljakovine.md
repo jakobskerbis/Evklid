@@ -318,7 +318,7 @@ $\mathrm{pH} < \mathrm{pI}$: cation, travels to the cathode ($-$). $\mathrm{pH} 
 4. Lysine stays at rest at $\mathrm{pH} = \mathrm{pI} = 9.7$. For glycine this means $\mathrm{pH} > 6.0$: glycine is negative and travels to the anode.
 5. Answer: at pH $6.0$ Asp goes to the anode, Lys to the cathode, and Gly stays; at pH $9.7$ lysine stays at rest and glycine goes to the anode.
 
-### Example 4: now you
+### Example 4: your turn
 
 A sports magazine shows a Fischer projection of serine. Is this the form that makes up the proteins in muscles?
 

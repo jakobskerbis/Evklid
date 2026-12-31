@@ -250,7 +250,7 @@ $C = \dfrac{\varepsilon_0 S}{d}$, rearranged $d = \dfrac{\varepsilon_0 S}{C}$; t
 6. The same voltage over half the distance: the field strength doubles to approximately $4 \cdot 10^3\,\mathrm{V/m}$.
 7. Answer: the separation is approximately $4.4\,\mathrm{mm}$, the charge on each plate $9\,\mathrm{nAs}$ (of opposite signs). At half the separation the charge and the field strength double.
 
-### Example 4 – now it's your turn
+### Example 4: your turn
 
 At what distance from a small ball with a charge of $8\,\mathrm{nAs}$ is the field strength $800\,\mathrm{N/As}$?
 

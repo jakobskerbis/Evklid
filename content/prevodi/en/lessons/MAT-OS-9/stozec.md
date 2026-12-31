@@ -69,9 +69,9 @@ A cone and a cylinder have the same radius. The cone is three times as high as t
 They are equal. The third and the three times greater height cancel out: $\frac{\pi r^2 \cdot 3v}{3} = \pi r^2 v$.
 :::
 
-**5. The cone as a solid of revolution.** The right half of the triangle in the drawing is a right-angled triangle with legs $7\,\text{cm}$ and $24\,\text{cm}$. We rotate it through a full turn about the $24\,\text{cm}$ leg. This leg stays in place and becomes the height. The other leg traces out a circle, so it is the radius. The hypotenuse traces out the lateral surface, so it is the slant height. The result is exactly Neža's megaphone.
+**5. The cone as a solid of revolution.** The right half of the triangle in the drawing is a right-angled triangle with shorter sides $7\,\text{cm}$ and $24\,\text{cm}$. We rotate it through a full turn about the $24\,\text{cm}$ side. This side stays in place and becomes the height. The other shorter side traces out a circle, so it is the radius. The hypotenuse traces out the lateral surface, so it is the slant height. The result is exactly Neža's megaphone.
 
-In general: rotating a right-angled triangle about a leg gives a right cone. The leg along the axis is the height $v$, the other leg is the radius $r$, the hypotenuse is the slant height $s$. You also get the same cone if you rotate an isosceles triangle about its height on the base.
+In general: rotating a right-angled triangle about one of its shorter sides gives a right cone. The side along the axis is the height $v$, the other shorter side is the radius $r$, the hypotenuse is the slant height $s$. You also get the same cone if you rotate an isosceles triangle about its height on the base.
 
 **6. Axial section.** A plane through the axis cuts the cone in an isosceles triangle with base $2r$ and equal sides $s$. If this triangle is equilateral, then $s = 2r$ and the cone is **equilateral**.
 
@@ -101,23 +101,23 @@ $s^2 = r^2 + v^2$, $\mathrm{pl} = \pi r s$, $\alpha = \dfrac{r}{s} \cdot 360^\ci
 
 ### Example 2: two cones from the same triangle
 
-We rotate a right-angled triangle with legs $5\,\text{cm}$ and $12\,\text{cm}$ about the longer leg, and then also about the shorter one. Calculate the volume and the surface area of both cones.
+We rotate a right-angled triangle with shorter sides $5\,\text{cm}$ and $12\,\text{cm}$, first about the longer of these two sides and then about the shorter one. Calculate the volume and the surface area of both cones.
 
-**Podatki:** legs $5\,\text{cm}$ and $12\,\text{cm}$; the axis of rotation is first the longer, then the shorter leg
-**Iščemo:** $V_1$, $P_1$ (axis along the longer leg) and $V_2$, $P_2$ (axis along the shorter leg)
+**Podatki:** shorter sides $5\,\text{cm}$ and $12\,\text{cm}$; the axis of rotation is first the longer, then the shorter of these two sides
+**Iščemo:** $V_1$, $P_1$ (axis along the longer of the two) and $V_2$, $P_2$ (axis along the shorter of the two)
 
 :::formula
-$V = \dfrac{\pi r^2 v}{3}$, $P = \pi r^2 + \pi r s$; the leg along the axis is $v$, the other leg is $r$, the hypotenuse is $s$
+$V = \dfrac{\pi r^2 v}{3}$, $P = \pi r^2 + \pi r s$; the side along the axis is $v$, the other shorter side is $r$, the hypotenuse is $s$
 :::
 
 **Rešitev:**
 
 1. The hypotenuse is the slant height in both cases: $s = \sqrt{5^2 + 12^2} = \sqrt{169} = 13\,\text{cm}$.
-2. Axis along the longer leg: $v = 12\,\text{cm}$, $r = 5\,\text{cm}$. $V_1 = \dfrac{\pi \cdot 5^2 \cdot 12}{3} = 100\pi \approx 314.16\,\text{cm}^3$.
+2. Axis along the longer of the two sides: $v = 12\,\text{cm}$, $r = 5\,\text{cm}$. $V_1 = \dfrac{\pi \cdot 5^2 \cdot 12}{3} = 100\pi \approx 314.16\,\text{cm}^3$.
 3. $P_1 = \pi \cdot 5^2 + \pi \cdot 5 \cdot 13 = 25\pi + 65\pi = 90\pi \approx 282.74\,\text{cm}^2$.
-4. Axis along the shorter leg: the roles are swapped, $v = 5\,\text{cm}$, $r = 12\,\text{cm}$. $V_2 = \dfrac{\pi \cdot 12^2 \cdot 5}{3} = 240\pi \approx 753.98\,\text{cm}^3$.
+4. Axis along the shorter of the two sides: the roles are swapped, $v = 5\,\text{cm}$, $r = 12\,\text{cm}$. $V_2 = \dfrac{\pi \cdot 12^2 \cdot 5}{3} = 240\pi \approx 753.98\,\text{cm}^3$.
 5. $P_2 = \pi \cdot 12^2 + \pi \cdot 12 \cdot 13 = 144\pi + 156\pi = 300\pi \approx 942.48\,\text{cm}^2$.
-6. Answer: the first cone has $V_1 \approx 314\,\text{cm}^3$ and $P_1 \approx 283\,\text{cm}^2$, the second $V_2 \approx 754\,\text{cm}^3$ and $P_2 \approx 942\,\text{cm}^2$. The second is larger, because its radius is the longer leg, and the radius is squared in the formulas.
+6. Answer: the first cone has $V_1 \approx 314\,\text{cm}^3$ and $P_1 \approx 283\,\text{cm}^2$, the second $V_2 \approx 754\,\text{cm}^3$ and $P_2 \approx 942\,\text{cm}^2$. The second is larger, because its radius is the longer of the two sides, and the radius is squared in the formulas.
 
 ### Example 3 (harder): a horn from a sector
 
@@ -140,14 +140,14 @@ arc of the sector $l = \dfrac{\alpha}{360^\circ} \cdot 2\pi s$, which is equal t
 :::premisli
 What are the height and the volume of the horn?
 ---
-$v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a leg, so we subtract). $V = \dfrac{\pi \cdot 6^2 \cdot 8}{3} = 96\pi \approx 301.59\,\text{cm}^3$, so approximately $0.3\,\text{l}$ of air.
+$v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a shorter side, so we subtract). $V = \dfrac{\pi \cdot 6^2 \cdot 8}{3} = 96\pi \approx 301.59\,\text{cm}^3$, so approximately $0.3\,\text{l}$ of air.
 :::
 
 ## Pogoste napake
 
 - **Height and slant height swapped.** A pupil substitutes $s$ into the formula for volume, because it is the “length of the cone”. The volume needs the height, which is perpendicular to the base, while the lateral surface area needs the slant height, which lies on the lateral surface. Before calculating, mark on the sketch which line segment is $v$ and which is $s$.
 - **Forgetting the third.** $\pi r^2 v$ is the volume of a cylinder with the same base and height. A cone has only a third of that, so always divide by $3$.
-- **$s = r + v$.** A pupil adds the sides. The slant height is the hypotenuse of a right-angled triangle, so $s = \sqrt{r^2 + v^2}$, which is less than $r + v$. When you are looking for a leg ($v$ or $r$), you subtract under the root.
+- **$s = r + v$.** A pupil adds the sides. The slant height is the hypotenuse of a right-angled triangle, so $s = \sqrt{r^2 + v^2}$, which is less than $r + v$. When you are looking for a shorter side ($v$ or $r$), you subtract under the root.
 - **One base too many or too few.** A megaphone, a funnel or a diaphragm has no base, so the material is only the lateral surface $\pi r s$. A closed cone has surface area $\pi r^2 + \pi r s$. Read whether the cone is open.
 - **Inverted angle of the sector.** A pupil calculates $\frac{s}{r} \cdot 360^\circ$ and gets more than $360^\circ$. Because $r < s$, the sector is always smaller than a whole circle: $\alpha = \frac{r}{s} \cdot 360^\circ$.
 
@@ -158,7 +158,7 @@ $v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a leg, so
 - The unrolled lateral surface is a circular sector with radius $s$ and arc $2\pi r$; the central angle is $\alpha = \frac{r}{s} \cdot 360^\circ$.
 - Lateral surface area: $\mathrm{pl} = \pi r s$. Surface area: $P = \pi r^2 + \pi r s$.
 - Volume: $V = \dfrac{\pi r^2 v}{3}$, a third of the cylinder with the same base and height.
-- A cone is a solid of revolution: we rotate a right-angled triangle about a leg. The leg along the axis is $v$, the other leg $r$, the hypotenuse $s$.
+- A cone is a solid of revolution: we rotate a right-angled triangle about one of its shorter sides. The side along the axis is $v$, the other shorter side $r$, the hypotenuse $s$.
 - The axial section is an isosceles triangle; an equilateral cone has $s = 2r$.
 
 ## Drugače: Z analogijo
@@ -171,21 +171,21 @@ $v = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\,\text{cm}$ (we are looking for a leg, so
 
 **The lateral surface once more.** We cut the sector into a very large number of narrow triangles with their vertex at the centre. Each has a height of almost $s$. Their bases together make up the arc $2\pi r$. So the sum of the areas is $\frac{2\pi r \cdot s}{2} = \pi r s$. The sector therefore behaves like a triangle with base $2\pi r$ and height $s$.
 
-**Why a third?** A cone fits a regular pyramid more and more closely as the number of sides of its base becomes very large. For each such pyramid $V = \frac{O \cdot v}{3}$, so it holds for the cone too. A rigorous proof goes beyond Year 9, but the experiment of pouring water confirms the formula.
+**Why a third?** A cone fits a regular pyramid more and more closely as the number of sides of its base becomes very large. For each such pyramid $V = \frac{O \cdot v}{3}$, so it holds for the cone too. A rigorous proof goes beyond Year 9 of primary school, but the experiment of pouring water confirms the formula.
 
 **The equilateral cone.** Because $s = 2r$, we have $\frac{r}{s} = \frac{1}{2}$ and the unrolled lateral surface is a semicircle ($180^\circ$). The lateral surface area is $\pi r \cdot 2r = 2\pi r^2$ and the surface area is $\pi r^2 + 2\pi r^2 = 3\pi r^2$.
 
 ## Preveri se
 
-? We rotate a right-angled triangle about one of its legs. What does the other leg become in the resulting cone?
+? We rotate a right-angled triangle about one of its two shorter sides. What does the other shorter side become in the resulting cone?
 - the height of the cone
-~ The height is the leg along the axis, which does not move. The other leg is perpendicular to the axis.
+~ The height is the side along the axis, which does not move. The other shorter side is perpendicular to the axis.
 - the diameter of the base
-~ The leg reaches from the axis only to the edge of the circle, so half of the diameter.
+~ The side reaches from the axis only to the edge of the circle, so half of the diameter.
 + the radius of the base
 - the slant height of the cone
 ~ The slant height is the hypotenuse, which connects the apex to the edge of the base.
-> The other leg turns about the axis and traces out a circle whose centre is on the axis. So its length is the radius, not the diameter.
+> The other shorter side turns about the axis and traces out a circle whose centre is on the axis. So its length is the radius, not the diameter.
 
 ? A cone has $r = 9\,\text{cm}$ and $v = 12\,\text{cm}$. What is the central angle of the unrolled lateral surface?
 - $270^\circ$

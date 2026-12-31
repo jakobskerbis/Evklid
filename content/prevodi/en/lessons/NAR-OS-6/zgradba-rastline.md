@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-For a technology day you buy a spruce board, $2\,\mathrm{m}$ long, for $6$ €. You are going to make a bird box out of it. At the end of the board you notice thin arcs, one next to another. You count $38$ of them.
+For a technology day you buy a spruce board, $2\,\mathrm{m}$ long, for €$6$. You are going to make a bird box out of it. At the end of the board you notice thin arcs, one next to another. You count $38$ of them.
 
 This board was once part of a living spruce, perhaps $30\,\mathrm{m}$ tall. The spruce had neither a pump nor water pipes. Even so, every day it got water from the ground to its topmost needle. It stood upright in storms, and it grew from a seed smaller than a grain of rice.
 

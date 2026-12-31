@@ -14,7 +14,7 @@ Maja does not have the height of the triangle, or its angles. She has only the t
 
 **1. A tempting shortcut.** Maja first thinks: “The area is half the product of two sides.” She calculates $\dfrac{5 \cdot 5}{2} = 12.5$ and writes $12.5\,\text{km}^2$.
 
-Let us check. The triangle is isosceles with base $6$, so the height to the base bisects the base. By Pythagoras' theorem the height is $v = \sqrt{5^2 - 3^2} = \sqrt{16} = 4$, and the area is $\dfrac{6 \cdot 4}{2} = 12$. The shortcut was wrong. The formula $S = \dfrac{ab}{2}$ holds only when $a$ and $b$ are the legs, that is, when there is a right angle between them. For a general triangle we need the height, which we often do not know.
+Let us check. The triangle is isosceles with base $6$, so the height to the base bisects the base. By Pythagoras' theorem the height is $v = \sqrt{5^2 - 3^2} = \sqrt{16} = 4$, and the area is $\dfrac{6 \cdot 4}{2} = 12$. The shortcut was wrong. The formula $S = \dfrac{ab}{2}$ holds only when $a$ and $b$ are the two shorter sides of a right-angled triangle, that is, when there is a right angle between them. For a general triangle we need the height, which we often do not know.
 
 **2. Heron's formula.** We get the area of a triangle with sides $a$, $b$, $c$ without the height. First we calculate the semi-perimeter $s$, which is half of the perimeter:
 
@@ -64,7 +64,7 @@ $$r = \frac{S}{s}$$
 
 $$R = \frac{abc}{4S}$$
 
-The proof needs the sine rule, which you will meet in the 3rd year. For now we use the formula and check it on a familiar example.
+The proof needs the sine rule, which you will meet in the third year of secondary school. For now we use the formula and check it on a familiar example.
 
 Now we can also answer the rescuers' second question. A transmitter equally far from all three points stands at the centre of the circumcircle: $R = \dfrac{5 \cdot 5 \cdot 6}{4 \cdot 12} = \dfrac{150}{48} = 3.125$. It must reach at least $3.125\,\text{km}$.
 
@@ -137,7 +137,7 @@ The actual lengths are $1000$ times greater. Then $S = \sqrt{s(s - a)(s - b)(s -
 5. Flower bed: $r = \dfrac{3600}{180} = 20$, so $20\,\text{m}$.
 6. Answer: the plot measures $3600\,\text{m}^2$ ($0.36\,\text{ha}$); the round flower bed can have a radius of at most $20\,\text{m}$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A tourist trail connects three viewpoints that are $5\,\text{km}$, $12\,\text{km}$ and $13\,\text{km}$ apart. Calculate the radii $r$ and $R$.
 
@@ -162,7 +162,7 @@ $r = \dfrac{30}{15} = 2\,\text{km}$ and $R = \dfrac{5 \cdot 12 \cdot 13}{4 \cdot
 
 ## Pogoste napake
 
-**Half the product of two sides.** $S = \dfrac{ab}{2}$ holds only for the legs of a right-angled triangle. For the triangle $5$, $5$, $6$ it gives $12.5$ instead of $12$. If you do not know whether there is a right angle between the sides, use Heron's formula.
+**Half the product of two sides.** $S = \dfrac{ab}{2}$ holds only for the two shorter sides of a right-angled triangle. For the triangle $5$, $5$, $6$ it gives $12.5$ instead of $12$. If you do not know whether there is a right angle between the sides, use Heron's formula.
 
 **Perimeter instead of semi-perimeter.** Anyone who substitutes $o = a + b + c$ into the formula gets, for the triangle $3$, $4$, $5$, the wrong result $\sqrt{12 \cdot 9 \cdot 8 \cdot 7} \approx 77.8$ instead of $6$. The formula always has $s = \dfrac{o}{2}$. The same goes for $r$: $\dfrac{S}{o}$ is wrong and gives half of the correct radius.
 
@@ -186,7 +186,7 @@ $$S = \sqrt{s(s - a)(s - b)(s - c)}$$
 
 $$r = \dfrac{S}{s}$$
 
-**Radius of the circumcircle** (proof with the sine rule in the 3rd year):
+**Radius of the circumcircle** (proof with the sine rule in the third year):
 
 $$R = \dfrac{abc}{4S}$$
 
@@ -197,7 +197,7 @@ $$R = \dfrac{abc}{4S}$$
 ## Ponovitev
 
 **Formule**
-- $s = \frac{a + b + c}{2}$ (by heart)
+- $s = \frac{a + b + c}{2}$ (learn by heart)
 - $S = \sqrt{s(s - a)(s - b)(s - c)}$ (formula sheet)
 - $r = \frac{S}{s}$ (formula sheet)
 - $R = \frac{abc}{4S}$ (formula sheet)
@@ -212,7 +212,7 @@ $$R = \dfrac{abc}{4S}$$
 **Pazi na**
 - Substitute the semi-perimeter $s$ into the formula, not the perimeter $o$ (for $r$ too).
 - $s(s - a)(s - b)(s - c)$ is $S^2$: take the square root at the end.
-- $S = \frac{ab}{2}$ holds only for the legs; otherwise use Heron's formula.
+- $S = \frac{ab}{2}$ holds only for the two shorter sides of a right-angled triangle; otherwise use Heron's formula.
 
 ## Za maturo
 
@@ -304,7 +304,7 @@ Check with the height: the height $12$ to the side $14$ divides it into $5$ and 
 - $S = \dfrac{c \cdot v_c}{2}$
 ~ The base times the corresponding height, divided by $2$, always holds.
 + $S = \dfrac{ab}{2}$
-> $\dfrac{ab}{2}$ holds only if $a$ and $b$ are the legs of a right-angled triangle.
+> $\dfrac{ab}{2}$ holds only if $a$ and $b$ are the two shorter sides of a right-angled triangle.
 
 ? We double all three sides of a triangle. How many times greater does the area become?
 = 4 | 0

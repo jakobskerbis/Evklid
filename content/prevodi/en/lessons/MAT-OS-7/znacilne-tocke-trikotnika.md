@@ -72,7 +72,7 @@ No. The centre $O$ slips across the longest side $c$, which lies opposite the ob
 | centre of the circumscribed circle $O$ | inside | midpoint of the hypotenuse | outside |
 | orthocentre $V$ | inside | vertex of the right angle | outside |
 
-In a right-angled triangle the sides next to the right angle are called the **legs**, and the side opposite the right angle is called the **hypotenuse**. Each leg is the altitude to the other leg, so the altitudes intersect at the vertex of the right angle. The perpendicular bisector of each leg is parallel to the other leg and also bisects the hypotenuse, so the bisectors intersect at the midpoint of the hypotenuse $c$. That is where $O$ is, so $R = \dfrac{c}{2}$.
+In a right-angled triangle the sides next to the right angle are called the **two shorter sides** (legs), and the side opposite the right angle is called the **hypotenuse**. Each shorter side is the altitude to the other one, so the altitudes intersect at the vertex of the right angle. The perpendicular bisector of each shorter side is parallel to the other one and also bisects the hypotenuse, so the bisectors intersect at the midpoint of the hypotenuse $c$. That is where $O$ is, so $R = \dfrac{c}{2}$.
 
 **Special triangles.** In an equilateral triangle every altitude is also a median, a perpendicular bisector of a side and an angle bisector, so all four points coincide. In an isosceles triangle this is true for the altitude to the base; all four points lie on its line, which is the axis of symmetry.
 
@@ -134,12 +134,12 @@ In a right-angled triangle $O$ is at the midpoint of the hypotenuse, $R = \dfrac
 
 1. The point equally far from all three vertices is the centre of the circumscribed circle $O$. In a right-angled triangle it lies at the midpoint of the hypotenuse, which we label $C_1$.
 2. Radius: $R = \dfrac{c}{2} = \dfrac{12\,\text{km}}{2} = 6\,\text{km}$. This is how far the base is from $A$, $B$ and also from $C$.
-3. The legs are perpendicular, so each is the altitude to the other; both pass through $C$. The orthocentre is $V = C$.
+3. The two shorter sides are perpendicular, so each is the altitude to the other; both pass through $C$. The orthocentre is $V = C$.
 4. The median $t_c$ joins $C$ to the midpoint $C_1$ of the hypotenuse, which is exactly the point $O$. So $t_c = |CO| = 6\,\text{km}$.
 5. The centroid divides the median in the ratio $2 : 1$: $|CT| = \dfrac{2}{3} \cdot 6\,\text{km} = 4\,\text{km}$.
 6. Answer: the base should stand at the midpoint of the line segment between the hospitals $A$ and $B$, and it will be $6\,\text{km}$ from each hospital. The orthocentre is at $C$, and the centroid is $4\,\text{km}$ from $C$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 The centroid of a triangle is $14\,\text{cm}$ from vertex $B$. How long is the median $t_b$ and how far is the centroid from the midpoint $B_1$ of the side $b$?
 
@@ -198,7 +198,7 @@ A recipe for checking almost all the rules on one triangle:
 4. Draw the perpendicular bisector of the side $a$. It meets the bisector of the side $c$ exactly at the midpoint of the hypotenuse. This is $O$.
 5. Measure $|OA|$, $|OB|$ and $|OC|$. All three measure $5\,\text{cm}$, so $R = 5\,\text{cm}$, half of the hypotenuse.
 6. Draw the median $t_c$ from $C$ to $O$; it measures $5\,\text{cm}$. The centroid is two thirds of the way from the vertex: $\dfrac{2}{3} \cdot 5\,\text{cm} \approx 3.3\,\text{cm}$ from $C$.
-7. The orthocentre is at vertex $C$, since the legs $a$ and $b$ are perpendicular.
+7. The orthocentre is at vertex $C$, since the two shorter sides $a$ and $b$ are perpendicular.
 
 ## Preveri se
 
@@ -221,7 +221,7 @@ A recipe for checking almost all the rules on one triangle:
 
 ? A triangle has a right angle at $C$. You move vertex $C$ so that the angle $\gamma$ becomes obtuse. What happens to the orthocentre $V$ as a result?
 - It stays at vertex $C$.
-~ $V$ lies at a vertex only when there is a right angle, because then the legs are altitudes. With an obtuse angle this is no longer true.
+~ $V$ lies at a vertex only when there is a right angle, because then the two shorter sides are altitudes. With an obtuse angle this is no longer true.
 - It moves inside the triangle.
 ~ $V$ is inside for an acute-angled triangle, not for an obtuse-angled one.
 + It moves out of the triangle, behind vertex $C$.

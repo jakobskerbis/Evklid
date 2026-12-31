@@ -143,7 +143,7 @@ A shorter time until the blue colour disappears means that starch is broken down
 3. At $70\,^\circ\mathrm{C}$ the starch remains. Heat damages the enzyme permanently, just as egg white changes permanently in a hot pan.
 4. Answer: amylase works fastest at $37\,^\circ\mathrm{C}$, namely $2.5$ times faster than at $20\,^\circ\mathrm{C}$. At $70\,^\circ\mathrm{C}$ it is destroyed and does not break down starch.
 
-### Example 3: a long and a short intestine (now you)
+### Example 3: a long and a short intestine (your turn)
 
 On a website about domestic animals you found some data on your phone. Cat: body (without the tail) $0.5\,\mathrm{m}$, intestine $2\,\mathrm{m}$. Sheep: body $1.2\,\mathrm{m}$, intestine $30\,\mathrm{m}$. How many times longer than the body is the intestine in each animal? How do you explain the difference by the way of feeding?
 

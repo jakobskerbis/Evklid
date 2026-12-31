@@ -169,7 +169,7 @@ $2^{n} = \dfrac{N}{N_0}$, then $g = \dfrac{t}{n}$
 4. Generation time: $g = \dfrac{210\,\mathrm{min}}{7} = 30\,\mathrm{min}$.
 5. Answer: the bacteria on the station divide every $30\,\mathrm{min}$.
 
-### Example 4 – now you: phages in bacteria
+### Example 4: your turn – phages in bacteria
 
 One bacteriophage T4 infects a bacterium. After about $30\,\mathrm{min}$ the bacterium bursts and releases $150$ new phages. Each new phage infects its own bacterium, and there are enough bacteria. How many phages are there after two cycles?
 

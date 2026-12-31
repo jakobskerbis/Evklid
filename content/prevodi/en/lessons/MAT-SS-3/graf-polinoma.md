@@ -18,7 +18,7 @@ A few calculated points can be misleading: between two points the graph can do a
 
 ## Razlaga
 
-We will build the graph piece by piece. After each piece there is a short test with the answer.
+We will build the graph piece by piece. After each piece there is a quick test with the answer.
 
 **1. We read the zeros from the factorised form.** A zero of the polynomial $p$ is a number $c$ for which $p(c) = 0$. On the graph it is a point on the $x$-axis. If the polynomial is written as a product of factors, the zeros are obvious: a product is $0$ when at least one factor is $0$.
 
@@ -96,7 +96,7 @@ In the simulation below, “Graph of a polynomial: zeros and their multiplicity�
 
 **Solution to the puzzle.** In the model $T(t) = -0.04\,(t - 2)(t - 7)^2$, $t = 7$ is a zero of multiplicity $2$. The graph only touches the axis and the sign does not change. Between $t = 2$ and $t = 7$ the temperature is negative, e.g. $T(5) = -0.04 \cdot 3 \cdot 4 = -0.48$. So it is also negative after $t = 7$. At 1:00 the air only warmed up to freezing point and then cooled again; it did not rise above freezing point before 4:00.
 
-**8. Building a model (higher level).** The model in the puzzle was given. How do we build one ourselves?
+**8. Building a model (Higher Level).** The model in the puzzle was given. How do we build one ourselves?
 
 1. We choose the variables with their units and the range in which the model holds.
 2. We choose the form. If we know the zeros and know whether the graph crosses or touches the axis there, we take the factorised form $a\,(x - x_1)^{k_1}\cdots$; only $a$ is unknown. If we only have measurements, we take the expanded form with unknown coefficients. A polynomial of degree $n$ has $n + 1$ coefficients, so it is determined by $n + 1$ points with different $x$.
@@ -163,7 +163,7 @@ $p(x) = a\,(x + 1)(x - 2)^2(x - 4)$, the number $a$ from the condition $p(0) = 8
 1. Crossing means odd multiplicity, the lowest is $1$: factors $(x + 1)$ and $(x - 4)$. Touching means even multiplicity, the lowest is $2$: factor $(x - 2)^2$.
 2. The polynomial is $p(x) = a\,(x + 1)(x - 2)^2(x - 4)$ and has degree $4$.
 3. We substitute the point: $p(0) = a \cdot 1 \cdot 4 \cdot (-4) = -16a$, and this must be $8$.
-4. Now you: calculate $a$ and determine the direction of the arms.
+4. Your turn: calculate $a$ and determine the direction of the arms.
 
 :::premisli
 What is $a$ and where do the arms go?
@@ -171,7 +171,7 @@ What is $a$ and where do the arms go?
 From $-16a = 8$ it follows that $a = -0.5$. The degree $4$ is even and the leading coefficient $-0.5$ is negative, so both arms go to $-\infty$. The polynomial: $p(x) = -0.5\,(x + 1)(x - 2)^2(x - 4)$.
 :::
 
-### Example 4 (higher level): a model from measurements
+### Example 4 (Higher Level): a model from measurements
 
 After a tablet is taken, the concentration of the drug in the blood $C$ (in $\mathrm{mg/l}$) is measured at time $t$ (in hours):
 
@@ -230,10 +230,10 @@ $k_1$ is the multiplicity of the zero $x_1$.
 ## Ponovitev
 
 **Formule**
-- $p(x) = a\,(x - x_1)^{k_1}(x - x_2)^{k_2}\cdots$ (know by heart)
-- $k$ odd: the graph crosses the $x$-axis; $k$ even: it touches it (know by heart)
-- For large $|x|$: $p(x) \approx a_n x^n$ (know by heart)
-- Intersection with the $y$-axis: $(0, p(0))$ (know by heart)
+- $p(x) = a\,(x - x_1)^{k_1}(x - x_2)^{k_2}\cdots$ (learn by heart)
+- $k$ odd: the graph crosses the $x$-axis; $k$ even: it touches it (learn by heart)
+- For large $|x|$: $p(x) \approx a_n x^n$ (learn by heart)
+- Intersection with the $y$-axis: $(0, p(0))$ (learn by heart)
 
 **Postopek**
 1. Factorise the polynomial and read off the zeros with their multiplicities.
@@ -282,7 +282,7 @@ c) Solve the inequality $p(x) > 0$. (2 marks)
 
 **Točkovanje:** a) 1 mark for $p(2) = 0$ and the quotient, 1 mark for the factorised form $-(x - 2)(x + 1)^2$; b) 1 mark for the zeros with their multiplicities and the point $(0, 2)$, 1 mark for the arms, 1 mark for the sketch (touching at $-1$, crossing at $2$); c) 1 mark for $x < 2$, 1 mark for excluding $x = -1$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (calculator allowed)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (calculator allowed)
 
 After heavy rain the level of a flood reservoir rises above its usual height. We describe the deviation of the level from its usual height $v$ (in centimetres) $d$ days after the start of the rain with a polynomial of degree three. At $d = 0$ the level is at its usual height. At $d = 8$ it returns to the usual height, and there the graph only touches the $d$-axis. At $d = 2$ the level was $36\,\mathrm{cm}$ above the usual height.
 
@@ -420,7 +420,7 @@ Every fraction in the bracket has a power of $x$ in the denominator, so it tends
 + Only after $t = 6$, that is, after midnight.
 > For $t > 6$ we have $(t - 6) > 0$ and $(t - 1)^2 > 0$, with $-0.1$ in front of them, so $T < 0$; e.g. $T(7) = -3.6\,^\circ\mathrm{C}$. At the zero $1$ of even multiplicity the sign does not change, so before $t = 6$ the temperature is not below freezing point.
 
-? (higher level) We know nothing about the zeros, we only have measurements at different times. What is the smallest number of measurements we need to determine uniquely a model with a polynomial of degree four?
+? (Higher Level) We know nothing about the zeros, we only have measurements at different times. What is the smallest number of measurements we need to determine uniquely a model with a polynomial of degree four?
 = 5 | 0
 ~ 4 | A polynomial of degree four has five coefficients, from $a_4$ to $a_0$; each measurement gives only one equation.
 > There are $4 + 1 = 5$ unknown coefficients, so we need five equations, that is, five measurements.

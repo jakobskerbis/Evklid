@@ -252,7 +252,7 @@ The equation without time $v^2 = v_0^2 + 2\,a\,s$, then $t = \dfrac{v - v_0}{a}$
 4. Check with the average velocity: $s = \dfrac{v_0 + v}{2}\, t = 13.9 \cdot 2.53 \approx 35.2\,\mathrm{m}$. ✓
 5. Answer: the acceleration is $-11.0\,\mathrm{m/s^2}$ and the braking takes about $2.5\,\mathrm{s}$. So the car brakes almost three times harder than it accelerates ($3.8\,\mathrm{m/s^2}$).
 
-### Example 4 – now you: blood during a heartbeat
+### Example 4: your turn – blood during a heartbeat
 
 During a heartbeat the blood in the main artery (the aorta) accelerates from rest to $1.0\,\mathrm{m/s}$ in $0.10\,\mathrm{s}$ (a rounded typical measurement with Doppler ultrasound in a healthy adult). Assume that the acceleration is constant; so you will calculate the average acceleration. What is it and how far does the blood move in this time? The car from the introduction reached $27.8\,\mathrm{m/s}$ with an acceleration of $3.8\,\mathrm{m/s^2}$. Predict before you calculate: which accelerates harder?
 

@@ -20,7 +20,7 @@ Behaviour is **innate** (written in the genes; the animal can do it without expe
 
 *Preveri:* A spider in the corner of the kitchen spins its first web without ever having seen another spider. Innate or learned? *(Innate, there was no experience.)*
 
-**2. Reflex.** You grab the handle of a hot pan and pull your hand away before you even feel pain. This is a **reflex**: a fast, unconscious and always identical response of one part of the body to a particular stimulus. The signal travels along a **reflex arc**: receptor in the skin → sensory neurone → spinal cord → motor neurone → muscle. The brain takes no part in the decision, so the response is faster than a conscious one. Other reflexes are watering eyes when you chop onions and sneezing at pepper dust.
+**2. Reflex.** You grab the handle of a hot pan and pull your hand away before you even feel pain. This is a **reflex**: a fast, unconscious and always identical response of one part of the body to a particular stimulus. The signal travels along a **reflex arc**: receptor in the skin → sensory neuron → spinal cord → motor neuron → muscle. The brain takes no part in the decision, so the response is faster than a conscious one. Other reflexes are watering eyes when you chop onions and sneezing at pepper dust.
 
 *Preveri:* Why is pulling your hand away faster than a conscious decision? *(The signal is switched over in the spinal cord; the muscle responds before the message reaches the brain.)*
 
@@ -126,7 +126,7 @@ $d_{\mathrm v} = \dfrac{t_{\mathrm v}}{t_{\mathrm v} + t_{\mathrm s}} \cdot 100\
 3. The woodlouse does not know where the damp is, since it changes only its speed, not its direction. This is a kinesis.
 4. Answer: it spends $80\,\%$ of the time on the damp half. This is a kinesis, which gathers woodlice where they do not dry out.
 
-### Example 4: now you
+### Example 4: your turn
 
 In another experiment the woodlouse spent $90\,\%$ of the time on the damp half. It moved over the dry half at $1.8\,\mathrm{cm/s}$. At what speed did it move over the damp half?
 
@@ -159,7 +159,7 @@ $v_{\mathrm v} = \dfrac{1.8\,\mathrm{cm/s}}{9} = 0.2\,\mathrm{cm/s}$. On the dam
 ## Povzetek
 
 - Ethology studies how behaviour arises and why it has persisted; behaviour is innate or learned.
-- Reflex: a fast, unconscious response of a part of the body along a reflex arc (receptor, sensory neurone, spinal cord, motor neurone, muscle).
+- Reflex: a fast, unconscious response of a part of the body along a reflex arc (receptor, sensory neuron, spinal cord, motor neuron, muscle).
 - Fixed action pattern: an innate sequence of movements that is triggered by a sign stimulus and runs to the end (goose and egg, gull and red spot).
 - An instinct is a drive towards a behaviour, motivation is its current strength; variable appetitive behaviour ends in a fixed consummatory act.
 - A taxis is directed movement towards or away from a source; a kinesis is an undirected change in speed or turning (the time spent in an area is inversely proportional to the speed).

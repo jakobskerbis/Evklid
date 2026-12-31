@@ -154,7 +154,7 @@ $m = N \cdot m_1$, $m_\text{r} = 0.75 \cdot m$, $N_\text{d} = \dfrac{m_\text{r}}
 3. Each shirt takes $150\,\text{g}$, so we divide: $N_\text{d} = \dfrac{45000}{150} = 300$.
 4. Answer: $300$ shirts can be made from the marathon bottles.
 
-### Example 4 – your turn: a stadium seat
+### Example 4: your turn – a stadium seat
 
 The seats in a stadium are made of polypropene. The monomer propene has the formula $\mathrm{C_3H_6}$. A chain has a molar mass of $210000\,\text{g/mol}$. How many units does it have?
 

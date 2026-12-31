@@ -123,7 +123,7 @@ $F_{b} = \rho_t \cdot g \cdot V$ and $F_g = m \cdot g$; the object does not sink
 5. Largest mass: the upthrust must be at least equal to the weight, so the mass of the can must be at most equal to the mass of the displaced water, $m_{max} = 1000\,\mathrm{kg/m^3} \cdot 0.00036\,\mathrm{m^3} = 0.36\,\mathrm{kg}$.
 6. Answer: the regular cola sinks. In order not to sink, the can may have a mass of at most $360\,\mathrm{g}$ (then it just stays suspended); the diet one, which without sugar is lighter by more than $10\,\mathrm{g}$, manages this.
 
-### Example 4: now you
+### Example 4: your turn
 
 An egg from a shop has a mass of $60\,\mathrm{g}$ and a volume of $55\,\mathrm{cm^3}$. In ordinary water it sinks. Does it float in salt water with a density of $1150\,\mathrm{kg/m^3}$?
 

@@ -25,7 +25,7 @@ For an ellipse with its centre at the origin and foci $F_1(-4, 0)$, $F_2(4, 0)$ 
 
 The sum is always $10$. This is the length of the longer axis of the ellipse, which we call the **major axis** (also the principal axis). Half of it is the **semi-major axis** $a$, here $a = 5$. The shorter axis is the **minor axis** (also the secondary axis), and half of it is the **semi-minor axis** $b$, here $b = 3$. The endpoints of both axes are the **vertices**.
 
-Now look at the point $(0, 3)$ at the top of the ellipse. The distance from it to a focus is $a$, because the two distances are equal and together give $2a$. The distance $e$ from the centre to a focus is called the **linear eccentricity**. The point $(0, 3)$, the centre and a focus form a right-angled triangle with legs $b$ and $e$ and hypotenuse $a$. By Pythagoras' theorem $b^2 + e^2 = a^2$, so $e = \sqrt{a^2 - b^2}$.
+Now look at the point $(0, 3)$ at the top of the ellipse. The distance from it to a focus is $a$, because the two distances are equal and together give $2a$. The distance $e$ from the centre to a focus is called the **linear eccentricity**. The point $(0, 3)$, the centre and a focus form a right-angled triangle with shorter sides $b$ and $e$ and hypotenuse $a$. By Pythagoras' theorem $b^2 + e^2 = a^2$, so $e = \sqrt{a^2 - b^2}$.
 
 Only at the end do we write the rule with symbols. An ellipse is the set of points with $r_1 + r_2 = 2a$. If you write this condition with coordinates and square twice, you get the equation of the ellipse (check it with the vertex $(5, 0)$: $\frac{25}{25} + 0 = 1$):
 
@@ -109,7 +109,7 @@ where at least one of the numbers $A$, $B$, $C$ is not $0$. The term $Bxy$ appea
 
 Not every such equation gives a curve: $x^2 + y^2 + 4 = 0$ has no points at all, $x^2 + y^2 = 0$ is only the point $(0, 0)$, and $x^2 - y^2 = 0$ is the two lines $y = \pm x$.
 
-**6. Construction with compasses (higher level).** You get the points of a conic from the definition with a ruler and compasses.
+**6. Construction with compasses (Higher Level).** You get the points of a conic from the definition with a ruler and compasses.
 
 - Ellipse (foci $F_1$, $F_2$, sum $2a$): choose a radius $r$ between $a - e$ and $a + e$. The arcs around $F_1$ with radius $r$ and around $F_2$ with radius $2a - r$ intersect at two points of the ellipse.
 - Hyperbola (difference $2a$): choose $r > e - a$. The arcs around $F_2$ with radius $r$ and around $F_1$ with radius $r + 2a$ give two points of the right branch. With the foci swapped you get the left branch.
@@ -117,7 +117,7 @@ Not every such equation gives a curve: $x^2 + y^2 + 4 = 0$ has no points at all,
 
 With several radii you get enough points to join with a smooth curve.
 
-**7. Drawing with a computer (higher level).** The free programs GeoGebra and Desmos draw a conic directly from its equation.
+**7. Drawing with a computer (Higher Level).** The free programs GeoGebra and Desmos draw a conic directly from its equation.
 
 - Type an equation into the input bar, for example “x^2/16 - y^2/9 = 1”. The caret means a power, the slash a fraction.
 - For “x^2/a^2 + y^2/b^2 = 1” the program offers sliders for $a$ and $b$. Observe how the ellipse flattens or becomes a circle when $a = b$.
@@ -186,7 +186,7 @@ $a$ and $b$ are half the width and half the height; $e = \sqrt{a^2 - b^2}$; the 
 5. The sum of the distances from the pencil to the two pins is $2a = 120\,\mathrm{cm}$.
 6. Answer: she puts the pins $89.4\,\mathrm{cm}$ apart, symmetrically about the middle; the string from one pin round the pencil to the other pin is $120\,\mathrm{cm}$ long, the same as the width of the mirror.
 
-### Example 4, now you: a satellite dish
+### Example 4: your turn – a satellite dish
 
 Marko has bought a satellite dish with a diameter of $80\,\mathrm{cm}$ and a depth of $10\,\mathrm{cm}$. Its cross-section is a parabola. At what distance from the vertex must the receiver be?
 
@@ -210,7 +210,7 @@ Where is the receiver?
 $p = \frac{1600}{20} = 80$, the focus is at $\frac{p}{2} = 40$. The receiver must be $40\,\mathrm{cm}$ in front of the vertex, on the axis of the dish.
 :::
 
-### Example 5 (higher level): a hyperbola with compasses
+### Example 5 (Higher Level): a hyperbola with compasses
 
 Construct, point by point, the hyperbola with the foci $F_1(-5, 0)$ and $F_2(5, 0)$ and the difference of distances $8$. Take $r = 6$ for the radius. Calculate the coordinates of the points you get and check that they lie on the hyperbola $\frac{x^2}{16} - \frac{y^2}{9} = 1$.
 
@@ -292,7 +292,7 @@ $$Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$$
 - Read the **semi-axes** as the roots of the denominators; the larger denominator tells you on which axis the foci of the ellipse lie.
 - The graph of $y = \frac{c}{x}$ is a rotated hyperbola, and the graph of a quadratic function is a parabola.
 
-**Drawing** (higher level):
+**Drawing** (Higher Level):
 
 - Point by point: arcs from the foci with the radii $r$ and $2a - r$ (ellipse) or $r$ and $r + 2a$ (hyperbola).
 - GeoGebra and Desmos draw from the equation.
@@ -300,10 +300,10 @@ $$Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$$
 ## Ponovitev
 
 **Formule**
-- $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ (by heart)
+- $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ (learn by heart)
 - Ellipse: $e^2 = a^2 - b^2$, $\varepsilon = \frac{e}{a}$ (formula sheet)
 - Hyperbola: $e^2 = a^2 + b^2$, $\varepsilon = \frac{e}{a}$ (formula sheet)
-- Asymptotes of a hyperbola: $y = \pm \frac{b}{a} x$ (by heart)
+- Asymptotes of a hyperbola: $y = \pm \frac{b}{a} x$ (learn by heart)
 - $y^2 = 2px$: focus $\left(\frac{p}{2}, 0\right)$, directrix $x = -\frac{p}{2}$ (formula sheet)
 
 **Postopek**
@@ -355,7 +355,7 @@ c) How far is the satellite from the centre of the Earth at the moment when the 
 
 **Točkovanje:** a) 1 mark for the relations $a - e = 7$ and $a + e = 13$ (or a justification that $2a = 7 + 13$), 1 mark for $a$ and $e$, 1 mark for $\varepsilon = 0.3$; b) 1 mark for $b = \sqrt{91}$, correctly rounded to two decimal places, 1 mark for the equation of the orbit; c) 1 mark for substituting $x = 3$ into the equation of the orbit, 1 mark for the result $9100\,\mathrm{km}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The radio beacon $A(-4, 0)$ stands on the coast, which runs along the line $x = -4$, and the beacon $B(4, 0)$ stands on an island. The unit is a kilometre. From the difference in the arrival times of the signals, a ship finds that it is $4\,\mathrm{km}$ further from the beacon $A$ than from the beacon $B$.
 
@@ -391,7 +391,7 @@ A hyperbola is the set of points in the plane for which the absolute value of th
 :::premisli
 Justify the relation between the semi-axes $a$, $b$ and the linear eccentricity $e$ of an ellipse, and explain when an ellipse is a circle.
 ---
-A vertex on the minor axis is equally far from both foci. Since the sum of the distances to the foci equals $2a$, each of these distances equals $a$. This vertex, the centre and a focus form a right-angled triangle with legs $b$ and $e$ and hypotenuse $a$, so by Pythagoras' theorem $a^2 = b^2 + e^2$. When $e = 0$, the foci coincide with the centre, $b = a$ and the ellipse is a circle with the radius $a$.
+A vertex on the minor axis is equally far from both foci. Since the sum of the distances to the foci equals $2a$, each of these distances equals $a$. This vertex, the centre and a focus form a right-angled triangle with shorter sides $b$ and $e$ and hypotenuse $a$, so by Pythagoras' theorem $a^2 = b^2 + e^2$. When $e = 0$, the foci coincide with the centre, $b = a$ and the ellipse is a circle with the radius $a$.
 :::
 
 ### Oral question 3
@@ -483,13 +483,13 @@ You find ellipses in the orbits of the planets (the Sun is at one focus) and in 
 ~ -0.25 | You inverted the fraction. After dividing by $16$ the denominator under $y^2$ is $-\frac{16}{C}$, which must be $b^2 = 4$.
 > Hyperbola: $\frac{x^2}{16} - \frac{y^2}{4} = 1$. We multiply by $16$: $x^2 - 4y^2 - 16 = 0$, so $C = -4$.
 
-? (higher level) You construct a hyperbola with the difference of the distances to the foci $2a = 6$ with compasses. Around the focus $F_2$ you draw an arc with radius $4$. What radius do you take for the arc around $F_1$ to get points of the right branch?
+? (Higher Level) You construct a hyperbola with the difference of the distances to the foci $2a = 6$ with compasses. Around the focus $F_2$ you draw an arc with radius $4$. What radius do you take for the arc around $F_1$ to get points of the right branch?
 = 10 | 0
 ~ 2 | The radii must have a difference of $6$, not a sum of $6$.
 ~ 7 | You added $a = 3$. The difference of the distances is $2a = 6$.
 > For the points of the right branch $r_1 - r_2 = 2a$, so $r_1 = 4 + 6 = 10$.
 
-? (higher level) In Desmos you enter $\frac{x^2}{9} - \frac{y^2}{b^2} = 1$ and move the slider for $b$. For which $b > 0$ are the asymptotes the lines $y = x$ and $y = -x$?
+? (Higher Level) In Desmos you enter $\frac{x^2}{9} - \frac{y^2}{b^2} = 1$ and move the slider for $b$. For which $b > 0$ are the asymptotes the lines $y = x$ and $y = -x$?
 = 3 | 0
 ~ 9 | $9$ is $a^2$. The gradient of the asymptotes is $\frac{b}{a}$, not $\frac{b^2}{a^2}$.
 ~ 1 | The gradient $1$ means $\frac{b}{a} = 1$, so $b = a$, not $b = 1$.

@@ -118,7 +118,7 @@ Number of glasses $= 1.8 : 0.15$, price of a glass $= 3.60 : \text{number of gla
 4. We bring down $6$: $36 : 12 = 3$, so $3.6 : 12 = 0.3$.
 5. Answer: you can fill $12$ glasses, and one glass of juice costs $0.30\,€$.
 
-### Example 4: now you
+### Example 4: your turn
 
 You share $2.7\,\text{l}$ of soup equally between $6$ bowls. How much soup is in one bowl?
 
@@ -171,7 +171,7 @@ For addition, imagine a number line on which the units are divided into tenths. 
 
 ## Drugače: Iz vsakdanjega življenja
 
-**Money.** Prices are decimal numbers with two decimal places: $1.35\,€$ means $1$ euro and $35$ cents.
+**Money.** Prices are decimal numbers with two decimal places: $1.35\,€$ means €$1$ and $35$ cents.
 
 You buy bread for $1.35\,€$ and milk for $0.89\,€$:
 

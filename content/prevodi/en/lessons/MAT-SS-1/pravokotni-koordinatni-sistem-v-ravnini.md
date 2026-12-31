@@ -27,7 +27,7 @@ The axes divide the plane into four **quadrants**, numbered anticlockwise: in qu
 **Distance in general.** For $A(1, 1)$ and $B(5, 4)$ from the introduction draw a path from $A$ first horizontally to $(5, 1)$, then vertically to $B$. You get a right-angled triangle:
 
 :::risba graf
-opis: A coordinate system with the points A(1, 1) and B(5, 4). From A a horizontal leg of length 4 leads to the point (5, 1), and from there a vertical leg of length 3 leads to B. The line segment AB is the hypotenuse of the right-angled triangle and is labelled d.
+opis: A coordinate system with the points A(1, 1) and B(5, 4). From A a horizontal side of length 4 leads to the point (5, 1), and from there a vertical side of length 3 leads to B. The line segment AB is the hypotenuse of the right-angled triangle and is labelled d.
 x: 0 .. 6
 y: 0 .. 5
 enako: da
@@ -42,7 +42,7 @@ napis: 5; 2,5 | 3 | desno | oranžna debelo
 napis: 3; 2,5 | d | nad levo | modra debelo
 :::
 
-The legs measure $|x_B - x_A| = 4$ and $|y_B - y_A| = 3$. The distance $d$ we are looking for is the hypotenuse. By Pythagoras' theorem $d^2 = 4^2 + 3^2 = 25$, so $d = 5$. In general
+The two shorter sides measure $|x_B - x_A| = 4$ and $|y_B - y_A| = 3$. The distance $d$ we are looking for is the hypotenuse. By Pythagoras' theorem $d^2 = 4^2 + 3^2 = 25$, so $d = 5$. In general
 
 $$d(A, B) = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$$
 
@@ -60,7 +60,7 @@ $$S_{AB}\left(\frac{x_A + x_B}{2},\ \frac{y_A + y_B}{2}\right)$$
 
 **Area of a triangle.** Take the triangle with vertices $A(1, 1)$, $B(6, 2)$ and $C(3, 5)$. Around it draw the smallest rectangle with sides parallel to the axes. It extends from $x = 1$ to $x = 6$ and from $y = 1$ to $y = 5$, so its area is $5 \cdot 4 = 20$. From the rectangle we cut off three right-angled triangles along the edge. Each has its right angle at one of the vertices of the rectangle, $(6, 1)$, $(6, 5)$ or $(1, 5)$:
 
-| triangle | legs | area |
+| triangle | shorter sides | area |
 |---|---|---|
 | below $AB$ | $5$ and $1$ | $2.5$ |
 | to the right of $BC$ | $3$ and $3$ | $4.5$ |
@@ -207,7 +207,7 @@ The terrace measures $15\,\text{m}^2$.
 5. The stain: each litre covers $6\,\text{m}^2$, so we need $\dfrac{15}{6} = 2.5$ litres.
 6. Answer: the terrace has an area of $15\,\text{m}^2$, and for one coat you need $2.5\,\text{L}$ of stain.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 On a plan a joiner marked one end of a batten at $A(-1, 2)$ and its middle, where there will be a screw, at $S_{AB}(3, 0)$. The other end got rubbed out. Where is the point $B$?
 
@@ -273,7 +273,7 @@ točka: 1; 3 | C(1, 3) | desno | rdeča
 Most mistakes are not in the formulas but in the signs and the order.
 
 - **The minus in front of a negative coordinate.** For $A(-2, 1)$ and $B(4, 9)$ someone calculates $4 - 2 = 2$. Correct is $4 - (-2) = 6$. Always write a negative coordinate in brackets.
-- **Distance as the sum of the legs.** If you add $|x_B - x_A| + |y_B - y_A|$, you get the path “along the squares”, not the straight-line distance. For the differences $4$ and $3$ you would get $7$ instead of $5$. The legs are perpendicular, so Pythagoras' theorem applies.
+- **Distance as the sum of the two shorter sides.** If you add $|x_B - x_A| + |y_B - y_A|$, you get the path “along the squares”, not the straight-line distance. For the differences $4$ and $3$ you would get $7$ instead of $5$. The two shorter sides are perpendicular, so Pythagoras' theorem applies.
 - **The midpoint as half the difference.** $\dfrac{x_B - x_A}{2}$ is half the length in the $x$ direction, not the coordinate of the midpoint. The midpoint is an average: **add** the endpoints and divide by $2$.
 - **Area without the half or with a negative sign.** The expression $u_1 v_2 - u_2 v_1$ is the signed area of a parallelogram, so it can be negative. The area of the triangle is **half** of its **absolute value**.
 - **Swapped coordinates.** $T(3, -2)$ means first $3$ in the $x$ direction, then $-2$ in the $y$ direction. The point $(-2, 3)$ is a completely different point.
@@ -285,7 +285,7 @@ Most mistakes are not in the formulas but in the signs and the order.
 - The axes divide the plane into four **quadrants**.
 - Write negative coordinates in brackets.
 
-**Distance** $d = d(A, B)$ (Pythagoras' theorem for the legs $|x_B - x_A|$ and $|y_B - y_A|$):
+**Distance** $d = d(A, B)$ (Pythagoras' theorem for the shorter sides $|x_B - x_A|$ and $|y_B - y_A|$):
 
 $$d = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$$
 
@@ -327,7 +327,7 @@ $$S = \frac{1}{2}|u_1 v_2 - u_2 v_1|$$
 
 **Pazi na**
 - Subtracting a negative coordinate: $4 - (-2) = 6$, not $2$.
-- The distance is not the sum of the legs: use Pythagoras' theorem.
+- The distance is not the sum of the two shorter sides: use Pythagoras' theorem.
 - The area of a triangle is half the absolute value of $u_1 v_2 - u_2 v_1$.
 
 ## Za maturo
@@ -371,7 +371,7 @@ c) Calculate the area of the triangle $ABC$ and from it the length of the altitu
 :::premisli
 Derive the formula for the distance between the points $A(x_A, y_A)$ and $B(x_B, y_B)$ in a rectangular coordinate system.
 ---
-From the point $A$ we go horizontally to the point $(x_B, y_A)$ and then vertically to $B$, which gives a right-angled triangle with hypotenuse $AB$. Its legs measure $|x_B - x_A|$ and $|y_B - y_A|$. By Pythagoras' theorem $d(A, B)^2 = |x_B - x_A|^2 + |y_B - y_A|^2$, and the square of an absolute value is equal to the square of the difference. So $d(A, B) = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
+From the point $A$ we go horizontally to the point $(x_B, y_A)$ and then vertically to $B$, which gives a right-angled triangle with hypotenuse $AB$. Its shorter sides measure $|x_B - x_A|$ and $|y_B - y_A|$. By Pythagoras' theorem $d(A, B)^2 = |x_B - x_A|^2 + |y_B - y_A|^2$, and the square of an absolute value is equal to the square of the difference. So $d(A, B) = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
 :::
 
 ### Oral question 2
@@ -392,7 +392,7 @@ For the points $A$, $B$, $C$ we calculate the displacements $u_1, u_2$ from $A$ 
 
 ## Drugače: Na sliki
 
-On squared paper draw the points $A$ and $B$, and from $A$ go along the lines of the exercise book: first horizontally, then vertically to $B$. The squares you count give the legs, and the slanted line $AB$ is the hypotenuse. The distance is always shorter than the path along the squares, unless the points lie on the same horizontal or vertical line.
+On squared paper draw the points $A$ and $B$, and from $A$ go along the lines of the exercise book: first horizontally, then vertically to $B$. The squares you count give the two shorter sides, and the slanted line $AB$ is the hypotenuse. The distance is always shorter than the path along the squares, unless the points lie on the same horizontal or vertical line.
 
 For the midpoint imagine shining a light on the line segment $AB$ from above. Its shadow on the $x$-axis extends from $x_A$ to $x_B$, and the middle of the shadow is exactly below the middle of the line segment. The same holds for the shadow on the $y$-axis. That is why we look for the middle on each axis separately.
 
@@ -420,8 +420,8 @@ In the area formula the expression $u_1 v_2 - u_2 v_1$ is the area of the parall
 
 ? (no calculator) Estimate the distance between $O(0, 0)$ and $T(7, 7)$. Enter the whole number closest to it.
 = 10 | 0
-~ 7 | This is only one leg. The hypotenuse is longer than either leg.
-~ 14 | This is the sum of the legs, the path along the squares. The slanted path is shorter.
+~ 7 | This is only one shorter side. The hypotenuse is longer than either of them.
+~ 14 | This is the sum of the two shorter sides, the path along the squares. The slanted path is shorter.
 ~ 49 | This is $7^2$, the square of one difference. The other square and the root are missing.
 > $d = \sqrt{49 + 49} = \sqrt{98} \approx 9.9$, which is almost $10$. Since $\sqrt{100} = 10$, the distance is slightly less than $10$.
 

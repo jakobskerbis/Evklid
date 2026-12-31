@@ -157,7 +157,7 @@ $t_\mathrm{t} = 24\,\mathrm{h} - t_\mathrm{d} - t_\mathrm{l}$, then $t_\mathrm{l
 3. For the longest time for the lights we turn the question round: from 24 hours we subtract the darkness needed and the day: $t_\mathrm{l,max} = 24 - 14 - 9.5 = 0.5$, so $0.5\,\mathrm{h}$.
 4. Answer: with lights that are on for $2\,\mathrm{h}$ the plants will not flower; the lights may be on for half an hour at most, or the plants must be covered during this time.
 
-### Example 4 – now you: a ripening box
+### Example 4: your turn – a ripening box
 
 A joiner makes a wooden box for storing fruit. Green bananas ripen on their own in 8 days. If he shuts them in the box together with ripe apples, they ripen in 5 days. By how many days and by what fraction is the ripening shortened?
 

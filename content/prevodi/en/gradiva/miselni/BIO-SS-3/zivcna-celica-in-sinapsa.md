@@ -3,7 +3,7 @@ izvirnik: d052cb16e571
 avtor: AI
 stanje: osnutek
 ---
-- Structure of a neurone
+- Structure of a neuron
   - dendrites receive, the axon carries away
   - axon terminals pass the signal on
 - Resting potential

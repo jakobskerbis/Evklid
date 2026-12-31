@@ -145,7 +145,7 @@ $N_0 = p \cdot N$, then $n = \dfrac{t}{\tau}$ and $N_t = N_0 \cdot 2^n$
 5. $N_t = 2 \cdot 10^4 \cdot 4096 = 81920000$, that is, approximately $8.2 \cdot 10^7$.
 6. Answer: after $4$ hours there are around $8.2 \cdot 10^7$ bacteria with the insulin gene on the medium.
 
-### Example 4 – now you: How often does an enzyme cut?
+### Example 4: your turn – How often does an enzyme cut?
 
 EcoRI recognises the six-base sequence GAATTC. Suppose that all four bases are equally common and randomly arranged. Then such a sequence occurs on average once in every $4^6$ base pairs. How many cuts do you expect in a linear section of DNA with a length of $20\,480\,\mathrm{bp}$, and how many fragments do you get?
 

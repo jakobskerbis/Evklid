@@ -222,7 +222,7 @@ $\bar{x} = \dfrac{\sum f_i x_i}{n}$, $\;\sigma^2 = \dfrac{\sum f_i (x_i - \bar{x
 5. The variance: $\sigma^2 = \dfrac{22.8}{20} = 1.14$. The standard deviation: $\sigma = \sqrt{1.14} \approx 1.07$.
 6. Answer: $\bar{x} = 1.4$, $M = 1$, mode $1$, $\sigma^2 = 1.14$ and $\sigma \approx 1.07$. A pupil has on average $1.4$ brothers or sisters, and the usual deviation from this is about $1$.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 On four nights an astronomy club counted the shooting stars in one hour: $14$, $18$, $11$ and $20$. How many shooting stars must they count on the fifth night for the mean of all five nights to be $16$?
 

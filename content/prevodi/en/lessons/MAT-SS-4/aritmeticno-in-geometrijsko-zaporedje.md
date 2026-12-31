@@ -169,7 +169,7 @@ The differences of neighbouring terms $a_{n+1} - a_n$; check your conjecture for
 5. The term $420$: the equation $n(n + 1) = 420$, or $n^2 + n - 420 = 0$, has the solutions $n = 20$ and $n = -21$. The index is a natural number, so $n = 20$.
 6. Answer: the next two terms are $42$ and $56$, the general term is $a_n = n(n + 1)$, and the number $420$ is the twentieth term.
 
-### Example 5: now you
+### Example 5: your turn
 
 In a geometric sequence $a_2 = 6$ and $a_5 = 48$. Calculate the sum of the first six terms.
 
@@ -230,9 +230,9 @@ $$S_n = a_1 \cdot \frac{q^n - 1}{q - 1} \quad (q \ne 1)$$
 ## Ponovitev
 
 **Formule**
-- $a_n = a_1 + (n - 1)d$ (by heart)
+- $a_n = a_1 + (n - 1)d$ (learn by heart)
 - $S_n = \frac{n}{2}(a_1 + a_n)$ (formula sheet)
-- $a_n = a_1 \cdot q^{n-1}$ (by heart)
+- $a_n = a_1 \cdot q^{n-1}$ (learn by heart)
 - $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$, $q \ne 1$ (formula sheet)
 - $S_n = n\,a_1$ for $q = 1$ (formula sheet)
 

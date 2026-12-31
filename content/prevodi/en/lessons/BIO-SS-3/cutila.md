@@ -16,7 +16,7 @@ Today you carry his idea in your pocket. When you compare televisions in a shop,
 
 1. **stimulus**: a change in the environment or the body (light, sound, pressure, a substance, heat);
 2. a **sensory receptor** (receptor cell) converts it into a change in membrane potential, the **receptor potential**;
-3. if this reaches the threshold, the sensory neurone fires **action potentials**;
+3. if this reaches the threshold, the sensory neuron fires **action potentials**;
 4. a **nerve** carries them to the central nervous system;
 5. in the **cerebral cortex** a **perception** arises: light, a tone, pain.
 
@@ -164,7 +164,7 @@ $k = \dfrac{S_\mathrm{b}}{S_\mathrm{o}}$ and $K = k \cdot r$
 2. The lever action of the ossicles adds its share: $K = 17.2 \cdot 1.3 \approx 22.4$.
 3. Answer: the pressure on the oval window is about $22$ times greater; without this, most of the sound would be reflected from the fluid.
 
-### Example 3: reading glasses (now you)
+### Example 3: reading glasses (your turn)
 
 At the chemist's, Grandma is choosing reading glasses; the stand has glasses from $+1.0\,\mathrm{dpt}$ to $+3.5\,\mathrm{dpt}$ in steps of $0.5\,\mathrm{dpt}$. She sees well into the distance, but her near point is $1.0\,\mathrm{m}$. She wants to read prices at $25\,\mathrm{cm}$. Which glasses should she take?
 

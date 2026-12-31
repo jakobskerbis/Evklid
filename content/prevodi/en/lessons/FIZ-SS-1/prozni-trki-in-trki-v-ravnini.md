@@ -247,7 +247,7 @@ podnapis: p₁′ + p₂′ = p₁ (as vectors).
 
 The right angle is no coincidence. For equal masses, $\vec v_1 = \vec v_1\,' + \vec v_2\,'$ holds for the vectors, and from energy $v_1^2 = v_1'^2 + v_2'^2$. The triangle made of these arrows therefore satisfies Pythagoras' theorem, so it is right-angled: the right angle is between $\vec v_1\,'$ and $\vec v_2\,'$. This holds for every elastic collision that is not head-on, if the masses are equal and the second body is at rest. With real coins, the friction between them and their rotation spoil this slightly, so the angle is only almost a right angle.
 
-### Example 4: now you
+### Example 4: your turn
 
 At a crossroads a car ($1200\,\mathrm{kg}$) travelling east crashes into a van ($1800\,\mathrm{kg}$) travelling north. The vehicles become locked together. From the marks on the road it is calculated that immediately after the collision the wreckage was moving at a speed of $7.0\,\mathrm{m/s}$ at an angle of $40^\circ$ north of east. We neglect external forces during the short collision. What were the speeds of the vehicles before the collision?
 

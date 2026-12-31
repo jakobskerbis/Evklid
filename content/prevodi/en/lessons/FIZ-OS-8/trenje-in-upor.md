@@ -121,7 +121,7 @@ $k_{fr} = \dfrac{F_{fr}}{F_N}$, then $F_{tr2} = k_{fr} \cdot F_{N2}$
 4. $F_{tr2} = 0.3 \cdot 79.43\,\mathrm{N} \approx 23.8\,\mathrm{N}$.
 5. Answer: the friction force increases to about $23.8\,\mathrm{N}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A pack of mineral water has a mass of $9\,\mathrm{kg}$. You push it across tiles, and the coefficient of friction is $0.25$. What is the friction force? Round to one decimal place.
 

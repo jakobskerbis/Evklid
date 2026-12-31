@@ -143,7 +143,7 @@ $w = \dfrac{m_\text{gelatine}}{m_\mathrm{r}}$, $m_\mathrm{r} = m_\text{gelatine}
 3. Glycine is a quarter of the mass of the gelatine: $m = 0.25 \cdot 60\,\text{g} = 15\,\text{g}$.
 4. Answer: the glue contains $30\,\%$ gelatine; in it there is about $15\,\text{g}$ of glycine, bound in chains.
 
-### Example 4 – now you: how many moles of glycine
+### Example 4: your turn – how many moles of glycine
 
 Suppose that the breakdown of the gelatine from Example 3 gives $15\,\text{g}$ of free glycine (in reality almost a third more, because when each peptide bond breaks, a water molecule is bound again). How many moles of glycine is that?
 

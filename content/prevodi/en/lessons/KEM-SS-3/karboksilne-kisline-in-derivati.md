@@ -197,9 +197,9 @@ $n = \dfrac{m}{M}$, $\quad m_{\mathrm{theor}} = n \cdot M$, $\quad m = \eta \cdo
 
 ### Example 3: how much acid to buy (the reverse question)
 
-A manufacturer of nail varnish remover needs $1.00\,\mathrm{kg}$ of ethyl ethanoate. The yield of the esterification is $65\,\%$. How much glacial acetic acid (almost pure ethanoic acid) must it buy, and how much does it pay for it if a kilogram costs $4.80$ €?
+A manufacturer of nail varnish remover needs $1.00\,\mathrm{kg}$ of ethyl ethanoate. The yield of the esterification is $65\,\%$. How much glacial acetic acid (almost pure ethanoic acid) must it buy, and how much does it pay for it if a kilogram costs €$4.80$?
 
-**Podatki:** $m(\text{ester}) = 1.00\,\mathrm{kg} = 1000\,\mathrm{g}$, $M(\text{ester}) = 88.10\,\mathrm{g/mol}$, $M(\text{acid}) = 60.05\,\mathrm{g/mol}$, $\eta = 0.65$, price $4.80$ €/kg
+**Podatki:** $m(\text{ester}) = 1.00\,\mathrm{kg} = 1000\,\mathrm{g}$, $M(\text{ester}) = 88.10\,\mathrm{g/mol}$, $M(\text{acid}) = 60.05\,\mathrm{g/mol}$, $\eta = 0.65$, price €$4.80$/kg
 **Iščemo:** the mass of the acid $m_{\mathrm{k}}$ and the price
 
 :::formula
@@ -211,10 +211,10 @@ $n_{\mathrm{k}} = \dfrac{n_{\mathrm{e}}}{\eta}$, $\quad m_{\mathrm{k}} = n_{\mat
 1. The amount of ester we want: $n_{\mathrm{e}} = \dfrac{1000\,\mathrm{g}}{88.10\,\mathrm{g/mol}} \approx 11.35\,\mathrm{mol}$.
 2. Only $65\,\%$ of the acid becomes ester, so *more* acid is needed and we divide by the yield: $n_{\mathrm{k}} = \dfrac{11.35}{0.65} \approx 17.46\,\mathrm{mol}$.
 3. Mass of the acid: $m_{\mathrm{k}} = 17.46 \cdot 60.05 \approx 1048\,\mathrm{g}$, which is about $1.05\,\mathrm{kg}$.
-4. Price: $1.05 \cdot 4.80 = 5.04$ €.
-5. Answer: it must buy about $1.05\,\mathrm{kg}$ of glacial acetic acid, which costs $5.04$ €.
+4. Price: $1.05 \cdot 4.80 = 5.04$ euros.
+5. Answer: it must buy about $1.05\,\mathrm{kg}$ of glacial acetic acid, which costs €$5.04$.
 
-### Example 4 – now you: ammonia from an amide
+### Example 4: your turn – ammonia from an amide
 
 A student boils $11.8\,\mathrm{g}$ of ethanamide with an excess of a solution of $\mathrm{NaOH}$. How many grams of ammonia are released?
 

@@ -133,7 +133,7 @@ Compare the object distance with $f$ and $2f$, then read off the image from the 
 4. For an object further than $2f$ the image is real, inverted and diminished.
 5. Answer: Ana now sees the letters smaller and upside down. So the same magnifying glass does not always magnify.
 
-### Example 4: now you
+### Example 4: your turn
 
 A candle stands on a kitchen counter $20\,\text{cm}$ in front of a converging lens with a focal length of $10\,\text{cm}$. You move a sheet of paper behind the lens until there is a sharp image of the flame on it. How far behind the lens is the paper and what is the image like?
 

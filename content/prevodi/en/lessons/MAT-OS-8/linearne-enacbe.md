@@ -124,7 +124,7 @@ Then: brackets, like terms, $x$ onto one side, division by the coefficient, chec
 6. Check. Left: $2 \cdot (-15) - 4 = -34$. Right: $5 \cdot (-12) + 2 \cdot 13 = -60 + 26 = -34$. ✓
 7. Answer: the expressions have the same value for $x = -12$; both are then equal to $-34$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Solve the equation $4(x + 2) = 2x + 20$ and do a check.
 

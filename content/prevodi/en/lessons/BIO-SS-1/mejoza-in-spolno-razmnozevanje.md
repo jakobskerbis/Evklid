@@ -135,7 +135,7 @@ A body cell has $2n$ chromosomes.
 2. A body cell has both members of every pair: $2 \cdot 12 = 24$ chromosomes.
 3. Answer: rice has $24$ chromosomes in its body cells and $12$ in its pollen grains.
 
-### Example 4: now you
+### Example 4: your turn
 
 Let us return to the fruit fly ($2n = 8$). How many different combinations of chromosomes can a zygote of one pair of parents have, without crossing over?
 

@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) In the Matura, irrational equations are tested only at the higher level. The exception is section 7 on equations $x^n = a$, which is part of the syllabus at both levels.*
+*(Higher Level) In the Matura, irrational equations are tested only at the Higher Level. The exception is section 7 on equations $x^n = a$, which is part of the syllabus at both levels.*
 
 Take the false statement $-3 = 3$ and square both sides. You get $(-3)^2 = 3^2$, so $9 = 9$, which is true. Squaring has turned a lie into a truth. It sounds like a trick, but exactly this effect is waiting in every equation with a root.
 
@@ -75,7 +75,7 @@ What do you get if you square the equation $\sqrt{x} + 1 = 3$ straight away, wit
 It does not disappear. The left side is a sum: $(\sqrt{x} + 1)^2 = x + 2\sqrt{x} + 1$. The double product $2\sqrt{x}$ still contains a root. But if you first isolate $\sqrt{x} = 2$, after squaring you get $x = 4$ at once.
 :::
 
-**7. Equations $x^n = a$ (basic and higher level).** The Matura tests this part at both levels. We solve a simple equation with a power in two ways.
+**7. Equations $x^n = a$ (basic and Higher Level).** The Matura tests this part at both levels. We solve a simple equation with a power in two ways.
 
 - **By taking roots.** For odd $n$ the equation has one solution, $x = \sqrt[n]{a}$, also for negative $a$: the equation $x^3 = 8$ gives $x = \sqrt[3]{8} = 2$, the equation $x^3 = -27$ gives $x = -3$. For even $n$ and $a > 0$ there are two solutions, $x = \pm\sqrt[n]{a}$: the equation $x^4 = 16$ gives $x = 2$ or $x = -2$. For even $n$ and $a < 0$ there is no real solution.
 - **By factorising.** We move everything to the left and factorise. For the difference of cubes we have $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ (you can verify it by multiplying out). The equation $x^3 - 8 = 0$ becomes $(x - 2)(x^2 + 2x + 4) = 0$. We complete the square in the second factor: $x^2 + 2x + 4 = (x + 1)^2 + 3 \ge 3$, so it is never zero and $x = 2$ is the only solution. The equation $x^4 - 16 = 0$ becomes $(x^2 - 4)(x^2 + 4) = 0$ and, after one more difference of squares, $(x - 2)(x + 2)(x^2 + 4) = 0$, which gives $x = 2$ and $x = -2$.
@@ -148,7 +148,7 @@ $S = \sqrt{\dfrac{h \cdot m}{3600}}$, after squaring $m = \dfrac{3600\,S^2}{h}$
 6. Explanation of the result: the mass is under the root, so when the surface area increases, the mass increases by the square of the factor. Squaring a negative surface area $-1.8$ would give the same mass, but there is no negative surface area. The condition $S \ge 0$ rules out such an “answer”.
 7. Answer: the patient would have a mass of $64.8\,\mathrm{kg}$; with a surface area of $1.98\,\mathrm{m^2}$ the mass is about $78.4\,\mathrm{kg}$, which is $21\,\%$ more.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Solve the equation $\sqrt{5 - x} = x + 1$.
 
@@ -164,7 +164,7 @@ The equation $\sqrt{A} = B$: conditions $A \ge 0$ and $B \ge 0$, then we square 
 1. The root is already isolated. Conditions: $5 - x \ge 0$ and $x + 1 \ge 0$, so $-1 \le x \le 5$.
 2. We square: the equation $5 - x = x^2 + 2x + 1$, rearranged $x^2 + 3x - 4 = 0$.
 3. We factorise: $(x + 4)(x - 1) = 0$. The candidates are $x = -4$ and $x = 1$.
-4. Now you: which candidate is a solution? Justify it with the conditions and with a check.
+4. Your turn: which candidate is a solution? Justify it with the conditions and with a check.
 
 :::premisli
 Which candidate remains?
@@ -204,11 +204,11 @@ You get the same by factorising.
 ## Ponovitev
 
 **Formule**
-- $\sqrt{A} = B$: conditions $A \ge 0$ and $B \ge 0$ (by heart)
-- $\sqrt{A} = B \;\Rightarrow\; A = B^2$, then a check (by heart)
-- $(p + q)^2 = p^2 + 2pq + q^2$ (by heart)
-- $x^n = a$, odd $n$: $x = \sqrt[n]{a}$ (by heart)
-- $x^n = a$, even $n$, $a > 0$: $x = \pm\sqrt[n]{a}$ (by heart)
+- $\sqrt{A} = B$: conditions $A \ge 0$ and $B \ge 0$ (learn by heart)
+- $\sqrt{A} = B \;\Rightarrow\; A = B^2$, then a check (learn by heart)
+- $(p + q)^2 = p^2 + 2pq + q^2$ (learn by heart)
+- $x^n = a$, odd $n$: $x = \sqrt[n]{a}$ (learn by heart)
+- $x^n = a$, even $n$, $a > 0$: $x = \pm\sqrt[n]{a}$ (learn by heart)
 
 **Postopek**
 1. Isolate the root on one side of the equation.
@@ -237,7 +237,7 @@ Solve the equation $(x - 1)^4 = 625$ in the real numbers. Use factorising to jus
 
 **Točkovanje:** 1 mark for $x - 1 = 5$ or $x - 1 = -5$ (both signs), 1 mark for $x = 6$ and $x = -4$, 1 mark for factorising with a justification that the factor $(x - 1)^2 + 25$ is never zero.
 
-### Task 2 (higher level): shorter structured question, 6 marks, Paper 1 (no calculator)
+### Task 2 (Higher Level): shorter structured question, 6 marks, Paper 1 (no calculator)
 
 Solve the equations in the real numbers:
 
@@ -257,7 +257,7 @@ c) $\sqrt{x^2 - 9} = x - 1$ (2 marks)
 
 **Točkovanje:** a) 1 mark for cubing to get $x^2 - 9 = -8$, 1 mark for $x = \pm 1$, 1 mark for justifying that both numbers are solutions (a check or the equivalence of cubing); b) 1 mark for justifying that there is no solution; c) 1 mark for the condition and the equation $2x = 10$ after squaring, 1 mark for $x = 5$ with a check.
 
-### Task 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The functions $f(x) = \sqrt{x + 5}$ and $g(x) = 1 + \sqrt{x - 2}$ are given.
 
@@ -283,7 +283,7 @@ c) Calculate the intersection of the graph of the function $f$ with the line $y 
 ### Oral question 1
 
 :::premisli
-(higher level) Explain why we can get extraneous solutions when solving an irrational equation by squaring, and how we eliminate them.
+(Higher Level) Explain why we can get extraneous solutions when solving an irrational equation by squaring, and how we eliminate them.
 ---
 From $a = b$ it always follows that $a^2 = b^2$, but from $a^2 = b^2$ only that $a = b$ or $a = -b$. So squaring is not an equivalent transformation: it does not lose solutions, but it can add new ones. The equation $A = B^2$, which we get from $\sqrt{A} = B$, is also satisfied by the solutions of the equation $-\sqrt{A} = B$, so the solutions of the equation $A = B^2$ are only candidates. We eliminate extraneous solutions with the condition $B \ge 0$ or with a check in the original equation.
 :::
@@ -291,7 +291,7 @@ From $a = b$ it always follows that $a^2 = b^2$, but from $a^2 = b^2$ only that 
 ### Oral question 2
 
 :::premisli
-(higher level) Give an example of an irrational equation with no real solution for which squaring still gives a candidate, and explain why this candidate is not a solution.
+(Higher Level) Give an example of an irrational equation with no real solution for which squaring still gives a candidate, and explain why this candidate is not a solution.
 ---
 An example is the equation $\sqrt{2x + 1} = -x - 1$. After squaring we get $2x + 1 = x^2 + 2x + 1$, so $x^2 = 0$ and the candidate $x = 0$. The check gives $\sqrt{1} = 1$ on the left side and $-1$ on the right, so $0$ is not a solution. The conditions $2x + 1 \ge 0$ and $-x - 1 \ge 0$ alone already require $x \ge -\frac{1}{2}$ and $x \le -1$, which exclude each other, so the equation has no solution.
 :::

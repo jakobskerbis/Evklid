@@ -126,7 +126,7 @@ Three steps: describe the environment, find its problems, choose the plant whose
 2. Problems: too little water and too little soil for roots, and the wind dries things out.
 3. A fern is adapted to shade and moisture. In the sun it would lose a lot of water through its large thin leaves, like the ficus in Example 2.
 4. A sunflower needs deep soil for its roots, and the wind would knock over its tall stem.
-5. Now you: which plant is left, and which of its adaptations solve the problems from step 2?
+5. Your turn: which plant is left, and which of its adaptations solve the problems from step 2?
 
 :::premisli
 Which plant do they choose and why?

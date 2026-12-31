@@ -57,7 +57,7 @@ The same four steps work for every mixed question. The hardest is the second: re
 - “touches” → discriminant, the condition $D = 0$
 - “side opposite an angle” → cosine rule
 
-A multi-step question is a **chain** of such tools. Example: “A ball flies along the path $h(t)$. When is it at its highest and when does it hit the ground?” The first part is a derivative, the second a quadratic equation from year 2. Solve each link of the chain separately and write down the result of the first before you start the second.
+A multi-step question is a **chain** of such tools. Example: “A ball flies along the path $h(t)$. When is it at its highest and when does it hit the ground?” The first part is a derivative, the second a quadratic equation from the second year of secondary school. Solve each link of the chain separately and write down the result of the first before you start the second.
 
 :::premisli
 A question asks: “What is the cyclist's greatest velocity and what distance does he cover until he stops?” The velocity $v(t)$ is given. Which two tools do you need, and why not the same one twice?
@@ -69,7 +69,7 @@ In the simulation below (Collection of simulations for the Matura) open Derivati
 
 ## Rešeni primeri
 
-### Example 1 (easier, higher level): three free throws
+### Example 1 (easier, Higher Level): three free throws
 
 A basketball player scores a free throw with probability $0.8$, and the throws are independent. She takes three throws. What is the probability that she misses at least once?
 
@@ -129,7 +129,7 @@ maximum: $v'(t) = 0$; distance: $s = \int_{0}^{12} v(t)\,dt$
 6. Check that it makes sense: $v(12) = 36 - 36 = 0$, the cyclist really does stop.
 7. Answer: the greatest velocity is $9\,\mathrm{m/s}$ (after $6\,\mathrm{s}$), and the cyclist covers $72\,\mathrm{m}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A club sold $2000$ season tickets in its first season, and $5\,\%$ more in each following season. How many does it sell in the 6th season, and how many in all six together?
 
@@ -184,12 +184,12 @@ $$S_n = a_1 \frac{q^n - 1}{q - 1}, \qquad q \ne 1$$
 ## Ponovitev
 
 **Formule**
-- $P(A) = 1 - P(\overline{A})$ (by heart)
-- greatest, least: $f'(x) = 0$ (by heart)
-- $V_n^k = \frac{n!}{(n-k)!}$ (by heart)
-- $a_n = a_1 q^{n-1}$ (by heart)
+- $P(A) = 1 - P(\overline{A})$ (learn by heart)
+- greatest, least: $f'(x) = 0$ (learn by heart)
+- $V_n^k = \frac{n!}{(n-k)!}$ (learn by heart)
+- $a_n = a_1 q^{n-1}$ (learn by heart)
 - $S_n = a_1 \frac{q^n - 1}{q - 1}$, $q \ne 1$ (formula sheet)
-- distance from velocity: $\int_a^b v(t)\,dt$ (by heart)
+- distance from velocity: $\int_a^b v(t)\,dt$ (learn by heart)
 
 **Postopek**
 1. Find the key word (“at least”, “greatest”, “in how many ways”).
@@ -240,7 +240,7 @@ c) Calculate the area of the region bounded by the graph of the function $f$ and
 
 **Točkovanje:** a) 1 mark for the zeros $0$ and $4$, 1 mark for the points of intersection $(0, 0)$ and $(3, 3)$; b) 1 mark for $f(1) = 3$ and $f'(1) = 2$, 1 mark for the equation $y = 2x + 1$; c) 1 mark for the integral of the difference $f(x) - x$ with the limits $0$ and $3$, 1 mark for the antiderivative, 1 mark for the area $\frac{9}{2}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (with a calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 The probability that a randomly chosen light bulb from a certain factory is faulty is $0.04$. The bulbs are faulty independently of one another.
 
@@ -271,7 +271,7 @@ d) An inspector tests the bulbs one after another. The probability that the firs
 ### Oral question 1
 
 :::premisli
-(higher level) When are the events $A$ and $B$ independent, and how do we then calculate the probability that both happen?
+(Higher Level) When are the events $A$ and $B$ independent, and how do we then calculate the probability that both happen?
 ---
 The events $A$ and $B$ are independent if whether one happens does not affect the probability of the other. For independent events the probability of the intersection is equal to the product of the probabilities: $P(A \cdot B) = P(A) \cdot P(B)$. We can also take this equality as the definition of independence. An example is two tosses of a coin: the probability of getting heads both times is $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.
 :::
@@ -341,7 +341,7 @@ The reason is the number of pairs $\binom{n}{2} = \frac{n(n-1)}{2}$, which grows
 ~ Each of the $10$ new teams plays more than one match, in fact $2 \cdot 19 = 38$ matches.
 > $V_{20}^2 = 20 \cdot 19 = 380$, $V_{10}^2 = 10 \cdot 9 = 90$. The number of matches grows roughly with the square of the number of teams.
 
-? (higher level) A striker scores a penalty with probability $0.7$. He takes two independent penalties. What is the probability that he scores at least one? Enter it as a decimal number.
+? (Higher Level) A striker scores a penalty with probability $0.7$. He takes two independent penalties. What is the probability that he scores at least one? Enter it as a decimal number.
 = 0.91 | 0.001
 ~ 1.4 | That is $0.7 + 0.7$. A probability cannot be greater than $1$; the events are not mutually exclusive.
 ~ 0.49 | That is the probability that he scores **both**, not at least one.

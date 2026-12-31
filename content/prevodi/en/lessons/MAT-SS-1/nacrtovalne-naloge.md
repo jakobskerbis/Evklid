@@ -75,7 +75,7 @@ The circle $k(B, 3\,\mathrm{cm})$ only touches the arm, namely at the foot $D$. 
 
 In the simulation below (“Constructing triangles and quadrilaterals”) choose a triangle from three sides. Set $a = 3$, $b = 3$ and $c = 7$ (cm) and go to the last step. Notice that the arcs do not intersect, because $3 + 3 < 7$.
 
-**6. Dynamic geometry software (Higher level).** In the free program GeoGebra you construct with tools that imitate a ruler and compasses: a line segment of given length, a circle with centre and radius, an angle of given size, a parallel, a perpendicular, an intersection. The program remembers how each point was made: when you drag a free point, everything constructed from it moves with it and the properties are preserved. This is the **drag test**: a well-constructed square stays a square, while a square drawn by eye falls apart. You check the number of solutions with a slider for the length $a$: watch when the intersections disappear or merge, as in the picture above.
+**6. Dynamic geometry software (Higher Level).** In the free program GeoGebra you construct with tools that imitate a ruler and compasses: a line segment of given length, a circle with centre and radius, an angle of given size, a parallel, a perpendicular, an intersection. The program remembers how each point was made: when you drag a free point, everything constructed from it moves with it and the properties are preserved. This is the **drag test**: a well-constructed square stays a square, while a square drawn by eye falls apart. You check the number of solutions with a slider for the length $a$: watch when the intersections disappear or merge, as in the picture above.
 
 ## Rešeni primeri
 
@@ -133,7 +133,7 @@ $C$ is the intersection of the arm of the angle $\alpha$ and the parallel $p$ to
 
 1. Sketch: $v_c$ is not a side but the distance of the point $C$ from the line through $AB$. So $C$ lies on the parallel $p$ to $AB$ at a distance of 4 cm from it.
 2. Description: $AB = 7\,\mathrm{cm}$; at $A$ a perpendicular to $AB$; the bisector of this right angle is the arm of the angle $45^\circ$; on the perpendicular mark off 4 cm from $A$ and through this point draw $p \parallel AB$; $C$ is the intersection of the arm and $p$; draw $BC$.
-3. The construction is in the picture. For $\alpha = 45^\circ$ the legs are equal, so the foot of the altitude is 4 cm from $A$.
+3. The construction is in the picture. For $\alpha = 45^\circ$ the two shorter sides are equal, so the foot of the altitude is 4 cm from $A$.
 4. Discussion: the arm of the angle $45^\circ$ is not parallel to $p$, so it intersects it at one point. There is one solution (the triangle on the other side of $AB$ is congruent to it).
 
 :::risba skica
@@ -174,7 +174,7 @@ $C = $ the intersection of the arm and $k(B, a)$; $d = \dfrac{c}{2}$; Pythagoras
 6. Touching: the circle only touches the arm when $a = d = 5\,\mathrm{km}$.
 7. Answer: the ship is within range of the light from approximately 2.4 km to 14.9 km along the route, that is, for 12.5 km. With a range of 5 km it would only just touch it.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 Construct a parallelogram $ABCD$ with sides $a = 5\,\mathrm{cm}$, $b = 3\,\mathrm{cm}$ and diagonal $e = |AC| = 7\,\mathrm{cm}$.
 
@@ -203,7 +203,7 @@ $D$ is the intersection of the circles $k(A, 3\,\mathrm{cm})$ and $k(C, 5\,\math
 - **The triangle inequality with an equals sign.** For $a + b = c$ the arcs touch on the line segment $AB$ and the “triangle” is a straight line. The inequality $|a - b| < c < a + b$ is strict.
 - **The altitude as a side.** Anyone who marks off $v_c$ on the arm of the angle $\alpha$ gets a point that is not 4 cm from $AB$. The altitude is a distance, so $C$ lies on a parallel.
 - **Only the construction.** In the Matura you lose marks without the sketch, description and discussion, even if the drawing is accurate.
-- (Higher level) **A figure by eye in the program.** A point placed so that it “looks right” is not linked to the others, so the figure falls apart when dragged.
+- (Higher Level) **A figure by eye in the program.** A point placed so that it “looks right” is not linked to the others, so the figure falls apart when dragged.
 
 ## Povzetek
 
@@ -227,7 +227,7 @@ $$|a - b| < c < a + b$$
 
 - **ASA** requires $\alpha + \beta < 180^\circ$.
 - Two sides and the angle opposite the shorter one give $0$, $1$ or $2$ solutions.
-- (Higher level) In dynamic geometry software a good construction passes the drag test.
+- (Higher Level) In dynamic geometry software a good construction passes the drag test.
 - There you check the number of solutions with a slider.
 
 ## Ponovitev
@@ -283,14 +283,14 @@ d) For the position of the vertex $C$ that is closer to the point $B$ than to th
 3. b) Description: $AB = 6\,\mathrm{cm}$; with the perpendicular bisector of the line segment $AB$ you get the midpoint $M$; a perpendicular to $AB$, on it a point $3\,\mathrm{cm}$ from $AB$, through it the parallel $p \parallel AB$; $k(M, 5\,\mathrm{cm})$ intersects $p$ at $C_1$ and $C_2$; draw the triangle $ABC_1$ (and $ABC_2$).
 4. c) The distance of the point $M$ from the line $p$ is $3\,\mathrm{cm} < 5\,\mathrm{cm}$, so the circle intersects $p$ at two points $C_1$ and $C_2$, which are symmetrical about the perpendicular bisector of the line segment $AB$. The triangles $ABC_1$ and $ABC_2$ are mirror images, so they are congruent: the problem has one solution (up to congruence). The same holds for the parallel on the other side of $AB$.
 5. c) In general: for $t_c > v_c$ we get two intersections and congruent triangles (one solution); for $t_c = v_c$ the circle touches the line $p$ above the point $M$ and the triangle is isosceles (one solution); for $t_c < v_c$ the circle does not reach the line $p$ and there is no solution.
-6. d) Let $N$ be the foot of the altitude from $C$. The triangle $MNC$ is right-angled with hypotenuse $|MC| = 5\,\mathrm{cm}$ and leg $|NC| = 3\,\mathrm{cm}$, so $|MN| = \sqrt{5^2 - 3^2}\,\mathrm{cm} = 4\,\mathrm{cm}$.
+6. d) Let $N$ be the foot of the altitude from $C$. The triangle $MNC$ is right-angled with hypotenuse $|MC| = 5\,\mathrm{cm}$ and shorter side $|NC| = 3\,\mathrm{cm}$, so $|MN| = \sqrt{5^2 - 3^2}\,\mathrm{cm} = 4\,\mathrm{cm}$.
 7. d) Since $C$ is closer to the point $B$, $N$ lies from $M$ towards $B$ and even beyond $B$: $|BN| = 4\,\mathrm{cm} - 3\,\mathrm{cm} = 1\,\mathrm{cm}$ and $|AN| = 3\,\mathrm{cm} + 4\,\mathrm{cm} = 7\,\mathrm{cm}$.
 8. d) By Pythagoras' theorem: $a = \sqrt{1^2 + 3^2}\,\mathrm{cm} = \sqrt{10}\,\mathrm{cm}$ and $b = \sqrt{7^2 + 3^2}\,\mathrm{cm} = \sqrt{58}\,\mathrm{cm}$.
 9. Answer: a) $C$ lies on the parallel to $AB$ at a distance of $3\,\mathrm{cm}$ and on the circle $k(M, 5\,\mathrm{cm})$; c) the problem has one solution (the triangles $ABC_1$ and $ABC_2$ are congruent); d) $a = \sqrt{10}\,\mathrm{cm}$, $b = \sqrt{58}\,\mathrm{cm}$.
 
 **Točkovanje:** a) 1 mark for the parallel at a distance $v_c$, 1 mark for the circle $k(M, t_c)$; b) 1 mark for the construction of the midpoint $M$ and the parallel $p$, 1 mark for the intersection of $p$ and $k(M, 5\,\mathrm{cm})$ and the triangle; c) 1 mark for finding that there are two intersections but the triangles are congruent (one solution), 1 mark for the dependence on $t_c$ (two intersections, touching, none); d) 1 mark for $|MN| = 4\,\mathrm{cm}$, 1 mark for $a = \sqrt{10}\,\mathrm{cm}$ and $b = \sqrt{58}\,\mathrm{cm}$.
 
-### Question 3 (Higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 In dynamic geometry software we construct a triangle $ABC$ with the data $c = |AB| = 8\,\mathrm{cm}$ and $\alpha = 45^\circ$; we vary the length of the side $a = |BC|$ with a slider.
 
@@ -334,7 +334,7 @@ We draw a ray with endpoint $V$, from $V$ we draw an arc that intersects the ray
 ### Oral question 3
 
 :::premisli
-(Higher level) Explain what the drag test in dynamic geometry software is and give an example of a figure that the test reveals as wrongly constructed.
+(Higher Level) Explain what the drag test in dynamic geometry software is and give an example of a figure that the test reveals as wrongly constructed.
 ---
 The program remembers how each point was made, so when a free point is dragged, all the points constructed from it move too. In the drag test we drag a free point and look at whether the figure keeps the required properties. A well-constructed figure keeps them, because its points are obtained with tools such as the perpendicular, the circle and the intersection. An example is a rectangle whose fourth vertex is placed by eye: when we drag one of the other vertices, the fourth stays where it is and the figure is no longer a rectangle.
 :::
@@ -394,7 +394,7 @@ napis: 7,4; 1,2 | 4 | desno
 ~ 5 | This is the difference of the sides, a lower bound that the third side must not reach.
 > We must have $9 - 4 < c < 9 + 4$, so $5 < c < 13$. The greatest integer is $12$.
 
-? (Higher level) Ana and Bor draw a square $ABCD$ in dynamic geometry software. Ana places the points $C$ and $D$ so that they look right. Bor constructs them with perpendiculars and circles. Then both drag the point $B$. What happens and why?
+? (Higher Level) Ana and Bor draw a square $ABCD$ in dynamic geometry software. Ana places the points $C$ and $D$ so that they look right. Bor constructs them with perpendiculars and circles. Then both drag the point $B$. What happens and why?
 + Bor's figure stays a square, because $C$ and $D$ are constructed from $A$ and $B$; Ana's is no longer a square, because $C$ and $D$ stay where they are.
 - Both stay squares, because the program preserves the properties of the figure by itself.
 ~ The program preserves only the relationships that you constructed; points placed by eye are not linked to $B$.

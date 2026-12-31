@@ -148,7 +148,7 @@ On the right there are $2 \cdot 2 = 4$ Fe atoms, so we put a 4 in front of Fe: $
 - **A coefficient only for the first element.** In $3\,\mathrm{CO_2}$ some count 3 C atoms but only 2 O atoms, because they think that the 3 applies only to carbon. A coefficient applies to the whole formula. Correction: for each element calculate $N = k \cdot i$; in $3\,\mathrm{CO_2}$ there are 6 O atoms.
 - **Oxygen as a single atom.** Writing $\mathrm{Mg + O \rightarrow MgO}$ seems balanced, but oxygen as a substance consists of $\mathrm{O_2}$ molecules. Correction: first write the correct formulas ($\mathrm{O_2}$, $\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{Cl_2}$), only then balance.
 - **Forgetting to count again.** When you fix one element, another may go wrong: with water, the coefficient 2 in front of $\mathrm{H_2O}$ balances oxygen but upsets hydrogen. Correction: after each change count all the elements.
-- **Numbers that are too large.** $\mathrm{4\,H_2 + 2\,O_2 \rightarrow 4\,H_2O}$ is balanced, but you can divide all the coefficients by 2. Correction: at the end check whether all the coefficients have a common divisor, and divide by it.
+- **Numbers that are too large.** $\mathrm{4\,H_2 + 2\,O_2 \rightarrow 4\,H_2O}$ is balanced, but you can divide all the coefficients by 2. Correction: at the end check whether all the coefficients have a common factor, and divide by it.
 
 ## Povzetek
 

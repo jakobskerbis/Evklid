@@ -495,7 +495,7 @@ Conducts as a solid: metallic. Only the solution or melt conducts: ionic. Does n
 4. C melts only at about $1700\,°\mathrm{C}$, because covalent bonds have to break: covalent (quartz sand).
 5. Answer: A is a molecular, B an ionic, C a covalent and D a metallic crystal.
 
-### Example 4 – your turn: magnesium oxide
+### Example 4: your turn – magnesium oxide
 
 Magnesium oxide $\mathrm{MgO}$ melts at $2852\,°\mathrm{C}$ and is used for lining furnaces. Does $\mathrm{MgO}$ have a lattice like $\mathrm{NaCl}$ or like $\mathrm{CsCl}$?
 

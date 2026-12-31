@@ -8,7 +8,7 @@ avtor: AI
 
 The processor in your phone contains several billion transistors that are almost identical. But a phone is not just a processor: it has a screen, a battery, a camera, a loudspeaker and antennas. Each part is built differently because it does a different job.
 
-Your body has around $30\,000$ billion cells. If you counted them at a rate of one per second, you would be counting for almost a million years. They were all formed by mitosis from one single fertilised egg cell and they all received the same DNA. Even so, one is almost a metre long, another is a round disc without a nucleus, and a third contracts.
+Your body has around $30$ trillion cells. If you counted them at a rate of one per second, you would be counting for almost a million years. They were all formed by mitosis from one single fertilised egg cell and they all received the same DNA. Even so, one is almost a metre long, another is a round disc without a nucleus, and a third contracts.
 
 How is it possible that they are so different? And how do so many cells agree to work together as one person typing a message?
 
@@ -111,9 +111,9 @@ $k = \dfrac{l}{d}$, both lengths in the same unit
 
 ### Example 3: how many of the cells are red blood cells?
 
-In $1\,\mathrm{mm^3}$ of blood there are around $5$ million red blood cells. An adult has around $5\,\mathrm{L}$ of blood and around $30\,000$ billion cells in total. What proportion of all the cells are red blood cells?
+In $1\,\mathrm{mm^3}$ of blood there are around $5$ million red blood cells. An adult has around $5\,\mathrm{L}$ of blood and around $30$ trillion cells in total. What proportion of all the cells are red blood cells?
 
-**Podatki:** $c = 5\,000\,000$ blood cells in $1\,\mathrm{mm^3}$, $V = 5\,\mathrm{L}$, all cells $N_{\mathrm{body}} = 30\,000$ billion
+**Podatki:** $c = 5\,000\,000$ blood cells in $1\,\mathrm{mm^3}$, $V = 5\,\mathrm{L}$, all cells $N_{\mathrm{body}} = 30$ trillion
 **Iščemo:** the number of red blood cells $N$ and the proportion $p$
 
 :::formula
@@ -123,13 +123,13 @@ $N = c \cdot V$, then $p = \dfrac{N}{N_{\mathrm{body}}}$
 **Rešitev:**
 
 1. We convert the volume to $\mathrm{mm^3}$, because the density of blood cells is given in this unit: $1\,\mathrm{L} = 1\,000\,000\,\mathrm{mm^3}$, so $5\,\mathrm{L} = 5\,000\,000\,\mathrm{mm^3}$.
-2. $N = 5\,000\,000 \cdot 5\,000\,000 = 25\,000\,000\,000\,000$, which is $25\,000$ billion red blood cells.
-3. Now it's your turn: calculate the proportion and write it as a percentage.
+2. $N = 5\,000\,000 \cdot 5\,000\,000 = 25\,000\,000\,000\,000$, which is $25$ trillion red blood cells.
+3. Your turn: calculate the proportion and write it as a percentage.
 
 :::premisli
 What is the proportion $p$, and what does it tell you about specialisation?
 ---
-$p = \dfrac{25\,000}{30\,000} \approx 0.83$, so around $83\,\%$. More than four out of five cells in the body are red blood cells. The body has so many cells specialised for just one job, carrying oxygen, because every cell needs it.
+$p = \dfrac{25\,000}{30\,000} \approx 0.83$ (both numbers in billions), so around $83\,\%$. More than four out of five cells in the body are red blood cells. The body has so many cells specialised for just one job, carrying oxygen, because every cell needs it.
 :::
 
 ## Pogoste napake
@@ -157,7 +157,7 @@ Go up through the levels and look at one number at each.
 2. **Tissue.** In $1\,\mathrm{mm^3}$ of blood there are around $5$ million red blood cells. Together with plasma and other blood cells they are blood, a liquid connective tissue.
 3. **Organ.** The heart pumps the blood. It has a mass of around $300\,\mathrm{g}$ and is built from muscle, connective, epithelial and nervous tissue.
 4. **Organ system.** The heart, blood vessels and around $5\,\mathrm{L}$ of blood together are the circulatory system.
-5. **Organism.** Around ten organ systems together, around $30\,000$ billion cells, one person.
+5. **Organism.** Around ten organ systems together, around $30$ trillion cells, one person.
 
 At each step ask yourself: is this one cell, one type of cell, several tissues or several organs? The answer tells you the level.
 

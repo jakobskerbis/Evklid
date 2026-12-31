@@ -283,7 +283,7 @@ točka: 3,5; 7 | 3,5 | nad desno | oranžna
 podnapis: Dashed curve: an ordinary day, m(t). Solid: Saturday on the sensor, s(t). Horizontal line: the limit of 7 mmol/L. The y-axis starts at 4.
 :::
 
-### Example 4: now you
+### Example 4: your turn
 
 The parabola in the picture is obtained from the graph of $f(x) = x^2$ by a stretch and a translation. Its vertex is at $(-2, -3)$ and it passes through the point $(0, 5)$. Write down its rule.
 
@@ -308,7 +308,7 @@ $g(x) = a(x - p)^2 + q$, the vertex is at $(p, q)$
 **Rešitev:**
 
 1. From the vertex: $p = -2$, $q = -3$, so $g(x) = a(x + 2)^2 - 3$.
-2. Now you: substitute the point $(0, 5)$, calculate $a$ and write down the rule.
+2. Your turn: substitute the point $(0, 5)$, calculate $a$ and write down the rule.
 
 :::premisli
 What equation do you get, what is $a$, and what is $g(x)$?
@@ -342,12 +342,12 @@ $$(x + p,\ ay + q)$$
 ## Ponovitev
 
 **Formule**
-- $f(x) + q$: translation $q$ up (by heart)
-- $f(x - p)$: translation $p$ to the right (by heart)
-- $-f(x)$ reflects in the $x$-axis, $f(-x)$ in the $y$-axis (by heart)
-- $a \cdot f(x)$: stretch in the direction of the $y$-axis (by heart)
-- $f(kx)$, $k > 0$: compression in the direction of the $x$-axis by the factor $k$ (by heart)
-- $a \cdot f(x - p) + q$: $(x, y) \mapsto (x + p,\ ay + q)$ (by heart)
+- $f(x) + q$: translation $q$ up (learn by heart)
+- $f(x - p)$: translation $p$ to the right (learn by heart)
+- $-f(x)$ reflects in the $x$-axis, $f(-x)$ in the $y$-axis (learn by heart)
+- $a \cdot f(x)$: stretch in the direction of the $y$-axis (learn by heart)
+- $f(kx)$, $k > 0$: compression in the direction of the $x$-axis by the factor $k$ (learn by heart)
+- $a \cdot f(x - p) + q$: $(x, y) \mapsto (x + p,\ ay + q)$ (learn by heart)
 
 **Postopek**
 1. Recognise the basic function $f$ and the parameters $a$, $p$, $q$.
@@ -399,7 +399,7 @@ d) We reflect the graph of the function $g$ in the $y$-axis. Write down the rule
 
 **Točkovanje:** a) 1 mark for describing all three transformations, 1 mark for the vertex $(4, -2)$; b) 1 mark for the zeros $2$ and $6$, 1 mark for the intersection $(0, 6)$; c) 1 mark for $Z_g = [-2, \infty)$; d) 1 mark for the rule $\frac{1}{2}(x + 4)^2 - 2$, 1 mark for the vertex $(-4, -2)$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The function $f(x) = 2|x - 1| - 4$ is given.
 

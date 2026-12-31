@@ -141,7 +141,7 @@ First exclude the gross error, then $\bar{t} = \dfrac{t_1 + \dots + t_n}{n}$ and
 5. For comparison: with the spoiled measurement the mean would be $\dfrac{353.9}{6} \approx 58.98\,\text{s}$, almost a second too much. One gross error shifts everything.
 6. Answer: the pass lasts $t = (58.2 \pm 0.3)\,\text{s}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A pupil measures the diameter of the Moon in a photograph four times. The mean is $38.5\,\text{mm}$. Three of the measurements are $38.2\,\text{mm}$; $38.9\,\text{mm}$ and $38.6\,\text{mm}$, but she did not write down the fourth. What was the fourth measurement?
 

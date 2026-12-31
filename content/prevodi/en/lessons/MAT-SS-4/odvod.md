@@ -278,12 +278,12 @@ $$(2^x)' = 2^x \ln 2$$
 ## Ponovitev
 
 **Formule**
-- $f'(a) = \lim\limits_{h \to 0} \frac{f(a + h) - f(a)}{h}$ (by heart)
-- $(x^n)' = n x^{n-1}$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$ (by heart)
-- $(e^x)' = e^x$, $(\ln x)' = \frac{1}{x}$ (by heart)
-- $(f g)' = f' g + f g'$ (by heart)
-- $\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}$, $g(x) \ne 0$ (by heart)
-- $\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$ (by heart)
+- $f'(a) = \lim\limits_{h \to 0} \frac{f(a + h) - f(a)}{h}$ (learn by heart)
+- $(x^n)' = n x^{n-1}$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$ (learn by heart)
+- $(e^x)' = e^x$, $(\ln x)' = \frac{1}{x}$ (learn by heart)
+- $(f g)' = f' g + f g'$ (learn by heart)
+- $\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}$, $g(x) \ne 0$ (learn by heart)
+- $\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$ (learn by heart)
 
 **Postopek**
 1. Recognise the form: sum, product, quotient or composite function.

@@ -129,7 +129,7 @@ The surface area of a sphere is proportional to the square of its diameter: $\df
 1. Since $S = 4\pi r^2 = \pi d^2$, $\pi$ cancels in the ratio of surface areas, leaving the ratio of the squares of the diameters.
 2. Ratio of diameters: $\dfrac{d_1}{d_2} = \dfrac{300}{100} = 3$.
 3. Ratio of surface areas: $\dfrac{S_1}{S_2} = 3^2 = 9$. One granule has as much membrane as $9$ small vesicles.
-4. Now you: calculate how many small vesicles the cell needs for all $600$ granules.
+4. Your turn: calculate how many small vesicles the cell needs for all $600$ granules.
 
 :::premisli
 What is $N_\mathrm{endo}$?

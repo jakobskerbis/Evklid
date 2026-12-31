@@ -78,12 +78,12 @@ By $\sqrt[3]{4}$, because $\sqrt[3]{2} \cdot \sqrt[3]{4} = \sqrt[3]{8} = 2$. So 
 
 **7. Constructing square roots.** The square root of a natural number that is not a perfect square is irrational: $\sqrt{2}$, $\sqrt{3}$, $\sqrt{5}$, $\sqrt{13}$ (the proof is similar to the one for $\sqrt{2}$ in the section “More precisely”). Their decimals never end, yet we can still draw a line segment of such a length exactly, with a ruler and compasses. Pythagoras' theorem helps.
 
-- **A root as a hypotenuse.** Legs $p$ and $q$ give the hypotenuse $\sqrt{p^2 + q^2}$. Legs $1$ and $1$ give $\sqrt{2}$, legs $1$ and $2$ give $\sqrt{5}$, legs $2$ and $3$ give $\sqrt{13}$.
-- **Spiral.** On the hypotenuse $\sqrt{n}$ we place a perpendicular leg $1$. The new hypotenuse is $\sqrt{n + 1}$, since $\left(\sqrt{n}\right)^2 + 1^2 = n + 1$. In this way we get in turn $\sqrt{2}$, $\sqrt{3}$, $\sqrt{4} = 2$, $\sqrt{5}$ and so on (drawing).
-- **A root as a leg.** Hypotenuse $h$ and leg $p$ give the other leg $\sqrt{h^2 - p^2}$. Hypotenuse $2$ and leg $1$ give $\sqrt{3}$.
+- **A root as a hypotenuse.** Shorter sides $p$ and $q$ give the hypotenuse $\sqrt{p^2 + q^2}$. Shorter sides $1$ and $1$ give $\sqrt{2}$, shorter sides $1$ and $2$ give $\sqrt{5}$, shorter sides $2$ and $3$ give $\sqrt{13}$.
+- **Spiral.** On the hypotenuse $\sqrt{n}$ we place a perpendicular side $1$. The new hypotenuse is $\sqrt{n + 1}$, since $\left(\sqrt{n}\right)^2 + 1^2 = n + 1$. In this way we get in turn $\sqrt{2}$, $\sqrt{3}$, $\sqrt{4} = 2$, $\sqrt{5}$ and so on (drawing).
+- **A root as a shorter side.** Hypotenuse $h$ and shorter side $p$ give the other shorter side $\sqrt{h^2 - p^2}$. Hypotenuse $2$ and shorter side $1$ give $\sqrt{3}$.
 
 :::risba skica
-opis: A snail-shaped spiral made of four right-angled triangles with a common vertex O. The first has both legs of length 1. Each one after that has the hypotenuse of the previous one as one leg; the other leg, of length 1, is perpendicular to it. The hypotenuses from O measure in turn √2, √3, 2 and √5; the length is written at the outer endpoint of each.
+opis: A snail-shaped spiral made of four right-angled triangles with a common vertex O. The first has both shorter sides of length 1. Each one after that has the hypotenuse of the previous one as one shorter side; the other one, of length 1, is perpendicular to it. The hypotenuses from O measure in turn √2, √3, 2 and √5; the length is written at the outer endpoint of each.
 območje: -2,1; -0,4 .. 1,6; 2,3
 enota: 80
 lik: 0; 0 -> 1; 0 -> 1; 1 | modra
@@ -177,7 +177,7 @@ $s = \sqrt{S}$, $\;\sqrt{a^2 \cdot b} = a\sqrt{b}$ and $\;\dfrac{a}{\sqrt{b}} = 
 5. This leaves $100 - 70\sqrt{2} \approx 1.01\,\text{cm}$.
 6. Answer: $14$ whole tiles fit in the row. At the end about $1\,\text{cm}$ is left, which is filled with a cut piece of tile.
 
-### Example 4: now you
+### Example 4: your turn
 
 Calculate and simplify: $\dfrac{\sqrt{3} + \sqrt{2}}{\sqrt{3} - \sqrt{2}} - \dfrac{\sqrt{3} - \sqrt{2}}{\sqrt{3} + \sqrt{2}}$.
 
@@ -207,16 +207,16 @@ With a ruler, a set square and compasses, draw line segments of length $\sqrt{13
 **Iščemo:** the construction of both line segments
 
 :::formula
-A hypotenuse with legs $p$ and $q$ measures $\sqrt{p^2 + q^2}$; a leg with hypotenuse $h$ and other leg $p$ measures $\sqrt{h^2 - p^2}$.
+A hypotenuse with shorter sides $p$ and $q$ measures $\sqrt{p^2 + q^2}$; a shorter side with hypotenuse $h$ and other shorter side $p$ measures $\sqrt{h^2 - p^2}$.
 :::
 
 **Rešitev:**
 
-1. We write the number $13$ as a sum of squares: $13 = 4 + 9 = 2^2 + 3^2$. So $\sqrt{13}$ is the hypotenuse of a triangle with legs $2\,\text{cm}$ and $3\,\text{cm}$.
+1. We write the number $13$ as a sum of squares: $13 = 4 + 9 = 2^2 + 3^2$. So $\sqrt{13}$ is the hypotenuse of a triangle with shorter sides $2\,\text{cm}$ and $3\,\text{cm}$.
 2. Draw a line segment of $3\,\text{cm}$, use the set square to draw a perpendicular at one endpoint, and mark off $2\,\text{cm}$ on it. The segment joining the free endpoints measures $\sqrt{13}\,\text{cm} \approx 3.61\,\text{cm}$.
-3. The number $7$ is not a sum of two squares of integers, but it is a difference: $7 = 16 - 9 = 4^2 - 3^2$. So $\sqrt{7}$ is a leg of a triangle with hypotenuse $4\,\text{cm}$ and leg $3\,\text{cm}$.
+3. The number $7$ is not a sum of two squares of integers, but it is a difference: $7 = 16 - 9 = 4^2 - 3^2$. So $\sqrt{7}$ is a shorter side of a triangle with hypotenuse $4\,\text{cm}$ and other shorter side $3\,\text{cm}$.
 4. Draw a line segment of $3\,\text{cm}$ and a perpendicular at one endpoint. Open the compasses to $4\,\text{cm}$, put the point at the other endpoint of the segment and draw an arc across the perpendicular. The part of the perpendicular up to the mark measures $\sqrt{16 - 9} = \sqrt{7}\,\text{cm} \approx 2.65\,\text{cm}$.
-5. Answer: $\sqrt{13}$ is the hypotenuse of a triangle with legs $2$ and $3$, $\sqrt{7}$ is a leg of a triangle with hypotenuse $4$ and leg $3$ (in centimetres). With a ruler you measure about $3.6\,\text{cm}$ and $2.6\,\text{cm}$.
+5. Answer: $\sqrt{13}$ is the hypotenuse of a triangle with shorter sides $2$ and $3$, $\sqrt{7}$ is a shorter side of a triangle with hypotenuse $4$ and other shorter side $3$ (in centimetres). With a ruler you measure about $3.6\,\text{cm}$ and $2.6\,\text{cm}$.
 
 ### Example 6: in your head and with a calculator
 
@@ -279,18 +279,18 @@ $$\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$$
 
 $$\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$$
 
-- You construct the line segment $\sqrt{n}$ with Pythagoras' theorem: as a hypotenuse $\sqrt{p^2 + q^2}$ or as a leg $\sqrt{h^2 - p^2}$.
+- You construct the line segment $\sqrt{n}$ with Pythagoras' theorem: as a hypotenuse $\sqrt{p^2 + q^2}$ or as a shorter side $\sqrt{h^2 - p^2}$.
 - On a calculator: the $n$th root key or the power $a^{1/n}$ with the exponent in brackets; check the result by raising to the power.
 
 ## Ponovitev
 
 **Formule**
-- $\sqrt{x^2} = |x|$, $\;\left(\sqrt{a}\right)^2 = a$ (by heart)
-- $\sqrt{ab} = \sqrt{a}\sqrt{b}$, $\;\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$ for $a, b \ge 0$ (with a fraction, $b > 0$) (by heart)
-- $p\sqrt{b} + q\sqrt{b} = (p + q)\sqrt{b}$ (by heart)
-- $\sqrt{a^2 b} = a\sqrt{b}$ for $a, b \ge 0$ (by heart)
-- $\dfrac{a}{\sqrt{b}} = \dfrac{a\sqrt{b}}{b}$ (by heart)
-- $\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$ (by heart)
+- $\sqrt{x^2} = |x|$, $\;\left(\sqrt{a}\right)^2 = a$ (learn by heart)
+- $\sqrt{ab} = \sqrt{a}\sqrt{b}$, $\;\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$ for $a, b \ge 0$ (with a fraction, $b > 0$) (learn by heart)
+- $p\sqrt{b} + q\sqrt{b} = (p + q)\sqrt{b}$ (learn by heart)
+- $\sqrt{a^2 b} = a\sqrt{b}$ for $a, b \ge 0$ (learn by heart)
+- $\dfrac{a}{\sqrt{b}} = \dfrac{a\sqrt{b}}{b}$ (learn by heart)
+- $\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$ (learn by heart)
 
 **Postopek**
 1. Simplify the roots: take out the largest perfect square.
@@ -416,7 +416,7 @@ For another bed they have only a lath that is $1.2\,\text{m}$ long, which is to 
 
 **Why does the conjugate expression work?** In the product $(u - v)(u + v)$ the mixed terms cancel out and $u^2 - v^2$ remains. If we substitute $u = \sqrt{a}$ and $v = \sqrt{b}$, the squares remove the roots and the rational number $a - b$ remains.
 
-**Why is $\sqrt{2}$ irrational?** Suppose that $\sqrt{2} = \dfrac{p}{q}$ with coprime natural numbers $p$ and $q$ (they have no common divisor greater than $1$). Then $p^2 = 2q^2$, so $p^2$ is even, and therefore $p$ is even too. We write $p = 2r$ and get $4r^2 = 2q^2$, that is $q^2 = 2r^2$, and $q$ is even as well. This is a contradiction, since $p$ and $q$ are then not coprime.
+**Why is $\sqrt{2}$ irrational?** Suppose that $\sqrt{2} = \dfrac{p}{q}$ with coprime natural numbers $p$ and $q$ (they have no common factor greater than $1$). Then $p^2 = 2q^2$, so $p^2$ is even, and therefore $p$ is even too. We write $p = 2r$ and get $4r^2 = 2q^2$, that is $q^2 = 2r^2$, and $q$ is even as well. This is a contradiction, since $p$ and $q$ are then not coprime.
 
 ## Preveri se
 
@@ -462,10 +462,10 @@ For another bed they have only a lath that is $1.2\,\text{m}$ long, which is to 
 ~ You take $\sqrt{900} = 30$ out of the root, not $900$.
 > $\sqrt{30^2 + 30^2} = \sqrt{900 \cdot 2} = 30\sqrt{2} \approx 42.4\,\text{cm}$.
 
-? (no calculator) To construct the line segment $\sqrt{n}$, you draw a right-angled triangle with legs $1$ and $4$. Its hypotenuse measures $\sqrt{n}$. What is $n$?
+? (no calculator) To construct the line segment $\sqrt{n}$, you draw a right-angled triangle with shorter sides $1$ and $4$. Its hypotenuse measures $\sqrt{n}$. What is $n$?
 = 17 | 0
-~ 5 | You added the legs, $1 + 4$. By Pythagoras' theorem, the squares of the legs go under the root.
-~ 15 | You subtracted the squares, $16 - 1$. This gives you a leg of a triangle with hypotenuse $4$, not the hypotenuse.
+~ 5 | You added the two shorter sides, $1 + 4$. By Pythagoras' theorem, the squares of the two shorter sides go under the root.
+~ 15 | You subtracted the squares, $16 - 1$. This gives you a shorter side of a triangle with hypotenuse $4$, not the hypotenuse.
 > The hypotenuse is $\sqrt{1^2 + 4^2} = \sqrt{17}$, so $n = 17$.
 
 ? Use a calculator to work out $\sqrt[5]{300}$ and round the result to two decimal places.
@@ -506,7 +506,7 @@ a | radicand; when simplifying roots, the factor in front of the root; when rati
 n, m | index of the root | | | a natural number, n ≥ 2; when constructing roots (spiral, question), $n$ is the number under the root $\sqrt{n}$
 b | radicand (the factor under the root) | | | b > 0 when dividing; in the definition of the $n$th root and in Example 6, the value of the root, $b^n = a$
 x | a real number | | | the root of x² is the absolute value of x
-p, q | coefficients in front of the same root | | | in the proof that $\sqrt{2}$ is irrational, the numerator and denominator of the fraction; when constructing roots, the legs; in Example 6, $q$ is the yearly growth factor
+p, q | coefficients in front of the same root | | | in the proof that $\sqrt{2}$ is irrational, the numerator and denominator of the fraction; when constructing roots, the two shorter sides; in Example 6, $q$ is the yearly growth factor
 h | hypotenuse when constructing a root | | cm |
 S | area of a tile | | cm^2 |
 s | side of a square | s = \sqrt{S} | cm |

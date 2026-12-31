@@ -212,7 +212,7 @@ $p_r = \dfrac{p}{m}$, $\quad r_m = \sqrt[m]{1 + \dfrac{p}{100}}$, $\quad$ number
 5. The difference: $5772.76 - 5755.11 = 17.65$, that is, $17.65\,\text{€}$.
 6. Answer: with the relative rate there will be $5772.76\,\text{€}$ in the account, with the equivalent rate $5755.11\,\text{€}$. The equivalent rate gives the same as interest added annually; the relative rate gives $17.65\,\text{€}$ more.
 
-### Example 6: now you, the interest rate
+### Example 6: your turn – the interest rate
 
 Ana deposits $2000\,\text{€}$ with compound interest. After $2$ years she has $2163.20\,\text{€}$ in the account. What is the annual interest rate?
 
@@ -277,12 +277,12 @@ $$r_m = \sqrt[m]{1 + \frac{p}{100}}$$
 ## Ponovitev
 
 **Formule**
-- an increase of $p\,\%$: multiply by $1 + \frac{p}{100}$ (by heart)
-- simple: $G_n = G_0 \left(1 + \frac{n \cdot p}{100}\right)$ (by heart)
-- compound: $G_n = G_0 \cdot r^n$, $r = 1 + \frac{p}{100}$ (by heart)
-- backwards: $G_0 = \frac{G_n}{r^n}$ (by heart)
-- the interest rate from $r^n = \frac{G_n}{G_0}$ (by heart)
-- equivalent rate: $r_m = \sqrt[m]{r}$ (by heart)
+- an increase of $p\,\%$: multiply by $1 + \frac{p}{100}$ (learn by heart)
+- simple: $G_n = G_0 \left(1 + \frac{n \cdot p}{100}\right)$ (learn by heart)
+- compound: $G_n = G_0 \cdot r^n$, $r = 1 + \frac{p}{100}$ (learn by heart)
+- backwards: $G_0 = \frac{G_n}{r^n}$ (learn by heart)
+- the interest rate from $r^n = \frac{G_n}{G_0}$ (learn by heart)
+- equivalent rate: $r_m = \sqrt[m]{r}$ (learn by heart)
 
 **Postopek**
 1. Find out whether the interest is calculated from $G_0$ (simple) or from the balance (compound).
@@ -337,7 +337,7 @@ d) What would the monthly interest rate have to be for interest added monthly to
 ### Oral question 1
 
 :::premisli
-Derive the formulae for the balance in the account after $n$ years with simple and with compound interest, and say what kind of sequence the balances form in each case.
+Derive the formulas for the balance in the account after $n$ years with simple and with compound interest, and say what kind of sequence the balances form in each case.
 ---
 With simple interest the interest is calculated every year from the initial principal, so every year the balance increases by the same interest $o = \frac{G_0 \cdot p}{100}$. After $n$ years $G_n = G_0 + n \cdot \frac{G_0 \cdot p}{100} = G_0 \left(1 + \frac{n \cdot p}{100}\right)$, and the balances form an arithmetic sequence with common difference $o$. With compound interest the interest is added to the principal, so every year the balance is multiplied by the interest factor $r = 1 + \frac{p}{100}$. After $n$ years $G_n = G_0 \cdot r^n$, and the balances form a geometric sequence with common ratio $r$.
 :::
@@ -472,7 +472,7 @@ G_0 | initial principal (deposit) | G_0 = \dfrac{G_n}{r^n} | € | with compound
 G_n | balance in the account after $n$ years | G_n = G_0 \cdot r^n | € | with simple interest $G_n = G_0 (1 + \frac{np}{100})$
 G_2, G_3, G_5 | balance after 2, 3 and 5 years respectively | | €
 o | interest for one year | o = \dfrac{G_0 \cdot p}{100} | €
-p | percentage; annual interest rate | | \% | in the formulae we substitute the number without the % sign
+p | percentage; annual interest rate | | \% | in the formulas we substitute the number without the % sign
 n | number of years | | years
 r | interest factor | r = 1 + \dfrac{p}{100} | –
 C | base (the whole) | C = \dfrac{100 \cdot d}{p} | €

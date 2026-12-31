@@ -1,0 +1,31 @@
+---
+izvirnik: 362852eafbdd
+avtor: AI
+stanje: osnutek
+---
+- Estimating
+  - break it into factors and multiply
+  - the heart per day: $70\,\mathrm{mL} \cdot 70 \cdot 1440 \approx 7 \cdot 10^3\,\mathrm{L}$
+  - errors in the factors partly cancel
+- Order of magnitude
+  - $a \cdot 10^n$: for $a \ge 3.16$ the order is $10^{n+1}$
+  - between two bounds, the geometric mean
+  - mistake: “two orders” is a hundred times, not twice
+- Dimensions
+  - base: L, M, T (I, Θ)
+  - pressure $\mathrm{M\,L^{-1}\,T^{-2}}$, force $\mathrm{M\,L\,T^{-2}}$
+  - you add only equal dimensions
+- Agreement is not proof
+  - the constants $\frac{1}{2}$, $2\pi$ are invisible
+  - $s = a t^2$ has the right units but is wrong
+- Deriving a formula
+  - trial form $C\,l^a m^b g^c$
+  - set the exponents of M, L, T equal
+  - pendulum: $t_0 \propto \sqrt{l/g}$
+- Flow through a blood vessel
+  - $Q \propto r^4$
+  - a vessel $20\,\%$ narrower: flow $41\,\%$
+- Checking the result
+  - dimension and order of magnitude
+  - limiting cases, e.g. $R \to 0$
+  - trend: longer pendulum, longer period

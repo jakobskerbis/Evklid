@@ -192,7 +192,7 @@ napis: sqrt(90*q*q/700) + 0,15; 7 | electric force | desno | modra
 podnapis: charge {q:.1}·10⁻¹⁰ As: the bead hovers at r = {sqrt(90*q*q/294):.2} cm
 :::
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 The balls from Example 1 attracted each other with a force of $1.0\,\mathrm{mN}$ at a distance of $12\,\mathrm{cm}$. Now we double the charge on one ball and increase the distance between the centres to $24\,\mathrm{cm}$. What is the new force?
 

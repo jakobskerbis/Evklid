@@ -132,7 +132,7 @@ $n(\mathrm{MnO_4^-}) = c \cdot V$; from the balanced equation $n(\mathrm{Fe^{2+}
 4. Mass: $0.00116 \cdot 55.85 = 0.064786$, so $m(\mathrm{Fe}) \approx 0.0648\,\mathrm{g}$.
 5. Answer: the tablet contains about $64.8\,\mathrm{mg}$ of iron. Without a balanced equation we might have taken the ratio $1 : 1$ and got a result five times too small.
 
-### Example 4: now you
+### Example 4: your turn
 
 In acidic solution, hydrogen peroxide $\mathrm{H_2O_2}$ (a wound disinfectant) oxidises iodide ions $\mathrm{I^-}$ to iodine $\mathrm{I_2}$. Water forms in the process. Balance the equation.
 

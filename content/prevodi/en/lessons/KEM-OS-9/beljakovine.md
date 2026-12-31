@@ -128,7 +128,7 @@ $m = w \cdot m_\text{s}$, then $E = m \cdot e$
 2. Each gram gives $17\,\text{kJ}$: $E = 18\,\text{g} \cdot 17\,\text{kJ/g} = 306\,\text{kJ}$.
 3. Answer: from the protein in the curd cheese the singer gets $306\,\text{kJ}$ of energy.
 
-### Example 4 – now you: how many links?
+### Example 4: your turn – how many links?
 
 A chain built only of glycines has a molar mass of $360\,\text{g/mol}$. How many glycines is it made of?
 

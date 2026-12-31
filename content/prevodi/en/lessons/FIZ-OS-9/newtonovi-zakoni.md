@@ -16,7 +16,7 @@ The puzzle, the seat belt, the flight of a drone and the launch of a rocket are 
 
 We will set each law next to something you already know and look at how the two differ.
 
-**1. From equilibrium to the first law.** You know from Year 8: if two forces of equal size and opposite direction act on a body along the same line, the **resultant** (a single force with the same effect as all the forces together) is zero. A body at rest stays at rest.
+**1. From equilibrium to the first law.** You know from Year 8 of primary school: if two forces of equal size and opposite direction act on a body along the same line, the **resultant** (a single force with the same effect as all the forces together) is zero. A body at rest stays at rest.
 
 What is new is that the same holds for a body that is already moving. **Newton's first law (the law of equilibrium or the law of inertia):** if the resultant of the forces on a body is zero, the body is at rest or moves uniformly in a straight line.
 
@@ -135,7 +135,7 @@ Resultant from the second law: $F = m \cdot a$; since $F = F_m - F_u$, we have $
 3. Answer: the engine drives the car with a force of $2800\,\mathrm{N}$.
 4. As an extra: the holder must give a phone with a mass of $0.2\,\mathrm{kg}$ a force of $0.2 \cdot 2 = 0.4\,\mathrm{N}$ forwards. On the dashboard, friction has to provide this force. When the car pulls away sharply, the force needed is greater than friction can manage, which is why the phone in the puzzle slid.
 
-### Example 4 – now you: robots pushing off
+### Example 4: your turn – robots pushing off
 
 Two small robots on wheels stand next to each other. The first has a mass of $0.4\,\mathrm{kg}$, the second $0.8\,\mathrm{kg}$. A spring between them pushes them apart: it exerts a force of $2.4\,\mathrm{N}$ on the first. We neglect friction. What are the accelerations of the robots?
 
@@ -143,7 +143,7 @@ Two small robots on wheels stand next to each other. The first has a mass of $0.
 **Iščemo:** the accelerations $a_1$ and $a_2$
 
 :::formula
-3. By the third law, a force of equal size acts on the second robot; then $a_1 = \dfrac{F}{m_1}$ and $a_2 = \dfrac{F}{m_2}$
+By the third law, a force of equal size acts on the second robot; then $a_1 = \dfrac{F}{m_1}$ and $a_2 = \dfrac{F}{m_2}$
 :::
 
 **Rešitev:**

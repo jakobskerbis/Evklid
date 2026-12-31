@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests oblique solids and solids of revolution only at the higher level.*
+*(Higher Level) The Matura tests oblique solids and solids of revolution only at the Higher Level.*
 
 On Sunday you make $16$ pancakes with diameter $20\,\mathrm{cm}$, each $0.5\,\mathrm{cm}$ thick. The stack is $8\,\mathrm{cm}$ high. Your younger brother pushes it with his elbow so that it leans, and says: “Now it's slanted, so there is less of it.” Is he right? He has not eaten a single pancake.
 
@@ -157,7 +157,7 @@ napis: 2,3; 4,1 | r | desno
 5. The surface consists only of the two curved surfaces (the common base is inside). The slant heights of the cones are the two shorter sides: $P = \pi \cdot 4.8 \cdot 14 = 67.2\pi \approx 211.1\,\mathrm{cm^2}$.
 6. Answer: approximately $241\,\mathrm{cm^3}$ of chocolate fits into the mould, and the surface area of the product is approximately $211\,\mathrm{cm^2}$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A right-angled trapezium has parallel sides $6\,\mathrm{cm}$ and $3\,\mathrm{cm}$ and a leg $4\,\mathrm{cm}$ that is perpendicular to them. We rotate it about the longer parallel side. What is the volume of the cake mould that is formed?
 
@@ -220,11 +220,11 @@ $$V = \frac{O\,v}{3}$$
 ## Ponovitev
 
 **Formule**
-- prism and cylinder: $V = O\,v$ (know by heart)
-- pyramid and cone: $V = \dfrac{O\,v}{3}$ (know by heart)
-- height of an oblique solid: $v = s\sin\alpha$ ($s$ lateral edge, $\alpha$ its angle with the base) (know by heart)
-- curved surface of a cone: $P_{pl} = \pi r s$, $s = \sqrt{r^2 + v^2}$ (know by heart)
-- double cone (triangle about the hypotenuse $c$): $r = \dfrac{a\,b}{c}$ (know by heart)
+- prism and cylinder: $V = O\,v$ (learn by heart)
+- pyramid and cone: $V = \dfrac{O\,v}{3}$ (learn by heart)
+- height of an oblique solid: $v = s\sin\alpha$ ($s$ lateral edge, $\alpha$ its angle with the base) (learn by heart)
+- curved surface of a cone: $P_{pl} = \pi r s$, $s = \sqrt{r^2 + v^2}$ (learn by heart)
+- double cone (triangle about the hypotenuse $c$): $r = \dfrac{a\,b}{c}$ (learn by heart)
 
 **Postopek**
 1. Sketch the figure and the axis and determine which parts are formed (cylinder, cone, double cone).
@@ -240,7 +240,7 @@ $$V = \frac{O\,v}{3}$$
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 6 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 6 marks, Paper 1 (no calculator)
 
 The base of an oblique prism is an equilateral triangle with side $4\,\mathrm{cm}$. The lateral edges are $6\,\mathrm{cm}$ long and make an angle of $60^\circ$ with the plane of the base.
 
@@ -260,7 +260,7 @@ c) A right prism has the same base and lateral edges of the same length as the g
 
 **Točkovanje:** a) 1 mark for the relation $v = s\sin\alpha$ (right-angled triangle), 1 mark for $v = 3\sqrt{3}\,\mathrm{cm}$; b) 1 mark for $O = 4\sqrt{3}\,\mathrm{cm^2}$, 1 mark for $V = 36\,\mathrm{cm^3}$; c) 1 mark for $V' = 24\sqrt{3}\,\mathrm{cm^3}$, 1 mark for the ratio $\sqrt{3} : 2$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 2 (calculator allowed)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 2 (calculator allowed)
 
 The triangle $ABC$ has sides $AB = 10\,\mathrm{cm}$ and $AC = 7\,\mathrm{cm}$ and the angle $\angle BAC = 40^\circ$. Do not round intermediate results.
 
@@ -286,7 +286,7 @@ d) We also rotate the triangle about the line through $C$ that is parallel to $A
 ### Oral question 1
 
 :::premisli
-(higher level) What does Cavalieri's principle say, and how does the volume of an oblique prism follow from it?
+(Higher Level) What does Cavalieri's principle say, and how does the volume of an oblique prism follow from it?
 ---
 If two solids lie between two parallel planes and every parallel plane between them cuts them in figures with equal area, the solids have equal volume. We compare an oblique prism with a right prism with the same base and the same height. The cross-sections of both prisms parallel to the base are congruent to the base, so they have equal area. The oblique prism therefore has the same volume as the right one, $V = O\,v$, where $v$ is the distance between the planes of the bases.
 :::
@@ -294,7 +294,7 @@ If two solids lie between two parallel planes and every parallel plane between t
 ### Oral question 2
 
 :::premisli
-(higher level) We rotate a right-angled triangle first about one of its shorter sides and then about its hypotenuse. Describe the solids of revolution that are formed and explain how we get their radii.
+(Higher Level) We rotate a right-angled triangle first about one of its shorter sides and then about its hypotenuse. Describe the solids of revolution that are formed and explain how we get their radii.
 ---
 Rotation about a shorter side gives a cone: the side on the axis is the height, the other perpendicular side is the radius, and the hypotenuse traces the curved surface. Rotation about the hypotenuse gives a double cone, that is, two cones with a common base. Their radius is the distance of the right-angled vertex from the hypotenuse, that is, the altitude to the hypotenuse. From the two ways of writing the area of the triangle, $\frac{a\,b}{2} = \frac{c\,r}{2}$, we get $r = \frac{a\,b}{c}$.
 :::
@@ -302,7 +302,7 @@ Rotation about a shorter side gives a cone: the side on the axis is the height, 
 ### Oral question 3
 
 :::premisli
-(higher level) Do a right prism and an oblique prism with the same base and the same height also have the same surface area? Justify.
+(Higher Level) Do a right prism and an oblique prism with the same base and the same height also have the same surface area? Justify.
 ---
 No, only the volume is the same, because Cavalieri's principle speaks only about cross-sections and volume. The bases of the two prisms are congruent; the lateral faces differ. In the right prism the lateral face above the base edge $e$ is a rectangle with area $e\,v$, and in the oblique prism it is a parallelogram with area $e\,h$, where $h$ is its height onto the edge $e$. The height $h$ is the distance between parallel edges that lie in the planes of the two bases, so $h \ge v$; equality holds only if the lateral face is perpendicular to the base. In an oblique prism not all the lateral faces can be perpendicular to the base, because otherwise the lateral edge, as the intersection of two adjacent lateral faces, would be perpendicular to it. So the oblique prism has a greater surface area.
 :::

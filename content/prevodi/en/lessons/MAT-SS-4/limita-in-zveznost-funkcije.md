@@ -142,7 +142,7 @@ We divide the numerator and the denominator by $x^2$ and use $\lim\limits_{x \to
 4. What is left is $\dfrac{3}{6} = 0.5$.
 5. Answer: the limit is $0.5$. The graph has the horizontal asymptote $y = 0.5$.
 
-### Example 3 (higher level): a volume envelope without a pop
+### Example 3 (Higher Level): a volume envelope without a pop
 
 In a sound editing program a producer puts together the volume envelope of a tone (the relative volume $v$ as a function of the time $t$ in seconds):
 
@@ -187,7 +187,7 @@ An elementary function is continuous on its domain. At the joining point $a$: $\
 4. The joining point $x = 0$: the value is $f(0) = 0 + 2 = 2$, the left-hand limit is $2$ and the right-hand limit $\dfrac{0 + 6}{3 - 0} = 2$. All three agree, so $f$ is continuous at $0$.
 5. Answer: $f$ is continuous on the intervals $(-\infty, 3)$ and $(3, \infty)$; the only discontinuity is the pole at $x = 3$.
 
-### Example 5: now you
+### Example 5: your turn
 
 Calculate $\lim\limits_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}$.
 
@@ -246,9 +246,9 @@ $$\lim\limits_{x \to a} f(x) = f(a)$$
 
 **Formule**
 - $\lim\limits_{x \to 0} \frac{\sin x}{x} = 1$ (formula sheet)
-- $\lim\limits_{x \to \infty} \frac{1}{x} = 0$ (by heart)
-- The limit exists when the left-hand and right-hand limits are equal (by heart)
-- Continuity at $a$: $\lim\limits_{x \to a} f(x) = f(a)$ (by heart)
+- $\lim\limits_{x \to \infty} \frac{1}{x} = 0$ (learn by heart)
+- The limit exists when the left-hand and right-hand limits are equal (learn by heart)
+- Continuity at $a$: $\lim\limits_{x \to a} f(x) = f(a)$ (learn by heart)
 
 **Postopek**
 1. For an elementary function substitute $a$; if you get a number, that is the limit.
@@ -298,7 +298,7 @@ d) Calculate $\lim\limits_{x \to \infty} f(x)$ and write down the equation of th
 
 **Točkovanje:** a) 1 mark for $D_f = \mathbb{R} \setminus \{-1, 2\}$; b) 1 mark for factorising and cancelling, 1 mark for the limit $\frac{8}{3}$, 1 mark for justifying that there is a hole at $x = 2$ (the limit exists, $f(2)$ does not); c) 1 mark for both one-sided limits and 1 mark for the asymptote $x = -1$; d) 1 mark for the limit $2$ and 1 mark for the asymptote $y = 2$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Consider the function
 
@@ -345,7 +345,7 @@ A limit at infinity tells us which number the values $f(x)$ approach as $x$ grow
 ### Oral question 3
 
 :::premisli
-(higher level) Prove that the limit of the function $\frac{\sin x}{x}$ as $x$ approaches $0$ is equal to $1$.
+(Higher Level) Prove that the limit of the function $\frac{\sin x}{x}$ as $x$ approaches $0$ is equal to $1$.
 ---
 For $0 < x < \frac{\pi}{2}$ we compare the areas of two triangles and a circular sector on the unit circle, which gives $\sin x < x < \tan x$. We divide the inequalities by the positive $\sin x$ and take reciprocals, which gives $\cos x < \frac{\sin x}{x} < 1$. Since $\frac{\sin x}{x}$ is an even function, the same inequality also holds for $-\frac{\pi}{2} < x < 0$. As $x \to 0$, $\cos x \to 1$, so the fraction is squeezed between two functions with the limit $1$, and by the sandwich theorem it has the limit $1$ itself.
 :::

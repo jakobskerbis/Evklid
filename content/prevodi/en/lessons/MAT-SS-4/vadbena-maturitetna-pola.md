@@ -25,7 +25,7 @@ The Matura in mathematics does not measure only what you know. You write two pap
 
 **1. The structure of a paper.** Paper 1 lasts $90$ minutes and you write it without a calculator. Paper 2 also lasts $90$ minutes, and you may use a basic calculator in it. Each paper brings $40\,\%$ of the grade, and the oral exam the remaining $20\,\%$. Both come with a **formula sheet**, a sheet with formulas that you do not have to know by heart. Look at it during the school year, so that at the exam you know what you can find on it and what you cannot.
 
-At Basic Level a paper has $60$ marks. The first part is $8$ **short questions** (each up to $3$ marks, $20$ in total). The second part is $6$ **shorter structured questions** (each $5$ to $8$ marks, $40$ in total). A structured question has parts a), b), c), which often build on one another. At Higher Level there are no short questions: besides the six shorter structured ones you also answer $2$ **structured questions** of $9$ to $11$ marks, again $60$ marks in total.
+At Ordinary Level a paper has $60$ marks. The first part is $8$ **short questions** (each up to $3$ marks, $20$ in total). The second part is $6$ **shorter structured questions** (each $5$ to $8$ marks, $40$ in total). A structured question has parts a), b), c), which often build on one another. At Higher Level there are no short questions: besides the six shorter structured ones you also answer $2$ **structured questions** of $9$ to $11$ marks, again $60$ marks in total.
 
 **2. How much time one mark has.** Divide the time of the paper in the same way as the marks are divided, and see how many minutes there are per mark in each part:
 
@@ -47,8 +47,8 @@ minutes. So a short question with $3$ marks has $4.5$ minutes, a structured one 
 The rule has a gap: it leaves no time for reading through the paper and for checking. It is smarter to spend the first $5$ minutes on reading through and the last $10$ on checking. That leaves $90 - 15 = 75$ minutes for solving, which is $75 : 60 = 1.25$ minutes per mark.
 
 :::risba stolpci
-opis: Bar chart “Plan for a Basic Level paper”. The vertical axis shows minutes from 0 to 50 in steps of 5. Reading through the paper 5 minutes, short questions 25 minutes, structured questions 50 minutes, checking 10 minutes.
-podnapis: Plan for a Basic Level paper (90 minutes in total)
+opis: Bar chart “Plan for an Ordinary Level paper”. The vertical axis shows minutes from 0 to 50 in steps of 5. Reading through the paper 5 minutes, short questions 25 minutes, structured questions 50 minutes, checking 10 minutes.
+podnapis: Plan for an Ordinary Level paper (90 minutes in total)
 os: minutes
 korak: 5
 stolpec: reading | 5
@@ -88,7 +88,7 @@ In part a) you get a wrong result and use it in part b). Predict: have you lost 
 Often not. If the method in b) is correct and you have used the wrong result from a) consistently, the examiner usually gives the marks for the method, but you lose the mark for the final result. So always carry on, even with a wrong a).
 :::
 
-**5. From words to a tool.** In Paper 1 every question connects two or three topics. Keywords from the first three years (to the left of the arrow is what the text says, to the right the tool and how to write it):
+**5. From words to a tool.** In Paper 1 every question connects two or three topics. Keywords from the first three years of secondary school (to the left of the arrow is what the text says, to the right the tool and how to write it):
 
 - “intersection” → equation, $f(x) = g(x)$
 - “$\log_a x$” → condition, $x > 0$
@@ -190,7 +190,7 @@ $3 \cdot 36 - \frac{216}{3} = 108 - 72 = 36$, the water level rises by $36\,\mat
 
 - A paper lasts $90$ minutes.
 - **Paper 1** is without a calculator, **Paper 2** with a basic calculator; both come with a formula sheet.
-- **Basic Level:** $8$ short questions ($20$ marks in total) and $6$ shorter structured ones ($40$ in total).
+- **Ordinary Level:** $8$ short questions ($20$ marks in total) and $6$ shorter structured ones ($40$ in total).
 - **Higher Level:** $6$ shorter structured questions and $2$ structured questions of $9$ to $11$ marks.
 - **Minute-and-a-half rule:** a question with $k$ marks has approximately $1.5 \cdot k$ minutes.
 - With $15$ minutes for reading through and checking you have $1.25$ minutes per mark.
@@ -204,10 +204,10 @@ $3 \cdot 36 - \frac{216}{3} = 108 - 72 = 36$, the water level rises by $36\,\mat
 ## Ponovitev
 
 **Formule**
-- paper: $90$ minutes, $60$ marks (by heart)
-- a question with $k$ marks: approximately $1.5 \cdot k$ minutes (by heart)
-- with $15$ minutes for reading through and checking: $1.25$ minutes per mark (by heart)
-- marks = set-up + intermediate result + result + answer with a unit (by heart)
+- paper: $90$ minutes, $60$ marks (learn by heart)
+- a question with $k$ marks: approximately $1.5 \cdot k$ minutes (learn by heart)
+- with $15$ minutes for reading through and checking: $1.25$ minutes per mark (learn by heart)
+- marks = set-up + intermediate result + result + answer with a unit (learn by heart)
 
 **Postopek**
 1. Skim the whole paper.
@@ -224,7 +224,7 @@ $3 \cdot 36 - \frac{216}{3} = 108 - 72 = 36$, the water level rises by $36\,\mat
 
 ## Za maturo
 
-Paper 1: $90$ minutes, no calculator, with a formula sheet. At Basic Level you answer Questions 1–14 ($60$ marks), at Higher Level Questions 9–16 ($60$ marks). For each mark you have approximately a minute and a half; start the clock when you begin.
+Paper 1: $90$ minutes, no calculator, with a formula sheet. At Ordinary Level you answer Questions 1–14 ($60$ marks), at Higher Level Questions 9–16 ($60$ marks). For each mark you have approximately a minute and a half; start the clock when you begin.
 
 ### Question 1: short question, 2 marks, Paper 1 (no calculator)
 
@@ -493,7 +493,7 @@ d) From which term onwards do the terms of the sequence differ from the limit by
 
 **Točkovanje:** a) $1$ mark for the method, $1$ mark for the limit $2$; b) $1$ mark for the difference $a_{n+1} - a_n$, $1$ mark for the numerator $5$, $1$ mark for the conclusion; c) $1$ mark for the lower bound $\frac{3}{4}$, $1$ mark for the upper bound $2$ with a justification; d) $1$ mark for the inequality $\frac{5}{n + 3} < \frac{1}{100}$, $1$ mark for $n > 497$, $1$ mark for the answer $498$.
 
-Paper 2: $90$ minutes, with a basic calculator (no graphic or programmable one) and with a formula sheet. At Basic Level you answer Questions 17–30 ($60$ marks: $8$ short ones for $20$ and $6$ shorter structured ones for $40$), at Higher Level Questions 25–32 ($60$ marks). Keep intermediate results unrounded in the calculator and round only the final result, in the way the question requires.
+Paper 2: $90$ minutes, with a basic calculator (no graphic or programmable one) and with a formula sheet. At Ordinary Level you answer Questions 17–30 ($60$ marks: $8$ short ones for $20$ and $6$ shorter structured ones for $40$), at Higher Level Questions 25–32 ($60$ marks). Keep intermediate results unrounded in the calculator and round only the final result, in the way the question requires.
 
 ### Question 17: short question, 3 marks, Paper 2 (with a calculator)
 
@@ -501,7 +501,7 @@ A ladder $4.5\,\text{m}$ long is leaning against a vertical wall. Its lower end 
 
 **Rešitev:**
 
-1. The ladder, the ground and the wall form a right-angled triangle with hypotenuse $4.5\,\text{m}$ and a leg along the ground $1.4\,\text{m}$ (triangle and Pythagoras' theorem + trigonometric functions in a right-angled triangle).
+1. The ladder, the ground and the wall form a right-angled triangle with hypotenuse $4.5\,\text{m}$ and a shorter side along the ground $1.4\,\text{m}$ (triangle and Pythagoras' theorem + trigonometric functions in a right-angled triangle).
 2. The angle $\alpha$ at the ground: $\cos \alpha = \dfrac{1.4}{4.5} = 0.3111\ldots$, so $\alpha = 71.873\ldots^\circ \approx 71.9^\circ$.
 3. Height: $h = \sqrt{4.5^2 - 1.4^2} = \sqrt{18.29} = 4.2766\ldots\,\text{m} \approx 4.28\,\text{m}$.
 4. Answer: the ladder makes an angle of approximately $71.9^\circ$ with the ground and reaches a height of approximately $4.28\,\text{m}$.
@@ -829,7 +829,7 @@ A plan for a Higher Level paper, calculated step by step:
 5. One long question with $10$ marks has $10 \cdot 1.25 = 12.5$ minutes.
 6. The skip rule: when this question exceeds twice the time, that is $25$ minutes, you mark it and move on.
 
-At Basic Level the calculation is the same, except that the first part is $8$ short questions: $20 \cdot 1.25 = 25$ minutes, which is exactly the “short” column in the picture in the explanation.
+At Ordinary Level the calculation is the same, except that the first part is $8$ short questions: $20 \cdot 1.25 = 25$ minutes, which is exactly the “short” column in the picture in the explanation.
 
 ## Drugače: Kot zgodba
 
@@ -841,7 +841,7 @@ When thunder rumbles outside, she has fifteen minutes left. She returns to the v
 
 ## Preveri se
 
-? Which statement about Paper 1 at Basic Level is true?
+? Which statement about Paper 1 at Ordinary Level is true?
 - It lasts $120$ minutes, because it is without a calculator.
 ~ Both papers last $90$ minutes; without a calculator the numbers in the questions are just nicer.
 - The short questions bring $40$ marks in total.

@@ -142,7 +142,7 @@ The inner shells are full. The number of electrons is the sum over the shells an
 4. The element with $Z = 16$ is sulfur, S. We check: Period 3, Group $6 + 10 = 16$.
 5. Answer: it is sulfur; its arrangement is $2, 8, 6$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The stalactites in Postojna Cave are made of a calcium compound. Calcium has atomic number $20$. Write the electron arrangement and the number of outer electrons.
 

@@ -82,7 +82,7 @@ Predict before you calculate: how many solutions does the equation $2x + 3 = 2x 
 None. When we subtract $2x$ on both sides, $3 = 5$ remains, which is not true. This is the form $0 \cdot x = 2$: the left-hand side is smaller than the right-hand side by $2$ for every $x$.
 :::
 
-**6. Equations with a parameter (Higher level).** Sometimes, besides $x$, another letter appears in an equation, e.g. $a$ or $m$, which stands for some arbitrary but fixed number. We call this letter a **parameter**. For each value of the parameter we get a different equation, so we usually write the solution as a formula and distinguish cases.
+**6. Equations with a parameter (Higher Level).** Sometimes, besides $x$, another letter appears in an equation, e.g. $a$ or $m$, which stands for some arbitrary but fixed number. We call this letter a **parameter**. For each value of the parameter we get a different equation, so we usually write the solution as a formula and distinguish cases.
 
 Example: $mx + 1 = 3x + 5$. We move the terms with $x$ to the left: $mx - 3x = 5 - 1$, so $(m-3)x = 4$.
 
@@ -135,7 +135,7 @@ $$6 \cdot \frac{x+1}{2} - 6 \cdot \frac{2x-1}{3} = 6 \cdot 1.$$
 6. We check. $\dfrac{-1+1}{2} - \dfrac{2\cdot(-1)-1}{3} = \dfrac{0}{2} - \dfrac{-3}{3} = 0 + 1 = 1$. ✓
 7. Answer: the solution of the equation is $x = -1$.
 
-### Example 3 (Higher level): a parameter
+### Example 3 (Higher Level): a parameter
 
 Solve the equation $ax + 3 = x + a + 2$ for the unknown $x$. The parameter $a$ is a real number.
 
@@ -156,7 +156,7 @@ $(a-1)x = b$: for $a - 1 \ne 0$ we have $x = \dfrac{b}{a-1}$; we treat the case 
 6. We check with values. For $a = 2$: $2x + 3 = x + 4$ gives $x = 1$. ✓ For $a = 1$: $x + 3 = x + 3$ really does hold for every $x$. ✓
 7. **Odgovor:** for $a \neq 1$ we have $x = 1$; for $a = 1$ every real number is a solution.
 
-### Example 4: now it's your turn, milk in the kitchen
+### Example 4: your turn – milk in the kitchen
 
 You use a third of the milk in a bottle for pancakes and half of it for a pudding. $150\,\text{ml}$ is left in the bottle. How much milk was there in the full bottle?
 
@@ -185,7 +185,7 @@ $6x - 2x - 3x = x$, so $x = 900\,\text{ml}$. Check: $900 - 300 - 450 = 150$. The
 - **The sign in front of a bracket.** “$-(2x-1) = -2x - 1$.” Wrong: the minus changes the sign of *both* terms. Fix: $-(2x-1) = -2x + 1$. In the fraction $-\dfrac{2x-1}{3}$ the numerator is in brackets, so after multiplying by $6$ we get $-2(2x-1)$.
 - **Forgetting to multiply the terms without a fraction.** “In $\dfrac{x}{2} + \dfrac{x}{3} = 5$ I multiply only the fractions by $6$: $3x + 2x = 5$.” Wrong: the balance stays in equilibrium only if you multiply *every* term. Fix: $3x + 2x = 30$.
 - **Moving a term without changing its sign.** “From $5x - 7 = 3x + 9$ it follows that $2x = 9 - 7$.” Wrong: we remove $-7$ by adding $7$ on both sides. Fix: $2x = 9 + 7 = 16$.
-- **Dividing by $0$ with a parameter (Higher level).** “$(a-1)x = a-1$, so always $x = 1$.” Wrong: for $a = 1$ you would be dividing by $0$. Fix: solve the case $a = 1$ separately; there every $x$ works.
+- **Dividing by $0$ with a parameter (Higher Level).** “$(a-1)x = a-1$, so always $x = 1$.” Wrong: for $a = 1$ you would be dividing by $0$. Fix: solve the case $a = 1$ separately; there every $x$ works.
 - **Wrong conclusion from $0 \cdot x = b$.** “$0 \cdot x = 6$, so $x = 0$.” Wrong: $0 \cdot x$ is always $0$, never $6$. Fix: if $b \neq 0$, there is no solution; if $b = 0$, all numbers are solutions.
 
 ## Povzetek
@@ -210,7 +210,7 @@ $6x - 2x - 3x = x$, so $x = 900\,\text{ml}$. Check: $900 - 300 - 450 = 150$. The
 | $a = 0$, $b \neq 0$ | no solution |
 | $a = 0$, $b = 0$ | every $x \in \mathbb{R}$ |
 
-- (Higher level) For an equation with a parameter we consider the cases when the coefficient of $x$ is equal to $0$ and when it is not.
+- (Higher Level) For an equation with a parameter we consider the cases when the coefficient of $x$ is equal to $0$ and when it is not.
 - Always check the solution by substitution.
 
 ## Ponovitev
@@ -268,7 +268,7 @@ c) The monthly bill with provider A was $17.85\,\text{€}$. How many minutes of
 
 **Točkovanje:** a) 1 mark for the expressions for both bills, 1 mark for the equation, 1 mark for $x = 128$; b) 1 mark for $12.88\,\text{€}$; c) 1 mark for the equation $8.40 + 0.035x = 17.85$; 1 mark for $270$ minutes.
 
-### Question 3 (Higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Consider the equation $\dfrac{mx + 2}{2} - \dfrac{m + 3}{3} = \dfrac{4 - x}{2} - \dfrac{m}{3}$ with the unknown $x$ and the real parameter $m$.
 
@@ -310,7 +310,7 @@ If $a \neq 0$, we divide both sides by $a$ and get exactly one solution $x = \df
 ### Oral question 3
 
 :::premisli
-(Higher level) Give an example of a linear equation with a parameter that has infinitely many solutions for one value of the parameter and none for another, and discuss it.
+(Higher Level) Give an example of a linear equation with a parameter that has infinitely many solutions for one value of the parameter and none for another, and discuss it.
 ---
 An example is the equation $(m^2 - 1)x = m - 1$ with the parameter $m$, in which $m^2 - 1 = (m - 1)(m + 1)$. For $m \neq 1$ and $m \neq -1$ we may divide and get $x = \dfrac{1}{m + 1}$. For $m = 1$ we get $0 \cdot x = 0$, so every real number is a solution. For $m = -1$ we get $0 \cdot x = -2$, so there is no solution. We distinguish the cases because we may not divide by an expression that can be equal to $0$.
 :::
@@ -350,7 +350,7 @@ We check: the left-hand side is $\dfrac{2 \cdot 5.5 - 1}{4} = \dfrac{10}{4} = 2.
 
 Why may we multiply or divide an equation by the same number, provided it is not $0$? If $A = B$ holds, then $kA = kB$ also holds for every $k$. This is obvious. Conversely, if $kA = kB$ holds and $k \neq 0$, we can divide both sides by $k$ and get $A = B$. So the equations are **equivalent**: they have the same solutions. If $k = 0$, we get $0 = 0$ regardless of $A$ and $B$, so we would lose all the information and get “solutions” that were not there before.
 
-(Higher level) That is why, with a parameter, we may not divide by an expression that can be $0$. In the equation $(a-1)x = a-1$, dividing by the expression $a - 1$ is an equivalent transformation only if $a - 1 \neq 0$. The case $a = 1$ has to be solved separately, directly from the equation.
+(Higher Level) That is why, with a parameter, we may not divide by an expression that can be $0$. In the equation $(a-1)x = a-1$, dividing by the expression $a - 1$ is an equivalent transformation only if $a - 1 \neq 0$. The case $a = 1$ has to be solved separately, directly from the equation.
 
 In general, we solve the equation $ax = b$ as follows.
 
@@ -379,7 +379,7 @@ In general, we solve the equation $ax = b$ as follows.
 ~ 30 | You stopped at $5x = 30$. At the end you divide by the coefficient $5$.
 > We multiply by $6$: $3x + 2x = 30$, so $5x = 30$ and $x = 6$. If we forget to multiply the right-hand side, we get $x = 1$. If we do not divide by $5$, we get $30$.
 
-? (Higher level) For which value of the parameter $a$ does the equation $ax - 2 = 4 + 2x$ have no solution?
+? (Higher Level) For which value of the parameter $a$ does the equation $ax - 2 = 4 + 2x$ have no solution?
 - $a = 0$
 ~ For $a = 0$ we get $-2 = 4 + 2x$, which has the solution $x = -3$. You have to look at the coefficient of $x$, not just at $a$.
 - $a = 6$
@@ -399,7 +399,7 @@ In general, we solve the equation $ax = b$ as follows.
 ~ These are all four apples ($1052 - 248 = 804$). You still have to divide by $4$.
 > The equation $4x + 248 = 1052$ gives $4x = 804$ and $x = 201$. One apple weighs approximately $200\,\text{g}$.
 
-? (Higher level) Why may we not simply divide the equation $(a-1)x = a - 1$ by $a - 1$?
+? (Higher Level) Why may we not simply divide the equation $(a-1)x = a - 1$ by $a - 1$?
 - Because $a$ is not a known number, so we may not calculate with it.
 ~ We may calculate with a parameter just as with a number. The only problem is when the expression is equal to $0$.
 + Because for $a = 1$ the expression $a - 1$ is equal to $0$, and we may not divide by $0$.

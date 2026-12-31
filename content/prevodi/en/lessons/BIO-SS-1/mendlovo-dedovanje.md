@@ -138,7 +138,7 @@ $p = p_1 \cdot p_2$, then $E = p \cdot N$
 5. Expected number: $E = \frac{3}{16} \cdot 556 = 104.25$, so about $104$ seeds.
 6. Answer: we expect about $104$ green round seeds. Mendel counted $108$, which agrees nicely.
 
-### Example 4 – now you
+### Example 4: your turn
 
 You cross a yellow round plant $AaBb$ with a green wrinkled one $aabb$ and get $200$ seeds. How many green wrinkled seeds do you expect?
 

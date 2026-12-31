@@ -146,7 +146,7 @@ From $P = 4\pi r^2$ we get $r^2 = \dfrac{P}{4\pi}$, then $V = \dfrac{4}{3}\pi r^
 7. We check: $4\pi \cdot 5^2 = 4\pi \cdot 25 = 100\pi$, which matches the given value.
 8. Answer: the radius of the sphere is $5\,\text{cm}$, and the volume is $\frac{500}{3}\pi\,\text{cm}^3 \approx 523.60\,\text{cm}^3$.
 
-### Example 4 – your turn: hail
+### Example 4: your turn – hail
 
 After a storm a hailstone with a diameter of $4\,\text{cm}$ was measured. How much ice is in it? How many such hailstones would together give $1\,\text{l}$ of ice? Assume that the hailstone is a sphere.
 
@@ -244,7 +244,7 @@ Take three solids, all with height $r$ and base radius $r$:
 
 At height $h$ above the ground we cut all the solids with a horizontal plane and compare the areas of the cross-sections.
 
-- The cross-section of the hemisphere is a circle with radius $\sqrt{r^2 - h^2}$ (Pythagoras' theorem in the right-angled triangle with hypotenuse $r$ from the centre to the edge of the cross-section and leg $h$), so its area is $\pi(r^2 - h^2)$.
+- The cross-section of the hemisphere is a circle with radius $\sqrt{r^2 - h^2}$ (Pythagoras' theorem in the right-angled triangle with hypotenuse $r$ from the centre to the edge of the cross-section and shorter side $h$), so its area is $\pi(r^2 - h^2)$.
 - The cross-section of the cylinder without the cone is an annulus (a circle from which a smaller circle with the same centre has been cut out). The outer circle has area $\pi r^2$. The inner circle is the cross-section of the cone; because the cone has equal radius and height, at height $h$ its radius is $h$ and its area $\pi h^2$. The area of the annulus is $\pi r^2 - \pi h^2 = \pi(r^2 - h^2)$.
 
 At **every height** the two cross-sections are equally large. Two solids whose cross-sections are equally large at every height have the same volume (Cavalieri's principle). So the hemisphere and “cylinder minus cone” have the same volume:

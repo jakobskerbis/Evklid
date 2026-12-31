@@ -128,7 +128,7 @@ $$a = k - 1$$
 4. From position 13 onwards the sequence is now read as CUCUGAGC…, that is, the triplets CUC (leucine) and UGA (stop).
 5. Answer: the normal protein has $399$ amino acids, the mutated one only $5$ (Met, Ala, Phe, Glu, Leu). The frameshift has destroyed it.
 
-### Example 4: now you
+### Example 4: your turn
 
 What if the same yeast cell were missing three consecutive bases, 13 to 15 (ACU)? How many amino acids would the protein have?
 

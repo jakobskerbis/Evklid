@@ -33,44 +33,44 @@ Pulling the hand away is controlled by the nervous system: the response must com
 
 **2. Central and peripheral nervous system.** The **central nervous system** consists of the brain and the spinal cord. This is where information is processed and orders are produced.
 
-The **peripheral nervous system** is all the nerves and ganglia outside them. A **nerve** is a bundle of axons wrapped in connective tissue. A **ganglion** is a cluster of neurone cell bodies outside the central nervous system. Twelve pairs of cranial nerves leave the brain, and 31 pairs of spinal nerves leave the spinal cord.
+The **peripheral nervous system** is all the nerves and ganglia outside them. A **nerve** is a bundle of axons wrapped in connective tissue. A **ganglion** is a cluster of neuron cell bodies outside the central nervous system. Twelve pairs of cranial nerves leave the brain, and 31 pairs of spinal nerves leave the spinal cord.
 
-**Sensory neurones** carry signals from receptors to the central nervous system, **motor neurones** carry orders from it to muscles and glands.
+**Sensory neurons** carry signals from receptors to the central nervous system, **motor neurons** carry orders from it to muscles and glands.
 
 The **somatic nervous system** controls the skeletal muscles; you can control these movements voluntarily. The **autonomic nervous system** controls the heart, smooth muscles and glands without your will. Its two branches act in opposite ways, just like insulin and glucagon. The **sympathetic nervous system** prepares the body for exertion: the heart beats faster, the pupils widen, digestion slows down. The **parasympathetic** one calms the body and stimulates digestion.
 
-**3. The spinal cord and the reflex.** In cross-section the spinal cord looks like a butterfly in a circle. The butterfly in the middle is **grey matter**: cell bodies of neurones and synapses. Around it is **white matter**: myelinated axons that carry signals up to the brain and down from it. Next to the spinal cord each spinal nerve splits into two roots. Sensory fibres enter through the dorsal root; the cell bodies of these neurones lie in the ganglion on this root. Motor fibres leave through the ventral root.
+**3. The spinal cord and the reflex.** In cross-section the spinal cord looks like a butterfly in a circle. The butterfly in the middle is **grey matter**: cell bodies of neurons and synapses. Around it is **white matter**: myelinated axons that carry signals up to the brain and down from it. Next to the spinal cord each spinal nerve splits into two roots. Sensory fibres enter through the dorsal root; the cell bodies of these neurons lie in the ganglion on this root. Motor fibres leave through the ventral root.
 
 So the spinal cord is not just a cable to the brain. It is also a centre of **reflexes**: fast, involuntary and always identical responses to a stimulus. The path of a reflex is the **reflex arc**:
 
 1. a receptor detects the stimulus;
-2. a sensory neurone brings the signal to the spinal cord;
-3. an **interneurone** (a relay neurone that links two other neurones) in the grey matter passes it on;
-4. a motor neurone carries it to the effector;
+2. a sensory neuron brings the signal to the spinal cord;
+3. an **interneuron** (a relay neuron that links two other neurons) in the grey matter passes it on;
+4. a motor neuron carries it to the effector;
 5. the effector (a muscle or gland) responds.
 
 :::risba skica
-opis: The reflex arc of the hand withdrawal. At the lower left is a receptor in the skin of the finger, at the lower right a muscle. The arrow of the sensory neurone goes from the receptor up to the spinal cord, where the interneurone is. The arrow of the motor neurone goes from the spinal cord down to the muscle. A dashed arrow goes from the spinal cord up to the brain, where the feeling of pain finally arises.
+opis: The reflex arc of the hand withdrawal. At the lower left is a receptor in the skin of the finger, at the lower right a muscle. The arrow of the sensory neuron goes from the receptor up to the spinal cord, where the interneuron is. The arrow of the motor neuron goes from the spinal cord down to the muscle. A dashed arrow goes from the spinal cord up to the brain, where the feeling of pain finally arises.
 območje: 0; 0 .. 12; 7
 enota: 25
 pravokotnik: 0,3; 0,5 .. 3,3; 1,7 | oranžna
 napis: 1,8; 1,1 | receptor | sredina
 pravokotnik: 4,5; 3,4 .. 7,5; 5,0 | modra
 napis: 6; 4,5 | spinal cord | sredina
-napis: 6; 3,8 | interneurone | sredina
+napis: 6; 3,8 | interneuron | sredina
 pravokotnik: 8,7; 0,5 .. 11,7; 1,7 | zelena
 napis: 10,2; 1,1 | muscle | sredina
 puščica: 2,2; 1,7 -> 4,8; 3,4
 puščica: 7,2; 3,4 -> 9,8; 1,7
-napis: 2,5; 3,0 | sensory neurone | sredina
-napis: 9,5; 3,0 | motor neurone | sredina
+napis: 2,5; 3,0 | sensory neuron | sredina
+napis: 9,5; 3,0 | motor neuron | sredina
 puščica: 6; 5,0 -> 6; 6,1 | | | črtkano
 napis: 6; 6,6 | to the brain: feeling of pain | sredina
 :::
 
-The riddle is solved. The order to withdraw was given by an interneurone in the spinal cord. The signal also travels through the white matter to the brain, but this path is longer and has more synapses. When it reaches the cortex, the feeling of pain arises; by then the hand has already been pulled away.
+The riddle is solved. The order to withdraw was given by an interneuron in the spinal cord. The signal also travels through the white matter to the brain, but this path is longer and has more synapses. When it reaches the cortex, the feeling of pain arises; by then the hand has already been pulled away.
 
-The **knee-jerk (patellar) reflex** has no interneurone: in the spinal cord the sensory neurone connects directly to the motor neurone, so there is only one synapse in the spinal cord. By tapping below the kneecap a doctor checks whether this part of the spinal cord and its nerves work.
+The **knee-jerk (patellar) reflex** has no interneuron: in the spinal cord the sensory neuron connects directly to the motor neuron, so there is only one synapse in the spinal cord. By tapping below the kneecap a doctor checks whether this part of the spinal cord and its nerves work.
 
 :::premisli
 A fall has severed a worker's spinal cord at chest level. Will his leg kick when the doctor taps below the kneecap? Will he feel the tap?
@@ -97,12 +97,12 @@ In the simulation below (“Parts of the central nervous system”) match the fu
 
 | group | structure of the nervous system | special feature |
 |---|---|---|
-| cnidarians (hydra, jellyfish) | net-like, neurones all over the body | no centre |
+| cnidarians (hydra, jellyfish) | net-like, neurons all over the body | no centre |
 | flatworms (planarian) | two longitudinal cords and ganglia in the head | the beginning of a brain |
 | annelids, arthropods | ventral nerve cord (on the belly side) with ganglia in every segment | the ganglion above the oesophagus acts as a brain |
-| vertebrates | spinal cord on the dorsal side, brain in the skull | most neurones in the head |
+| vertebrates | spinal cord on the dorsal side, brain in the skull | most neurons in the head |
 
-The table shows two trends. **Centralisation**: neurones gather into ganglia and cords. **Cephalisation**: most of them are in the head, where the sense organs and the mouth are. Annelids and arthropods have the main nerve cord on the ventral side, vertebrates on the dorsal side.
+The table shows two trends. **Centralisation**: neurons gather into ganglia and cords. **Cephalisation**: most of them are in the head, where the sense organs and the mouth are. Annelids and arthropods have the main nerve cord on the ventral side, vertebrates on the dorsal side.
 
 **6. Behaviour.** **Behaviour** is everything an animal does in response to stimuli from its environment or its body.
 
@@ -122,7 +122,7 @@ The two kinds are often intertwined: a weaver bird weaves its nest following an 
 
 ### Example 1: to the spinal cord
 
-Tone's finger is $0.8\,\mathrm{m}$ away from the spinal cord. The signal from the pain receptor travels along the sensory neurone at a speed of $20\,\mathrm{m/s}$. How long does it take to reach the spinal cord?
+Tone's finger is $0.8\,\mathrm{m}$ away from the spinal cord. The signal from the pain receptor travels along the sensory neuron at a speed of $20\,\mathrm{m/s}$. How long does it take to reach the spinal cord?
 
 **Podatki:** $s = 0.8\,\mathrm{m}$, $v = 20\,\mathrm{m/s}$
 **Iščemo:** time $t$
@@ -139,7 +139,7 @@ $t = \dfrac{s}{v}$
 
 ### Example 2: the whole reflex arc
 
-The order to withdraw travels along a motor neurone $0.8\,\mathrm{m}$ long at a speed of $80\,\mathrm{m/s}$. There are three synapses on the path (two in the spinal cord, one on the muscle), and each causes a delay of $0.5\,\mathrm{ms}$. The sensory part takes $40\,\mathrm{ms}$ (Example 1). When does the muscle start to contract?
+The order to withdraw travels along a motor neuron $0.8\,\mathrm{m}$ long at a speed of $80\,\mathrm{m/s}$. There are three synapses on the path (two in the spinal cord, one on the muscle), and each causes a delay of $0.5\,\mathrm{ms}$. The sensory part takes $40\,\mathrm{ms}$ (Example 1). When does the muscle start to contract?
 
 **Podatki:** $t_1 = 40\,\mathrm{ms}$, $s = 0.8\,\mathrm{m}$, $v = 80\,\mathrm{m/s}$, $n = 3$, $t_\mathrm{s} = 0.5\,\mathrm{ms}$
 **Iščemo:** the reflex time $t_\mathrm{r}$
@@ -150,12 +150,12 @@ $t_2 = \dfrac{s}{v}$ and $t_\mathrm{r} = t_1 + t_2 + n \cdot t_\mathrm{s}$
 
 **Rešitev:**
 
-1. Motor part: $t_2 = \dfrac{0.8\,\mathrm{m}}{80\,\mathrm{m/s}} = 0.01\,\mathrm{s}$, which is $10\,\mathrm{ms}$. It is faster because the motor neurone has a thicker axon with more myelin.
+1. Motor part: $t_2 = \dfrac{0.8\,\mathrm{m}}{80\,\mathrm{m/s}} = 0.01\,\mathrm{s}$, which is $10\,\mathrm{ms}$. It is faster because the motor neuron has a thicker axon with more myelin.
 2. Synapses: $3 \cdot 0.5\,\mathrm{ms} = 1.5\,\mathrm{ms}$, because each one causes a delay while the neurotransmitter is released.
 3. We add up: $t_\mathrm{r} = 40\,\mathrm{ms} + 10\,\mathrm{ms} + 1.5\,\mathrm{ms} = 51.5\,\mathrm{ms}$.
 4. Answer: the muscle starts to contract $51.5\,\mathrm{ms}$ after the touch. The slow sensory part takes the most time.
 
-### Example 3: catching a batten (now you)
+### Example 3: catching a batten (your turn)
 
 A workmate drops a batten; Tone sees it and catches it. His reaction time, from the moment he sees the batten to the start of the movement, is $0.20\,\mathrm{s}$. The signal goes from the eye through the cortex and spinal cord to the arm muscles; the nerve pathways measure $1.2\,\mathrm{m}$ in total, and the average speed is $60\,\mathrm{m/s}$. How much time does the brain spend on processing (everything that is not travel along axons)? How many times slower is this response than the reflex in Example 2?
 
@@ -181,7 +181,7 @@ Share: $\dfrac{180\,\mathrm{ms}}{200\,\mathrm{ms}} = 0.9$, so $90\,\%$. Ratio: $
 ## Pogoste napake
 
 - **“All orders come from the brain, even in a reflex.”** It seems logical, because the brain is the “boss”. But when the hand is pulled away, the order comes from the spinal cord, and the brain finds out later. Correction: the reflex arc runs through the spinal cord (or the brainstem, e.g. blinking), not through the cortex.
-- **“The spinal cord is just a cable.”** The white matter does conduct signals, but the grey matter contains synapses and interneurones, so the spinal cord triggers a reflex by itself. Correction: the spinal cord is part of the central nervous system and a centre of reflexes.
+- **“The spinal cord is just a cable.”** The white matter does conduct signals, but the grey matter contains synapses and interneurons, so the spinal cord triggers a reflex by itself. Correction: the spinal cord is part of the central nervous system and a centre of reflexes.
 - **“The cerebellum is a smaller copy of the cerebrum, for thinking.”** The name, which means “little brain”, is misleading. Correction: it coordinates movements and balance; when it is damaged, a person thinks clearly but staggers.
 - **“Grey matter is on the outside everywhere.”** This is true of the cerebrum, not of the spinal cord. Correction: in the spinal cord the grey matter is the butterfly in the middle.
 - **“What an animal has not learned, it cannot do.”** A spider weaves its web correctly the very first time. Correction: even complicated behaviour can be innate; learned behaviour is what changes with experience.
@@ -189,9 +189,9 @@ Share: $\dfrac{180\,\mathrm{ms}}{200\,\mathrm{ms}} = 0.9$, so $90\,\%$. Ratio: $
 ## Povzetek
 
 - The nervous system communicates quickly, precisely and briefly; hormones slowly, through the blood and for a long time. The hypothalamus links them.
-- Central nervous system: brain and spinal cord. Peripheral: nerves and ganglia (sensory and motor neurones).
+- Central nervous system: brain and spinal cord. Peripheral: nerves and ganglia (sensory and motor neurons).
 - The somatic nervous system controls the skeletal muscles, the autonomic one the heart, smooth muscles and glands (sympathetic and parasympathetic in opposite ways).
-- Spinal cord: grey matter in the middle, white around it; dorsal root sensory, ventral root motor. Reflex arc: receptor, sensory neurone, (interneurone), motor neurone, effector.
+- Spinal cord: grey matter in the middle, white around it; dorsal root sensory, ventral root motor. Reflex arc: receptor, sensory neuron, (interneuron), motor neuron, effector.
 - Cerebrum: cortex with lobes (perception, voluntary movements, learning); cerebellum: coordination of movements; brainstem: breathing, heartbeat.
 - In animals from a nerve net (cnidarians) to a brain and spinal cord (vertebrates): centralisation and cephalisation.
 - Behaviour: innate (reflexes, instincts) or learned (habituation, imprinting, conditioning, imitation, insight).
@@ -234,7 +234,7 @@ Read the picture from the bottom up. The brainstem takes care of what must alway
 ~ That is how it is in the cerebrum. In the spinal cord the grey matter is the butterfly in the middle.
 > The nerves and ganglia outside the brain and spinal cord are the peripheral nervous system.
 
-? A motor neurone from the spinal cord to a muscle in the foot is $1.2\,\mathrm{m}$ long, and a signal travels along it at a speed of $80\,\mathrm{m/s}$. How long does it take?
+? A motor neuron from the spinal cord to a muscle in the foot is $1.2\,\mathrm{m}$ long, and a signal travels along it at a speed of $80\,\mathrm{m/s}$. How long does it take?
 - $96\,\mathrm{s}$
 ~ That is $s \cdot v$. You get the time by dividing the distance by the speed.
 + $15\,\mathrm{ms}$
@@ -244,15 +244,15 @@ Read the picture from the bottom up. The brainstem takes care of what must alway
 ~ That is $\dfrac{v}{s}$, division the wrong way round. The distance goes on top: $t = \dfrac{s}{v}$.
 > $t = \dfrac{1.2\,\mathrm{m}}{80\,\mathrm{m/s}} = 0.015\,\mathrm{s} = 15\,\mathrm{ms}$.
 
-? A student described the knee-jerk reflex. (1) The tap stretches the muscle above the knee, and the receptors in it are stimulated. (2) A sensory neurone brings the signal to the spinal cord. (3) The signal goes through the white matter to the brain, which orders the kick. (4) A motor neurone carries the order to the thigh muscle, which contracts. In which step is the mistake?
+? A student described the knee-jerk reflex. (1) The tap stretches the muscle above the knee, and the receptors in it are stimulated. (2) A sensory neuron brings the signal to the spinal cord. (3) The signal goes through the white matter to the brain, which orders the kick. (4) A motor neuron carries the order to the thigh muscle, which contracts. In which step is the mistake?
 - In step 1
 ~ Correct: the tap stretches the tendon and the muscle, and the receptors detect it.
 - In step 2
-~ Correct: the sensory neurone enters through the dorsal root.
+~ Correct: the sensory neuron enters through the dorsal root.
 + In step 3
 - In step 4
-~ Correct: the motor neurone leaves through the ventral root.
-> The reflex does not need the brain: in the spinal cord the sensory neurone connects directly to the motor neurone.
+~ Correct: the motor neuron leaves through the ventral root.
+> The reflex does not need the brain: in the spinal cord the sensory neuron connects directly to the motor neuron.
 
 ? How does nervous control differ from hormonal control?
 - Nerve signals travel with the blood, so they arrive faster.
@@ -295,8 +295,8 @@ enote: 0.20*s | 200*ms
 t | travel time of the signal | t = \dfrac{s}{v} | s | in the examples also written in ms
 s | length of the nerve pathway | | m
 v | speed of the signal along the axon | v = \dfrac{s}{t} | m/s
-t_1 | time along the sensory neurone | | ms
-t_2 | time along the motor neurone | t_2 = \dfrac{s}{v} | ms
+t_1 | time along the sensory neuron | | ms
+t_2 | time along the motor neuron | t_2 = \dfrac{s}{v} | ms
 n | number of synapses | | –
 t_\mathrm{s} | delay at one synapse | | ms
 t_\mathrm{r} | reflex time | t_\mathrm{r} = t_1 + t_2 + n \cdot t_\mathrm{s} | ms

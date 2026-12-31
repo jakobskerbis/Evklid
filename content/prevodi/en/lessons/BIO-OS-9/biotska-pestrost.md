@@ -8,7 +8,7 @@ avtor: AI
 
 In the winter of 2014 glaze ice, a thick layer of ice on branches, broke many Slovenian forests. Bark beetles, which attack mainly spruce, then multiplied in the broken spruces and destroyed several million cubic metres of timber. In mixed forests, where spruce grows among beech and fir, the beetles had less food and did less damage.
 
-Why were there so many spruces in the first place? A spruce board $2\,\mathrm{m}$ long costs about $9$ €, while an oak board of the same size costs about $25$ €. Spruce grows fast and straight, so for a long time foresters planted it even where beech would grow naturally. The result was plantations of almost nothing but spruce, cheap but vulnerable.
+Why were there so many spruces in the first place? A spruce board $2\,\mathrm{m}$ long costs about €$9$, while an oak board of the same size costs about €$25$. Spruce grows fast and straight, so for a long time foresters planted it even where beech would grow naturally. The result was plantations of almost nothing but spruce, cheap but vulnerable.
 
 The difference between a plantation and a mixed forest is **biodiversity**. Once you understand it, you can explain why varied nature is more resilient, and measure how many species grow behind your school.
 
@@ -150,7 +150,7 @@ $k = \dfrac{d_V}{d_P}$
 
 1. Percentage of the surface: $d_P = \dfrac{20\,273}{510\,000\,000} \cdot 100\,\% \approx 0.004\,\%$. We divide the part by the whole, so the result is small.
 2. Percentage of the species: $d_V = \dfrac{24\,000}{2\,000\,000} \cdot 100\,\% = 1.2\,\%$.
-3. Now you: calculate $k$ and say what it means.
+3. Your turn: calculate $k$ and say what it means.
 
 :::premisli
 First predict: is $k$ closer to $3$, $30$ or $300$? Then calculate it and say what it means.

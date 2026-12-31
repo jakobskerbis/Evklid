@@ -69,7 +69,7 @@ Because $2^x$ is always positive, the equation $2^x = t$ with $t \le 0$ has no s
 
 What about the equation $2^x = 5$? We do not know how to write $5$ as a power of $2$ with a simple exponent. The solution still exists; the graph shows it near $x \approx 2.3$. We will be able to write it exactly only in the next lesson.
 
-**11. Solving an exponential inequality graphically (higher level).** Instead of an equals sign, an inequality has the sign $<$, $>$, $\le$ or $\ge$. We solve the inequality $f(x) < g(x)$ graphically by finding all $x$ for which the graph of the function $f$ lies **below** the graph of the function $g$ (for $f(x) > g(x)$ we look for where it lies **above** it). The method:
+**11. Solving an exponential inequality graphically (Higher Level).** Instead of an equals sign, an inequality has the sign $<$, $>$, $\le$ or $\ge$. We solve the inequality $f(x) < g(x)$ graphically by finding all $x$ for which the graph of the function $f$ lies **below** the graph of the function $g$ (for $f(x) > g(x)$ we look for where it lies **above** it). The method:
 
 1. Write the inequality in the form $f(x) < g(x)$ (or with another inequality sign), where you can draw the graph of each side (an exponential function, a line …).
 2. Draw both graphs in the same coordinate system.
@@ -145,7 +145,7 @@ $9^x = \left(3^x\right)^2$, $\;3^{x+1} = 3 \cdot 3^x$; new variable $t = 3^x$, $
 7. Check: $9^2 - 2 \cdot 3^3 - 27 = 81 - 54 - 27 = 0$. It agrees.
 8. Answer: the equation has one solution, $x = 2$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A table tennis tournament is played as a knockout: in each round the players play in pairs and the losers drop out. At the start there are $256$ players, and after $n$ rounds $N(n) = 256 \cdot \left(\frac{1}{2}\right)^n$ remain. After how many rounds are only the two finalists left? How many rounds does the tournament have, including the final?
 
@@ -160,7 +160,7 @@ $\left(\frac{1}{2}\right)^n = \dfrac{1}{2^n}$; $\;a^{u} = a^{v} \iff u = v$ (for
 
 1. We are looking for the round after which $2$ players remain, so we set up the equation $256 \cdot \left(\frac{1}{2}\right)^n = 2$.
 2. We divide by $256$: $\left(\frac{1}{2}\right)^n = \frac{2}{256} = \frac{1}{128}$.
-3. Now you: write $\frac{1}{128}$ as a power with base $\frac{1}{2}$, equate the exponents and find out how many rounds the tournament has.
+3. Your turn: write $\frac{1}{128}$ as a power with base $\frac{1}{2}$, equate the exponents and find out how many rounds the tournament has.
 
 :::premisli
 After how many rounds are the finalists left, and how many rounds does the tournament have?
@@ -168,7 +168,7 @@ After how many rounds are the finalists left, and how many rounds does the tourn
 Because $128 = 2^7$, we have $\frac{1}{128} = \left(\frac{1}{2}\right)^7$ and $n = 7$. Check: $256 \cdot \frac{1}{128} = 2$. After $7$ rounds the finalists are left. The final is one more round, so the tournament has $8$ rounds; after it $256 \cdot \left(\frac{1}{2}\right)^8 = 1$ winner remains.
 :::
 
-### Example 5 (higher level): two inequalities solved with a graph
+### Example 5 (Higher Level): two inequalities solved with a graph
 
 Solve graphically the inequalities a) $2^x < 6 - x$ and b) $2^x \le x + 1$.
 
@@ -237,11 +237,11 @@ $$(a^m)^n = a^{mn} \qquad a^{x+n} = a^n \cdot a^x$$
 ## Ponovitev
 
 **Formule**
-- $a^{u} = a^{v} \iff u = v$ ($a > 0$, $a \ne 1$) (by heart)
-- $\dfrac{1}{a^n} = a^{-n}$, $\sqrt[n]{a^m} = a^{\frac{m}{n}}$ (by heart)
-- $(a^m)^n = a^{mn}$, $a^{x+n} = a^n \cdot a^x$ (by heart)
-- $a^x = c$ with $c \le 0$ has no solution (by heart)
-- $a^u = b^u$, $a \ne b$ $\Rightarrow$ $u = 0$ (by heart)
+- $a^{u} = a^{v} \iff u = v$ ($a > 0$, $a \ne 1$) (learn by heart)
+- $\dfrac{1}{a^n} = a^{-n}$, $\sqrt[n]{a^m} = a^{\frac{m}{n}}$ (learn by heart)
+- $(a^m)^n = a^{mn}$, $a^{x+n} = a^n \cdot a^x$ (learn by heart)
+- $a^x = c$ with $c \le 0$ has no solution (learn by heart)
+- $a^u = b^u$, $a \ne b$ $\Rightarrow$ $u = 0$ (learn by heart)
 
 **Postopek**
 1. Write both sides as powers with the same base, e.g. $\dfrac{1}{8} = 2^{-3}$.
@@ -292,7 +292,7 @@ c) Solve the equation $f(x) = 24$. (3 marks)
 
 **Točkovanje:** a) 1 mark for the point $(0, 3)$; b) 1 mark for the quadratic equation $t^2 - 6t + 8 = 0$; 1 mark for $t_1 = 2$ and $t_2 = 4$; 1 mark for the zeros $x_1 = 1$ and $x_2 = 2$; c) 1 mark for the equation $t^2 - 6t - 16 = 0$; 1 mark for rejecting the value $t = -2$ with a justification; 1 mark for $x = 3$.
 
-### Task 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Two bacterial cultures are grown in a laboratory. After $x$ hours there are $A(x) = 200 \cdot 2^x$ bacteria in the first culture and $B(x) = 25 \cdot 4^x$ bacteria in the second.
 
@@ -432,7 +432,7 @@ Notice that the quadratic equation for $t$ is only an intermediate step. The pro
 ~ 4 | There are four numbers $4$; $2$; $1$; $0.5$, but the first is the starting height, not a bounce. There are only three halvings.
 > The equation $4 \cdot \left(\frac{1}{2}\right)^n = 0.5$ gives $\left(\frac{1}{2}\right)^n = \frac{1}{8} = \left(\frac{1}{2}\right)^3$, so $n = 3$.
 
-? (higher level) The picture shows the graphs of the functions $y = \left(\frac{1}{2}\right)^x$ and $y = x + 3$. Which set is the solution of the inequality $\left(\frac{1}{2}\right)^x \le x + 3$?
+? (Higher Level) The picture shows the graphs of the functions $y = \left(\frac{1}{2}\right)^x$ and $y = x + 3$. Which set is the solution of the inequality $\left(\frac{1}{2}\right)^x \le x + 3$?
 :::risba graf
 opis: The falling curve y = (1/2)ˣ and the rising line y = x + 3 for x from −3 to 3. They cross at the point (−1, 2). To the left of this point the curve is above the line, to the right below it.
 x: -3 .. 3 | 1 | x

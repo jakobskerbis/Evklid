@@ -130,7 +130,7 @@ $\text{charge} = Z - \text{number of electrons}$, so $Z = \text{number of electr
 4. The chloride ion has a charge of $-1$. To balance the charge we need two: $2 + 2 \cdot (-1) = 0$.
 5. Answer: it is calcium; in calcium chloride $\mathrm{Ca^{2+}}$ and $\mathrm{Cl^-}$ are in the ratio $1 : 2$, and the formula is $\mathrm{CaCl_2}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The bodies of many satellites are made of aluminium alloys. Aluminium has atomic number $13$. What ion forms from an aluminium atom?
 

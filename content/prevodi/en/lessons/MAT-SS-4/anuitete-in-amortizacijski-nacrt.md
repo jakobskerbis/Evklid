@@ -8,7 +8,7 @@ avtor: AI
 
 A school astronomy club would like a telescope with a computer-controlled mount. It costs €$4000$. The bank offers a loan: the club repays it in four equal amounts, each at the end of a year. The annual interest rate is $5\,\%$, and interest is added once a year.
 
-How much is one instalment? The first thought is $4000 : 4 = 1000$ € and “a bit more for interest”. But how much? Each year the interest is calculated on the debt, and the debt keeps getting smaller. If we guess the instalment, after four years there is either some debt left or we have overpaid.
+How much is one instalment? The first thought is $4000 : 4 = 1000$ euros and “a bit more for interest”. But how much? Each year the interest is calculated on the debt, and the debt keeps getting smaller. If we guess the instalment, after four years there is either some debt left or we have overpaid.
 
 Equal instalments are used to pay off home loans, a car and even a phone bought on instalments. The bank has to say in advance how much someone will pay and how the debt will shrink. You can calculate both yourself once you know one rule: when two amounts, paid at different moments, are worth the same.
 
@@ -35,7 +35,7 @@ The instalment of €$1000$ is too small, €$1150$ is too large. The right one 
 :::premisli
 Is the right instalment closer to €$1100$ or €$1150$? Estimate it from the table.
 ---
-Closer to €$1100$. When we increase the instalment by €$50$, the remaining debt falls by $120.89 + 94.62 = 215.51$ €. We are €$120.89$ short of zero, which is a little over half of $215.51$, so the instalment is approximately $1100 + 28 = 1128$ €.
+Closer to €$1100$. When we increase the instalment by €$50$, the remaining debt falls by $120.89 + 94.62 = 215.51$ euros. We are €$120.89$ short of zero, which is a little over half of $215.51$, so the instalment is approximately $1100 + 28 = 1128$ euros.
 :::
 
 **2. The pattern.** Let us write letters instead of numbers: the loan $G_0$, the interest factor $r = 1 + \frac{p}{100}$, the instalment $a$, the remaining debt after $k$ years $D_k$.
@@ -58,7 +58,7 @@ $$G_0 \cdot r^n = a \cdot \frac{r^n - 1}{r - 1} \qquad \text{(equation)}$$
 
 We can convert the same equation to the day the loan is taken out: we divide each instalment by $r$ as many times as it is years away from that day, and the sum is $G_0$.
 
-In the simulation below (“Compound interest over the years”) set the principal to €$4000$, the interest rate to $5\,\%$ and the time to $4$ years. Without instalments the debt would grow to $4000 \cdot 1.05^4 \approx 4862.03$ €: this is the value of the loan at the end of the fourth year, with which we compare the value of all four instalments at the end of the fourth year.
+In the simulation below (“Compound interest over the years”) set the principal to €$4000$, the interest rate to $5\,\%$ and the time to $4$ years. Without instalments the debt would grow to $4000 \cdot 1.05^4 \approx 4862.03$ euros: this is the value of the loan at the end of the fourth year, with which we compare the value of all four instalments at the end of the fourth year.
 
 **4. The annuity payment.** An equal instalment that we pay at the end of each period and that covers the interest and part of the debt is called an **annuity payment**. We make $a$ the subject of the equation:
 
@@ -68,10 +68,10 @@ For the telescope $r^4 = 1.05^4 = 1.21550625$ and
 
 $$a = 4000 \cdot \frac{1.21550625 \cdot 0.05}{0.21550625} \approx 1128.05$$
 
-The club pays $4 \cdot 1128.05 = 4512.20$ €, of which €$512.20$ is interest. If we pay the instalments monthly, the period is a month: $n$ is the number of months, and the interest rate must be the rate for one month.
+The club pays $4 \cdot 1128.05 = 4512.20$ euros, of which €$512.20$ is interest. If we pay the instalments monthly, the period is a month: $n$ is the number of months, and the interest rate must be the rate for one month.
 
 :::premisli
-Why is the interest not $4000 \cdot 0.05 \cdot 4 = 800$ €?
+Why is the interest not $4000 \cdot 0.05 \cdot 4 = 800$ euros?
 ---
 Because the $5\,\%$ interest is charged on the whole €$4000$ only in the first year. Each annuity payment reduces the debt, so in the following years the interest is calculated on a smaller amount. In total it is only €$512.20$.
 :::
@@ -82,7 +82,7 @@ Because the $5\,\%$ interest is charged on the whole €$4000$ only in the first
 - **principal repayment** (the part of the annuity payment that reduces the debt): $R_k = a - o_k$,
 - new remaining debt: $D_k = D_{k-1} - R_k$.
 
-For the telescope ($a = 1128.05$ € every year, amounts in euros), the row for year $k$ contains the interest $o_k$, the principal repayment $R_k$ and the remaining debt $D_k$:
+For the telescope ($a = 1128.05$ euros every year, amounts in euros), the row for year $k$ contains the interest $o_k$, the principal repayment $R_k$ and the remaining debt $D_k$:
 
 | $k$ | $o_k$ | $R_k$ | $D_k$ |
 |---|---|---|---|
@@ -104,7 +104,7 @@ The same principle holds for saving: someone who pays in $a$ at the end of each 
 
 A family takes out a loan of €$2700$ for a trip to see a total solar eclipse. They repay it in three equal annual annuity payments; they make the first one a year after taking out the loan. The annual interest rate is $4\,\%$, compounded annually. How much is the annuity payment?
 
-**Podatki:** $G_0 = 2700$ €, $p = 4\,\%$, $n = 3$ years, annuity payments at the end of the year
+**Podatki:** $G_0 = 2700$ euros, $p = 4\,\%$, $n = 3$ years, annuity payments at the end of the year
 **Iščemo:** the annuity payment $a$
 
 :::formula
@@ -116,14 +116,14 @@ $a = G_0 \cdot \dfrac{r^n (r - 1)}{r^n - 1}$, where $r = 1 + \dfrac{p}{100}$
 1. Interest factor: $r = 1 + \dfrac{4}{100} = 1.04$.
 2. Power: $1.04^3 = 1.124864$. We do not round, because the error would grow in the next step.
 3. We substitute: $a = 2700 \cdot \dfrac{1.124864 \cdot 0.04}{0.124864} \approx 972.94$.
-4. Does it make sense? All three annuity payments together are $3 \cdot 972.94 = 2918.82$ €, a little more than the loan; the difference is the interest.
+4. Does it make sense? All three annuity payments together are $3 \cdot 972.94 = 2918.82$ euros, a little more than the loan; the difference is the interest.
 5. Answer: the annuity payment is €$972.94$.
 
 ### Example 2: an amortisation schedule
 
 Draw up an amortisation schedule for the loan in Example 1. Round the amounts to the nearest cent.
 
-**Podatki:** $G_0 = 2700$ €, $p = 4\,\%$, $n = 3$, $a = 972.94$ €
+**Podatki:** $G_0 = 2700$ euros, $p = 4\,\%$, $n = 3$, $a = 972.94$ euros
 **Iščemo:** the interest $o_k$, the principal repayments $R_k$ and the remaining debts $D_k$ for $k = 1, 2, 3$
 
 :::formula
@@ -149,7 +149,7 @@ $o_k = D_{k-1} \cdot \dfrac{p}{100}$, $R_k = a - o_k$, $D_k = D_{k-1} - R_k$
 
 An astronomical society can set aside at most €$1500$ a year for repayments, five years in a row, each time at the end of the year. The bank charges $6\,\%$ annual interest. A telescope with a dome costs €$6500$. What is the largest loan the society can take out, and how much must it add from its own funds?
 
-**Podatki:** $a = 1500$ €, $n = 5$, $p = 6\,\%$, price $C = 6500$ €
+**Podatki:** $a = 1500$ euros, $n = 5$, $p = 6\,\%$, price $C = 6500$ euros
 **Iščemo:** the largest loan $G_0$ and the society's own share $C - G_0$
 
 :::formula
@@ -161,14 +161,14 @@ Equivalence of capital on the day the loan is taken out: $G_0 = a \cdot \dfrac{r
 1. The interest factor is $r = 1.06$; its fifth power is $1.06^5 = 1.3382255776$.
 2. We convert the annuity payments to the day the loan is taken out, because that is where the loan stands: $G_0 = 1500 \cdot \dfrac{0.3382255776}{1.3382255776 \cdot 0.06} \approx 6318.55$.
 3. Own share: $6500 - 6318.55 = 181.45$.
-4. Does it make sense? The annuity payments together give $5 \cdot 1500 = 7500$ €, which is more than €$6318.55$; the difference is the interest.
+4. Does it make sense? The annuity payments together give $5 \cdot 1500 = 7500$ euros, which is more than €$6318.55$; the difference is the interest.
 5. Answer: the society can borrow at most €$6318.55$ and must add €$181.45$ from its own funds.
 
-### Example 4 – now you: the rest all at once
+### Example 4: your turn – the rest all at once
 
 A youth centre has taken out a loan of €$3200$ for a portable planetarium, for five years at $6\,\%$ annual interest; the annuity payment is €$759.67$. After three annuity payments it wants to repay the remaining debt all at once. How much must it pay?
 
-**Podatki:** $G_0 = 3200$ €, $p = 6\,\%$, $n = 5$, $a = 759.67$ €, $3$ annuity payments have been made
+**Podatki:** $G_0 = 3200$ euros, $p = 6\,\%$, $n = 5$, $a = 759.67$ euros, $3$ annuity payments have been made
 **Iščemo:** the remaining debt $D_3$
 
 :::formula
@@ -185,15 +185,15 @@ $D_k = G_0 r^k - a \cdot \dfrac{r^k - 1}{r - 1}$
 :::premisli
 What is $D_3$, and what does the check give?
 ---
-$D_3 = 3811.2512 - 2418.4854 \approx 1392.77$ €. Check: $\dfrac{759.67}{1.06} + \dfrac{759.67}{1.06^2} \approx 716.67 + 676.10 = 1392.77$ €. Both ways give the same, as the principle of equivalence of capital requires.
+$D_3 = 3811.2512 - 2418.4854 \approx 1392.77$ euros. Check: $\dfrac{759.67}{1.06} + \dfrac{759.67}{1.06^2} \approx 716.67 + 676.10 = 1392.77$ euros. Both ways give the same, as the principle of equivalence of capital requires.
 :::
 
 ## Pogoste napake
 
-- **Interest on the whole loan in every year.** Anyone who calculates $4000 \cdot 0.05 \cdot 4 = 800$ € is thinking of simple interest and forgets that the debt shrinks every year. Calculate the interest each year on the remaining debt $D_{k-1}$.
-- **The annuity payment as a quarter of the loan plus interest.** $\frac{4000}{4} + 200 = 1200$ € is the first instalment with equal *principal repayments* (each year you repay an equal part of the debt, here €$1000$, plus interest), where the instalments fall from year to year. With annuity payments the instalments are equal and the principal repayments grow; you get the annuity payment from the equation of equivalence.
+- **Interest on the whole loan in every year.** Anyone who calculates $4000 \cdot 0.05 \cdot 4 = 800$ euros is thinking of simple interest and forgets that the debt shrinks every year. Calculate the interest each year on the remaining debt $D_{k-1}$.
+- **The annuity payment as a quarter of the loan plus interest.** $\frac{4000}{4} + 200 = 1200$ euros is the first instalment with equal *principal repayments* (each year you repay an equal part of the debt, here €$1000$, plus interest), where the instalments fall from year to year. With annuity payments the instalments are equal and the principal repayments grow; you get the annuity payment from the equation of equivalence.
 - **Adding amounts from different years.** It is not right to compare three instalments of €$1100$ with €$3000$ now, because they are paid later. First convert everything to the same moment, and only then add and compare.
-- **Rounding too early.** With $1.05^4 \approx 1.22$ you get $a \approx 1109.09$ € instead of €$1128.05$. Keep powers and intermediate results unrounded, and round to the nearest cent only the amounts in the schedule.
+- **Rounding too early.** With $1.05^4 \approx 1.22$ you get $a \approx 1109.09$ euros instead of €$1128.05$. Keep powers and intermediate results unrounded, and round to the nearest cent only the amounts in the schedule.
 
 ## Povzetek
 
@@ -223,11 +223,11 @@ $$D_k = G_0 r^k - a \cdot \frac{r^k - 1}{r - 1}$$
 ## Ponovitev
 
 **Formule**
-- $r = 1 + \frac{p}{100}$ (by heart)
-- $a = G_0 \cdot \frac{r^n (r - 1)}{r^n - 1}$ (by heart)
-- $D_k = G_0 r^k - a \cdot \frac{r^k - 1}{r - 1}$ (by heart)
-- $o_k = D_{k-1} \cdot \frac{p}{100}$, $R_k = a - o_k$ (by heart)
-- $D_k = D_{k-1} - R_k$ (by heart)
+- $r = 1 + \frac{p}{100}$ (learn by heart)
+- $a = G_0 \cdot \frac{r^n (r - 1)}{r^n - 1}$ (learn by heart)
+- $D_k = G_0 r^k - a \cdot \frac{r^k - 1}{r - 1}$ (learn by heart)
+- $o_k = D_{k-1} \cdot \frac{p}{100}$, $R_k = a - o_k$ (learn by heart)
+- $D_k = D_{k-1} - R_k$ (learn by heart)
 
 **Postopek**
 1. Calculate $r$ from $p$ and find the number of periods $n$.
@@ -252,10 +252,10 @@ We are paying off a loan with annual annuity payments of €$3630$ at an annual 
 1. The interest in year 5 is calculated on the debt at the start of the year: $o_5 = 6300 \cdot \dfrac{10}{100} = 630$, that is €$630$.
 2. Principal repayment: $R_5 = a - o_5 = 3630 - 630 = 3000$, that is €$3000$.
 3. Remaining debt: $D_5 = D_4 - R_5 = 6300 - 3000 = 3300$, that is €$3300$.
-4. Check: in year 6 the interest is $3300 \cdot 0.1 = 330$ €, and the principal repayment $3630 - 330 = 3300$ € is exactly the remaining debt, so the debt closes with the 6th annuity payment.
+4. Check: in year 6 the interest is $3300 \cdot 0.1 = 330$ euros, and the principal repayment $3630 - 330 = 3300$ euros is exactly the remaining debt, so the debt closes with the 6th annuity payment.
 5. Answer: in year 5 the interest is €$630$ and the principal repayment €$3000$; after year 5, €$3300$ of debt remains.
 
-**Točkovanje:** 1 mark for the interest $o_5 = 630$ €, 1 mark for the principal repayment $R_5 = 3000$ €, 1 mark for the remaining debt $D_5 = 3300$ €.
+**Točkovanje:** 1 mark for the interest $o_5 = 630$ euros, 1 mark for the principal repayment $R_5 = 3000$ euros, 1 mark for the remaining debt $D_5 = 3300$ euros.
 
 ### Question 2: shorter structured question, 7 marks, Paper 2 (with a calculator)
 
@@ -272,7 +272,7 @@ c) The bank also offers a deferral: we make the first of the five equal annuity 
 3. b) Year 1: $o_1 = 15\,000 \cdot 0.045 = 675$; $R_1 = 3416.87 - 675 = 2741.87$; $D_1 = 15\,000 - 2741.87 = 12\,258.13$.
 4. b) Year 2: $o_2 = 12\,258.13 \cdot 0.045 \approx 551.62$; $R_2 = 3416.87 - 551.62 = 2865.25$; $D_2 = 12\,258.13 - 2865.25 = 9392.88$.
 
-The first two years of the schedule (here each year is one column; at the start $D_0 = 15\,000$ €):
+The first two years of the schedule (here each year is one column; at the start $D_0 = 15\,000$ euros):
 
 | | year 1 | year 2 |
 |---|---|---|
@@ -280,11 +280,11 @@ The first two years of the schedule (here each year is one column; at the start 
 | $R_k$ | 2741,87 | 2865,25 |
 | $D_k$ | 12 258,13 | 9392,88 |
 
-5. c) Until the end of year 1 the loan only earns interest and grows to $15\,000 \cdot 1.045 = 15\,675$ €. From that moment on the situation is the same as for a loan of €$15\,675$ with five annuity payments that start a year later.
+5. c) Until the end of year 1 the loan only earns interest and grows to $15\,000 \cdot 1.045 = 15\,675$ euros. From that moment on the situation is the same as for a loan of €$15\,675$ with five annuity payments that start a year later.
 6. c) By the principle of equivalence of capital $a' = 15\,675 \cdot \dfrac{1.24618194 \cdot 0.045}{0.24618194} \approx 3570.63$, that is €$3570.63$ (this is $a \cdot 1.045$).
 7. Answer: a) the annuity payment is €$3416.87$; b) the schedule is in the table; c) with the deferral the annuity payment would be €$3570.63$.
 
-**Točkovanje:** a) 1 mark for a correctly set up formula or equation of equivalence and 1 mark for €$3416.87$; b) 1 mark for the row for year 1 (€$675$, €$2741.87$, €$12\,258.13$), 1 mark for the interest $o_2 \approx 551.62$ € and 1 mark for $R_2 = 2865.25$ € and $D_2 = 9392.88$ €, where we also accept values correctly calculated with a wrong annuity payment from part a; c) 1 mark for converting the loan to the end of year 1 (€$15\,675$) or an equivalent equation and 1 mark for €$3570.63$.
+**Točkovanje:** a) 1 mark for a correctly set up formula or equation of equivalence and 1 mark for €$3416.87$; b) 1 mark for the row for year 1 (€$675$, €$2741.87$, €$12\,258.13$), 1 mark for the interest $o_2 \approx 551.62$ euros and 1 mark for $R_2 = 2865.25$ euros and $D_2 = 9392.88$ euros, where we also accept values correctly calculated with a wrong annuity payment from part a; c) 1 mark for converting the loan to the end of year 1 (€$15\,675$) or an equivalent equation and 1 mark for €$3570.63$.
 
 ### Oral question 1
 
@@ -316,9 +316,9 @@ A recipe for every question with annuity payments, shown on the telescope loan (
 
 1. Write down $r$ and $n$: $r = 1.05$, $n = 4$.
 2. Calculate $r^n$ and do not round it: $1.21550625$.
-3. Choose the moment of comparison. The end of the last year: the loan is worth $4000 \cdot 1.21550625 = 4862.025$ €.
+3. Choose the moment of comparison. The end of the last year: the loan is worth $4000 \cdot 1.21550625 = 4862.025$ euros.
 4. The value of the instalments at the same moment: $a \cdot \frac{0.21550625}{0.05} = 4.310125\,a$.
-5. Set them equal and divide: $a = \frac{4862.025}{4.310125} \approx 1128.05$ €.
+5. Set them equal and divide: $a = \frac{4862.025}{4.310125} \approx 1128.05$ euros.
 6. The schedule row by row: interest on the debt, the principal repayment is the annuity payment minus the interest, reduce the debt by the principal repayment.
 7. Check: the sum of the principal repayments must give €$4000$, and the last remaining debt $0$.
 
@@ -350,7 +350,7 @@ When the president of the club asks her why they cannot simply add up all the pa
 
 ? We are paying off a loan of €$6000$ with five equal annual annuity payments at $6\,\%$ annual interest. The columns show the remaining debt at the end of each year; year 0 is the day the loan is taken out. Read the debt remaining after year 2 to the nearest €$100$ and estimate the interest we pay in year 3.
 :::risba stolpci
-opis: A column chart “Remaining debt at the end of the year”. Vertical axis from 0 to 6000 euros in steps of 1000. Year 0: 6000, year 1: 4936, year 2: 3807, year 3: 2611, year 4: 1344, year 5: 0. The columns fall faster and faster.
+opis: A column chart “Remaining debt at the end of the year”. Vertical axis from 0 to €6000 in steps of 1000. Year 0: 6000, year 1: 4936, year 2: 3807, year 3: 2611, year 4: 1344, year 5: 0. The columns fall faster and faster.
 podnapis: Remaining debt at the end of the year
 os: remaining debt (€)
 korak: 1000
@@ -364,7 +364,7 @@ stolpec: 5 | 0
 = 228 € | 8
 ~ 360 | That is the interest for year 1, on the whole €$6000$. In year 3 the interest is on the debt after year 2.
 ~ 296 | That is the interest for year 2, on the debt after year 1. For year 3 take column “2”.
-> After year 2 approximately €$3800$ remains (exactly €$3807.38$), and the interest for year 3 is $3800 \cdot 0.06 = 228$ € (exactly €$228.44$).
+> After year 2 approximately €$3800$ remains (exactly €$3807.38$), and the interest for year 3 is $3800 \cdot 0.06 = 228$ euros (exactly €$228.44$).
 
 ? (no calculator) We repay a loan with two annual annuity payments of €$1210$; we make the first one a year after taking out the loan. The annual interest rate is $10\,\%$. How much was the loan, in euros?
 = 2100 € | 0
@@ -374,12 +374,12 @@ stolpec: 5 | 0
 > $\frac{1210}{1.1} + \frac{1210}{1.21} = 1100 + 1000 = 2100$ €.
 
 ? A shop lets you pay for a telescope in two ways: A) €$3000$ now or B) three instalments of €$1100$, each at the end of a year. You could put your savings in a fixed-term deposit at $5\,\%$ annual interest. Which way is better value?
-- A, because €$3000$ is less than $3 \cdot 1100 = 3300$ €.
+- A, because €$3000$ is less than $3 \cdot 1100 = 3300$ euros.
 ~ You added amounts from different years. The instalments are paid later, and in the meantime money in the bank earns interest; compare values on the same day.
 + B, because on the day of purchase the instalments are worth approximately €$2995.57$, which is less than €$3000$.
 - Both are the same, because the €$300$ difference exactly covers the interest.
 ~ That is a guess. On the day of purchase the instalments are worth €$2995.57$, which is not exactly €$3000$.
-> $\frac{1100}{1.05} + \frac{1100}{1.05^2} + \frac{1100}{1.05^3} \approx 2995.57$ € $< 3000$ €; the difference is small, but B is better value.
+> $\frac{1100}{1.05} + \frac{1100}{1.05^2} + \frac{1100}{1.05^3} \approx 2995.57$ $< 3000$ euros; the difference is small, but B is better value.
 
 <<RACUN
 vrednost: 4000*1.05^4-1100*(1.05^4-1)/0.05 | 120.89

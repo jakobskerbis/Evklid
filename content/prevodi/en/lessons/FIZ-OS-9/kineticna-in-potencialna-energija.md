@@ -127,7 +127,7 @@ Conservation of energy: $m g h = \dfrac{m v^2}{2}$, so $h = \dfrac{W_k}{m g}$
 4. **Check** without the mass: $h = \dfrac{v^2}{2 g} = \dfrac{64}{20} = 3.2\,\text{m}$. The mass really does not matter for the height.
 5. Answer: the crane must drop the weight from a height of $3.2\,\text{m}$ above the pile; on impact it has $12\,800\,\text{J}$ ($12.8\,\text{kJ}$) of energy.
 
-### Example 4: now you
+### Example 4: your turn
 
 A child with a mass of $30\,\text{kg}$ slides from rest down a slide $2\,\text{m}$ high. Neglect friction, $g = 10\,\frac{\text{N}}{\text{kg}}$. What is the child's speed at the bottom?
 

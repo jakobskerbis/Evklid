@@ -173,10 +173,10 @@ Draw the distillation tower as a tall building: from the hot basement to the col
 
 ```
   top, cold      ->  gas (C1–C4)
-  4. floor       ->  petrol (C5–C10)
-  3. floor       ->  kerosene
-  2. floor       ->  diesel
-  1. floor       ->  oils, wax
+  floor 4        ->  petrol (C5–C10)
+  floor 3        ->  kerosene
+  floor 2        ->  diesel
+  floor 1        ->  oils, wax
   basement, hot  ->  bitumen
         ^
    crude oil vapours from the furnace

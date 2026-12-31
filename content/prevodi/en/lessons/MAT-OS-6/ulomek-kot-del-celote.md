@@ -176,7 +176,7 @@ If $\dfrac{a}{b}$ of the whole equals $k$, then one of the $b$ equal parts equal
 1. We imagine the savings as $5$ equal parts (fifths). $3$ parts have been spent, and they are worth $15\,€$.
 2. One fifth: $15 : 3 = 5$, so $5\,€$, because three equal parts together are $15\,€$.
 3. All the savings are five fifths: $5 \cdot 5 = 25$, so $25\,€$.
-4. Now you: how many parts are left, what fraction is that, and how many euros?
+4. Your turn: how many parts are left, what fraction is that, and how many euros?
 
 :::premisli
 How much does Lana have left?

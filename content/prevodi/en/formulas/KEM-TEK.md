@@ -41,7 +41,7 @@ D_{AA}, D_{BB} | energy of the non-polar bond A–A or B–B | | kJ/mol |
 \chi_A, \chi_B | electronegativity of atom A or B | | – | convention: $\chi(\mathrm{H}) = 2.20$
 :::
 
-## Bonds, formulae, molecular structure
+## Bonds, formulas, molecular structure
 
 | | |
 |---|---|

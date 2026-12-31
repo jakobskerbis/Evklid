@@ -48,15 +48,15 @@ You print a photo of the Moon so that its diameter is $3$ times as large as on t
 About $9$ times as much. The circle is stretched $3$ times in width and $3$ times in height, so its area becomes $k^2 = 3^2 = 9$ times as large.
 :::
 
-**5. The right-angled triangle and the height to the hypotenuse.** The triangle $ABC$ has its right angle at $C$. The hypotenuse is $c = |AB|$ and the legs are $a = |BC|$ and $b = |AC|$. The height from $C$ meets the hypotenuse at the point $D$ and has length $v_c = |CD|$. The point $D$ divides the hypotenuse into two segments:
+**5. The right-angled triangle and the height to the hypotenuse.** The triangle $ABC$ has its right angle at $C$. The hypotenuse is $c = |AB|$ and the two shorter sides (legs) are $a = |BC|$ and $b = |AC|$. The height from $C$ meets the hypotenuse at the point $D$ and has length $v_c = |CD|$. The point $D$ divides the hypotenuse into two segments:
 
-- $c_a = |DB|$ is the segment next to the leg $a$,
-- $c_b = |AD|$ is the segment next to the leg $b$,
+- $c_a = |DB|$ is the segment next to the side $a$,
+- $c_b = |AD|$ is the segment next to the side $b$,
 
 so $c = c_a + c_b$. The height divides the triangle into two smaller right-angled triangles that are similar to each other and also to the large triangle. The proof is below in the section “More precisely”.
 
 :::risba skica
-opis: A right-angled triangle ABC with the right angle at C. The hypotenuse AB is horizontal and 25 long. The height from C falls perpendicularly to the point D on the hypotenuse and is 12 long. The segment AD next to the leg b measures 16, and the segment DB next to the leg a measures 9. The leg a = BC measures 15, and the leg b = AC measures 20.
+opis: A right-angled triangle ABC with the right angle at C. The hypotenuse AB is horizontal and 25 long. The height from C falls perpendicularly to the point D on the hypotenuse and is 12 long. The segment AD next to the side b measures 16, and the segment DB next to the side a measures 9. The side a = BC measures 15, and the side b = AC measures 20.
 območje: -2; -3 .. 27; 14
 enota: 10
 lik: 0; 0 -> 25; 0 -> 16; 12 | modra
@@ -74,7 +74,7 @@ napis: 20,5; 6 | a = 15 | desno
 napis: 8; 6 | b = 20 | levo
 :::
 
-**6. Euclid's theorem.** Pythagoras' theorem connects *both* legs with the hypotenuse. Euclid's theorem takes each leg separately and connects it with the hypotenuse and one segment. The square of a leg equals the product of the hypotenuse and the segment next to that leg:
+**6. Euclid's theorem.** Pythagoras' theorem connects *both* shorter sides with the hypotenuse. Euclid's theorem takes each of them separately and connects it with the hypotenuse and one segment. The square of a shorter side equals the product of the hypotenuse and the segment next to that side:
 
 $$a^2 = c \cdot c_a, \qquad b^2 = c \cdot c_b$$
 
@@ -87,7 +87,7 @@ In the drawing above: $15^2 = 25 \cdot 9$, $20^2 = 25 \cdot 16$ and $12^2 = 9 \c
 :::premisli
 What happens if the height divides the hypotenuse into two equal segments, $c_a = c_b$? How long is the height then compared with a segment, and what kind of triangle is it?
 ---
-From $v_c^2 = c_a \cdot c_a = c_a^2$ it follows that $v_c = c_a$: the height is as long as each segment. The legs are equal ($a^2 = c \cdot c_a = b^2$), so the triangle is an isosceles right-angled triangle, and the angles at the hypotenuse are $45^\circ$.
+From $v_c^2 = c_a \cdot c_a = c_a^2$ it follows that $v_c = c_a$: the height is as long as each segment. The two shorter sides are equal ($a^2 = c \cdot c_a = b^2$), so the triangle is an isosceles right-angled triangle, and the angles at the hypotenuse are $45^\circ$.
 :::
 
 **8. Enlargement.** We can get similar shapes with a map. We choose a point $S$, the **centre of enlargement**, and a number $k \ne 0$, the **scale factor**. The **enlargement** assigns to each point $T$ the point $T'$ on the line $ST$ for which
@@ -172,10 +172,10 @@ $\dfrac{x}{R} = \dfrac{p}{r}$ (similar triangles with a vertex in the eye)
 
 ### Example 3: Euclid's theorem and the altitude theorem
 
-In a right-angled triangle, the height to the hypotenuse divides the hypotenuse into the segments $c_a = 9\,\text{cm}$ and $c_b = 16\,\text{cm}$. Calculate the height $v_c$ and the legs $a$ and $b$.
+In a right-angled triangle, the height to the hypotenuse divides the hypotenuse into the segments $c_a = 9\,\text{cm}$ and $c_b = 16\,\text{cm}$. Calculate the height $v_c$ and the two shorter sides $a$ and $b$.
 
 **Podatki:** $c_a = 9\,\text{cm}$, $c_b = 16\,\text{cm}$, right angle at $C$
-**Iščemo:** the height $v_c$ and the legs $a$ and $b$
+**Iščemo:** the height $v_c$ and the two shorter sides $a$ and $b$
 
 :::formula
 $c = c_a + c_b$, altitude theorem $v_c^2 = c_a \cdot c_b$, Euclid's theorem $a^2 = c \cdot c_a$ and $b^2 = c \cdot c_b$
@@ -185,14 +185,14 @@ $c = c_a + c_b$, altitude theorem $v_c^2 = c_a \cdot c_b$, Euclid's theorem $a^2
 
 1. **Hypotenuse.** $c = c_a + c_b = 9 + 16 = 25\,\text{cm}$.
 2. **Height.** We use the altitude theorem: $v_c^2 = c_a \cdot c_b = 9 \cdot 16 = 144$, so $v_c = \sqrt{144} = 12\,\text{cm}$.
-3. **Leg $a$.** The segment $c_a$ lies next to the leg $a$, so $a^2 = c \cdot c_a = 25 \cdot 9 = 225$ and $a = 15\,\text{cm}$.
-4. **Leg $b$.** $b^2 = c \cdot c_b = 25 \cdot 16 = 400$ and $b = 20\,\text{cm}$.
+3. **Side $a$.** The segment $c_a$ lies next to the side $a$, so $a^2 = c \cdot c_a = 25 \cdot 9 = 225$ and $a = 15\,\text{cm}$.
+4. **Side $b$.** $b^2 = c \cdot c_b = 25 \cdot 16 = 400$ and $b = 20\,\text{cm}$.
 5. **We check with Pythagoras' theorem:** $15^2 + 20^2 = 225 + 400 = 625 = 25^2$. ✓
-6. Answer: the height is $12\,\text{cm}$, and the legs measure $15\,\text{cm}$ and $20\,\text{cm}$. This is the triangle from the drawing in the explanation.
+6. Answer: the height is $12\,\text{cm}$, and the two shorter sides measure $15\,\text{cm}$ and $20\,\text{cm}$. This is the triangle from the drawing in the explanation.
 
-### Example 4: now you
+### Example 4: your turn
 
-A right-angled triangle has hypotenuse $c = 50\,\text{cm}$ and leg $a = 30\,\text{cm}$. Calculate the segments of the hypotenuse and the height $v_c$.
+A right-angled triangle has hypotenuse $c = 50\,\text{cm}$ and one shorter side $a = 30\,\text{cm}$. Calculate the segments of the hypotenuse and the height $v_c$.
 
 **Podatki:** $c = 50\,\text{cm}$, $a = 30\,\text{cm}$
 **Iščemo:** the segments $c_a$, $c_b$ and the height $v_c$
@@ -203,7 +203,7 @@ Euclid's theorem $a^2 = c \cdot c_a$, then $c_b = c - c_a$ and the altitude theo
 
 **Rešitev:**
 
-1. The problem is reversed: the square of a leg is known and we are looking for a segment. From Euclid's theorem $c_a = \dfrac{a^2}{c} = \dfrac{900}{50} = 18\,\text{cm}$.
+1. The problem is reversed: the square of a shorter side is known and we are looking for a segment. From Euclid's theorem $c_a = \dfrac{a^2}{c} = \dfrac{900}{50} = 18\,\text{cm}$.
 2. Now calculate the other segment and the height yourself.
 
 :::premisli
@@ -228,8 +228,8 @@ $x' = x_S + k\,(x - x_S)$, $\;y' = y_S + k\,(y - y_S)$; the area of the image is
 1. Displacements from the centre: $A$ is $1$ to the right of and $1$ up from $S$, $B$ is $3$ to the right and $1$ up, $C$ is $1$ to the right and $2$ up.
 2. a) With $k = 2$ we double the displacements: $A'(1 + 2, 1 + 2) = A'(3, 3)$, $B'(1 + 6, 1 + 2) = B'(7, 3)$, $C'(1 + 2, 1 + 4) = C'(3, 5)$.
 3. b) With $k = -1$ we reverse the displacements: $A''(1 - 1, 1 - 1) = A''(0, 0)$, $B''(1 - 3, 1 - 1) = B''(-2, 0)$, $C''(1 - 1, 1 - 2) = C''(0, -1)$.
-4. The triangle $ABC$ has its right angle at $A$, the legs measure $|AB| = 2$ and $|AC| = 1$, so $P = \dfrac{2 \cdot 1}{2} = 1$.
-5. The image with $k = 2$ has legs $4$ and $2$: $P' = \dfrac{4 \cdot 2}{2} = 4 = 2^2 \cdot 1$. The image with $k = -1$ has legs $2$ and $1$: $P'' = 1 = (-1)^2 \cdot 1$.
+4. The triangle $ABC$ has its right angle at $A$, the two shorter sides measure $|AB| = 2$ and $|AC| = 1$, so $P = \dfrac{2 \cdot 1}{2} = 1$.
+5. The image with $k = 2$ has shorter sides $4$ and $2$: $P' = \dfrac{4 \cdot 2}{2} = 4 = 2^2 \cdot 1$. The image with $k = -1$ has shorter sides $2$ and $1$: $P'' = 1 = (-1)^2 \cdot 1$.
 6. Answer: a) $A'(3, 3)$, $B'(7, 3)$, $C'(3, 5)$, the area is $4$ times as large; b) $A''(0, 0)$, $B''(-2, 0)$, $C''(0, -1)$, the triangle is congruent to $ABC$ (reflected in $S$), the area is the same.
 
 ## Pogoste napake
@@ -237,7 +237,7 @@ $x' = x_S + k\,(x - x_S)$, $\;y' = y_S + k\,(y - y_S)$; the area of the image is
 - **Sides matched incorrectly.** The ratio must connect *corresponding* sides, that is, those that lie opposite equal angles. Before you write down the proportion, mark the equal angles.
 - **The ratio reversed on one side.** Whatever you divide on the left in a certain order (for example, diameter by distance), you must also divide in the same order on the right. For the Moon, writing $\dfrac{x}{384\,000} = \dfrac{275}{2.5}$ is wrong: on the left the diameter is divided by the distance, on the right the distance by the diameter.
 - **The area grows by $k$ instead of $k^2$.** Anyone who thinks “twice as long, twice as large” forgets that the shape is stretched in two directions. If the lengths are twice as large, the area is four times as large. You get $k$ from the ratio of the areas by taking the square root.
-- **The segments swapped in Euclid's theorem.** The square of the leg $a$ equals $c \cdot c_a$, where $c_a$ is the segment *next to* the leg $a$ (between $B$ and the foot of the height). Do not use the segment next to the other leg.
+- **The segments swapped in Euclid's theorem.** The square of the side $a$ equals $c \cdot c_a$, where $c_a$ is the segment *next to* the side $a$ (between $B$ and the foot of the height). Do not use the segment next to the other side.
 - **The forgotten root.** We have $v_c^2 = c_a \cdot c_b$ and $a^2 = c \cdot c_a$. If you write the product as the final result, then for the segments $4$ and $25$ you get a height of $100$, which is longer than the hypotenuse. Take the square root at the end.
 
 ## Povzetek
@@ -267,11 +267,11 @@ $$|ST'| = |k| \cdot |ST|$$
 ## Ponovitev
 
 **Formule**
-- $\dfrac{a'}{a} = \dfrac{b'}{b} = \dfrac{c'}{c} = k$ (by heart)
-- the ratio of areas is $k^2$ (by heart)
+- $\dfrac{a'}{a} = \dfrac{b'}{b} = \dfrac{c'}{c} = k$ (learn by heart)
+- the ratio of areas is $k^2$ (learn by heart)
 - $a^2 = c \cdot c_a$, $\;b^2 = c \cdot c_b$ (formula sheet)
 - $v_c^2 = c_a \cdot c_b$ (formula sheet)
-- enlargement: $|ST'| = |k| \cdot |ST|$ (by heart)
+- enlargement: $|ST'| = |k| \cdot |ST|$ (learn by heart)
 
 **Postopek**
 1. Draw a sketch and mark the equal angles.
@@ -306,12 +306,12 @@ In the triangle $ABC$, a line parallel to the side $AB$ meets the side $AC$ at t
 In the right-angled triangle $ABC$ with the right angle at $C$, $D$ is the foot of the height from the vertex $C$ to the hypotenuse. The height measures $|CD| = 6\,\text{cm}$ and a segment of the hypotenuse measures $|DB| = 3\,\text{cm}$.
 
 a) Calculate the length of the segment $|AD|$ and the length of the hypotenuse $|AB|$. (2 marks)
-b) Calculate the lengths of the legs $a = |BC|$ and $b = |AC|$. Write the results with simplified roots. (2 marks)
+b) Calculate the lengths of the two shorter sides $a = |BC|$ and $b = |AC|$. Write the results with simplified roots. (2 marks)
 c) Justify that the triangles $ACD$ and $CBD$ are similar. Calculate the similarity ratio $k = \dfrac{|AC|}{|CB|}$ and the ratio of the areas of the triangles $ACD$ and $CBD$. (3 marks)
 
 **Rešitev:**
 
-1. a) The segment $|DB|$ lies next to the leg $a$, so $c_a = 3\,\text{cm}$, and the segment we are looking for is $c_b = |AD|$. By the altitude theorem $v_c^2 = c_a \cdot c_b$, so $c_b = \dfrac{v_c^2}{c_a} = \dfrac{36}{3} = 12\,\text{cm}$.
+1. a) The segment $|DB|$ lies next to the side $a$, so $c_a = 3\,\text{cm}$, and the segment we are looking for is $c_b = |AD|$. By the altitude theorem $v_c^2 = c_a \cdot c_b$, so $c_b = \dfrac{v_c^2}{c_a} = \dfrac{36}{3} = 12\,\text{cm}$.
 2. a) Hypotenuse: $c = c_a + c_b = 3 + 12 = 15\,\text{cm}$.
 3. b) By Euclid's theorem $a^2 = c \cdot c_a = 15 \cdot 3 = 45$, so $a = \sqrt{45} = 3\sqrt{5}\,\text{cm}$.
 4. b) Likewise $b^2 = c \cdot c_b = 15 \cdot 12 = 180$, so $b = \sqrt{180} = 6\sqrt{5}\,\text{cm}$. We check: $45 + 180 = 225 = 15^2$. ✓
@@ -368,7 +368,7 @@ All three have the same angles $\alpha$, $\beta$ and $90^\circ$, only different 
 
 ## Drugače: Korak za korakom s številkami
 
-Take a right-angled triangle with legs $a = 6\,\text{cm}$ and $b = 8\,\text{cm}$. The hypotenuse is $c = 10\,\text{cm}$, since $36 + 64 = 100$. Let's calculate everything with similarity.
+Take a right-angled triangle with shorter sides $a = 6\,\text{cm}$ and $b = 8\,\text{cm}$. The hypotenuse is $c = 10\,\text{cm}$, since $36 + 64 = 100$. Let's calculate everything with similarity.
 
 | Step | Calculation | Result |
 |---|---|---|
@@ -401,13 +401,13 @@ $$a^2 + b^2 = c \cdot c_a + c \cdot c_b = c\,(c_a + c_b) = c \cdot c = c^2.$$
 
 ## Preveri se
 
-? Look at the drawing of the right-angled triangle with the height $v_c$ in the explanation. Which relation holds for the leg $a = |BC|$?
+? Look at the drawing of the right-angled triangle with the height $v_c$ in the explanation. Which relation holds for the side $a = |BC|$?
 - $a^2 = c \cdot c_b$
-~ $c_b$ lies next to the leg $b$ (between $A$ and $D$). For the leg $a$ you take the segment next to it, $c_a = |DB|$.
+~ $c_b$ lies next to the side $b$ (between $A$ and $D$). For the side $a$ you take the segment next to it, $c_a = |DB|$.
 + $a^2 = c \cdot c_a$
 - $a^2 = c_a \cdot c_b$
-~ The product of the two segments gives the square of the height (the altitude theorem), not the square of a leg.
-> Euclid's theorem: the square of a leg is the product of the hypotenuse and the segment next to that leg. In the drawing $15^2 = 25 \cdot 9$.
+~ The product of the two segments gives the square of the height (the altitude theorem), not the square of a shorter side.
+> Euclid's theorem: the square of a shorter side is the product of the hypotenuse and the segment next to that side. In the drawing $15^2 = 25 \cdot 9$.
 
 ? Why are the eye–coin triangle and the eye–Moon triangle in Example 2 similar?
 - Because they have sides of equal length.
@@ -433,14 +433,14 @@ $$a^2 + b^2 = c \cdot c_a + c \cdot c_b = c\,(c_a + c_b) = c \cdot c = c^2.$$
 ~ This is $0.2 \cdot 3500$: you forgot to divide by $3.5$. The ratio is $\dfrac{0.2}{3.5}$, not $0.2$.
 > In the picture, the crater and the Moon are reduced by the same factor: $1\,\text{cm}$ in the picture is $1000\,\text{km}$, so $0.2\,\text{cm}$ means $200\,\text{km}$.
 
-? The height to the hypotenuse divides the hypotenuse into segments of $4\,\text{cm}$ and $21\,\text{cm}$. How long is the leg next to the segment of $4\,\text{cm}$?
+? The height to the hypotenuse divides the hypotenuse into segments of $4\,\text{cm}$ and $21\,\text{cm}$. How long is the shorter side next to the segment of $4\,\text{cm}$?
 - $100\,\text{cm}$
 ~ This is $a^2$. At the end you still have to take the square root.
 - $\sqrt{84}\,\text{cm}$
-~ $\sqrt{4 \cdot 21}$ is the height $v_c$ (the altitude theorem), not a leg.
+~ $\sqrt{4 \cdot 21}$ is the height $v_c$ (the altitude theorem), not a shorter side.
 + $10\,\text{cm}$
 - $\sqrt{525}\,\text{cm}$
-~ $25 \cdot 21$ uses the segment next to the other leg. The leg next to the segment of $4\,\text{cm}$ needs exactly that segment.
+~ $25 \cdot 21$ uses the segment next to the other side. The side next to the segment of $4\,\text{cm}$ needs exactly that segment.
 > First the hypotenuse $c = 4 + 21 = 25\,\text{cm}$, then Euclid's theorem $a^2 = 25 \cdot 4 = 100$, so $a = 10\,\text{cm}$.
 
 ? (no calculator) An enlargement with centre $S(1, 2)$ and scale factor $k = -2$ maps the point $T(3, 5)$ to the point $T'$. What is the first coordinate (x-coordinate) of the point $T'$?
@@ -457,7 +457,7 @@ $$a^2 + b^2 = c \cdot c_a + c \cdot c_b = c\,(c_a + c_b) = c \cdot c = c^2.$$
 > The image is similar to the shape with the ratio $|k| = 3$, so its area is $9 \cdot 5\,\text{cm}^2 = 45\,\text{cm}^2$.
 
 :::simboli
-a, b, c | sides of the triangle | | | with the height to the hypotenuse: a, b legs, c hypotenuse
+a, b, c | sides of the triangle | | | with the height to the hypotenuse: a, b the two shorter sides, c hypotenuse
 a', b', c' | corresponding sides of the similar triangle | | |
 k | similarity ratio; for an enlargement, the scale factor | k = \frac{a'}{a} | | k > 1: larger triangle, k < 1: smaller; the scale factor of an enlargement can also be negative
 S | centre of enlargement | | |
@@ -466,8 +466,8 @@ y | second coordinate of the point $T$ (for an enlargement) | | |
 x_S, y_S | coordinates of the centre of enlargement | | |
 x', y' | coordinates of the image $T'$ | x' = x_S + k\,(x - x_S) | |
 P, P', P'' | area of the triangle and of its images | | |
-c_a | segment of the hypotenuse next to the leg a | | | a² = c · c_a
-c_b | segment of the hypotenuse next to the leg b | | | b² = c · c_b
+c_a | segment of the hypotenuse next to the side a | | | a² = c · c_a
+c_b | segment of the hypotenuse next to the side b | | | b² = c · c_b
 v_c | height to the hypotenuse | v_c^2 = c_a \cdot c_b | |
 x | diameter of the Moon | x = \frac{p \cdot R}{r} | km | for an enlargement, the first coordinate of the point $T$
 p | diameter of the coin | | cm

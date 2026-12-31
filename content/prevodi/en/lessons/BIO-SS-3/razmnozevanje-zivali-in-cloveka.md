@@ -143,7 +143,7 @@ $d_\mathrm{o} = L - 14$; fertile days from $d_\mathrm{o} - 5$ to $d_\mathrm{o} +
 3. The egg cell lives for one more day after ovulation: $16 + 1 = 17$.
 4. Answer: ovulation is around day 16, and the fertile days are from day 11 to day 17. Because the cycle can change (for example during hard training), counting days is an unreliable method of contraception.
 
-### Example 4: now you
+### Example 4: your turn
 
 In a study, $500$ women used the same contraceptive method for one year. $3$ became pregnant. Calculate the Pearl Index.
 

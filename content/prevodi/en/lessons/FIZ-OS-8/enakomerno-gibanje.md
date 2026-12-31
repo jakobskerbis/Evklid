@@ -119,7 +119,7 @@ $t = \dfrac{s}{v}$; $1\,\mathrm{h} = 60\,\mathrm{min}$
 4. We check by another route: $36\,\mathrm{km/h} = 10\,\mathrm{m/s}$ and $15\,000\,\mathrm{m} : 10\,\mathrm{m/s} = 1500\,\mathrm{s}$, which is $25\,\mathrm{min}$.
 5. Answer: the cloud will be over the village in approximately $25\,\mathrm{min}$.
 
-### Example 4 – now you: a roe deer in a clearing
+### Example 4: your turn – a roe deer in a clearing
 
 The graph $s(t)$ for a roe deer running uniformly across a clearing is a straight line through the origin and through the point $t = 8\,\mathrm{s}$, $s = 40\,\mathrm{m}$. What is its speed? What distance would it run in one minute at this speed?
 

@@ -134,7 +134,7 @@ $P = 70 \cdot M^{\frac{3}{4}}$ and $\;a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)
 4. Ratio of the energies: $\dfrac{1890}{560} = 3.375$; ratio of the masses: $\dfrac{81}{16} = 5.0625$.
 5. Answer: the dog needs about $560\,\mathrm{kcal}$ per day, the heavier animal $1890\,\mathrm{kcal}$. The heavier animal is about $5$ times as heavy, but it needs only about $3.4$ times as much energy. This is why we do not simply calculate food portions in proportion to mass.
 
-### Example 4: now you
+### Example 4: your turn
 
 Simplify the expression $\left(\dfrac{x^{\frac{3}{4}} \cdot y^{-\frac{1}{2}}}{x^{-\frac{1}{4}} \cdot y^{\frac{1}{6}}}\right)^{\frac{3}{2}}$ for $x, y > 0$. Then calculate its value for $x = 4$ and $y = 8$.
 
@@ -151,7 +151,7 @@ $a^r : a^s = a^{r-s}$, $\;(a^r)^s = a^{r \cdot s}$, $\;(a \cdot b)^r = a^r \cdot
 2. So in the brackets we have $x^1 \cdot y^{-\frac{2}{3}}$.
 3. We raise to the power $\dfrac{3}{2}$: $x^{1 \cdot \frac{3}{2}} \cdot y^{-\frac{2}{3} \cdot \frac{3}{2}} = x^{\frac{3}{2}} \cdot y^{-1} = \dfrac{x^{\frac{3}{2}}}{y}$.
 4. With a root: $x^{\frac{3}{2}} = x^{1 + \frac{1}{2}} = x\sqrt{x}$, so the expression equals $\dfrac{x\sqrt{x}}{y}$.
-5. Now you: substitute $x = 4$ and $y = 8$ into the simplified expression.
+5. Your turn: substitute $x = 4$ and $y = 8$ into the simplified expression.
 
 :::premisli
 What is the value of the expression for $x = 4$ and $y = 8$?
@@ -196,10 +196,10 @@ $$(a^r)^s = a^{rs}, \quad (ab)^r = a^r b^r$$
 ## Ponovitev
 
 **Formule**
-- $a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m$, $a > 0$ (by heart)
-- $a^{-\frac{m}{n}} = \dfrac{1}{a^{\frac{m}{n}}}$ (by heart)
-- $a^r a^s = a^{r+s}$, $\;a^r : a^s = a^{r-s}$ (by heart)
-- $(a^r)^s = a^{rs}$, $\;(ab)^r = a^r b^r$ (by heart)
+- $a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m$, $a > 0$ (learn by heart)
+- $a^{-\frac{m}{n}} = \dfrac{1}{a^{\frac{m}{n}}}$ (learn by heart)
+- $a^r a^s = a^{r+s}$, $\;a^r : a^s = a^{r-s}$ (learn by heart)
+- $(a^r)^s = a^{rs}$, $\;(ab)^r = a^r b^r$ (learn by heart)
 
 **Postopek**
 1. Convert roots into powers: the denominator is the degree of the root.
@@ -328,7 +328,7 @@ All three graphs pass through the points $(0, 0)$ and $(1, 1)$, because $1^r = 1
 - $\left(\sqrt[4]{a}\right)^3$
 ~ This is equal: we can take the root and raise to the power in any order.
 - $a^{\frac{6}{8}}$
-~ This is equal, because $\frac{6}{8} = \frac{3}{4}$; a fraction in simplified or expanded form gives the same power.
+~ This is equal, because $\frac{6}{8} = \frac{3}{4}$; an equivalent fraction in the exponent gives the same power.
 + $a^{\frac{4}{3}}$
 > In $a^{\frac{4}{3}}$ the numerator and denominator are swapped: this is $\sqrt[3]{a^4}$. The denominator of the exponent is the degree of the root.
 

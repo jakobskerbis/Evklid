@@ -133,10 +133,10 @@ In combustion every C atom from the fuel ends up in $\mathrm{CO_2}$. This gas le
 
 ### Example 1 (easier): the gas in a cartridge
 
-A camping stove cartridge contains butane: a chain of four C atoms with only single bonds between them. What is its molecular formula? What would be the formulae of the alkene and the alkyne with 4 C atoms?
+A camping stove cartridge contains butane: a chain of four C atoms with only single bonds between them. What is its molecular formula? What would be the formulas of the alkene and the alkyne with 4 C atoms?
 
 **Podatki:** butane, $n = 4$ C atoms, only single bonds (alkane); for comparison the alkene and alkyne with $n = 4$
-**Iščemo:** the molecular formulae of butane, butene and butyne
+**Iščemo:** the molecular formulas of butane, butene and butyne
 
 :::formula
 alkane $\mathrm{C}_n\mathrm{H}_{2n+2}$, alkene $\mathrm{C}_n\mathrm{H}_{2n}$, alkyne $\mathrm{C}_n\mathrm{H}_{2n-2}$
@@ -253,7 +253,7 @@ CH3 - CH - CH3
 
 - Hydrocarbons are compounds made only of C and H.
 - Alkanes: only single bonds, $\mathrm{C}_n\mathrm{H}_{2n+2}$ (without rings), ending -ane (saturated).
-- Alkenes: one double bond, $\mathrm{C}_n\mathrm{H}_{2n}$, ending -ene; alkynes: a triple bond, $\mathrm{C}_n\mathrm{H}_{2n-2}$, ending -yne (unsaturated); the formulae apply without rings.
+- Alkenes: one double bond, $\mathrm{C}_n\mathrm{H}_{2n}$, ending -ene; alkynes: a triple bond, $\mathrm{C}_n\mathrm{H}_{2n-2}$, ending -yne (unsaturated); the formulas apply without rings.
 - Arenes (benzene $\mathrm{C_6H_6}$) have a ring with delocalised electrons and are more stable than alkenes.
 - Stems: meth-, eth-, prop-, but-, pent-, hex-, hept-, oct-, non-, dec-.
 - Name: longest chain (with the multiple bond), numbering for the smallest numbers, alkyl groups in alphabetical order, position of the bond before the ending (pent-2-ene).

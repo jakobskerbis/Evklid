@@ -3,7 +3,7 @@
 "obe":"both",
 "vse tri":"all three",
 "Pri vsakem primeru upoštevaj obliko energije pred pretvorbo, ne oblike, ki pri njej nastane.":"For each example, consider the form of energy before the conversion, not the form that is produced by it.",
-"Trditev ⟨1⟩ ⟨2⟩. ⟨3⟩":"Statement ⟨1⟩: ⟨2⟩. ⟨3⟩",
+"Trditev ⟨1⟩ ⟨2⟩. ⟨3⟩":"The statement ⟨1⟩ is ⟨2⟩. ⟨3⟩",
 "⟨1⟩ ne sodi v skupino »⟨2⟩«, ampak v skupino »⟨3⟩«. ⟨4⟩":"⟨1⟩ does not belong to the group “⟨2⟩” but to the group “⟨3⟩”. ⟨4⟩",
 "Drži":"True",
 "Ne drži":"False",
@@ -11,7 +11,7 @@
 "»⟨1⟩« ne sodi v skupino »⟨2⟩«, ampak v skupino »⟨3⟩«. ⟨4⟩":"“⟨1⟩” does not belong to the group “⟨2⟩” but to the group “⟨3⟩”. ⟨4⟩",
 "Ali trditev drži?\n\n**»⟨1⟩« sodi v skupino »⟨2⟩«.**":"Is the statement true?\n\n**“⟨1⟩” belongs to the group “⟨2⟩”.**",
 "⟨1⟩: »⟨2⟩« sodi v skupino »⟨3⟩«.\n⟨4⟩":"⟨1⟩: “⟨2⟩” belongs to the group “⟨3⟩”.\n⟨4⟩",
-"Katera trditev ⟨1⟩?":"Which statement fits the answer “⟨1⟩”?",
+"Katera trditev ⟨1⟩?":"Which statement is ⟨1⟩?",
 "Kateri primer sodi v skupino »⟨1⟩«?":"Which example belongs to the group “⟨1⟩”?",
 "sodi v skupino »⟨1⟩«":"belongs to the group “⟨1⟩”",
 "Ta par je pravilen: »⟨1⟩« sodi v skupino »⟨2⟩«. ⟨3⟩":"This pair is correct: “⟨1⟩” belongs to the group “⟨2⟩”. ⟨3⟩",
@@ -27,7 +27,7 @@
 "V skupino »⟨1⟩« sodi":"The group “⟨1⟩” contains",
 "Trditve, ki ⟨1⟩: ni nobene.":"Statements that are ⟨1⟩: there are none.",
 "V skupino »⟨1⟩« ne sodi noben od naštetih primerov.":"None of the listed examples belongs to the group “⟨1⟩”.",
-"Koliko od naštetih trditev ⟨1⟩?":"How many of the listed statements fit the answer “⟨1⟩”?",
+"Koliko od naštetih trditev ⟨1⟩?":"How many of the listed statements are ⟨1⟩?",
 "Koliko od naštetih primerov sodi v skupino »⟨1⟩«?":"How many of the listed examples belong to the group “⟨1⟩”?",
 "Točno ⟨1⟩ (ne ⟨2⟩): ⟨3⟩":"Exactly ⟨1⟩ (not ⟨2⟩): ⟨3⟩"
 }

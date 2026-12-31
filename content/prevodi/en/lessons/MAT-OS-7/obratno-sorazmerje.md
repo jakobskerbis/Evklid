@@ -140,7 +140,7 @@ Work in worker-days: $k = x \cdot y$; remaining work $=$ number of workers $\cdo
 
 Careful: by dividing $120 : 10 = 12$ you would get a wrong answer, because you would overlook that only eight workers were working for the first five days.
 
-### Example 4: now you
+### Example 4: your turn
 
 For a workshop floor we need $48$ boards of width $15\,\text{cm}$. How many boards of the same length do we need if they are $12\,\text{cm}$ wide?
 

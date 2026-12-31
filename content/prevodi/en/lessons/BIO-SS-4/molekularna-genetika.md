@@ -153,7 +153,7 @@ $L = \dfrac{8 \cdot B}{2}$, $t = \dfrac{L}{2v}$ (the two forks share the work)
 1. Number of bits: $2 \cdot 10^6 \cdot 8 = 1.6 \cdot 10^7$ bits.
 2. Number of nucleotides, since each carries $2$ bits: $L = \dfrac{1.6 \cdot 10^7}{2} = 8 \cdot 10^6$ nucleotides.
 3. Each fork replicates half of the molecule, so we divide by $2v$.
-4. Now you: calculate $t$ in seconds and convert it into minutes.
+4. Your turn: calculate $t$ in seconds and convert it into minutes.
 
 :::premisli
 What is $t$?

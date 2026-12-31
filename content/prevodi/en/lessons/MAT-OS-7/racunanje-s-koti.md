@@ -145,7 +145,7 @@ $\beta = 3 \cdot \alpha$, $\quad \gamma = 180^\circ - \beta$; when dividing, con
 7. We check: $3 \cdot 35^\circ 22' = 105^\circ 66' = 106^\circ 6'$. ✓
 8. Answer: $\beta = 73^\circ 54'$, $\gamma = 106^\circ 6'$, and one third of the angle $\gamma$ measures $35^\circ 22'$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 At noon the Sun is highest in the sky. At latitude $\varphi$ it is at a height of $90^\circ - \varphi + 23^\circ 26'$ above the horizon at noon on 21 June, and at a height of $90^\circ - \varphi - 23^\circ 26'$ on 21 December. The angle $23^\circ 26'$ is the tilt of the Earth's axis. How high is the midday Sun in Ljubljana ($\varphi = 46^\circ 03'$) on these two days? How much higher is it in June?
 

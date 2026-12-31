@@ -25,7 +25,7 @@ The **exterior angle** at a vertex is adjacent to the interior angle on a straig
 
 **3. Sides and angles.** The larger angle lies opposite the longer side: $a > b \Leftrightarrow \alpha > \beta$. In an isosceles triangle the base angles are equal, in an equilateral triangle every angle is $60^\circ$.
 
-In a right-angled triangle, $a$, $b$ are the legs and $c$ is the hypotenuse (opposite the right angle), and Pythagoras' theorem $a^2 + b^2 = c^2$ and Thales' theorem hold: the angle in a semicircle is a right angle, and conversely, the vertex of the right angle lies on the circle that has the hypotenuse as its diameter.
+In a right-angled triangle, $a$, $b$ are the two shorter sides (legs) and $c$ is the hypotenuse (opposite the right angle), and Pythagoras' theorem $a^2 + b^2 = c^2$ and Thales' theorem hold: the angle in a semicircle is a right angle, and conversely, the vertex of the right angle lies on the circle that has the hypotenuse as its diameter.
 
 **4. The triangle inequality.** A triangle with sides $a$, $b$, $c$ exists exactly when each side is shorter than the sum of the other two:
 
@@ -40,9 +40,9 @@ If we know two sides $a$ and $b$, then for the third we have $|a - b| < c < a + 
 | SSS | all three sides |
 | SAS | two sides and the angle between them |
 | ASA | a side and both angles next to it |
-| SsA | two sides and the angle opposite the **longer** of them |
+| SSA | two sides and the angle opposite the **longer** of them |
 
-In SsA the angle opposite the shorter side is not enough.
+In SSA the angle opposite the shorter side is not enough.
 
 When matching, we must watch which vertices correspond to each other. We write congruence so that corresponding vertices stand in the same place: $\triangle ABC \cong \triangle FDE$ means $A \leftrightarrow F$, $B \leftrightarrow D$, $C \leftrightarrow E$.
 
@@ -159,7 +159,7 @@ SAS theorem: two triangles are congruent if they agree in two sides and the angl
 
 ### Example 3 (harder)
 
-The side face of a tablet stand is a right-angled triangle with legs $a = 6\,\text{cm}$ and $b = 8\,\text{cm}$. Calculate the hypotenuse $c$, the radius $R$ of the circumscribed circle, the radius $r$ of the inscribed circle and the distance of the centroid $T$ from the vertex $C$ with the right angle.
+The side face of a tablet stand is a right-angled triangle with shorter sides $a = 6\,\text{cm}$ and $b = 8\,\text{cm}$. Calculate the hypotenuse $c$, the radius $R$ of the circumscribed circle, the radius $r$ of the inscribed circle and the distance of the centroid $T$ from the vertex $C$ with the right angle.
 
 **Podatki:** right-angled triangle, $a = 6\,\text{cm}$, $b = 8\,\text{cm}$, right angle at $C$
 **Iščemo:** hypotenuse $c$, radii $R$ and $r$, distance $|TC|$
@@ -178,7 +178,7 @@ $c^2 = a^2 + b^2$, $\;R = \dfrac{c}{2}$ (Thales' theorem), $\;S = \dfrac{a b}{2}
 6. The centroid divides the median in the ratio $2:1$ from the vertex: $|TC| = \dfrac{2}{3} \cdot 5\,\text{cm} = \dfrac{10}{3}\,\text{cm} \approx 3.33\,\text{cm}$.
 7. Answer: $c = 10\,\text{cm}$, $R = 5\,\text{cm}$, $r = 2\,\text{cm}$, $|TC| = \dfrac{10}{3}\,\text{cm} \approx 3.33\,\text{cm}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A phone is $4\,\text{km}$ from transmitter A and $7\,\text{km}$ from transmitter B. The phone and the transmitters do not lie on the same line. Between which two limits is the distance $c$ between the transmitters?
 
@@ -223,7 +223,7 @@ Exterior angle $\varphi' = 180^\circ - \varphi = \dfrac{360^\circ}{n}$; $\;d_n =
 
 ## Pogoste napake
 
-- **An angle that is not between the sides in SAS.** Two triangles agree in two sides and some angle, so “they are congruent”. Reason for the mistake: an angle opposite one of the sides does not determine the triangle uniquely. Correct: in SAS the angle must be exactly between the known sides. If the angle lies opposite one of them, use SsA and check that it lies opposite the **longer** of the two sides.
+- **An angle that is not between the sides in SAS.** Two triangles agree in two sides and some angle, so “they are congruent”. Reason for the mistake: an angle opposite one of the sides does not determine the triangle uniquely. Correct: in SAS the angle must be exactly between the known sides. If the angle lies opposite one of them, use SSA and check that it lies opposite the **longer** of the two sides.
 - **Checking the inequality for only one side.** For the triple $4$, $5$, $10$ someone checks only $5 < 4 + 10$ and concludes that the triangle exists. Reason: the triangle inequality must hold for all three sides at the same time. Correct: compare the **longest** side with the sum of the other two. If this sum is greater, all the conditions are met. Equality is not enough: for $3$, $4$, $7$ we have $3 + 4 = 7$, and the points lie on a line.
 - **Mixing up the special lines.** The altitude is perpendicular to the opposite side, while the median goes to its midpoint. Reason: we draw both from a vertex and they are often similar. Correct: for the median think “midpoint”, for the altitude “right angle”. They coincide only in an isosceles triangle, for the base. The two kinds of bisector are mixed up in a similar way: a point equally far from the three **vertices** is on the perpendicular bisectors of the sides, a point equally far from the three **sides** is on the angle bisectors.
 - **The centroid divides the median in the ratio $1:1$ or is closer to the vertex.** Reason: from the word “midpoint” we carry over the impression that the centroid is “halfway”, or we read the ratio $2:1$ from the side. Correct: from the vertex to $T$ is two thirds of the median, from $T$ to the midpoint of the side is one third.
@@ -241,7 +241,7 @@ $$\alpha + \beta + \gamma = 180^\circ$$
 
 $$|a - b| < c < a + b$$
 
-- **Congruence**: SSS, SAS, ASA, SsA (angle opposite the longer side).
+- **Congruence**: SSS, SAS, ASA, SSA (angle opposite the longer side).
 
 - The **perpendicular bisectors of the sides** meet at the centre of the circumscribed circle.
 - The **angle bisectors** meet at the centre of the inscribed circle.
@@ -263,21 +263,21 @@ $$a^2 + b^2 = c^2$$
 ## Ponovitev
 
 **Formule**
-- $\alpha + \beta + \gamma = 180^\circ$ (by heart)
-- $|a - b| < c < a + b$ (by heart)
+- $\alpha + \beta + \gamma = 180^\circ$ (learn by heart)
+- $|a - b| < c < a + b$ (learn by heart)
 - $r = \dfrac{S}{s}$, $s$ is the semi-perimeter (formula sheet)
-- right-angled triangle: $a^2 + b^2 = c^2$, $R = \dfrac{c}{2}$ (by heart)
-- $n$-gon: angle sum $(n - 2) \cdot 180^\circ$, number of diagonals $\frac{n(n - 3)}{2}$ (by heart)
+- right-angled triangle: $a^2 + b^2 = c^2$, $R = \dfrac{c}{2}$ (learn by heart)
+- $n$-gon: angle sum $(n - 2) \cdot 180^\circ$, number of diagonals $\frac{n(n - 3)}{2}$ (learn by heart)
 
 **Postopek**
 1. Check whether the triangle exists: the longest side against the sum of the other two.
 2. Calculate a missing angle from the angle sum $180^\circ$.
-3. For congruence choose SSS, SAS, ASA or SsA.
+3. For congruence choose SSS, SAS, ASA or SSA.
 4. Circumscribed circle: perpendicular bisectors of the sides; inscribed: angle bisectors.
 5. The centroid divides the median $2:1$ from the vertex.
 
 **Pazi na**
-- In SAS the angle is between the known sides; otherwise SsA, the angle opposite the longer one.
+- In SAS the angle is between the known sides; otherwise SSA, the angle opposite the longer one.
 - Check the triangle inequality for the longest side; equality is not enough.
 - The altitude is perpendicular to the side, the median goes to its midpoint.
 
@@ -308,7 +308,7 @@ d) Calculate the distance of the centroid $T$ from the apex $C$. Round the resul
 
 **Rešitev:**
 
-1. a) In an isosceles triangle the altitude from the apex $C$ meets the base at its midpoint $D$. The triangle $ADC$ is right-angled with the right angle at $D$, hypotenuse $b = 7\,\text{cm}$ and leg $|AD| = 5\,\text{cm}$.
+1. a) In an isosceles triangle the altitude from the apex $C$ meets the base at its midpoint $D$. The triangle $ADC$ is right-angled with the right angle at $D$, hypotenuse $b = 7\,\text{cm}$ and shorter side $|AD| = 5\,\text{cm}$.
 2. a) $v_c = |DC| = \sqrt{7^2 - 5^2}\,\text{cm} = \sqrt{24}\,\text{cm} \approx 4.899\,\text{cm} \approx 4.90\,\text{cm}$.
 3. a) $S = \dfrac{c \cdot v_c}{2} = \dfrac{10 \cdot \sqrt{24}}{2}\,\text{cm}^2 = 5\sqrt{24}\,\text{cm}^2 \approx 24.495\,\text{cm}^2 \approx 24.49\,\text{cm}^2$.
 4. b) In the right-angled triangle $ADC$ we have $|AD| = 5\,\text{cm} > |DC| \approx 4.90\,\text{cm}$. The larger angle lies opposite the longer side, so $\angle ACD > \angle CAD$. The two angles together measure $90^\circ$, so $\angle ACD > 45^\circ$.
@@ -333,9 +333,9 @@ Through the vertex $C$ we draw a line parallel to the side $AB$. Next to the ang
 ### Oral question 2
 
 :::premisli
-List the theorems on the congruence of triangles and explain what condition applies in the SsA theorem.
+List the theorems on the congruence of triangles and explain what condition applies in the SSA theorem.
 ---
-Two triangles are congruent if they agree in all three sides (SSS) or in two sides and the angle between them (SAS). They are also congruent if they agree in a side and both angles next to it (ASA) or in two sides and the angle opposite the longer of them (SsA). In the SsA theorem the angle must lie opposite the longer side. If it lies opposite the shorter one, the circle centred at the endpoint of the longer side that is not the vertex of the angle, with the shorter side as its radius, can cross the other arm of the angle at two points, so the same data give two non-congruent triangles.
+Two triangles are congruent if they agree in all three sides (SSS) or in two sides and the angle between them (SAS). They are also congruent if they agree in a side and both angles next to it (ASA) or in two sides and the angle opposite the longer of them (SSA). In the SSA theorem the angle must lie opposite the longer side. If it lies opposite the shorter one, the circle centred at the endpoint of the longer side that is not the vertex of the angle, with the shorter side as its radius, can cross the other arm of the angle at two points, so the same data give two non-congruent triangles.
 :::
 
 ### Oral question 3
@@ -392,7 +392,7 @@ In the simulation “Special points of a triangle” change the shape of the tri
 + Because we can draw two different triangles with the same data.
 - Because the angle sum would be greater than $180^\circ$.
 ~ The angle sum in every triangle you draw is $180^\circ$; the problem is that the triangle is not uniquely determined.
-> A circle with the shorter side as its radius can cross the arm of the angle at two points, so we get two non-congruent triangles. For the angle opposite the longer side there is only one intersection (SsA).
+> A circle with the shorter side as its radius can cross the arm of the angle at two points, so we get two non-congruent triangles. For the angle opposite the longer side there is only one intersection (SSA).
 
 ? The orthocentre of a triangle lies outside the triangle. What kind of triangle is it?
 - acute

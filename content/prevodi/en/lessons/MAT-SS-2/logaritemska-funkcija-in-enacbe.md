@@ -189,7 +189,7 @@ $k = 12 \log_2 \dfrac{\nu}{\nu_0}$; $\;\log_a A = c \iff A = a^c$
 6. b) We multiply by $440$: $\nu \approx 440 \cdot 1.4983 \approx 659.3\,\mathrm{Hz}$, which is positive and satisfies the condition.
 7. Answer: for the A string the app shows $k = -24$, and it shows the value $k = 7$ at a frequency of about $659.3\,\mathrm{Hz}$ (the note E).
 
-### Example 4 – now you
+### Example 4: your turn
 
 Solve the equation $(\log x)^2 - \log x^3 + 2 = 0$.
 
@@ -206,7 +206,7 @@ $\log_a x^n = n \log_a x$ (for $x > 0$); new unknown $t = \log x$; $\;\log x = c
 2. We rewrite the second term: $\log x^3 = 3 \log x$. The equation becomes $(\log x)^2 - 3\log x + 2 = 0$.
 3. We introduce a new unknown $t = \log x$: $t^2 - 3t + 2 = 0$.
 4. We factorise: $(t - 1)(t - 2) = 0$, so $t_1 = 1$ and $t_2 = 2$.
-5. Now you: calculate $x$ from $t_1$ and $t_2$, check the condition and check the solutions.
+5. Your turn: calculate $x$ from $t_1$ and $t_2$, check the condition and check the solutions.
 
 :::premisli
 What are the solutions, and do both pass the check?
@@ -286,11 +286,11 @@ $$\log_a A = \log_a B \Rightarrow A = B$$
 ## Ponovitev
 
 **Formule**
-- $f(x) = \log_a x$: $D_f = (0, \infty)$, $Z_f = \mathbb{R}$ (by heart)
-- $g(x) = \log_a (x - p) + q$: asymptote $x = p$, $D_g = (p, \infty)$ (by heart)
-- $\log_a A = c \Rightarrow A = a^c$ (by heart)
-- $\log_a A = \log_a B \Rightarrow A = B$ (by heart)
-- $\log_a A + \log_a B = \log_a (AB)$ (by heart)
+- $f(x) = \log_a x$: $D_f = (0, \infty)$, $Z_f = \mathbb{R}$ (learn by heart)
+- $g(x) = \log_a (x - p) + q$: asymptote $x = p$, $D_g = (p, \infty)$ (learn by heart)
+- $\log_a A = c \Rightarrow A = a^c$ (learn by heart)
+- $\log_a A = \log_a B \Rightarrow A = B$ (learn by heart)
+- $\log_a A + \log_a B = \log_a (AB)$ (learn by heart)
 
 **Postopek**
 1. Write down the conditions: the expressions under the logarithms are strictly positive.
@@ -342,7 +342,7 @@ d) Draw the graphs of the functions $f$ and $f^{-1}$ in the same coordinate syst
 
 **Točkovanje:** a) 1 mark for $D_f = (-4, \infty)$; 1 mark for the asymptote $x = -4$; b) 1 mark for the zero $x = -2$; 1 mark for the intersection $(0, 1)$; c) 1 mark for the rule $f^{-1}(x) = 2^{x+1} - 4$; 1 mark for $Z_{f^{-1}} = (-4, \infty)$; d) 1 mark for the graph of $f$ with its asymptote; 1 mark for the graph of $f^{-1}$, reflected in $y = x$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (with a calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 A beginner's typing speed can be described approximately by the model $h(x) = r + s \log_2 (x + 1)$, where $x$ is the number of weeks of practice and $h(x)$ is the number of words they type in one minute. At the start they type $20$ words per minute, and after $3$ weeks $32$ words per minute.
 

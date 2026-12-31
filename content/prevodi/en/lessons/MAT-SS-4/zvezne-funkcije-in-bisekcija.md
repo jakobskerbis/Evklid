@@ -8,7 +8,7 @@ avtor: AI
 
 *(Higher Level) The Matura tests the properties of continuous functions on a closed interval and bisection only at Higher Level.*
 
-At a petrol station the counter runs from $0$ € to $60$ € while you fill up. Did it show exactly $35$ € at some instant? Of course: the fuel flows without interruption, so the counter cannot skip any amount.
+At a petrol station the counter runs from €$0$ to €$60$ while you fill up. Did it show exactly €$35$ at some instant? Of course: the fuel flows without interruption, so the counter cannot skip any amount.
 
 A second story. You drive from home, at an altitude of $300\,\mathrm{m}$, to a ski resort at $1500\,\mathrm{m}$. Were you at exactly $1000\,\mathrm{m}$ at some point? Here too the answer is yes, although the road goes down and up along the way.
 
@@ -16,10 +16,10 @@ The two examples look quite different, but the idea is the same. A quantity that
 
 ## Razlaga
 
-**1. A tempting but wrong idea.** Many people reason: “If the value is negative at the start and positive at the end, it was equal to $0$ somewhere in between.” Check this on a bank balance. In the morning it is $-30$ € (an allowed overdraft). At noon wages of $80$ € arrive and the balance is $+50$ €. It was negative, then positive, but never exactly $0$ €.
+**1. A tempting but wrong idea.** Many people reason: “If the value is negative at the start and positive at the end, it was equal to $0$ somewhere in between.” Check this on a bank balance. In the morning it is $-30$ euros (an allowed overdraft). At noon wages of €$80$ arrive and the balance is $+50$ euros. It was negative, then positive, but never exactly €$0$.
 
 :::risba graf
-opis: Bank balance in euros against time in hours. From 0 to 12 hours the balance is −30 € all the time, at 12 hours it jumps to +50 € and stays there until 20 hours. The graph never reaches the value 0.
+opis: Bank balance in euros against time in hours. From 0 to 12 hours the balance is −€30 all the time, at 12 hours it jumps to +€50 and stays there until 20 hours. The graph never reaches the value 0.
 x: 0 .. 20 | 4 | time [h]
 y: -40 .. 60 | 20 | balance [€]
 črta: 0; -30 -> 12; -30 | modra debelo
@@ -32,7 +32,7 @@ napis: 16; 50 | +50 € | pod
 
 At $12$ hours the graph has a **jump**. The money does not flow into the account gradually but arrives all at once. So the idea “it was zero in between” is not wrong, it only lacks a condition: the function must not jump.
 
-**2. The corrected statement.** A function $f$ is **continuous on a closed interval** $[a, b]$ if it is continuous at every point of this interval; you can draw its graph over $[a, b]$ without lifting your pencil. For such a function the **zero theorem** holds:
+**2. The corrected statement.** A function $f$ is **continuous on a closed interval** $[a, b]$ if it is continuous at every point of this interval; you can draw its graph over $[a, b]$ without lifting your pencil. For such a function the **intermediate value theorem** holds, here in its version for zeros (**Bolzano's theorem**):
 
 $$f(a) \cdot f(b) < 0 \;\Rightarrow\; f(c) = 0 \text{ for at least one } c \in (a, b)$$
 
@@ -44,7 +44,7 @@ At the endpoints of the interval $[-2, 2]$ the function $f(x) = x^2 - 1$ has the
 No. The zeros are $x = -1$ and $x = 1$. The graph dips below the axis and comes back. The theorem only tells us what holds for different signs; for equal signs it tells us nothing.
 :::
 
-**3. All the intermediate values.** The zero theorem is a special case of a more general property. A continuous function on $[a, b]$ takes **every value between $f(a)$ and $f(b)$**. This is exactly the petrol pump example: a counter going from $0$ € to $60$ € shows every amount in between.
+**3. All the intermediate values.** Bolzano's theorem is a special case of the general intermediate value theorem. A continuous function on $[a, b]$ takes **every value between $f(a)$ and $f(b)$**. This is exactly the petrol pump example: a counter going from €$0$ to €$60$ shows every amount in between.
 
 In the simulation below choose the function “jump”. On the interval $[0, 2]$ we have $f(0) = 0$ and $f(2) = 3$. Look for a point with the value $1.5$ on the graph. Notice that there is none: the left part ends just below $1$, and the right part starts at $2$.
 
@@ -52,7 +52,7 @@ In the simulation below choose the function “jump”. On the interval $[0, 2]$
 
 Both conditions, continuity and a closed interval, are necessary. The function $f(x) = x$ is continuous on the open interval $(0, 1)$, but it has no largest value: $0.9$; $0.99$; $0.999$ … are all reached, but $1$ is not. The function $f(x) = \frac{1}{x}$ is not continuous on $[-1, 1]$, because it is not defined at $0$; close to $0$ it grows without bound and has no largest value.
 
-**5. Bisection.** You cannot solve the equation $x^3 + x - 3 = 0$ with a formula. But the zero theorem gives you a plan. We have $f(1) = -1 < 0$ and $f(2) = 7 > 0$, so there is a zero on $[1, 2]$. You halve the interval at its midpoint $c = \frac{a + b}{2}$ and calculate $f(c)$. If $f(c) = 0$, then $c$ is a zero and you are done. Otherwise you keep the half on which the sign changes. You repeat the procedure. This method is called **bisection** (halving).
+**5. Bisection.** You cannot solve the equation $x^3 + x - 3 = 0$ with a formula. But the intermediate value theorem (Bolzano's theorem) gives you a plan. We have $f(1) = -1 < 0$ and $f(2) = 7 > 0$, so there is a zero on $[1, 2]$. You halve the interval at its midpoint $c = \frac{a + b}{2}$ and calculate $f(c)$. If $f(c) = 0$, then $c$ is a zero and you are done. Otherwise you keep the half on which the sign changes. You repeat the procedure. This method is called **bisection** (halving).
 
 After each step the interval is half as long. After $n$ steps its length is
 
@@ -83,7 +83,7 @@ The function $f(x) = x^3 - 3x + 1$ is given on the interval $[0, 2]$. What can w
 **Iščemo:** the number of zeros on $[0, 2]$ and which values the function certainly takes
 
 :::formula
-Zero theorem: $f$ continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$ ⇒ a zero on $(a, b)$. A continuous function on $[a, b]$ reaches its smallest and its largest value.
+Intermediate value theorem (Bolzano's theorem): $f$ continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$ ⇒ a zero on $(a, b)$. A continuous function on $[a, b]$ reaches its smallest and its largest value.
 :::
 
 **Rešitev:**
@@ -133,9 +133,9 @@ Midpoint of the interval: $c = \dfrac{a + b}{2}$. Keep the half where the values
 
 ### Example 3: hidden interest when buying in instalments
 
-A laptop costs $1000$ €. The shop offers payment in three annual instalments of $370$ €, the first one after one year. What is the annual interest rate $p$, to a tenth of a per cent?
+A laptop costs €$1000$. The shop offers payment in three annual instalments of €$370$, the first one after one year. What is the annual interest rate $p$, to a tenth of a per cent?
 
-**Podatki:** debt $1000$ €, $3$ instalments of $370$ € at the end of each year, compound interest
+**Podatki:** debt €$1000$, $3$ instalments of €$370$ at the end of each year, compound interest
 **Iščemo:** the interest rate $p$ (to $0.1$ %)
 
 :::formula
@@ -150,10 +150,10 @@ $((1000r - 370)r - 370)r - 370 = 0$
 3. Four steps of bisection: $f(1.05) = -0.88 < 0$, $f(1.075) \approx 4.70 > 0$, $f(1.0625) \approx 1.86 > 0$, $f(1.05625) \approx 0.48 > 0$. What remains is $[1.05, 1.05625]$, so $p$ is between $5$ % and $5.625$ %.
 4. We continue with a table on the calculator from $1.05$ with the step $0.001$: $f(1.054) \approx -0.011 < 0$ and $f(1.055) \approx 0.21 > 0$.
 5. For a tenth of a per cent we check the rounding limits $p = 5.35$ % and $p = 5.45$ %: $f(1.0535) \approx -0.12 < 0$ and $f(1.0545) \approx 0.098 > 0$. The zero is on $(1.0535, 1.0545)$.
-6. Check with $r = 1.054$: the debts year by year are $684$ €, approximately $350.94$ € and almost $0$ €.
-7. Answer: the hidden annual interest rate is approximately $5.4$ %. In instalments you pay $1110$ € instead of $1000$ €.
+6. Check with $r = 1.054$: the debts year by year are €$684$, approximately €$350.94$ and almost €$0$.
+7. Answer: the hidden annual interest rate is approximately $5.4$ %. In instalments you pay €$1110$ instead of €$1000$.
 
-### Example 4 – your turn: a point on a curve with a table
+### Example 4: your turn – a point on a curve with a table
 
 On the curve $y = x^3 - 3x + 1$ find the point with $y = 2$ whose $x$ is on the interval $[1, 2]$. Give the x-coordinate to two decimal places.
 
@@ -188,7 +188,7 @@ $g(1.875) \approx -0.033 < 0$, so the zero is on $(1.875, 1.88)$ and rounds to $
 
 - $f$ is **continuous** on $[a, b]$ if it is continuous at every point; the graph has no jumps or holes.
 - A continuous function on $[a, b]$ reaches its smallest and its largest value and takes all the values in between.
-- **Zero theorem:** if $f$ is continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$, it has at least one zero on $(a, b)$.
+- **Intermediate value theorem (Bolzano's theorem):** if $f$ is continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$, it has at least one zero on $(a, b)$.
 - With equal signs or without continuity the theorem tells us nothing.
 
 **Bisection:**
@@ -205,10 +205,10 @@ $$c = \frac{a + b}{2}$$
 *(Higher Level)*
 
 **Formule**
-- $f$ continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$ $\Rightarrow$ at least one zero on $(a, b)$ (by heart)
-- continuous on $[a, b]$: reaches its smallest and its largest value (by heart)
-- $c = \frac{a + b}{2}$ (by heart)
-- length after $n$ steps: $\frac{b - a}{2^n}$ (by heart)
+- $f$ continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$ $\Rightarrow$ at least one zero on $(a, b)$ (learn by heart)
+- continuous on $[a, b]$: reaches its smallest and its largest value (learn by heart)
+- $c = \frac{a + b}{2}$ (learn by heart)
+- length after $n$ steps: $\frac{b - a}{2^n}$ (learn by heart)
 
 **Postopek**
 1. Turn an intersection or a point on a curve into a zero of the difference, e.g. $f(x) - 2$.
@@ -236,14 +236,14 @@ c) Justify that $f$ reaches a smallest value $m$ on the interval $[0, 2]$, and s
 **Rešitev:**
 
 1. a) $f$ is a polynomial, so it is continuous on all real numbers. Values: $f(-3) = -27 + 12 + 1 = -14$, $f(-2) = -8 + 8 + 1 = 1$, $f(0) = 1$, $f(1) = 1 - 4 + 1 = -2$, $f(2) = 8 - 8 + 1 = 1$.
-2. a) The sign changes on the intervals $[-3, -2]$, $[0, 1]$ and $[1, 2]$, so by the zero theorem $f$ has at least one zero on each of them.
+2. a) The sign changes on the intervals $[-3, -2]$, $[0, 1]$ and $[1, 2]$, so by the intermediate value theorem $f$ has at least one zero on each of them.
 3. a) A polynomial of degree three has at most $3$ zeros, so the equation has exactly three solutions, one on each of these intervals.
 4. b) First step: $c_1 = 0.5$ and $f(0.5) = 0.125 - 2 + 1 = -0.875 < 0$. Since $f(0) > 0$, we keep $[0, 0.5]$.
 5. b) Second step: $c_2 = 0.25$ and $f(0.25) = \frac{1}{64} - 1 + 1 = \frac{1}{64} > 0$. Since $f(0.5) < 0$, we keep $[0.25, 0.5]$.
 6. c) $f$ is continuous on the closed interval $[0, 2]$, so it reaches a smallest value $m$ there. Since $1 \in [0, 2]$, $m \le f(1) = -2$.
 7. Answer: a) the solutions lie on $(-3, -2)$, $(0, 1)$ and $(1, 2)$; b) the zero is on $[0.25, 0.5]$; c) a smallest value exists and $m \le -2$.
 
-**Točkovanje:** a) 1 mark for the values with three changes of sign, 1 mark for using the zero theorem and mentioning continuity, 1 mark for the conclusion “exactly three” (a polynomial of degree three has at most three zeros); b) 1 mark for the first step (interval $[0, 0.5]$) and 1 mark for the second step (interval $[0.25, 0.5]$); c) 1 mark for the justification with continuity on a closed interval and 1 mark for $m \le f(1) = -2$.
+**Točkovanje:** a) 1 mark for the values with three changes of sign, 1 mark for using the intermediate value theorem (Bolzano's theorem) and mentioning continuity, 1 mark for the conclusion “exactly three” (a polynomial of degree three has at most three zeros); b) 1 mark for the first step (interval $[0, 0.5]$) and 1 mark for the second step (interval $[0.25, 0.5]$); c) 1 mark for the justification with continuity on a closed interval and 1 mark for $m \le f(1) = -2$.
 
 ### Question 2 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
@@ -258,7 +258,7 @@ e) What is the smallest number of steps of bisection, starting on $[-2, -1]$, ne
 **Rešitev:**
 
 1. a) At $x = 1$ we have $2^1 = 2$ and $3 - 1^2 = 2$, so $T(1, 2)$ is an intersection. The x-coordinates of the intersections are the solutions of the equation $2^x = 3 - x^2$, that is, the zeros of the function $h(x) = 2^x + x^2 - 3$.
-2. b) $h$ is a sum of continuous functions, so it is continuous. $h(-2) = 0.25 + 4 - 3 = 1.25 > 0$ and $h(-1) = 0.5 + 1 - 3 = -1.5 < 0$, so by the zero theorem $h$ has at least one zero on $(-2, -1)$.
+2. b) $h$ is a sum of continuous functions, so it is continuous. $h(-2) = 0.25 + 4 - 3 = 1.25 > 0$ and $h(-1) = 0.5 + 1 - 3 = -1.5 < 0$, so by the intermediate value theorem $h$ has at least one zero on $(-2, -1)$.
 3. c) Since $h(a) > 0$ and $h(b) < 0$, we replace $b$ when $h(c) < 0$, and $a$ when $h(c) > 0$. For each step the interval $[a, b]$, the midpoint $c$ and $h(c)$ are written down:
 
 - step 1: $[-2, -1]$, $c = -1.5$, $h(c) \approx -0.396 < 0$
@@ -271,12 +271,12 @@ e) What is the smallest number of steps of bisection, starting on $[-2, -1]$, ne
 7. e) After $n$ steps the length is $\frac{1}{2^n}$. We need $2^n > 200$: $2^7 = 128$ is too little, $2^8 = 256$ is enough, so $8$ steps.
 8. Answer: a) $h(x) = 2^x + x^2 - 3$; b) $h(-2) > 0$ and $h(-1) < 0$, so there is a zero on $(-2, -1)$; c) after three steps of bisection the x-coordinate is on $[-1.75, -1.625]$; d) the x-coordinate of the intersection on $[-2, -1]$ is $x \approx -1.64$; e) for a length below $0.005$, $8$ steps are needed.
 
-**Točkovanje:** a) 1 mark for checking the intersection $T(1, 2)$ and 1 mark for $h(x) = 2^x + x^2 - 3$ (or $3 - x^2 - 2^x$); b) 1 mark for the values $h(-2)$ and $h(-1)$ with different signs and 1 mark for the justification with continuity and the zero theorem; c) 1 mark for each of the three correctly performed steps (midpoint, sign, new interval); d) 1 mark for the interval $(-1.64, -1.63)$ with values of $h$ of different signs and 1 mark for checking the limit $-1.635$ (or another correct justification of the rounding) and the result $x \approx -1.64$; e) 1 mark for $8$ steps.
+**Točkovanje:** a) 1 mark for checking the intersection $T(1, 2)$ and 1 mark for $h(x) = 2^x + x^2 - 3$ (or $3 - x^2 - 2^x$); b) 1 mark for the values $h(-2)$ and $h(-1)$ with different signs and 1 mark for the justification with continuity and the intermediate value theorem (Bolzano's theorem); c) 1 mark for each of the three correctly performed steps (midpoint, sign, new interval); d) 1 mark for the interval $(-1.64, -1.63)$ with values of $h$ of different signs and 1 mark for checking the limit $-1.635$ (or another correct justification of the rounding) and the result $x \approx -1.64$; e) 1 mark for $8$ steps.
 
 ### Oral question 1
 
 :::premisli
-(Higher Level) State the theorem on the zero of a continuous function and explain why both conditions of the theorem are necessary.
+(Higher Level) State the intermediate value theorem for a zero of a continuous function (Bolzano's theorem) and explain why both conditions of the theorem are necessary.
 ---
 If a function $f$ is continuous on a closed interval $[a, b]$ and $f(a) \cdot f(b) < 0$, then $f$ has at least one zero on the open interval $(a, b)$. Without continuity the theorem does not hold, because a function can jump from a negative value to a positive one and never reach zero, like the function that on $[-1, 1]$ equals $-1$ for $x < 0$ and $1$ for $x \ge 0$. Without the condition of different signs the conclusion does not hold either: $f(x) = x^2 + 1$ is continuous on $[-1, 1]$, has equal signs at the endpoints and has no zero, while the function $x^2$ has a zero on the same interval with equal signs, so in this case the theorem tells us nothing. The theorem guarantees at least one zero, not exactly one.
 :::
@@ -299,7 +299,7 @@ We start with an interval $[a, b]$ on which $f$ is continuous and has values of 
 
 ## Drugače: Kot zgodba
 
-Maja is playing a game from a television show: she has to guess the price of a bicycle. She knows only that the price is a whole number of euros, higher than $200$ € and at most $264$ €. Maja asks: “Is it more expensive than $232$ €?” “Yes.” The price is now between $233$ € and $264$ €. She asks the next question in the middle again: “Is it more expensive than $248$ €?” “No.” Only $233$ € to $248$ € remain.
+Maja is playing a game from a television show: she has to guess the price of a bicycle. She knows only that the price is a whole number of euros, higher than €$200$ and at most €$264$. Maja asks: “Is it more expensive than €$232$?” “Yes.” The price is now between €$233$ and €$264$. She asks the next question in the middle again: “Is it more expensive than €$248$?” “No.” Only €$233$ to €$248$ remain.
 
 Every answer halves the list of possible prices. At the start there are $64$ possibilities, after six questions one is left, because $\frac{64}{2^6} = 1$. Anyone guessing price by price would need up to $64$ questions.
 

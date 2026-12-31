@@ -140,7 +140,7 @@ $P = p \cdot Z$; sustainable if the condition $S \le P$ holds; $D = P \cdot c_{\
 3. Sustainably the owner can sell at most $72\,\mathrm{m^3}$: $D = 72 \cdot 60 = 4\,320$, so €$4\,320$.
 4. Answer: felling $100\,\mathrm{m^3}$ is not sustainable. It would bring in €$6\,000$ per year, but the forest would shrink. The sustainable income is at most €$4\,320$ per year.
 
-### Example 4: now you
+### Example 4: your turn
 
 A person needs about $10\,000\,\mathrm{kJ}$ of energy per day. A wheat field gives about $10\,000\,\mathrm{kJ}$ of edible grain per square metre per year. How much field does one person need for a year if they eat only bread? How much if they get all their energy from the meat of animals fed on this wheat, with a transfer of $10\,\%$?
 

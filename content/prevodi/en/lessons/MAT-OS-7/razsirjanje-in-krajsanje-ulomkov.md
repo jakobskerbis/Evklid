@@ -11,7 +11,7 @@ Scribes in ancient Egypt measured grain, flour and ingredients for medicines wit
 
 In work like this a question soon comes up. An assistant measures out two quarters of a measure. Is this the same as one half? Does the patient get the same amount of medicine? The answer is yes: we can write the same quantity with different fractions.
 
-Today the same question is solved by a nurse who breaks a tablet along its grooves, or by a pharmacist who measures out syrup with a measuring spoon. When you can expand and simplify a fraction, you quickly recognise when two different ways of writing mean the same thing. You will also need this for comparing fractions and for adding fractions with different denominators.
+Today the same question is solved by a nurse who breaks a tablet along its grooves, or by a pharmacist who measures out syrup with a measuring spoon. When you can write equivalent fractions and simplify a fraction, you quickly recognise when two different ways of writing mean the same thing. You will also need this for comparing fractions and for adding fractions with different denominators.
 
 ## Razlaga
 
@@ -34,27 +34,27 @@ You mark $\dfrac{3}{4}$ on a number line. Will $\dfrac{6}{8}$ be to the left of 
 At the same point. If you cut every quarter in half, you get eighths. So three quarters are six eighths, and the length does not change.
 :::
 
-**Expanding: we cut the pieces.** Take the strip with $\dfrac{2}{4}$ and cut each piece into $3$ smaller ones. There are now $4 \cdot 3 = 12$ pieces, $2 \cdot 3 = 6$ of them coloured. The coloured length has stayed the same, so $\dfrac{2}{4} = \dfrac{6}{12}$. The number of all the pieces and the number of coloured ones were multiplied by the same number. We call this **expanding** a fraction.
+**Equivalent fractions: we cut the pieces.** Take the strip with $\dfrac{2}{4}$ and cut each piece into $3$ smaller ones. There are now $4 \cdot 3 = 12$ pieces, $2 \cdot 3 = 6$ of them coloured. The coloured length has stayed the same, so $\dfrac{2}{4} = \dfrac{6}{12}$. The number of all the pieces and the number of coloured ones were multiplied by the same number. We have multiplied the numerator and the denominator by the same number and written an **equivalent fraction**.
 
 **Simplifying: we glue the pieces together.** It also works in the other direction. For $\dfrac{6}{12}$ we can glue together $2$ neighbouring pieces at a time and get $\dfrac{3}{6}$. Or we can glue together $6$ pieces at a time and get $\dfrac{1}{2}$. This is **simplifying**.
 
-But for $\dfrac{6}{12}$ it does not work with $4$ pieces at a time. We could divide all $12$ pieces into $3$ groups, but not the $6$ coloured ones: one group would be half coloured. So we simplify only by a **common divisor** of the numerator and the denominator.
+But for $\dfrac{6}{12}$ it does not work with $4$ pieces at a time. We could divide all $12$ pieces into $3$ groups, but not the $6$ coloured ones: one group would be half coloured. So we simplify only by a **common factor** of the numerator and the denominator.
 
-**A fraction in its simplest form.** When we can no longer glue the pieces together, the fraction is **in its simplest form**. The numerator and the denominator then have no common divisor greater than $1$ (they are coprime numbers). The fraction $\dfrac{1}{2}$ is in its simplest form, $\dfrac{6}{12}$ is not. We get to the simplest form fastest if we glue together as many pieces at a time as the greatest common divisor: $D(6, 12) = 6$, so in one step we get $\dfrac{1}{2}$.
+**A fraction in its simplest form.** When we can no longer glue the pieces together, the fraction is **in its simplest form**. The numerator and the denominator then have no common factor greater than $1$ (they are coprime numbers). The fraction $\dfrac{1}{2}$ is in its simplest form, $\dfrac{6}{12}$ is not. We get to the simplest form fastest if we glue together as many pieces at a time as the highest common factor (HCF), written D(a, b): $D(6, 12) = 6$, so in one step we get $\dfrac{1}{2}$.
 
 :::premisli
 You simplify the fraction $\dfrac{12}{18}$ by $2$ and get $\dfrac{6}{9}$. Is this fraction already in its simplest form? Why?
 ---
-No. The numbers $6$ and $9$ are still divisible by $3$, so $\dfrac{6}{9} = \dfrac{2}{3}$. The number $2$ is a common divisor, but not the greatest: $D(12, 18) = 6$. By dividing by $6$ you would get to $\dfrac{2}{3}$ in one step.
+No. The numbers $6$ and $9$ are still divisible by $3$, so $\dfrac{6}{9} = \dfrac{2}{3}$. The number $2$ is a common factor, but not the highest: $D(12, 18) = 6$. By dividing by $6$ you would get to $\dfrac{2}{3}$ in one step.
 :::
 
 In the simulation below (“Expanding and simplifying fractions”), set the numerator to $3$ and the denominator to $4$, then click “Expand by 2”. Watch the coloured part of the circle and the point on the number line: both stay in place, only the number and the size of the pieces change. Then set $\dfrac{8}{12}$ and click “Simplify”.
 
-**Writing it with symbols.** What we did with strips we can write in a short way. Expanding by a number $n \ne 0$:
+**Writing it with symbols.** What we did with strips we can write in a short way. An equivalent fraction, multiplying by a number $n \ne 0$:
 
 $$\frac{a}{b} = \frac{a \cdot n}{b \cdot n}$$
 
-Simplifying by a common divisor $n$ of the numerator and the denominator:
+Simplifying by a common factor $n$ of the numerator and the denominator:
 
 $$\frac{a}{b} = \frac{a : n}{b : n}$$
 
@@ -70,7 +70,7 @@ An infusion bottle has a scale with $20$ equal divisions. A patient should recei
 **Iščemo:** the number of divisions $x$ for which $\dfrac{3}{4} = \dfrac{x}{20}$
 
 :::formula
-Expanding: $\dfrac{a}{b} = \dfrac{a \cdot n}{b \cdot n}$
+Equivalent fraction: $\dfrac{a}{b} = \dfrac{a \cdot n}{b \cdot n}$
 :::
 
 **Rešitev:**
@@ -89,7 +89,7 @@ An adult has $32$ permanent teeth, and $12$ of them are molars. What part of all
 **Iščemo:** the part that are molars as a fraction in its simplest form
 
 :::formula
-Simplifying by the greatest common divisor: $\dfrac{a}{b} = \dfrac{a : D(a, b)}{b : D(a, b)}$
+Simplifying by the highest common factor (HCF): $\dfrac{a}{b} = \dfrac{a : D(a, b)}{b : D(a, b)}$
 :::
 
 **Rešitev:**
@@ -120,7 +120,7 @@ Two fractions are equivalent if they simplify to the same fraction in its simple
 4. The simplest forms are equal, so the proportions are equivalent.
 5. Answer: yes, on both days $2$ out of every $5$ donors had group A.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A newborn baby sleeps approximately $16$ hours a day. What part of a day ($24$ hours) is this? Write it as a fraction in its simplest form.
 
@@ -146,25 +146,25 @@ $\dfrac{16 : 8}{24 : 8} = \dfrac{2}{3}$. A newborn baby sleeps for approximately
 ## Pogoste napake
 
 - **Only the denominator is multiplied.** “I need twelfths, so $\dfrac{2}{3} = \dfrac{2}{12}$.” In this way you made the pieces smaller, but you did not increase their number. $\dfrac{2}{12}$ is only a quarter of the value of $\dfrac{2}{3}$. Correction: whatever you do to the denominator, do to the numerator too, $\dfrac{2}{3} = \dfrac{8}{12}$.
-- **Adding instead of multiplying.** “I add $2$ to both: $\dfrac{1}{2} = \dfrac{3}{4}$.” But on a strip $\dfrac{3}{4}$ covers more than $\dfrac{1}{2}$. Expanding means cutting every piece into an equal number of parts, and that is multiplication. Correction: expand by multiplying, simplify by dividing.
+- **Adding instead of multiplying.** “I add $2$ to both: $\dfrac{1}{2} = \dfrac{3}{4}$.” But on a strip $\dfrac{3}{4}$ covers more than $\dfrac{1}{2}$. Writing an equivalent fraction means cutting every piece into an equal number of parts, and that is multiplication. Correction: multiply the numerator and the denominator to get an equivalent fraction, divide them to simplify.
 - **Cancelling terms of a sum.** In $\dfrac{2 + 3}{2 + 5}$ a pupil crosses out both twos and gets $\dfrac{3}{5}$. But $\dfrac{2 + 3}{2 + 5} = \dfrac{5}{7}$, which is not $\dfrac{3}{5}$. You can simplify only if you divide the *whole* numerator and the *whole* denominator by the same number.
-- **Stopping too early.** $\dfrac{24}{36} = \dfrac{12}{18}$ is correct, but the fraction is not in its simplest form yet. Correction: divide by $D(24, 36) = 12$ and you get $\dfrac{2}{3}$, or check after every step whether the numbers still have a common divisor.
+- **Stopping too early.** $\dfrac{24}{36} = \dfrac{12}{18}$ is correct, but the fraction is not in its simplest form yet. Correction: divide by $D(24, 36) = 12$ and you get $\dfrac{2}{3}$, or check after every step whether the numbers still have a common factor.
 - **Larger numbers, a larger fraction.** “$\dfrac{15}{20}$ is more than $\dfrac{3}{4}$, because the numbers are larger.” On a strip they cover the same length, only the pieces are smaller. Correction: compare the values using the simplest form.
 
 ## Povzetek
 
 - Equivalent fractions have the same value but are written differently. On a strip or a number line they cover the same length.
-- Expanding: we multiply the numerator and the denominator by the same number ($\ne 0$).
-- Simplifying: we divide the numerator and the denominator by the same common divisor.
-- A fraction in its simplest form has no common divisor of the numerator and the denominator greater than $1$.
-- We get to the simplest form by dividing by the greatest common divisor.
+- Equivalent fraction: we multiply the numerator and the denominator by the same number ($\ne 0$).
+- Simplifying: we divide the numerator and the denominator by the same common factor.
+- A fraction in its simplest form has no common factor of the numerator and the denominator greater than $1$.
+- We get to the simplest form by dividing by the highest common factor (HCF).
 - We check whether two fractions are equivalent by simplifying both to their simplest form.
 
 ## Drugače: Z analogijo
 
 You can draw the same picture with large or with tiny squares (pixels). Take a small flag that is red on the left half and white on the right. You can draw it with $2$ large squares: $1$ out of $2$ is red.
 
-If you divide each square into $4$ smaller ones, you have $8$ squares. $4$ out of $8$ are red. The picture is the same, only the grid is finer: $\dfrac{1}{2} = \dfrac{4}{8}$. This is expanding.
+If you divide each square into $4$ smaller ones, you have $8$ squares. $4$ out of $8$ are red. The picture is the same, only the grid is finer: $\dfrac{1}{2} = \dfrac{4}{8}$. This is an equivalent fraction.
 
 Simplifying is the opposite direction: you join small squares into larger ones. But you may join them only so that no larger square is half red and half white. A fraction in its simplest form is the coarsest grid that still shows the picture without a mistake.
 
@@ -178,7 +178,7 @@ $$\frac{6}{12} = \frac{6 : 6}{12 : 6} = \frac{1}{2}$$
 
 **The clock.** $30$ minutes out of $60$ is $\dfrac{30}{60} = \dfrac{1}{2}$ of an hour. $15$ minutes is $\dfrac{15}{60} = \dfrac{1}{4}$ of an hour. So you simplify fractions every day without realising it.
 
-**A recipe.** A recipe needs $\dfrac{1}{2}$ of a cup of flour, but you only have a measure for $\dfrac{1}{4}$ of a cup. You expand the fraction: $\dfrac{1}{2} = \dfrac{2}{4}$, so you have to fill the measure twice.
+**A recipe.** A recipe needs $\dfrac{1}{2}$ of a cup of flour, but you only have a measure for $\dfrac{1}{4}$ of a cup. You write an equivalent fraction: $\dfrac{1}{2} = \dfrac{2}{4}$, so you have to fill the measure twice.
 
 ## Drugače: Korak za korakom s številkami
 
@@ -188,13 +188,13 @@ Simplifying the fraction $\dfrac{18}{48}$ with divisibility rules:
 |---|---|---|
 | 1 | Both numbers are even, so we divide by $2$. | $\dfrac{9}{24}$ |
 | 2 | The digit sum of $9$ is $9$, and of $24$ it is $6$. Both are divisible by $3$. | $\dfrac{3}{8}$ |
-| 3 | $3$ and $8$ have no common divisor greater than $1$. | simplest form |
+| 3 | $3$ and $8$ have no common factor greater than $1$. | simplest form |
 
 In one step: $D(18, 48) = 6$, so $\dfrac{18 : 6}{48 : 6} = \dfrac{3}{8}$.
 
 ## Drugače: Bolj natančno
 
-Why does the value of a fraction not change when we expand it? The fraction $\dfrac{a}{b}$ is the quotient $a : b$. A quotient does not change if we multiply the dividend and the divisor by the same number $n \ne 0$:
+Why does the value of a fraction not change when we write it as an equivalent fraction? The fraction $\dfrac{a}{b}$ is the quotient $a : b$. A quotient does not change if we multiply the dividend and the divisor by the same number $n \ne 0$:
 
 $$\frac{a \cdot n}{b \cdot n} = \frac{a}{b} \cdot \frac{n}{n} = \frac{a}{b} \cdot 1$$
 
@@ -212,13 +212,13 @@ Two fractions $\dfrac{a}{b}$ and $\dfrac{c}{d}$ are equivalent exactly when $a \
 ~ It would decrease to one third if you multiplied only the denominator by $3$. Because you multiply the numerator too, the two effects cancel out.
 - It increases by $3$.
 ~ Multiplying is not adding. Because you multiply both parts by the same number, the value does not change at all.
-> This is expanding: $\dfrac{a \cdot 3}{b \cdot 3} = \dfrac{a}{b}$. We cut every piece into $3$ parts, so there are three times as many pieces, but they are three times smaller.
+> This is an equivalent fraction: $\dfrac{a \cdot 3}{b \cdot 3} = \dfrac{a}{b}$. We cut every piece into $3$ parts, so there are three times as many pieces, but they are three times smaller.
 
 ? Three of the fractions are equivalent to $\dfrac{2}{5}$, one does not belong. Which one?
 - $\dfrac{4}{10}$
-~ $\dfrac{4}{10}$ is $\dfrac{2}{5}$ expanded by $2$, so it belongs.
+~ $\dfrac{4}{10}$ is $\dfrac{2}{5}$ with the numerator and the denominator multiplied by $2$, so it belongs.
 - $\dfrac{14}{35}$
-~ $14 = 2 \cdot 7$ and $35 = 5 \cdot 7$. This is $\dfrac{2}{5}$ expanded by $7$; do not let the unusual factor confuse you.
+~ $14 = 2 \cdot 7$ and $35 = 5 \cdot 7$. This is $\dfrac{2}{5}$ with the numerator and the denominator multiplied by $7$; do not let the unusual factor confuse you.
 + $\dfrac{6}{12}$
 - $\dfrac{10}{25}$
 ~ Simplify by $5$ and you get $\dfrac{2}{5}$. It belongs.
@@ -228,11 +228,11 @@ Two fractions $\dfrac{a}{b}$ and $\dfrac{c}{d}$ are equivalent exactly when $a \
 - Step 1
 ~ $36 : 2 = 18$ and $48 : 2 = 24$. Both numbers are even, so dividing by $2$ is allowed.
 - Step 2
-~ $18 : 3 = 6$ and $24 : 3 = 8$. $3$ is also a common divisor, so the step is correct.
+~ $18 : 3 = 6$ and $24 : 3 = 8$. $3$ is also a common factor, so the step is correct.
 + Step 3
 - None, everything is right.
 ~ The numbers $6$ and $8$ are still both even, so the fraction is not in its simplest form yet.
-> $6$ and $8$ have the common divisor $2$, so $\dfrac{6}{8} = \dfrac{3}{4}$. In one step: $D(36, 48) = 12$ and $\dfrac{36 : 12}{48 : 12} = \dfrac{3}{4}$.
+> $6$ and $8$ have the common factor $2$, so $\dfrac{6}{8} = \dfrac{3}{4}$. In one step: $D(36, 48) = 12$ and $\dfrac{36 : 12}{48 : 12} = \dfrac{3}{4}$.
 
 ? Write the fraction $\dfrac{42}{56}$ in its simplest form.
 - $\dfrac{21}{28}$
@@ -255,6 +255,6 @@ Two fractions $\dfrac{a}{b}$ and $\dfrac{c}{d}$ are equivalent exactly when $a \
 :::simboli
 a | numerator | |
 b | denominator | | | b ≠ 0
-n | number by which we expand or simplify | | | n ≠ 0; when simplifying, a common divisor of a and b
-D | greatest common divisor | | | simplifying by D(a, b) gives the simplest form
+n | number by which we multiply or divide the numerator and the denominator | | | n ≠ 0; when simplifying, a common factor of a and b
+D | highest common factor (HCF) | | | simplifying by D(a, b) gives the simplest form
 :::

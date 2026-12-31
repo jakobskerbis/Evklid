@@ -63,7 +63,7 @@ We have already used additivity: in block 5 we divided the interval at the zero 
 
 **7. Area between curves.** If on the interval $[a, b]$ the graph of $g$ is always above the graph of $f$, the area in between is $\int_a^b \bigl(g(x) - f(x)\bigr)\,dx$: upper minus lower. This is because the thin strip at $x$ has height $g(x) - f(x)$, no matter where the $x$-axis lies.
 
-**8. Volume of a solid of revolution (higher level).** We rotate the graph of $f$ about the $x$-axis. The result is a **solid of revolution**, a body like a vase or a ball. Imagine cutting it into thin slices like a salami. Each slice is almost a cylinder with radius $f(x)$ and thickness $dx$, and its volume is $\pi f(x)^2\,dx$. We add up all the slices:
+**8. Volume of a solid of revolution (Higher Level).** We rotate the graph of $f$ about the $x$-axis. The result is a **solid of revolution**, a body like a vase or a ball. Imagine cutting it into thin slices like a salami. Each slice is almost a cylinder with radius $f(x)$ and thickness $dx$, and its volume is $\pi f(x)^2\,dx$. We add up all the slices:
 
 $$V = \pi \int_a^b f(x)^2\,dx$$
 
@@ -132,7 +132,7 @@ $\int_a^b f\,dx + \int_b^c f\,dx = \int_a^c f\,dx$, $\quad \int_b^a f\,dx = -\in
 7. c) We add: $\frac{1}{2} + 2 = \frac{5}{2}$. Check with shapes: under the graph there are two triangles with areas $\frac{1 \cdot 1}{2}$ and $\frac{2 \cdot 2}{2}$.
 8. Answer: a) $6$; b) $-18$; c) $\frac{5}{2}$.
 
-### Example 4 (harder, higher level): the volume of a rugby ball
+### Example 4 (harder, Higher Level): the volume of a rugby ball
 
 A rugby ball is $30\,\mathrm{cm}$ long and has a diameter of $18\,\mathrm{cm}$ in the middle. We describe its outline with the parabola $f(x) = 9 - \frac{x^2}{25}$ for $-15 \le x \le 15$ (everything in centimetres). How many litres of air are in the ball?
 
@@ -154,7 +154,7 @@ $V = \pi \int_{-15}^{15} f(x)^2\,dx$
 7. Since $1\,\mathrm{L} = 1000\,\mathrm{cm^3}$, $V \approx 4.07\,\mathrm{L}$.
 8. Answer: there are approximately $4.1$ litres of air in the ball.
 
-### Example 5 (higher level): now you
+### Example 5 (Higher Level): your turn
 
 At training they have plastic cones $30\,\mathrm{cm}$ high with a base radius of $10\,\mathrm{cm}$. To stop the wind from blowing them away, they fill them with sand. How much sand goes into one cone?
 
@@ -182,7 +182,7 @@ $\int_0^{30} \frac{x^2}{9}\,dx = \frac{x^3}{27}\Big|_0^{30} = \frac{27000}{27} =
 - **The integral is simply the area.** “I calculated $\int_0^4 f(x)\,dx$, so this is the area.” If the graph crosses the axis, the parts below the axis are subtracted (in Example 2 you would get $-\frac{20}{3}$ instead of $\frac{34}{3}$). First find the zeros, integrate part by part and add the absolute values.
 - **The limits in the wrong order.** $F(a) - F(b)$ gives a result with the opposite sign. It is always “upper minus lower”: $F(b) - F(a)$.
 - **$F(0)$ is always $0$.** This is true for powers with a natural exponent, but not for other functions: for $F(x) = -\cos x$, $F(0) = -1$, and for $F(x) = e^x$, $F(0) = 1$. Always calculate the lower limit.
-- **Volume without the square (higher level).** Anyone who writes $V = \pi \int_a^b f(x)\,dx$ gives the slice the area $\pi r$ instead of the area of a circle $\pi r^2$. A slice is a cylinder with base area $\pi f(x)^2$, so $f$ goes under the integral squared. A check with a cone helps: the formula must give $\frac{\pi r^2 h}{3}$.
+- **Volume without the square (Higher Level).** Anyone who writes $V = \pi \int_a^b f(x)\,dx$ gives the slice the area $\pi r$ instead of the area of a circle $\pi r^2$. A slice is a cylinder with base area $\pi f(x)^2$, so $f$ goes under the integral squared. A check with a cone helps: the formula must give $\frac{\pi r^2 h}{3}$.
 - **Lower minus upper for the area between curves.** The result is negative. Always subtract: the graph that is higher minus the graph that is lower.
 
 ## Povzetek
@@ -207,7 +207,7 @@ $$\int_a^b f\,dx + \int_b^c f\,dx = \int_a^c f\,dx$$
 
 - The integral of a sum is the sum of the integrals; we take a constant factor outside.
 
-**Volume of a solid of revolution** about the $x$-axis (higher level):
+**Volume of a solid of revolution** about the $x$-axis (Higher Level):
 
 $$V = \pi \int_a^b f(x)^2\,dx$$
 
@@ -218,11 +218,11 @@ $$s = \int_{t_1}^{t_2} v(t)\,dt$$
 ## Ponovitev
 
 **Formule**
-- $\int_a^b f(x)\,dx = F(b) - F(a)$ (by heart)
-- $\int_b^a f\,dx = -\int_a^b f\,dx$ (by heart)
-- $\int_a^b f\,dx + \int_b^c f\,dx = \int_a^c f\,dx$ (by heart)
-- Between curves: $\int_a^b (g - f)\,dx$, $g$ on top (by heart)
-- $V = \pi \int_a^b f(x)^2\,dx$ (formula sheet, higher level)
+- $\int_a^b f(x)\,dx = F(b) - F(a)$ (learn by heart)
+- $\int_b^a f\,dx = -\int_a^b f\,dx$ (learn by heart)
+- $\int_a^b f\,dx + \int_b^c f\,dx = \int_a^c f\,dx$ (learn by heart)
+- Between curves: $\int_a^b (g - f)\,dx$, $g$ on top (learn by heart)
+- $V = \pi \int_a^b f(x)^2\,dx$ (formula sheet, Higher Level)
 
 **Postopek**
 1. Find the zeros of the function or the intersections of the graphs.
@@ -273,7 +273,7 @@ c) Calculate the area of the region bounded by the graph of the function $g$ and
 
 **Točkovanje:** a) 1 mark for the x-coordinates $-2$ and $1$, 1 mark for both intersections; b) 1 mark for the integral of the difference (upper minus lower) with limits $-2$ and $1$, 1 mark for the antiderivative, 1 mark for $p = \frac{9}{2}$; c) 1 mark for the limits $-2$ and $2$, 1 mark for $\frac{32}{3}$, 1 mark for the fraction $\frac{27}{64}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (with a calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 The inside of a container has the shape of the solid of revolution formed when the graph of the function $f(x) = \frac{12}{\sqrt{x}}$ on the interval $[4, 16]$ is rotated about the $x$-axis. The unit on both axes is $1\,\mathrm{cm}$.
 
@@ -317,7 +317,7 @@ If $F$ is any antiderivative of a continuous function $f$ on the interval $[a, b
 ### Oral question 3
 
 :::premisli
-(higher level) Derive the formula for the volume of the solid of revolution formed when the graph of a function $f$ on the interval $[a, b]$ is rotated about the $x$-axis.
+(Higher Level) Derive the formula for the volume of the solid of revolution formed when the graph of a function $f$ on the interval $[a, b]$ is rotated about the $x$-axis.
 ---
 We cut the solid of revolution into thin slices of thickness $dx$ with planes perpendicular to the $x$-axis. The slice at $x$ is approximately a cylinder with radius $\lvert f(x)\rvert$, so its volume is $\pi f(x)^2\,dx$. The volume of the solid of revolution is the sum of the volumes of all the slices, and in the limit the definite integral $V = \pi \int_a^b f(x)^2\,dx$.
 :::
@@ -328,7 +328,7 @@ Picture the odometer and the speedometer in a car. The speedometer shows $f$ and
 
 How far did you drive between two moments? You do not add up speeds; you look at the odometer at the end and at the start and subtract: $F(b) - F(a)$. It does not matter whether the odometer showed $0$ or $85\,000\,\mathrm{km}$ at the start. That initial value is the constant $C$, which is lost in the subtraction.
 
-(higher level) The volume of a solid of revolution is like a pile of coins of different sizes stacked into a column. Each coin is a thin cylinder; you get the volume of the column by adding up the areas of all the circles multiplied by the thickness of a coin.
+(Higher Level) The volume of a solid of revolution is like a pile of coins of different sizes stacked into a column. Each coin is a thin cylinder; you get the volume of the column by adding up the areas of all the circles multiplied by the thickness of a coin.
 
 ## Drugače: Iz vsakdanjega življenja
 
@@ -336,7 +336,7 @@ A sports watch with GPS records your speed every second. It calculates the dista
 
 A cycling app calculates the energy used in a similar way: power in watts times time, added up every second. Energy is the area under the power graph.
 
-(higher level) You do not have to look far for solids of revolution either: a glass, a vase or a cup for the winner of a tournament is made on a lathe, which rotates the outline about an axis. You calculate the amount of water that goes into the cup with $V = \pi \int_a^b f(x)^2\,dx$, where $f$ is the inner outline.
+(Higher Level) You do not have to look far for solids of revolution either: a glass, a vase or a cup for the winner of a tournament is made on a lathe, which rotates the outline about an axis. You calculate the amount of water that goes into the cup with $V = \pi \int_a^b f(x)^2\,dx$, where $f$ is the inner outline.
 
 ## Preveri se
 
@@ -358,7 +358,7 @@ A cycling app calculates the energy used in a similar way: power in watts times 
 ~ Equal limits mean a region of equal width, but the heights of the graphs are different.
 > On $(0, 1)$ the graph of $x^3$ lies below the graph of $x^2$, and that below the graph of $x$. Indeed: $I_3 = \frac{1}{4}$, $I_2 = \frac{1}{3}$, $I_1 = \frac{1}{2}$.
 
-? (higher level) What happens to the volume of a solid of revolution if you double all the values of the function $f$ (the outline is twice as far from the axis) while the limits stay the same?
+? (Higher Level) What happens to the volume of a solid of revolution if you double all the values of the function $f$ (the outline is twice as far from the axis) while the limits stay the same?
 - It doubles.
 ~ That would be so for the area under the graph. For a solid of revolution there is $f^2$ under the integral, not $f$.
 + It becomes four times as large.

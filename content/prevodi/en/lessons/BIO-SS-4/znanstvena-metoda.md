@@ -136,7 +136,7 @@ proportion $= \dfrac{\text{number of people with headaches}}{\text{group size}}$
 7. The cause would be tested by an experiment: for two weeks a randomly chosen half limits phone use to 1 hour a day, the other half does not; we count the days with a headache.
 8. Answer: the numbers are right, the headline is not. The study shows an association, not a cause.
 
-### Example 4: now you
+### Example 4: your turn
 
 Does an “anti-radiation” sticker on a phone reduce the radiation received by the head? You find four sources. A: the website of the sticker's manufacturer, “clinically proven, 99% less radiation”, with no study cited. B: a paper in a peer-reviewed journal, with a description of the measurements; the sticker did not reduce the radiation. C: a story on a news site that summarises and cites source B. D: a comment on a forum, “Since I've had it, my head doesn't hurt any more.”
 

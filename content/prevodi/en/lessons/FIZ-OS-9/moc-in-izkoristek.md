@@ -121,7 +121,7 @@ $\eta = \dfrac{A_\text{useful}}{A_\text{input}}$, so $A_\text{input} = \dfrac{A_
 4. The heat is what remains: $135\,000\,\text{J} - 27\,000\,\text{J} = 108\,000\,\text{J}$.
 5. Answer: the body uses $135\,\text{kJ}$ of energy from food, of which $108\,\text{kJ}$ turns into heat, which is why Mrs Marija sweats.
 
-### Example 4: now you
+### Example 4: your turn
 
 A hospital lift raises a bed with a patient ($300\,\text{kg}$ in total) by $12\,\text{m}$ in $20\,\text{s}$. The motor receives a power of $3\,\mathrm{kW}$ from the mains. What is the useful power and what is the efficiency of the motor? $g = 10\,\frac{\text{N}}{\text{kg}}$.
 

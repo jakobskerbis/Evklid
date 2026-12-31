@@ -17,7 +17,7 @@ The sticker and the bracket look very different, but they hide the same idea: **
 **1. Picture.** The graphic designer also printed the logo from the sticker on a leaflet, twice as large.
 
 :::risba skica
-opis: Two right-angled triangles. On the left the sticker with legs 4 cm and 3 cm and hypotenuse 5 cm. On the right the leaflet with legs 8 cm and 6 cm and hypotenuse 10 cm. Both have the right angle at the bottom left and an equally sloping hypotenuse.
+opis: Two right-angled triangles. On the left the sticker with shorter sides 4 cm and 3 cm and hypotenuse 5 cm. On the right the leaflet with shorter sides 8 cm and 6 cm and hypotenuse 10 cm. Both have the right angle at the bottom left and an equally sloping hypotenuse.
 območje: 0; 0 .. 17; 8,5
 enota: 18
 lik: 1,5; 1 -> 5,5; 1 -> 1,5; 4 | modra zaprto
@@ -73,7 +73,7 @@ $$\frac{a'}{a} = \frac{b'}{b} = \frac{c'}{c} = k$$
 - **AA:** two pairs of corresponding angles are equal.
 - **SSS:** all three pairs of corresponding sides are in the same ratio: $\dfrac{a'}{a} = \dfrac{b'}{b} = \dfrac{c'}{c}$.
 - **SAS:** two pairs of corresponding sides are in the same ratio and the angles between them are equal.
-- **SsA:** two pairs of corresponding sides are in the same ratio and the angles opposite the longer of these two sides are equal.
+- **SSA:** two pairs of corresponding sides are in the same ratio and the angles opposite the longer of these two sides are equal.
 
 :::premisli
 Why are two pairs of angles enough in the AA criterion? What about the third angle?
@@ -145,7 +145,7 @@ $k = \dfrac{c'}{c}$, $o' = k \cdot o$, price $=$ length in metres $\cdot$ price 
 5. Price: $3.6 \cdot 6 = 21.6$, so $21.60\,€$.
 6. Answer: the strip costs $21.60\,€$.
 
-### Example 4 – your turn: the height of a pole from its shadow
+### Example 4: your turn – the height of a pole from its shadow
 
 In front of the shop stands an advertising pole. The owner would like to hang a flag at the top, so he needs its height. A stick $1.5\,\text{m}$ tall casts a shadow $2\,\text{m}$ long. At the same time the pole casts a shadow $12\,\text{m}$ long. How tall is the pole?
 
@@ -180,7 +180,7 @@ $h = 6 \cdot 1.5\,\text{m} = 9\,\text{m}$. The pole is $6$ times taller than the
 
 - Two triangles are similar if their corresponding angles are equal and their corresponding sides are proportional: same shape, possibly different size.
 - Similarity ratio $k = \dfrac{a'}{a} = \dfrac{b'}{b} = \dfrac{c'}{c}$; $k > 1$ enlargement, $k < 1$ reduction, $k = 1$ congruence.
-- We prove similarity with the criteria AA, SSS, SAS, SsA.
+- We prove similarity with the criteria AA, SSS, SAS, SSA.
 - Corresponding sides lie opposite equal angles; the shortest corresponds to the shortest.
 - All lengths, including the perimeter, are multiplied by $k$; we do not add the same number to the sides.
 - With similarity we measure heights from shadows and calculate the sizes of enlargements.
@@ -203,14 +203,14 @@ Or like a recipe. If you convert a pancake recipe for $4$ people to $8$ people, 
 
 **Why are two angles enough (AA)?** When you know two angles of a triangle, the third is completely determined: $\gamma = 180^\circ - \alpha - \beta$. So if two triangles have two equal angles, all three are equal. And triangles with equal angles have the same shape, since the shape of a triangle is determined by its angles. They can differ only in size, so their sides are proportional.
 
-**Why is it not enough for only two ratios to match?** Take the triangle $4, 6, 8$. A second triangle has its first two sides $6$ and $9$, so in the ratio $1.5$. Its third side is not necessarily $12$. It can also be $13$; then $\dfrac{13}{8} = 1.625$ and the triangles are not similar. That is why the SAS and SsA criteria require one more piece of information about an angle.
+**Why is it not enough for only two ratios to match?** Take the triangle $4, 6, 8$. A second triangle has its first two sides $6$ and $9$, so in the ratio $1.5$. Its third side is not necessarily $12$. It can also be $13$; then $\dfrac{13}{8} = 1.625$ and the triangles are not similar. That is why the SAS and SSA criteria require one more piece of information about an angle.
 
 **Areas.** If two triangles are similar with ratio $k$, then:
 
 - the ratio of the perimeters is $k$,
 - the ratio of the areas is $k^2$.
 
-Example: a right-angled triangle with legs $3\,\text{cm}$ and $4\,\text{cm}$ has area $\dfrac{3 \cdot 4}{2} = 6\,\text{cm}^2$. A similar triangle with $k = 2$ has legs $6\,\text{cm}$ and $8\,\text{cm}$ and area $\dfrac{6 \cdot 8}{2} = 24\,\text{cm}^2$. Indeed $24 = 2^2 \cdot 6$.
+Example: a right-angled triangle with shorter sides $3\,\text{cm}$ and $4\,\text{cm}$ has area $\dfrac{3 \cdot 4}{2} = 6\,\text{cm}^2$. A similar triangle with $k = 2$ has shorter sides $6\,\text{cm}$ and $8\,\text{cm}$ and area $\dfrac{6 \cdot 8}{2} = 24\,\text{cm}^2$. Indeed $24 = 2^2 \cdot 6$.
 
 ## Preveri se
 

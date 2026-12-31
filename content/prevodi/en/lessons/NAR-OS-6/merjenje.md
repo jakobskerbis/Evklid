@@ -107,7 +107,7 @@ $1\,\mathrm{kg} = 1000\,\mathrm{g}$; difference $= m_\mathrm{k} - m_\mathrm{n}$
 3. Difference: $620 - 430 = 190$.
 4. Answer: the mass of the basketball is larger by $190\,\mathrm{g}$.
 
-### Example 3 (harder) – your turn
+### Example 3 (harder): your turn
 
 A handball team has $12$ players. During a match each of them drinks $750\,\mathrm{mL}$ of water. They buy the water in $1.5\,\mathrm{L}$ bottles. How many bottles do they need?
 
@@ -150,7 +150,7 @@ $9 : 1.5 = 6$. The team needs $6$ bottles. Check: $6 \cdot 1.5\,\mathrm{L} = 9\,
 
 You already know prefixes from money. One euro has $100$ cents. The word *cent* means a hundredth, exactly like *centi* in centimetre.
 
-- $3.45\,€$ is $345$ cents, because $3$ euros are $300$ cents, and there are another $45$ cents.
+- $3.45\,€$ is $345$ cents, because €$3$ are $300$ cents, and there are another $45$ cents.
 - $3.45\,\mathrm{m}$ is $345\,\mathrm{cm}$ for the same reason.
 
 If you pay $2\,€$ and another $50$ cents in a shop, you do not say that you paid $52$. First you write everything in the same units: $250$ cents or $2.50\,€$. It is the same with metres and centimetres.

@@ -10,7 +10,7 @@ Two kitchen puzzles. Try to solve them before you read on.
 
 **Puzzle 1.** You shape dough into loaves of $300\,\mathrm{g}$ each. What is left over you keep for the next baking. How many loaves do you get from $899\,\mathrm{g}$ of dough? And how many from $900\,\mathrm{g}$? One gram more, a whole loaf more. Would the graph of the number of loaves against the mass of the dough be a straight line?
 
-(higher level) **Puzzle 2.** In a narrow kitchen everything stands along one worktop. The fridge is $2\,\mathrm{m}$ to the left of the sink, the cooker $1\,\mathrm{m}$ to the right of it. Where do you put the chopping board so that the sum of the distances from the board to the fridge and from the board to the cooker is as small as possible? Is there only one best place?
+(Higher Level) **Puzzle 2.** In a narrow kitchen everything stands along one worktop. The fridge is $2\,\mathrm{m}$ to the left of the sink, the cooker $1\,\mathrm{m}$ to the right of it. Where do you put the chopping board so that the sum of the distances from the board to the fridge and from the board to the cooker is as small as possible? Is there only one best place?
 
 The first puzzle leads to **step functions**, which are also used to calculate parking fees and postage. The second leads to functions with several absolute values.
 
@@ -98,7 +98,7 @@ The line rises steadily, the integer part jumps. The filled dots lie on the line
 
 **4. Tariffs: the filled dot on the right.** A parking fee “for every hour or part of an hour” or postage “up to $50\,\mathrm{g}$” works the opposite way from the integer part. For exactly $1$ hour you pay for one hour, but for $1$ hour and $1$ second you already pay for two. So the filled dot is at the right endpoint of the step. You read off a value by finding the step above $x$ and reading its height.
 
-**5. Absolute value case by case (higher level).** You already know the graph of $y = a|x - p| + q$: it is a shifted and stretched “V”. The function $f(x) = |x - 1| + |x + 2|$, however, is the sum of two absolute values and is not a shift of the graph of $y = |x|$. We draw it case by case. The starting point is the definition:
+**5. Absolute value case by case (Higher Level).** You already know the graph of $y = a|x - p| + q$: it is a shifted and stretched “V”. The function $f(x) = |x - 1| + |x + 2|$, however, is the sum of two absolute values and is not a shift of the graph of $y = |x|$. We draw it case by case. The starting point is the definition:
 
 $$|a| = a, \quad \text{if } a \ge 0$$
 
@@ -128,7 +128,7 @@ This is the answer to the second puzzle. The worktop is a number line: the kitch
 
 In the simulation below (“Shifting and reflecting a graph”) choose the basic function $f(x) = |x|$ and set p = 2, q = −1 and a = −1. Watch how the vertex of the “V” moves to $(2, -1)$ and how the graph turns downwards, as the form $y = -|x - 2| - 1$ predicts.
 
-**6. $|f(x)|$ or $f(|x|)$ (higher level).** The two expressions look alike, but they mean something completely different.
+**6. $|f(x)|$ or $f(|x|)$ (Higher Level).** The two expressions look alike, but they mean something completely different.
 
 - $y = |f(x)|$: we take the absolute value at the end, of the **value**. What is above the $x$-axis stays. What is below it we reflect upwards in the $x$-axis.
 - $y = f(|x|)$: we take the absolute value of the **variable**. For $x \ge 0$ we have $f(|x|) = f(x)$, so the right half stays. For $x < 0$ we have $f(|x|) = f(-x)$, so the left half is the mirror image of the right half in the $y$-axis.
@@ -163,7 +163,7 @@ Predict: what does the graph of $y = f(|x|)$ look like for $f(x) = x^2 - 4$? Doe
 Nothing changes. The function $x^2 - 4$ is even, because $(-x)^2 = x^2$. Its left half is already the mirror image of the right half, so reflecting the right half gives the same graph. The function $|x^2 - 4|$, however, is different; see Example 2.
 :::
 
-**7. Equations and inequalities from the graph (higher level).** You solve the equation $f(x) = c$ by drawing the horizontal line $y = c$. The x-coordinates of its intersections with the graph are the solutions, and the number of intersections is the number of solutions. The inequality $f(x) \le c$ is solved by those $x$ for which the graph lies below the line or on it. You calculate the exact boundary from the rule of the part on which the intersection lies. For example, the equation $|x - 1| + |x + 2| = 2$ has no solution, since the line $y = 2$ is below the bottom of the trough.
+**7. Equations and inequalities from the graph (Higher Level).** You solve the equation $f(x) = c$ by drawing the horizontal line $y = c$. The x-coordinates of its intersections with the graph are the solutions, and the number of intersections is the number of solutions. The inequality $f(x) \le c$ is solved by those $x$ for which the graph lies below the line or on it. You calculate the exact boundary from the rule of the part on which the intersection lies. For example, the equation $|x - 1| + |x + 2| = 2$ has no solution, since the line $y = 2$ is below the bottom of the trough.
 
 ## Rešeni primeri
 
@@ -209,7 +209,7 @@ podnapis: Parking fee: filled dot at the right end of the step
 
 Answer: for $2.5$ hours you pay $4\,\text{€}$, and for $4\,\text{€}$ you can park for at most $3$ hours.
 
-### Example 2 (higher level): the graph of $|x^2 - 4|$
+### Example 2 (Higher Level): the graph of $|x^2 - 4|$
 
 Write the rule of the function $f(x) = |x^2 - 4|$ without the absolute value, case by case. Draw its graph and read off the zeros, $f(0)$, $f(1)$ and $f(3)$.
 
@@ -243,7 +243,7 @@ podnapis: The part of the parabola below the x-axis is folded upwards
 
 Answer: $f(x) = x^2 - 4$ for $|x| \ge 2$ (that is, $x \le -2$ or $x \ge 2$), $f(x) = 4 - x^2$ for $|x| < 2$. Zeros: $-2$ and $2$; $f(0) = 4$, $f(1) = 3$, $f(3) = 5$.
 
-### Example 3 (harder, higher level): where the board can be
+### Example 3 (harder, Higher Level): where the board can be
 
 Let us return to the kitchen from the second puzzle. The fridge is at $-2$, the cooker at $1$ (in metres; the kitchen sink is at $0$). The cook wants the sum of the distances from the board to the fridge and to the cooker to be no more than $5\,\mathrm{m}$. What are all the places where the board can be?
 
@@ -277,7 +277,7 @@ podnapis: The solution of the inequality is the interval [−3, 2]
 
 Answer: $x \in [-3, 2]$. The board can be anywhere from $1\,\mathrm{m}$ to the left of the fridge to $1\,\mathrm{m}$ to the right of the cooker.
 
-### Example 4 (higher level) – now you
+### Example 4 (Higher Level): your turn
 
 Solve the equation $|x^2 - 4| = 3$. Use the graph from Example 2 to help you.
 
@@ -304,9 +304,9 @@ From $x^2 - 4 = 3$ it follows that $x^2 = 7$, so $x = -\sqrt{7}$ or $x = \sqrt{7
 
 - **Filled dots at both ends of a jump.** A student draws the steps with two filled dots. In this way the boundary $x$ would get two values, and that is not a function. Exactly one dot is filled. The text tells you which one: “every hour or part of an hour” on the right, the integer part on the left.
 - **The integer part as cut-off decimals.** “$\lfloor -2.3 \rfloor = -2$, because I cut off $0.3$.” For positive numbers this works, for negative ones it does not: $-2$ is greater than $-2.3$. The integer part is the largest integer that is not greater than $x$, so $\lfloor -2.3 \rfloor = -3$.
-- (higher level) **Merging absolute values.** “$|x - 1| + |x + 2| = |2x + 1|$.” For $x = 0$ the left side is $3$ and the right side is $1$. You split a sum of absolute values into cases; you do not combine it into one absolute value.
-- (higher level) **Forgotten brackets with a sign.** For $x < 1$ a student writes $|x - 1| = -x - 1$. The correct form is $-(x - 1) = -x + 1$: the minus changes the sign of **both** terms. A quick check: a sum of absolute values is never negative.
-- (higher level) **Mixing up $|f(x)|$ and $f(|x|)$.** For $y = |x| - 2$ a student reflects the part below the $x$-axis upwards, as for $|x - 2|$. But for $f(|x|)$ the right half is reflected in the $y$-axis; the graph can also be below the $x$-axis.
+- (Higher Level) **Merging absolute values.** “$|x - 1| + |x + 2| = |2x + 1|$.” For $x = 0$ the left side is $3$ and the right side is $1$. You split a sum of absolute values into cases; you do not combine it into one absolute value.
+- (Higher Level) **Forgotten brackets with a sign.** For $x < 1$ a student writes $|x - 1| = -x - 1$. The correct form is $-(x - 1) = -x + 1$: the minus changes the sign of **both** terms. A quick check: a sum of absolute values is never negative.
+- (Higher Level) **Mixing up $|f(x)|$ and $f(|x|)$.** For $y = |x| - 2$ a student reflects the part below the $x$-axis upwards, as for $|x - 2|$. But for $f(|x|)$ the right half is reflected in the $y$-axis; the graph can also be below the $x$-axis.
 
 ## Povzetek
 
@@ -322,7 +322,7 @@ $$\lfloor -2.7 \rfloor = -3$$
 - With the integer part the filled dot is on the left.
 - Tariffs “every hour or part of an hour” or “up to $50\,\mathrm{g}$”: the filled dot is on the right.
 
-**Higher level:**
+**Higher Level:**
 
 - You draw a function with several absolute values case by case: the zeros of the expressions in $|\ldots|$ divide the axis.
 - On each interval you remove the absolute value by the definition.
@@ -335,22 +335,22 @@ $$\lfloor -2.7 \rfloor = -3$$
 ## Ponovitev
 
 **Formule**
-- $\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$, e.g. $\lfloor -2.7 \rfloor = -3$ (by heart)
-- $|x| = x$ for $x \ge 0$, $|x| = -x$ for $x < 0$ (by heart)
-- higher level: $y = |f(x)|$ reflects the part below the $x$-axis upwards (by heart)
-- higher level: $y = f(|x|)$ reflects the right half to the left (by heart)
+- $\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$, e.g. $\lfloor -2.7 \rfloor = -3$ (learn by heart)
+- $|x| = x$ for $x \ge 0$, $|x| = -x$ for $x < 0$ (learn by heart)
+- Higher Level: $y = |f(x)|$ reflects the part below the $x$-axis upwards (learn by heart)
+- Higher Level: $y = f(|x|)$ reflects the right half to the left (learn by heart)
 
 **Postopek**
 1. Steps: on each interval draw a horizontal line segment.
 2. At every jump draw exactly one filled dot.
 3. Integer part: filled dot at the left end of the step; “every hour or part of an hour”: at the right end.
-4. Higher level: the zeros of the expressions in $|\ldots|$ divide the axis into intervals.
+4. Higher Level: the zeros of the expressions in $|\ldots|$ divide the axis into intervals.
 5. On each interval remove the absolute value and draw that part of the graph.
 
 **Pazi na**
 - At a jump only one dot is filled, otherwise it is not a function.
 - The integer part is not the number with its decimals cut off: $\lfloor -2.3 \rfloor = -3$.
-- Higher level: the minus applies to both terms; for $x < 1$ we have $|x - 1| = -x + 1$.
+- Higher Level: the minus applies to both terms; for $x < 1$ we have $|x - 1| = -x + 1$.
 
 ## Za maturo
 
@@ -416,7 +416,7 @@ podnapis: Price of a scooter ride: filled dot at the right end of the step
 
 **Točkovanje:** a) 1 mark for the price $1.50\,\text{€}$ and 1 mark for the price $2.50\,\text{€}$; b) 1 mark for the heights of the steps, 1 mark for the boundaries of the intervals, 1 mark for the graph with filled dots at the right endpoints and empty circles at the left ones; c) 1 mark for the calculation for $s = 25$ and $s = 10$, 1 mark for the values $10$, $20$, $30$, $40$.
 
-### Task 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The function $f(x) = |x + 1| - |x - 3|$ is given.
 
@@ -472,7 +472,7 @@ An example of a step function is the price of parking when we pay for every hour
 ### Oral question 3
 
 :::premisli
-(higher level) Explain how we draw the graph of the function $y = |f(x)|$ from the graph of the function $f$, and how we draw the graph of the function $y = f(|x|)$.
+(Higher Level) Explain how we draw the graph of the function $y = |f(x)|$ from the graph of the function $f$, and how we draw the graph of the function $y = f(|x|)$.
 ---
 For $y = |f(x)|$ we take the absolute value of the value of the function. The part of the graph above the $x$-axis stays, and the part below the $x$-axis is reflected upwards in the $x$-axis, so the graph does not lie below the $x$-axis. For $y = f(|x|)$ we take the absolute value of the variable, so for $x \ge 0$ we have $f(|x|) = f(x)$ and the right half of the graph stays. We get the left half as the mirror image of the right half in the $y$-axis, so $f(|x|)$ is an even function.
 :::
@@ -481,27 +481,27 @@ For $y = |f(x)|$ we take the absolute value of the value of the function. The pa
 
 **A vertical line.** Move a vertical ruler across the graph of a step function. It always touches the graph exactly once, even at a jump: there it hits one filled dot, and the empty circle does not count.
 
-(higher level) **Distances on a line.** Let us draw the kitchen with the worktop as a number line:
+(Higher Level) **Distances on a line.** Let us draw the kitchen with the worktop as a number line:
 
 :::risba premica
-opis: A number line from −4 to 3. The fridge H is at −2, the cooker Š at 1, the board D at 2. The line segment from −2 to 1 is 3 long.
+opis: A number line from −4 to 3. The fridge F is at −2, the cooker C at 1, the board B at 2. The line segment from −2 to 1 is 3 long.
 od: -4
 do: 3
-točka: -2 | H
-točka: 1 | Š
-točka: 2 | D | oranžna
+točka: -2 | F
+točka: 1 | C
+točka: 2 | B | oranžna
 interval: -2 .. 1 | 3 m
 :::
 
-If the board is between H and Š, the distances to them together cover exactly the line segment HŠ, so $3\,\mathrm{m}$. If it is outside, for example at $2$, the path to H crosses the whole line segment and another $1\,\mathrm{m}$, and the path to Š is again $1\,\mathrm{m}$: altogether $3 + 2 \cdot 1 = 5$. That is why the bottom of the trough-shaped graph is flat, at height $3$, which is the length of the line segment HŠ.
+If the board is between F and C, the distances to them together cover exactly the line segment FC, so $3\,\mathrm{m}$. If it is outside, for example at $2$, the path to F crosses the whole line segment and another $1\,\mathrm{m}$, and the path to C is again $1\,\mathrm{m}$: altogether $3 + 2 \cdot 1 = 5$. That is why the bottom of the trough-shaped graph is flat, at height $3$, which is the length of the line segment FC.
 
-(higher level) **A fold and a mirror.** Draw the graph of $y = f(x)$ on tracing paper. For $|f(x)|$ fold it along the $x$-axis so that only the part below the axis goes up. For $f(|x|)$ cut off the left half and put a mirror on the $y$-axis.
+(Higher Level) **A fold and a mirror.** Draw the graph of $y = f(x)$ on tracing paper. For $|f(x)|$ fold it along the $x$-axis so that only the part below the axis goes up. For $f(|x|)$ cut off the left half and put a mirror on the $y$-axis.
 
 ## Drugače: Iz vsakdanjega življenja
 
 You buy flour in one-kilogram bags. For a recipe with $2.2\,\mathrm{kg}$ of flour you need $3$ bags, for $2\,\mathrm{kg}$ only $2$. The steps are like those of the parking fee, with the filled dot on the right. The integer part, however, counts full trays: if $12$ biscuits fit on a tray, then $35$ biscuits make $\lfloor 35/12 \rfloor = 2$ full trays.
 
-(higher level) An oven is set to $180\,{}^\circ\mathrm{C}$. The thermostat acts (switches the heater on or off) only when the deviation $|T - 180|$ is greater than $5\,{}^\circ\mathrm{C}$. The graph of the deviation is a “V” with its vertex at $180$. The thermostat does nothing as long as $|T - 180| \le 5$, so from $175$ to $185\,{}^\circ\mathrm{C}$.
+(Higher Level) An oven is set to $180\,{}^\circ\mathrm{C}$. The thermostat acts (switches the heater on or off) only when the deviation $|T - 180|$ is greater than $5\,{}^\circ\mathrm{C}$. The graph of the deviation is a “V” with its vertex at $180$. The thermostat does nothing as long as $|T - 180| \le 5$, so from $175$ to $185\,{}^\circ\mathrm{C}$.
 
 ## Preveri se
 
@@ -536,7 +536,7 @@ točka: 10; 6
 ~ 8 | You read both parcels on the step $4\,\text{€}$. At $2\,\mathrm{kg}$ the filled dot is on the lower step ($3\,\text{€}$), and $5.2\,\mathrm{kg}$ is above $5\,\mathrm{kg}$ ($6\,\text{€}$).
 > At $m = 2$ the filled dot is on the step $3\,\text{€}$. The mass $5.2\,\mathrm{kg}$ lies on the step $6\,\text{€}$. Altogether $3 + 6 = 9\,\text{€}$.
 
-? (higher level) Nejc wrote the function $f(x) = |x - 3| + |x|$ case by case. In which step did he make a mistake?
+? (Higher Level) Nejc wrote the function $f(x) = |x - 3| + |x|$ case by case. In which step did he make a mistake?
 
 1. The expressions in the absolute values have the zeros $0$ and $3$, so we distinguish three cases.
 2. For $x < 0$: $f(x) = (-x - 3) + (-x) = -2x - 3$.
@@ -551,7 +551,7 @@ točka: 10; 6
 ~ For $x \ge 3$ both expressions are non-negative; $2x - 3$ is correct.
 > For $x < 0$ we have $|x - 3| = -(x - 3) = -x + 3$, so $f(x) = -2x + 3$. For $x = -1$ Nejc's rule gives the negative value $-1$; the correct one is $5$.
 
-? (higher level) Let $f(x) = 2x - 4$. Compare the functions $g(x) = |f(x)|$ and $h(x) = f(|x|)$. Which statement is correct?
+? (Higher Level) Let $f(x) = 2x - 4$. Compare the functions $g(x) = |f(x)|$ and $h(x) = f(|x|)$. Which statement is correct?
 - The graphs of $g$ and $h$ coincide for every $x$.
 ~ They coincide only for $x \ge 2$. For $x = 0$ we have $g(0) = 4$, $h(0) = -4$.
 - Both graphs lie above the $x$-axis or on it.

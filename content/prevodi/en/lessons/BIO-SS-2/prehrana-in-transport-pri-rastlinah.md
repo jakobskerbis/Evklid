@@ -140,7 +140,7 @@ Every C atom in the wood came from one molecule of $\mathrm{CO_2}$: $m(\mathrm{C
 2. For every $12\,\mathrm{g}$ of carbon the tree took $44\,\mathrm{g}$ of $\mathrm{CO_2}$, so: $m(\mathrm{CO_2}) = 13.5\,\mathrm{kg} \cdot \dfrac{44}{12} = 49.5\,\mathrm{kg}$.
 3. Answer: the spruce took $49.5\,\mathrm{kg}$ of $\mathrm{CO_2}$ from the air. This is more than the dry beam weighs, because in photosynthesis the plant gives off one molecule of $\mathrm{O_2}$ into the air for every molecule of $\mathrm{CO_2}$ it fixes. So the beam is mostly built from air.
 
-### Example 4: now you
+### Example 4: your turn
 
 In a joiner's workshop we stand a celery leaf stalk in water with blue dye. After $30\,\mathrm{min}$ the dye in the veins has risen $18\,\mathrm{cm}$. What is the speed of the water in the xylem in $\mathrm{cm/min}$ and in $\mathrm{cm/h}$?
 

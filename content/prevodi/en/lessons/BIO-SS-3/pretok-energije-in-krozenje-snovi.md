@@ -74,7 +74,7 @@ The energy is not destroyed in the process; it is converted into heat, which flo
 :::premisli
 Predict without the picture: what fraction of the producers' energy does level 4 get, and what fraction would a predator at level 5 get if it hunted the top predators? What does this tell you about how long a food chain can be?
 ---
-4. Level 4 gets $0.1 \cdot 0.1 \cdot 0.1 = 0.001$, which is $0.1\,\%$. A fifth level would get only $0.01\,\%$, which is too little for a permanent population. That is why chains rarely have more than four or five links, and why large predators are rare.
+Level 4 gets $0.1 \cdot 0.1 \cdot 0.1 = 0.001$, which is $0.1\,\%$. A fifth level would get only $0.01\,\%$, which is too little for a permanent population. That is why chains rarely have more than four or five links, and why large predators are rare.
 :::
 
 In the simulation below (Energy pyramid) move the slider “transfer to the next level” from $10\,\%$ to $5\,\%$. Watch how many times smaller the energy of the top predators becomes: not two times but eight times, because the smaller fraction is multiplied three times.

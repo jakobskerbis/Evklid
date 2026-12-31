@@ -141,7 +141,7 @@ $\dfrac{T^2}{r^3} = \dfrac{4\pi^2}{G M_\mathrm{Z}}$, so $r^3 = \dfrac{G M_\mathr
 5. Subtract the radius of the Earth: $h = 42\,230 - 6370 = 35\,860\,\mathrm{km}$.
 6. Answer: the satellite must orbit about $36\,000\,\mathrm{km}$ above the equator. The actual height is around $35\,790\,\mathrm{km}$, because relative to the stars the Earth rotates once in $23\,\mathrm{h}\;56\,\mathrm{min}$, not in $24\,\mathrm{h}$.
 
-### Example 4 – now you: the height of GPS satellites
+### Example 4: your turn – the height of GPS satellites
 
 A GPS satellite orbits the Earth in $12\,\mathrm{h}$, half the time of the satellite in example 3. At what height does it orbit?
 

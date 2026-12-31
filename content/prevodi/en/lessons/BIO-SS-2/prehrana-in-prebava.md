@@ -124,7 +124,7 @@ $\Delta E = E_\mathrm{p} - E_\mathrm{v}$, then per day $m_\mathrm{z} = \dfrac{\D
 3. In $28$ days: $50 \cdot 28 = 1400\,\mathrm{g}$.
 4. Answer: Marko uses up about $1.4\,\mathrm{kg}$ of fat. If he wants to keep his mass, he has to eat more.
 
-### Example 4: now you
+### Example 4: your turn
 
 Marko has a mass of $81\,\mathrm{kg}$ and a height of $1.85\,\mathrm{m}$. What is his BMI, and is it in the normal range?
 

@@ -71,7 +71,7 @@ Why does the rule for powers not hold for $n = -1$?
 Because we would get $n + 1 = 0$ in the denominator. That is why the function $x^{-1} = \frac{1}{x}$ has its own rule: the integral is $\ln\lvert x\rvert + C$.
 :::
 
-**Introducing a new variable (higher level).** Differentiate $(x^2 + 1)^4$ using the chain rule: you get $4(x^2 + 1)^3 \cdot 2x$. The derivative of the inner function, $2x$, “dropped out” as a factor. When you see an inner function in the integrand and its derivative next to it, that is a trace of the chain rule. The procedure:
+**Introducing a new variable (Higher Level).** Differentiate $(x^2 + 1)^4$ using the chain rule: you get $4(x^2 + 1)^3 \cdot 2x$. The derivative of the inner function, $2x$, “dropped out” as a factor. When you see an inner function in the integrand and its derivative next to it, that is a trace of the chain rule. The procedure:
 
 1. Name the inner function with a new variable: $u = g(x)$.
 2. Differentiate: $du = g'(x)\,dx$, and in the integral replace every $x$ and $dx$.
@@ -124,7 +124,7 @@ $\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C$, $\int \sin x\,dx = -\cos x + C$, $\in
 5. Check: $\left(\dfrac{8}{3}x^{3/2}\right)' = \dfrac{8}{3} \cdot \dfrac{3}{2}\,x^{1/2} = 4\sqrt{x}$ ✓, $(3\cos x)' = -3\sin x$ ✓.
 6. Answer: the integral is $\dfrac{8}{3}\,x\sqrt{x} + 3\cos x + 2e^x + C$.
 
-### Example 3 (harder, higher level): the oscillation of a guitar string
+### Example 3 (harder, Higher Level): the oscillation of a guitar string
 
 In a slow-motion recording the middle of a guitar string moves with the velocity $v(t) = 6\cos(3t)$, where $v$ is in $\mathrm{mm/s}$ and $t$ in seconds. At $t = 0$ the string is in its equilibrium position, the displacement is $y(0) = 0$. Write down the displacement $y(t)$ and calculate the displacement at $t = \dfrac{\pi}{6}\,\mathrm{s}$.
 
@@ -145,7 +145,7 @@ $y(t) = \int v(t)\,dt$, with the new variable $u = 3t$, $du = 3\,dt$
 6. At $t_1$: $y\!\left(\dfrac{\pi}{6}\right) = 2\sin\dfrac{\pi}{2} = 2$.
 7. Answer: the displacement is $y(t) = 2\sin(3t)\,\mathrm{mm}$; at $t = \dfrac{\pi}{6}\,\mathrm{s}$ the string is $2\,\mathrm{mm}$ from its equilibrium position, which is its greatest displacement.
 
-### Example 4 (higher level): now you
+### Example 4 (Higher Level): your turn
 
 Calculate $\int 3x^2\,(x^3 - 2)^4\,dx$.
 
@@ -173,8 +173,8 @@ $\int u^4\,du = \dfrac{u^5}{5} + C$, so $\dfrac{(x^3 - 2)^5}{5} + C$. Check: the
 - **The forgotten $C$.** Writing $\int 2x\,dx = x^2$ leaves out all the shifted parabolas. The indefinite integral is a family, so always add $+ C$. A specific value of $C$ is determined only by an additional piece of information, such as $y(0) = 0$.
 - **Differentiating instead of integrating.** If you write $3x^2$ for $\int x^3\,dx$, you have decreased the exponent. When integrating, the exponent *increases* by $1$, and then you divide by the new exponent: $\dfrac{x^4}{4}$.
 - **The minus with the sine.** $\int \sin x\,dx = \cos x$ is wrong, because $(\cos x)' = -\sin x$. Correct: $-\cos x + C$. Checking by differentiating catches this mistake straight away.
-- **The forgotten factor with an inner function (higher level).** $\int \cos(3x)\,dx = \sin(3x) + C$ is not true: the derivative of the right-hand side is $3\cos(3x)$. Since $dx = \dfrac{du}{3}$, the correct answer is $\dfrac{\sin(3x)}{3} + C$.
-- **Integrating a product factor by factor (higher level).** $\int 2x\,(x^2 + 1)^3\,dx$ is not $x^2 \cdot \dfrac{(x^2 + 1)^4}{4}$. There is no rule for a product that says “integrate each factor separately”; here the new variable $u = x^2 + 1$ helps, and the result is $\dfrac{(x^2 + 1)^4}{4} + C$.
+- **The forgotten factor with an inner function (Higher Level).** $\int \cos(3x)\,dx = \sin(3x) + C$ is not true: the derivative of the right-hand side is $3\cos(3x)$. Since $dx = \dfrac{du}{3}$, the correct answer is $\dfrac{\sin(3x)}{3} + C$.
+- **Integrating a product factor by factor (Higher Level).** $\int 2x\,(x^2 + 1)^3\,dx$ is not $x^2 \cdot \dfrac{(x^2 + 1)^4}{4}$. There is no rule for a product that says “integrate each factor separately”; here the new variable $u = x^2 + 1$ helps, and the result is $\dfrac{(x^2 + 1)^4}{4} + C$.
 
 ## Povzetek
 
@@ -196,19 +196,19 @@ $$\int f(x)\,dx = F(x) + C$$
 
 - We move a **constant** in front of the integral and integrate a **sum** term by term.
 - There is no such rule for a **product**.
-- **New variable** (higher level): $u = g(x)$, $du = g'(x)\,dx$; integrate with respect to $u$, return to $x$.
-- (higher level) For $u = kx$ you divide by $k$.
+- **New variable** (Higher Level): $u = g(x)$, $du = g'(x)\,dx$; integrate with respect to $u$, return to $x$.
+- (Higher Level) For $u = kx$ you divide by $k$.
 - Always check by differentiating.
 
 ## Ponovitev
 
 **Formule**
-- $\int f(x)\,dx = F(x) + C$, where $F'(x) = f(x)$ (by heart)
-- $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$, $n \ne -1$ (by heart)
-- $\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$ on an interval that does not contain $0$ (by heart)
-- $\int e^x\,dx = e^x + C$ (by heart)
-- $\int \sin x\,dx = -\cos x + C$, $\int \cos x\,dx = \sin x + C$ (by heart)
-- (higher level) new variable: $u = g(x)$, $du = g'(x)\,dx$ (by heart)
+- $\int f(x)\,dx = F(x) + C$, where $F'(x) = f(x)$ (learn by heart)
+- $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$, $n \ne -1$ (learn by heart)
+- $\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$ on an interval that does not contain $0$ (learn by heart)
+- $\int e^x\,dx = e^x + C$ (learn by heart)
+- $\int \sin x\,dx = -\cos x + C$, $\int \cos x\,dx = \sin x + C$ (learn by heart)
+- (Higher Level) new variable: $u = g(x)$, $du = g'(x)\,dx$ (learn by heart)
 
 **Postopek**
 1. Integrate a sum term by term and put the constant in front of the integral.
@@ -259,7 +259,7 @@ c) Calculate the coordinates of the local extrema of the function $f$ and justif
 
 **Točkovanje:** a) 1 mark for $x^3 - 3x^2 + C$, 1 mark for $C = 4$ from the condition $f(1) = 2$; b) 1 mark for the factorisation (or a guessed zero and polynomial division), 1 mark for both zeros; c) 1 mark for the stationary points $x = 0$ and $x = 2$ with the values $f(0) = 4$ and $f(2) = 0$, 1 mark for the justified type of the extrema (maximum at $(0, 4)$, minimum at $(2, 0)$).
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The function $f(x) = x\sqrt{x^2 + 9}$ is given.
 
@@ -303,7 +303,7 @@ We justify both properties by differentiating, because an antiderivative is dete
 ### Oral question 3
 
 :::premisli
-(higher level) Explain how we integrate by introducing a new variable, and show the procedure on the integral $\int 2x\cos(x^2)\,dx$.
+(Higher Level) Explain how we integrate by introducing a new variable, and show the procedure on the integral $\int 2x\cos(x^2)\,dx$.
 ---
 The method is the reverse of the chain rule and is useful when the integrand contains a composite function $f\bigl(g(x)\bigr)$ together with the derivative of the inner function $g'(x)$. We denote the inner function by $u = g(x)$, express $du = g'(x)\,dx$ and write the integral using only the variable $u$. We integrate with respect to $u$ and then substitute $g(x)$ in place of $u$. For $\int 2x\cos(x^2)\,dx$ we take $u = x^2$, $du = 2x\,dx$ and get $\int \cos u\,du = \sin(x^2) + C$.
 :::
@@ -339,7 +339,7 @@ It is the same with a car's odometer: the speed of the car tells you how many ki
 ~ $C$ is not an error: without it all the possible initial volumes are missing. Without the initial information we may not leave it out.
 > The rate only tells us how the volume changes; where it starts from is determined by the constant $C$ (for the fade-in from the introduction $-40\,\mathrm{dB}$).
 
-? (higher level) In what order do you carry out the introduction of a new variable? (A: you choose $u = g(x)$; B: you express $dx$ in terms of $du$; C: you integrate with respect to $u$; D: you substitute $g(x)$ in place of $u$.)
+? (Higher Level) In what order do you carry out the introduction of a new variable? (A: you choose $u = g(x)$; B: you express $dx$ in terms of $du$; C: you integrate with respect to $u$; D: you substitute $g(x)$ in place of $u$.)
 - A, C, B, D
 ~ You cannot integrate with respect to $u$ yet while $dx$ is still in the integral. First replace $x$ and $dx$.
 + A, B, C, D
@@ -347,7 +347,7 @@ It is the same with a car's odometer: the speed of the car tells you how many ki
 ~ If you return to $x$ before integrating, you have the original integral again and have gained nothing.
 > First the new variable and $du = g'(x)\,dx$, then the integral with respect to $u$, and at the end back to $x$.
 
-? (higher level) (no calculator) For $k = 2$ we have $\int \cos(2x)\,dx = \frac{1}{2}\sin(2x) + C$. If you double $k$ to $4$, you get $\int \cos(4x)\,dx = a\sin(4x) + C$. What is the factor $a$? Enter it as a decimal number.
+? (Higher Level) (no calculator) For $k = 2$ we have $\int \cos(2x)\,dx = \frac{1}{2}\sin(2x) + C$. If you double $k$ to $4$, you get $\int \cos(4x)\,dx = a\sin(4x) + C$. What is the factor $a$? Enter it as a decimal number.
 = 0.25 | 0.01
 ~ 4 | That would be so when differentiating: $\bigl(\sin(kx)\bigr)' = k\cos(kx)$. When integrating you divide by $k$.
 ~ 0.5 | That is the factor for $k = 2$, left unchanged. For $k = 4$ you divide by $4$, not by $2$.

@@ -150,7 +150,7 @@ $V = V_2 - V_1$, $\rho = \dfrac{m}{V}$; a body floats if $\rho < \rho_{\text{wat
 3. **Floating:** the density of the stone ($2.6\,\text{g/cm}^3$) is higher than the density of water ($1\,\text{g/cm}^3$), so the stone **sinks** in water.
 4. Answer: the density of the stone is $2.6\,\text{g/cm}^3$; the stone sinks, so it is suitable for the game.
 
-### Example 4: now you
+### Example 4: your turn
 
 A diver wears a lead weight with a mass of $1130\,\text{g}$ on a belt. What is its volume? The density of lead is $11.3\,\text{g/cm}^3$.
 

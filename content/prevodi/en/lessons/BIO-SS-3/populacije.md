@@ -8,7 +8,7 @@ avtor: AI
 
 In recent years, a few thousand more people have died in Slovenia each year than have been born. And yet there are more of us today than ten years ago. How is that possible?
 
-At first it seems that there must be a mistake in the statistics. There is not. It is much like Tina's bank account: with a job alongside school she earns €$150$ a month and spends €$180$. Even so, she has more money every month, because her grandma transfers €$50$ to her each month. The balance changes by $150 - 180 + 50 = 20$ €. The balance is affected not only by earnings and spending but also by transfers from elsewhere and transfers to elsewhere.
+At first it seems that there must be a mistake in the statistics. There is not. It is much like Tina's bank account: with a job alongside school she earns €$150$ a month and spends €$180$. Even so, she has more money every month, because her grandma transfers €$50$ to her each month. The balance changes by $150 - 180 + 50 = 20$ euros. The balance is affected not only by earnings and spending but also by transfers from elsewhere and transfers to elsewhere.
 
 It is the same with populations. The number of individuals is affected by four flows, not just births and deaths. If you can read them, you understand the growth of cities, bark beetle outbreaks, the decline of fish stocks and also why the state worries about pensions.
 
@@ -161,7 +161,7 @@ The population is constant if $\Delta N = 0$, that is $O = R - S + P$
 1. For a constant number we must have $\Delta N = 0$.
 2. $O = 16 - 4 + 10 = 22$: the shop must sell $22$ guppies a week.
 3. If it sells only $15$: $\Delta N = 16 - 4 + 10 - 15 = 7$ per week.
-4. Now you: calculate the number after $4$ weeks (if all the numbers stay the same) and compare it with $K$.
+4. Your turn: calculate the number after $4$ weeks (if all the numbers stay the same) and compare it with $K$.
 
 :::premisli
 How many guppies would there be in $4$ weeks, and what will really happen?

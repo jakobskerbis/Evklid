@@ -201,7 +201,7 @@ Conservation of mechanical energy: $W_{pr} = \dfrac{kx^2}{2}$, $\dfrac{kx^2}{2} 
 5. $h = \dfrac{1.0}{0.050 \cdot 9.8} = \dfrac{1.0}{0.49} \approx 2.0\,\mathrm{m}$.
 6. **Check:** in both parts the total energy is $1.0\,\mathrm{J}$ all the time; only its form has changed: elastic, kinetic, potential.
 
-### Example 4 – now you: Nika's claim
+### Example 4: your turn – Nika's claim
 
 Now you can judge what Nika claimed under Peričnik. Take the newer measurements. At the edge the water is almost at rest. What is the velocity of the water at the bottom of the lower fall ($49\,\mathrm{m}$), and what at the bottom of the upper one ($15\,\mathrm{m}$)? Is the first really three times as large? Neglect air resistance.
 

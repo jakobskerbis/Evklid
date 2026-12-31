@@ -148,7 +148,7 @@ Current is conducted by a substance in which **charged particles move** (free el
 5. Dissolved salt would conduct, because the ions would move. But it conducts less well than a metal, and Tina could not keep a solution inside the torch casing anyway.
 6. Answer: Tina should fold up the aluminium foil and bridge the contact with it. The salt crystal and the sugar do not conduct.
 
-### Example 4 – your turn: tetrachloromethane
+### Example 4: your turn – tetrachloromethane
 
 A $\mathrm{CCl_4}$ molecule has carbon in the middle and four chlorine atoms evenly arranged around it, like the corners of a pyramid with four identical faces. Is the molecule polar?
 

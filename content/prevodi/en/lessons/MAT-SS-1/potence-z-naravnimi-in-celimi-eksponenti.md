@@ -147,7 +147,7 @@ $M = N \cdot m_0$ and $10^m \cdot 10^n = 10^{m+n}$
 5. Since $10^3\,\text{kg} = 1\,\text{t}$, we have $M = 3.19\,\text{t}$.
 6. Answer: the data have two significant figures, so the balls together weigh approximately $3.2 \cdot 10^3\,\text{kg}$, which is about $3.2$ tonnes.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 Simplify the expression $\left(\dfrac{2a^3b^{-2}}{a^{-1}b}\right)^{-2}$ and write it without negative exponents. We have $a \neq 0$ and $b \neq 0$.
 

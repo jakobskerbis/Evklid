@@ -140,7 +140,7 @@ System: $x + y = 14$ (heads) and $2x + 4y = 44$ (legs). We multiply the first eq
 1. Each animal has one head, so $x + y = 14$. The storks contribute $2x$ legs, the deer $4y$, so $2x + 4y = 44$.
 2. We multiply the first equation by $-2$ (all terms): $-2x - 2y = -28$.
 3. We add the equations, $x$ is eliminated: $2y = 16$, so $y = 8$.
-4. Now you: calculate $x$ as well and check with the legs.
+4. Your turn: calculate $x$ as well and check with the legs.
 
 :::premisli
 How many storks are there? Do the legs really add up?
@@ -181,11 +181,11 @@ $$a_2x + b_2y = c_2$$
 ## Ponovitev
 
 **Formule**
-- $\begin{cases} a_1x + b_1y = c_1 \\ a_2x + b_2y = c_2 \end{cases}$, the solution is the pair $(x, y)$ (by heart)
-- substitution: express $y = \ldots$ and substitute into the other equation (by heart)
-- opposite coefficients $k$ and $-k$: add the equations (by heart)
-- $0 = 2$: no solution, the lines are parallel (by heart)
-- $0 = 0$: infinitely many solutions, the lines coincide (by heart)
+- $\begin{cases} a_1x + b_1y = c_1 \\ a_2x + b_2y = c_2 \end{cases}$, the solution is the pair $(x, y)$ (learn by heart)
+- substitution: express $y = \ldots$ and substitute into the other equation (learn by heart)
+- opposite coefficients $k$ and $-k$: add the equations (learn by heart)
+- $0 = 2$: no solution, the lines are parallel (learn by heart)
+- $0 = 0$: infinitely many solutions, the lines coincide (learn by heart)
 
 **Postopek**
 1. Choose a method: substitution or elimination.
@@ -236,7 +236,7 @@ c) What proportion of the takings came from adult tickets? Give the result as a 
 
 **Točkovanje:** a) 1 mark for the equation for the number of tickets, 1 mark for the equation for the takings; b) 1 mark for an equation in one unknown (or an equivalent elimination step), 1 mark for $x = 152$ and $y = 84$; c) 1 mark for $571.20\,\text{€}$; 1 mark for $51.8\,\%$.
 
-### Task 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 A system of equations with parameters $m$ and $p$ is given:
 

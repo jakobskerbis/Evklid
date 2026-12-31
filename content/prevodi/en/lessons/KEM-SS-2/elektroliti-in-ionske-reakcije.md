@@ -42,7 +42,7 @@ $$\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$$
 
 Precipitates, gases, water and weak electrolytes are written as formulas, not as ions. Both sides must have the same number of atoms and the same total charge.
 
-*Short test:* Is $\mathrm{AgCl(s)}$ written wrongly in the equation, because $\mathrm{AgCl}$ is an ionic compound? (No. It is a solid precipitate, and the ions are trapped in the crystal.)
+*Quick test:* Is $\mathrm{AgCl(s)}$ written wrongly in the equation, because $\mathrm{AgCl}$ is an ionic compound? (No. It is a solid precipitate, and the ions are trapped in the crystal.)
 
 **Block 3: when an ionic reaction takes place.** An ionic reaction takes place when ions leave the solution. There are three reasons for this:
 
@@ -52,7 +52,7 @@ Precipitates, gases, water and weak electrolytes are written as formulas, not as
 
 If none of these forms, for example when you mix solutions of $\mathrm{NaCl}$ and $\mathrm{KNO_3}$, the container just holds a mixture of ions. There is no reaction.
 
-*Short test:* Which reason drives neutralisation in a titration? (The formation of water.)
+*Quick test:* Which reason drives neutralisation in a titration? (The formation of water.)
 
 **Block 4: solubility rules.** You can predict whether a precipitate forms using the solubility rules for salts and hydroxides in water:
 
@@ -85,7 +85,7 @@ No. The new combinations are $\mathrm{KNO_3}$ and $\mathrm{Na_2SO_4}$, both solu
 
 **Hydrates** have water bound in the crystal, which we write with a dot: $\mathrm{CuSO_4 \cdot 5\,H_2O}$ is copper(II) sulfate pentahydrate (blue vitriol), $\mathrm{Na_2CO_3 \cdot 10\,H_2O}$ sodium carbonate decahydrate. When heated, blue vitriol loses its water of crystallisation and turns white; with water it turns blue again.
 
-*Short test:* What is $\mathrm{Na_2HPO_4}$ called? (Sodium hydrogenphosphate.)
+*Quick test:* What is $\mathrm{Na_2HPO_4}$ called? (Sodium hydrogenphosphate.)
 
 **Block 6: protolysis of salt ions.** A salt solution is not necessarily neutral. Some salt ions are Brønsted acids or bases and exchange a proton with water. We call this **protolysis of salt ions**.
 
@@ -124,7 +124,7 @@ $$\mathrm{HCO_3^- + H_2O \rightleftharpoons H_2CO_3 + OH^-}$$
 
 The second reaction takes place to a greater extent, so a solution of bicarbonate of soda, $\mathrm{NaHCO_3}$, is weakly basic (pH about $8$). The carbonic acid breaks down as it forms: $\mathrm{H_2CO_3 \rightarrow CO_2 + H_2O}$.
 
-*Short test:* Is water amphoteric too? (Yes. It takes a proton from the ion $\mathrm{NH_4^+}$ and donates one to the ion $\mathrm{CH_3COO^-}$.)
+*Quick test:* Is water amphoteric too? (Yes. It takes a proton from the ion $\mathrm{NH_4^+}$ and donates one to the ion $\mathrm{CH_3COO^-}$.)
 
 **Block 8: litmus.** You can quickly check the acidity of a salt solution with litmus: it is red in an acidic solution and blue in a basic one. Blue litmus paper turns red in an acidic solution, red litmus paper turns blue in a basic one, and in a neutral solution neither changes.
 
@@ -229,7 +229,7 @@ $n = \dfrac{m}{M}$, $c = \dfrac{n}{V}$, $\gamma = c \cdot M$
    $$\gamma(\mathrm{Ag}) \approx 2.59\,\mathrm{g/L}$$
 5. Answer: $c(\mathrm{Ag^+}) = 0.0240\,\mathrm{mol/L}$; a litre of the solution contains $2.59\,\mathrm{g}$ of silver.
 
-### Example 4 – now you: fertiliser in a cold pack
+### Example 4: your turn – fertiliser in a cold pack
 
 First-aid cold packs contain ammonium nitrate, $\mathrm{NH_4NO_3}$. Is its aqueous solution acidic, basic or neutral? What colour does blue litmus paper turn?
 

@@ -213,7 +213,7 @@ The sum of the forces is zero: $F_\mathrm{L} + F_\mathrm{D} = (m_\mathrm{d} + m_
 5. From the sum of the forces: $F_\mathrm{L} = 392.4\,\mathrm{N} - 310.65\,\mathrm{N} = 81.75\,\mathrm{N}$.
 6. Answer: the right hook carries approximately $311\,\mathrm{N}$, the left one only about $82\,\mathrm{N}$. The plate is outside the right hook, so the left hook carries less than half the weight of the bar. That is why in the picture the arrow $F_\mathrm{D}$ is almost four times longer than $F_\mathrm{L}$. If the plate were heavier than $120\,\mathrm{kg}$ (then $m_\mathrm{k} \cdot 0.1\,\mathrm{m} > m_\mathrm{d} \cdot 0.6\,\mathrm{m}$), $F_\mathrm{L}$ would drop below zero: the bar would tip over the right hook.
 
-### Example 4: now you
+### Example 4: your turn
 
 Two children are seesawing on a fallen tree trunk that lies across a rock. The first has a mass of $30\,\mathrm{kg}$ and sits $2\,\mathrm{m}$ from the rock. The second has a mass of $40\,\mathrm{kg}$. How far from the rock must the second child sit on the other side for the trunk to be in equilibrium? The centre of gravity of the trunk is above the rock.
 

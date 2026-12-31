@@ -171,7 +171,7 @@ $h(t) = v_0 t - \dfrac{g}{2}t^2$; the equation $h(t) = h_1$ in standard form: $\
 5. The height $4\,\text{m}$ gives the equation $0.81t^2 - 3.24t + 4 = 0$ with the discriminant $D = 10.4976 - 4 \cdot 0.81 \cdot 4 = 10.4976 - 12.96 = -2.4624$. Since $D < 0$, there is no real time. (We get the highest point when $D = 0$: from $10.4976 = 4 \cdot 0.81 \cdot h$ it follows that $h = 3.24\,\text{m}$.)
 6. Answer: the stone is $2.43\,\text{m}$ above the hand after $1\,\text{s}$ (on the way up) and after $3\,\text{s}$ (on the way down); it does not reach the height $4\,\text{m}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Let $x_1$ and $x_2$ be the solutions of the equation $x^2 - 7x + 3 = 0$. Without solving the equation, calculate $x_1^2 + x_2^2$ and form a quadratic equation with leading coefficient $1$ whose solutions are $x_1^2$ and $x_2^2$.
 
@@ -186,7 +186,7 @@ $x_1 + x_2 = -\dfrac{b}{a}$, $\; x_1 x_2 = \dfrac{c}{a}$, $\; x_1^2 + x_2^2 = (x
 
 1. Vieta's formulas: $x_1 + x_2 = 7$, $x_1 x_2 = 3$. (Since $D = 49 - 12 = 37 > 0$, the solutions are real.)
 2. From $(x_1 + x_2)^2 = x_1^2 + 2x_1 x_2 + x_2^2$ it follows that $x_1^2 + x_2^2 = 7^2 - 2 \cdot 3 = 49 - 6 = 43$. This is the sum of the new solutions.
-3. Now you: calculate the product of the new solutions $x_1^2 \cdot x_2^2$ and form the equation.
+3. Your turn: calculate the product of the new solutions $x_1^2 \cdot x_2^2$ and form the equation.
 
 :::premisli
 What is the product $x_1^2 x_2^2$, and what is the equation we are looking for?
@@ -261,10 +261,10 @@ $$x^2 - (x_1 + x_2)x + x_1 x_2 = 0$$
 ## Ponovitev
 
 **Formule**
-- $D = b^2 - 4ac$ (by heart)
-- $x_{1{,}2} = \dfrac{-b \pm \sqrt{D}}{2a}$ (by heart)
-- $x_1 + x_2 = -\dfrac{b}{a}$, $\;x_1 x_2 = \dfrac{c}{a}$ (by heart)
-- $ax^2 + bx + c = a(x - x_1)(x - x_2)$ (by heart)
+- $D = b^2 - 4ac$ (learn by heart)
+- $x_{1{,}2} = \dfrac{-b \pm \sqrt{D}}{2a}$ (learn by heart)
+- $x_1 + x_2 = -\dfrac{b}{a}$, $\;x_1 x_2 = \dfrac{c}{a}$ (learn by heart)
+- $ax^2 + bx + c = a(x - x_1)(x - x_2)$ (learn by heart)
 
 **Postopek**
 1. Move everything to the left: $ax^2 + bx + c = 0$.
@@ -315,7 +315,7 @@ c) Let $c = 13$. Solve the equation in the set of complex numbers and check the 
 
 **Točkovanje:** a) 1 mark for $D = 36 - 4c$, 1 mark for $c < 9$; b) 1 mark for $x_2 = 4$, 1 mark for $c = 8$; c) 1 mark for $D = -16$, 1 mark for the solutions $3 \pm 2i$, 1 mark for checking the sum and product.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (with a calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 A picture measuring $40\,\text{cm} \times 30\,\text{cm}$ is surrounded by a mount (a cardboard border) that is $x$ centimetres wide on all four sides.
 

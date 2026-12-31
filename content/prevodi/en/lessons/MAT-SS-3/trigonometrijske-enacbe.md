@@ -71,7 +71,7 @@ How many solutions does $\sin x = 1$ have on the interval $[0^\circ, 360^\circ)$
 Just one, $x = 90^\circ$. The line $y = 1$ only touches the circle. The second family gives $180^\circ - 90^\circ = 90^\circ$, the same angle as the first.
 :::
 
-**6. Sum to product and half angles (higher level).** If an equation contains the sum or difference of two sines (or cosines) with different arguments, we factorise it with a sum-to-product formula, for example
+**6. Sum to product and half angles (Higher Level).** If an equation contains the sum or difference of two sines (or cosines) with different arguments, we factorise it with a sum-to-product formula, for example
 
 $$\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$$
 
@@ -141,7 +141,7 @@ $\sin y = a \ \Rightarrow\ y = x_1 + 2k\pi$ or $y = \pi - x_1 + 2k\pi$, with the
 5. $t_1 = \dfrac{1}{600}\,\text{s} \approx 0.00167\,\text{s}$ and $t_2 = \dfrac{1}{120}\,\text{s} \approx 0.00833\,\text{s}$.
 6. Answer: the voltage is $162.5\,\text{V}$ at approximately $1.67\,\text{ms}$ and $8.33\,\text{ms}$ after the start of the period.
 
-### Example 4 – now you: an equation with a double angle
+### Example 4: your turn – an equation with a double angle
 
 Solve the equation $\sin 2x = \cos x$ on $[0^\circ, 360^\circ)$.
 
@@ -183,7 +183,7 @@ $\arcsin$ and $\arctan$: an angle between $-90^\circ$ and $90^\circ$; $\arccos$:
 4. Calculator in DEG mode: $\arccos(-0.3) \approx 107.46^\circ$. Check with the identity: $180^\circ - \arccos 0.3 \approx 180^\circ - 72.54^\circ = 107.46^\circ$. ✓
 5. Answer: $-60^\circ = -\frac{\pi}{3}$, $135^\circ = \frac{3\pi}{4}$, $-30^\circ = -\frac{\pi}{6}$ and $\arccos(-0.3) \approx 107.46^\circ$.
 
-### Example 6 (higher level): a sum of sines
+### Example 6 (Higher Level): a sum of sines
 
 Solve the equation $\sin 3x + \sin x = \cos x$ on $[0^\circ, 360^\circ)$.
 
@@ -244,18 +244,18 @@ $$x = x_1 + k \cdot 180^\circ$$
 - In radians $360^\circ \to 2\pi$, $180^\circ \to \pi$.
 - For $\sin(bx) = a$ first solve for $bx$, then divide by $b$.
 - Do not cancel trigonometric functions, **take out the common factor** instead.
-- (higher level) Turn a sum of sines or cosines into a product and set each factor equal to $0$.
-- (higher level) With the angles $x$ and $\frac{x}{2}$ write everything in terms of the half angle, e.g. $1 + \cos x = 2\cos^2\frac{x}{2}$.
+- (Higher Level) Turn a sum of sines or cosines into a product and set each factor equal to $0$.
+- (Higher Level) With the angles $x$ and $\frac{x}{2}$ write everything in terms of the half angle, e.g. $1 + \cos x = 2\cos^2\frac{x}{2}$.
 
 ## Ponovitev
 
 **Formule**
-- $\sin x = a$: $x = x_1 + k \cdot 360^\circ$ (by heart)
-- or $x = 180^\circ - x_1 + k \cdot 360^\circ$ (by heart)
-- $\cos x = a$: $x = \pm x_1 + k \cdot 360^\circ$ (by heart)
-- $\tan x = a$: $x = x_1 + k \cdot 180^\circ$ (by heart)
-- $|a| > 1$: $\sin x = a$ and $\cos x = a$ have no solutions (by heart)
-- (higher level) $\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$ (formula sheet, higher level)
+- $\sin x = a$: $x = x_1 + k \cdot 360^\circ$ (learn by heart)
+- or $x = 180^\circ - x_1 + k \cdot 360^\circ$ (learn by heart)
+- $\cos x = a$: $x = \pm x_1 + k \cdot 360^\circ$ (learn by heart)
+- $\tan x = a$: $x = x_1 + k \cdot 180^\circ$ (learn by heart)
+- $|a| > 1$: $\sin x = a$ and $\cos x = a$ have no solutions (learn by heart)
+- (Higher Level) $\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$ (formula sheet, Higher Level)
 
 **Postopek**
 1. Rewrite the equation in the form $\sin x = a$, $\cos x = a$ or $\tan x = a$; take out any common factor.
@@ -304,15 +304,15 @@ c) For how long in one turn is the seat higher than $26\,\mathrm{m}$? Round the 
 
 **Točkovanje:** a) 1 mark for $32.73\,\mathrm{m}$; b) 1 mark for $\cos x = -\frac{1}{3}$; 1 mark for $109.47^\circ$; 1 mark for the second solution $250.53^\circ$; c) 1 mark for the arc between the solutions ($141.06^\circ$) or the fraction of a turn; 1 mark for the time $282\,\mathrm{s}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
-a) Use the addition formulae to show that $\cos 3x + \cos x = 2\cos 2x\cos x$ holds for every $x$. (2 marks)
+a) Use the addition formulas to show that $\cos 3x + \cos x = 2\cos 2x\cos x$ holds for every $x$. (2 marks)
 b) Solve the equation $\cos 3x + \cos x = \cos 2x$ on the interval $[0^\circ, 360^\circ)$. (3 marks)
 c) Use the identity from a) for the angle $\dfrac{x}{2}$ and, by writing everything in terms of the half angle, solve the equation $\cos\dfrac{3x}{2} + \cos\dfrac{x}{2} = 1 + \cos x$ on the interval $[0^\circ, 720^\circ)$. (5 marks)
 
 **Rešitev:**
 
-1. a) We write $3x = 2x + x$ and $x = 2x - x$. By the addition formulae $\cos(2x + x) = \cos 2x\cos x - \sin 2x\sin x$ and $\cos(2x - x) = \cos 2x\cos x + \sin 2x\sin x$.
+1. a) We write $3x = 2x + x$ and $x = 2x - x$. By the addition formulas $\cos(2x + x) = \cos 2x\cos x - \sin 2x\sin x$ and $\cos(2x - x) = \cos 2x\cos x + \sin 2x\sin x$.
 2. a) We add: the terms with sines cancel, so $\cos 3x + \cos x = 2\cos 2x\cos x$. (The formula $\cos\alpha + \cos\beta = 2\cos\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$ gives the same.)
 3. b) By a) the equation is $2\cos 2x\cos x = \cos 2x$. We move everything to the left and take out the common factor (we do not divide by $\cos 2x$): $\cos 2x\,(2\cos x - 1) = 0$.
 4. b) $\cos 2x = 0$: $2x = 90^\circ + k \cdot 180^\circ$, so $x = 45^\circ + k \cdot 90^\circ$. On the interval: $45^\circ$, $135^\circ$, $225^\circ$, $315^\circ$.
@@ -324,7 +324,7 @@ c) Use the identity from a) for the angle $\dfrac{x}{2}$ and, by writing everyth
 10. c) $\cos\frac{x}{2} = 1$: $\frac{x}{2} = k \cdot 360^\circ$, so $x = k \cdot 720^\circ$; on the interval this is $0^\circ$. $\cos\frac{x}{2} = -\frac{1}{2}$: $\frac{x}{2} = \pm 120^\circ + k \cdot 360^\circ$, so $x = \pm 240^\circ + k \cdot 720^\circ$; on the interval these are $240^\circ$ and $-240^\circ + 720^\circ = 480^\circ$.
 11. Answer: b) $x \in \{45^\circ, 60^\circ, 135^\circ, 225^\circ, 300^\circ, 315^\circ\}$; c) $x \in \{0^\circ, 180^\circ, 240^\circ, 480^\circ, 540^\circ\}$.
 
-**Točkovanje:** a) 1 mark for writing both addition formulae, 1 mark for the conclusion; b) 1 mark for the factorised form $\cos 2x\,(2\cos x - 1) = 0$, 1 mark for $45^\circ$, $135^\circ$, $225^\circ$ and $315^\circ$, 1 mark for $60^\circ$ and $300^\circ$; c) 1 mark for the left-hand side $2\cos x\cos\frac{x}{2}$, 1 mark for $1 + \cos x = 2\cos^2\frac{x}{2}$ and the factorised form, 1 mark for $180^\circ$ and $540^\circ$, 1 mark for $\cos\frac{x}{2} = 1$ or $\cos\frac{x}{2} = -\frac{1}{2}$, 1 mark for $0^\circ$, $240^\circ$ and $480^\circ$.
+**Točkovanje:** a) 1 mark for writing both addition formulas, 1 mark for the conclusion; b) 1 mark for the factorised form $\cos 2x\,(2\cos x - 1) = 0$, 1 mark for $45^\circ$, $135^\circ$, $225^\circ$ and $315^\circ$, 1 mark for $60^\circ$ and $300^\circ$; c) 1 mark for the left-hand side $2\cos x\cos\frac{x}{2}$, 1 mark for $1 + \cos x = 2\cos^2\frac{x}{2}$ and the factorised form, 1 mark for $180^\circ$ and $540^\circ$, 1 mark for $\cos\frac{x}{2} = 1$ or $\cos\frac{x}{2} = -\frac{1}{2}$, 1 mark for $0^\circ$, $240^\circ$ and $480^\circ$.
 
 ### Oral question 1
 
@@ -345,7 +345,7 @@ An example is the equation $\sin 2x = \sin x$, which we write as $2\sin x\cos x 
 ### Oral question 3
 
 :::premisli
-(higher level) Derive the identity $1 + \cos x = 2\cos^2\frac{x}{2}$ and explain when we use it in solving trigonometric equations.
+(Higher Level) Derive the identity $1 + \cos x = 2\cos^2\frac{x}{2}$ and explain when we use it in solving trigonometric equations.
 ---
 We write the angle $x$ as the double angle $2 \cdot \frac{x}{2}$ and use the formula for the cosine of a double angle: $\cos x = \cos^2\frac{x}{2} - \sin^2\frac{x}{2}$. Since $\sin^2\frac{x}{2} = 1 - \cos^2\frac{x}{2}$, we have $\cos x = 2\cos^2\frac{x}{2} - 1$, or $1 + \cos x = 2\cos^2\frac{x}{2}$. We use the identity when both angles $x$ and $\frac{x}{2}$ appear in the equation, so that everything is written with a function of the half angle. When we multiply the solutions for $\frac{x}{2}$ by $2$, the step of the period doubles too.
 :::

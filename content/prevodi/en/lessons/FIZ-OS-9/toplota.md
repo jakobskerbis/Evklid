@@ -127,7 +127,7 @@ $c = \dfrac{Q}{m \cdot \Delta T}$
 5. Compare with the table: aluminium has this value.
 6. Answer: the bar is most likely made of aluminium.
 
-### Example 4: now you
+### Example 4: your turn
 
 Backstage there is a kettle with $1.5\,\text{kg}$ of water at an initial temperature of $20\,^\circ\text{C}$. The kettle supplies it with $126\,000\,\text{J}$ of heat. What is the final temperature of the water?
 

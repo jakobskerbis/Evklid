@@ -138,7 +138,7 @@ $s = v \cdot t$; when they meet: distance of the car $+$ distance of the ambulan
 6. A check in the text: the ambulance travels for $20$ minutes, which is $\dfrac{1}{3}$ of an hour, and covers $90 \cdot \dfrac{1}{3} = 30$ kilometres. Together $30 + 30 = 60$. It is right.
 7. Answer: they meet at $14.30$, $30\,\mathrm{km}$ from the village.
 
-### Example 4: now you – two boxes of tablets
+### Example 4: your turn – two boxes of tablets
 
 Ana has $38$ tablets and takes $3$ a day. Bor has $24$ tablets and takes $1$ a day. In how many days will they have the same number of tablets?
 

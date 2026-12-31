@@ -71,7 +71,7 @@ $$z \cdot \bar{z} = a^2 + b^2$$
 
 So the product of a number and its conjugate is always real and non-negative.
 
-**6. The absolute value is the straight-line distance.** The point $a + bi$, the origin and the point $a$ on the real axis form a right-angled triangle with legs $|a|$ and $|b|$. The distance of the point from the origin is the hypotenuse. It is called the **absolute value**, and we calculate it with Pythagoras' theorem:
+**6. The absolute value is the straight-line distance.** The point $a + bi$, the origin and the point $a$ on the real axis form a right-angled triangle with shorter sides $|a|$ and $|b|$. The distance of the point from the origin is the hypotenuse. It is called the **absolute value**, and we calculate it with Pythagoras' theorem:
 
 $$|z| = \sqrt{a^2 + b^2}$$
 
@@ -80,7 +80,7 @@ For example, $|3 - 4i| = \sqrt{9 + 16} = 5$. For a real number it agrees with th
 :::premisli
 Is $|3 + 4i|$ equal to $|3| + |4i|$? First make a prediction, then calculate and explain with a picture.
 ---
-No. $|3| + |4i| = 3 + 4 = 7$, $|3 + 4i| = 5$. Going $3$ east and then $4$ north is a detour along the legs. The straight line is the hypotenuse, and it is shorter. In general the absolute value of a sum is not the sum of the absolute values.
+No. $|3| + |4i| = 3 + 4 = 7$, $|3 + 4i| = 5$. Going $3$ east and then $4$ north is a detour along the two shorter sides. The straight line is the hypotenuse, and it is shorter. In general the absolute value of a sum is not the sum of the absolute values.
 :::
 
 **7. Division.** We multiply the numerator and the denominator by the conjugate of the **denominator**. The denominator becomes real, $c^2 + d^2$, and then we split the fraction into its real and imaginary parts (for $c + di \ne 0$):
@@ -182,7 +182,7 @@ a turn to the left through a right angle: $z_2 = i \cdot z_1$; $\;z = z_1 + z_2$
 4. Each movement has length $|3 + 4i| = \sqrt{9 + 16} = 5$, so the distance walked is $5\,\text{km} + 5\,\text{km} = 10\,\text{km}$. This is more than the straight-line distance, as it must be for a detour.
 5. Answer: the treasure is $1\,\text{km}$ west and $7\,\text{km}$ north of the camp, the straight-line distance to the camp is approximately $7.07\,\text{km}$, and Nika has walked $10\,\text{km}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Find the complex number $z$ for which $(1 + i)\,z + 3\bar{z} = 10 - i$. Also calculate $|z|$.
 
@@ -247,11 +247,11 @@ $$\frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}$$
 ## Ponovitev
 
 **Formule**
-- $i^2 = -1$, $z = a + bi$, $\mathrm{Re}\,z = a$, $\mathrm{Im}\,z = b$ (by heart)
-- $\bar{z} = a - bi$, $\;z \cdot \bar{z} = a^2 + b^2$ (by heart)
-- $|z| = \sqrt{a^2 + b^2}$ (by heart)
-- $\dfrac{1}{a + bi} = \dfrac{a - bi}{a^2 + b^2}$ (by heart)
-- the powers of $i$ repeat with period $4$: $i, -1, -i, 1$ (by heart)
+- $i^2 = -1$, $z = a + bi$, $\mathrm{Re}\,z = a$, $\mathrm{Im}\,z = b$ (learn by heart)
+- $\bar{z} = a - bi$, $\;z \cdot \bar{z} = a^2 + b^2$ (learn by heart)
+- $|z| = \sqrt{a^2 + b^2}$ (learn by heart)
+- $\dfrac{1}{a + bi} = \dfrac{a - bi}{a^2 + b^2}$ (learn by heart)
+- the powers of $i$ repeat with period $4$: $i, -1, -i, 1$ (learn by heart)
 
 **Postopek**
 1. Add the real and the imaginary parts separately.
@@ -397,7 +397,7 @@ Pairs of the form $(a, 0)$ behave exactly like real numbers, and we denote the p
 
 ? From a mountain hut a hiker moves $6\,\text{km}$ west and $8\,\text{km}$ north, that is, by $z = -6 + 8i$. How far is the hiker from the hut as the crow flies?
 - $14\,\text{km}$
-~ You added the lengths of the legs, $6 + 8$. That is the distance along the detour; the straight line is the hypotenuse.
+~ You added the lengths of the two shorter sides, $6 + 8$. That is the distance along the detour; the straight line is the hypotenuse.
 - $2\,\text{km}$
 ~ You added $-6 + 8$ without squaring. The absolute value is $\sqrt{a^2 + b^2}$.
 - approximately $5.29\,\text{km}$

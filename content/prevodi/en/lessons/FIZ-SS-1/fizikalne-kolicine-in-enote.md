@@ -222,7 +222,7 @@ $1\,\dfrac{\text{km}}{\text{h}} = \dfrac{1000\,\text{m}}{3600\,\text{s}}$, $s = 
 5. An hour has $60$ minutes, not $100$: $1.5\,\text{h} = 1.5 \cdot 60\,\text{min} = 90\,\text{min}$.
 6. Answer: in two seconds the car travels approximately $72\,\text{m}$ blind, and the drive of $195\,\text{km}$ takes $90\,\text{min}$.
 
-### Example 4 – now you: a map
+### Example 4: your turn – a map
 
 On a hiking map with a scale of $1 : 50\,000$ the distance between two mountain huts is $6.4\,\text{cm}$. What is the real distance in kilometres?
 
@@ -264,7 +264,7 @@ $320\,000 \cdot 10^{-2}\,\text{m} = 3200\,\text{m}$ and $3200 \cdot 10^{-3}\,\te
 
 ## Drugače: Z analogijo
 
-Converting units is like changing money on a trip. For $1$ euro you get $100$ cents. You have the same amount of money but a hundred times more coins, because a cent is a smaller unit. When you change the cents back into euros, you get fewer pieces, but the value stays the same.
+Converting units is like changing money on a trip. For €$1$ you get $100$ cents. You have the same amount of money but a hundred times more coins, because a cent is a smaller unit. When you change the cents back into euros, you get fewer pieces, but the value stays the same.
 
 It is the same with length: you exchange $1\,\text{km}$ for $1000\,\text{m}$. The prefix is the “exchange rate”: $\text{k}$ means a rate of $1000$, $\text{c}$ a rate of $\dfrac{1}{100}$. The distance does not change; only the number of “coins” (units) that make it up changes.
 

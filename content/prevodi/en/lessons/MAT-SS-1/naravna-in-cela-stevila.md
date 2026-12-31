@@ -10,7 +10,7 @@ First a puzzle from nature. In the forests of North America there live cicadas t
 
 If you counted in steps of $13$ and of $17$, you were looking for a common multiple. The solution, and the reason why prime numbers benefit the cicadas, are in the explanation.
 
-You know divisibility, prime numbers, the greatest common divisor $D$ and the least common multiple $v$ from primary school, and the language of sets from the previous topic. Now we build up this knowledge more precisely, with division with remainder and the Euclidean algorithm, which finds $D$ quickly even for large numbers. You need divisibility when simplifying fractions, with repeating events and when paying online: encryption is based on the fact that the product of two large primes is very hard to factorise.
+You know divisibility, prime numbers, the highest common factor (HCF), written $D$, and the lowest common multiple (LCM), written $v$, from primary school, and the language of sets from the previous topic. Now we build up this knowledge more precisely, with division with remainder and the Euclidean algorithm, which finds $D$ quickly even for large numbers. You need divisibility when simplifying fractions, with repeating events and when paying online: encryption is based on the fact that the product of two large primes is very hard to factorise.
 
 ## Razlaga
 
@@ -20,7 +20,7 @@ You know divisibility, prime numbers, the greatest common divisor $D$ and the le
 
 **2. Integers.** The set of integers is $\mathbb{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$ and we have $\mathbb{N} \subset \mathbb{N}_0 \subset \mathbb{Z}$.
 
-We introduce the integers for two reasons. The computational reason: in $\mathbb{N}$ subtraction does not always work; the equation $x + 5 = 3$ has no natural solution, but in $\mathbb{Z}$ it has the solution $x = -2$. The practical reason: we measure many quantities in two directions from a chosen zero. A temperature of $-6\,°\text{C}$ is below freezing point, an account balance of $-40$ € is a debt, floor $-2$ of a garage is below the ground floor, and the surface of the Dead Sea lies approximately $430\,\text{m}$ below sea level (an altitude of $-430\,\text{m}$).
+We introduce the integers for two reasons. The computational reason: in $\mathbb{N}$ subtraction does not always work; the equation $x + 5 = 3$ has no natural solution, but in $\mathbb{Z}$ it has the solution $x = -2$. The practical reason: we measure many quantities in two directions from a chosen zero. A temperature of $-6\,°\text{C}$ is below freezing point, an account balance of $-40$ euros is a debt, floor $-2$ of a garage is below the ground floor, and the surface of the Dead Sea lies approximately $430\,\text{m}$ below sea level (an altitude of $-430\,\text{m}$).
 
 Every integer $a$ has an opposite number $-a$, for which $a + (-a) = 0$. The **absolute value** $|a|$ is the distance of the number $a$ from $0$ on the number line, for example $|-5| = 5$. On the **number line** we choose the point $0$ and a unit. We mark positive numbers to the right and negative numbers to the left. Opposite numbers lie on different sides of zero, equally far from it:
 
@@ -82,7 +82,7 @@ Why is it enough to look at the last two digits for divisibility by $4$?
 We split the number into hundreds and the rest: $7\,316 = 73 \cdot 100 + 16$. Since $100 = 25 \cdot 4$, the part with the hundreds is always divisible by $4$. So divisibility depends only on the last two digits. For $8$ the reason is $1\,000 = 125 \cdot 8$.
 :::
 
-If the numbers $m$ and $n$ are coprime (they have no common positive divisor except $1$) and both divide $b$, then their product $m \cdot n$ also divides $b$. So a number is divisible by $6$ if it is divisible by $2$ and by $3$, and by $36$ if it is divisible by $4$ and by $9$. For numbers that are not coprime this does not hold: $2$ and $4$ divide $12$, but the number $8$ does not.
+If the numbers $m$ and $n$ are coprime (they have no common positive factor except $1$) and both divide $b$, then their product $m \cdot n$ also divides $b$. So a number is divisible by $6$ if it is divisible by $2$ and by $3$, and by $36$ if it is divisible by $4$ and by $9$. For numbers that are not coprime this does not hold: $2$ and $4$ divide $12$, but the number $8$ does not.
 
 **5. Division with remainder.** For an integer $a$ and a natural number $b$ there are uniquely determined integers $q$ (the quotient) and $r$ (the remainder) such that
 
@@ -100,13 +100,13 @@ You check whether $n$ is prime by trying to divide by the primes $p$ for which $
 
 *Preveri:* Is $97$ a prime number? (Yes: it is not divisible by $2$, $3$, $5$ and $7$, and for the next prime $11^2 = 121 > 97$.)
 
-**7. Greatest common divisor and least common multiple.** The greatest common divisor $D(a, b)$ is the greatest natural number that divides $a$ and $b$. The least common multiple $v(a, b)$ is the smallest natural number that is divisible by $a$ and $b$. In the language of sets: $D(a, b)$ is the greatest element of the intersection of the sets of divisors, and $v(a, b)$ the smallest element of the intersection of the sets of natural multiples. If $D(a, b) = 1$, the numbers are **coprime**.
+**7. Highest common factor and lowest common multiple.** The highest common factor (HCF) $D(a, b)$ is the greatest natural number that divides $a$ and $b$. The lowest common multiple (LCM) $v(a, b)$ is the smallest natural number that is divisible by $a$ and $b$. In the language of sets: $D(a, b)$ is the greatest element of the intersection of the sets of divisors, and $v(a, b)$ the smallest element of the intersection of the sets of natural multiples. If $D(a, b) = 1$, the numbers are **coprime**.
 
 From the prime factorisation you get:
 
 - $D(a, b)$ is the product of the prime factors that appear in *both* numbers, each with the *smaller* exponent,
 - $v(a, b)$ is the product of *all* the prime factors that appear in at least one number, each with the *larger* exponent,
-- (Higher level) for natural numbers $a$ and $b$ we have $D(a, b) \cdot v(a, b) = a \cdot b$.
+- (Higher Level) for natural numbers $a$ and $b$ we have $D(a, b) \cdot v(a, b) = a \cdot b$.
 
 Now you can solve the cicada puzzle. The numbers $13$ and $17$ are different primes, so they are coprime and $v(13, 17) = 13 \cdot 17 = 221$. Both species appear at the same time again in the year $2024 + 221 = 2245$.
 
@@ -116,7 +116,7 @@ Suppose that a predator of cicadas appears in large numbers every $4$ years. Pre
 The coincidence repeats after $v$ of the two cycles. Since $4 \mid 16$, we have $v(4, 16) = 16$: the predator would be there every time the cicadas appeared. Since $4$ and $17$ are coprime, $v(4, 17) = 68$: the predator would catch only every fourth appearance. So a prime cycle rarely coincides with shorter cycles. This is one of the explanations given by biologists, but it has not been conclusively confirmed.
 :::
 
-**8. The Euclidean algorithm (Higher level).** If $a = q \cdot b + r$, then $D(a, b) = D(b, r)$: every common divisor of the numbers $a$ and $b$ also divides $r = a - q \cdot b$ (the proof is in the section “More precisely”). So we repeat division with remainder until we get the remainder $0$. The last remainder that is not $0$ is $D(a, b)$. For example: $48 = 2 \cdot 18 + 12$, $18 = 1 \cdot 12 + 6$, $12 = 2 \cdot 6 + 0$, so $D(48, 18) = 6$. If the remainder is $0$ already at the first division, then $D(a, b) = b$.
+**8. The Euclidean algorithm (Higher Level).** If $a = q \cdot b + r$, then $D(a, b) = D(b, r)$: every common factor of the numbers $a$ and $b$ also divides $r = a - q \cdot b$ (the proof is in the section “More precisely”). So we repeat division with remainder until we get the remainder $0$. The last remainder that is not $0$ is $D(a, b)$. For example: $48 = 2 \cdot 18 + 12$, $18 = 1 \cdot 12 + 6$, $12 = 2 \cdot 6 + 0$, so $D(48, 18) = 6$. If the remainder is $0$ already at the first division, then $D(a, b) = b$.
 
 In the simulation below (“The Euclidean algorithm with squares”) set $a = 48$ and $b = 18$. From the $48 \times 18$ rectangle two squares with side $18$ are cut off, then one with side $12$ and finally two with side $6$. Notice: the side of the last square is $D(48, 18) = 6$.
 
@@ -157,8 +157,8 @@ $D$: common prime factors with the smaller exponent. $v$: all prime factors with
 
 1. Factorisation of the first number: $252 = 2 \cdot 126 = 2 \cdot 2 \cdot 63 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 7 = 2^2 \cdot 3^2 \cdot 7$.
 2. Factorisation of the second number: $420 = 2 \cdot 210 = 2 \cdot 2 \cdot 105 = 2 \cdot 2 \cdot 3 \cdot 5 \cdot 7 = 2^2 \cdot 3 \cdot 5 \cdot 7$.
-3. Greatest common divisor: the common prime factors are $2$, $3$ and $7$. The smaller exponent is $2$ for $2$, $1$ for $3$ and $1$ for $7$. So $D = 2^2 \cdot 3 \cdot 7 = 4 \cdot 3 \cdot 7 = 84$.
-4. Least common multiple: we take all the prime factors with the larger exponent, which are $2^2$, $3^2$, $5$ and $7$. So $v = 4 \cdot 9 \cdot 5 \cdot 7 = 1\,260$.
+3. Highest common factor: the common prime factors are $2$, $3$ and $7$. The smaller exponent is $2$ for $2$, $1$ for $3$ and $1$ for $7$. So $D = 2^2 \cdot 3 \cdot 7 = 4 \cdot 3 \cdot 7 = 84$.
+4. Lowest common multiple: we take all the prime factors with the larger exponent, which are $2^2$, $3^2$, $5$ and $7$. So $v = 4 \cdot 9 \cdot 5 \cdot 7 = 1\,260$.
 5. Check: $D \cdot v = 84 \cdot 1\,260 = 105\,840$ and $a \cdot b = 252 \cdot 420 = 105\,840$. The products are equal.
 6. Answer: $D(252, 420) = 84$ and $v(252, 420) = 1\,260$.
 
@@ -176,13 +176,13 @@ If $n = q \cdot d + 3$, then $d \mid (n - 3)$. So the number $n - 3$ is a multip
 **Rešitev:**
 
 1. When dividing by $4$, $5$ and $6$ the remainder is $3$, so $n = q_1 \cdot 4 + 3 = q_2 \cdot 5 + 3 = q_3 \cdot 6 + 3$. So the numbers $4$, $5$ and $6$ divide $n - 3$.
-2. Least common multiple: $4 = 2^2$, $5$ and $6 = 2 \cdot 3$. We take all the prime factors with the largest exponents: $v(4, 5, 6) = 2^2 \cdot 3 \cdot 5 = 60$.
+2. Lowest common multiple: $4 = 2^2$, $5$ and $6 = 2 \cdot 3$. We take all the prime factors with the largest exponents: $v(4, 5, 6) = 2^2 \cdot 3 \cdot 5 = 60$.
 3. Every common multiple is a multiple of the number $60$, so $n - 3 = 60k$ and $n = 60k + 3$.
 4. There are at least $100$ saplings, so $60k + 3 \ge 100$ and $60k \ge 97$, which gives $k \ge 2$. For $k = 1$ there would be $63$ saplings, which is too few, while for $k = 2$ we have $n = 123$.
 5. We check: $123 = 30 \cdot 4 + 3$, $123 = 24 \cdot 5 + 3$, $123 = 20 \cdot 6 + 3$.
 6. Answer: the foresters have at least $123$ saplings.
 
-### Example 4 (Higher level): now it's your turn
+### Example 4 (Higher Level): your turn
 
 Using the Euclidean algorithm determine $D(1071, 462)$, and then also $v(1071, 462)$.
 
@@ -256,8 +256,8 @@ $$a \cdot (b + c) = a \cdot b + a \cdot c$$
 - Every number $n > 1$ is a product of primes in only one way.
 - $D(a, b)$: common prime factors with the smaller exponent.
 - $v(a, b)$: all prime factors with the larger exponent.
-- (Higher level) $D(a, b) \cdot v(a, b) = a \cdot b$.
-- (Higher level) **The Euclidean algorithm:** $D(a, b) = D(b, r)$, repeated until the remainder is $0$.
+- (Higher Level) $D(a, b) \cdot v(a, b) = a \cdot b$.
+- (Higher Level) **The Euclidean algorithm:** $D(a, b) = D(b, r)$, repeated until the remainder is $0$.
 
 ## Ponovitev
 
@@ -267,7 +267,7 @@ $$a \cdot (b + c) = a \cdot b + a \cdot c$$
 - tests: $2$, $5$ last digit; $4$ last two; $8$ last three; $3$, $9$ sum of the digits (learn by heart)
 - $D(a, b)$: common prime factors with the smaller exponent (learn by heart)
 - $v(a, b)$: all prime factors with the larger exponent (learn by heart)
-- Higher level: $D(a, b) \cdot v(a, b) = a \cdot b$ and $D(a, b) = D(b, r)$ (learn by heart)
+- Higher Level: $D(a, b) \cdot v(a, b) = a \cdot b$ and $D(a, b) = D(b, r)$ (learn by heart)
 
 **Postopek**
 1. Factorise both numbers into primes (divide by $2$, $3$, $5$, … using the tests).
@@ -300,7 +300,7 @@ In the five-digit number $\overline{531x2}$, $x$ is an unknown digit. Determine 
 A rectangular floor measures $336\,\text{cm} \times 210\,\text{cm}$. We want to cover it with equal square tiles without cutting. The side of a tile should be a whole number of centimetres and as large as possible.
 
 a) Factorise the numbers $336$ and $210$ into primes. (2 marks)
-b) Determine the largest possible side of a tile and justify why this is the greatest common divisor. (2 marks)
+b) Determine the largest possible side of a tile and justify why this is the highest common factor. (2 marks)
 c) How many such tiles do we need? (1 mark)
 d) The shop has only tiles with side $40\,\text{cm}$. Along the longer side of the floor we lay as many whole tiles in a row as possible. Write down the division of the number $336$ by $40$ with remainder, and state how many whole tiles fit in the row and how many centimetres remain uncovered. (2 marks)
 
@@ -308,15 +308,15 @@ d) The shop has only tiles with side $40\,\text{cm}$. Along the longer side of t
 
 1. a) $336 = 2 \cdot 168 = 2 \cdot 2 \cdot 84 = 2 \cdot 2 \cdot 2 \cdot 42 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 21 = 2^4 \cdot 3 \cdot 7$.
 2. a) $210 = 2 \cdot 105 = 2 \cdot 3 \cdot 35 = 2 \cdot 3 \cdot 5 \cdot 7$.
-3. b) The side of a tile must divide both sides of the floor without a remainder, so it is a common divisor of the numbers $336$ and $210$. Since it should be as large as possible, it is $D(336, 210)$.
+3. b) The side of a tile must divide both sides of the floor without a remainder, so it is a common factor of the numbers $336$ and $210$. Since it should be as large as possible, it is $D(336, 210)$.
 4. b) Common prime factors with the smaller exponent: $D(336, 210) = 2 \cdot 3 \cdot 7 = 42$. The side of a tile measures $42\,\text{cm}$.
 5. c) Along the longer side there are $336 : 42 = 8$ tiles, along the shorter side $210 : 42 = 5$ tiles. Altogether this is $8 \cdot 5 = 40$ tiles.
 6. d) $336 = 8 \cdot 40 + 16$; the remainder $16$ is between $0$ and $40$.
 7. Answer: the side of a tile measures at most $42\,\text{cm}$, and we need $40$ tiles. With tiles of side $40\,\text{cm}$, $8$ whole tiles fit in the row and $16\,\text{cm}$ remains uncovered.
 
-**Točkovanje:** a) 1 mark for the factorisation $336 = 2^4 \cdot 3 \cdot 7$, 1 mark for the factorisation $210 = 2 \cdot 3 \cdot 5 \cdot 7$; b) 1 mark for justifying that the side is the greatest common divisor, 1 mark for $42\,\text{cm}$; c) 1 mark for $40$ tiles; d) 1 mark for writing $336 = 8 \cdot 40 + 16$, 1 mark for the answer ($8$ tiles, $16\,\text{cm}$).
+**Točkovanje:** a) 1 mark for the factorisation $336 = 2^4 \cdot 3 \cdot 7$, 1 mark for the factorisation $210 = 2 \cdot 3 \cdot 5 \cdot 7$; b) 1 mark for justifying that the side is the highest common factor, 1 mark for $42\,\text{cm}$; c) 1 mark for $40$ tiles; d) 1 mark for writing $336 = 8 \cdot 40 + 16$, 1 mark for the answer ($8$ tiles, $16\,\text{cm}$).
 
-### Question 3 (Higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Two gearwheels with $154$ and $126$ teeth are in contact. We mark one tooth on each gearwheel. At the start the marked teeth touch. When the gearwheels turn, the same number of teeth on both gearwheels passes through the point of contact.
 
@@ -359,26 +359,26 @@ We prove it by contradiction: suppose there are only finitely many primes, $p_1,
 ### Oral question 3
 
 :::premisli
-(Higher level) Describe the Euclidean algorithm for finding the greatest common divisor and justify why it works.
+(Higher Level) Describe the Euclidean algorithm for finding the highest common factor and justify why it works.
 ---
-We divide the number $a$ by $b$ with remainder, so that $a = q \cdot b + r$ and $0 \le r < b$, then in the same way we divide $b$ by $r$ and repeat the procedure with the last two numbers. The last remainder that is not equal to $0$ is $D(a, b)$ (if the remainder is $0$ already at the first division, it is simply $b$). The algorithm works because $D(a, b) = D(b, r)$: every common divisor of the numbers $a$ and $b$ divides $r = a - q \cdot b$, and every common divisor of the numbers $b$ and $r$ divides $a = q \cdot b + r$. The remainders are non-negative and strictly decreasing, so after finitely many steps we get the remainder $0$.
+We divide the number $a$ by $b$ with remainder, so that $a = q \cdot b + r$ and $0 \le r < b$, then in the same way we divide $b$ by $r$ and repeat the procedure with the last two numbers. The last remainder that is not equal to $0$ is $D(a, b)$ (if the remainder is $0$ already at the first division, it is simply $b$). The algorithm works because $D(a, b) = D(b, r)$: every common factor of the numbers $a$ and $b$ divides $r = a - q \cdot b$, and every common factor of the numbers $b$ and $r$ divides $a = q \cdot b + r$. The remainders are non-negative and strictly decreasing, so after finitely many steps we get the remainder $0$.
 :::
 
 ## Drugače: Na sliki
 
 On the number line the natural numbers are to the right of zero, and the opposite numbers to the left, at the same distance from zero. This distance is $|a|$.
 
-Now a Venn diagram for the divisors of the numbers $12$ and $18$. Only in the left circle (divisors of the number $12$) are $4$ and $12$. Only in the right circle (divisors of the number $18$) are $9$ and $18$. In the overlap are the common divisors $1, 2, 3, 6$. The greatest element of the overlap is $D(12, 18) = 6$. It is similar with multiples: the multiples of the number $12$ are $12, 24, 36, 48, \dots$, and the multiples of the number $18$ are $18, 36, 54, 72, \dots$ The first common multiple is $36$, so $v(12, 18) = 36$.
+Now a Venn diagram for the divisors of the numbers $12$ and $18$. Only in the left circle (divisors of the number $12$) are $4$ and $12$. Only in the right circle (divisors of the number $18$) are $9$ and $18$. In the overlap are the common factors $1, 2, 3, 6$. The greatest element of the overlap is $D(12, 18) = 6$. It is similar with multiples: the multiples of the number $12$ are $12, 24, 36, 48, \dots$, and the multiples of the number $18$ are $18, 36, 54, 72, \dots$ The first common multiple is $36$, so $v(12, 18) = 36$.
 
 ## Drugače: Bolj natančno
 
-**Why the Euclidean algorithm works (Higher level).** Let $a = q \cdot b + r$. Every common divisor of the numbers $a$ and $b$ also divides $r = a - q \cdot b$. Every common divisor of the numbers $b$ and $r$ also divides $a = q \cdot b + r$. So the numbers $a$, $b$ and the numbers $b$, $r$ have the same common divisors, and therefore also the same greatest common divisor. The remainders decrease, so after finitely many steps we reach $0$.
+**Why the Euclidean algorithm works (Higher Level).** Let $a = q \cdot b + r$. Every common factor of the numbers $a$ and $b$ also divides $r = a - q \cdot b$. Every common factor of the numbers $b$ and $r$ also divides $a = q \cdot b + r$. So the numbers $a$, $b$ and the numbers $b$, $r$ have the same common factors, and therefore also the same highest common factor. The remainders decrease, so after finitely many steps we reach $0$.
 
 **There are infinitely many primes.** Suppose there are finitely many: $p_1, p_2, \dots, p_n$. Look at the number $N = p_1 \cdot p_2 \cdots p_n + 1$. When divided by each $p_i$ it gives the remainder $1$, so none of them divides it. But $N > 1$ has some prime factor, which is a prime but is none of $p_1, \dots, p_n$. This is a contradiction.
 
 **The test for $9$.** Since $1\,000 = 999 + 1$, $100 = 99 + 1$ and $10 = 9 + 1$, we have $4\,536 = (4 \cdot 999 + 5 \cdot 99 + 3 \cdot 9) + (4 + 5 + 3 + 6)$. The first bracket is divisible by $9$, so only the sum of the digits decides. The same holds for $3$.
 
-**Why $D \cdot v = a \cdot b$ (Higher level).** If a prime has exponents $\alpha$ and $\beta$ in $a$ and $b$, it has the smaller of them in $D$ and the larger in $v$. Together they give $\alpha + \beta$, as in the product $a \cdot b$.
+**Why $D \cdot v = a \cdot b$ (Higher Level).** If a prime has exponents $\alpha$ and $\beta$ in $a$ and $b$, it has the smaller of them in $D$ and the larger in $v$. Together they give $\alpha + \beta$, as in the product $a \cdot b$.
 
 ## Preveri se
 
@@ -394,7 +394,7 @@ Now a Venn diagram for the divisors of the numbers $12$ and $18$. Only in the le
 
 ? (no calculator) What is $D(48, 36)$?
 = 12 | 0
-~ 6 | $6$ is a common divisor, but not the greatest: $12$ also divides both numbers.
+~ 6 | $6$ is a common factor, but not the highest: $12$ also divides both numbers.
 ~ 144 | This is $v(48, 36) = 2^4 \cdot 3^2$: you took the larger exponents. For $D$ you take the smaller ones.
 > $48 = 2^4 \cdot 3$ and $36 = 2^2 \cdot 3^2$. The common prime factors with the smaller exponents give $D = 2^2 \cdot 3 = 12$.
 
@@ -420,7 +420,7 @@ Now a Venn diagram for the divisors of the numbers $12$ and $18$. Only in the le
 - At 12:35.
 ~ $15 + 20 = 35$ is not a multiple of the number $15$, so at 12:35 the temperature is not due.
 - At 17:00.
-~ $15 \cdot 20 = 300$ minutes is a common multiple, but not the least, because $15$ and $20$ are not coprime.
+~ $15 \cdot 20 = 300$ minutes is a common multiple, but not the lowest, because $15$ and $20$ are not coprime.
 + At 13:00.
 > $15 = 3 \cdot 5$ and $20 = 2^2 \cdot 5$, so $v(15, 20) = 2^2 \cdot 3 \cdot 5 = 60$ minutes, that is, one hour.
 
@@ -473,8 +473,8 @@ b | integer; in $a \mid b$ the multiple, in division with remainder the divisor 
 c | integer (in the laws of arithmetic operations and in divisibility) | | |
 q | quotient | | |
 r | remainder | | | $0 \le r < b$
-D | greatest common divisor | | | $D \cdot v = a \cdot b$
-v | least common multiple | v = \dfrac{a \cdot b}{D} | |
+D | highest common factor (HCF) | | | $D \cdot v = a \cdot b$
+v | lowest common multiple (LCM) | v = \dfrac{a \cdot b}{D} | |
 n | natural number; in Example 3 the number of saplings | n = q \cdot d + 3 | | in Example 3 the remainder is $3$ on division by $4$, $5$ and $6$
 d | divisor ($4$, $5$ or $6$) | | |
 x | unknown digit (For the Matura, Question 1) | | | $0 \le x \le 9$

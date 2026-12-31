@@ -192,7 +192,7 @@ $4 \cdot 4 \cdot 4 = 64$ triplets. This is more than 20, so they are enough; som
 The chromosomes from one nucleus can be arranged in pairs by size. Below are three pairs out of the 23 that a human has.
 
 :::risba skica
-opis: Three pairs of chromosomes as upright rectangles. In each pair the left chromosome is from the mother, marked M and solid, and the right one is from the father, marked O (from the Slovenian word for father, oče) and dashed. The two chromosomes in a pair are equally long, while the pairs get shorter and shorter from left to right.
+opis: Three pairs of chromosomes as upright rectangles. In each pair the left chromosome is from the mother, marked M and solid, and the right one is from the father, marked O (from “oče”, the Slovenian word for father) and dashed. The two chromosomes in a pair are equally long, while the pairs get shorter and shorter from left to right.
 območje: 0; 0 .. 8; 5
 enota: 38
 pravokotnik: 0,8; 1 .. 1,4; 4,2 | modra polno

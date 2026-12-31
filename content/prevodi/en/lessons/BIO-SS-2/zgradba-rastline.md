@@ -154,7 +154,7 @@ Curved surface of the section: $P_0 = \pi \cdot D \cdot l_0$. The root hairs add
 4. $N = \dfrac{2 P_0}{p_1} = \dfrac{2 \cdot \pi \cdot 1 \cdot 10}{\pi \cdot 0.01 \cdot 0.5} = 4000$. The number $\pi$ cancels.
 5. Answer: $4000$ root hairs must grow on $1\,\mathrm{cm}$ of root. Because each root hair is an outgrowth of one cell, the root greatly increases its surface area without getting thicker.
 
-### Example 4: now you
+### Example 4: your turn
 
 Using a magnifier at a magnification of $15$ times, Tilen photographs a thin splinter of spruce wood. One tracheid is $45\,\mathrm{mm}$ long in the picture. Approximately how many tracheids line up one after another along a guitar top that is $30\,\mathrm{cm}$ long?
 

@@ -132,7 +132,7 @@ A solar eclipse is possible only at new moon, and the new moon is half the path 
 4. At the eclipse the Moon is on the Sun–Earth line, and two weeks later, at new moon, it passes close to it again, so a solar eclipse at new moon is possible (but not certain).
 5. Answer: it was a full moon; a solar eclipse can happen at the earliest in approximately $15$ days.
 
-### Example 4: now you
+### Example 4: your turn
 
 You add the Sun to the model from example 2. The Sun is approximately $11\,800$ Earth diameters away from the Earth. How far from the orange with a diameter of $8\,\mathrm{cm}$ would the Sun have to stand? Express it in metres.
 

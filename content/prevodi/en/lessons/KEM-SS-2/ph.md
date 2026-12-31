@@ -14,7 +14,7 @@ Space probes encounter acidity too. The droplets in the clouds of Venus are made
 
 ## Razlaga
 
-We will build the scale piece by piece. Each piece is followed by a short test with the answer.
+We will build the scale piece by piece. Each piece is followed by a quick test with the answer.
 
 **Piece 1: oxonium ions from a strong acid.** In the lesson on acids and bases you learned that an acid donates a proton to water. **Oxonium ions** $\mathrm{H_3O^+}$ form (we often write them in short as $\mathrm{H^+}$). A **strong acid**, for example $\mathrm{HCl}$ or $\mathrm{HNO_3}$, donates its proton completely:
 
@@ -197,7 +197,7 @@ $n = c \cdot V$, $\quad m = n \cdot M$
 4. Mass: $m = 0.00025\,\text{mol} \cdot 40.0\,\text{g/mol} = 0.010\,\text{g}$.
 5. Answer: they must dissolve $0.010\,\text{g}$ ($10\,\text{mg}$) of $\mathrm{NaOH}$. The chosen pH of $11.00$ lies within the estimate $10.1$ to $11.6$. In practice such a small mass is better measured out from a more concentrated solution.
 
-### Example 4 – now you
+### Example 4: your turn
 
 On a space station, $15.0\,\text{mL}$ of $\mathrm{HCl}$ solution with a concentration of $0.10\,\text{mol/L}$ is diluted with water to $500\,\text{mL}$. What is the pH of the new solution?
 

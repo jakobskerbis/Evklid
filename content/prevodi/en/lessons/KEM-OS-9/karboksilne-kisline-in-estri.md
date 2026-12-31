@@ -150,7 +150,7 @@ $n = \dfrac{m}{M}$, then $m = n \cdot M$
 4. Mass of the acid: $m = 0.25\,\text{mol} \cdot 88\,\text{g/mol} = 22\,\text{g}$.
 5. Answer: he mixes butanoic acid and ethanol; he needs $22\,\text{g}$ of the acid. A stinking acid thus turns into a fragrant ester.
 
-### Example 4 – now you: wine turns sour
+### Example 4: your turn – wine turns sour
 
 On a warm terrace we leave an open glass of wine that contains $23\,\text{g}$ of ethanol. How many grams of acetic acid form if all the ethanol is converted? One mole of ethanol gives one mole of acetic acid.
 

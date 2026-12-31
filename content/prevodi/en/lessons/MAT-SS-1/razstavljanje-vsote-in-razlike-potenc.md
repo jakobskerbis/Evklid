@@ -10,7 +10,7 @@ In the 17th century a monk named Marin Mersenne lived in Paris. He wrote about m
 
 With a question like this it does not help to divide blindly. What does help is noticing that $2^n - 1$ can sometimes be factorised as an expression, not just as a number. If $n = 10$, then $2^{10} - 1 = 1023$, and even without dividing we can show that it is divisible by $3$ and $31$.
 
-You can already factorise the difference of two squares $a^2 - b^2$. Now we go one step higher: the sum and difference of cubes, and at the higher level also $a^n \pm b^n$ for any $n$. You use them for factorising, simplifying fractions, mental arithmetic and proving divisibility.
+You can already factorise the difference of two squares $a^2 - b^2$. Now we go one step higher: the sum and difference of cubes, and at the Higher Level also $a^n \pm b^n$ for any $n$. You use them for factorising, simplifying fractions, mental arithmetic and proving divisibility.
 
 ## Razlaga
 
@@ -65,7 +65,7 @@ The second bracket $a^2 \pm ab + b^2$ cannot be factorised further with real num
 
 **3. Where we go wrong.** The difference of cubes is not the same as the cube of a difference: $a^3 - b^3 \neq (a - b)^3$, because $(a - b)^3$ has four terms. For $a = 2$, $b = 1$ you get $8 - 1 = 7$, but $(2 - 1)^3 = 1$. Likewise, the second bracket is not $(a - b)^2$ or $(a + b)^2$.
 
-**4. A pattern for all powers (higher level).** Let us also factorise $a^4 - b^4$, $a^5 - b^5$ and look at the second factor:
+**4. A pattern for all powers (Higher Level).** Let us also factorise $a^4 - b^4$, $a^5 - b^5$ and look at the second factor:
 
 | $n$ | $a^n - b^n = (a - b) \cdot (\ldots)$ |
 |---|---|
@@ -82,7 +82,7 @@ Why? Multiply out the brackets. When you multiply the second bracket by $a$, you
 
 This also lets us simplify fractions: $\dfrac{x^5 - 1}{x - 1} = x^4 + x^3 + x^2 + x + 1$ for $x \neq 1$.
 
-**5. Sum of odd powers (higher level).** As with cubes, we substitute $-b$ for $b$. If $n$ is odd, then $(-b)^n = -b^n$, and the signs in the second bracket alternate:
+**5. Sum of odd powers (Higher Level).** As with cubes, we substitute $-b$ for $b$. If $n$ is odd, then $(-b)^n = -b^n$, and the signs in the second bracket alternate:
 
 $$a^n + b^n = (a + b)(a^{n-1} - a^{n-2}b + \ldots - ab^{n-2} + b^{n-1})$$
 
@@ -96,7 +96,7 @@ For even $n$ we have $(-b)^n = +b^n$, so substituting $-b$ into $a^n - b^n$ give
 
 **6. Even powers.**
 
-(higher level) The expressions $a^2 + b^2$ and $a^4 + b^4$ cannot be factorised with the factor $a + b$ or $a - b$: the same check with $a = 1$, $b = \pm 1$ gives $2 \neq 0$. The expression $a^2 + b^2$ cannot be factorised with real numbers at all; $a^4 + b^4$ can be factorised only with a different, more demanding technique, which we do not need here.
+(Higher Level) The expressions $a^2 + b^2$ and $a^4 + b^4$ cannot be factorised with the factor $a + b$ or $a - b$: the same check with $a = 1$, $b = \pm 1$ gives $2 \neq 0$. The expression $a^2 + b^2$ cannot be factorised with real numbers at all; $a^4 + b^4$ can be factorised only with a different, more demanding technique, which we do not need here.
 
 For a difference of even powers, **use the difference of two squares first**. Let us factorise $x^6 - 1$ in two ways:
 
@@ -166,7 +166,7 @@ $V = a^3 - b^3 = (a - b)(a^2 + ab + b^2)$
 4. $V = 2 \cdot 2884 = 5768\,\mathrm{cm^3}$.
 5. Answer: the carpenter uses $5768\,\mathrm{cm^3}$ of wood. We replaced the multiplications $32 \cdot 32 \cdot 32$ and $30 \cdot 30 \cdot 30$ with easier squares.
 
-### Example 4: a Mersenne number – now you
+### Example 4: a Mersenne number – your turn
 
 Show that $2^{10} - 1 = 1023$ is divisible by $3$ and by $31$.
 
@@ -188,7 +188,7 @@ Why are $3$ and $31$ divisors of $1023$?
 ---
 $31$ is the first factor, and the second factor is $33 = 3 \cdot 11$. So $1023 = 3 \cdot 11 \cdot 31$.
 
-(higher level) You can also reach $3$ in another way: $2^{10} - 1 = 4^5 - 1^5 = (4 - 1)(4^4 + 4^3 + 4^2 + 4 + 1) = 3 \cdot 341$.
+(Higher Level) You can also reach $3$ in another way: $2^{10} - 1 = 4^5 - 1^5 = (4 - 1)(4^4 + 4^3 + 4^2 + 4 + 1) = 3 \cdot 341$.
 :::
 
 ## Pogoste napake
@@ -196,7 +196,7 @@ $31$ is the first factor, and the second factor is $33 = 3 \cdot 11$. So $1023 =
 - **The cube of a sum instead of the sum of cubes.** “$a^3 + b^3 = (a + b)^3$.” Wrong: $(a + b)^3$ also has the terms $3a^2b$ and $3ab^2$. For $a = b = 1$ the left side is $2$ and the right side is $8$. Correction: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$.
 - **A square in the second bracket.** “$a^3 - b^3 = (a - b)(a - b)^2$” or “$(a - b)(a + b)^2$”. Wrong, because the middle term is $ab$, not $2ab$. For $13^3 - 12^3$ the first gives $1$, the second $625$, but the correct value is $469$. Correction: the second bracket is $a^2 + ab + b^2$.
 - **Wrong sign of the middle term.** “$x^3 + 8 = (x + 2)(x^2 + 2x + 4)$.” Wrong: this product gives $x^3 + 4x^2 + 8x + 8$. Correction: for a sum of cubes the middle term is negative, $(x + 2)(x^2 - 2x + 4)$.
-- **The sum formula for an even power (higher level).** “$a^4 + b^4 = (a + b)(a^3 - a^2b + ab^2 - b^3)$.” Wrong: the right side is $a^4 - b^4$. Correction: $a^n + b^n$ can be factorised with the factor $a + b$ only for odd $n$.
+- **The sum formula for an even power (Higher Level).** “$a^4 + b^4 = (a + b)(a^3 - a^2b + ab^2 - b^3)$.” Wrong: the right side is $a^4 - b^4$. Correction: $a^n + b^n$ can be factorised with the factor $a + b$ only for odd $n$.
 - **An unfinished factorisation.** With $x^6 - 1$ via cubes you stop at $x^4 + x^2 + 1$. Correction: for an even exponent start with the difference of two squares, or check whether the last factor can be factorised further.
 
 ## Povzetek
@@ -216,7 +216,7 @@ $$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
 - For a difference of even powers, first the difference of two squares ($x^6 - 1$).
 - Divisibility: $2^{10} - 1 = 31 \cdot 33$, $1001 = 7 \cdot 11 \cdot 13$.
 
-**Higher level** – for every $n$, $a^n - b^n$ has the factor $a - b$, and the other factor is
+**Higher Level** – for every $n$, $a^n - b^n$ has the factor $a - b$, and the other factor is
 
 $$a^{n-1} + a^{n-2}b + \ldots + b^{n-1}$$
 
@@ -232,9 +232,9 @@ $$a^{n-1} - a^{n-2}b + \ldots + b^{n-1}$$
 **Formule**
 - $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ (formula sheet)
 - $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$ (formula sheet)
-- $a^2 - b^2 = (a - b)(a + b)$ (by heart)
-- $a^n - b^n = (a - b)(a^{n-1} + \ldots + b^{n-1})$ (formula sheet, higher level)
-- $a^n + b^n = (a + b)(a^{n-1} - \ldots + b^{n-1})$ only for odd $n$ (formula sheet, higher level)
+- $a^2 - b^2 = (a - b)(a + b)$ (learn by heart)
+- $a^n - b^n = (a - b)(a^{n-1} + \ldots + b^{n-1})$ (formula sheet, Higher Level)
+- $a^n + b^n = (a + b)(a^{n-1} - \ldots + b^{n-1})$ only for odd $n$ (formula sheet, Higher Level)
 
 **Postopek**
 1. Take out the common factor first.
@@ -285,7 +285,7 @@ c) Simplify the fraction $\dfrac{A}{B}$, state for which $x$ it is defined, and 
 
 **Točkovanje:** a) 1 mark for recognising the cubes $(2x)^3$ and $1^3$, 1 mark for the factorisation $(2x + 1)(4x^2 - 2x + 1)$; b) 1 mark for the factorisation of $B$, 1 mark for the common factor $2x + 1$; c) 1 mark for the simplified fraction with the condition $x \neq \pm\dfrac{1}{2}$, 1 mark for the value $\dfrac{13}{3}$.
 
-### Task 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 We consider expressions of the form $x^n - 2^n$ and $x^n + 2^n$, where $n$ is a natural number.
 
@@ -320,7 +320,7 @@ We have $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, which we confirm by multiplying o
 ### Oral question 2
 
 :::premisli
-(higher level) Write down the formula for factorising the expression $a^n - b^n$ for a natural number $n$ and justify it by multiplying out.
+(Higher Level) Write down the formula for factorising the expression $a^n - b^n$ for a natural number $n$ and justify it by multiplying out.
 ---
 We have $a^n - b^n = (a - b)(a^{n-1} + a^{n-2}b + \ldots + ab^{n-2} + b^{n-1})$. The second factor has $n$ terms, the powers of $a$ go down, the powers of $b$ go up, and all the terms have a plus sign. When we multiply the second factor by $a$, we get the terms from $a^n$ to $ab^{n-1}$; when we multiply it by $-b$, we get the terms from $-a^{n-1}b$ to $-b^n$. All the terms in between cancel in pairs, so only $a^n - b^n$ remains.
 :::
@@ -328,12 +328,12 @@ We have $a^n - b^n = (a - b)(a^{n-1} + a^{n-2}b + \ldots + ab^{n-2} + b^{n-1})$.
 ### Oral question 3
 
 :::premisli
-(higher level) Explain for which natural exponents $n$ the expression $a^n + b^n$ can be factorised with the factor $a + b$, and give an example where this is not possible.
+(Higher Level) Explain for which natural exponents $n$ the expression $a^n + b^n$ can be factorised with the factor $a + b$, and give an example where this is not possible.
 ---
 The expression $a^n + b^n$ has the factor $a + b$ when the exponent $n$ is odd. For odd $n$ we have $(-b)^n = -b^n$, so $a^n + b^n = a^n - (-b)^n$ and the formula for the difference of powers gives $a^n + b^n = (a + b)(a^{n-1} - a^{n-2}b + \ldots - ab^{n-2} + b^{n-1})$. If $a + b$ were a factor, the expression would have to equal $0$ at $b = -a$. For even $n$ we have $(-a)^n = a^n$, so at $b = -a$ the expression has the value $2a^n$, which for $a \neq 0$ is not $0$, and $a + b$ is not a factor; an example is $a^2 + b^2$, which at $a = 1$ and $b = -1$ gives $2$.
 :::
 
-## Drugače: With an analogy (higher level)
+## Drugače: With an analogy (Higher Level)
 
 The second bracket of $a^n - b^n$ is like two voices in a choir moving in opposite directions. The soprano starts high ($a^{n-1}$) and descends one note at a time, the bass starts at the bottom ($b^0$) and rises one note at a time. At every step the sum of the two “pitches” (exponents) is $n - 1$:
 
@@ -371,7 +371,7 @@ Similarly, the difference of cubes $999 = 10^3 - 1 = 9 \cdot 111$ tells us that 
 ~ 25 | You wrote the second bracket as $13 + 12$, as in the difference of two squares. The second bracket is $13^2 + 13 \cdot 12 + 12^2$.
 > $(13 - 12)(169 + 156 + 144) = 1 \cdot 469 = 469$.
 
-? (higher level) Why can $a^4 + b^4$ not be factorised with the factor $a + b$?
+? (Higher Level) Why can $a^4 + b^4$ not be factorised with the factor $a + b$?
 - Because $4$ is not a prime number.
 ~ What matters is whether the exponent is even, not whether it is prime. $a^9 + b^9$ (the exponent $9$ is not prime) also has the factor $a + b$.
 + Because $(-b)^4 = b^4$; for $a = 1$, $b = -1$ we have $a + b = 0$, but the expression is $2$, so $a + b$ is not a factor.

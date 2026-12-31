@@ -79,15 +79,15 @@ Fixing the oxygen spoiled the magnesium, so we went back to it. This is common: 
 
 **4. Procedure.**
 
-1. Write the correct formulae of the reactants and products. After that you no longer change them.
-2. Start with the element that is in the fewest formulae.
+1. Write the correct formulas of the reactants and products. After that you no longer change them.
+2. Start with the element that is in the fewest formulas.
 3. Balance an element that appears on its own (for example $\mathrm{O_2}$) last: the coefficient in front of it changes no other element.
 4. The coefficients should be the smallest whole numbers.
 5. At the end, count all the atoms once more.
 
 In the simulation below (“Balancing chemical equations”), choose the reaction $\mathrm{H_2 + O_2 \rightarrow H_2O}$ and first change only the coefficient in front of water. Notice that the oxygen becomes balanced but the hydrogen goes wrong, and that the molecules are the same all the time; only their number changes.
 
-**Formulae of elements.** In step 1, watch out for the elements too. You write metals and noble gases simply with their symbol ($\mathrm{Mg}$, $\mathrm{Fe}$, $\mathrm{He}$). Some non-metals, however, consist of **polyatomic molecules** at room conditions:
+**Formulas of elements.** In step 1, watch out for the elements too. You write metals and noble gases simply with their symbol ($\mathrm{Mg}$, $\mathrm{Fe}$, $\mathrm{He}$). Some non-metals, however, consist of **polyatomic molecules** at room conditions:
 
 - diatomic: $\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{O_2}$ and all the halogens $\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$, $\mathrm{I_2}$;
 - four atoms: white phosphorus $\mathrm{P_4}$;
@@ -173,7 +173,7 @@ $\dfrac{n(\mathrm{O_2})}{n(\mathrm{Al})} = \dfrac{\nu(\mathrm{O_2})}{\nu(\mathrm
 
 **Rešitev:**
 
-1. Oxygen: $2$ atoms on the left, $3$ on the right. The least common multiple is $6$, so we write $3\,\mathrm{O_2}$ and $2\,\mathrm{Al_2O_3}$, since $3 \cdot 2 = 6$ and $2 \cdot 3 = 6$.
+1. Oxygen: $2$ atoms on the left, $3$ on the right. The lowest common multiple is $6$, so we write $3\,\mathrm{O_2}$ and $2\,\mathrm{Al_2O_3}$, since $3 \cdot 2 = 6$ and $2 \cdot 3 = 6$.
 2. On the right there are now $2 \cdot 2 = 4$ $\mathrm{Al}$ atoms, so $4\,\mathrm{Al}$ on the left: $\mathrm{4\,Al + 3\,O_2 \rightarrow 2\,Al_2O_3}$.
 3. The amount of aluminium: $n(\mathrm{Al}) = \dfrac{5.4\,\mathrm{g}}{27\,\mathrm{g/mol}} = 0.2\,\mathrm{mol}$.
 4. Your turn: from the ratio of the coefficients $4 : 3$ calculate $n(\mathrm{O_2})$ and then the mass of oxygen.
@@ -196,7 +196,7 @@ $n(\mathrm{O_2}) = 0.2\,\mathrm{mol} \cdot \dfrac{3}{4} = 0.15\,\mathrm{mol}$, $
 
 - In a chemical equation the number of atoms of each element is the same on the left as on the right, because atoms only rearrange in a reaction.
 - We balance only with coefficients; we do not change subscripts. A coefficient multiplies all the atoms in the formula.
-- Procedure: the element in the fewest formulae first, an element on its own (e.g. $\mathrm{O_2}$) last, the smallest whole numbers, and count everything at the end.
+- Procedure: the element in the fewest formulas first, an element on its own (e.g. $\mathrm{O_2}$) last, the smallest whole numbers, and count everything at the end.
 - Types of reaction: combination, decomposition, combustion, displacement (element + compound), double displacement (two compounds). One reaction can belong to two types.
 - **Chemical reaction** (chemical change): new substances form. Signs (gas, precipitate, colour, heat) are a hint, not proof.
 - Polyatomic molecules of elements: $\mathrm{H_2}$, $\mathrm{N_2}$, $\mathrm{O_2}$, $\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$, $\mathrm{I_2}$, $\mathrm{P_4}$, $\mathrm{S_8}$.
@@ -222,7 +222,7 @@ Let us balance the rusting of steel strings, $\mathrm{Fe + O_2 \rightarrow Fe_2O
 | oxygen | $\mathrm{Fe + 3\,O_2 \rightarrow 2\,Fe_2O_3}$ | $1 : 4$ | $6 : 6$ |
 | iron | $\mathrm{4\,Fe + 3\,O_2 \rightarrow 2\,Fe_2O_3}$ | $4 : 4$ | $6 : 6$ |
 
-Oxygen has $2$ atoms on the left and $3$ on the right. The least common multiple is $6$. We get it on the left with $3\,\mathrm{O_2}$ ($3 \cdot 2 = 6$) and on the right with $2\,\mathrm{Fe_2O_3}$ ($2 \cdot 3 = 6$).
+Oxygen has $2$ atoms on the left and $3$ on the right. The lowest common multiple is $6$. We get it on the left with $3\,\mathrm{O_2}$ ($3 \cdot 2 = 6$) and on the right with $2\,\mathrm{Fe_2O_3}$ ($2 \cdot 3 = 6$).
 
 This gives $2 \cdot 2 = 4$ iron atoms on the right, so we write $4$ in front of $\mathrm{Fe}$.
 

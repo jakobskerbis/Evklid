@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Nina was given $120$ euros for her birthday and would like an aquarium. In an aquarium shop the assistant shows her a glass tank with a volume of $60\,\mathrm{L}$. Then he warns her: “An aquarium is not a container for fish but a small ecosystem. If you buy only fish, they will soon be ill.”
+Nina was given €$120$ for her birthday and would like an aquarium. In an aquarium shop the assistant shows her a glass tank with a volume of $60\,\mathrm{L}$. Then he warns her: “An aquarium is not a container for fish but a small ecosystem. If you buy only fish, they will soon be ill.”
 
 Nina has a problem. With her money she has to buy equipment, plants and animals in such a way that life in the water will run by itself. The assistant also advises her against buying only the one fish species she likes best. Why?
 
@@ -99,14 +99,14 @@ One species in one place is one population; the community is all the populations
 
 ### Example 2: money for a vacant niche
 
-Grandma gives Nina another $20$ euros for fish. In the shop she is choosing between two species:
+Grandma gives Nina another €$20$ for fish. In the shop she is choosing between two species:
 
 - cardinal tetra: swims in the middle layer, eats the same food as neon tetras, costs €$2.50$ each;
 - armoured catfish: lives on the bottom, picks up food leftovers, is active at dusk, costs €$4$ each.
 
 Which species should she buy so that it will not compete with the neon tetras, and how many will she get for all the money?
 
-**Podatki:** $B = 20$ €; cardinal tetra €$2.50$ (middle layer, same food as neon tetras); catfish $c = 4$ € (bottom, food leftovers, dusk)
+**Podatki:** $B = 20$ euros; cardinal tetra €$2.50$ (middle layer, same food as neon tetras); catfish $c = 4$ euros (bottom, food leftovers, dusk)
 **Iščemo:** the species with a vacant niche and the number of fish $k$
 
 :::formula

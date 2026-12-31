@@ -147,7 +147,7 @@ $90^\circ : 2 = 45^\circ$ and $180^\circ - 45^\circ = 135^\circ$
 4. We check in another way: from east to north is a right angle, from north to north-west another half of a right angle, $90^\circ + 45^\circ = 135^\circ$.
 5. Answer: the north-west direction is the bisector of the right angle between north and west. It makes an angle of $135^\circ$ with the east direction and $45^\circ$ with west.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Two straight forest paths start at a hut $V$ and make an angle of $110^\circ$. Between them foresters are going to plant a row of spruces that will be equally far from both paths everywhere. Where will the row be, and what angle does it make with each path?
 

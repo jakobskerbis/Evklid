@@ -135,7 +135,7 @@ then $\sin\delta = \dfrac{d\sin\varphi}{p}$ and $\lambda = 180^\circ - \varphi -
 
 If you calculated the angle $\lambda$ with the sine, the calculator would return $85.1^\circ$. The equation for the sine has two solutions and the calculator returns the wrong one: the correct angle is $180^\circ - 85.1^\circ = 94.9^\circ$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 An orienteering course has the start $S$ and the checkpoints $K_1$ and $K_2$. We have $SK_1 = 2.4\,\mathrm{km}$, $K_1K_2 = 3.1\,\mathrm{km}$ and $K_2S = 3.5\,\mathrm{km}$. What is the largest angle of the triangle?
 
@@ -187,10 +187,10 @@ $$c^2 = a^2 + b^2 - 2ab\cos\gamma$$
 ## Ponovitev
 
 **Formule**
-- $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma} = 2R$ (know by heart)
-- $c^2 = a^2 + b^2 - 2ab\cos\gamma$ (know by heart)
-- $\cos\gamma = \dfrac{a^2 + b^2 - c^2}{2ab}$ (know by heart)
-- $\sin x = \sin(180^\circ - x)$ (know by heart)
+- $\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta} = \dfrac{c}{\sin\gamma} = 2R$ (learn by heart)
+- $c^2 = a^2 + b^2 - 2ab\cos\gamma$ (learn by heart)
+- $\cos\gamma = \dfrac{a^2 + b^2 - c^2}{2ab}$ (learn by heart)
+- $\sin x = \sin(180^\circ - x)$ (learn by heart)
 
 **Postopek**
 1. Sketch the triangle and join each side to the opposite angle.

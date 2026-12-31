@@ -205,7 +205,7 @@ $\lambda = \dfrac{\ln 2}{t_{1/2}}$, $\quad A = \lambda N$, $\quad N = N_0 e^{-\l
 6. Check: $\dfrac{t}{t_{1/2}} = 1.5$ and $2^{-1.5} \approx 0.35$.
 7. Answer: there are $4.0\cdot10^{14}$ nuclei in the sample; after $12$ days $1.4\cdot10^{14}$ of them are left.
 
-### Example 5 – your turn: binding energy of helium
+### Example 5: your turn – binding energy of helium
 
 A proton has a mass of $1.00728\,\mathrm{u}$, a neutron $1.00866\,\mathrm{u}$ and a helium-4 nucleus $4.00151\,\mathrm{u}$. The atomic mass unit is $1\,\mathrm{u} = 1.661\cdot10^{-27}\,\mathrm{kg}$. Calculate the binding energy of the helium-4 nucleus in MeV.
 

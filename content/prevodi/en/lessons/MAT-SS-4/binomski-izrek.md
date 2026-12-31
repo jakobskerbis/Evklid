@@ -195,7 +195,7 @@ $T_{k+1} = \binom{6}{k}(x^2)^{6-k}\left(-\frac{2}{x}\right)^k = \binom{6}{k}(-2)
 4. For $x^3$: $12 - 3k = 3$, so $k = 3$ and the coefficient is $\binom{6}{3}(-2)^3 = 20 \cdot (-8) = -160$.
 5. Answer: the term without $x$ is the fifth term, $240$; the coefficient of $x^3$ is $-160$.
 
-### Example 4: now you
+### Example 4: your turn
 
 Find the coefficient of $x^3$ in the expansion of $(2x-1)^5$.
 
@@ -253,10 +253,10 @@ $$T_{k+1} = \binom{n}{k}a^{n-k}b^k$$
 ## Ponovitev
 
 **Formule**
-- $\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$ (by heart)
-- $(a+b)^n = \binom{n}{0}a^n + \dots + \binom{n}{n}b^n$ (by heart)
-- $T_{k+1} = \binom{n}{k}a^{n-k}b^k$ (by heart)
-- $\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$ (by heart)
+- $\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$ (learn by heart)
+- $(a+b)^n = \binom{n}{0}a^n + \dots + \binom{n}{n}b^n$ (learn by heart)
+- $T_{k+1} = \binom{n}{k}a^{n-k}b^k$ (learn by heart)
+- $\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$ (learn by heart)
 
 **Postopek**
 1. Write the general term $T_{k+1}$; take $a$ and $b$ together with their numbers and signs.

@@ -126,7 +126,7 @@ $t_2 = \dfrac{t_\mathrm{F} - 32}{1.8}$, then $\Delta t = t_1 - t_2$
 4. The kelvin and the degree Celsius are steps of the same size, so the difference is also $17\,\mathrm{K}$.
 5. Answer: it is colder in Chicago by $17\,^\circ\mathrm{C}$, or $17\,\mathrm{K}$. (In degrees Fahrenheit the difference would be larger, $1.8 \cdot 17 = 30.6$, because the steps there are smaller.)
 
-### Example 4: now you
+### Example 4: your turn
 
 A satellite takes an image showing a map of the surface temperatures of the Julian Alps. On the colour scale beside the map, the summit of Triglav is marked with $268\,\mathrm{K}$. How much is this in degrees Celsius? Can the snow at the summit melt?
 

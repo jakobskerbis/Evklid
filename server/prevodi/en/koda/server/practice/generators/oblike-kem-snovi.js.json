@@ -161,7 +161,7 @@
 "Število zunanjih elektronov je številka skupine minus 10. Do osmih manjka še 8 minus to število.":"The number of outer electrons is the group number minus 10. The number missing to reach eight is 8 minus this number.",
 "N(e^-) = N \\cdot (8 - N(\\text{zunanjih } e^-))":"N(e^-) = N \\cdot (8 - N(\\text{outer } e^-))",
 "Atom ⟨1⟩ ima $⟨2⟩ - 10 = ⟨3⟩$ ⟨4⟩, zato mu jih manjka $8 - ⟨5⟩ = ⟨6⟩$.\n$N(e^-) = ⟨7⟩ \\cdot ⟨8⟩ = ⟨9⟩$":"An atom of ⟨1⟩ has $⟨2⟩ - 10 = ⟨3⟩$ ⟨4⟩, so the number missing is $8 - ⟨5⟩ = ⟨6⟩$.\n$N(e^-) = ⟨7⟩ \\cdot ⟨8⟩ = ⟨9⟩$",
-"V kakšnem agregatnem stanju je ⟨1⟩ ($\\mathrm{⟨2⟩_2}$) v prostoru s temperaturo $⟨3⟩\\ \\mathrm{^\\circ C}$ in običajnim tlakom?":"What state of matter is ⟨1⟩ ($\\mathrm{⟨2⟩_2}$) in, in a room with a temperature of $⟨3⟩\\ \\mathrm{^\\circ C}$ and normal pressure?",
+"V kakšnem agregatnem stanju je ⟨1⟩ ($\\mathrm{⟨2⟩_2}$) v prostoru s temperaturo $⟨3⟩\\ \\mathrm{^\\circ C}$ in običajnim tlakom?":"In a room with a temperature of $⟨3⟩\\ \\mathrm{^\\circ C}$ and normal pressure, what state of matter is ⟨1⟩ ($\\mathrm{⟨2⟩_2}$) in?",
 "Fluor in klor sta plina, brom je tekočina, jod trdna snov.":"Fluorine and chlorine are gases, bromine is a liquid, iodine a solid.",
 "Navzdol po skupini halogenov vrelišče in tališče naraščata.":"The boiling point and the melting point increase down the halogen group.",
 "Fluor in klor sta pri sobni temperaturi plina, brom je tekočina, jod trdna snov. Element ⟨1⟩ je torej ⟨2⟩.":"At room temperature fluorine and chlorine are gases, bromine is a liquid and iodine a solid. The element ⟨1⟩ is therefore a ⟨2⟩.",

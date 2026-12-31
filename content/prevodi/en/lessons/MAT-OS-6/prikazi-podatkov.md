@@ -198,7 +198,7 @@ Rise: $\text{later} - \text{earlier}$. Fall: $\text{earlier} - \text{later}$. Ra
 4. The largest fall is $4\,^\circ\text{C}$, from Friday to Saturday. That is where the joining line goes down most steeply.
 5. Answer: the warmest and the coldest morning differ by $7\,^\circ\text{C}$; the temperature fell the most from Friday to Saturday, by $4\,^\circ\text{C}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 On a bar chart of birds at a feeder, $1$ square means $5$ birds. The bar for tits is $7$ squares high, and the bar for blackbirds is $3$ squares lower. How many more tits than blackbirds were there?
 

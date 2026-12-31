@@ -1,0 +1,33 @@
+---
+izvirnik: 91dc4aaa4946
+avtor: AI
+stanje: osnutek
+---
+- Multiplying by a factor
+  - every octave doubles the frequency
+  - equal ratios, not equal differences
+  - $2^x$: $1, 2, 4, 8$; $2x + 1$: $1, 3, 5, 7$
+- Definition
+  - $f(x) = a^x$, $a > 0$, $a \ne 1$
+  - the variable is in the exponent, not in the base
+- Properties
+  - $D_f = \mathbb{R}$, $Z_f = (0, \infty)$, no zeros
+  - graph through $(0, 1)$ and $(1, a)$, asymptote $y = 0$
+  - strictly monotonic, therefore injective
+- Effect of the base
+  - $a > 1$ increasing, $0 < a < 1$ decreasing
+  - left of the $y$-axis: $2^{-1} > 3^{-1}$
+- Reflection
+  - $\left(\frac{1}{a}\right)^x = a^{-x}$
+  - the mirror image in the $y$-axis
+- Shifts of the graph
+  - $y = a^{x-p} + q$, asymptote $y = q$
+  - $2^{x-3}$: 3 to the right, not to the left
+  - $y = c \cdot a^x$ passes through $(0, c)$
+- Comparing powers
+  - same base: $2^{0.4} < 2^{0.7}$, $0.3^{-1.2} > 0.3^{-0.8}$
+  - different bases: $\left(\frac{1}{2}\right)^{-0.3} = 2^{0.3}$
+- The number e
+  - $e \approx 2.718$
+  - the graph of $e^x$ lies between $2^x$ and $3^x$
+  - $e^x$: natural exponential function

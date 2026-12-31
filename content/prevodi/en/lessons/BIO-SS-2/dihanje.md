@@ -135,7 +135,7 @@ $p_{\mathrm{O_2}} = 0.21 \cdot p$; the amount of oxygen in a litre of air is pro
 3. For the same amount of oxygen she must breathe in more air: $V_2 = 6 \cdot \dfrac{101.3}{80} \approx 7.6\,\mathrm{L/min}$.
 4. Answer: the partial pressure of oxygen falls from $21.3$ to $16.8\,\mathrm{kPa}$, so at altitude Lara must breathe in about $7.6\,\mathrm{L}$ of air per minute. That is why she gets out of breath sooner there.
 
-### Example 4: now you
+### Example 4: your turn
 
 A diver with a snorkel breathes $20$ times per minute, taking $0.6\,\mathrm{L}$ each time. His dead space is $0.15\,\mathrm{L}$, and the snorkel adds another $0.15\,\mathrm{L}$. How much fresh air reaches the alveoli without the snorkel, and how much with it?
 

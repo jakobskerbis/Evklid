@@ -130,7 +130,7 @@ From $E = m \cdot k$ it follows that $m = \dfrac{E}{k}$.
 3. The difference: $10.9\,\mathrm{g} - 5\,\mathrm{g} = 5.9\,\mathrm{g}$.
 4. Answer: the warbler needs $5\,\mathrm{g}$ of fat. With carbohydrates it would carry about $10.9\,\mathrm{g}$, which is more than half its own mass and almost $6\,\mathrm{g}$ more. That is why migratory birds build up fat before their journey.
 
-### Example 4: now you
+### Example 4: your turn
 
 After a rainy week you pick $500\,\mathrm{g}$ of fresh mushrooms in the forest. Fresh mushrooms are about $90\,\%$ water. How much dried mushroom do you get when you dry them completely?
 

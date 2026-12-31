@@ -63,7 +63,7 @@ točka: 5; 1 | C | desno
 napis: 6,7; 0 | p | nad
 :::
 
-The triangle $ABC$ is right-angled, the leg $AC$ is as long as the projection $A'B'$, and the leg $BC$ measures $|BB'| - |AA'|$. By Pythagoras' theorem
+The triangle $ABC$ is right-angled, the side $AC$ is as long as the projection $A'B'$, and the side $BC$ measures $|BB'| - |AA'|$. By Pythagoras' theorem
 
 $$|A'B'|^2 = |AB|^2 - (|BB'| - |AA'|)^2$$
 
@@ -174,7 +174,7 @@ Interior angles on the same side of a transversal of parallel lines: $\alpha + \
 5. Check: $110^\circ + 70^\circ = 180^\circ$ and $110^\circ - 70^\circ = 40^\circ$. The angle $\gamma$ lies at $p$ and forms a straight angle together with $\alpha$: $110^\circ + 70^\circ = 180^\circ$.
 6. Answer: $\alpha = 110^\circ$, $\beta = 70^\circ$ and $\gamma = 70^\circ$. The pieces along the cut $t$ have angles of $70^\circ$ and $110^\circ$.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 The wires of an oven rack are parallel. You place a knife diagonally across them. At the first wire one angle between the knife and the wire is three times as large as the angle adjacent to it. How large are these two angles, and how large is the angle at the second wire that corresponds to the larger one?
 
@@ -211,7 +211,7 @@ $|A'B'|^2 = |AB|^2 - (|BB'| - |AA'|)^2$, when $A$ and $B$ are on the same side o
 **Rešitev:**
 
 1. The poles are perpendicular to the ground, so their feet are exactly the projections $A'$ and $B'$ of the tops. The projection of the wire is the line segment $A'B'$ between the feet.
-2. The parallel to the ground through $A$ cuts off a leg of $8\,\text{m} - 3\,\text{m} = 5\,\text{m}$ on the taller pole.
+2. The parallel to the ground through $A$ cuts off a side of $8\,\text{m} - 3\,\text{m} = 5\,\text{m}$ on the taller pole.
 3. Pythagoras' theorem: $|A'B'|^2 = 13^2 - 5^2 = 169 - 25 = 144$, so $|A'B'| = 12\,\text{m}$.
 4. Answer: the projection of the wire onto the ground measures $12\,\text{m}$, and this is how far apart the poles are.
 
@@ -312,7 +312,7 @@ c) Through the intersection of the lines $t$ and $p$ there is a line $r$ that is
 :::premisli
 What is the perpendicular projection of a point onto a line, and how do we use it to determine the distance of the point from the line?
 ---
-Through the point $T$ we draw the perpendicular to the line $p$. Its intersection with $p$ is the perpendicular projection $T'$ of the point $T$. The distance of the point from the line is the length of the line segment $TT'$. This is the shortest distance from $T$ to the points of the line $p$. For every other point $X$ on $p$ the line segment $TX$ is the hypotenuse of the right-angled triangle $TT'X$, so it is longer than the leg $TT'$.
+Through the point $T$ we draw the perpendicular to the line $p$. Its intersection with $p$ is the perpendicular projection $T'$ of the point $T$. The distance of the point from the line is the length of the line segment $TT'$. This is the shortest distance from $T$ to the points of the line $p$. For every other point $X$ on $p$ the line segment $TX$ is the hypotenuse of the right-angled triangle $TT'X$, so it is longer than the side $TT'$.
 :::
 
 ### Oral question 2
@@ -402,10 +402,10 @@ The properties of angles at a transversal come from the **parallel axiom**, whic
 
 ? (no calculator) The line segment $AB$ is $10\,\text{cm}$ long. Its endpoints lie on the same side of the line $p$: $A$ is $1\,\text{cm}$ away from it and $B$ is $9\,\text{cm}$ away. How many centimetres long is the perpendicular projection of the line segment $AB$ onto $p$?
 = 6 cm | 0
-~ 8 | This is the difference of the distances of the endpoints from the line, $9 - 1$, that is, the other leg. The projection is the leg $\sqrt{10^2 - 8^2}$.
+~ 8 | This is the difference of the distances of the endpoints from the line, $9 - 1$, that is, the other shorter side. The projection is the side $\sqrt{10^2 - 8^2}$.
 ~ 10 | The projection is this long only if the line segment is parallel to $p$. Here the endpoints are at different distances from the line.
 ~ 0 | You added the distances ($1 + 9 = 10$) and got $\sqrt{10^2 - 10^2} = 0$. We add only when the endpoints are on different sides of the line.
-> The legs of the right-angled triangle are the projection and the difference of the distances $9 - 1 = 8\,\text{cm}$, and the hypotenuse is $AB$: $|A'B'|^2 = 100 - 64 = 36$, so $|A'B'| = 6\,\text{cm}$.
+> The two shorter sides of the right-angled triangle are the projection and the difference of the distances $9 - 1 = 8\,\text{cm}$, and the hypotenuse is $AB$: $|A'B'|^2 = 100 - 64 = 36$, so $|A'B'| = 6\,\text{cm}$.
 
 <<RACUN
 enako: (129+20/60)/2 | 64+40/60

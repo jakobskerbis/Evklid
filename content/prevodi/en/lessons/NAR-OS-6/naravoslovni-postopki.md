@@ -100,7 +100,7 @@ A fair test: we change one thing, everything else stays the same. Difference bet
 4. Since $2 \cdot 40 = 80$, which is less than $95$, dissolving in warm water is more than twice as fast.
 5. Answer: the hypothesis is confirmed. Sugar dissolves faster in warm water, in this experiment by $55\,\mathrm{s}$.
 
-### Example 3 (harder) – your turn
+### Example 3 (harder): your turn
 
 Maja is baking bread and wonders why the recipe asks for lukewarm water. She prepares three plastic bottles. Into each she puts $100\,\mathrm{mL}$ of water, a teaspoon of yeast and a teaspoon of sugar. She pulls an identical balloon over the neck of each bottle. As it works, yeast gives off a gas that inflates the balloon. The water is at $10\,{}^\circ\mathrm{C}$, $25\,{}^\circ\mathrm{C}$ and $40\,{}^\circ\mathrm{C}$. After $20\,\mathrm{min}$ she measures the circumference of each balloon twice with a sewing tape measure. At $10\,{}^\circ\mathrm{C}$ she gets $18\,\mathrm{cm}$ and $20\,\mathrm{cm}$, at $25\,{}^\circ\mathrm{C}$ $27\,\mathrm{cm}$ and $29\,\mathrm{cm}$, at $40\,{}^\circ\mathrm{C}$ $40\,\mathrm{cm}$ and $42\,\mathrm{cm}$. Her hypothesis: *In warmer water yeast makes more gas.*
 

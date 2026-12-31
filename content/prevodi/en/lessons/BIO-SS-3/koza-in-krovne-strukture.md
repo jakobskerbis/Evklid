@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-First situation: at the chemist's you are standing in front of a shelf of sun creams. The tubes say SPF 15, SPF 30, SPF 50, and the prices range from $6$ to $20$ euros. Which one should you take, and how much of it do you really need?
+First situation: at the chemist's you are standing in front of a shelf of sun creams. The tubes say SPF 15, SPF 30, SPF 50, and the prices range from €$6$ to €$20$. Which one should you take, and how much of it do you really need?
 
 Second situation: in winter you clear snow without gloves, and at home you also wash the dishes without rubber gloves. The next day your knuckles are red and cracked, so in the same shop you look for a hand cream.
 
@@ -94,7 +94,7 @@ $p = \dfrac{1}{\mathrm{SPF}}$, the blocked fraction is $1 - p$
 
 For the whole body of an adult in a swimsuit, about $1.8\,\mathrm{m^2}$ of skin needs to be covered. The recommended amount is $2\,\mathrm{mg}$ of cream per $\mathrm{cm^2}$. A bottle contains $200\,\mathrm{g}$ of cream and costs €$15$. How much cream do you use for one application, how many applications does the bottle provide, and how much does one application cost?
 
-**Podatki:** $A = 1.8\,\mathrm{m^2}$, $q = 2\,\mathrm{mg/cm^2}$, $m_\mathrm{s} = 200\,\mathrm{g}$, $C = 15$ €
+**Podatki:** $A = 1.8\,\mathrm{m^2}$, $q = 2\,\mathrm{mg/cm^2}$, $m_\mathrm{s} = 200\,\mathrm{g}$, $C = 15$ euros
 **Iščemo:** the mass of cream for one application $m$, the number of applications $N$, the cost of one application $c$
 
 :::formula
@@ -106,7 +106,7 @@ $m = A \cdot q$, $N = \dfrac{m_\mathrm{s}}{m}$, $c = \dfrac{C}{N}$
 1. We convert the area to $\mathrm{cm^2}$, because the amount is given per $\mathrm{cm^2}$: $1\,\mathrm{m^2} = 10\,000\,\mathrm{cm^2}$, so $A = 18\,000\,\mathrm{cm^2}$.
 2. Mass for one application: $m = 18\,000 \cdot 2\,\mathrm{mg} = 36\,000\,\mathrm{mg}$, which is $36\,\mathrm{g}$.
 3. Number of applications: $N = \dfrac{200\,\mathrm{g}}{36\,\mathrm{g}} \approx 5.6$, so five full applications.
-4. Cost of one application: $c = \dfrac{15}{5.6} \approx 2.7$ €; more precisely $15 \cdot \dfrac{36}{200} = 2.7$ €.
+4. Cost of one application: $c = \dfrac{15}{5.6} \approx 2.7$ euros; more precisely $15 \cdot \dfrac{36}{200} = 2.7$ euros.
 5. Answer: for one application you need about $36\,\mathrm{g}$ of cream. The bottle is enough for just over five applications, and one application costs about €$2.70$. If you apply the cream twice a day, the bottle is empty in three days. Anyone whose bottle lasts all summer is applying too little cream and has much less protection than the SPF promises.
 
 ### Example 3 (harder): which cream to take to the beach

@@ -148,7 +148,7 @@ $k = \dfrac{d_2 - d_1}{t_2 - t_1}$ and $d = kt + n$
 5. Now $d = 25$ is known and we are looking for $t$: $25 = 2t + 3$, so $2t = 22$ and $t = 11$.
 6. Answer: the rover was standing $3\,\text{m}$ from the module; it will be $25\,\text{m}$ away after $11$ minutes.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Find the equation of the line $q$ that is parallel to the line $p\colon y = -x + 3$ from Example 2 and passes through the point $C(1, 4)$.
 

@@ -1,0 +1,36 @@
+---
+izvirnik: b95529913b51
+avtor: AI
+stanje: osnutek
+---
+- Crystal or amorphous
+  - crystal: an ordered lattice, a sharp melting point
+  - amorphous: glass, plastic, a boiled sweet
+  - an amorphous solid softens gradually
+- Unit cell
+  - the smallest part that builds the crystal by repeating
+  - submicroscopic level: arrangement of particles
+- Four types of crystal
+  - ionic: ions, ionic bond
+  - molecular: molecules, intermolecular forces
+  - covalent: atoms, covalent bonds; metallic: cations, electrons
+- Type from the formula
+  - only metals: metallic ($\mathrm{Cu}$)
+  - metal and non-metal: ionic ($\mathrm{NaCl}$)
+  - only non-metals: molecular, except $\mathrm{C}$, $\mathrm{Si}$, $\mathrm{SiO_2}$
+- Forces and properties
+  - molecular low melting point, covalent very high
+  - ionic conducts only as a melt or solution
+  - mistake: when ice melts the molecules stay whole
+- Diamond and graphite
+  - allotropy: the same element, a different lattice
+  - diamond: CN $4$, hard, does not conduct
+  - graphite: CN $3$, layers, soft, conducts
+- Coordination number
+  - $\mathrm{NaCl}$: $6$, $\mathrm{CsCl}$: $8$
+  - metals: $12$ or $8$
+  - mistake: CN is not the number of ions in the formula
+- Radius ratio
+  - $r_+/r_-$ from $0.414$ to $0.732$: CN $6$
+  - above $0.732$: CN $8$
+  - $\mathrm{NaCl}$ $0.564$, $\mathrm{CsCl}$ $0.923$

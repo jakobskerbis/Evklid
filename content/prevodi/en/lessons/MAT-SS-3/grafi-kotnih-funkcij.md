@@ -403,11 +403,11 @@ $$\sin(bx - p) = \sin\big(b(x - \tfrac{p}{b})\big)$$
 ## Ponovitev
 
 **Formule**
-- $f(x) = A\sin\big(b(x - c)\big) + d$ (know by heart)
-- Amplitude $|A|$, period $T = \frac{2\pi}{|b|}$ (know by heart)
-- $\tan(bx)$: period $\frac{\pi}{|b|}$ (know by heart)
-- $Z_f = [d - |A|,\ d + |A|]$ (know by heart)
-- Zeros: $\sin x = 0$ at $x = k\pi$, $\cos x = 0$ at $x = \frac{\pi}{2} + k\pi$ (know by heart)
+- $f(x) = A\sin\big(b(x - c)\big) + d$ (learn by heart)
+- Amplitude $|A|$, period $T = \frac{2\pi}{|b|}$ (learn by heart)
+- $\tan(bx)$: period $\frac{\pi}{|b|}$ (learn by heart)
+- $Z_f = [d - |A|,\ d + |A|]$ (learn by heart)
+- Zeros: $\sin x = 0$ at $x = k\pi$, $\cos x = 0$ at $x = \frac{\pi}{2} + k\pi$ (learn by heart)
 
 **Postopek**
 1. Take out $b$ as a factor: $2x - \frac{\pi}{3} = 2\left(x - \frac{\pi}{6}\right)$.
@@ -481,7 +481,7 @@ podnapis: f(x) = 2 cos(2x − π/3) − 1 on [0, π] about the midline y = −1
 
 **Točkovanje:** a) 1 mark for the form with $2$ taken out as a factor and $c = \frac{\pi}{6}$, $d = -1$, 1 mark for the amplitude $2$ and the period $\pi$; b) 1 mark for the intersection $(0, 0)$, 1 mark for $Z_f = [-3, 1]$; c) 1 mark for the maximum $1$ at $\frac{\pi}{6}$, 1 mark for the minimum $-3$ at $\frac{2\pi}{3}$; d) 1 mark for the midline and correctly placed characteristic points, 1 mark for the correct shape of the wave on the whole interval $[0, \pi]$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (calculator allowed)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (calculator allowed)
 
 Because of the tides, the depth of the sea in a harbour varies approximately sinusoidally. On a certain day low tide was at 3:00 with the smallest depth $1.8\,\text{m}$, and the next high tide with the greatest depth $6.2\,\text{m}$ was at 9:12. We describe the depth with the function $h(t) = A\sin\big(b(t - c)\big) + d$, where $t$ is the time in hours after midnight.
 

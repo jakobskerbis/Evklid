@@ -255,7 +255,7 @@ točka: 3,5; 0
 napis: 2,3; 3 | ground after 3.50 s
 :::
 
-### Example 4 – now you: acceleration due to gravity from a slow-motion video
+### Example 4: your turn – acceleration due to gravity from a slow-motion video
 
 A phone films at $240$ frames per second. Next to a metre rule we drop a ball from a height of $1.00\,\text{m}$. From release to the ground $108$ frames pass. What acceleration due to gravity follows from this measurement?
 

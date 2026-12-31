@@ -161,7 +161,7 @@ $E_1 = 10 \cdot E_2$
 3. We compare: $\dfrac{30\,000}{3000} = 10$, because one level fewer means ten times less grain needed.
 4. Answer: the chicken must have eaten grain with $30\,000\,\mathrm{kJ}$. Directly, the footballer would need only $3000\,\mathrm{kJ}$ of grain, which is ten times less.
 
-### Example 4: now you
+### Example 4: your turn
 
 An angler catches a pike in a pond. The chain is algae → water fleas → small fish → pike. How much energy must the algae capture for each $1\,\mathrm{kJ}$ stored in the pike?
 

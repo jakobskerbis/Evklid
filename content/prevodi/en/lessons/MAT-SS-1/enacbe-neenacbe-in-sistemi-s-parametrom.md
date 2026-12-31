@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests equations, inequalities and systems with a parameter only at the higher level.*
+*(Higher Level) The Matura tests equations, inequalities and systems with a parameter only at the Higher Level.*
 
 At the end of the 16th century the French lawyer and royal adviser François Viète suggested something that seems obvious today: letters should stand not only for unknowns but also for known numbers. He wrote unknowns with vowels and given quantities with consonants. Before that, mathematicians solved each problem separately with its own numbers. With Viète's notation, one solution was valid for a whole family of problems.
 
@@ -226,10 +226,10 @@ For $a > 0$ we divide by a positive number and the sign stays: $t \le \dfrac{15}
 ## Ponovitev
 
 **Formule**
-- $ax > b$, $a > 0$: $x > \frac{b}{a}$; $a < 0$: $x < \frac{b}{a}$ (by heart)
-- $ax > b$, $a = 0$: check $0 > b$ (all $x$ or none) (by heart)
-- $ax = b$, $a \ne 0$: one solution $x = \frac{b}{a}$ (by heart)
-- $0 \cdot x = b$: $b \ne 0$ none, $b = 0$ all $x \in \mathbb{R}$ (by heart)
+- $ax > b$, $a > 0$: $x > \frac{b}{a}$; $a < 0$: $x < \frac{b}{a}$ (learn by heart)
+- $ax > b$, $a = 0$: check $0 > b$ (all $x$ or none) (learn by heart)
+- $ax = b$, $a \ne 0$: one solution $x = \frac{b}{a}$ (learn by heart)
+- $0 \cdot x = b$: $b \ne 0$ none, $b = 0$ all $x \in \mathbb{R}$ (learn by heart)
 
 **Postopek**
 1. Rearrange into $ax = b$ or $ax > b$ (for a system into $Ax = B$).
@@ -245,7 +245,7 @@ For $a > 0$ we divide by a positive number and the sign stays: $t \le \dfrac{15}
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 6 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 6 marks, Paper 1 (no calculator)
 
 The inequality $m(x - 1) \ge 3x - 6$ is given, with the unknown $x$ and the real parameter $m$.
 
@@ -266,7 +266,7 @@ c) For which values of $m$ is the number $0$ a solution of the inequality? (1 ma
 
 **Točkovanje:** a) 1 mark for $x \le 2$; b) 1 mark for $(m - 3)x \ge m - 6$, 1 mark for the case $m > 3$, 1 mark for the case $m < 3$ with the sign reversed, 1 mark for the case $m = 3$; c) 1 mark for $m \le 6$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The system of equations
 
@@ -298,7 +298,7 @@ e) When the system has exactly one solution, for which value of $m$ does this so
 ### Oral question 1
 
 :::premisli
-(higher level) Explain how we solve the linear inequality $ax > b$ in which $a$ is a parameter, and why we must distinguish three cases.
+(Higher Level) Explain how we solve the linear inequality $ax > b$ in which $a$ is a parameter, and why we must distinguish three cases.
 ---
 For $a > 0$ we divide both sides by a positive number, the sign stays and the solution is $x > \dfrac{b}{a}$. For $a < 0$ we divide by a negative number, so the sign reverses and the solution is $x < \dfrac{b}{a}$. For $a = 0$ we may not divide; the inequality becomes $0 > b$ and no longer contains the unknown. This inequality holds for every $x$ if $b < 0$, and for no $x$ if $b \ge 0$.
 :::
@@ -306,7 +306,7 @@ For $a > 0$ we divide both sides by a positive number, the sign stays and the so
 ### Oral question 2
 
 :::premisli
-(higher level) How is the number of solutions of a system of two linear equations in two unknowns connected with the position of the lines? Give an example of a system with a parameter that has no solution for some value of the parameter.
+(Higher Level) How is the number of solutions of a system of two linear equations in two unknowns connected with the position of the lines? Give an example of a system with a parameter that has no solution for some value of the parameter.
 ---
 Each equation of the system represents a line in the plane, and the solutions of the system are the common points of the two lines. If the lines intersect, the system has exactly one solution; if they are parallel and distinct, there is no solution; if they coincide, there are infinitely many solutions. An example is the system $x + my = 1$, $x + y = 2$, which at $m = 1$ consists of the lines $x + y = 1$ and $x + y = 2$. These lines are parallel and distinct, so the system has no solution at $m = 1$.
 :::
@@ -314,7 +314,7 @@ Each equation of the system represents a line in the plane, and the solutions of
 ### Oral question 3
 
 :::premisli
-(higher level) Explain what the equalities $0 = 0$ and $0 = 5$ mean if you get them when solving an equation or a system with a parameter.
+(Higher Level) Explain what the equalities $0 = 0$ and $0 = 5$ mean if you get them when solving an equation or a system with a parameter.
 ---
 Both equalities arise when, for a special value of the parameter, the coefficient of the unknown is equal to $0$ and the unknown disappears. The equality $0 = 0$ is true for every value of the unknown, so every real number is a solution; for a system there are infinitely many solutions, because the lines coincide. The equality $0 = 5$ is not true for any value of the unknown, so the equation or the system has no solution; for a system the lines are parallel. It is wrong to conclude that $0 = 0$ means $x = 0$.
 :::

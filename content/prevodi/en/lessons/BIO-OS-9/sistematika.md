@@ -140,7 +140,7 @@ Same genus = same first word of the name. $s = 7 - r$
 4. $s = 7 - 5 = 2$: they share only the kingdom and the phylum.
 5. Answer: the two bats are in the same genus. The great tit and the common pipistrelle share only $2$ categories, so a bat needs a box of its own.
 
-### Example 4: now you
+### Example 4: your turn
 
 The lynx is *Lynx lynx*, the wildcat *Felis silvestris*. Both are in the cat family, the order of carnivorans and the class of mammals. How many categories do they share?
 

@@ -116,7 +116,7 @@ $\Delta N = p - k \cdot n$ (change in the number of aphids in one day); equilibr
 1. The number of aphids does not change when the ladybirds eat exactly as many aphids as are added: $k \cdot n = p$.
 2. $n = \dfrac{300}{50} = 6$ ladybirds.
 3. With $10$ ladybirds: $\Delta N = 300 - 10 \cdot 50 = -200$. There are $200$ fewer aphids every day.
-4. Now you: calculate the time and think about the ladybirds.
+4. Your turn: calculate the time and think about the ladybirds.
 
 :::premisli
 How many days does it take $10$ ladybirds to remove $2000$ aphids? What happens to the ladybirds then?

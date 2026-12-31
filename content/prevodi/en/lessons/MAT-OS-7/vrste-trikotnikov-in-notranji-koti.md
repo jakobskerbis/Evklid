@@ -23,10 +23,10 @@ Carpenters and joiners make good use of this. When they build a triangular brack
 | type | sides | angles |
 |---|---|---|
 | scalene | all of different lengths | all different |
-| isosceles | two equal (the legs) | base angles equal |
+| isosceles | two equal sides | base angles equal |
 | equilateral | all three equal | all three equal |
 
-In an isosceles triangle the equal sides are called the **legs** and the third side is called the **base**. The base angles are equal. The converse is also true: if two angles of a triangle are equal, the triangle is isosceles. The vertex between the legs is called the apex.
+In an isosceles triangle the two equal sides are simply called the **equal sides** (sometimes legs), and the third side is called the **base**. The base angles are equal. The converse is also true: if two angles of a triangle are equal, the triangle is isosceles. The vertex between the equal sides is called the apex.
 
 *Preveri v eni vrstici:* is an equilateral triangle also isosceles? (Yes, since it even has all three sides equal.)
 
@@ -100,7 +100,7 @@ $\gamma = 180^\circ - \alpha - \beta$
 
 ### Example 2: a roof frame
 
-A roof frame has the shape of an isosceles triangle: the rafters are the legs and the ceiling beam is the base. The angle at the ridge (the apex) measures $100^\circ$. At what angle does a rafter meet the ceiling beam?
+A roof frame has the shape of an isosceles triangle: the rafters are the equal sides and the ceiling beam is the base. The angle at the ridge (the apex) measures $100^\circ$. At what angle does a rafter meet the ceiling beam?
 
 **Podatki:** isosceles triangle, apex angle $\gamma = 100^\circ$
 **Iščemo:** the base angles $\alpha = \beta$
@@ -136,7 +136,7 @@ $\gamma' = \alpha + \beta$, so $\beta = \gamma' - \alpha$; $\gamma = 180^\circ -
 5. We check the sum: $48^\circ 25' + 67^\circ 50' + 63^\circ 45' = 178^\circ 120' = 180^\circ$.
 6. Answer: $\beta = 67^\circ 50'$ and $\gamma = 63^\circ 45'$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A staircase stringer, the floor and a vertical wall form a right-angled triangle. The stringer rises at an angle of $37^\circ$ to the floor. How large is the other acute angle (between the stringer and the wall)? How large is the exterior angle at the foot of the stringer if we extend the floor past the foot, away from the wall?
 

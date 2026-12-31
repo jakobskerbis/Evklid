@@ -129,7 +129,7 @@ $s = h_0 + 2\,(h_1 + h_2 + h_3 + \dots)$, where $h_1 + h_2 + \dots = \dfrac{h_1}
 4. Total distance: $s = 2\,\mathrm{m} + 2 \cdot 3\,\mathrm{m} = 8\,\mathrm{m}$.
 5. Answer: the ball travels $8\,\mathrm{m}$. A real ball comes to rest after finitely many bounces, but the last bounces are tiny, so $8\,\mathrm{m}$ is a very good approximation.
 
-### Example 4 – now you: a recurring decimal
+### Example 4: your turn – a recurring decimal
 
 Write $0{,}\overline{36}$ as a fraction in its lowest terms.
 
@@ -185,10 +185,10 @@ $$S = \frac{a_1}{1 - q}$$
 ## Ponovitev
 
 **Formule**
-- $q = \frac{a_2}{a_1}$ (by heart)
+- $q = \frac{a_2}{a_1}$ (learn by heart)
 - $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$, $q \ne 1$ (formula sheet)
-- Convergence for $a_1 \ne 0$ exactly when $|q| < 1$ (by heart)
-- $S = \frac{a_1}{1 - q}$ for $|q| < 1$ (by heart)
+- Convergence for $a_1 \ne 0$ exactly when $|q| < 1$ (learn by heart)
+- $S = \frac{a_1}{1 - q}$ for $|q| < 1$ (learn by heart)
 
 **Postopek**
 1. Write the series; for a ball first draw the path.

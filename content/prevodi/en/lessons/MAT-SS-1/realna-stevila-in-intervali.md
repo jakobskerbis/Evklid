@@ -91,7 +91,7 @@ If the intervals do not touch, the union stays in two parts, e.g. $(-\infty, -2)
 
 In the simulation “Intervals, union and intersection” below, set $A$ from $1$ to $5$ and $B$ from $3$ to $8$ ($B$ is always closed there) and choose $\cap$. Then switch off “A contains the right endpoint”. Watch the intersection change from $[3, 5]$ to $[3, 5)$: an endpoint stays in the intersection only if it is in both intervals.
 
-**5. Absolute value and intervals (higher level).** Anyone who solves $|x| > 3$ as $x > 3$ loses half of the solutions: $-4$ is also more than $3$ away from $0$. The condition $|x - c| < r$ means “$x$ is less than $r$ away from $c$”. So $x$ lies on the interval with centre $c$ and radius $r$:
+**5. Absolute value and intervals (Higher Level).** Anyone who solves $|x| > 3$ as $x > 3$ loses half of the solutions: $-4$ is also more than $3$ away from $0$. The condition $|x - c| < r$ means “$x$ is less than $r$ away from $c$”. So $x$ lies on the interval with centre $c$ and radius $r$:
 
 - $|x - c| < r \iff c - r < x < c + r \iff x \in (c - r,\, c + r)$,
 - $|x - c| \le r \iff x \in [c - r,\, c + r]$,
@@ -148,7 +148,7 @@ $x \in A \cap B \iff x \in A \text{ and } x \in B$; $\;x \in A \cup B \iff x \in
 5. Check with numbers: $x = 1$ is in $A$ and not in $B$, so it is in the difference. The number $x = 4$ is in $B$ and not in $A$, so it is in the union but not in the intersection.
 6. Answer: $A \cap B = (1, 4)$, $A \cup B = [-2, 6]$, $A \setminus B = [-2, 1]$.
 
-### Example 3 (harder, higher level)
+### Example 3 (harder, Higher Level)
 
 A medical report says that the normal resting heart rate of an adult is from $60$ to $100$ beats per minute, both limits included. (a) Write the range as an interval. (b) Write the same condition with an absolute value in the form $|x - c| \le r$. (c) Are heart rates of $58$ and $96$ beats per minute normal?
 
@@ -165,7 +165,7 @@ $c = \dfrac{a + b}{2}$, $\; r = \dfrac{b - a}{2}$ and $|x - c| \le r \iff x \in 
 2. The centre lies halfway between the limits: $c = \dfrac{60 + 100}{2} = 80$.
 3. The radius is half the length of the interval, because it reaches equally far from the centre in both directions: $r = \dfrac{100 - 60}{2} = 20$.
 4. The condition is $|x - 80| \le 20$. Check: $80 - 20 = 60$ and $80 + 20 = 100$, which are exactly the limits.
-5. Now you: for both heart rates calculate the deviation from $80$ and compare it with $20$.
+5. Your turn: for both heart rates calculate the deviation from $80$ and compare it with $20$.
 
 :::premisli
 Are heart rates of $58$ and $96$ normal?
@@ -198,7 +198,7 @@ $|u| = u$ for $u \ge 0$ and $|u| = -u$ for $u < 0$; $\;|u| = a$ with $a > 0$ $\i
 
 - **“The absolute value of a sum is the sum of the absolute values”: $|a + b| = |a| + |b|$.** This is true only if $a$ and $b$ have the same sign (or one of them is $0$). For $a = 3$, $b = -5$ we have $|3 + (-5)| = |{-2}| = 2$, whereas $|3| + |{-5}| = 8$. Correct: first calculate the sum, then take its absolute value. In general only $|a + b| \le |a| + |b|$ holds.
 - **Removing the minus by feel: $|2 - 5| = 2 + 5 = 7$.** The absolute value does not change the signs inside the expression. Correct: $2 - 5 = -3$, this value is negative, so you replace it with its opposite: $|{-3}| = 3$.
-- **Confused directions in inequalities (higher level): you write the solution of $|x| > 3$ as $(-3, 3)$.** A distance from $0$ greater than $3$ means **outside** this segment. Correct: $|x| < 3$ is $(-3, 3)$, while $|x| > 3$ is $(-\infty, -3) \cup (3, \infty)$.
+- **Confused directions in inequalities (Higher Level): you write the solution of $|x| > 3$ as $(-3, 3)$.** A distance from $0$ greater than $3$ means **outside** this segment. Correct: $|x| < 3$ is $(-3, 3)$, while $|x| > 3$ is $(-\infty, -3) \cup (3, \infty)$.
 - **Wrong brackets: $[2, \infty]$ for $x \ge 2$ or $(2, 5)$ for $2 \le x \le 5$.** The symbol $\infty$ is not a number, so it is followed by a round bracket: $[2, \infty)$. For $\le$ and $\ge$ write a square bracket, for $<$ and $>$ a round one. Correct: $2 \le x \le 5$ is $[2, 5]$.
 - **“An interval contains only the numbers you can see”: reading $[3.5,\,5.1]$ as $3.5,\ 3.6,\ \dots,\ 5.1$.** The notation with two endpoints is not a list. The interval contains all the real numbers between the endpoints, including $4.27$ or $\sqrt{20}$. Correct: for each number ask only whether it lies between the endpoints and whether the endpoint is included.
 
@@ -227,7 +227,7 @@ $$\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$$
 - Round bracket: the endpoint is not included; square: it is included; next to $\infty$ always round.
 - Intersection, union and difference of intervals: draw them on the same line and check the endpoints.
 
-**Higher level** – between:
+**Higher Level** – between:
 
 $$|x - c| < r \iff x \in (c - r,\, c + r)$$
 
@@ -238,11 +238,11 @@ $$x \in (-\infty,\, c - r) \cup (c + r,\, \infty)$$
 ## Ponovitev
 
 **Formule**
-- $|x| = x$ for $x \ge 0$, $|x| = -x$ for $x < 0$ (by heart)
-- distance between $a$ and $b$: $|a - b|$ (by heart)
-- $|ab| = |a||b|$, $|a + b| \le |a| + |b|$ (by heart)
-- $|u| = a$, $a > 0$ $\Rightarrow$ $u = a$ or $u = -a$; for $a < 0$ there is no solution (by heart)
-- higher level: $|x - c| < r \iff x \in (c - r,\, c + r)$ (by heart)
+- $|x| = x$ for $x \ge 0$, $|x| = -x$ for $x < 0$ (learn by heart)
+- distance between $a$ and $b$: $|a - b|$ (learn by heart)
+- $|ab| = |a||b|$, $|a + b| \le |a| + |b|$ (learn by heart)
+- $|u| = a$, $a > 0$ $\Rightarrow$ $u = a$ or $u = -a$; for $a < 0$ there is no solution (learn by heart)
+- Higher Level: $|x - c| < r \iff x \in (c - r,\, c + r)$ (learn by heart)
 
 **Postopek**
 1. Find the zero of the expression inside the absolute value.
@@ -253,7 +253,7 @@ $$x \in (-\infty,\, c - r) \cup (c + r,\, \infty)$$
 
 **Pazi na**
 - $|a + b|$ is not always $|a| + |b|$: first calculate the sum, then the absolute value.
-- Higher level: $|x| > 3$ is outside: $(-\infty, -3) \cup (3, \infty)$, not $(-3, 3)$.
+- Higher Level: $|x| > 3$ is outside: $(-\infty, -3) \cup (3, \infty)$, not $(-3, 3)$.
 - For $\le$ and $\ge$ a square bracket, next to $\infty$ always a round one: $[2, \infty)$.
 
 ## Za maturo
@@ -283,16 +283,16 @@ d) Write down all the integers in the set $A \setminus B$. (1 mark)
 **Rešitev:**
 
 1. a) We have $10 = 3^2 + 1^2$. On the number line we draw a line segment from $0$ to $3$, erect a perpendicular at the point $3$ and mark off a segment of length $1$ on it.
-2. a) By Pythagoras' theorem the hypotenuse of a right-angled triangle with legs $3$ and $1$ measures $\sqrt{3^2 + 1^2} = \sqrt{10}$. With compasses centred at $0$ we transfer it to the number line and obtain the point $\sqrt{10}$.
+2. a) By Pythagoras' theorem the hypotenuse of a right-angled triangle with shorter sides $3$ and $1$ measures $\sqrt{3^2 + 1^2} = \sqrt{10}$. With compasses centred at $0$ we transfer it to the number line and obtain the point $\sqrt{10}$.
 3. b) Since $3^2 = 9 < 10 < 16 = 4^2$, we have $3 < \sqrt{10} < 4$.
 4. c) $A$ is the numbers with $-3 < x \le \sqrt{10}$, and $B$ the numbers with $0 \le x < 6$. For the intersection we take the larger left bound $0$ (included, because $0 \in A$ and $0 \in B$) and the smaller right bound $\sqrt{10}$ (included, because $\sqrt{10} \in A$ and $\sqrt{10} \in B$): $A \cap B = [0, \sqrt{10}\,]$.
 5. c) The intervals overlap, so the union is one interval from the smallest to the largest bound: $A \cup B = (-3, 6)$.
 6. d) $A \setminus B$ is the numbers from $A$ that are not in $B$, so $-3 < x < 0$: $A \setminus B = (-3, 0)$. The integers in it are $-2$ and $-1$.
 7. Answer: $3 < \sqrt{10} < 4$, $A \cap B = [0, \sqrt{10}\,]$, $A \cup B = (-3, 6)$, and $A \setminus B$ contains the integers $-2$ and $-1$.
 
-**Točkovanje:** a) 1 mark for the right-angled triangle with legs $3$ and $1$, 1 mark for transferring the hypotenuse to the line with compasses; b) 1 mark for $3 < \sqrt{10} < 4$ with a justification; c) 1 mark for $A \cap B = [0, \sqrt{10}\,]$, 1 mark for $A \cup B = (-3, 6)$; d) 1 mark for the numbers $-2$ and $-1$.
+**Točkovanje:** a) 1 mark for the right-angled triangle with shorter sides $3$ and $1$, 1 mark for transferring the hypotenuse to the line with compasses; b) 1 mark for $3 < \sqrt{10} < 4$ with a justification; c) 1 mark for $A \cap B = [0, \sqrt{10}\,]$, 1 mark for $A \cup B = (-3, 6)$; d) 1 mark for the numbers $-2$ and $-1$.
 
-### Task 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The set $A$ contains all real numbers $x$ that are at most $3$ away from the number $2$. The set $B$ is the set of all solutions of the inequality $|3 - 2x| > 5$.
 
@@ -328,18 +328,18 @@ The absolute value is defined by $|x| = x$ for $x \ge 0$ and $|x| = -x$ for $x <
 :::premisli
 What is an irrational number? Give an example and explain how to construct it on the number line using Pythagoras' theorem.
 ---
-An irrational number is a real number that cannot be written as a fraction $\dfrac{a}{b}$ with $a$ an integer and $b$ a natural number; its decimal expansion is infinite and non-recurring. Two examples are $\sqrt{2}$ and $\pi$. For $\sqrt{2}$ we draw a right-angled triangle with legs of length $1$ so that one leg lies on the line from $0$ to $1$. By Pythagoras' theorem its hypotenuse measures $\sqrt{1^2 + 1^2} = \sqrt{2}$. With compasses centred at $0$ we transfer the hypotenuse to the line and obtain the point $\sqrt{2}$.
+An irrational number is a real number that cannot be written as a fraction $\dfrac{a}{b}$ with $a$ an integer and $b$ a natural number; its decimal expansion is infinite and non-recurring. Two examples are $\sqrt{2}$ and $\pi$. For $\sqrt{2}$ we draw a right-angled triangle with shorter sides of length $1$ so that one of them lies on the line from $0$ to $1$. By Pythagoras' theorem its hypotenuse measures $\sqrt{1^2 + 1^2} = \sqrt{2}$. With compasses centred at $0$ we transfer the hypotenuse to the line and obtain the point $\sqrt{2}$.
 :::
 
 ### Oral question 3
 
 :::premisli
-(higher level) How do we solve the inequalities $|x - c| < r$ and $|x - c| > r$ for $r > 0$, and what do the solutions mean on the number line?
+(Higher Level) How do we solve the inequalities $|x - c| < r$ and $|x - c| > r$ for $r > 0$, and what do the solutions mean on the number line?
 ---
 The expression $|x - c|$ is the distance of the number $x$ from the number $c$ on the number line. The inequality $|x - c| < r$ means that $x$ is less than $r$ away from $c$, so $c - r < x < c + r$ and the solution is the interval $(c - r, c + r)$. The inequality $|x - c| > r$ means that $x$ is more than $r$ away from $c$, so the solution is the union $(-\infty, c - r) \cup (c + r, \infty)$. For the signs $\le$ and $\ge$ the endpoints $c - r$ and $c + r$ are included in the solution.
 :::
 
-## Drugače: As a story (higher level)
+## Drugače: As a story (Higher Level)
 
 Nurse Nina is working the night shift. The doctor told her: “Call me if a patient's temperature differs from $37\,°\text{C}$ by more than $0.5\,°\text{C}$.” Nina writes the instruction down in her own way: call if $|t - 37| > 0.5$.
 
@@ -347,7 +347,7 @@ At midnight Mr Kovač has $38.2\,°\text{C}$ and Mrs Novak $35.8\,°\text{C}$. O
 
 At two o'clock Mr Kovač has $37.3\,°\text{C}$. The deviation is $|37.3 - 37| = 0.3$, which is not more than $0.5$, so she does not call. She draws a number line in the margin of the chart. The calm values are $|t - 37| \le 0.5$, that is, the interval $[36.5,\,37.5]$ with filled circles. She must call when the temperature is in one of the two pieces outside it: $(-\infty,\,36.5) \cup (37.5,\,\infty)$.
 
-## Drugače: Step by step with numbers (higher level)
+## Drugače: Step by step with numbers (Higher Level)
 
 Solve the inequality $|2x - 1| < 5$ and write the solution as an interval.
 
@@ -381,7 +381,7 @@ One more example with a “greater than or equal to” condition: $|x + 1| \ge 2
 + $u < v < q < p$
 > The values are $p = 7$, $q = 2$, $u = -4$ and $v = 0$. Only $u$ is negative, because the minus is in front of the absolute value.
 
-? (higher level) The solution of the inequality $|x - 1| < 2$ is $(-1, 3)$. What happens to the solution if we replace the sign $<$ with $\ge$?
+? (Higher Level) The solution of the inequality $|x - 1| < 2$ is $(-1, 3)$. What happens to the solution if we replace the sign $<$ with $\ge$?
 - It becomes $[-1, 3]$.
 ~ You changed only the brackets. The sign $\ge$ means “at least $2$ away from $1$”, and that is outside, not between.
 - It becomes $(-\infty, -1) \cup (3, \infty)$.
@@ -398,7 +398,7 @@ One more example with a “greater than or equal to” condition: $|x + 1| \ge 2
 ~ -3 | You left out both absolute values: $-5 - (-2)$. An absolute value is never negative.
 > First $3 - 8 = -5$, so $|{-5}| = 5$. Then $|{-2}| = 2$. The result is $5 - 2 = 3$.
 
-? (higher level) A tablet must contain an active ingredient of mass $m$ for which $|m - 250| \le 15$ (in mg). Which tablet does NOT meet the requirement?
+? (Higher Level) A tablet must contain an active ingredient of mass $m$ for which $|m - 250| \le 15$ (in mg). Which tablet does NOT meet the requirement?
 - $265\,\text{mg}$
 ~ The deviation is $|265 - 250| = 15$, which is allowed, because the sign $\le$ includes the endpoint.
 - $236\,\text{mg}$

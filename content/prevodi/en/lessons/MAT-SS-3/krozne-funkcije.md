@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests inverse trigonometric functions only at the higher level.*
+*(Higher Level) The Matura tests inverse trigonometric functions only at the Higher Level.*
 
 Ancient astronomers, Ptolemy among them, compiled tables of chords. For each angle they wrote down the length of the chord in a circle, which is today's sine in a different guise. When observing the sky, however, they often needed the opposite route: they measured a ratio and looked for the angle that belongs to it. They then read the table in the opposite direction, from the value to the angle.
 
@@ -195,7 +195,7 @@ $\sin(2\pi f t) = \frac12$, solutions: $2\pi f t = \arcsin\frac12 + 2k\pi$ or $2
 4. Does it make sense? The period of oscillation is $\frac{1}{250}\,\mathrm{s} = 4\,\mathrm{ms}$. The first time is in the first quarter of the oscillation, when the cone is moving upwards. The second is in the second quarter, when it is already returning.
 5. Answer: the cone reaches the displacement $\frac{A}{2}$ for the first time after approximately $0.333\,\mathrm{ms}$, and for the second time after approximately $1.67\,\mathrm{ms}$.
 
-### Example 4 – your turn: a trap when composing
+### Example 4: your turn – a trap when composing
 
 Calculate $\arccos\left(\cos\frac{4\pi}{3}\right)$.
 
@@ -250,14 +250,14 @@ $$\arccos(-x) = \pi - \arccos x$$
 
 ## Ponovitev
 
-*(higher level)*
+*(Higher Level)*
 
 **Formule**
-- $\arcsin$: $D = [-1, 1]$, $Z = \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ (know by heart)
-- $\arccos$: $D = [-1, 1]$, $Z = [0, \pi]$ (know by heart)
-- $\arctan$: $D = \mathbb{R}$, $Z = \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ (know by heart)
-- $\arccos(-x) = \pi - \arccos x$ (know by heart)
-- $\sin x = a$, $x_1 = \arcsin a$: $x = x_1 + 2k\pi$ or $x = \pi - x_1 + 2k\pi$ (know by heart)
+- $\arcsin$: $D = [-1, 1]$, $Z = \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ (learn by heart)
+- $\arccos$: $D = [-1, 1]$, $Z = [0, \pi]$ (learn by heart)
+- $\arctan$: $D = \mathbb{R}$, $Z = \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ (learn by heart)
+- $\arccos(-x) = \pi - \arccos x$ (learn by heart)
+- $\sin x = a$, $x_1 = \arcsin a$: $x = x_1 + 2k\pi$ or $x = \pi - x_1 + 2k\pi$ (learn by heart)
 
 **Postopek**
 1. For the argument $u$ require $-1 \le u \le 1$ and you get $D_f$.
@@ -273,7 +273,7 @@ $$\arccos(-x) = \pi - \arccos x$$
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 7 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 7 marks, Paper 1 (no calculator)
 
 The function $f(x) = 2\arccos\frac{x}{2} - \pi$ is given.
 
@@ -310,7 +310,7 @@ točka: 2; -3,1416
 
 **Točkovanje:** a) 1 mark for $D_f = [-2, 2]$, 1 mark for $Z_f = [-\pi, \pi]$; b) 1 mark for the zero $x = 0$ (from $\arccos\frac{x}{2} = \frac{\pi}{2}$), 1 mark for $\arccos\frac{x}{2} = \frac{2\pi}{3}$, 1 mark for the solution $x = -1$; c) 1 mark for the correct end points of the graph, 1 mark for a decreasing curve through the zero and the point $\left(-1, \frac{\pi}{3}\right)$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 2 (calculator allowed)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 2 (calculator allowed)
 
 A weight hanging on a spring oscillates vertically above a table. Its height above the table $t$ milliseconds after the start of measuring is $h(t) = 30 - 25\cos\frac{\pi t}{300}$ millimetres. At $t = 0$ the weight is in its lowest position.
 
@@ -336,7 +336,7 @@ c) In the first half of the oscillation ($0 \le t \le 300$) the weight is rising
 ### Oral question 1
 
 :::premisli
-(higher level) Define the arcsine function and explain why we must first restrict sine to the interval $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+(Higher Level) Define the arcsine function and explain why we must first restrict sine to the interval $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
 ---
 Sine reaches every value between $-1$ and $1$ at infinitely many angles, so it has no inverse function on the whole real axis. On the interval $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ sine is increasing and reaches every value from $[-1, 1]$ exactly once. The arcsine of a number $x \in [-1, 1]$ is the angle $y \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ for which $\sin y = x$. The domain of arcsine is $[-1, 1]$, the range is $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, and the graph is the mirror image of the restricted sine in the line $y = x$.
 :::
@@ -344,7 +344,7 @@ Sine reaches every value between $-1$ and $1$ at infinitely many angles, so it h
 ### Oral question 2
 
 :::premisli
-(higher level) Prove that for every number $x \in [-1, 1]$ we have $\arccos(-x) = \pi - \arccos x$.
+(Higher Level) Prove that for every number $x \in [-1, 1]$ we have $\arccos(-x) = \pi - \arccos x$.
 ---
 Let $\varphi = \arccos x$; by definition $0 \le \varphi \le \pi$ and $\cos\varphi = x$. Because $\cos(\pi - \varphi) = -\cos\varphi$, we have $\cos(\pi - \varphi) = -x$. From $0 \le \varphi \le \pi$ it also follows that $0 \le \pi - \varphi \le \pi$. Because $\arccos(-x)$ is the only angle from the interval $[0, \pi]$ whose cosine is $-x$, we have $\arccos(-x) = \pi - \varphi = \pi - \arccos x$.
 :::
@@ -352,7 +352,7 @@ Let $\varphi = \arccos x$; by definition $0 \le \varphi \le \pi$ and $\cos\varph
 ### Oral question 3
 
 :::premisli
-(higher level) Does $\arcsin(\sin x) = x$ hold for every real number $x$? Justify your answer and give an example.
+(Higher Level) Does $\arcsin(\sin x) = x$ hold for every real number $x$? Justify your answer and give an example.
 ---
 No, the equality holds only for $x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. This is because arcsine returns only angles from this interval, so it cannot return an angle outside it. For $x = \frac{2\pi}{3}$ we have $\sin\frac{2\pi}{3} = \frac{\sqrt3}{2}$, but $\arcsin\frac{\sqrt3}{2}$ is $\frac{\pi}{3}$, which is not equal to $\frac{2\pi}{3}$. Composing in the opposite order, $\sin(\arcsin x) = x$, holds for every $x \in [-1, 1]$.
 :::

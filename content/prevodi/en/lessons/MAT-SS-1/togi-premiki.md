@@ -105,7 +105,7 @@ Pushing on the table is a translation, turning is a rotation. Both **preserve** 
 - **reflection in a point**: determined by the centre $S$; in $O$ the image is $(-x, -y)$; it preserves orientation.
 - **rotation**: determined by $S$, $\varphi$ and the direction; for $90^\circ$ about $O$ the image is $(-y, x)$; it preserves orientation.
 
-**8. Congruence.** Two shapes are congruent if one can be mapped onto the other by a rigid motion (or several in a row). The theorems SSS, SAS, ASA and SsA tell us when such a motion exists. Congruent triangles with the same orientation can be mapped by a translation or a rotation. With opposite orientation you also need a reflection in a line.
+**8. Congruence.** Two shapes are congruent if one can be mapped onto the other by a rigid motion (or several in a row). The theorems SSS, SAS, ASA and SSA tell us when such a motion exists. Congruent triangles with the same orientation can be mapped by a translation or a rotation. With opposite orientation you also need a reflection in a line.
 
 In the simulation below (“Reflection in a line and in a point, orientation”) choose “Vertical axis” and drag the point $A$ onto the axis. Notice that $A'$ then coincides with $A$. Then switch to “Central” and compare the directions in which you go round $ABC$ and $A'B'C'$.
 
@@ -184,7 +184,7 @@ Reflection in the $x$-axis: $B(x_B, y_B) \mapsto B'(x_B, -y_B)$; the point $R$ l
 1. We reflect the red ball in the edge: $B'(8, -1)$. Reflection preserves distances, so $|RB'| = |RB|$ for every point $R$ on the edge.
 2. Reflection also preserves angles: the angle between $RB'$ and the edge equals the angle of reflection, and so also the angle of incidence. The equal angles on opposite sides of the edge are vertically opposite angles, so $A$, $R$ and $B'$ lie on one line.
 3. From $A$ to $B'$, $x$ increases by $6$, while $y$ decreases by $4$. On the way to the edge $y$ decreases by $3$, which is three quarters of the total drop. So $x$ increases by $\frac{3}{4} \cdot 6 = 4.5$ and $x_R = 2 + 4.5 = 6.5$.
-4. Path: $|AR| + |RB| = |AR| + |RB'| = |AB'|$. By Pythagoras' theorem with legs $6$ and $4$ we have $|AB'| = \sqrt{6^2 + 4^2} = \sqrt{52} \approx 7.21$.
+4. Path: $|AR| + |RB| = |AR| + |RB'| = |AB'|$. By Pythagoras' theorem with shorter sides $6$ and $4$ we have $|AB'| = \sqrt{6^2 + 4^2} = \sqrt{52} \approx 7.21$.
 5. Answer: the ball must hit the edge at the point $R(6.5, 0)$, and it travels about $7.2\,\mathrm{dm}$ to the red ball.
 
 :::risba skica
@@ -203,7 +203,7 @@ točka: 6,5; 0 | R | pod levo
 napis: 0,2; -0,6 | bottom edge (x-axis) | desno | siva
 :::
 
-### Example 4: now you
+### Example 4: your turn
 
 On a game map there is treasure at the point $Z(3, -5)$. A riddle says: “Reflect it in the $y$-axis, then also in the $x$-axis.” Where is the treasure? With which single rigid motion would you get it directly?
 
@@ -264,11 +264,11 @@ $$(x, y) \mapsto (x + p, y + q)$$
 ## Ponovitev
 
 **Formule**
-- translation by $(p, q)$: $(x, y) \mapsto (x + p, y + q)$ (by heart)
-- in the $x$-axis: $(x, -y)$; in the $y$-axis: $(-x, y)$ (by heart)
-- in $O$: $(-x, -y)$, which is a rotation by $180^\circ$ (by heart)
-- in the point $S$: $x' = 2x_S - x$, $y' = 2y_S - y$ (by heart)
-- rotation by $90^\circ$ about $O$: $(x, y) \mapsto (-y, x)$ (by heart)
+- translation by $(p, q)$: $(x, y) \mapsto (x + p, y + q)$ (learn by heart)
+- in the $x$-axis: $(x, -y)$; in the $y$-axis: $(-x, y)$ (learn by heart)
+- in $O$: $(-x, -y)$, which is a rotation by $180^\circ$ (learn by heart)
+- in the point $S$: $x' = 2x_S - x$, $y' = 2y_S - y$ (learn by heart)
+- rotation by $90^\circ$ about $O$: $(x, y) \mapsto (-y, x)$ (learn by heart)
 
 **Postopek**
 1. Identify the type of motion: translation, reflection in a line or a point, rotation.

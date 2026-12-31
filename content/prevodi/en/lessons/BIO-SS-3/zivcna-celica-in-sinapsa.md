@@ -14,7 +14,7 @@ In the previous lesson, messages travelled as hormones through the blood, in sec
 
 ## Razlaga
 
-**1. Structure of a neurone.** A nerve cell or **neurone** has three parts:
+**1. Structure of a neuron.** A nerve cell or **neuron** has three parts:
 
 - the **cell body** with the nucleus, where most proteins are made;
 - **dendrites**, short branched extensions that receive signals from other cells;
@@ -22,13 +22,13 @@ In the previous lesson, messages travelled as hormones through the blood, in sec
 
 The path of the signal: dendrite → cell body → axon → terminal → next cell. An axon in the leg can be almost a metre long. An axon together with the sheath around it is called a **nerve fibre**.
 
-*Preveri:* which part of the neurone passes the signal on? *(The axon terminal.)*
+*Preveri:* which part of the neuron passes the signal on? *(The axon terminal.)*
 
-**2. Resting potential.** The membrane of a neurone separates two solutions with different concentrations of ions. Outside there are more sodium ions ($\mathrm{Na^+}$), inside more potassium ions ($\mathrm{K^+}$). This difference is maintained by the **sodium–potassium pump**: with energy from ATP it pumps $3$ $\mathrm{Na^+}$ out and $2$ $\mathrm{K^+}$ in. The membrane also contains **channels**, protein pores for particular ions. Through open channels $\mathrm{K^+}$ leaks out and carries away positive charge, so the inside remains negative.
+**2. Resting potential.** The membrane of a neuron separates two solutions with different concentrations of ions. Outside there are more sodium ions ($\mathrm{Na^+}$), inside more potassium ions ($\mathrm{K^+}$). This difference is maintained by the **sodium–potassium pump**: with energy from ATP it pumps $3$ $\mathrm{Na^+}$ out and $2$ $\mathrm{K^+}$ in. The membrane also contains **channels**, protein pores for particular ions. Through open channels $\mathrm{K^+}$ leaks out and carries away positive charge, so the inside remains negative.
 
 The voltage between the inside and the outside of a resting cell is the **resting potential**, about $-70\,\mathrm{mV}$. The cell is like the compressed spring in a carpenter's staple gun: it is at rest, but ready to fire.
 
-*Preveri:* does a resting neurone use energy? *(Yes. The pump uses ATP all the time.)*
+*Preveri:* does a resting neuron use energy? *(Yes. The pump uses ATP all the time.)*
 
 **3. Action potential.** When a stimulus raises the potential to the **threshold** (about $-55\,\mathrm{mV}$), a rapid sequence takes place that lasts about $1$ to $2\,\mathrm{ms}$:
 
@@ -66,7 +66,7 @@ The action potential works on the **all-or-nothing** principle. If the stimulus 
 :::premisli
 You strike a nail once gently and once hard, each time at the same point. Predict: is the action potential in the touch fibre higher with the hard blow? How then does the brain know that the blow was harder?
 ---
-It is not higher, because “all or nothing” applies. With a stronger stimulus the neurone fires more action potentials per second (a higher frequency), and neighbouring neurones are excited as well. The strength is encoded in how often the signals come, not in their size.
+It is not higher, because “all or nothing” applies. With a stronger stimulus the neuron fires more action potentials per second (a higher frequency), and neighbouring neurons are excited as well. The strength is encoded in how often the signals come, not in their size.
 :::
 
 **4. Propagation and myelin.** An action potential in one place depolarises the neighbouring part of the membrane, which depolarises the next, and so on. The ions do not travel along the axon from beginning to end; what travels is a *wave of opening channels*. The wave does not go back, because the channels behind it are unresponsive for a moment.
@@ -130,7 +130,7 @@ $t = \dfrac{s}{v}$
 
 ### Example 2: changes of potential
 
-During an action potential the potential of a neurone rises from $-70\,\mathrm{mV}$ to $+30\,\mathrm{mV}$, then falls to $-80\,\mathrm{mV}$. By how much does it rise? By how much is the lowest value below the resting potential? Which ions cause the rise?
+During an action potential the potential of a neuron rises from $-70\,\mathrm{mV}$ to $+30\,\mathrm{mV}$, then falls to $-80\,\mathrm{mV}$. By how much does it rise? By how much is the lowest value below the resting potential? Which ions cause the rise?
 
 **Podatki:** $U_{\mathrm{rest}} = -70\,\mathrm{mV}$, $U_{\mathrm{top}} = +30\,\mathrm{mV}$, $U_{\mathrm{min}} = -80\,\mathrm{mV}$
 **Iščemo:** the rise $\Delta U_1$, the difference $\Delta U_2$ and the ions
@@ -164,7 +164,7 @@ $v = \dfrac{s}{t}$
 3. We compare with the table: $50\,\mathrm{m/s}$ is far above $2\,\mathrm{m/s}$.
 4. Answer: the signal travels at $50\,\mathrm{m/s}$, so the fibre is myelinated.
 
-### Example 4: now you
+### Example 4: your turn
 
 A craftswoman touches a hot soldering iron with a finger and pulls her hand away by reflex. The signal goes $0.7\,\mathrm{m}$ to the spinal cord and $0.7\,\mathrm{m}$ back to the muscles, both times at a speed of $70\,\mathrm{m/s}$. On the way it crosses $2$ synapses, each of which delays the signal by $0.5\,\mathrm{ms}$. How much time passes from the touch to the order to the muscle?
 
@@ -191,15 +191,15 @@ Synapses: $2 \cdot 0.5\,\mathrm{ms} = 1\,\mathrm{ms}$. Total: $20\,\mathrm{ms} +
 
 These confusions appear in almost every class:
 
-- **“A stronger stimulus gives a larger action potential.”** All or nothing applies: the peak is always about $+30\,\mathrm{mV}$. The neurone encodes the strength of the stimulus in the frequency of action potentials.
+- **“A stronger stimulus gives a larger action potential.”** All or nothing applies: the peak is always about $+30\,\mathrm{mV}$. The neuron encodes the strength of the stimulus in the frequency of action potentials.
 - **“Ions flow along the axon like electrons along a wire.”** Ions move only across the membrane, on the spot. What travels along the axon is a wave of opening channels, which depolarises each next part of the membrane.
-- **“A resting neurone does nothing.”** The sodium–potassium pump uses ATP all the time. That is why the brain uses about a fifth of the body's energy, even during sleep.
+- **“A resting neuron does nothing.”** The sodium–potassium pump uses ATP all the time. That is why the brain uses about a fifth of the body's energy, even during sleep.
 - **“At a synapse the signal jumps across like a spark.”** At a chemical synapse the neurotransmitter diffuses across the cleft. That is why there is a delay here and why the signal goes in one direction only.
 - **“Drugs bring something completely new to the brain.”** Most psychoactive substances imitate or block substances that the body already has, or change how they are removed.
 
 ## Povzetek
 
-- Neurone: dendrites receive, the cell body processes, the axon carries the signal to the axon terminals.
+- Neuron: dendrites receive, the cell body processes, the axon carries the signal to the axon terminals.
 - The resting potential of about $-70\,\mathrm{mV}$ is maintained by the sodium–potassium pump (which uses ATP); more $\mathrm{Na^+}$ outside, more $\mathrm{K^+}$ inside.
 - Action potential: threshold about $-55\,\mathrm{mV}$, influx of $\mathrm{Na^+}$ (depolarisation to $+30\,\mathrm{mV}$), exit of $\mathrm{K^+}$ (repolarisation). All or nothing.
 - Myelin (Schwann cells) insulates the axon; the signal jumps between the nodes of Ranvier, up to a hundred times faster.
@@ -232,9 +232,9 @@ In the brain and spinal cord, myelin is formed by **oligodendrocytes** instead o
 
 The channels for the action potential are **voltage-gated**: they open when the voltage changes. The channels on the postsynaptic membrane are **ligand-gated**: they are opened by the binding of the neurotransmitter.
 
-After an action potential the part of the membrane is **refractory** for a short time: the $\mathrm{Na^+}$ channels are inactivated and cannot open again straight away. That is why the signal does not go back and the neurone cannot fire infinitely often.
+After an action potential the part of the membrane is **refractory** for a short time: the $\mathrm{Na^+}$ channels are inactivated and cannot open again straight away. That is why the signal does not go back and the neuron cannot fire infinitely often.
 
-Synapses can be **excitatory** (they move the potential towards the threshold) or **inhibitory** (e.g. GABA moves it away from the threshold). A neurone adds up all the signals that arrive at the same time from thousands of synapses. It fires an action potential only if the sum reaches the threshold.
+Synapses can be **excitatory** (they move the potential towards the threshold) or **inhibitory** (e.g. GABA moves it away from the threshold). A neuron adds up all the signals that arrive at the same time from thousands of synapses. It fires an action potential only if the sum reaches the threshold.
 
 ## Preveri se
 
@@ -262,7 +262,7 @@ Synapses can be **excitatory** (they move the potential towards the threshold) o
 + Because the vesicles with the neurotransmitter are only in the axon terminal, and the receptors only on the next cell.
 > The neurotransmitter can be released only on one side and bind only on the other, so the path is one-way.
 
-? The potential in a neurone rose from $-70\,\mathrm{mV}$ to $+30\,\mathrm{mV}$. What happened?
+? The potential in a neuron rose from $-70\,\mathrm{mV}$ to $+30\,\mathrm{mV}$. What happened?
 - $\mathrm{K^+}$ entered the cell.
 ~ There is already more potassium inside, so when the channels open it leaves. The exit of $\mathrm{K^+}$ lowers the potential.
 + $\mathrm{Na^+}$ rushed into the cell.

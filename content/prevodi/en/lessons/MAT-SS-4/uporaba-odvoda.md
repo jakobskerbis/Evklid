@@ -62,7 +62,7 @@ where $1 + k_1 k_2 \ne 0$ and $0^\circ \le \varphi < 90^\circ$. For $k_1 k_2 = -
 For the croissants we draw a number line for the price and above it the signs of $R'$:
 
 :::risba premica
-opis: A number line for the price x from 1.00 to 1.50 €. From 1.00 to 1.25, R′(x) > 0 and the revenue is increasing; at 1.25, R′(x) = 0 and there is a peak; from 1.25 to 1.50, R′(x) < 0 and the revenue is decreasing.
+opis: A number line for the price x from €1.00 to €1.50. From 1.00 to 1.25, R′(x) > 0 and the revenue is increasing; at 1.25, R′(x) = 0 and there is a peak; from 1.25 to 1.50, R′(x) < 0 and the revenue is decreasing.
 od: 1
 do: 1,5
 korak: 0,05
@@ -236,11 +236,11 @@ $$\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$$
 ## Ponovitev
 
 **Formule**
-- tangent: $y = f(a) + f'(a)(x - a)$ (by heart)
-- normal: $k_n = -\frac{1}{f'(a)}$, $f'(a) \ne 0$ (by heart)
-- $\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$, if $k_1 k_2 \ne -1$ (by heart)
-- $f' > 0$: increasing, $f' < 0$: decreasing (by heart)
-- extremum: $f'(a) = 0$ and $f'$ changes sign (by heart)
+- tangent: $y = f(a) + f'(a)(x - a)$ (learn by heart)
+- normal: $k_n = -\frac{1}{f'(a)}$, $f'(a) \ne 0$ (learn by heart)
+- $\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$, if $k_1 k_2 \ne -1$ (learn by heart)
+- $f' > 0$: increasing, $f' < 0$: decreasing (learn by heart)
+- extremum: $f'(a) = 0$ and $f'$ changes sign (learn by heart)
 
 **Postopek**
 1. Set up a function of one variable.

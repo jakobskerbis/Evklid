@@ -183,7 +183,7 @@ What is the largest division for which the point at $0.5\,\text{ml}$ falls exact
 $\Delta V = 0.05 \cdot 0.5\,\text{ml} = 0.025\,\text{ml}$. Any syringe with divisions of $0.025\,\text{ml}$ or less is fine enough, so the $1$-ml syringe with $0.01\,\text{ml}$ is suitable.
 :::
 
-### Example 4: now you
+### Example 4: your turn
 
 We often count the pulse for only $15\,\text{s}$ and multiply the number by $4$. We count $18$ beats. When counting we can be off by one beat, because we do not know whether we started on a beat or just after it. Write down the pulse rate per minute with its absolute error and calculate the relative error.
 

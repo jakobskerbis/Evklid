@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-A sachet of dried yeast weighs $7\,\mathrm{g}$ and costs about $0.30$ € in a shop. It is enough for a loaf of bread made from half a kilogram of flour. How can so little powder puff up a whole bowl of dough? And why does Grandma say you should put the dough next to a warm stove and not on the windowsill, where the cold bora wind blows in?
+A sachet of dried yeast weighs $7\,\mathrm{g}$ and costs about €$0.30$ in a shop. It is enough for a loaf of bread made from half a kilogram of flour. How can so little powder puff up a whole bowl of dough? And why does Grandma say you should put the dough next to a warm stove and not on the windowsill, where the cold bora wind blows in?
 
 The sachet contains **yeast**: tiny single-celled fungi, dried but alive. In warm dough they use up sugar and give off carbon dioxide gas, which makes the dough rise. In the cold they are slow.
 
@@ -154,7 +154,7 @@ $N = N_0 \cdot 2^n$, then $t = n \cdot t_\mathrm{d}$
 5. The plasmid with the gene is copied before each division, so every new bacterium has it.
 6. Answer: in $6\,\mathrm{h}$ and $40\,\mathrm{min}$ more than a million bacteria are formed, all making insulin.
 
-### Example 4 – your turn: dough in the warm and in the cold
+### Example 4: your turn – dough in the warm and in the cold
 
 You divide dough into two equal bowls. The first stands in a warm kitchen at $30\,\mathrm{°C}$, where the yeast cells double every $90\,\mathrm{min}$. The second stands in a cold pantry at $15\,\mathrm{°C}$, where they double every $3\,\mathrm{h}$. After $6\,\mathrm{h}$, how many times more yeast cells are there in the warm bowl than in the cold one?
 

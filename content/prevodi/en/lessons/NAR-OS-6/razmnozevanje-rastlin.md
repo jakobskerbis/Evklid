@@ -132,7 +132,7 @@ Each seed from one fertilised ovule; $z_n = z - s$; one ovary, one fruit
 3. The flower has one ovary, so one pumpkin forms, whatever the number of seeds.
 4. Answer: one pumpkin with $250$ seeds grows from the flower, and $150$ ovules remain unfertilised. This is why poorly pollinated pumpkins are often small or misshapen.
 
-### Example 3: grass on a golf course (now you)
+### Example 3: grass on a golf course (your turn)
 
 On a new golf course a gardener plants $30$ plantlets of creeping grass. Let's take a simple model: each plant makes $3$ runners in one month, a new plant grows from each, and the old plants remain. How many plants are there after one month? How many after two? Are the new plants identical to the original ones?
 

@@ -135,7 +135,7 @@ $S = \text{side} \cdot \text{side}$; since $8x^2 + 12x = 4x(\ldots)$, the other 
 4. We check with the number $x = 5$: $8 \cdot 25 + 12 \cdot 5 = 200 + 60 = 260$ and $4 \cdot 5 \cdot 13 = 260$. Both forms give the same area, $260\,\text{m}^2$.
 5. Answer: the other side is $(2x + 3)$ metres long; for $x = 5$ the terrace measures $20\,\text{m} \times 13\,\text{m}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 Factorise $-6x^2 - 15x$ by taking out a negative factor.
 
@@ -150,7 +150,7 @@ $-ab - ac = -a(b + c)$
 
 1. $D(6, 15) = 3$, the variable $x$ is in both terms with the smallest exponent $1$.
 2. Since the first term is negative, we take out $-3x$.
-3. Now you: find what you must multiply $-3x$ by to get $-6x^2$ and $-15x$. Then check the result by multiplying.
+3. Your turn: find what you must multiply $-3x$ by to get $-6x^2$ and $-15x$. Then check the result by multiplying.
 
 :::premisli
 What do you get?

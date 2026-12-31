@@ -216,7 +216,7 @@ $\sin\alpha = \dfrac{c}{v}$, then $\tan\alpha = \dfrac{h}{d}$
 **Rešitev:**
 
 1. $\sin\alpha = \dfrac{340\,\mathrm{m/s}}{500\,\mathrm{m/s}} = 0.68$, so $\alpha \approx 42.8°$.
-2. The surface runs back and down from the plane at an angle $\alpha$ to the direction of flight. The height $h$ and the distance $d$ are the legs of a right-angled triangle, so $\tan\alpha = \dfrac{h}{d}$.
+2. The surface runs back and down from the plane at an angle $\alpha$ to the direction of flight. The height $h$ and the distance $d$ are the two shorter sides of a right-angled triangle, so $\tan\alpha = \dfrac{h}{d}$.
 3. $d = \dfrac{h}{\tan\alpha}$, that is $d = \dfrac{6.0\,\mathrm{km}}{\tan 42.8°} \approx 6.5\,\mathrm{km}$.
 4. Answer: the angle of the cone is $42.8°$. When the observer hears the bang, they are already $6.5\,\mathrm{km}$ (horizontally) behind the plane: it has already flown over them.
 

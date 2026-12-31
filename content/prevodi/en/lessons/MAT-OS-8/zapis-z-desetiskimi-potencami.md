@@ -122,7 +122,7 @@ $10^m \cdot 10^n = 10^{m+n}$
 4. Together: $3 \cdot 10^9\,\text{s}$. Since $3$ is between $1$ and $10$, the form is already correct.
 5. Answer: the listeners have heard $3 \cdot 10^9\,\text{s}$ of music. This is approximately $95$ years of non-stop listening.
 
-### Example 4 – now you: the highest note
+### Example 4: your turn – the highest note
 
 The wavelength of the highest note that a young ear can still hear is approximately $0.017\,\text{m}$ in air. Write it in scientific notation.
 

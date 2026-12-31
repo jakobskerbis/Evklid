@@ -179,7 +179,7 @@ $SA : SC = AB : CD$ (the parallel segments and the whole segments from the verte
 
 The Moon must be approximately $373\,000\,\text{km}$ away. That is why a solar eclipse is sometimes total and sometimes annular (a bright ring remains around the Moon).
 
-### Example 4 – your turn
+### Example 4: your turn
 
 The line segments $AB$ and $CD$ are parallel. We know $SA = 6\,\text{cm}$, $AC = 4\,\text{cm}$ and $SB = 9\,\text{cm}$. Calculate $BD$.
 

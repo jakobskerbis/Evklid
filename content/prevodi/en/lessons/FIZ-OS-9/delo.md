@@ -125,7 +125,7 @@ From $A = F \cdot s$ it follows that $F = \dfrac{A}{s}$
 4. Check: $36 \cdot 2.5 = 90$, the work is indeed $90\,\mathrm{J}$. ✓
 5. Answer: the wind pushed the chair with a force of $36\,\mathrm{N}$.
 
-### Example 4: now you – a hailstone
+### Example 4: your turn – a hailstone
 
 A hailstone with a mass of $10\,\mathrm{g}$ falls from a cloud from a height of $2\,\mathrm{km}$. How much work does its weight do along the way? Take $g = 10\,\mathrm{\frac{N}{kg}}$.
 

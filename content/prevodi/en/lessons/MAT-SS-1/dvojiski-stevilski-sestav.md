@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests the binary number system only at the higher level.*
+*(Higher Level) The Matura tests the binary number system only at the Higher Level.*
 
 During break your classmate Matic claimed: “A computer knows only the digits $0$ and $1$. So it can't even write the number $2$, let alone $8$, which is how many planets there are in the Solar System.” Is he right?
 
@@ -163,7 +163,7 @@ The largest binary number with $k$ digits is all ones: $2^k - 1$.
 5. We check with a sum of powers: $300 = 256 + 32 + 8 + 4$, so $100101100_{(2)}$, which really has $9$ digits.
 6. Answer: with $8$ bits it can send at most $255$; for $300$ km it needs $9$ bits.
 
-### Example 4 – your turn: a sum of powers
+### Example 4: your turn – a sum of powers
 
 A thermometer on a probe measured $58$ degrees above an agreed zero. Write $58$ in the binary system using a sum of powers of $2$.
 
@@ -207,10 +207,10 @@ $10 = 8 + 2$, so $58 = 32 + 16 + 8 + 2$. The places $4$ and $1$ get a zero: $111
 ## Ponovitev
 
 **Formule**
-- Place values from the right: $2^0, 2^1, 2^2, \dots = 1, 2, 4, 8, \dots$ (by heart)
-- $1011_{(2)} = 8 + 2 + 1 = 11$ (by heart)
-- Division with remainder: $a = q \cdot 2 + r$, $r \in \{0, 1\}$ (by heart)
-- With $k$ bits: the numbers from $0$ to $2^k - 1$ (by heart)
+- Place values from the right: $2^0, 2^1, 2^2, \dots = 1, 2, 4, 8, \dots$ (learn by heart)
+- $1011_{(2)} = 8 + 2 + 1 = 11$ (learn by heart)
+- Division with remainder: $a = q \cdot 2 + r$, $r \in \{0, 1\}$ (learn by heart)
+- With $k$ bits: the numbers from $0$ to $2^k - 1$ (learn by heart)
 
 **Postopek**
 1. From binary: above the digits write $1, 2, 4, 8, \dots$ from the right.
@@ -226,7 +226,7 @@ $10 = 8 + 2$, so $58 = 32 + 16 + 8 + 2$. The places $4$ and $1$ get a zero: $111
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 7 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 7 marks, Paper 1 (no calculator)
 
 A counter at the entrance to a museum shows the number of visitors in the binary system. At noon it showed $1110011_{(2)}$. In the whole day $200$ visitors came.
 
@@ -246,7 +246,7 @@ d) Using only the binary number from b), justify whether the number $200$ is div
 
 **Točkovanje:** a) 1 mark for the correct place values, 1 mark for $115$; b) 1 mark for the correct sequence of divisions with remainders, 1 mark for $11001000_{(2)}$; c) 1 mark for $85$, 1 mark for $1010101_{(2)}$; d) 1 mark for the justification with three final zeros.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 A school gives each student a card number. The numbers are written in binary with the same number of bits (there may be zeros at the front) and start at $0$.
 
@@ -272,7 +272,7 @@ e) Without converting, write in binary the number that is twice the student's nu
 ### Oral question 1
 
 :::premisli
-(higher level) How is the binary number system built, and how do we calculate the value of a number written in binary?
+(Higher Level) How is the binary number system built, and how do we calculate the value of a number written in binary?
 ---
 The binary system has base $2$ and only two digits, $0$ and $1$. From right to left the place values are powers of $2$: $2^0 = 1$, $2^1 = 2$, $2^2 = 4$ and so on, each twice the previous one. A number written $a_k \dots a_1 a_0$ has the value $n = a_k \cdot 2^k + \dots + a_1 \cdot 2 + a_0$. So we get the value by adding up the place values in the places where there is a one.
 :::
@@ -280,7 +280,7 @@ The binary system has base $2$ and only two digits, $0$ and $1$. From right to l
 ### Oral question 2
 
 :::premisli
-(higher level) Describe the conversion of a decimal number to the binary system by repeated division by $2$ and justify the procedure.
+(Higher Level) Describe the conversion of a decimal number to the binary system by repeated division by $2$ and justify the procedure.
 ---
 We divide the number by $2$ with a remainder using the theorem $a = q \cdot 2 + r$, where the remainder $r$ is $0$ or $1$. The remainder is the last binary digit, because all the place values except $1$ are even. The quotient has the other digits, moved one place to the right, so we divide it by $2$ again and get the second-to-last digit. We repeat the procedure until the quotient is $0$, and we read the remainders from the last to the first.
 :::
@@ -288,7 +288,7 @@ We divide the number by $2$ with a remainder using the theorem $a = q \cdot 2 + 
 ### Oral question 3
 
 :::premisli
-(higher level) How many different numbers can we write with $k$ bits and which is the largest? Justify your answer.
+(Higher Level) How many different numbers can we write with $k$ bits and which is the largest? Justify your answer.
 ---
 With $k$ bits we can write the numbers from $0$ to $2^k - 1$, that is $2^k$ different numbers. Each bit is $0$ or $1$ independently of the others, so the total number of ways of filling the places is $2 \cdot 2 \cdots 2 = 2^k$. The largest is the number made of all ones. If we add $1$ to it, we get a one with $k$ zeros, which is $2^k$, so the largest number is $2^k - 1$.
 :::

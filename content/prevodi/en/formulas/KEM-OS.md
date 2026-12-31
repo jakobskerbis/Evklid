@@ -19,7 +19,7 @@ N | number of neutrons | N = A - Z | – |
 \mathrm{X} | symbol of the element | | | e.g. $\mathrm{C}$ for carbon
 :::
 
-## Ions and formulae
+## Ions and formulas
 
 | Cations | Anions |
 |---|---|

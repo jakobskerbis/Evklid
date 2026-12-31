@@ -204,7 +204,7 @@ Each spring carries the whole weight: $x_1 = \dfrac{F}{k_1}$, $x_2 = \dfrac{F}{k
 5. The reverse: from $\dfrac{1}{k_\mathrm{z}'} = \dfrac{1}{k_1} + \dfrac{1}{k_2'}$ we get $\dfrac{1}{k_2'} = \dfrac{1}{150} - \dfrac{1}{300} = \dfrac{1}{300}$, so $k_2' = 300\,\mathrm{N/m}$. A softer combination needs a softer lower spring.
 6. Answer: the upper spring stretches by $8\,\mathrm{cm}$, the lower one by $4\,\mathrm{cm}$, and the basket goes down by $12\,\mathrm{cm}$. The combined spring is softer than either of them alone. For $150\,\mathrm{N/m}$ you need a lower spring with $300\,\mathrm{N/m}$, the same as the upper one: two identical springs in series give half the constant.
 
-### Example 4: now you
+### Example 4: your turn
 
 You now hang the same basket ($24\,\mathrm{N}$) on a crossbar that hangs from the same two springs in parallel. You hang the basket closer to the stiffer spring, so that the crossbar stays horizontal. By how much does the basket go down?
 

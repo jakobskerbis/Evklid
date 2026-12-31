@@ -59,7 +59,7 @@ Why is there no rule for $\log_a (x + y)$? Hint: can you write the sum $a^u + a^
 You cannot: $2^1 + 2^3 = 10$, and you do not get the exponent for $10$ ($\log_2 10 \approx 3.32$) from $1$ and $3$ with any simple calculation. Because there is no rule for a sum of powers, there is none for the logarithm of a sum either. For example, $\log 20 \approx 1.30$, $\log 10 + \log 10 = 2$.
 :::
 
-**6. Change of base (higher level).** We can express a logarithm to base $a$ using logarithms to any other base $c$ ($c > 0$, $c \ne 1$):
+**6. Change of base (Higher Level).** We can express a logarithm to base $a$ using logarithms to any other base $c$ ($c > 0$, $c \ne 1$):
 
 $$\log_a b = \frac{\log_c b}{\log_c a}.$$
 
@@ -79,7 +79,7 @@ $$\ln 1 = 0, \qquad \ln \mathrm{e} = 1, \qquad \ln \mathrm{e}^x = x, \qquad \mat
 
 For example, $\ln \mathrm{e}^5 = 5$, $\;\ln \dfrac{1}{\mathrm{e}^2} = -2$ and $\mathrm{e}^{\ln 7} = 7$. We solve the equation $\mathrm{e}^x = b$ in one step, $x = \ln b$: from $\mathrm{e}^x = 20$ it follows that $x = \ln 20 \approx 3.00$. For an equation with another base, for example $3^x = 20$, we take $\ln$ of both sides: $x \ln 3 = \ln 20$, so $x = \dfrac{\ln 20}{\ln 3} \approx 2.73$.
 
-**8. The logarithmic scale (higher level).** On an ordinary axis, equally spaced marks have the same **difference** ($0, 1, 2, 3$), while on a **logarithmic scale** they have the same **quotient** ($1, 10, 100, 1000$). The gap between neighbouring marks is a **decade**. The number $b$ lies $\log b$ decades to the right of the mark $1$: the mark $2$ at $\log 2 \approx 0.30$ of a decade (not at one ninth), the mark $5$ at $\log 5 \approx 0.70$ of a decade.
+**8. The logarithmic scale (Higher Level).** On an ordinary axis, equally spaced marks have the same **difference** ($0, 1, 2, 3$), while on a **logarithmic scale** they have the same **quotient** ($1, 10, 100, 1000$). The gap between neighbouring marks is a **decade**. The number $b$ lies $\log b$ decades to the right of the mark $1$: the mark $2$ at $\log 2 \approx 0.30$ of a decade (not at one ninth), the mark $5$ at $\log 5 \approx 0.70$ of a decade.
 
 :::risba premica
 opis: A logarithmic scale from 1 to 100. The main marks 1, 10 and 100 are equally spaced; the distance between neighbouring marks is one decade. The intermediate marks 2, 3 and 5 lie 0.30, 0.48 and 0.70 of a decade to the right of the mark 1, and the marks 20, 30 and 50 lie equally far to the right of the mark 10. The orange point halfway between 10 and 100 belongs to the number of about 31.6.
@@ -102,7 +102,7 @@ podnapis: On a logarithmic scale, numbers with the same quotient are equally spa
 
 A point that lies $t$ decades to the right of the mark $10^n$ belongs to the number $10^{n + t}$. The midpoint between $10$ and $100$ is therefore $10^{1.5} \approx 31.6$, not $55$. We read the axis of a graph with a logarithmic scale in the same way: we measure the distance of the point from the last main mark in decades and raise 10 to that power. Such an axis is useful when the data span several orders of magnitude.
 
-**9. Building a logarithmic model (higher level).** A relationship is logarithmic when, every time $x$ is **multiplied** by the same factor, $y$ **changes by the same step**. (In an exponential relationship, the same step in $x$ multiplies $y$ by the same factor.) The model is
+**9. Building a logarithmic model (Higher Level).** A relationship is logarithmic when, every time $x$ is **multiplied** by the same factor, $y$ **changes by the same step**. (In an exponential relationship, the same step in $x$ multiplies $y$ by the same factor.) The model is
 
 $$y = A + B \log x.$$
 
@@ -170,7 +170,7 @@ $\log (xy) = \log x + \log y$, $\;\log x^n = n \log x$, $\;\log_a b = \dfrac{\lo
 6. Does it make sense? $6^1 = 6$ and $6^2 = 36$, and the number $24$ lies in between, so $\log_6 24$ must be between $1$ and $2$. It fits.
 7. Answer: $\log 72 \approx 1.857$ and $\log_6 24 \approx 1.774$.
 
-### Example 4 – now you: pressure in the atmosphere
+### Example 4: your turn – pressure in the atmosphere
 
 Air pressure falls with altitude: for every kilometre of altitude it decreases to about $88\,\%$ of its previous value. At ground level it is $1013\,\text{hPa}$, so at an altitude of $h$ (in km) the pressure is about $p = 1013 \cdot 0.88^h$ hectopascals. Meteorologists draw special charts for the layer with a pressure of $500\,\text{hPa}$. At what altitude is this layer?
 
@@ -185,7 +185,7 @@ $p = p_0 \cdot 0.88^h$; $\;a^x = b \iff x = \log_a b$; $\;\log_a b = \dfrac{\log
 
 1. Equation: $1013 \cdot 0.88^h = 500$. We divide by $1013$: $0.88^h = \dfrac{500}{1013} \approx 0.4936$.
 2. By definition, $h = \log_{0.88} 0.4936$. There is no such key, so we change to the common logarithm: $h = \dfrac{\log 0.4936}{\log 0.88}$.
-3. Now you: work out the quotient to two decimal places and check that it makes sense.
+3. Your turn: work out the quotient to two decimal places and check that it makes sense.
 
 :::premisli
 At what altitude is the layer with a pressure of $500\,\text{hPa}$?
@@ -214,7 +214,7 @@ $\ln \mathrm{e}^x = x$, $\;\mathrm{e}^{\ln b} = b$, $\;n \ln x = \ln x^n$; $\;\m
 6. Test: $2 \cdot 1.3047 - 1 = 1.6094$ and $\mathrm{e}^{1.6094} \approx 5.000$.
 7. Answer: a) $2$; b) $9$; c) $x \approx 1.30$.
 
-### Example 6 (higher level): walking speed in cities
+### Example 6 (Higher Level): walking speed in cities
 
 The table shows made-up data on the average walking speed of pedestrians in four cities:
 
@@ -271,7 +271,7 @@ $v = A + B \log P$; a point $t$ decades to the right of the mark $10^n$ belongs 
 
 - **The logarithm of a sum.** $\log (x + y) = \log x + \log y$ is not true. The rule for a sum of logarithms is about a **product**: $\log x + \log y = \log (xy)$. Test: $\log (10 + 10) = \log 20 \approx 1.30$, $\log 10 + \log 10 = 2$. There is no special rule for the logarithm of a sum.
 - **The quotient of logarithms instead of the logarithm of a quotient.** $\dfrac{\log x}{\log y}$ is not equal to $\log \dfrac{x}{y}$. By the change of base, the first expression is $\log_y x$, while the second is $\log x - \log y$. Example: $\dfrac{\log 100}{\log 10} = 2$, but $\log \dfrac{100}{10} = 1$.
-- **Swapping the numerator and denominator in the change of base (higher level).** $\log_2 8 = \dfrac{\log 2}{\log 8} = \dfrac{1}{3}$ is wrong. The argument goes into the numerator and the base into the denominator: $\log_2 8 = \dfrac{\log 8}{\log 2} = 3$. A quick check that it makes sense: $2^3 = 8$.
+- **Swapping the numerator and denominator in the change of base (Higher Level).** $\log_2 8 = \dfrac{\log 2}{\log 8} = \dfrac{1}{3}$ is wrong. The argument goes into the numerator and the base into the denominator: $\log_2 8 = \dfrac{\log 8}{\log 2} = 3$. A quick check that it makes sense: $2^3 = 8$.
 - **The square of a logarithm and the logarithm of a square.** $\left(\log x\right)^2$ is not the same as $\log x^2$. The rule $\log x^2 = 2\log x$ holds only when the exponent is on the argument. For $x = 1000$: $\left(\log 1000\right)^2 = 9$, $\log 1000^2 = 6$.
 - **The logarithm of zero or of a negative number.** $\log_2 0 = 0$ or $\log_3 (-9) = -2$ is not true. The argument must be positive, because no power with a positive base is $0$ or negative. Also be careful: $\log_a 1 = 0$, not $1$, because $a^0 = 1$.
 
@@ -302,26 +302,26 @@ $$\log_a \sqrt[n]{x} = \frac{1}{n}\log_a x$$
 
 - There is no rule for the logarithm of a sum or a difference.
 
-**Change of base** (higher level):
+**Change of base** (Higher Level):
 
 $$\log_a b = \frac{\log_c b}{\log_c a} = \frac{\log b}{\log a}$$
 
 ## Ponovitev
 
 **Formule**
-- $\log_a b = x \iff a^x = b$; $a > 0$, $a \ne 1$, $b > 0$ (by heart)
-- $\log_a 1 = 0$, $\;\log_a a = 1$, $\;a^{\log_a b} = b$ (by heart)
-- $\log_a (xy) = \log_a x + \log_a y$ (by heart)
-- $\log_a \dfrac{x}{y} = \log_a x - \log_a y$ (by heart)
-- $\log_a x^n = n \log_a x$ (by heart)
-- (higher level) change of base: $\log_a b = \dfrac{\log_c b}{\log_c a}$ (formula sheet, higher level)
+- $\log_a b = x \iff a^x = b$; $a > 0$, $a \ne 1$, $b > 0$ (learn by heart)
+- $\log_a 1 = 0$, $\;\log_a a = 1$, $\;a^{\log_a b} = b$ (learn by heart)
+- $\log_a (xy) = \log_a x + \log_a y$ (learn by heart)
+- $\log_a \dfrac{x}{y} = \log_a x - \log_a y$ (learn by heart)
+- $\log_a x^n = n \log_a x$ (learn by heart)
+- (Higher Level) change of base: $\log_a b = \dfrac{\log_c b}{\log_c a}$ (formula sheet, Higher Level)
 
 **Postopek**
 1. Check the conditions: the base is positive and different from $1$, the argument is positive.
 2. If possible, write the logarithm as an exponent: $a^x = b$.
 3. Combine sums and differences of logarithms to the same base into one logarithm.
 4. Move the exponent of the argument in front of the logarithm.
-5. With different bases, use the change of base (higher level).
+5. With different bases, use the change of base (Higher Level).
 
 **Pazi na**
 - $\log (x + y) \ne \log x + \log y$ (in general): there is no rule for a sum.
@@ -365,7 +365,7 @@ d) By how many decibels does the loudness increase if we increase the sound inte
 
 **Točkovanje:** a) 1 mark for $\dfrac{I}{I_0} = 10^6$; 1 mark for $60\,\mathrm{dB}$; b) 1 mark for substituting the ratio $3.2 \cdot 10^7$; 1 mark for $75.1\,\mathrm{dB}$; c) 1 mark for $\dfrac{I}{I_0} = 10^{8.5}$; 1 mark for $3.16 \cdot 10^{-4}\,\mathrm{W/m^2}$; d) 1 mark for using the rule for the logarithm of a product (the difference $10 \log 5$); 1 mark for $7.0\,\mathrm{dB}$.
 
-### Question 3 (higher level): structured question, 11 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 11 marks, Paper 1 (no calculator)
 
 Let $r = \log_2 3$.
 
@@ -410,7 +410,7 @@ Let $u = \log_a x$ and $v = \log_a y$. By the definition of the logarithm, $x = 
 ### Oral question 3
 
 :::premisli
-(higher level) Derive the change of base formula for logarithms and explain why we need it with a calculator.
+(Higher Level) Derive the change of base formula for logarithms and explain why we need it with a calculator.
 ---
 Let $x = \log_a b$, so $a^x = b$. We take logarithms of both sides to a new base $c$, where $c > 0$ and $c \ne 1$, and by the rule for the logarithm of a power we get $x \cdot \log_c a = \log_c b$. Since $a \ne 1$, we have $\log_c a \ne 0$, so we may divide and get $\log_a b = \dfrac{\log_c b}{\log_c a}$. A calculator usually has only the common and natural logarithms, so we use this formula to work out a logarithm to any base.
 :::
@@ -450,7 +450,7 @@ We use logarithms wherever quantities differ by many orders of magnitude, becaus
 2. Product in the numerator: $\log_a x^3 + \log_a \sqrt{y} - \log_a z^2$.
 3. Powers: $\sqrt{y} = y^{\frac{1}{2}}$, so we get $3\log_a x + \dfrac{1}{2}\log_a y - 2\log_a z$.
 
-**Work out $\log_3 20$ with a calculator (higher level).**
+**Work out $\log_3 20$ with a calculator (Higher Level).**
 
 1. If the calculator has only “log” and “ln”, we use the change of base: $\log_3 20 = \dfrac{\log 20}{\log 3}$.
 2. $\log 20 \approx 1.30103$ and $\log 3 \approx 0.47712$.
@@ -464,7 +464,7 @@ We use logarithms wherever quantities differ by many orders of magnitude, becaus
 
 **Proof of the rule for a power.** Let $u = \log_a x$, so $x = a^u$. Then $x^n = \left(a^u\right)^n = a^{nu}$, so $\log_a x^n = nu = n\log_a x$. We get the rule for a quotient from the rules for a product and a power: $\log_a \dfrac{x}{y} = \log_a \left(x \cdot y^{-1}\right) = \log_a x - \log_a y$.
 
-**Consequences of the change of base (higher level).** If we take $c = b$ in the formula (for $b \ne 1$), we get $\log_a b = \dfrac{1}{\log_b a}$. We also have $\log_{a^k} b = \dfrac{1}{k}\log_a b$, for example $\log_4 8 = \dfrac{1}{2}\log_2 8 = \dfrac{3}{2}$, which agrees with Example 1. Because logarithms to base $a$ are proportional to logarithms to base $c$ ($\log_a b = \dfrac{1}{\log_c a} \cdot \log_c b$ for every $b > 0$), a single base is enough on a calculator.
+**Consequences of the change of base (Higher Level).** If we take $c = b$ in the formula (for $b \ne 1$), we get $\log_a b = \dfrac{1}{\log_b a}$. We also have $\log_{a^k} b = \dfrac{1}{k}\log_a b$, for example $\log_4 8 = \dfrac{1}{2}\log_2 8 = \dfrac{3}{2}$, which agrees with Example 1. Because logarithms to base $a$ are proportional to logarithms to base $c$ ($\log_a b = \dfrac{1}{\log_c a} \cdot \log_c b$ for every $b > 0$), a single base is enough on a calculator.
 
 ## Preveri se
 
@@ -524,13 +524,13 @@ We use logarithms wherever quantities differ by many orders of magnitude, becaus
 ~ 8 | You used $\ln 1 = -1$. The correct value is $\ln 1 = 0$, because $\mathrm{e}^0 = 1$.
 > $\ln \mathrm{e}^4 = 4$, $\mathrm{e}^{\ln 3} = 3$ and $\ln 1 = 0$, so the value is $4 + 3 - 0 = 7$.
 
-? (higher level) On a logarithmic scale, the marks $1$, $10$, $100$ and $1000$ are $3\,\text{cm}$ apart. A point lies $2.1\,\text{cm}$ to the right of the mark $10$. To which number does it belong? Round the result to a whole number.
+? (Higher Level) On a logarithmic scale, the marks $1$, $10$, $100$ and $1000$ are $3\,\text{cm}$ apart. A point lies $2.1\,\text{cm}$ to the right of the mark $10$. To which number does it belong? Round the result to a whole number.
 = 50 | 1
 ~ 73 | You read the scale as an ordinary one: $10 + 0.7 \cdot 90 = 73$. On a logarithmic scale, $0.7$ of a decade means a factor of $10^{0.7}$.
 ~ 1.7 | This is $\log b$; you still have to raise 10 to this power: $10^{1.7}$.
 > $2.1\,\text{cm}$ is $\dfrac{2.1}{3} = 0.7$ of a decade. The point lies at $\log b = 1 + 0.7 = 1.7$, so $b = 10^{1.7} \approx 50$.
 
-? (higher level) We have $y = A + B \log x$. When $x = 10$, $y = 7$, and when $x = 100$, $y = 11$. What is $y$ when $x = 50$? Round the result to two decimal places.
+? (Higher Level) We have $y = A + B \log x$. When $x = 10$, $y = 7$, and when $x = 100$, $y = 11$. What is $y$ when $x = 50$? Round the result to two decimal places.
 = 9.80 | 0.01
 ~ 8.78 | You interpolated linearly in $x$, but the model is linear in $\log x$.
 > From $A + B = 7$ and $A + 2B = 11$ it follows that $B = 4$ and $A = 3$. So $y = 3 + 4 \log 50 \approx 3 + 4 \cdot 1.6990 \approx 9.80$.

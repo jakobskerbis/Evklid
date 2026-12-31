@@ -121,7 +121,7 @@ $E = m \cdot 15.6\,\dfrac{\mathrm{kJ}}{\mathrm{g}}$, and the other way round $m 
 3. Mass for $78\,\mathrm{kJ}$: $m = \dfrac{78\,\mathrm{kJ}}{15.6\,\mathrm{kJ/g}} = 5\,\mathrm{g}$.
 4. Answer: the leaves take in $39\,\mathrm{kJ}$. For $78\,\mathrm{kJ}$ the deer must use up $5\,\mathrm{g}$ of glucose, as much as the leaves of two such branches made during the day.
 
-### Example 4: now you – lightning in a storm
+### Example 4: your turn – lightning in a storm
 
 When lightning strikes, nitrogen in the air combines with oxygen: $\mathrm{N_2} + \mathrm{O_2} \longrightarrow 2\,\mathrm{NO}$. For a chosen amount of the gases, breaking the triple bond in $\mathrm{N_2}$ requires $945\,\mathrm{kJ}$, breaking the double bond in $\mathrm{O_2}$ $498\,\mathrm{kJ}$. When the bond in one $\mathrm{NO}$ molecule forms, $631\,\mathrm{kJ}$ is released. Is the reaction exothermic or endothermic, and how much energy is involved?
 

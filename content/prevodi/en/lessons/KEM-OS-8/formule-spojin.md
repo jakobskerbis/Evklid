@@ -138,7 +138,7 @@ Prefixes: mono- $1$, di- $2$; carbon forms $4$ bonds, oxygen $2$
 4. $\mathrm{CO}$ is an exception: in the triple bond $\mathrm{C{\equiv}O}$ carbon has $3$ bonds instead of $4$, and oxygen $3$ instead of $2$. The bond rule does not apply here, so we take the formula from the name.
 5. Answer: $\mathrm{CO_2}$ and $\mathrm{CO}$; they differ by one oxygen atom: a $\mathrm{CO_2}$ molecule has $1 + 2 = 3$ atoms, and $\mathrm{CO}$ has $1 + 1 = 2$.
 
-### Example 4: now you – magnesium in air
+### Example 4: your turn – magnesium in air
 
 When magnesium burns in air on stage, some of the magnesium combines not with oxygen but with nitrogen. Magnesium nitride forms. Write its formula.
 

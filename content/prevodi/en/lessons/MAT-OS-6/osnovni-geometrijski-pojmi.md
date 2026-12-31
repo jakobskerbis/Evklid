@@ -155,7 +155,7 @@ If $a \parallel b$ and $c \perp a$, then $c \perp b$. If $d \parallel c$ and $c 
 3. c) Point $T$ lies on $a$, and the distance between parallel lines is the same everywhere, so the distance of $T$ from $b$ is $4\,\text{cm}$.
 4. Answer: $c \perp b$, $d \perp a$, $d \perp b$, and the distance of $T$ from $b$ is $4\,\text{cm}$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A rolling pin is $42\,\text{cm}$ long. At each end it has a handle $8\,\text{cm}$ long. We draw the rolling pin as line segment $AB$ and the handles as line segments $AC$ and $DB$. How long is the middle part $CD$, the part that does the rolling? How far from the end $A$ is the middle of this part?
 

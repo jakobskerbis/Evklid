@@ -129,7 +129,7 @@ $\Delta V = S \, \Delta h$, then from $\Delta V = \beta V_0 \Delta T$ we express
 3. We check that the result makes sense: $273\,\mathrm{mm^3}$ is approximately $0.27\,\mathrm{cm^3}$, which is a few drops that fit into a small bulb.
 4. Answer: there must be about $0.27\,\mathrm{cm^3}$ of alcohol in the bulb. We may neglect the glass, because it expands $40$ times less.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 An aluminium crutch is $1.2\,\mathrm{m}$ long. It was left in a car overnight at $-10\,^\circ\mathrm{C}$, then the patient brings it into the hospital, where it is $22\,^\circ\mathrm{C}$. By how much does it get longer?
 

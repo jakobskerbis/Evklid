@@ -131,7 +131,7 @@ The picture shows the graph for $a = 2$: the step from $(0, 1)$ by $1$ to the ri
 
 **7. Reflection.** Because $\left(\dfrac{1}{a}\right)^x = a^{-x}$, the graph of the function $y = \left(\dfrac{1}{a}\right)^x$ is the mirror image of the graph of $y = a^x$ in the $y$-axis. An example from point 4: the value of $2^x$ at $x = 3$ is equal to the value of $\left(\frac{1}{2}\right)^x$ at $x = -3$.
 
-**8. The number $e$.** In science we most often use the base $e \approx 2.718$, **Euler's number**: we use it to describe continuous growth and decay (interest, radioactive decay), and you will meet it again with the natural logarithm. The function $f(x) = e^x$ is called the **natural exponential function**. Because $2 < e < 3$, its graph lies between the graphs of $2^x$ and $3^x$. Where does $e$ come from? Imagine a bank that pays $100\,\%$ interest a year on $1$ € and adds the interest $n$ times, $\frac{100}{n}\,\%$ each time. After a year we have $\left(1 + \frac{1}{n}\right)^n$ €: for $n = 1, 2, 12, 365$ we get $2,\ 2.25,\ 2.613,\ 2.7146$. As $n$ increases, the values approach the number $e = 2.71828\ldots$.
+**8. The number $e$.** In science we most often use the base $e \approx 2.718$, **Euler's number**: we use it to describe continuous growth and decay (interest, radioactive decay), and you will meet it again with the natural logarithm. The function $f(x) = e^x$ is called the **natural exponential function**. Because $2 < e < 3$, its graph lies between the graphs of $2^x$ and $3^x$. Where does $e$ come from? Imagine a bank that pays $100\,\%$ interest a year on €$1$ and adds the interest $n$ times, $\frac{100}{n}\,\%$ each time. After a year we have $\left(1 + \frac{1}{n}\right)^n$ euros: for $n = 1, 2, 12, 365$ we get $2,\ 2.25,\ 2.613,\ 2.7146$. As $n$ increases, the values approach the number $e = 2.71828\ldots$.
 
 **9. Shifts of the graph.** From the graph of $y = a^x$ we get the graphs of related functions:
 
@@ -227,7 +227,7 @@ $2^{-\frac{n}{12}} = \left(2^{-\frac{1}{12}}\right)^n$ (power of a power); $2^{-
 6. d) Each gap is about $5.6\,\%$ of the length that still vibrates. This length decreases, so the gaps decrease too: the first measures $650 - 613.52 = 36.48\,\mathrm{mm}$, but the gap between the $11$th and $12$th frets measures only $344.33 - 325 = 19.33\,\mathrm{mm}$.
 7. Answer: $L$ decreases; from fret to fret it is multiplied by $2^{-\frac{1}{12}} \approx 0.9439$. The fifth fret is about $163\,\mathrm{mm}$ from the nut, and half of the string vibrates at the $12$th fret. The gaps get smaller because the length that still vibrates gets shorter.
 
-### Example 4 – now you
+### Example 4: your turn
 
 The function $g(x) = 2^{x+1} - 4$ is given. Determine its domain, range, asymptote and intersection with the $y$-axis. Show that $x = 1$ is its zero, and explain why it has no other zero. For which $x$ is the function negative?
 
@@ -244,7 +244,7 @@ The graph of $y = a^{x-p} + q$: the graph of $y = a^x$ shifted by $p$ along the 
 2. $D_g = \mathbb{R}$, because we can calculate the power $2^{x+1}$ for every $x$.
 3. Because $2^{x+1} > 0$, we have $g(x) > -4$. So $Z_g = (-4, \infty)$, and the asymptote is $y = -4$.
 4. Intersection with the $y$-axis: $g(0) = 2^1 - 4 = -2$, so the point $(0, -2)$.
-5. Now you: calculate $g(1)$ and explain why there is no other zero. Then find out for which $x$ we have $g(x) < 0$.
+5. Your turn: calculate $g(1)$ and explain why there is no other zero. Then find out for which $x$ we have $g(x) < 0$.
 
 :::premisli
 Is $x = 1$ a zero of the function $g$, and where is $g$ negative?
@@ -298,11 +298,11 @@ The function is **strictly monotonic**:
 ## Ponovitev
 
 **Formule**
-- $f(x) = a^x$, $a > 0$, $a \ne 1$; $D_f = \mathbb{R}$, $Z_f = (0, \infty)$ (by heart)
-- $a > 1$ increases, $0 < a < 1$ decreases (by heart)
-- $a^{-x} = \left(\frac{1}{a}\right)^x$, $a^{-3} = \dfrac{1}{a^3}$ (by heart)
-- $y = a^{x - p} + q$: asymptote $y = q$ (by heart)
-- $y = c \cdot a^x$, $c > 0$, passes through $(0, c)$ (by heart)
+- $f(x) = a^x$, $a > 0$, $a \ne 1$; $D_f = \mathbb{R}$, $Z_f = (0, \infty)$ (learn by heart)
+- $a > 1$ increases, $0 < a < 1$ decreases (learn by heart)
+- $a^{-x} = \left(\frac{1}{a}\right)^x$, $a^{-3} = \dfrac{1}{a^3}$ (learn by heart)
+- $y = a^{x - p} + q$: asymptote $y = q$ (learn by heart)
+- $y = c \cdot a^x$, $c > 0$, passes through $(0, c)$ (learn by heart)
 
 **Postopek**
 1. From the base determine whether the function increases or decreases.
@@ -353,7 +353,7 @@ d) By what percentage does the amount of the drug decrease in two hours? (2 mark
 
 **Točkovanje:** a) 1 mark for the factor $0.85$; 1 mark for the rule $m(t) = 400 \cdot 0.85^t$; b) 1 mark for the calculation $400 \cdot 0.85^3 = 245.65$; 1 mark for the rounded result $246\,\mathrm{mg}$ with the unit; c) 1 mark for $m(4) \approx 208.8\,\mathrm{mg}$ and $m(5) \approx 177.5\,\mathrm{mg}$; 1 mark for the answer $5$ hours with the justification that $m$ decreases; d) 1 mark for the factor $0.85^2 = 0.7225$; 1 mark for $27.75\,\%$.
 
-### Task 3 (higher level): structured question, 11 marks, Paper 1 (no calculator)
+### Task 3 (Higher Level): structured question, 11 marks, Paper 1 (no calculator)
 
 The functions $f(x) = 2^{x-1} + 1$ and $g(x) = x + 1$ are given.
 

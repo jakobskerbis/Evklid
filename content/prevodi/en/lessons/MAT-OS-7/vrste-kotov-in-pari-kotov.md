@@ -136,7 +136,7 @@ Supplementary angles: $\alpha + \beta = 180^\circ$. Angles with parallel arms: o
 4. Each angle at the second crossing has arms parallel to those of one of the angles at the first. The acute one corresponds to the acute one and the obtuse one to the obtuse one, so they are equal.
 5. Answer: at the second crossing there are two angles of $80^\circ$ and two of $100^\circ$.
 
-### Example 4: now you
+### Example 4: your turn
 
 On a tourist map of an island, the angles $\alpha$ and $\beta$ between two pairs of parallel paths have parallel arms. The angle $\alpha = 47^\circ$, and the angle $\beta$ is obtuse. How large is $\beta$?
 

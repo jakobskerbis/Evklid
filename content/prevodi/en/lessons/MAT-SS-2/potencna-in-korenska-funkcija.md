@@ -149,7 +149,7 @@ $V = a^3$, so $a = \sqrt[3]{V}$
 4. Ratio: $\dfrac{a_2}{a_1} \approx \dfrac{1}{0.794} \approx 1.26$; the exact value is $\sqrt[3]{2}$, because the volume has doubled.
 5. Answer: the inner edge is about $79\,\mathrm{cm}$. For twice the volume the edge is only about $1.26$ times as long, not twice.
 
-### Example 4: now you
+### Example 4: your turn
 
 A carpenter has to cut out a rectangular board with an area of $1.2\,\mathrm{m^2}$. The width $b$ depends on the length $a$. What is the width for a length of $0.8\,\mathrm{m}$, and what is it for $1.6\,\mathrm{m}$?
 
@@ -295,11 +295,11 @@ $$\sqrt{x^2} = |x|$$
 ## Ponovitev
 
 **Formule**
-- $x^{-n} = \frac{1}{x^n}$, $x \ne 0$ (by heart)
-- $\sqrt[n]{x}$ is the inverse of $x^n$; for even $n$ only for $x \ge 0$ (by heart)
-- $\sqrt{x^2} = |x|$ (by heart)
-- $y = a \cdot (x - p)^n + q$: $(0, 0)$ goes to $(p, q)$ (by heart)
-- $y = c \cdot x^n$: doubling $x$ multiplies $y$ by $2^n$ (by heart)
+- $x^{-n} = \frac{1}{x^n}$, $x \ne 0$ (learn by heart)
+- $\sqrt[n]{x}$ is the inverse of $x^n$; for even $n$ only for $x \ge 0$ (learn by heart)
+- $\sqrt{x^2} = |x|$ (learn by heart)
+- $y = a \cdot (x - p)^n + q$: $(0, 0)$ goes to $(p, q)$ (learn by heart)
+- $y = c \cdot x^n$: doubling $x$ multiplies $y$ by $2^n$ (learn by heart)
 
 **Postopek**
 1. Check whether the exponent $n$ is even or odd, positive or negative.

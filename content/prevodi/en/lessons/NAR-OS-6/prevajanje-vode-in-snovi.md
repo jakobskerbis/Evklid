@@ -115,7 +115,7 @@ Whatever we block is what is missing: $V_{up} = V_A - V_B$ and $V_{sp} = V_A - V
 4. The rest in A evaporated through the stem: $30 - 24 - 3 = 3$, that is $3\,\mathrm{mL}$.
 5. Answer: $3\,\mathrm{mL}$ of water evaporates through the upper side and $24\,\mathrm{mL}$ through the underside. There are more stomata on the underside of the leaf.
 
-### Example 3: lime trees by the pitch (now you)
+### Example 3: lime trees by the pitch (your turn)
 
 There are $12$ large lime trees beside a football pitch. On a hot summer day one lime tree gives off about $200\,\mathrm{L}$ of water by transpiration. How much water do all the lime trees give off in one day? How many $1.5\,\mathrm{L}$ bottles could we fill with this water?
 

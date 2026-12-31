@@ -220,7 +220,7 @@ napis: 3; 19,75 | 9,5 m | levo | oranžna
 8. **At $t = 3\,\mathrm{s}$** the intersection is still to the right, so the pedestrian is ahead. On the graph the pedestrian's line is at $s_P = 20 + 1.5 \cdot 3 = 24.5\,\mathrm{m}$ and the cyclist's at $s_K = 5 \cdot 3 = 15\,\mathrm{m}$. The distance is the vertical difference between the lines: $24.5\,\mathrm{m} - 15\,\mathrm{m} = 9.5\,\mathrm{m}$.
 9. Answer: the cyclist catches up with the pedestrian after approximately $5.71\,\mathrm{s}$, approximately $28.6\,\mathrm{m}$ from the origin. At $3\,\mathrm{s}$ the pedestrian is $9.5\,\mathrm{m}$ ahead of the cyclist.
 
-### Example 4 – now you: how far away is the stage?
+### Example 4: your turn – how far away is the stage?
 
 At a concert you see the drummer hit the cymbals, but you hear the sound $0.25\,\mathrm{s}$ later. Light reaches you almost instantly. How far from the stage are you standing? The speed of sound is $340\,\mathrm{m/s}$.
 

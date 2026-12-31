@@ -219,10 +219,10 @@ $$(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$$
 ## Ponovitev
 
 **Formule**
-- $(a + b)(c + d) = ac + ad + bc + bd$ (by heart)
-- $(a \pm b)^2 = a^2 \pm 2ab + b^2$ (by heart)
-- $(a + b)(a - b) = a^2 - b^2$ (by heart)
-- $(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$ (by heart)
+- $(a + b)(c + d) = ac + ad + bc + bd$ (learn by heart)
+- $(a \pm b)^2 = a^2 \pm 2ab + b^2$ (learn by heart)
+- $(a + b)(a - b) = a^2 - b^2$ (learn by heart)
+- $(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$ (learn by heart)
 
 **Postopek**
 1. Expand the squares and cubes of binomials using the formulas.

@@ -55,7 +55,7 @@ napis: 4,6; 2,2 | v_s = 5 | desno
 napis: 3; 4 | apex | nad
 :::
 
-In the right-angled triangle the legs are $v$ and half of the base edge $\dfrac{a}{2}$, and the hypotenuse is $v_s$:
+In the right-angled triangle the two shorter sides are $v$ and half of the base edge $\dfrac{a}{2}$, and the hypotenuse is $v_s$:
 
 $$v_s^2 = v^2 + \left(\frac{a}{2}\right)^2$$
 
@@ -110,7 +110,7 @@ $O = a^2$, $V = \dfrac{O \cdot v}{3}$, $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^
 
 1. **Base:** $O = a^2 = 6^2 = 36\,\text{cm}^2$.
 2. **Volume:** $V = \dfrac{O \cdot v}{3} = \dfrac{36 \cdot 4}{3} = 48\,\text{cm}^3$.
-3. **For the lateral surface we need $v_s$**, which is not given. Pythagoras' theorem in the triangle with legs $v = 4\,\text{cm}$ and $\dfrac{a}{2} = 3\,\text{cm}$: $v_s^2 = 16 + 9 = 25$, so $v_s = 5\,\text{cm}$.
+3. **For the lateral surface we need $v_s$**, which is not given. Pythagoras' theorem in the triangle with shorter sides $v = 4\,\text{cm}$ and $\dfrac{a}{2} = 3\,\text{cm}$: $v_s^2 = 16 + 9 = 25$, so $v_s = 5\,\text{cm}$.
 4. **Lateral surface:** $\mathrm{pl} = 4 \cdot \dfrac{6 \cdot 5}{2} = 60\,\text{cm}^2$.
 5. **Surface area:** $P = O + \mathrm{pl} = 36 + 60 = 96\,\text{cm}^2$.
 6. **Does it make sense:** $v_s = 5\,\text{cm} > v = 4\,\text{cm}$, as it must be.
@@ -129,7 +129,7 @@ $v^2 = v_s^2 - \left(\dfrac{a}{2}\right)^2$, $V = \dfrac{O \cdot v}{3}$
 
 **Rešitev:**
 
-1. **What is the hypotenuse?** The height of the pyramid $v$ is a leg, and $v_s$ is the hypotenuse of the triangle with legs $v$ and $\dfrac{a}{2}$. Because we are looking for a leg, we subtract.
+1. **What is the hypotenuse?** The height of the pyramid $v$ is a shorter side, and $v_s$ is the hypotenuse of the triangle with shorter sides $v$ and $\dfrac{a}{2}$. Because we are looking for a shorter side, we subtract.
 2. $\dfrac{a}{2} = 5\,\text{cm}$, so $v^2 = 13^2 - 5^2 = 169 - 25 = 144$ and $v = 12\,\text{cm}$.
 3. **Base:** $O = 10^2 = 100\,\text{cm}^2$.
 4. **Volume:** $V = \dfrac{100 \cdot 12}{3} = 400\,\text{cm}^3$.
@@ -201,8 +201,8 @@ The lateral surface is four triangles, each with base $a$ and height $v_s$. In t
 
 The height of the pyramid $v$, however, is found inside the solid, not in the net. Imagine the pyramid cut vertically through the apex, parallel to a base edge. Half of the section is a right-angled triangle:
 
-- one leg is the **height of the pyramid** $v$ (vertical),
-- the other leg is **half of the base edge** $\dfrac{a}{2}$ (along the ground, from the centre to the edge),
+- one shorter side is the **height of the pyramid** $v$ (vertical),
+- the other shorter side is **half of the base edge** $\dfrac{a}{2}$ (along the ground, from the centre to the edge),
 - the hypotenuse is the **slant height** $v_s$ (along the sloping face).
 
 ## Drugače: Iz vsakdanjega življenja
@@ -254,10 +254,10 @@ It matches. This is a check for a special case. In general, the volume of every 
 ? In a regular square pyramid the slant height $v_s$ is always longer than the height of the pyramid $v$. Why?
 - Because $v_s = v + \dfrac{a}{2}$.
 ~ We do not add the sides of a right-angled triangle. We have $v_s^2 = v^2 + \left(\dfrac{a}{2}\right)^2$, so $v_s$ is less than the sum $v + \dfrac{a}{2}$.
-+ Because $v_s$ is the hypotenuse of the right-angled triangle with legs $v$ and $\dfrac{a}{2}$.
++ Because $v_s$ is the hypotenuse of the right-angled triangle with shorter sides $v$ and $\dfrac{a}{2}$.
 - Because $v_s$ is measured from the apex to a vertex of the base.
 ~ From the apex to a vertex of the base we measure the lateral edge $s$. The height $v_s$ is measured from the apex to the midpoint of a base edge.
-> In a right-angled triangle the hypotenuse is longer than either leg, and $v$ is a leg.
+> In a right-angled triangle the hypotenuse is longer than either of the other two sides, and $v$ is one of them.
 
 ? A regular square pyramid with base edge $6\,\text{cm}$ has volume $96\,\text{cm}^3$. What is its height?
 - approximately $2.7\,\text{cm}$

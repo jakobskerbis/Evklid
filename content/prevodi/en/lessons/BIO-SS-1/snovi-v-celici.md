@@ -173,7 +173,7 @@ $N = n - 1$ (one bond fewer than building blocks), $Z = 20^n$ (each place can be
 3. For a tripeptide we choose $3$ times from $20$ options: $Z = 20 \cdot 20 \cdot 20 = 8000$.
 4. Answer: (a) the protein has $300$ amino acids; (b) $8000$ different tripeptides can form. Even with three building blocks there is a huge number of possibilities.
 
-### Example 4: now you – food for a space flight
+### Example 4: your turn – food for a space flight
 
 An astronaut uses about $12\,000\,\mathrm{kJ}$ of energy per day. One gram of fat gives $37\,\mathrm{kJ}$, one gram of carbohydrates $17\,\mathrm{kJ}$. How many grams of fat, or of carbohydrates, would cover the daily use? Round to whole grams.
 

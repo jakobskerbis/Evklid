@@ -122,7 +122,7 @@ $\Delta T = T_\mathrm{v} - T_\mathrm{n}$ for each case separately, then the diff
 4. The chip produces the same amount of heat both times. With the case on, more heat stayed in the phone, so the case was letting it out more slowly.
 5. Answer: in the case the phone heats up by $7\,^\circ\mathrm{C}$ more. Silicone is a thermal insulator. If your phone overheats, take it out of its thick case while you play.
 
-### Example 4: now you
+### Example 4: your turn
 
 We place identical ice cubes on two boards at the same temperature, one aluminium and one wooden. The cube on the aluminium board melts in $4$ minutes, the one on the wooden board in $20$ minutes. How many times longer does the cube on the wooden board take to melt? Which board is the better thermal conductor?
 

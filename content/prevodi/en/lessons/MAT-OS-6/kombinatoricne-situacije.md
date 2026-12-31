@@ -169,7 +169,7 @@ A handshake is a pair of two different people. The order does not matter: the pa
 5. We check in another way: each of the 5 doctors shakes the hands of 4 others, $5 \cdot 4 = 20$. This counts every handshake twice, so $20 : 2 = 10$. ✓
 6. Answer: there were $10$ handshakes.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A physiotherapist prescribes three exercises for Nika: stretching (S), squat (Q) and bridge (B). She does each one once and chooses the order herself. In how many different orders can she exercise?
 

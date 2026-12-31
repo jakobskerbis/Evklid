@@ -12,7 +12,7 @@ Tjaša could simply try numbers at random: $5$ each? $8$ each? $10$ each? It is 
 
 The next year $89$ pupils come to sports day. This time Tjaša cannot find any team size, except one single team with everyone or “teams” of one pupil each. By the end of the lesson you will understand why the number $89$ is so stubborn.
 
-You will soon need prime factorisation: for the greatest common divisor, for the lowest common multiple and for simplifying fractions.
+You will soon need prime factorisation: for the highest common factor (HCF), for the lowest common multiple (LCM) and for simplifying fractions.
 
 ## Razlaga
 
@@ -122,7 +122,7 @@ The number of balls in a net must be a divisor of the number $126$. Every diviso
 
 There can be $14$ balls in one net (he needs $9$ nets) or $18$ balls (he needs $7$ nets).
 
-### Example 4: now you
+### Example 4: your turn
 
 There are $168$ players at a chess tournament. Write $168$ as a product of prime factors.
 

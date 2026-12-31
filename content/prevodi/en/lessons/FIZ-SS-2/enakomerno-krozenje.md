@@ -185,7 +185,7 @@ From $a_r = \dfrac{v^2}{r}$ it follows that $v = \sqrt{a_r\, r}$; then $t_0 = \d
 5. The force on an astronaut with a mass of $80\,\mathrm{kg}$, because acceleration requires a force: $F_r = m\,a_r = 80\,\mathrm{kg} \cdot 29.4\,\mathrm{m/s^2} \approx 2350\,\mathrm{N}$. This is the horizontal part of the force of the seat and points towards the axis; the vertical part of the force of the seat at the same time supports the astronaut's weight.
 6. Answer: the cabin must move at a speed of approximately $15\,\mathrm{m/s}$, and the arm must make about $18$ revolutions per minute. We write the acceleration $3 \cdot 9.8\,\mathrm{m/s^2}$ as $3\,g$, where $g = 9.8\,\mathrm{m/s^2}$. At the same time the astronaut also feels their own weight, i.e. $1\,g$ vertically down. The two directions are perpendicular, so by Pythagoras' theorem the total sensation is $\sqrt{3^2 + 1^2}\,g \approx 3.2\,g$.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 Phobos, the larger moon of Mars, moves around Mars in a circle with a radius of $9380\,\mathrm{km}$. One revolution takes $7.65\,\mathrm{h}$. What are its orbital speed and centripetal acceleration?
 

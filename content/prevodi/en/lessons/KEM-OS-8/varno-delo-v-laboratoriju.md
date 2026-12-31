@@ -126,7 +126,7 @@ price = number of items $\cdot$ price of one item; pairs of gloves = pupils $\cd
 5. Total: $22.80\,€ + 13.80\,€ = 36.60\,€$.
 6. Answer: they must buy $6$ pairs of goggles and $2$ boxes of gloves, which costs $36.60\,€$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The teacher is preparing $250\,\mathrm{mL}$ of dilute acid by taking $4$ parts of water for every $1$ part of concentrated acid. How much acid and how much water does she need, and what does she pour into the beaker first?
 

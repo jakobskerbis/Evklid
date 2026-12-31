@@ -1,0 +1,34 @@
+---
+izvirnik: 9e06a4345777
+avtor: AI
+stanje: osnutek
+---
+- Electrolytes
+  - ions conduct current
+  - strong: $\mathrm{NaCl}$, $\mathrm{HCl}$; weak: $\mathrm{CH_3COOH}$
+  - non-electrolytes: sugar, ethanol
+  - more ions per litre: higher conductivity
+- Ionic equation
+  - dissolved strong electrolytes as ions $\mathrm{(aq)}$
+  - precipitate $\mathrm{(s)}$, gas $\mathrm{(g)}$, water $\mathrm{(l)}$ with a formula
+  - spectator ions drop out
+- Three reasons
+  - a precipitate, a gas or water
+  - otherwise there is no reaction
+- Solubility rules
+  - $\mathrm{Na^+}$, $\mathrm{K^+}$, $\mathrm{NH_4^+}$, nitrates: soluble
+  - $\mathrm{AgCl}$, $\mathrm{BaSO_4}$: precipitates
+- Mass of a precipitate
+  - $n = c \cdot V$, limiting reactant
+  - $m = n \cdot M$
+  - mistake: $\mathrm{CaCl_2}$ gives two $\mathrm{Cl^-}$
+- Names
+  - sulfate and sulfite, nitrate and nitrite
+  - $\mathrm{NaHCO_3}$: sodium hydrogencarbonate
+  - $\mathrm{CuSO_4 \cdot 5\,H_2O}$: pentahydrate
+- Protolysis of salt ions
+  - $\mathrm{NH_4Cl}$ acidic, $\mathrm{NaCl}$ neutral
+  - $\mathrm{CH_3COONa}$, $\mathrm{Na_2CO_3}$ basic
+  - $\mathrm{HCO_3^-}$ donates or accepts a proton
+- Litmus
+  - red in acid, blue in base

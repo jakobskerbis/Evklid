@@ -140,7 +140,7 @@ After $n$ doublings from one cell: $N = 2^n$, so $n = \log_2 N$; time $t = n \cd
 5. Why does this matter? Three quarters of the tumour's life ($30$ of $40$ doublings) pass unnoticed.
 6. Answer: it takes about $8$ years to reach $1\,\mathrm{cm^3}$, but only a little under $3$ more years to reach $1\,\mathrm{kg}$. (The model is simplified: some cells die, and the rate of division changes.)
 
-### Example 4 – now you: Luka's children
+### Example 4: your turn – Luka's children
 
 Luka ($X^dY$) has children with a partner who does not have the allele $d$ ($X^DX^D$). What is the probability of colour blindness in their sons, and what is the probability that a daughter is a carrier?
 

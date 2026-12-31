@@ -123,7 +123,7 @@ $\text{whole} = \text{amount} \cdot \dfrac{360^\circ}{\text{angle}}$, then $\tex
 5. Check: $\dfrac{48}{360} \cdot 480 = 64$, which agrees with the given amount.
 6. Answer: the job cost $480\,€$, of which the wood was $300\,€$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A painter used $20$ litres of paint when renovating a house. On the pie chart of the paint used, the sectors measure: walls $216^\circ$, ceiling $108^\circ$, doors $36^\circ$. How many litres went on the walls and what percentage of the paint went on the ceiling?
 

@@ -75,7 +75,7 @@ What happens if the parabolas have the same leading coefficient, for example $y 
 They are not. When we set them equal, the $x^2$ term cancels out and the linear equation $2x = 4$ remains. The parabolas intersect at exactly one point, $(2, 5)$. They would have no intersection only if the $x$ term cancelled out too and the constant terms remained different. If the constant terms were also equal, the parabolas would be identical.
 :::
 
-**5. A system of quadratic inequalities (higher level).** A **system of inequalities** consists of inequalities that must hold at the same time. The solution of the system is made up of the numbers that satisfy *all* the inequalities, that is, the **intersection** of the solutions of the individual inequalities. It is tempting to combine the solutions; that would be the union and would give too many numbers.
+**5. A system of quadratic inequalities (Higher Level).** A **system of inequalities** consists of inequalities that must hold at the same time. The solution of the system is made up of the numbers that satisfy *all* the inequalities, that is, the **intersection** of the solutions of the individual inequalities. It is tempting to combine the solutions; that would be the union and would give too many numbers.
 
 Let's take the system $x^2 - 2x - 3 \le 0$ and $-x^2 + 4x + 5 > 0$. These are the inequalities $f(x) \le 0$ and $g(x) > 0$ for the parabolas in the picture above. We read the solutions from the graph:
 
@@ -165,7 +165,7 @@ $D < 0$: the line is a non-intersecting line; $D = 0$: the line is a tangent.
 6. Interpretation: the real cable is $6 - 5.625 = 0.375\,\mathrm{m}$ higher.
 7. Answer: the ball does not hit the cable. It would just touch it if the cable were $y = 0.5x + 5.625$, at the point $(7.5, 9.375)$. So the ball passes below the cable with a vertical clearance of $37.5\,\mathrm{cm}$.
 
-### Example 4 (higher level): a system, now you
+### Example 4 (Higher Level): your turn – a system
 
 Solve the system of inequalities $x^2 - x - 6 < 0$ and $x^2 - 4x \ge 0$.
 
@@ -180,7 +180,7 @@ For $a > 0$ and zeros $x_1 < x_2$ we have $ax^2 + bx + c < 0$ for $x \in (x_1, x
 
 1. First inequality: the factorisation $(x - 3)(x + 2) < 0$. The parabola opens upwards and is below the axis between the zeros: $x \in (-2, 3)$.
 2. Second inequality: the factorisation $x(x - 4) \ge 0$. The parabola is above the axis or on it outside the zeros: $x \in (-\infty, 0] \cup [4, \infty)$.
-3. Now you: draw both sets on a number line and find their intersection. Is $0$ included? Is $-2$?
+3. Your turn: draw both sets on a number line and find their intersection. Is $0$ included? Is $-2$?
 
 :::premisli
 What is the solution of the system?
@@ -194,7 +194,7 @@ $x \in (-2, 0]$. The part $[4, \infty)$ does not intersect the interval $(-2, 3)
 - **The discriminant of the parabola alone.** The student calculates $b^2 - 4ac$ for the parabola and uses it to draw a conclusion about the intersections with the line. That discriminant tells you only about the $x$-axis. First move everything to one side, then calculate $D = (b - k)^2 - 4a(c - n)$.
 - **Only the x-coordinate.** “The intersection is $x = 4$.” An intersection is a point. Calculate the y-coordinate as well, most easily from the equation of the line, and check it on the parabola.
 - **Parabolas with the same $a$ “are parallel”.** If the $x^2$ term cancels out, a linear equation remains. The parabolas then intersect at exactly one point, unless the $x$ term cancels out too.
-- (higher level) **The union instead of the intersection, or the wrong side of the zeros.** The solution of a system is the intersection, not the union. When $a > 0$, $ax^2 + bx + c \ge 0$ holds *outside* the zeros: the inequality $x(x - 4) \ge 0$ has the solution $(-\infty, 0] \cup [4, \infty)$, not $[0, 4]$.
+- (Higher Level) **The union instead of the intersection, or the wrong side of the zeros.** The solution of a system is the intersection, not the union. When $a > 0$, $ax^2 + bx + c \ge 0$ holds *outside* the zeros: the inequality $x(x - 4) \ge 0$ has the solution $(-\infty, 0] \cup [4, \infty)$, not $[0, 4]$.
 
 ## Povzetek
 
@@ -214,7 +214,7 @@ $$D = (b - k)^2 - 4a(c - n)$$
 - You intersect two parabolas in the same way; with the same leading coefficient you get a linear equation and at most one intersection (unless the parabolas are identical).
 - The **zeros** of a parabola are only its intersections with the $x$-axis.
 
-**System of quadratic inequalities** (higher level):
+**System of quadratic inequalities** (Higher Level):
 
 - Solve each inequality separately (sketch of the parabola).
 - Draw the solutions on the same number line and take the intersection.
@@ -223,10 +223,10 @@ $$D = (b - k)^2 - 4a(c - n)$$
 ## Ponovitev
 
 **Formule**
-- Intersections: $f(x) = g(x)$ (by heart)
-- With the line $y = kx + n$: $ax^2 + (b - k)x + (c - n) = 0$ (by heart)
-- $D = (b - k)^2 - 4a(c - n)$ (by heart)
-- $D > 0$ secant, $D = 0$ tangent, $D < 0$ non-intersecting line (by heart)
+- Intersections: $f(x) = g(x)$ (learn by heart)
+- With the line $y = kx + n$: $ax^2 + (b - k)x + (c - n) = 0$ (learn by heart)
+- $D = (b - k)^2 - 4a(c - n)$ (learn by heart)
+- $D > 0$ secant, $D = 0$ tangent, $D < 0$ non-intersecting line (learn by heart)
 
 **Postopek**
 1. Set $f(x) = g(x)$ and move everything to one side.
@@ -234,7 +234,7 @@ $$D = (b - k)^2 - 4a(c - n)$$
 3. Calculate the y-coordinate from the simpler function and check it on the other one.
 4. Write the intersections as points $(x, y)$.
 5. For the position of the line, calculate $D$: secant, tangent or non-intersecting line.
-6. (higher level) System of inequalities: solve each one with a sketch of the parabola and take the intersection.
+6. (Higher Level) System of inequalities: solve each one with a sketch of the parabola and take the intersection.
 
 **Pazi na**
 - Zeros are only intersections with the $x$-axis; for another graph, set $f(x) = g(x)$.
@@ -278,7 +278,7 @@ d) Determine the number $n$ so that the line $y = 4x + n$ is a tangent to the gr
 
 **Točkovanje:** a) 1 mark for the x-coordinates $0$ and $3$, 1 mark for both points; b) 1 mark for the graph of $f$ (zeros, vertex, direction), 1 mark for the graph of $g$ (zeros, vertex, direction); c) 1 mark for $(0, 3)$; d) 1 mark for $n = -13$ from the condition $D = 0$, 1 mark for the point of contact $(4, 3)$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The functions $f(x) = x^2 - 4$ and $g(x) = -x^2 + 2x + 8$ are given.
 
@@ -321,7 +321,7 @@ The parabolas $y = x^2$ and $y = x^2 + 2x - 4$ have exactly one common point. Wh
 ### Oral question 3
 
 :::premisli
-(higher level) What is the solution of a system of quadratic inequalities, and how do we find it?
+(Higher Level) What is the solution of a system of quadratic inequalities, and how do we find it?
 ---
 The solution of the system is all the real numbers that satisfy all the inequalities of the system at the same time. We solve each inequality separately with a sketch of the parabola and write the solution with intervals. We draw the solutions on the same number line and take their intersection, not their union. An endpoint belongs to the solution of the system only if all the inequalities include it.
 :::
@@ -344,7 +344,7 @@ The intersections of the parabola $y = x^2 - 2x + 3$ and the line $y = 2x$:
 4. The factorisation $(x - 1)(x - 3) = 0$: $x = 1$ or $x = 3$.
 5. The y-coordinates from the line: $2 \cdot 1 = 2$ and $2 \cdot 3 = 6$. The points are $(1, 2)$ and $(3, 6)$.
 
-**A system step by step (higher level).** The system $x^2 - 9 \le 0$ and $x^2 + x - 2 > 0$:
+**A system step by step (Higher Level).** The system $x^2 - 9 \le 0$ and $x^2 + x - 2 > 0$:
 
 1. First: $(x - 3)(x + 3) \le 0$, the solution is between the zeros with the endpoints included: $[-3, 3]$.
 2. Second: $(x + 2)(x - 1) > 0$, the solution is outside the zeros without the endpoints: $(-\infty, -2) \cup (1, \infty)$.
@@ -397,7 +397,7 @@ podnapis: The parabola y = x² and the line y = 2x + n for n = {n}
 ~ 0 | When $n = 0$ the line still has two common points with the parabola, $(0, 0)$ and $(2, 4)$.
 > The equation $x^2 = 2x + n$, or $x^2 - 2x - n = 0$, has $D = 4 + 4n$. The intersections merge when $D = 0$, so $n = -1$; then the line is a tangent with the point of contact $(1, 1)$.
 
-? (higher level) Miha is solving the system $x^2 - 4 < 0$ and $x^2 - 3x \ge 0$. Step 1: the first inequality has the solution $(-2, 2)$. Step 2: the second inequality has the solution $[0, 3]$. Step 3: the intersection is $[0, 2)$. Which step is wrong?
+? (Higher Level) Miha is solving the system $x^2 - 4 < 0$ and $x^2 - 3x \ge 0$. Step 1: the first inequality has the solution $(-2, 2)$. Step 2: the second inequality has the solution $[0, 3]$. Step 3: the intersection is $[0, 2)$. Which step is wrong?
 - Step 1
 ~ Step 1 is correct: the parabola $y = x^2 - 4$ is below the axis between the zeros $-2$ and $2$, and the endpoints drop out because the inequality is strict.
 + Step 2

@@ -151,7 +151,7 @@ The rule rearranged: $t = d \cdot k$
 3. Both signs are on the same side of the hut, so we subtract the distances: $252\,\text{m} - 66\,\text{m} = 186\,\text{m}$.
 4. Answer: the sign marks the extinction at the end of the Permian; it is another $186\,\text{m}$ to the dinosaur sign. $186$ Myr passed between the two extinctions.
 
-### Example 4: now you
+### Example 4: your turn
 
 In the classroom they draw the same history on a strip of paper $46\,\text{cm}$ long. So $1\,\text{cm}$ equals $100$ Myr. Where is the mark for plants and animals on land, which have been there for $450$ Myr? Where is the mark for the extinction of the dinosaurs?
 

@@ -142,7 +142,7 @@ $a = \sqrt{S}$
 5. The closest to $\sqrt{10}$ is the largest guess, $\dfrac{22}{7}$: the difference is only approximately $0.02\,\text{cm}$.
 6. Answer: the side measures $\sqrt{10}\,\text{cm} \approx 3.16\,\text{cm}$; Cene is closest. By the way: $\dfrac{22}{7}$ is only an approximation of $\pi$, since $\pi$ is irrational.
 
-### Example 4: now you
+### Example 4: your turn
 
 A photo app creates a square picture. Can the picture have exactly $2\,250\,000$ pixels? And exactly $2\,000\,000$ pixels?
 
@@ -157,7 +157,7 @@ $a = \sqrt{S}$; $a$ is a natural number only if $S$ is a perfect square.
 
 1. The side must have a whole number of pixels, so $\sqrt{S}$ must be a natural number.
 2. $1500^2 = 2\,250\,000$, so the first picture is possible: $1500 \times 1500$ pixels.
-3. Now you: between which two consecutive squares does $2\,000\,000$ lie? Hint: try $1414$ and $1415$. What does this tell you about $\sqrt{2\,000\,000}$?
+3. Your turn: between which two consecutive squares does $2\,000\,000$ lie? Hint: try $1414$ and $1415$. What does this tell you about $\sqrt{2\,000\,000}$?
 
 :::premisli
 What do you get?

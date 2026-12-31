@@ -132,7 +132,7 @@ The cells in one row add up to the row total, the cells in one column add up to 
 
 Answer: $14$ passengers by train to the seaside, $8$ by train to the mountains, $11$ by bus to the seaside and $7$ by bus to the mountains.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 There are $30$ pupils in a class. $18$ of them have already flown in a plane, $12$ have travelled by ship, and $7$ pupils have done both. How many pupils have not yet been on a plane or on a ship?
 

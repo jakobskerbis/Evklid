@@ -12,7 +12,7 @@ What is $\sin 75^\circ$ if you know only the values for $45^\circ$ and $30^\circ
 
 You get $\dfrac{\sqrt{2}}{2} + \dfrac{1}{2} \approx 1.207$. This cannot be true, since the sine never exceeds $1$. So the sine of a sum is **not** the sum of the sines.
 
-How is it “put together”, then? The answer is given by the **addition formulae** (Latin *additio* = adding). With them you calculate exact values for angles that are not in the table, simplify complicated expressions and, later on, solve trigonometric equations. They also help with rotations: in Example 3 you calculate where a cup on the turntable of a microwave oven moves to.
+How is it “put together”, then? The answer is given by the **addition formulas** (Latin *additio* = adding). With them you calculate exact values for angles that are not in the table, simplify complicated expressions and, later on, solve trigonometric equations. They also help with rotations: in Example 3 you calculate where a cup on the turntable of a microwave oven moves to.
 
 ## Razlaga
 
@@ -45,19 +45,19 @@ $$\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$$
 
 Test with $\alpha = 30^\circ$, $\beta = 60^\circ$: $\cos 30^\circ \cos 60^\circ - \sin 30^\circ \sin 60^\circ = \dfrac{\sqrt{3}}{4} - \dfrac{\sqrt{3}}{4} = 0$, and indeed $\cos 90^\circ = 0$. With a plus we would get $\dfrac{\sqrt{3}}{2} \approx 0.866$, which is wrong.
 
-**4. The difference of angles.** The point on the unit circle for the angle $-\beta$ is the reflection in the $x$-axis of the point for $\beta$. So $\cos(-\beta) = \cos\beta$ and $\sin(-\beta) = -\sin\beta$. When we substitute $-\beta$ into both formulae, only the signs between the terms are reversed:
+**4. The difference of angles.** The point on the unit circle for the angle $-\beta$ is the reflection in the $x$-axis of the point for $\beta$. So $\cos(-\beta) = \cos\beta$ and $\sin(-\beta) = -\sin\beta$. When we substitute $-\beta$ into both formulas, only the signs between the terms are reversed:
 
 $$\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$$
 
 $$\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$$
 
-From $\tan = \dfrac{\sin}{\cos}$ we also get the formula for tangent. In the fraction $\dfrac{\sin(\alpha \pm \beta)}{\cos(\alpha \pm \beta)}$ we expand the numerator and the denominator and divide both by $\cos\alpha\cos\beta$:
+From $\tan = \dfrac{\sin}{\cos}$ we also get the formula for tangent. In the fraction $\dfrac{\sin(\alpha \pm \beta)}{\cos(\alpha \pm \beta)}$ we write out the numerator and the denominator and divide both by $\cos\alpha\cos\beta$:
 
 $$\tan(\alpha \pm \beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}$$
 
 The upper signs are for the sum, the lower ones for the difference.
 
-In the simulation below (“Addition formulae”), set $\alpha = 45^\circ$ and $\beta = 30^\circ$. Observe how the two products add up to $\sin 75^\circ$ and that the result agrees with the coordinate of the point on the circle. Then set $\beta$ equal to $\alpha$: the expressions for the double angle appear below the formulae.
+In the simulation below (“Addition formulas”), set $\alpha = 45^\circ$ and $\beta = 30^\circ$. Observe how the two products add up to $\sin 75^\circ$ and that the result agrees with the coordinate of the point on the circle. Then set $\beta$ equal to $\alpha$: the expressions for the double angle appear below the formulas.
 
 **5. The double angle.** If $\beta = \alpha$, the sum gives us the **double angle** $2\alpha$:
 
@@ -77,9 +77,9 @@ For $\alpha = 60^\circ$ we have $2\sin\alpha \approx 1.732$, but $\sin 120^\circ
 Because $\sin 2\alpha = 2\sin\alpha \cdot \cos\alpha$, and for an acute angle $0 < \cos\alpha < 1$. Multiplying by a number less than $1$ makes a positive value smaller. Equality would hold only when $\cos\alpha = 1$ or $\sin\alpha = 0$.
 :::
 
-**6. Rewriting expressions.** The formulae work in both directions. You can write the expression $2\sin x\cos x$ more briefly as $\sin 2x$, and the expression $\cos^2 x - \sin^2 x$ as $\cos 2x$. When simplifying, you look for exactly such patterns and replace them with the shorter form.
+**6. Rewriting expressions.** The formulas work in both directions. You can write the expression $2\sin x\cos x$ more briefly as $\sin 2x$, and the expression $\cos^2 x - \sin^2 x$ as $\cos 2x$. When simplifying, you look for exactly such patterns and replace them with the shorter form.
 
-**7. Half angles (higher level).** Since $\alpha$ is the double angle of $\frac{\alpha}{2}$, it follows from point 5 that $\cos\alpha = 1 - 2\sin^2\frac{\alpha}{2} = 2\cos^2\frac{\alpha}{2} - 1$. We express the squares:
+**7. Half angles (Higher Level).** Since $\alpha$ is the double angle of $\frac{\alpha}{2}$, it follows from point 5 that $\cos\alpha = 1 - 2\sin^2\frac{\alpha}{2} = 2\cos^2\frac{\alpha}{2} - 1$. We express the squares:
 
 $$\sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2}$$
 
@@ -87,7 +87,7 @@ $$\cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}$$
 
 When we take the square root we get $\pm$; the sign is determined by the quadrant of the angle $\frac{\alpha}{2}$, not of the angle $\alpha$.
 
-**8. Sum to product (higher level).** We add the formulae for $\sin(u + v)$ and $\sin(u - v)$ and get $\sin(u + v) + \sin(u - v) = 2\sin u\cos v$. Let $\alpha = u + v$ and $\beta = u - v$, so $u = \frac{\alpha + \beta}{2}$ and $v = \frac{\alpha - \beta}{2}$:
+**8. Sum to product (Higher Level).** We add the formulas for $\sin(u + v)$ and $\sin(u - v)$ and get $\sin(u + v) + \sin(u - v) = 2\sin u\cos v$. Let $\alpha = u + v$ and $\beta = u - v$, so $u = \frac{\alpha + \beta}{2}$ and $v = \frac{\alpha - \beta}{2}$:
 
 $$\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$$
 
@@ -166,7 +166,7 @@ $y = r(\sin\alpha\cos\beta + \cos\alpha\sin\beta)$
 5. Check: the distance from the centre must remain $12\,\text{cm}$. Indeed, $\sqrt{4.71^2 + 11.04^2} \approx 12.0$.
 6. Answer: after the rotation the cup is at approximately the point $(4.71\,\text{cm},\ 11.04\,\text{cm})$.
 
-### Example 4, now you: simplify an expression
+### Example 4: your turn – simplify an expression
 
 Simplify the expression $\dfrac{\sin 2\alpha}{1 + \cos 2\alpha}$ (for angles for which the denominator is not $0$).
 
@@ -189,7 +189,7 @@ What is left of $\dfrac{2\sin\alpha\cos\alpha}{2\cos^2\alpha}$?
 We cancel $2\cos\alpha$ and are left with $\dfrac{\sin\alpha}{\cos\alpha} = \tan\alpha$. Test with $\alpha = 30^\circ$: $\dfrac{\sin 60^\circ}{1 + \cos 60^\circ} \approx \dfrac{0.866}{1.5} \approx 0.577 \approx \tan 30^\circ$.
 :::
 
-### Example 5 (higher level): the half angle
+### Example 5 (Higher Level): the half angle
 
 For the angle $\alpha$, $180^\circ < \alpha < 270^\circ$, we have $\cos\alpha = -\dfrac{7}{25}$. Calculate $\sin\dfrac{\alpha}{2}$ and $\cos\dfrac{\alpha}{2}$.
 
@@ -218,7 +218,7 @@ $\sin^2\dfrac{\alpha}{2} = \dfrac{1 - \cos\alpha}{2}$, $\quad \cos^2\dfrac{\alph
 
 ## Povzetek
 
-**Addition formulae:**
+**Addition formulas:**
 
 $$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$$
 
@@ -227,7 +227,7 @@ $$\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$$
 $$\tan(\alpha \pm \beta) = \dfrac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}$$
 
 - For cosine the sign is reversed ($\mp$).
-- The formulae work in both directions: with them you split an angle or put an expression together into a shorter form.
+- The formulas work in both directions: with them you split an angle or put an expression together into a shorter form.
 - **Careful:** $\sin(\alpha + \beta) \neq \sin\alpha + \sin\beta$ and $\sin 2\alpha \neq 2\sin\alpha$.
 
 **Double angle:**
@@ -238,7 +238,7 @@ $$\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$$
 
 $$\cos 2\alpha = 1 - 2\sin^2\alpha = 2\cos^2\alpha - 1$$
 
-**Half angle** (higher level):
+**Half angle** (Higher Level):
 
 $$\sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2}$$
 
@@ -246,7 +246,7 @@ $$\cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}$$
 
 - You determine the sign from the quadrant of the angle $\frac{\alpha}{2}$.
 
-**Sum to product** (higher level):
+**Sum to product** (Higher Level):
 
 $$\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$$
 
@@ -258,9 +258,9 @@ $$\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta
 - $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$ (formula sheet)
 - $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$ (formula sheet)
 - $\tan(\alpha \pm \beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}$ (formula sheet)
-- $\sin 2\alpha = 2\sin\alpha\cos\alpha$ (by heart)
-- $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$ (by heart)
-- (higher level) $\sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2}$, $\cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}$ (formula sheet)
+- $\sin 2\alpha = 2\sin\alpha\cos\alpha$ (learn by heart)
+- $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$ (learn by heart)
+- (Higher Level) $\sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2}$, $\cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}$ (formula sheet)
 
 **Postopek**
 1. Split the angle into two known angles, for example $75^\circ = 45^\circ + 30^\circ$.
@@ -312,7 +312,7 @@ d) Calculate $\sin 2\beta$ and $\cos 2\beta$, and show that $\alpha + 2\beta = 1
 
 **Točkovanje:** a) 1 mark for $\sin\alpha = \frac{24}{25}$, 1 mark for $\cos\beta = \frac35$ and $\sin\beta = \frac45$; b) 1 mark for $\sin(\alpha + \beta) = \frac45$, 1 mark for $\cos(\alpha + \beta) = -\frac35$; c) 1 mark for the conclusion that the angle is obtuse, justified by the negative cosine; d) 1 mark for $\sin 2\beta$ and $\cos 2\beta$, 1 mark for $\cos(\alpha + 2\beta) = -1$ (or an equivalent calculation), 1 mark for the conclusion with a justification of the interval in which $\alpha + 2\beta$ lies.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The expression $E(\alpha) = \sin 3\alpha - \sin\alpha$ is given.
 
@@ -339,25 +339,25 @@ d) Show that for every angle $\alpha$ we have $E(\alpha) = 2\sin\alpha - 4\sin^3
 ### Oral question 1
 
 :::premisli
-State the addition formulae for the sine and cosine of the sum of two angles, and derive from them the formulae for the difference of angles.
+State the addition formulas for the sine and cosine of the sum of two angles, and derive from them the formulas for the difference of angles.
 ---
-For any two angles we have $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$ and $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$. We write the difference as the sum $\alpha - \beta = \alpha + (-\beta)$. The point on the unit circle for the angle $-\beta$ is the reflection in the $x$-axis of the point for the angle $\beta$, so $\cos(-\beta) = \cos\beta$ and $\sin(-\beta) = -\sin\beta$. When we substitute this into the formulae for the sum, we get $\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$ and $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$.
+For any two angles we have $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$ and $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$. We write the difference as the sum $\alpha - \beta = \alpha + (-\beta)$. The point on the unit circle for the angle $-\beta$ is the reflection in the $x$-axis of the point for the angle $\beta$, so $\cos(-\beta) = \cos\beta$ and $\sin(-\beta) = -\sin\beta$. When we substitute this into the formulas for the sum, we get $\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$ and $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$.
 :::
 
 ### Oral question 2
 
 :::premisli
-Derive the formulae for the sine and cosine of the double angle, and write down the other two forms of the cosine of the double angle as well.
+Derive the formulas for the sine and cosine of the double angle, and write down the other two forms of the cosine of the double angle as well.
 ---
-The double angle is the sum $2\alpha = \alpha + \alpha$, so we substitute $\beta = \alpha$ into the addition formulae. From the formula for the sine of a sum we get $\sin 2\alpha = \sin\alpha\cos\alpha + \cos\alpha\sin\alpha = 2\sin\alpha\cos\alpha$. From the formula for the cosine of a sum we get $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$. With the identity $\sin^2\alpha + \cos^2\alpha = 1$ we replace one of the squares and also get $\cos 2\alpha = 1 - 2\sin^2\alpha$ and $\cos 2\alpha = 2\cos^2\alpha - 1$.
+The double angle is the sum $2\alpha = \alpha + \alpha$, so we substitute $\beta = \alpha$ into the addition formulas. From the formula for the sine of a sum we get $\sin 2\alpha = \sin\alpha\cos\alpha + \cos\alpha\sin\alpha = 2\sin\alpha\cos\alpha$. From the formula for the cosine of a sum we get $\cos 2\alpha = \cos^2\alpha - \sin^2\alpha$. With the identity $\sin^2\alpha + \cos^2\alpha = 1$ we replace one of the squares and also get $\cos 2\alpha = 1 - 2\sin^2\alpha$ and $\cos 2\alpha = 2\cos^2\alpha - 1$.
 :::
 
 ### Oral question 3
 
 :::premisli
-(higher level) Derive the formula with which we write the sum $\sin\alpha + \sin\beta$ as a product.
+(Higher Level) Derive the formula with which we write the sum $\sin\alpha + \sin\beta$ as a product.
 ---
-We write down the addition formulae $\sin(u + v) = \sin u\cos v + \cos u\sin v$ and $\sin(u - v) = \sin u\cos v - \cos u\sin v$. When we add them, the terms with $\cos u\sin v$ cancel out, so $\sin(u + v) + \sin(u - v) = 2\sin u\cos v$. Let $\alpha = u + v$ and $\beta = u - v$; from this, $u = \frac{\alpha + \beta}{2}$ and $v = \frac{\alpha - \beta}{2}$. This gives us $\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$.
+We write down the addition formulas $\sin(u + v) = \sin u\cos v + \cos u\sin v$ and $\sin(u - v) = \sin u\cos v - \cos u\sin v$. When we add them, the terms with $\cos u\sin v$ cancel out, so $\sin(u + v) + \sin(u - v) = 2\sin u\cos v$. Let $\alpha = u + v$ and $\beta = u - v$; from this, $u = \frac{\alpha + \beta}{2}$ and $v = \frac{\alpha - \beta}{2}$. This gives us $\sin\alpha + \sin\beta = 2\sin\frac{\alpha + \beta}{2}\cos\frac{\alpha - \beta}{2}$.
 :::
 
 ## Drugače: Korak za korakom s številkami

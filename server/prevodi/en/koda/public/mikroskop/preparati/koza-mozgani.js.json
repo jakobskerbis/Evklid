@@ -10,8 +10,8 @@
 "maščoba":"fat",
 "Poišči plasti povrhnjice: temne bazalne celice, ploščate celice proti površini in poroženelo plast brez jeder. Poišči dlako v lasnem mešičku.":"Find the layers of the epidermis: the dark basal cells, the flat cells towards the surface and the horny layer without nuclei. Find the hair in the hair follicle.",
 "Možganska skorja":"Cerebral cortex",
-"Siva možganovina velikih možganov. V rožnatem nevropilu (gost splet živčnih izrastkov) so telesa nevronov s svetlim jedrom in jedrcem, največja so piramidne celice; drobna temna jedra pripadajo celicam glije.":"Grey matter of the cerebrum. In the pink neuropil (a dense network of nerve processes) are the cell bodies of neurons with a pale nucleus and a nucleolus, the largest being pyramidal cells; the small dark nuclei belong to glial cells.",
-"nevron (piramidna celica)":"neuron (pyramidal cell)",
+"Siva možganovina velikih možganov. V rožnatem nevropilu (gost splet živčnih izrastkov) so telesa nevronov s svetlim jedrom in jedrcem, največja so piramidne celice; drobna temna jedra pripadajo celicam glije.":"Grey matter of the cerebrum. In the pink neuropil (a dense network of nerve processes) are the cell bodies of neurones with a pale nucleus and a nucleolus, the largest being pyramidal cells; the small dark nuclei belong to glial cells.",
+"nevron (piramidna celica)":"neurone (pyramidal cell)",
 "celica glije":"glial cell",
 "nevropil (aksoni, dendriti, sinapse)":"neuropil (axons, dendrites, synapses)",
 "mehka možganska ovojnica (vezivo)":"pia mater (connective tissue)",
@@ -22,8 +22,8 @@
 "mielinska ovojnica":"myelin sheath",
 "Opazuj vrste temnih jeder oligodendrocitov s svetlim robom. Pri TEM poišči akson in plasti mielina okoli njega.":"Look at the rows of dark oligodendrocyte nuclei with a pale rim. With TEM, find an axon and the layers of myelin around it.",
 "Mali možgani":"Cerebellum",
-"Prerez malih možganov: zunaj svetla molekularna plast, pod njo vrsta velikih Purkinjevih celic, nato gosta zrnata plast drobnih nevronov in v sredini bela možganovina.":"A section of the cerebellum: on the outside the pale molecular layer, below it a row of large Purkinje cells, then the dense granular layer of small neurons and in the middle the white matter.",
-"nevron":"neuron",
+"Prerez malih možganov: zunaj svetla molekularna plast, pod njo vrsta velikih Purkinjevih celic, nato gosta zrnata plast drobnih nevronov in v sredini bela možganovina.":"A section of the cerebellum: on the outside the pale molecular layer, below it a row of large Purkinje cells, then the dense granular layer of small neurones and in the middle the white matter.",
+"nevron":"neurone",
 "nevropil":"neuropil",
 "Poišči vrsto Purkinjevih celic med molekularno in zrnato plastjo.":"Find the row of Purkinje cells between the molecular and granular layers."
 }

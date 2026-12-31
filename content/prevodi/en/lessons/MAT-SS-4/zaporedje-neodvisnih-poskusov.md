@@ -196,10 +196,10 @@ $$P_n(k) = \binom{n}{k}p^k q^{n-k}$$
 *(Higher Level)*
 
 **Formule**
-- $q = 1 - p$ (by heart)
+- $q = 1 - p$ (learn by heart)
 - $P_n(k) = \binom{n}{k}p^k q^{n-k}$ (formula sheet, Higher Level)
-- at least one success: $1 - q^n$ (by heart)
-- $P_n(0) + P_n(1) + \dots + P_n(n) = 1$ (by heart)
+- at least one success: $1 - q^n$ (learn by heart)
+- $P_n(0) + P_n(1) + \dots + P_n(n) = 1$ (learn by heart)
 
 **Postopek**
 1. Check the conditions: the same trial $n$ times, two outcomes, independent trials, the same $p$ each time.

@@ -120,7 +120,7 @@ trial: keep putting in $x$ until $2 \cdot x + 3 = 27$; or reasoning backwards: f
 4. Reasoning backwards confirms it: without the booking, it is $27 - 3 = 24\,\text{€}$ for two tickets, and $24 : 2 = 12\,\text{€}$ for one.
 5. Answer: one ticket costs $12\,\text{€}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A set of $6$ identical guitar strings costs $10.80\,\text{€}$. How much does one string cost?
 

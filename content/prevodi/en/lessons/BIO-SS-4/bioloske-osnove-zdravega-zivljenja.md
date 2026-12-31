@@ -152,7 +152,7 @@ $m_{\mathrm{M}} = \dfrac{0.30 \cdot E_{\mathrm{d}}}{37}$ and likewise for satura
 4. Share of the sausage: $\dfrac{18}{32.4} \approx 0.56$.
 5. Answer: the apprentice should eat at most about $97\,\mathrm{g}$ of fat per day, of which about $32\,\mathrm{g}$ saturated. A single sausage already covers more than half (about $56\,\%$) of the daily limit for saturated fat.
 
-### Example 4 – now you: a chocolate bar and a bicycle
+### Example 4: your turn – a chocolate bar and a bicycle
 
 A chocolate bar from a vending machine has $1000\,\mathrm{kJ}$. A student with a mass of $60\,\mathrm{kg}$ cycles fast, about $8\,\mathrm{MET}$. How many minutes must she cycle to use this much energy?
 

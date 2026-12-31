@@ -323,7 +323,7 @@ Between the layers $E = e/(\varepsilon_0 S)$, voltage $U = E d$.
    $$U \approx 750\,\mathrm{V}$$
 5. Answer: near the middle of one layer the field strength is about $9.4 \cdot 10^3\,\mathrm{V/m}$, between the layers about $1.9 \cdot 10^4\,\mathrm{V/m}$, outside zero, and the voltage is about $750\,\mathrm{V}$.
 
-### Example 4 – now it's your turn
+### Example 4: your turn
 
 The arrangement from Example 2, except that now $e_2 = +4\,\mathrm{nAs}$. What is the field strength at P and where does it point?
 

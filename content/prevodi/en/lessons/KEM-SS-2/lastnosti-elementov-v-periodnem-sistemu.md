@@ -32,7 +32,7 @@ Between the two groups, a stepped line runs through the periodic table from boro
 
 Metals occupy the left and middle part of the table, non-metals the top right corner, and metalloids are a narrow strip between them.
 
-**3. Why properties change in an orderly way.** Take period 3. From sodium to chlorine, one proton is added to the nucleus each time, while the new electron goes into the same, third shell. A nucleus with a larger charge attracts the outer electrons more strongly. The table shows the consequences, with two quantities that you know from the first year. **Ionisation energy** is the energy needed to remove the most weakly bound electron from an atom in the gaseous state. **Electronegativity** tells you how strongly an atom in a bond attracts the shared pair of electrons.
+**3. Why properties change in an orderly way.** Take period 3. From sodium to chlorine, one proton is added to the nucleus each time, while the new electron goes into the same, third shell. A nucleus with a larger charge attracts the outer electrons more strongly. The table shows the consequences, with two quantities that you know from the first year of secondary school. **Ionisation energy** is the energy needed to remove the most weakly bound electron from an atom in the gaseous state. **Electronegativity** tells you how strongly an atom in a bond attracts the shared pair of electrons.
 
 | Element | Atomic radius [pm] | 1st ionisation energy [kJ/mol] | Electronegativity |
 |---|---|---|---|
@@ -147,7 +147,7 @@ $n = \dfrac{m}{M}$, $c = \dfrac{n}{V}$; for $\mathrm{Ca(OH)_2}$ we have $[\mathr
 5. $\mathrm{pH} = 14 - 2 = 12$.
 6. Answer: the solution has a pH of $12$ and is strongly basic. That is why we spread lime on soil in small amounts.
 
-### Example 4 – now you
+### Example 4: your turn
 
 We dissolve $0.124\,\text{g}$ of sodium oxide in water and dilute it to $2.0\,\text{L}$. What is the pH at $25\,^\circ\mathrm{C}$? The molar mass of $\mathrm{Na_2O}$ is $62\,\text{g/mol}$.
 

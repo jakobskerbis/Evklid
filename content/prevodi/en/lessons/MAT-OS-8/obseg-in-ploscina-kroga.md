@@ -125,7 +125,7 @@ $o = 2\pi r$
 5. Why the size of the bend does not matter: we take out the common factor $2\pi$, $o_2 - o_1 = 2\pi r_2 - 2\pi r_1 = 2\pi(r_2 - r_1)$. Only the lane width is left: $2 \cdot 3.14 \cdot 1.22 = 7.6616$.
 6. Answer: in the bends the runner in the second lane has a path approximately $7.66\,\text{m}$ longer, so they start ahead of their neighbour. With a larger or smaller bend the difference would be the same.
 
-### Example 4: now you
+### Example 4: your turn
 
 With a rope $25.12\,\text{m}$ long a coach marks out a circular playing area on the grass for a warm-up game. What is the area of the playing area? Use $\pi \approx 3.14$.
 
@@ -140,7 +140,7 @@ $r = \dfrac{o}{2\pi}$, $\quad p = \pi r^2$
 
 1. The rope lies along the edge of the playing area, so its length is the circumference.
 2. For the area we need the radius, so we express it from the circumference: $r = \dfrac{25.12}{2 \cdot 3.14} = \dfrac{25.12}{6.28}$.
-3. Now you: calculate $r$, then also the area $p$.
+3. Your turn: calculate $r$, then also the area $p$.
 
 :::premisli
 What are $r$ and $p$?

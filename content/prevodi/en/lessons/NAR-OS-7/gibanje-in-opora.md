@@ -126,7 +126,7 @@ The reverse problem: $m = \dfrac{m_\text{m}}{\text{fraction of meat}}$, then $C 
 3. We check: the shell and the rest are $1000\,\mathrm{g} - 300\,\mathrm{g} = 700\,\mathrm{g}$, which is $70\,\%$.
 4. Answer: you have to buy $1\,\mathrm{kg}$ of crabs and you pay $22\,\text{€}$. A crab has a thick shell because the shell protects it; the muscles are small and hidden inside.
 
-### Example 4: now you
+### Example 4: your turn
 
 A pigeon has a mass of $350\,\mathrm{g}$. Its breast muscles, which move its wings, have a total mass of $84\,\mathrm{g}$. What percentage of the pigeon's mass are the breast muscles?
 

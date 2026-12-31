@@ -249,12 +249,12 @@ $$P(A \cdot B) = P(B) \cdot P(A/B)$$
 ## Ponovitev
 
 **Formule**
-- $P(A) = \frac{m}{n}$ (by heart)
-- $P(\overline{A}) = 1 - P(A)$ (by heart)
-- $P(A + B) = P(A) + P(B) - P(A \cdot B)$ (by heart)
-- (Higher Level) $P(A/B) = \frac{P(A \cdot B)}{P(B)}$ (by heart)
-- (Higher Level) $P(A \cdot B) = P(B) \cdot P(A/B)$ (by heart)
-- (Higher Level) independent: $P(A \cdot B) = P(A) \cdot P(B)$ (by heart)
+- $P(A) = \frac{m}{n}$ (learn by heart)
+- $P(\overline{A}) = 1 - P(A)$ (learn by heart)
+- $P(A + B) = P(A) + P(B) - P(A \cdot B)$ (learn by heart)
+- (Higher Level) $P(A/B) = \frac{P(A \cdot B)}{P(B)}$ (learn by heart)
+- (Higher Level) $P(A \cdot B) = P(B) \cdot P(A/B)$ (learn by heart)
+- (Higher Level) independent: $P(A \cdot B) = P(A) \cdot P(B)$ (learn by heart)
 
 **Postopek**
 1. Write down the outcomes and the event in words.

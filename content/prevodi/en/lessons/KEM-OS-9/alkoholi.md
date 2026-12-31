@@ -134,7 +134,7 @@ $m = \gamma \cdot V$, then $t = \dfrac{m}{v}$
 2. Every hour $7\,\text{g}$ disappears, so we divide: $t = \dfrac{19\,\text{g}}{7\,\text{g/h}} \approx 2.7\,\text{h}$.
 3. Answer: the liver needs almost $3$ hours. All this time there is ethanol in the blood, affecting the brain.
 
-### Example 4: now you
+### Example 4: your turn
 
 In alcoholic fermentation yeast uses up $90\,\text{g}$ of glucose. How many grams of ethanol form?
 

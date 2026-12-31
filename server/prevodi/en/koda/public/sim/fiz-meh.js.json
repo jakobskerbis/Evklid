@@ -79,7 +79,7 @@
 "ρ tekočine":"ρ of liquid",
 "⟨1⟩<p>⟨2⟩</p>\n         <p class=\"muted\">Gostota ni odvisna od velikosti telesa: večji kos lesa plava enako globoko (v deležih) kot manjši.</p>":"⟨1⟩<p>⟨2⟩</p>\n         <p class=\"muted\">Density does not depend on the size of the body: a larger piece of wood floats just as deep (as a fraction) as a smaller one.</p>",
 "Gostota telesa je <b>manjša</b> od gostote tekočine, zato telo <b>plava</b>. Potopljen je le ⟨1⟩ % prostornine (ρ<sub>telesa</sub> / ρ<sub>tekočine</sub>), da je vzgon enak teži.":"The density of the body is <b>smaller</b> than that of the liquid, so the body <b>floats</b>. Only ⟨1⟩ % of its volume is submerged (ρ<sub>body</sub> / ρ<sub>liquid</sub>), so that the upthrust equals the weight.",
-"Gostoti sta enaki: telo lebdi v tekočini.":"The densities are equal: the body hovers in the liquid.",
+"Gostoti sta enaki: telo lebdi v tekočini.":"The densities are equal: the body stays suspended in the liquid.",
 "Gostota telesa je <b>večja</b> od gostote tekočine, zato telo <b>potone</b>: tudi ko je povsem potopljeno, je vzgon (⟨1⟩ N) manjši od teže (⟨2⟩ N).":"The density of the body is <b>greater</b> than that of the liquid, so the body <b>sinks</b>: even when it is fully submerged, the upthrust (⟨1⟩ N) is smaller than the weight (⟨2⟩ N).",
 "izpodrinjena":"displaced",
 "⟨1⟩<p>Silomer kaže ⟨2⟩ N − ⟨3⟩ N = <b>⟨4⟩ N</b>. <b>Arhimedov zakon:</b> vzgon je enak teži izpodrinjene tekočine (⟨5⟩ cm³ ⟨6⟩).</p>\n         <p class=\"muted\">⟨7⟩</p>":"⟨1⟩<p>The newton meter shows ⟨2⟩ N − ⟨3⟩ N = <b>⟨4⟩ N</b>. <b>Archimedes' principle:</b> the upthrust equals the weight of the displaced liquid (⟨5⟩ cm³, ⟨6⟩).</p>\n         <p class=\"muted\">⟨7⟩</p>",

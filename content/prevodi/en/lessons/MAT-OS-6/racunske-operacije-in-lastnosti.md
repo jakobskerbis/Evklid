@@ -159,9 +159,9 @@ Brackets (inside them again in the correct order), then $\cdot$ and $:$, finally
 
 ### Example 3 (harder): buying instruments
 
-A music school bought $4$ guitars at $125$ euros each and $4$ ukuleles at $25$ euros each. Write one numerical expression for the cost of the purchase and work it out in your head.
+A music school bought $4$ guitars at €$125$ each and $4$ ukuleles at €$25$ each. Write one numerical expression for the cost of the purchase and work it out in your head.
 
-**Podatki:** $4$ guitars at $125$ €, $4$ ukuleles at $25$ €
+**Podatki:** $4$ guitars at €$125$, $4$ ukuleles at €$25$
 **Iščemo:** the expression for the cost and its value
 
 :::formula
@@ -174,9 +174,9 @@ $a \cdot b + a \cdot c = a \cdot (b + c)$
 2. The factor $4$ is in both terms, so we take it out: $4 \cdot 125 + 4 \cdot 25 = 4 \cdot (125 + 25)$.
 3. The brackets give a round number: $125 + 25 = 150$, so $4 \cdot 150 = 600$.
 4. Check by parts: $4 \cdot 125 = 500$, $4 \cdot 25 = 100$, $500 + 100 = 600$.
-5. Answer: the school paid $600$ €.
+5. Answer: the school paid €$600$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A concert hall has $6$ rows of $99$ seats. How many seats does it have? Do it in your head.
 

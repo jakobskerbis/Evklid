@@ -22,7 +22,7 @@ The order matters. The ratio of your brother's contribution to yours is $18 : 12
 
 *Preveri:* what is the value of the ratio $3 : 4$? (Odgovor: $\dfrac{3}{4} = 0.75$.)
 
-**3. Expanding and simplifying.** The value of a ratio is a fraction, so we expand and simplify a ratio like a fraction. We multiply or divide both terms by the **same** number $k$, different from $0$. The value of the ratio does not change:
+**3. Equivalent ratios and simplifying.** The value of a ratio is a fraction, so we find equivalent ratios and simplify a ratio just like a fraction. We multiply or divide both terms by the **same** number $k$, different from $0$. The value of the ratio does not change:
 
 $$a : b = (a \cdot k) : (b \cdot k), \quad k \neq 0$$
 
@@ -36,11 +36,11 @@ Nik says: “If I add $1$ to both terms of the ratio $2 : 3$, I get the equal ra
 He is not. The value of $2 : 3$ is $\dfrac{2}{3} \approx 0.67$, and the value of $3 : 4$ is $\dfrac{3}{4} = 0.75$. Adding changes the ratio. Paint made from $2$ pots of blue and $3$ pots of yellow is different from paint made from $3$ pots of blue and $4$ pots of yellow. You may only multiply or divide the terms by the same number.
 :::
 
-**4. A ratio in its simplest form.** A ratio is **in its simplest form** when its terms are natural numbers with no common divisor greater than $1$. We call such numbers **coprime numbers**. We simplify a ratio in one step by dividing both terms by their **greatest common divisor**, which we write as $D(a, b)$:
+**4. A ratio in its simplest form.** A ratio is **in its simplest form** when its terms are natural numbers with no common factor greater than $1$. We call such numbers **coprime numbers**. We simplify a ratio in one step by dividing both terms by their **highest common factor** (HCF), which we write as $D(a, b)$:
 
 $$12 : 18 = (12 : 6) : (18 : 6) = 2 : 3, \quad \text{because } D(12, 18) = 6.$$
 
-For the bench this means: for every $2$ euros that you paid, your brother paid $3$ euros.
+For the bench this means: for every €$2$ that you paid, your brother paid €$3$.
 
 *Preveri:* simplify $16 : 24$. (Odgovor: $D(16, 24) = 8$, so $2 : 3$.)
 
@@ -50,17 +50,17 @@ $$50\,\text{cm} : 2\,\text{m} = 50\,\text{cm} : 200\,\text{cm} = 50 : 200 = 1 : 
 
 *Preveri:* simplify $30\,\text{cm} : 1.5\,\text{m}$. (Odgovor: $30 : 150 = 1 : 5$.)
 
-**6. A ratio with fractions or decimals.** First we expand the terms so that they become natural numbers, then we simplify the ratio:
+**6. A ratio with fractions or decimals.** First we multiply the terms so that they become natural numbers, then we simplify the ratio:
 
-- we expand decimals by $10$, $100$ …: $0.6 : 1.5 = 6 : 15 = 2 : 5$,
-- we expand fractions by the lowest common multiple of the denominators: $\dfrac{2}{3} : \dfrac{5}{6} = 4 : 5$ (we expanded by $6$: $\dfrac{2}{3} \cdot 6 = 4$ and $\dfrac{5}{6} \cdot 6 = 5$).
+- we multiply decimals by $10$, $100$ …: $0.6 : 1.5 = 6 : 15 = 2 : 5$,
+- we multiply fractions by the lowest common multiple (LCM) of the denominators: $\dfrac{2}{3} : \dfrac{5}{6} = 4 : 5$ (we multiplied by $6$: $\dfrac{2}{3} \cdot 6 = 4$ and $\dfrac{5}{6} \cdot 6 = 5$).
 
-*Preveri:* simplify $\dfrac{1}{2} : \dfrac{3}{4}$. (Odgovor: we expand by $4$ and get $2 : 3$.)
+*Preveri:* simplify $\dfrac{1}{2} : \dfrac{3}{4}$. (Odgovor: we multiply both terms by $4$ and get $2 : 3$.)
 
 **7. Dividing in a given ratio.** Now let us share the €$45$ for the bench. The contributions are in the ratio $2 : 3$. Imagine the money as a strip of $2 + 3 = 5$ equal parts:
 
 :::risba skica
-opis: A strip for 45 euros is divided into 5 equal parts of 9 euros each. The first 2 parts are blue and labelled “you: 2 parts = €18”, the next 3 parts are orange and labelled “brother: 3 parts = €27”.
+opis: A strip for €45 is divided into 5 equal parts of €9 each. The first 2 parts are blue and labelled “you: 2 parts = €18”, the next 3 parts are orange and labelled “brother: 3 parts = €27”.
 območje: 0; 0 .. 10; 3
 pravokotnik: 0; 1 .. 2; 2 | modra
 pravokotnik: 2; 1 .. 4; 2 | modra
@@ -108,13 +108,13 @@ A picture frame has sides that are $45\,\text{cm}$ and $60\,\text{cm}$ long. Wri
 **Iščemo:** the ratio of the shorter side to the longer side in its simplest form
 
 :::formula
-Simplifying: we divide both terms by the greatest common divisor: $a : b = \big(a : D(a,b)\big) : \big(b : D(a,b)\big)$
+Simplifying: we divide both terms by the highest common factor (HCF): $a : b = \big(a : D(a,b)\big) : \big(b : D(a,b)\big)$
 :::
 
 **Rešitev:**
 
 1. Both lengths are in centimetres, so the ratio is $45 : 60$.
-2. Divisors of $45$: $1, 3, 5, 9, 15, 45$. Divisors of $60$: $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. The greatest common divisor is $D(45, 60) = 15$.
+2. Factors of $45$: $1, 3, 5, 9, 15, 45$. Factors of $60$: $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$. The highest common factor is $D(45, 60) = 15$.
 3. We divide both terms by $15$: $45 : 15 = 3$ and $60 : 15 = 4$.
 4. The numbers $3$ and $4$ are coprime, so the ratio is in its simplest form.
 5. Answer: the sides are in the ratio $3 : 4$; for every $3$ parts of the shorter side there are $4$ parts of the longer one.
@@ -159,7 +159,7 @@ The known share is $a$ parts, so one part $=$ known share $: a$. The other share
 5. We check: $1200 : 2000 = 3 : 5$ and $1200\,\text{ml} + 2000\,\text{ml} = 3200\,\text{ml}$.
 6. Answer: you need $2\,\text{l}$ of yellow paint and you get $3.2\,\text{l}$ of green paint.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Three sisters share €$650$ in the ratio $\dfrac{1}{2} : \dfrac{1}{3} : \dfrac{1}{4}$. How many euros does each of them get?
 
@@ -167,7 +167,7 @@ Three sisters share €$650$ in the ratio $\dfrac{1}{2} : \dfrac{1}{3} : \dfrac{
 **Iščemo:** the amounts of the first, second and third sister
 
 :::formula
-We expand a ratio with fractions by the lowest common multiple of the denominators. Then: one part $=$ total $: (a + b + d)$.
+We multiply the terms of a ratio with fractions by the lowest common multiple of the denominators. Then: one part $=$ total $: (a + b + d)$.
 :::
 
 **Rešitev:**
@@ -189,13 +189,13 @@ One part: $650 : 13 = 50$, so €$50$. The first sister gets $6 \cdot 50 = 300$ 
 - **The order swapped.** If the problem asks for the ratio of your brother's contribution to yours, the answer $2 : 3$ is not correct; the correct answer is $3 : 2$. Always write the terms in the order given in the text.
 - **You divide by the wrong number of parts.** When dividing $35$ sweets in the ratio $3 : 4$ you do not work out $35 : 3$ or $35 : 4$. The whole is made up of all the parts, so you divide by $3 + 4 = 7$: one part is $5$, the first gets $15$ sweets, the second $20$. On the other hand, when you know only the amount of one ingredient (for example $3$ parts), you divide by $3$, not by the sum of the parts.
 - **You confuse the ratio with a fraction of the whole.** In the ratio $2 : 3$ the first share is not $\dfrac{2}{3}$ of the whole, it is $\dfrac{2}{2 + 3} = \dfrac{2}{5}$ of the whole. The fraction $\dfrac{2}{3}$ only tells us how large the first share is compared with the second.
-- **You subtract from the terms, add to them or do not simplify fully.** The ratio $12 : 18$ is not equal to $6 : 12$ (we subtracted $6$ from both terms), because $12 : 18 = 2 : 3$, while $6 : 12$ is $1 : 2$. You may only **divide** or **multiply** the terms by the same number. The ratio $4 : 6$ is correct, but it is not in its simplest form, because $4$ and $6$ still have the common divisor $2$.
+- **You subtract from the terms, add to them or do not simplify fully.** The ratio $12 : 18$ is not equal to $6 : 12$ (we subtracted $6$ from both terms), because $12 : 18 = 2 : 3$, while $6 : 12$ is $1 : 2$. You may only **divide** or **multiply** the terms by the same number. The ratio $4 : 6$ is correct, but it is not in its simplest form, because $4$ and $6$ still have the common factor $2$.
 
 ## Povzetek
 
 - We read the ratio $a : b$ as “$a$ to $b$”; $a$ and $b$ are the terms of the ratio, and the order matters.
 - The value of the ratio $a : b$ is $\dfrac{a}{b}$.
-- Expanding and simplifying: $a : b = (a \cdot k) : (b \cdot k) = (a : k) : (b : k)$, $k \neq 0$.
+- Equivalent ratios and simplifying: $a : b = (a \cdot k) : (b \cdot k) = (a : k) : (b : k)$, $k \neq 0$.
 - A ratio in its simplest form: we divide both terms by $D(a, b)$; the terms are then coprime natural numbers.
 - We compare quantities in the same unit; we first change decimals and fractions into natural numbers.
 - Dividing $c$ in the ratio $a : b$: one part is $c : (a + b)$, the shares are $a$ and $b$ parts.
@@ -205,7 +205,7 @@ One part: $650 : 13 = 50$, so €$50$. The first sister gets $6 \cdot 50 = 300$ 
 
 Imagine a row of glasses of the same size. You mix a raspberry drink from syrup and water in the ratio $1 : 5$. You put out one glass of syrup (dark red) and five glasses of water (clear). There are six glasses altogether. When you pour everything into a jug, there are six equal parts in the jug, and one part out of six is syrup.
 
-If you want more of the drink, you add five new glasses of water for every glass of syrup: two red and ten clear, three red and fifteen clear. The row of glasses gets longer, but the pattern stays the same: one red for every five clear. So the drink is just as sweet. This is expanding a ratio: $1 : 5 = 2 : 10 = 3 : 15$.
+If you want more of the drink, you add five new glasses of water for every glass of syrup: two red and ten clear, three red and fifteen clear. The row of glasses gets longer, but the pattern stays the same: one red for every five clear. So the drink is just as sweet. This is an equivalent ratio: $1 : 5 = 2 : 10 = 3 : 15$.
 
 When dividing in a ratio, do the opposite: divide the whole quantity into as many equal glasses as there are parts altogether, then count them out for each ingredient.
 
@@ -225,20 +225,20 @@ Simplify the ratio $0.48\,\text{kg} : 600\,\text{g}$.
 
 1. Convert the quantities to the same unit: $0.48\,\text{kg} = 480\,\text{g}$. The ratio is $480 : 600$.
 2. If necessary, get rid of the decimal places (here there are none left).
-3. Find the greatest common divisor: $480 = 2^5 \cdot 3 \cdot 5$, $600 = 2^3 \cdot 3 \cdot 5^2$, so $D(480, 600) = 2^3 \cdot 3 \cdot 5 = 120$.
+3. Find the highest common factor: $480 = 2^5 \cdot 3 \cdot 5$, $600 = 2^3 \cdot 3 \cdot 5^2$, so $D(480, 600) = 2^3 \cdot 3 \cdot 5 = 120$.
 4. Divide both terms by $120$: $480 : 120 = 4$, $600 : 120 = 5$.
 5. The ratio in its simplest form is $4 : 5$.
 6. Check: the values $\dfrac{480}{600} = 0.8$ and $\dfrac{4}{5} = 0.8$ are equal.
 
-If you do not find the greatest common divisor straight away, you can simplify step by step: $480 : 600 = 48 : 60 = 4 : 5$ (first by $10$, then by $12$).
+If you do not find the highest common factor straight away, you can simplify step by step: $480 : 600 = 48 : 60 = 4 : 5$ (first by $10$, then by $12$).
 
 ## Drugače: Bolj natančno
 
-The ratio $a : b$ of two positive numbers has the value $\dfrac{a}{b}$. Two ratios are equal exactly when they have the same value. That is why expanding and simplifying a ratio work in the same way as for fractions: $\dfrac{a \cdot k}{b \cdot k} = \dfrac{a}{b}$ for every $k \neq 0$.
+The ratio $a : b$ of two positive numbers has the value $\dfrac{a}{b}$. Two ratios are equal exactly when they have the same value. That is why writing equivalent ratios and simplifying a ratio work in the same way as for fractions: $\dfrac{a \cdot k}{b \cdot k} = \dfrac{a}{b}$ for every $k \neq 0$.
 
 The second term must not be $0$, because we cannot divide by zero. The simplest form is unique: if the terms are coprime natural numbers, the ratio is already in its simplest form and there is no other such form.
 
-For a ratio of three quantities $a : b : d$ a single value is not enough, because we are comparing three pairs at the same time. So we always multiply or divide all the terms by the **same** number. We simplify them by the greatest common divisor of all three: $8 : 12 : 20 = 2 : 3 : 5$, because $D(8, 12, 20) = 4$.
+For a ratio of three quantities $a : b : d$ a single value is not enough, because we are comparing three pairs at the same time. So we always multiply or divide all the terms by the **same** number. We simplify them by the highest common factor of all three: $8 : 12 : 20 = 2 : 3 : 5$, because $D(8, 12, 20) = 4$.
 
 When dividing a quantity $c$ in the ratio $a : b$, the first share is $\dfrac{a}{a + b} \cdot c$ and the second $\dfrac{b}{a + b} \cdot c$. The fractions add up to $1$, so the sum of the two shares really is $c$.
 
@@ -263,7 +263,7 @@ napis: 6; 0,4 | each part is one bucket | sredina
 - $1 : 3$
 ~ That is the part of cement in the whole mixture ($2$ of $6$ buckets), not the ratio of cement to sand.
 - $2 : 4$
-~ The ratio is correct, but it is not in its simplest form: $2$ and $4$ have the common divisor $2$.
+~ The ratio is correct, but it is not in its simplest form: $2$ and $4$ have the common factor $2$.
 + $1 : 2$
 > There are $2$ buckets of cement and $4$ buckets of sand: $2 : 4 = 1 : 2$, because $D(2, 4) = 2$.
 
@@ -301,9 +301,9 @@ napis: 6; 0,4 | each part is one bucket | sredina
 a, b | terms of the ratio | | | we read $a : b$ as “a to b”
 d | third term of the ratio | | | in the ratio $a : b : d$
 k | number by which we multiply or divide both terms | | | $k \neq 0$
-D | greatest common divisor | | | after dividing by $D(a, b)$ the terms are coprime numbers
+D | highest common factor (HCF) | | | after dividing by $D(a, b)$ the terms are coprime numbers
 c | quantity that we divide in the ratio | | | one part is $c : (a + b)$
-v | lowest common multiple | | | $v(2, 3, 4) = 12$
+v | lowest common multiple (LCM) | | | $v(2, 3, 4) = 12$
 :::
 
 <<RACUN

@@ -46,7 +46,7 @@ No. Before, we had $V = 15 \cdot 4 = 60\,\text{dm}^3$; now $O = 3 \cdot 4 = 12\,
 **6. Net.** We cut a right prism along some of its edges and unfold it into a plane. We get a **net**: two bases and the lateral surface, which is a row of rectangles side by side. There are as many rectangles as the base has sides: a triangular prism has 3, a pentagonal one 5.
 
 :::risba skica
-opis: Net of a right triangular prism. In the middle there are three rectangles side by side, 3, 4 and 5 units wide, all 6 units high; this is the lateral surface. Above and below the middle rectangle there is one right-angled triangle each, with legs 3 and 4 and hypotenuse 5; these are the bases.
+opis: Net of a right triangular prism. In the middle there are three rectangles side by side, 3, 4 and 5 units wide, all 6 units high; this is the lateral surface. Above and below the middle rectangle there is one right-angled triangle each, with shorter sides 3 and 4 and hypotenuse 5; these are the bases.
 območje: -3; -4 .. 13; 10
 enota: 19
 pravokotnik: 0; 0 .. 3; 6 | modra
@@ -108,9 +108,9 @@ $O = a \cdot b$, $o = 2(a + b)$, $\mathrm{pl} = o \cdot v$, $P = 2O + \mathrm{pl
 
 ### Example 2: a triangular prism
 
-The base of a right prism is a right-angled triangle with legs $6\,\text{cm}$ and $8\,\text{cm}$. The height of the prism is $12\,\text{cm}$. Calculate the surface area and the volume.
+The base of a right prism is a right-angled triangle with shorter sides $6\,\text{cm}$ and $8\,\text{cm}$. The height of the prism is $12\,\text{cm}$. Calculate the surface area and the volume.
 
-**Podatki:** legs $a = 6\,\text{cm}$, $b = 8\,\text{cm}$, height of the prism $v = 12\,\text{cm}$
+**Podatki:** shorter sides $a = 6\,\text{cm}$, $b = 8\,\text{cm}$, height of the prism $v = 12\,\text{cm}$
 **Iščemo:** the surface area $P$ and the volume $V$
 
 :::formula
@@ -121,7 +121,7 @@ $c = \sqrt{a^2 + b^2}$, $O = \dfrac{a \cdot b}{2}$, $\mathrm{pl} = o \cdot v$, $
 
 1. For the perimeter we need all three sides, so we calculate the hypotenuse with Pythagoras' theorem: $c = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\,\text{cm}$.
 2. Perimeter: $o = 6 + 8 + 10 = 24\,\text{cm}$.
-3. Area of the base (the legs are perpendicular, so one is the height on the other): $O = \dfrac{6 \cdot 8}{2} = 24\,\text{cm}^2$.
+3. Area of the base (the two shorter sides are perpendicular, so one is the height on the other): $O = \dfrac{6 \cdot 8}{2} = 24\,\text{cm}^2$.
 4. Lateral surface area: $\mathrm{pl} = o \cdot v = 24 \cdot 12 = 288\,\text{cm}^2$. These are three rectangles $6 \times 12$, $8 \times 12$ and $10 \times 12$; we check: $72 + 96 + 120 = 288$. ✓
 5. Surface area: $P = 2 \cdot 24 + 288 = 336\,\text{cm}^2$.
 6. Volume: $V = 24 \cdot 12 = 288\,\text{cm}^3$.
@@ -141,7 +141,7 @@ $h = \sqrt{b^2 - \left(\dfrac{a}{2}\right)^2}$, $O = \dfrac{a \cdot h}{2}$, $V =
 **Rešitev:**
 
 1. **Sketch.** The triangle stands on its base side. The prism lies on its side, so the length of the shed $8\,\text{m}$ is the height of the prism $v$.
-2. **Height of the triangle.** The height on the base side bisects it. This gives a right-angled triangle with hypotenuse $5\,\text{m}$ and legs $3\,\text{m}$ and $h$: $h = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\,\text{m}$.
+2. **Height of the triangle.** The height on the base side bisects it. This gives a right-angled triangle with hypotenuse $5\,\text{m}$ and shorter sides $3\,\text{m}$ and $h$: $h = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\,\text{m}$.
 3. **Area of the gable:** $O = \dfrac{6 \cdot 4}{2} = 12\,\text{m}^2$.
 4. **Volume:** $V = O \cdot v = 12 \cdot 8 = 96\,\text{m}^3$.
 5. **Sheet metal.** The roof is two rectangles $5\,\text{m} \times 8\,\text{m}$. The third rectangle of the lateral surface ($6\,\text{m} \times 8\,\text{m}$) is the floor, which we do not count. The gables are two triangles with area $O$. Calculate it yourself:
@@ -171,7 +171,7 @@ Roof: $2 \cdot 5 \cdot 8 = 80\,\text{m}^2$. Gables: $2 \cdot 12 = 24\,\text{m}^2
 
 ## Drugače: Kot zgodba
 
-Before a journey, Nika is making a cardboard box for maps in the shape of a triangular prism. The end is a right-angled triangle with legs $3\,\text{dm}$ and $4\,\text{dm}$ and hypotenuse $5\,\text{dm}$, and the box is $10\,\text{dm}$ long.
+Before a journey, Nika is making a cardboard box for maps in the shape of a triangular prism. The end is a right-angled triangle with shorter sides $3\,\text{dm}$ and $4\,\text{dm}$ and hypotenuse $5\,\text{dm}$, and the box is $10\,\text{dm}$ long.
 
 “I need $O \cdot v$ of cardboard,” she says to herself. The triangle has area $\dfrac{3 \cdot 4}{2} = 6\,\text{dm}^2$, so $6 \cdot 10 = 60$. But when she cuts out the strips for the sides, she sees that there are three: $3 \times 10$, $4 \times 10$ and $5 \times 10$. Together they have $30 + 40 + 50 = 120\,\text{dm}^2$, twice as much as she thought. The strips are as wide as the sides of the triangle, not as wide as its area. So the lateral surface area is perimeter times length: $12 \cdot 10 = 120\,\text{dm}^2$.
 
@@ -220,12 +220,12 @@ $$a_1 v + a_2 v + \dots + a_n v = (a_1 + a_2 + \dots + a_n)\, v = o \cdot v.$$
 ~ All the faces together are the surface area. The lateral surface is the surface without the two bases.
 > The lateral surface is all the lateral faces together. In a right triangular prism these are three rectangles.
 
-? Arrange three solids from the smallest to the largest volume. A: a cuboid $4\,\text{cm} \times 3\,\text{cm} \times 10\,\text{cm}$. B: an oblique prism with base $4\,\text{cm} \times 3\,\text{cm}$, height $8\,\text{cm}$ and lateral edges $13\,\text{cm}$. C: a right prism whose base is a right-angled triangle with legs $6\,\text{cm}$ and $5\,\text{cm}$, with height $7\,\text{cm}$.
+? Arrange three solids from the smallest to the largest volume. A: a cuboid $4\,\text{cm} \times 3\,\text{cm} \times 10\,\text{cm}$. B: an oblique prism with base $4\,\text{cm} \times 3\,\text{cm}$, height $8\,\text{cm}$ and lateral edges $13\,\text{cm}$. C: a right prism whose base is a right-angled triangle with shorter sides $6\,\text{cm}$ and $5\,\text{cm}$, with height $7\,\text{cm}$.
 - C, A, B
 ~ For B you multiplied by the lateral edge $13\,\text{cm}$ ($12 \cdot 13 = 156$). The volume depends on the height, not on the slanted edge.
 + B, C, A
 - B, A, C
-~ For C you forgot to divide by $2$ ($6 \cdot 5 \cdot 7 = 210$). The area of the triangle is half the product of the legs.
+~ For C you forgot to divide by $2$ ($6 \cdot 5 \cdot 7 = 210$). The area of the triangle is half the product of the two shorter sides.
 > $V_A = 12 \cdot 10 = 120\,\text{cm}^3$, $V_B = 12 \cdot 8 = 96\,\text{cm}^3$, $V_C = 15 \cdot 7 = 105\,\text{cm}^3$. So B, C, A.
 
 ? The height of a right prism is doubled while the base stays the same. What happens to the volume?
@@ -261,7 +261,7 @@ O | area of the base | | |
 o | perimeter of the base | | |
 v | height of the prism | | | distance between the bases
 V | volume of the prism | V = O \cdot v | |
-a, b | sides of the base | | | rectangle, legs, or the base side and equal side of a triangle
+a, b | sides of the base | | | rectangle, shorter sides, or the base side and equal side of a triangle
 c | hypotenuse of the base | c = \sqrt{a^2 + b^2} | | right-angled triangle in Example 2; for the cuboid in the explanation, the third edge (height)
 h | height of the triangle (gable) | h = \sqrt{b^2 - \left(\frac{a}{2}\right)^2} | | isosceles triangle in Example 3
 a_1, a_2, a_n | sides of the base | | | widths of the rectangles that make up the lateral surface

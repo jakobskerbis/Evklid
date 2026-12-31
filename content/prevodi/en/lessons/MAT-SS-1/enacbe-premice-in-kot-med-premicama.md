@@ -12,11 +12,11 @@ A carpenter asks the same questions when drawing a roof frame, and so does a joi
 
 ## Razlaga
 
-**1. Slope-intercept form.** From the linear function you already know the form
+**1. Gradient-intercept form.** From the linear function you already know the form
 
 $$y = kx + n$$
 
-Here $k$ is the gradient (by how much $y$ changes when $x$ increases by $1$), and $n$ is the y-intercept: the line crosses the $y$-axis at the point $(0, n)$. This is called the **slope-intercept form** (explicit form) of the equation of a line, because $y$ is expressed on its own.
+Here $k$ is the gradient (by how much $y$ changes when $x$ increases by $1$), and $n$ is the y-intercept: the line crosses the $y$-axis at the point $(0, n)$. This is called the **gradient-intercept form** (explicit form) of the equation of a line, because $y$ is expressed on its own.
 
 *Hitri preizkus:* where does the line $y = -2x + 5$ cross the $y$-axis? (At the point $(0, 5)$.)
 
@@ -28,7 +28,7 @@ This is the **general** (implicit) form; $a$, $b$ and $c$ are real numbers, and 
 
 We get back by expressing $y$. If $b \neq 0$, we get $k = -\dfrac{a}{b}$ and $n = -\dfrac{c}{b}$.
 
-If $b = 0$, we are left with, for example, $x - 4 = 0$, so $x = 4$. This is a **vertical line** through all the points with x-coordinate $4$. It has no slope-intercept form: as you move along it, $x$ does not change at all, so there is no gradient.
+If $b = 0$, we are left with, for example, $x - 4 = 0$, so $x = 4$. This is a **vertical line** through all the points with x-coordinate $4$. It has no gradient-intercept form: as you move along it, $x$ does not change at all, so there is no gradient.
 
 *Hitri preizkus:* what is $k$ for the line $6x + 2y - 1 = 0$? ($k = -\dfrac{6}{2} = -3$.)
 
@@ -69,7 +69,7 @@ $k_2 = -\dfrac{1}{3}$, since $3 \cdot \left(-\dfrac{1}{3}\right) = -1$. With $-3
 For $k = \dfrac{3}{4}$ you go from a point on the line $4$ units to the right and $3$ units up. This makes a right-angled triangle:
 
 :::risba graf
-opis: The line y = 3/4 x through the origin. The dashed right-angled triangle has a horizontal leg from (0, 0) to (4, 0), of length 4, and a vertical leg from (4, 0) to (4, 3), of length 3. The angle of inclination α is at the origin.
+opis: The line y = 3/4 x through the origin. The dashed right-angled triangle has a horizontal side from (0, 0) to (4, 0), of length 4, and a vertical side from (4, 0) to (4, 3), of length 3. The angle of inclination α is at the origin.
 x: -1 .. 5 | 1 | x
 y: -1 .. 4 | 1 | y
 enako: da
@@ -81,7 +81,7 @@ napis: 4; 1,5 | 3 | desno
 napis: 0,9; 0,3 | α | desno
 :::
 
-We divide the leg opposite the angle $\alpha$ (the rise) by the leg next to the angle $\alpha$ (the run). This ratio is called the **tangent** of the angle: $\tan\alpha = \dfrac{3}{4}$. In a larger triangle with the same angle both legs increase in the same ratio, so the tangent depends only on the angle. And this ratio is exactly the gradient:
+We divide the side opposite the angle $\alpha$ (the rise) by the side next to the angle $\alpha$ (the run). This ratio is called the **tangent** of the angle: $\tan\alpha = \dfrac{3}{4}$. In a larger triangle with the same angle both sides increase in the same ratio, so the tangent depends only on the angle. And this ratio is exactly the gradient:
 
 $$k = \tan\alpha$$
 
@@ -123,10 +123,10 @@ In the simulation below (“Line through two points”) move one of the points s
 
 ### Example 1: from the general form to the other forms
 
-A line has the equation $3x - 4y + 12 = 0$. Write it in slope-intercept form and in intercept form. What are $k$ and $n$, and where does the line cross the axes?
+A line has the equation $3x - 4y + 12 = 0$. Write it in gradient-intercept form and in intercept form. What are $k$ and $n$, and where does the line cross the axes?
 
 **Podatki:** $3x - 4y + 12 = 0$, so $a = 3$, $b = -4$, $c = 12$
-**Iščemo:** the slope-intercept form, the intercept form, $k$, $n$, the intercepts
+**Iščemo:** the gradient-intercept form, the intercept form, $k$, $n$, the intercepts
 
 :::formula
 $y = kx + n$ and $\dfrac{x}{m} + \dfrac{y}{n} = 1$
@@ -215,7 +215,7 @@ $\alpha = \tan^{-1} \dfrac{4}{3} \approx 53.13^\circ$, so $\varphi \approx 90^\c
 
 | form | equation of the line |
 |:-:|:-:|
-| slope-intercept | $y = kx + n$ |
+| gradient-intercept | $y = kx + n$ |
 | general | $ax + by + c = 0$ |
 | intercept | $\frac{x}{m} + \frac{y}{n} = 1$ |
 
@@ -243,12 +243,12 @@ $$\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$$
 ## Ponovitev
 
 **Formule**
-- $k = \frac{y_2 - y_1}{x_2 - x_1} = \tan\alpha$ (by heart)
-- $y - y_1 = k(x - x_1)$ (by heart)
-- $y = kx + n$; $ax + by + c = 0$: $k = -\frac{a}{b}$ (by heart)
-- $\frac{x}{m} + \frac{y}{n} = 1$, $m$, $n$ intercepts on the axes (by heart)
-- Parallel $k_1 = k_2$, perpendicular $k_1 k_2 = -1$ (by heart)
-- $\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$ (by heart)
+- $k = \frac{y_2 - y_1}{x_2 - x_1} = \tan\alpha$ (learn by heart)
+- $y - y_1 = k(x - x_1)$ (learn by heart)
+- $y = kx + n$; $ax + by + c = 0$: $k = -\frac{a}{b}$ (learn by heart)
+- $\frac{x}{m} + \frac{y}{n} = 1$, $m$, $n$ intercepts on the axes (learn by heart)
+- Parallel $k_1 = k_2$, perpendicular $k_1 k_2 = -1$ (learn by heart)
+- $\tan\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$ (learn by heart)
 
 **Postopek**
 1. Calculate $k$ from two points or read it from the equation.
@@ -302,7 +302,7 @@ c) Calculate the interior angle of the triangle at the vertex $A$. Round the res
 :::premisli
 List the forms of the equation of a line in the plane and for each explain what we read directly from it.
 ---
-The slope-intercept form $y = kx + n$ gives the gradient $k$ and the y-intercept $n$, that is, the intersection with the $y$-axis at the point $(0, n)$. The general form $ax + by + c = 0$, where $a$ and $b$ are not both $0$, covers all lines, including vertical ones; for $b \ne 0$ we have $k = -\dfrac{a}{b}$. The intercept form $\dfrac{x}{m} + \dfrac{y}{n} = 1$ gives the intercepts on the axes, since the line crosses the axes at the points $(m, 0)$ and $(0, n)$. A line through the origin and a line parallel to one of the axes do not have this form. The form $y - y_1 = k(x - x_1)$ gives the gradient and the point $(x_1, y_1)$ through which the line passes.
+The gradient-intercept form $y = kx + n$ gives the gradient $k$ and the y-intercept $n$, that is, the intersection with the $y$-axis at the point $(0, n)$. The general form $ax + by + c = 0$, where $a$ and $b$ are not both $0$, covers all lines, including vertical ones; for $b \ne 0$ we have $k = -\dfrac{a}{b}$. The intercept form $\dfrac{x}{m} + \dfrac{y}{n} = 1$ gives the intercepts on the axes, since the line crosses the axes at the points $(m, 0)$ and $(0, n)$. A line through the origin and a line parallel to one of the axes do not have this form. The form $y - y_1 = k(x - x_1)$ gives the gradient and the point $(x_1, y_1)$ through which the line passes.
 :::
 
 ### Oral question 2
@@ -310,7 +310,7 @@ The slope-intercept form $y = kx + n$ gives the gradient $k$ and the y-intercept
 :::premisli
 Justify why the gradient of a line is equal to the tangent of its angle of inclination.
 ---
-On an increasing line we choose a point and move from it by a run of $d > 0$ to the right; the line rises by $kd$. The run, the rise and the part of the line form a right-angled triangle in which the angle of inclination $\alpha$ is next to the horizontal leg. The tangent of the angle is the ratio of the opposite leg to the adjacent leg, so $\tan\alpha = \dfrac{kd}{d} = k$, which does not depend on the choice of $d$. For a decreasing line the angle of inclination is obtuse; its supplementary angle $180^\circ - \alpha$ is acute and has the tangent $|k|$, so $\tan\alpha = -\tan(180^\circ - \alpha) = -|k| = k$.
+On an increasing line we choose a point and move from it by a run of $d > 0$ to the right; the line rises by $kd$. The run, the rise and the part of the line form a right-angled triangle in which the angle of inclination $\alpha$ is next to the horizontal side. The tangent of the angle is the ratio of the opposite side to the adjacent side, so $\tan\alpha = \dfrac{kd}{d} = k$, which does not depend on the choice of $d$. For a decreasing line the angle of inclination is obtuse; its supplementary angle $180^\circ - \alpha$ is acute and has the tangent $|k|$, so $\tan\alpha = -\tan(180^\circ - \alpha) = -|k| = k$.
 :::
 
 ### Oral question 3
@@ -345,9 +345,9 @@ In the picture you see the gradient as a step: $1$ to the right and $k$ up. For 
 
 **Why $k_1 k_2 = -1$.** The step of a line with gradient $k$ is “$1$ right, $k$ up”. If you rotate it by $90^\circ$, it becomes “$k$ left, $1$ up”. So the new line has gradient $\dfrac{1}{-k} = -\dfrac{1}{k}$, and indeed $k \cdot \left(-\dfrac{1}{k}\right) = -1$.
 
-**Where the formula for the angle comes from.** The angle between two lines is the difference of the angles of inclination, $\varphi = |\alpha_2 - \alpha_1|$ (or $180^\circ$ minus that). From $\tan\alpha_1 = k_1$ and $\tan\alpha_2 = k_2$ we get the formula for $\tan\varphi$ by the rule for the tangent of a difference of angles, which you will meet in the 3rd year with trigonometric functions.
+**Where the formula for the angle comes from.** The angle between two lines is the difference of the angles of inclination, $\varphi = |\alpha_2 - \alpha_1|$ (or $180^\circ$ minus that). From $\tan\alpha_1 = k_1$ and $\tan\alpha_2 = k_2$ we get the formula for $\tan\varphi$ by the rule for the tangent of a difference of angles, which you will meet in the third year of secondary school with trigonometric functions.
 
-**Which form covers all lines.** Only the general form. The slope-intercept form leaves out vertical lines, and the intercept form also leaves out lines through the origin and horizontal lines. So in problems where the line “can be anything”, it is better to start with the general form $ax + by + c = 0$.
+**Which form covers all lines.** Only the general form. The gradient-intercept form leaves out vertical lines, and the intercept form also leaves out lines through the origin and horizontal lines. So in problems where the line “can be anything”, it is better to start with the general form $ax + by + c = 0$.
 
 ## Preveri se
 

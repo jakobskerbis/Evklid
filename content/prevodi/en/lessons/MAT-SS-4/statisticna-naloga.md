@@ -184,10 +184,10 @@ The association is negative and quite strong: on windier days there was on avera
 ## Ponovitev
 
 **Formule**
-- $\bar x = \frac{x_1 + x_2 + \dots + x_N}{N}$ (by heart)
-- $\mathrm{Me}$: the middle item of the ordered data (by heart)
-- a unit in a scatter diagram is a point $(x_i, y_i)$ (by heart)
-- the correlation coefficient is between $-1$ and $1$; close to $1$ or $-1$: strong association, close to $0$: none (by heart)
+- $\bar x = \frac{x_1 + x_2 + \dots + x_N}{N}$ (learn by heart)
+- $\mathrm{Me}$: the middle item of the ordered data (learn by heart)
+- a unit in a scatter diagram is a point $(x_i, y_i)$ (learn by heart)
+- the correlation coefficient is between $-1$ and $1$; close to $1$ or $-1$: strong association, close to $0$: none (learn by heart)
 
 **Postopek**
 1. Ask a measurable research question.

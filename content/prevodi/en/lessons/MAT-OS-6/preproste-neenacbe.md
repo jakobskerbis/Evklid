@@ -142,7 +142,7 @@ In $x$ days they ride $25 \cdot x$ kilometres, and this must be at least the len
 3. The solutions are above the boundary: $\{5, 6, 7, \dots\}$. We have to round up, because after $4$ days there would still be $10\,\text{km}$ left.
 4. Answer: the cyclists need at least $5$ days.
 
-### Example 4: now you
+### Example 4: your turn
 
 Jakob will split a route into $3$ equal days. He does not want to walk more than $8\,\text{km}$ a day. How long (in whole kilometres) can the whole route be?
 

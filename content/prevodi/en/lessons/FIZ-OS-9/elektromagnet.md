@@ -127,7 +127,7 @@ Ohm's law $I = \dfrac{U}{R}$, then the product $N \cdot I$
 3. We compare with the condition: $180\,\mathrm{A}$ is more than $150\,\mathrm{A}$.
 4. Answer: a current of $0.3\,\mathrm{A}$ flows through the coil, the product is $180\,\mathrm{A}$, so the valve opens.
 
-### Example 4: now you
+### Example 4: your turn
 
 We connect the same valve to a voltage of $9\,\mathrm{V}$. Does it still open?
 

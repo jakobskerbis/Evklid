@@ -85,7 +85,7 @@ $$\mathcal{P}(A) = \{X \mid X \subseteq A\}$$
 
 For $A = \{1, 2\}$ we have $\mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}$. The elements of a power set are **sets**. That is why $\{1\} \in \mathcal{P}(A)$, whereas the number $1$ is not an element of $\mathcal{P}(A)$. The empty set and the whole set $A$ are always in $\mathcal{P}(A)$. It is easiest to list the subsets by size: first the one with $0$ elements, then those with $1$, with $2$ and so on.
 
-**7. The cardinality of the power set (Higher level).** When you build a subset, you decide for each element: take it or leave it. With $n$ elements these are $n$ successive decisions with two options each, so
+**7. The cardinality of the power set (Higher Level).** When you build a subset, you decide for each element: take it or leave it. With $n$ elements these are $n$ successive decisions with two options each, so
 
 $$|\mathcal{P}(A)| = 2^n, \text{ if } |A| = n$$
 
@@ -183,7 +183,7 @@ točka: 2; 4 | I(2, 4) | desno | rdeča
 5. The set $[1, 3] \times [2, 5]$ is a rectangle $2$ km wide and $3$ km high that lies somewhere else. It has the same area, but it is a different reserve: now $[1, 3]$ is on the $x$-axis and $[2, 5]$ on the $y$-axis.
 6. Answer: the hut is in the reserve, the spring is not; the area is $6\,\text{km}^2$; $[1, 3] \times [2, 5]$ is not the same reserve.
 
-### Example 4: now it's your turn, travel plans
+### Example 4: your turn – travel plans
 
 On holiday you can visit places from $A = \{\text{Piran}, \text{Bled}, \text{Ptuj}\}$; you can also visit none or all of them. Each plan is a subset of $A$. Write down $\mathcal{P}(A)$.
 
@@ -205,7 +205,7 @@ Which subsets are missing and how many elements does $\mathcal{P}(A)$ have?
 ---
 Two places: $\{\text{Piran}, \text{Bled}\}$, $\{\text{Piran}, \text{Ptuj}\}$, $\{\text{Bled}, \text{Ptuj}\}$. Three: $\{\text{Piran}, \text{Bled}, \text{Ptuj}\}$. Altogether $1 + 3 + 3 + 1 = 8$ plans.
 
-(Higher level) Check: $2^3 = 8$.
+(Higher Level) Check: $2^3 = 8$.
 :::
 
 ## Pogoste napake
@@ -214,7 +214,7 @@ Two places: $\{\text{Piran}, \text{Bled}\}$, $\{\text{Piran}, \text{Ptuj}\}$, $\
 - **The cardinalities are added.** Out of habit from unions, a student calculates $|A \times B| = |A| + |B|$. But each element of $A$ forms a pair with **every** element of $B$, so the number of pairs is $|A| \cdot |B|$. With $3$ places and $2$ means of transport there are $6$ choices, not $5$.
 - **The elements of a power set written as numbers.** Writing $\mathcal{P}(\{1, 2\}) = \{1, 2, \{1, 2\}\}$ is wrong. The elements of $\mathcal{P}(A)$ are subsets: $\{1\}$ and $\{2\}$, not $1$ and $2$. Often $\emptyset$, which is a subset of every set, is missing too.
 - **A rectangle instead of points (or the other way round).** For $\{1, 2, 3\} \times \{1, 2\}$ a student draws a whole rectangle. Finite sets give only individual points; a shape appears only with intervals.
-- (Higher level) **$|\mathcal{P}(A)| = 2n$ instead of $2^n$.** When you add one element to a set, the number of subsets does not increase by $2$ but **doubles**: every old subset is still there, and each one also gets a version with the new element.
+- (Higher Level) **$|\mathcal{P}(A)| = 2n$ instead of $2^n$.** When you add one element to a set, the number of subsets does not increase by $2$ but **doubles**: every old subset is still there, and each one also gets a version with the new element.
 
 ## Povzetek
 
@@ -238,7 +238,7 @@ $$|A \times B| = |A| \cdot |B|$$
 - The **power set** $\mathcal{P}(A)$ is the set of all subsets of $A$.
 - $\mathcal{P}(A)$ always contains $\emptyset$ and $A$.
 - The elements of $\mathcal{P}(A)$ are sets.
-- (Higher level) If $A$ has $n$ elements, then $|\mathcal{P}(A)| = 2^n$.
+- (Higher Level) If $A$ has $n$ elements, then $|\mathcal{P}(A)| = 2^n$.
 
 ## Ponovitev
 
@@ -247,7 +247,7 @@ $$|A \times B| = |A| \cdot |B|$$
 - $A \times B = \{(a, b) \mid a \in A \wedge b \in B\}$ (learn by heart)
 - $|A \times B| = |A| \cdot |B|$ (learn by heart)
 - $\mathcal{P}(A)$: all the subsets of $A$, including $\emptyset$ and $A$ (learn by heart)
-- Higher level: $|A| = n \Rightarrow |\mathcal{P}(A)| = 2^n$ (learn by heart)
+- Higher Level: $|A| = n \Rightarrow |\mathcal{P}(A)| = 2^n$ (learn by heart)
 
 **Postopek**
 1. Form the pairs in order: the first component from $A$, the second from $B$.
@@ -322,7 +322,7 @@ napis: 2,5; -0,5 | B × A | sredina | oranžna debelo
 
 **Točkovanje:** a) 1 mark for $T \in A \times B$ with justification, 1 mark for $L \notin A \times B$ with justification; b) 1 mark for the rectangle $A \times B$, 1 mark for the rectangle $B \times A$; c) 1 mark for $[1, 2] \times [1, 2]$, 1 mark for the area $1$; d) 1 mark for a point that lies on one graph but not on the other.
 
-### Question 3 (Higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Let $A = \{1, 2, 3\}$ and $B = \{0, 5\}$.
 
@@ -364,7 +364,7 @@ For $A = \{1\}$ and $B = \{2\}$ we have $A \times B = \{(1, 2)\}$ and $B \times 
 ### Oral question 3
 
 :::premisli
-(Higher level) How many subsets does a set with $n$ elements have? Justify your answer.
+(Higher Level) How many subsets does a set with $n$ elements have? Justify your answer.
 ---
 A set with $n$ elements has $2^n$ subsets, so $|\mathcal{P}(A)| = 2^n$. When we build a subset, we decide for each element separately whether to take it or not. These are $n$ successive decisions with two options each, so the total number of choices is $2 \cdot 2 \cdots 2 = 2^n$. Among them are also the empty set, when we take no element, and the whole set, when we take them all.
 :::
@@ -377,7 +377,7 @@ Jan counts the squares: $6$ columns, with $5$ squares in each, so $6 \cdot 5 = 3
 
 In the evening they talk about which sights they would visit: a castle, a cave, a waterfall. Jan lists them: only the castle, only the cave, only the waterfall, the castle and the cave, the castle and the waterfall, the cave and the waterfall, all three. Ana adds: “And the option of visiting nothing and swimming all day.” In this way they have written down all $8$ elements of the power set.
 
-(Higher level) But when they also think of a museum, Ana finds that the number of plans is not $8 + 1$ but $16$: every old plan can be carried out with the museum or without it.
+(Higher Level) But when they also think of a museum, Ana finds that the number of plans is not $8 + 1$ but $16$: every old plan can be carried out with the museum or without it.
 
 ## Drugače: Korak za korakom s številkami
 
@@ -395,7 +395,7 @@ Problem: $A = \{1, 2, 3\}$, $B = \{4, 5\}$.
 3. **The reversed product.** $B \times A$ also has $6$ elements, but $(1, 4) \notin B \times A$, because $1 \notin B$.
 4. **The power set of $B$.** By size: $\emptyset$; $\{4\}$, $\{5\}$; $\{4, 5\}$. So $\mathcal{P}(B) = \{\emptyset, \{4\}, \{5\}, \{4, 5\}\}$.
 5. **The power set of $A$.** $\emptyset$; $\{1\}$, $\{2\}$, $\{3\}$; $\{1, 2\}$, $\{1, 3\}$, $\{2, 3\}$; $\{1, 2, 3\}$, altogether $1 + 3 + 3 + 1 = 8$.
-6. (Higher level) **Check using cardinality.** $|\mathcal{P}(B)| = 2^2 = 4$ and $|\mathcal{P}(A)| = 2^3 = 8$.
+6. (Higher Level) **Check using cardinality.** $|\mathcal{P}(B)| = 2^2 = 4$ and $|\mathcal{P}(A)| = 2^3 = 8$.
 
 ## Preveri se
 

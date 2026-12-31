@@ -157,7 +157,7 @@ $T_\mathrm{mixture} = \dfrac{T_1 + T_2}{2}$, so $T_1 + T_2 = 2 \cdot T_\mathrm{m
 4. We check: $40\,^\circ\mathrm{C}$ is $30$ degrees away from $70\,^\circ\mathrm{C}$, and also $30$ degrees away from $10\,^\circ\mathrm{C}$.
 5. Answer: she must add water at $10\,^\circ\mathrm{C}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The air in the lunar base is at $21\,^\circ\mathrm{C}$. An astronaut pours tea at $85\,^\circ\mathrm{C}$. After $10$ minutes a thermometer in the tea shows $65\,^\circ\mathrm{C}$. By how many degrees has the tea already cooled? By how many more degrees at most can it still cool if he leaves it on the table?
 

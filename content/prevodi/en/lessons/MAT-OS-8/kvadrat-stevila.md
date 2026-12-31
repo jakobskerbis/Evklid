@@ -142,7 +142,7 @@ ratio of the areas $= \dfrac{p_2}{p_1}$
 5. Chocolate: $200\,\text{g} \cdot 1.3 = 260\,\text{g}$.
 6. Answer: you need approximately $1.3$ times as much batter and about $260\,\text{g}$ of chocolate. The side is only $3\,\text{cm}$ longer, but the bottom is $129\,\text{cm}^2$ larger.
 
-### Example 4 – now you: a chopping board
+### Example 4: your turn – a chopping board
 
 A square chopping board has a side of $2.9\,\text{dm}$. First estimate its area, then calculate it.
 
@@ -157,7 +157,7 @@ $p = a^2$
 
 1. Estimate: $2.9$ is slightly less than $3$, so $p$ will be slightly less than $3^2 = 9\,\text{dm}^2$.
 2. Multiplying without the decimal point: $29 \cdot 29 = 841$.
-3. Now you: put in the decimal point and compare the result with the estimate.
+3. Your turn: put in the decimal point and compare the result with the estimate.
 
 :::premisli
 What is $(2.9)^2$?

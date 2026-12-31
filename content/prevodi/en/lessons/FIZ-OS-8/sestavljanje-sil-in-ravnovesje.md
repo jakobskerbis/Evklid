@@ -124,7 +124,7 @@ Parallelogram of forces: draw the forces from the same point at a scale of $1\,\
 4. For the boat to be at rest, the rope must form an equilibrium of two forces with the resultant: equal in magnitude, opposite, along the same line.
 5. Answer: the resultant is $50\,\mathrm{N}$, diagonally across the river and downstream. The rope would have to pull with a force of $50\,\mathrm{N}$ in exactly the opposite direction, diagonally back and upstream.
 
-### Example 4: now you
+### Example 4: your turn
 
 A squirrel with a mass of $0.3\,\mathrm{kg}$ sits on a spruce branch. A lump of snow with a mass of $0.5\,\mathrm{kg}$ comes to rest beside it. The branch bends and is then at rest. With what total force does the branch hold the squirrel and the snow? Round the result to one decimal place.
 

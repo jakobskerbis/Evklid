@@ -165,7 +165,7 @@ During the reaction time the bicycle keeps moving at the same speed: $s = v \cdo
 3. Difference: $\Delta s = 5.4\,\mathrm{m} - 3\,\mathrm{m} = 2.4\,\mathrm{m}$.
 4. Answer: he travels $3\,\mathrm{m}$ when rested and $5.4\,\mathrm{m}$ when sleepy before he starts to brake. Sleepiness adds $2.4\,\mathrm{m}$, which is more than the length of a bicycle. That is why doctors advise against driving and cycling when taking such medicines.
 
-### Example 4: now you
+### Example 4: your turn
 
 You stub your toe on the edge of the bed. First you feel the knock, and the dull pain comes after it. The message about the dull pain travels the same distance $1.5\,\mathrm{m}$, but at a speed of only $1\,\mathrm{m/s}$. How long does it take? How far behind the touch from Example 2 is it?
 

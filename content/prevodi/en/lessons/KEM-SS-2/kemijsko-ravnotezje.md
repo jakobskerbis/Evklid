@@ -276,7 +276,7 @@ Limestone breaks down according to the equation $\mathrm{CaCO_3(s)} \rightleftha
 **Iščemo:** the mass of limestone that breaks down in the closed kiln; an explanation for the open kiln
 
 :::formula
-Le Chatelier's principle: the equilibrium shifts in the direction that partly cancels out the change. The amount of gas comes from the ideal gas equation $pV = nRT$ (as for gases in the first year), so $n = \dfrac{pV}{RT}$. Pressure in $\mathrm{kPa}$, volume in $\mathrm{L}$, temperature in $\mathrm{K}$.
+Le Chatelier's principle: the equilibrium shifts in the direction that partly cancels out the change. The amount of gas comes from the ideal gas equation $pV = nRT$ (as for gases in the first year of secondary school), so $n = \dfrac{pV}{RT}$. Pressure in $\mathrm{kPa}$, volume in $\mathrm{L}$, temperature in $\mathrm{K}$.
 :::
 
 The picture shows the equilibrium pressure of $\mathrm{CO_2}$ above limestone at different temperatures. In the app, move the temperature with the slider and find the temperature at which the point first lies above the dashed line for air pressure.
@@ -303,7 +303,7 @@ podnapis: At {t} °C the equilibrium pressure of CO₂ is about {round(22.3*exp(
 5. Temperature: heating favours the endothermic direction, which is the breakdown. At about $900\,^\circ\mathrm{C}$ the equilibrium pressure reaches the air pressure of $101\,\mathrm{kPa}$; this is where the curve in the picture crosses the dashed line. $\mathrm{CO_2}$ then pushes the air out by itself and escapes from the kiln. Below this temperature the breakdown goes on only as long as the draught keeps carrying the gas away.
 6. Answer: his grandfather is right. In a closed kiln only $250\,\mathrm{g}$ to just over a kilogram of stone breaks down. A lime kiln works because it is open and heated to about $900\,^\circ\mathrm{C}$ or more.
 
-### Example 4: now you
+### Example 4: your turn
 
 We put $\mathrm{NO_2}$ with a concentration of $0.20\,\mathrm{mol/L}$ into an empty container. When the equilibrium $2\,\mathrm{NO_2} \rightleftharpoons \mathrm{N_2O_4}$ is established, we measure $[\mathrm{N_2O_4}] = 0.050\,\mathrm{mol/L}$. What is $K$ at this temperature?
 

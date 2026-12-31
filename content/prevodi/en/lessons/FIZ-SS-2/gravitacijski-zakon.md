@@ -198,7 +198,7 @@ $t_0^2 = \dfrac{4\pi^2}{G M_Z}\, r^3$, so $r = \sqrt[3]{\dfrac{G M_Z\, t_0^2}{4\
 5. Altitude above the surface: $h = 42\,140\,\mathrm{km} - 6370\,\mathrm{km} \approx 35\,800\,\mathrm{km}$, because we subtract the Earth's radius.
 6. Answer: the satellite orbits approximately $35\,800\,\mathrm{km}$ above the equator. We call such an orbit **geostationary**. That is why the satellite dish on a house looks at the same point in the sky all the time.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 In 2013 the astronaut Chris Hadfield recorded the song *Space Oddity* with a guitar on the International Space Station (ISS); the music video is often cited as the first one filmed in space. The station moves in a circle with a radius of $6790\,\mathrm{km}$ around the centre of the Earth. How fast does it fly and how long does one revolution take, i.e. one “verse” around the Earth?
 

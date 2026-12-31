@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) In the Matura, extremal problems with a quadratic function are tested only at the higher level.*
+*(Higher Level) In the Matura, extremal problems with a quadratic function are tested only at the Higher Level.*
 
 A ticket for the Saturday show at the planetarium costs $8\,€$, and $300$ of them are sold every Saturday. The manager is thinking about raising the price. A survey of visitors shows that every euro of the increase puts off $20$ people. So at $9\,€$ there would be $280$ visitors, and at $12\,€$ only $220$. Is it worth raising the price? And if it is, up to what price?
 
@@ -123,9 +123,9 @@ $P(x) = x(40 - 2x)$, where $x$ is the side perpendicular to the wall; vertex at 
 
 ### Example 2 (medium): a solar cell on a satellite wing
 
-The wing of a small satellite is a plate in the shape of a right-angled triangle with legs $8\,\text{dm}$ and $6\,\text{dm}$. A rectangular solar cell is glued onto it so that two of its sides lie on the legs and the opposite vertex lies on the hypotenuse. For which dimensions does the cell have the greatest area?
+The wing of a small satellite is a plate in the shape of a right-angled triangle with shorter sides $8\,\text{dm}$ and $6\,\text{dm}$. A rectangular solar cell is glued onto it so that two of its sides lie on these two sides and the opposite vertex lies on the hypotenuse. For which dimensions does the cell have the greatest area?
 
-**Podatki:** legs $8\,\text{dm}$ and $6\,\text{dm}$; the rectangle has two sides on the legs and one vertex on the hypotenuse
+**Podatki:** shorter sides $8\,\text{dm}$ and $6\,\text{dm}$; the rectangle has two sides on them and one vertex on the hypotenuse
 **Iščemo:** the sides $x$ and $y$ of the cell with the greatest area $P$
 
 :::formula
@@ -133,7 +133,7 @@ similar triangles: $\dfrac{y}{8 - x} = \dfrac{6}{8}$; area $P = x \cdot y$
 :::
 
 :::risba skica
-opis: A right-angled triangle with the right angle at the bottom left, a horizontal leg of 8 dm and a vertical leg of 6 dm. Inside it is a rectangle with its lower side x on the horizontal leg and its left side y on the vertical leg; its upper right vertex lies on the hypotenuse. To the right of the rectangle there is a smaller right-angled triangle with legs 8 − x and y.
+opis: A right-angled triangle with the right angle at the bottom left, a horizontal side of 8 dm and a vertical side of 6 dm. Inside it is a rectangle with its lower side x on the horizontal side and its left side y on the vertical side; its upper right vertex lies on the hypotenuse. To the right of the rectangle there is a smaller right-angled triangle with shorter sides 8 − x and y.
 območje: -1,25; -1 .. 9; 7
 enota: 30
 lik: 0; 0 -> 8; 0 -> 0; 6 | modra
@@ -149,12 +149,12 @@ napis: 4,5; 3,4 | hypotenuse | desno
 
 **Rešitev:**
 
-1. Let the side on the longer leg be $x$ (in dm) and the other one $y$. To the right of the cell there is a right-angled triangle with legs $8 - x$ and $y$. It has the same angles as the whole plate, so it is similar to it: $\dfrac{y}{8 - x} = \dfrac{6}{8}$.
+1. Let the side along the longer of the two shorter sides be $x$ (in dm) and the other one $y$. To the right of the cell there is a right-angled triangle with shorter sides $8 - x$ and $y$. It has the same angles as the whole plate, so it is similar to it: $\dfrac{y}{8 - x} = \dfrac{6}{8}$.
 2. From this $y = \dfrac{3}{4}(8 - x) = 6 - \dfrac{3}{4}x$. The relation between $x$ and $y$ is now written down.
 3. Area: $P(x) = x\left(6 - \dfrac{3}{4}x\right) = -\dfrac{3}{4}x^2 + 6x$. Domain: $0 < x < 8$.
 4. The zeros of the function are $0$ and $8$, and the vertex lies in the middle: $p = \dfrac{0 + 8}{2} = 4$. Because $a = -\dfrac{3}{4} < 0$, there is a maximum there.
 5. $y = 6 - \dfrac{3}{4} \cdot 4 = 3$ and $P(4) = 4 \cdot 3 = 12$.
-6. Answer: the cell should measure $4\,\text{dm} \times 3\,\text{dm}$, and its area is $12\,\text{dm}^2$. This is exactly half of the plate, which has $\dfrac{8 \cdot 6}{2} = 24\,\text{dm}^2$; the sides of the cell are half as long as the legs.
+6. Answer: the cell should measure $4\,\text{dm} \times 3\,\text{dm}$, and its area is $12\,\text{dm}^2$. This is exactly half of the plate, which has $\dfrac{8 \cdot 6}{2} = 24\,\text{dm}^2$; the sides of the cell are half as long as the two shorter sides of the triangle.
 
 ### Example 3 (harder): the price of a planetarium ticket
 
@@ -181,7 +181,7 @@ $R(x) = x \cdot N(x)$, where $N(x)$ is the number of visitors at the price $x$
 7. b) $N(10) = 460 - 200 = 260$ and $R(10) = 10 \cdot 260 = 2600$. At the other endpoint $R(0) = 0$, which is less.
 8. Answer: without a limit the best price is $11.50\,€$ with a revenue of $2645\,€$. With the limit they should choose the highest allowed price, $10\,€$, and earn $2600\,€$. The model is only an approximation: “$20$ people per euro” does not hold for just any price.
 
-### Example 4 – now you
+### Example 4: your turn
 
 Two numbers differ by $8$. Which numbers are they if their product is the least possible?
 
@@ -235,13 +235,13 @@ $$p = -\dfrac{b}{2a}$$
 
 ## Ponovitev
 
-*(higher level)*
+*(Higher Level)*
 
 **Formule**
-- vertex: $p = -\dfrac{b}{2a}$, $q = f(p)$ (by heart)
-- vertex form $f(x) = a(x - p)^2 + q$ (by heart)
-- $a < 0$: maximum $q$; $a > 0$: minimum $q$ (by heart)
-- on $[m, n]$: compare $f(p)$, $f(m)$, $f(n)$ (by heart)
+- vertex: $p = -\dfrac{b}{2a}$, $q = f(p)$ (learn by heart)
+- vertex form $f(x) = a(x - p)^2 + q$ (learn by heart)
+- $a < 0$: maximum $q$; $a > 0$: minimum $q$ (learn by heart)
+- on $[m, n]$: compare $f(p)$, $f(m)$, $f(n)$ (learn by heart)
 
 **Postopek**
 1. Draw a sketch and write every length in terms of $x$.
@@ -258,7 +258,7 @@ $$p = -\dfrac{b}{2a}$$
 
 ## Za maturo
 
-### Task 1 (higher level): shorter structured question, 7 marks, Paper 2 (with a calculator)
+### Task 1 (Higher Level): shorter structured question, 7 marks, Paper 2 (with a calculator)
 
 A small greenhouse has the shape of a cuboid with a square base. All $12$ edges are made of an aluminium profile, of which there is $6\,\text{m}$ altogether. The four side faces and the top face are made of glass; the base is not. Let the edge of the base be $x$ and the height of the greenhouse $h$, both in metres, and let the area of the glass be $S$.
 
@@ -279,7 +279,7 @@ c) The greenhouse must stand on a window sill $35\,\text{cm}$ deep, so $x \le 0.
 
 **Točkovanje:** a) 1 mark for $h = 1.5 - 2x$, 1 mark for deriving $S(x)$, 1 mark for $0 < x < 0.75$; b) 1 mark for $x \doteq 0.43\,\text{m}$ with a justification of the maximum, 1 mark for $S \doteq 1.29\,\text{m}^2$; c) 1 mark for justifying that the greatest area is at the right endpoint of the interval, 1 mark for $S \doteq 1.24\,\text{m}^2$ and $h = 0.8\,\text{m}$.
 
-### Task 2 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Task 2 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Two straight roads cross at a right angle at the crossroads $K$. At time $t = 0$ cyclist A is $10\,\text{km}$ north of $K$ and rides towards $K$ at a constant speed of $12\,\text{km/h}$. At time $t = 0$ cyclist B is at $K$ and rides east at a constant speed of $16\,\text{km/h}$. We measure the time $t$ in hours and the distance between the cyclists $d$ in kilometres.
 
@@ -306,7 +306,7 @@ d) After $12$ minutes cyclist A turns off the road. What is the least distance b
 ### Oral question 1
 
 :::premisli
-(higher level) Describe how we solve an extremal problem with a quadratic function, and explain the role of the domain.
+(Higher Level) Describe how we solve an extremal problem with a quadratic function, and explain the role of the domain.
 ---
 We choose a variable and use the relation from the text to express all the other quantities in terms of it. We write the quantity we are optimising as a quadratic function $f(x) = ax^2 + bx + c$. From the text we determine the domain, for example that lengths are positive. We look for the extremum at the vertex $p = -\frac{b}{2a}$, which is a maximum for $a < 0$ and a minimum for $a > 0$. If the vertex does not lie in the domain, the extremum is at an endpoint of the domain, so we compare the values at the endpoints.
 :::
@@ -314,7 +314,7 @@ We choose a variable and use the relation from the text to express all the other
 ### Oral question 2
 
 :::premisli
-(higher level) Prove that of all rectangles with the same perimeter the square has the greatest area.
+(Higher Level) Prove that of all rectangles with the same perimeter the square has the greatest area.
 ---
 Let the perimeter be $2s$, so the sum of the length and width is $s$ and the sides are $x$ and $s - x$. The area is $P(x) = x(s - x) = -x^2 + sx$. By completing the square we get $P(x) = \frac{s^2}{4} - \left(x - \frac{s}{2}\right)^2$. Because a square is not negative, $P(x) \le \frac{s^2}{4}$, and equality holds only for $x = \frac{s}{2}$. Then the other side is also $\frac{s}{2}$, so the rectangle is a square.
 :::
@@ -322,7 +322,7 @@ Let the perimeter be $2s$, so the sum of the length and width is $s$ and the sid
 ### Oral question 3
 
 :::premisli
-(higher level) Explain why the greatest value of a quadratic function on a closed interval is not always at the vertex, and give an example.
+(Higher Level) Explain why the greatest value of a quadratic function on a closed interval is not always at the vertex, and give an example.
 ---
 On a closed interval that does not contain the vertex, a quadratic function is monotonic, since on each side of the vertex it only increases or only decreases. A monotonic function has its greatest and least values at the endpoints of the interval. For $a > 0$ it is even the least value that is at the vertex, so the greatest value on a closed interval is always at one of the endpoints. For example, the function $f(x) = -x^2 + 4x$ has its vertex at $x = 2$, but on the interval $[3, 5]$ it decreases. So its greatest value on this interval is $f(3) = 3$, and its least is $f(5) = -5$.
 :::
@@ -403,11 +403,11 @@ točka: 8; 64 | T(8, 64) | nad
 ~ 9 | This is the side of the square, not the perimeter.
 > The square has the greatest area: $x^2 = 81$, $x = 9\,\text{cm}$, and the perimeter is $4 \cdot 9 = 36\,\text{cm}$.
 
-? From a plate in the shape of a right-angled triangle with legs $1.5\,\text{m}$ and $0.9\,\text{m}$ a rectangle is cut out that has two sides on the legs and a vertex on the hypotenuse. Calculate the greatest area of the rectangle in $\text{m}^2$ and round it to the nearest hundredth.
+? From a plate in the shape of a right-angled triangle with shorter sides $1.5\,\text{m}$ and $0.9\,\text{m}$ a rectangle is cut out that has two sides on them and a vertex on the hypotenuse. Calculate the greatest area of the rectangle in $\text{m}^2$ and round it to the nearest hundredth.
 = 0.34 m² | 0.01
 ~ 0.68 | This is the area of the whole triangle. The largest rectangle covers only half of it.
-~ 1.35 | This is the product of the legs, twice the area of the triangle.
-> As with the solar cell: the sides are half as long as the legs, $0.75\,\text{m}$ and $0.45\,\text{m}$, and the area is $0.75 \cdot 0.45 = 0.3375$, approximately $0.34\,\text{m}^2$.
+~ 1.35 | This is the product of the two shorter sides, twice the area of the triangle.
+> As with the solar cell: the sides are half as long as the two shorter sides, $0.75\,\text{m}$ and $0.45\,\text{m}$, and the area is $0.75 \cdot 0.45 = 0.3375$, approximately $0.34\,\text{m}^2$.
 
 ? The sum of two real numbers is $10$. For which first number $x$ is the sum of their squares $x^2 + (10 - x)^2$ least?
 - For $x = 0$ or $x = 10$, when one of the numbers is zero.

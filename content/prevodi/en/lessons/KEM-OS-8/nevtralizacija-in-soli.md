@@ -125,7 +125,7 @@ $V_\mathrm{b} = V_\mathrm{k} \cdot \dfrac{8\,\mathrm{mL}}{20\,\mathrm{mL}}$ (dir
 4. $V_\mathrm{b} = 500\,\mathrm{L} \cdot 0.4 = 200\,\mathrm{L}$.
 5. Answer: $200\,\mathrm{L}$ of milk of lime is needed. Water with dissolved calcium chloride, which is not corrosive, then flows into the river.
 
-### Example 4: now you – glass for a phone screen
+### Example 4: your turn – glass for a phone screen
 
 Glass for phone screens is strengthened by dipping it into molten potassium nitrate $\mathrm{KNO_3}$. From which acid and which base would you make this salt by neutralisation? Write the equation.
 

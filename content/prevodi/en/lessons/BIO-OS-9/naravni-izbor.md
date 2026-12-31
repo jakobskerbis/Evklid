@@ -153,7 +153,7 @@ $r = \dfrac{t}{T}$; a new species arises when individuals from the separated pop
 4. The two populations differ, but there is no evidence that they could no longer mate. That usually takes many more generations.
 5. Answer: about $30$ generations have passed. The larger head is explained by natural selection with the new food. A new species has not yet arisen.
 
-### Example 4 – now you: when you stop treatment
+### Example 4: your turn – when you stop treatment
 
 Continue Example 1. After two days of treatment only the resistant bacteria are left in the throat, say $20$. At that point the patient stops taking the antibiotic. The resistant bacteria divide every $20\,\mathrm{min}$. How many are there after $3$ hours?
 

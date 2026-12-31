@@ -138,7 +138,7 @@ $t = \dfrac{e}{I}$, then $e = I \cdot t$ in basic units
 4. $e = 0.22\,\mathrm{A} \cdot 3600\,\mathrm{s} = 792\,\mathrm{As}$.
 5. Answer: the scale can weigh for $55\,\mathrm{h}$; in that time the battery drives $792\,\mathrm{As}$ of charge. If you weigh for a few minutes a day, it lasts for several months.
 
-### Example 4: now you
+### Example 4: your turn
 
 An LED light under a kitchen cupboard is connected to a $4.5\,\mathrm{V}$ battery. The ammeter in the circuit shows $150\,\mathrm{mA}$. What does a voltmeter on the ends of the light show? How much charge flows through the light in $10\,\mathrm{min}$?
 

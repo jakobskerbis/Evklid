@@ -128,7 +128,7 @@ The colours of cabbage juice from the table; an acid and a base cancel each othe
 1. Green means a pH from $10$ to $12$: the water with lime is basic, because lime is a base.
 2. Vinegar is acidic. The acid cancels out the base, so the pH falls: blue means a pH from $8$ to $10$.
 3. Purple means a pH of about $7$: the water is neutral. This is where the decorator should stop adding vinegar.
-4. Now you: what happens if he adds a lot more vinegar?
+4. Your turn: what happens if he adds a lot more vinegar?
 
 :::premisli
 What will the pH be, and what colour will the cabbage juice be, if the decorator adds a lot more vinegar after the purple colour?
@@ -182,7 +182,7 @@ When you add a base to an acidic solution, its point moves to the right towards 
 
 The pH scale is not an ordinary ruler. Each unit means **ten times** the acidity. A solution with pH $3$ is ten times more acidic than a solution with pH $4$ and a hundred times more acidic than a solution with pH $5$, because $10 \cdot 10 = 100$. Compared with pure water, vinegar with pH $3$ is $10\,000$ times more acidic.
 
-Acidity is caused by special particles that an acid releases in water (hydrogen ions). The more of them there are, the lower the pH. Bases “catch” these particles, so the pH rises during neutralisation. Neutralisation produces a salt and water. You will learn about this in more detail in chemistry in Year 8.
+Acidity is caused by special particles that an acid releases in water (hydrogen ions). The more of them there are, the lower the pH. Bases “catch” these particles, so the pH rises during neutralisation. Neutralisation produces a salt and water. You will learn about this in more detail in chemistry in Year 8 of primary school.
 
 The body also regulates pH carefully. Gastric juice has a pH of about $2$, while blood stays between $7.35$ and $7.45$. Heartburn tablets contain a mild base that neutralises excess stomach acid.
 

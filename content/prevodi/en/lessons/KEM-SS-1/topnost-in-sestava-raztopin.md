@@ -168,7 +168,7 @@ $w_1 m_1 = w_2 m_2$; the evaporated water is $m_1 - m_2$.
 3. The difference is the evaporated water: $1000 - 132.1 = 867.9$, that is $867.9\,\mathrm{kg}$.
 4. Answer: approximately $868\,\mathrm{kg}$ of water must evaporate, almost $87\,\%$ of the mass of the seawater. That is why salt pans need a hot and windy summer.
 
-### Example 4, your turn: brine before snowfall
+### Example 4: your turn – brine before snowfall
 
 Before forecast snowfall, road workers prepare brine for the roads. They mix $300\,\mathrm{kg}$ of brine with a salt mass fraction of $25\,\%$ and $200\,\mathrm{kg}$ of brine with a mass fraction of $5\,\%$. What is the mass fraction of salt in the mixture?
 

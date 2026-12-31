@@ -12,13 +12,13 @@ First, two puzzles, without any theory yet. Write down your answers before you r
 
 **Puzzle B.** $12$ yellow and $18$ white tulips have grown in a garden. You want to use them all to make as many identical bunches as possible: each should have the same number of yellow flowers and the same number of white ones, and no flower should be left over. How many bunches do you make?
 
-The puzzles are similar, but they ask opposite things. In the first you are looking for the **smallest** number that you can divide into fours and into sixes. In the second you are looking for the **largest** number by which you can divide both $12$ and $18$. We call these the lowest common multiple and the greatest common divisor. They will soon save you work with fractions: with one you simplify a fraction in a single step, with the other you find the lowest common denominator.
+The puzzles are similar, but they ask opposite things. In the first you are looking for the **smallest** number that you can divide into fours and into sixes. In the second you are looking for the **largest** number by which you can divide both $12$ and $18$. We call these the lowest common multiple (LCM) and the highest common factor (HCF). They will soon save you work with fractions: with one you simplify a fraction in a single step, with the other you find the lowest common denominator.
 
 ## Razlaga
 
 We will build up the concepts piece by piece. After each piece there is a short question; answer it before you go on.
 
-**1. Divisor.** The number $d$ is a **divisor** of the number $a$ if dividing $a$ by $d$ leaves no remainder. We write all the divisors of a number as a set, for example $D(12)=\{1, 2, 3, 4, 6, 12\}$. There are always finitely many divisors.
+**1. Divisor.** The number $d$ is a **divisor** (factor) of the number $a$ if dividing $a$ by $d$ leaves no remainder. We write all the divisors of a number as a set, for example $D(12)=\{1, 2, 3, 4, 6, 12\}$. There are always finitely many divisors.
 
 *Preveri:* Is $7$ a divisor of $42$? *(Yes, $42:7=6$.)*
 
@@ -26,13 +26,13 @@ We will build up the concepts piece by piece. After each piece there is a short 
 
 *Preveri:* Is $54$ a multiple of $6$? *(Yes, $6\cdot 9=54$.)*
 
-**3. Greatest common divisor.** A number that divides both $a$ and $b$ is their **common divisor**. We call the largest one the **greatest common divisor** and write it $D(a, b)$.
+**3. Highest common factor.** A number that divides both $a$ and $b$ is their **common factor**. We call the largest one the **highest common factor** (HCF) and write it $D(a, b)$.
 
 Puzzle B: the number of bunches must divide both $12$ and $18$, otherwise a flower would be left over. From $D(12)=\{1, 2, 3, 4, 6, 12\}$ and $D(18)=\{1, 2, 3, 6, 9, 18\}$ the common ones are $1, 2, 3, 6$. So $D(12, 18)=6$: you make $6$ bunches, each with $2$ yellow and $3$ white tulips.
 
-*Preveri:* What is $D(8, 12)$? *(The common divisors are $1, 2, 4$, so $4$.)*
+*Preveri:* What is $D(8, 12)$? *(The common factors are $1, 2, 4$, so $4$.)*
 
-**4. Lowest common multiple.** A number that is a multiple of both $a$ and $b$ is their **common multiple**. We call the smallest one (greater than $0$) the **lowest common multiple** and write it $v(a, b)$.
+**4. Lowest common multiple.** A number that is a multiple of both $a$ and $b$ is their **common multiple**. We call the smallest one (greater than $0$) the **lowest common multiple** (LCM) and write it $v(a, b)$.
 
 Puzzle A: the first firefly flashes at $4, 8, 12, 16, 20, 24$ s, the second at $6, 12, 18, 24$ s. They first coincide at $12$ s, so $v(4, 6)=12$.
 
@@ -95,7 +95,7 @@ $D(a, b)$ = the largest element of the intersection of $D(a)$ and $D(b)$; $v(a, 
 **Rešitev:**
 
 1. Divisors: $D(16)=\{1, 2, 4, 8, 16\}$, $D(24)=\{1, 2, 3, 4, 6, 8, 12, 24\}$.
-2. The common divisors are $1, 2, 4, 8$. The largest is $8$, so $D(16, 24)=8$.
+2. The common factors are $1, 2, 4, 8$. The largest is $8$, so $D(16, 24)=8$.
 3. We write multiples until a common one appears: for $16$ they are $16, 32, 48$, for $24$ they are $24, 48$.
 4. The first common one is $48$, so $v(16, 24)=48$.
 5. Does it make sense? $D$ is not greater than the smaller number ($8\le 16$), and $v$ is not less than the larger one ($48\ge 24$).
@@ -119,7 +119,7 @@ $D$: common prime factors with the smaller power; $v$: all the prime factors wit
 3. $v$ takes the larger powers: $v(72, 108)=2^3\cdot 3^3=8\cdot 27=216$.
 4. Check: $72:36=2$, $108:36=3$, $216:72=3$, $216:108=2$, all with no remainder.
 5. b) We divide by $D=36$ to get to the end in a single step: $\dfrac{72}{108}=\dfrac{72:36}{108:36}=\dfrac{2}{3}$.
-6. c) The lowest common denominator is $v=216$. We expand: $\dfrac{5}{72}=\dfrac{15}{216}$ (because $216:72=3$) and $\dfrac{7}{108}=\dfrac{14}{216}$ (because $216:108=2$).
+6. c) The lowest common denominator is $v=216$. We write equivalent fractions: $\dfrac{5}{72}=\dfrac{15}{216}$ (because $216:72=3$) and $\dfrac{7}{108}=\dfrac{14}{216}$ (because $216:108=2$).
 7. We add the numerators: $\dfrac{15}{216}+\dfrac{14}{216}=\dfrac{29}{216}$. We cannot simplify, because $29$ is a prime number and does not divide $216$.
 8. Answer: $D=36$, $v=216$, $\dfrac{72}{108}=\dfrac{2}{3}$, the sum is $\dfrac{29}{216}$.
 
@@ -136,14 +136,14 @@ number of clusters $=D(48, 60)$
 
 **Rešitev:**
 
-1. We are dividing into equal parts and want as many parts as possible, so this is the greatest common divisor.
+1. We are dividing into equal parts and want as many parts as possible, so this is the highest common factor.
 2. Factorisation: $48=2^4\cdot 3$, $60=2^2\cdot 3\cdot 5$.
 3. The smaller powers of the common prime factors are $2^2$ and $3$; there is no five in $48$, so we do not take it. $D(48, 60)=2^2\cdot 3=12$.
 4. In each cluster there are $48:12=4$ beeches and $60:12=5$ spruces.
 5. Check: $12\cdot 4=48$ and $12\cdot 5=60$.
 6. Answer: the forester makes $12$ clusters, with $4$ beeches and $5$ spruces in each.
 
-### Example 4 – now you: weather stations
+### Example 4: your turn – weather stations
 
 A weather station in a valley sends data every $15$ minutes, a station on a hill every $20$ minutes. At 6.00 they sent data at the same time. At what time do they next send data at the same time?
 
@@ -168,9 +168,9 @@ $v(15, 20)=2^2\cdot 3\cdot 5=60$. In $60$ minutes, so at 7.00. Check: $60:15=4$ 
 
 ## Pogoste napake
 
-- **Mixing up $D$ and $v$.** For $D(12, 18)$ a pupil writes $36$, because “greatest” suggests a large number. But a divisor cannot be greater than the number it divides. Correction: $D(a, b)$ is at most as large as the smaller number, $v(a, b)$ at least as large as the larger one.
+- **Mixing up $D$ and $v$.** For $D(12, 18)$ a pupil writes $36$, because “highest” suggests a large number. But a factor cannot be greater than the number it divides. Correction: $D(a, b)$ is at most as large as the smaller number, $v(a, b)$ at least as large as the larger one.
 - **The wrong choice of prime factors.** For $v(12, 30)$ a pupil takes only the common prime factors and gets $2\cdot 3=6$. This is the procedure for $D$; the number $6$ is not even a multiple of $12$. Correction: for $v$ you take all the prime factors with the larger power, $2^2\cdot 3\cdot 5=60$.
-- **The first common divisor you find.** A pupil notices that $6$ divides both $24$ and $36$, and stops. A fraction simplified by $6$ has to be simplified once more. Correction: go through all the common divisors or use prime factors; $D(24, 36)=12$.
+- **The first common factor you find.** A pupil notices that $6$ divides both $24$ and $36$, and stops. A fraction simplified by $6$ has to be simplified once more. Correction: go through all the common factors or use prime factors; $D(24, 36)=12$.
 - **“The product is always the lowest common multiple.”** The product is indeed a common multiple, but it is the lowest only for coprime numbers. For $4$ and $6$ we have $4\cdot 6=24$, but $v(4, 6)$ is $12$. Correction: first check whether the numbers have common prime factors.
 - **The wrong concept in a word problem.** For the bunches a pupil works out $v$, because “there are two numbers in the problem”. Correction: you are dividing into equal parts, so $D$; you are waiting for the next joint event, so $v$.
 
@@ -185,7 +185,7 @@ $v(15, 20)=2^2\cdot 3\cdot 5=60$. In $60$ minutes, so at 7.00. Check: $60:15=4$ 
 
 ## Drugače: Na sliki
 
-Imagine a rectangle $18\,\text{cm}$ long and $12\,\text{cm}$ wide. You want to cover it with square tiles without gaps and without cutting. The side of a tile must divide both $18$ and $12$, so it must be a common divisor. The largest possible tile has the side $D(12, 18) = 6\,\text{cm}$. You need $18 : 6 = 3$ tiles in a row and $12 : 6 = 2$ rows, $6$ tiles altogether.
+Imagine a rectangle $18\,\text{cm}$ long and $12\,\text{cm}$ wide. You want to cover it with square tiles without gaps and without cutting. The side of a tile must divide both $18$ and $12$, so it must be a common factor. The largest possible tile has the side $D(12, 18) = 6\,\text{cm}$. You need $18 : 6 = 3$ tiles in a row and $12 : 6 = 2$ rows, $6$ tiles altogether.
 
 For the lowest common multiple, imagine two rows of tiles along a straight line. The tiles in one are $12\,\text{cm}$ long, in the other $18\,\text{cm}$. You lay both rows from the same starting line. The joints between the tiles first line up at $36\,\text{cm}$, so $v(12, 18) = 36$. Up to there you need $3$ tiles of the first kind ($3 \cdot 12 = 36$) and $2$ tiles of the second kind ($2 \cdot 18 = 36$).
 
@@ -201,13 +201,13 @@ Check: $D(12, 18) \cdot v(12, 18) = 6 \cdot 36 = 216 = 12 \cdot 18$. ✓
 
 A useful trick follows from this: if you know $D$, you can get $v = \dfrac{a \cdot b}{D}$. For coprime numbers ($D = 1$) we have $v(a, b) = a \cdot b$. For example $v(8, 15) = 120$.
 
-**Why is the $v$ of the denominators enough when adding fractions?** When the fractions are completely simplified, the common denominator must be a multiple of both denominators so that we can expand the fractions to the same denominator. The smallest such denominator is by definition $v$. Calculating with the lowest denominator means smaller numbers and less simplifying at the end.
+**Why is the $v$ of the denominators enough when adding fractions?** When the fractions are completely simplified, the common denominator must be a multiple of both denominators so that we can write equivalent fractions with the same denominator. The smallest such denominator is by definition $v$. Calculating with the lowest denominator means smaller numbers and less simplifying at the end.
 
 ## Preveri se
 
 ? Which statement is correct?
 - $D(a, b)$ can be greater than both numbers.
-~ A divisor cannot be greater than the number it divides. $D(a, b)$ is at most as large as the smaller number.
+~ A factor cannot be greater than the number it divides. $D(a, b)$ is at most as large as the smaller number.
 + $v(a, b)$ is at least as large as the larger of the two numbers.
 - Coprime numbers are always prime numbers.
 ~ They are coprime when $D(a, b)=1$. The numbers $8$ and $15$ are coprime, but neither is a prime number.
@@ -215,7 +215,7 @@ A useful trick follows from this: if you know $D$, you can get $v = \dfrac{a \cd
 
 ? What is $D(24, 36)$?
 - $6$
-~ $6$ does divide both numbers, but it is not the greatest common divisor: $12$ divides both too.
+~ $6$ does divide both numbers, but it is not the highest common factor: $12$ divides both too.
 + $12$
 - $72$
 ~ That is $v(24, 36)$: you took the larger powers. For $D$ you take the smaller ones.
@@ -239,15 +239,15 @@ A useful trick follows from this: if you know $D$, you can get $v = \dfrac{a \cd
 
 ? A gardener has $36$ tulips and $54$ daffodils. She uses them all to make as many identical bunches as possible, with no flower left over. How many bunches does she make?
 - $6$
-~ $6$ is a common divisor, but not the greatest. She can make more bunches.
+~ $6$ is a common factor, but not the highest. She can make more bunches.
 + $18$
 - $108$
 ~ That is $v(36, 54)$. There cannot be more bunches than tulips; you are dividing into equal parts, so you are looking for $D$.
 > $36=2^2\cdot 3^2$, $54=2\cdot 3^3$, $D(36, 54)=2\cdot 3^2=18$. In each bunch there are $2$ tulips and $3$ daffodils.
 
 :::simboli
-D | greatest common divisor | | | D(a, b); D(a) is the set of divisors of the number a
-v | lowest common multiple | | | D(a, b) · v(a, b) = a · b
+D | highest common factor (HCF) | | | D(a, b); D(a) is the set of divisors of the number a
+v | lowest common multiple (LCM) | | | D(a, b) · v(a, b) = a · b
 a, b | natural numbers | |
 d | divisor of a number | | | a divided by d leaves no remainder
 :::

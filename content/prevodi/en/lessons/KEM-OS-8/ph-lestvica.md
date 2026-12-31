@@ -198,7 +198,7 @@ where $c(\mathrm{H_3O^+})$ is expressed in $\mathrm{mol/L}$. For pure water at $
 
 If $c(\mathrm{H_3O^+}) = 10^{-3}\,\mathrm{mol/L}$, then $\mathrm{pH} = 3$. If $c(\mathrm{H_3O^+}) = 10^{-5}\,\mathrm{mol/L}$, then $\mathrm{pH} = 5$. The ratio of the concentrations is $\dfrac{10^{-3}}{10^{-5}} = 100$, which confirms the hundredfold difference.
 
-Note: in Year 8 we do not formally calculate with logarithms; what matters is the idea that one step on the scale means a tenfold change in concentration. The value $\mathrm{pH} = 7$ for a neutral solution holds at $25\,^\circ\mathrm{C}$.
+Note: in Year 8 of primary school we do not formally calculate with logarithms; what matters is the idea that one step on the scale means a tenfold change in concentration. The value $\mathrm{pH} = 7$ for a neutral solution holds at $25\,^\circ\mathrm{C}$.
 
 ## Preveri se
 

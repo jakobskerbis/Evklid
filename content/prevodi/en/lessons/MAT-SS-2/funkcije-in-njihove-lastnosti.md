@@ -146,7 +146,7 @@ $y = F(C)$, from this we express $C$: we get $F^{-1}$.
 4. Check: $1.8 \cdot 176.7 + 32 \approx 350$.
 5. Answer: you set the oven to approximately $177\,^\circ\mathrm{C}$, in practice to $180\,^\circ\mathrm{C}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 For $x$ pancakes Grandma uses $f(x) = 50x + 100$ millilitres of milk. A litre of milk costs $1.20\,€$, so $m$ millilitres cost $g(m) = 0.0012\,m$ euros. How much does the milk for $10$ pancakes cost?
 
@@ -227,11 +227,11 @@ $$(g \circ f)(x) = g(f(x))$$
 ## Ponovitev
 
 **Formule**
-- even: $f(-x) = f(x)$; odd: $f(-x) = -f(x)$ (by heart)
-- increasing: $x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$ (by heart)
-- $(g \circ f)(x) = g(f(x))$, first $f$ (by heart)
-- $f^{-1}$ exists only for an injective $f$; $D_{f^{-1}} = Z_f$ (by heart)
-- surjective $f\colon A \to B$: $Z_f = B$ (by heart)
+- even: $f(-x) = f(x)$; odd: $f(-x) = -f(x)$ (learn by heart)
+- increasing: $x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$ (learn by heart)
+- $(g \circ f)(x) = g(f(x))$, first $f$ (learn by heart)
+- $f^{-1}$ exists only for an injective $f$; $D_{f^{-1}} = Z_f$ (learn by heart)
+- surjective $f\colon A \to B$: $Z_f = B$ (learn by heart)
 
 **Postopek**
 1. Determine $D_f$: denominator $\neq 0$, under an even root $\ge 0$.

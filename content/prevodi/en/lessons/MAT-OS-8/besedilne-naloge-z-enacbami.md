@@ -18,22 +18,22 @@ Let us say Ana has $x$ euros. The table shows how to translate phrases into expr
 
 | Text | Expression for Bor |
 |---|---|
-| Bor has $5$ euros more than Ana. | $x + 5$ |
-| Bor has $5$ euros less than Ana. | $x - 5$ |
+| Bor has €$5$ more than Ana. | $x + 5$ |
+| Bor has €$5$ less than Ana. | $x - 5$ |
 | Bor has three times as much as Ana. | $3x$ |
 | Bor has half as much as Ana. | $\dfrac{x}{2}$ |
 
 Watch the difference: “$3$ more” means adding ($x + 3$), while “three times as much” (in everyday speech also “three times more”) means multiplying ($3x$).
 
 :::premisli
-Bor has $5$ euros less than Ana, who has $x$ euros. A classmate writes $5 - x$. Why is this not right?
+Bor has €$5$ less than Ana, who has $x$ euros. A classmate writes $5 - x$. Why is this not right?
 ---
-You have to take $5$ away from Ana's money, so $x - 5$. The expression $5 - x$ means that you take Ana's money away from $5$. If Ana has $20$ euros, Bor has $15$ euros, but the expression $5 - 20$ gives $-15$.
+You have to take $5$ away from Ana's money, so $x - 5$. The expression $5 - x$ means that you take Ana's money away from $5$. If Ana has €$20$, Bor has €$15$, but the expression $5 - 20$ gives $-15$.
 :::
 
 **2. From expressions to an equation.** An equation appears when you find a sentence in the text that says two quantities are **equal**. You can often recognise such sentences by the words “is”, “we get”, “together they have”, “measures”. You write this sentence with an equals sign.
 
-Example: “Ana and Bor have $36$ euros together. Bor has three times as much as Ana.” The expressions are $x$ (Ana) and $3x$ (Bor). The equality comes from the sentence “together they have $36$”:
+Example: “Ana and Bor have €$36$ together. Bor has three times as much as Ana.” The expressions are $x$ (Ana) and $3x$ (Bor). The equality comes from the sentence “together they have $36$”:
 
 $$x + 3x = 36$$
 
@@ -48,7 +48,7 @@ We used one condition from the text (“three times as much”) for the expressi
 5. Solve the equation.
 6. Check **against the text** and answer in a full sentence.
 
-In our example: $4x = 36$, so $x = 9$. Ana has $9$ euros and Bor $27$ euros. Check: $9 + 27 = 36$ and $27 = 3 \cdot 9$. Both conditions in the text hold.
+In our example: $4x = 36$, so $x = 9$. Ana has €$9$ and Bor €$27$. Check: $9 + 27 = 36$ and $27 = 3 \cdot 9$. Both conditions in the text hold.
 
 We check against the text, not only in the equation. If you set up the equation wrongly, its solution will pass a check in that same equation, but it will not satisfy the text.
 
@@ -130,7 +130,7 @@ In $t$ years **each** is $t$ years older. The condition in $12$ years: (father $
 6. Check against the text: today $36 = 3 \cdot 12$. In $12$ years the father will be $48$ and the son $24$ years old, and $48 = 2 \cdot 24$. It is right.
 7. Answer: the son is $12$ years old, the father $36$ years old.
 
-### Example 4: now you
+### Example 4: your turn
 
 The sum of three consecutive natural numbers is $72$. Which numbers are they? (**Consecutive** natural numbers follow each other without gaps, for example $7$, $8$, $9$.)
 

@@ -137,7 +137,7 @@ $V = \dfrac{m}{\rho}$, then $\Delta V = V_\mathrm{ice} - V_\mathrm{water}$
 4. Difference: $\Delta V = 54.3\,\mathrm{cm^3} - 50\,\mathrm{cm^3} = 4.3\,\mathrm{cm^3}$.
 5. Answer: the volume increases by approximately $4.3\,\mathrm{cm^3}$. The ice in the crack has no space, so it presses on the walls of the crack and widens it a little every winter.
 
-### Example 4 – your turn: an unknown metal
+### Example 4: your turn – an unknown metal
 
 In the school workshop the teacher heats a small piece of grey metal and writes down the temperature every minute.
 
@@ -164,7 +164,7 @@ During melting the temperature stands still at the melting point $T_\mathrm{t}$;
 
 1. From minute 2 to minute 5 the temperature stands still, although we are still heating the metal. The heat is used for the change of state: the metal is melting.
 2. So the melting point is $T_\mathrm{t} = 232\,^\circ\mathrm{C}$.
-3. Now you: find the metal in the table and calculate $\Delta T$. Then check.
+3. Your turn: find the metal in the table and calculate $\Delta T$. Then check.
 
 :::premisli
 Which metal is it, and by how much did it warm up before it started melting?

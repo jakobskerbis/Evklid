@@ -44,8 +44,8 @@ For example, $\frac{2}{7} + \frac{3}{7} = \frac{5}{7}$. We do not add the denomi
 
 **Second generalisation: different denominators.** We write Nika's calculation as a four-step method:
 
-1. Find the lowest common multiple of the denominators.
-2. Expand each fraction to this denominator.
+1. Find the lowest common multiple (LCM) of the denominators.
+2. Write each fraction as an equivalent fraction with this denominator.
 3. Add or subtract the numerators and copy the denominator.
 4. Simplify the result if possible.
 
@@ -80,13 +80,13 @@ The cyclist Matic covered $\frac{3}{8}$ of the course in the first hour of the r
 **Iščemo:** the total fraction of the course $x$
 
 :::formula
-$x = \frac{3}{8} + \frac{1}{4}$; we expand both fractions to $v(8, 4)$ and add the numerators.
+$x = \frac{3}{8} + \frac{1}{4}$; we write both as equivalent fractions with the denominator $v(8, 4)$ (v is the lowest common multiple) and add the numerators.
 :::
 
 **Rešitev:**
 
 1. The lowest common multiple is $v(8, 4) = 8$, because $8$ is already a multiple of $4$.
-2. We expand only the second fraction, by $2$: $\frac{1}{4} = \frac{1 \cdot 2}{4 \cdot 2} = \frac{2}{8}$.
+2. We only change the second fraction, multiplying its numerator and denominator by $2$: $\frac{1}{4} = \frac{1 \cdot 2}{4 \cdot 2} = \frac{2}{8}$.
 3. We add the numerators: $\frac{3}{8} + \frac{2}{8} = \frac{5}{8}$.
 4. The numbers $5$ and $8$ are coprime, so we cannot simplify the result.
 5. Answer: Matic covered $\frac{5}{8}$ of the course in two hours.
@@ -106,7 +106,7 @@ $x = \frac{5}{6} - \frac{1}{10}$; the common denominator is $v(6, 10)$.
 
 1. “Less” means subtraction: $x = \frac{5}{6} - \frac{1}{10}$.
 2. Since $6 = 2 \cdot 3$ and $10 = 2 \cdot 5$, we have $v(6, 10) = 2 \cdot 3 \cdot 5 = 30$.
-3. We expand: $\frac{5}{6} = \frac{25}{30}$ (by $5$) and $\frac{1}{10} = \frac{3}{30}$ (by $3$).
+3. We write equivalent fractions: $\frac{5}{6} = \frac{25}{30}$ (multiplying by $5$) and $\frac{1}{10} = \frac{3}{30}$ (multiplying by $3$).
 4. We subtract the numerators: $\frac{25}{30} - \frac{3}{30} = \frac{22}{30}$.
 5. We simplify by $D(22, 30) = 2$: $\frac{22}{30} = \frac{11}{15}$.
 6. Answer: Tim swam $\frac{11}{15}$ km.
@@ -133,7 +133,7 @@ $t = 3\frac{1}{4} - \left(1\frac{1}{2} + \frac{1}{3}\right)$
 7. Check by the other way (whole parts separately): $3\frac{3}{12} - 1\frac{10}{12}$. Since $\frac{3}{12}$ is less than $\frac{10}{12}$, we borrow one whole: $2\frac{15}{12} - 1\frac{10}{12} = 1\frac{5}{12}$.
 8. Answer: $1\frac{5}{12}$ hours are left for the third stage, that is $1$ hour and $25$ minutes.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A cyclist rode for $2\frac{2}{3}$ hours on Saturday and for $1\frac{3}{4}$ hours on Sunday. How long did she cycle on both days together?
 
@@ -141,7 +141,7 @@ A cyclist rode for $2\frac{2}{3}$ hours on Saturday and for $1\frac{3}{4}$ hours
 **Iščemo:** the total time $t$
 
 :::formula
-$t = 2\frac{2}{3} + 1\frac{3}{4}$; we expand the improper fractions to $v(3, 4)$.
+$t = 2\frac{2}{3} + 1\frac{3}{4}$; we write the improper fractions as equivalent fractions with the denominator $v(3, 4)$.
 :::
 
 **Rešitev:**
@@ -159,7 +159,7 @@ $\frac{53}{12} = 4\frac{5}{12}$, because $53 = 4 \cdot 12 + 5$. That is $4$ hour
 ## Pogoste napake
 
 - **Adding the denominators.** “$\frac{1}{2} + \frac{1}{3} = \frac{2}{5}$.” The denominator tells you the size of the pieces. You are adding pieces, not their sizes, and $\frac{2}{5}$ is even less than $\frac{1}{2}$. Correction: first find a common denominator, $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.
-- **Only the denominator expanded.** “I need twelfths, so $\frac{1}{4} = \frac{1}{12}$.” This gives you three times less than there was. Correction: multiply the numerator by the same number as the denominator, $\frac{1}{4} = \frac{3}{12}$.
+- **Only the denominator multiplied.** “I need twelfths, so $\frac{1}{4} = \frac{1}{12}$.” This gives you three times less than there was. Correction: multiply the numerator by the same number as the denominator, $\frac{1}{4} = \frac{3}{12}$.
 - **A mixed number as a product.** “$2\frac{3}{5} = 2 \cdot \frac{3}{5} = \frac{6}{5}$.” Between the whole part and the fraction there is a hidden $+$, not $\cdot$. Correction: $2\frac{3}{5} = 2 + \frac{3}{5} = \frac{13}{5}$.
 - **Subtracting the fractions the wrong way round.** For $4\frac{2}{6} - 2\frac{3}{6}$ a pupil says: “$\frac{2}{6} - \frac{3}{6}$ doesn't work, so I'll calculate $\frac{3}{6} - \frac{2}{6}$” and gets $2\frac{1}{6}$. But you have to subtract $\frac{3}{6}$, not $\frac{2}{6}$. Correction: borrow one whole, $3\frac{8}{6} - 2\frac{3}{6} = 1\frac{5}{6}$.
 - **The borrowed whole also stays in the whole part.** “$4\frac{2}{6} = 4\frac{8}{6}$.” You added $\frac{6}{6} = 1$ to the fraction but took nothing from the whole part, so the number grew by $1$. Correction: when you borrow one whole, reduce the whole part by $1$, $4\frac{2}{6} = 3\frac{8}{6}$.
@@ -167,8 +167,8 @@ $\frac{53}{12} = 4\frac{5}{12}$, because $53 = 4 \cdot 12 + 5$. That is $4$ hour
 ## Povzetek
 
 - With equal denominators we add or subtract the numerators; the denominator stays.
-- With different denominators we first expand the fractions to a common denominator (best of all, the lowest common multiple of the denominators).
-- We always expand the numerator and the denominator by the same number.
+- With different denominators we first write equivalent fractions with a common denominator (best of all, the LCM of the denominators).
+- We always multiply the numerator and the denominator by the same number.
 - A mixed number is a sum: $a\frac{b}{c} = a + \frac{b}{c} = \frac{a \cdot c + b}{c}$.
 - With mixed numbers we convert to improper fractions or work with the whole parts and the fractions separately; when subtracting, we borrow one whole if necessary and reduce the whole part by $1$.
 - We simplify the result, and write an improper fraction as a mixed number.
@@ -191,7 +191,7 @@ It is similar with time: an hour and three quarters ($1\frac{3}{4}$ h) and anoth
 
 ## Drugače: Bolj natančno
 
-Why can we expand a fraction without changing its value? Because expanding means multiplying by $1$ in the form $\frac{k}{k}$:
+Why can we multiply the numerator and the denominator by the same number without changing the value? Because this means multiplying the fraction by $1$ in the form $\frac{k}{k}$:
 
 $$\frac{a}{b} = \frac{a}{b} \cdot \frac{k}{k} = \frac{a \cdot k}{b \cdot k}$$
 
@@ -228,8 +228,8 @@ In general: $\frac{a}{b} + \frac{c}{d} = \frac{a \cdot d + c \cdot b}{b \cdot d}
 - The result will be wrong, because $24$ is not the lowest common multiple.
 ~ Any common multiple of the denominators works. The lowest one is just the most convenient, because the numbers are smaller.
 - The result will be twice as large.
-~ Expanding does not change the value of the fractions, so the sum does not change either. Only the way it is written changes.
-- You cannot do this, because $\frac{1}{6}$ cannot be expanded to $24$.
+~ Writing equivalent fractions does not change their value, so the sum does not change either. Only the way it is written changes.
+- You cannot do this, because $\frac{1}{6}$ cannot be written as an equivalent fraction with the denominator $24$.
 ~ It can: $24 : 6 = 4$, so $\frac{1}{6} = \frac{4}{24}$.
 > $\frac{1}{4} = \frac{6}{24}$ and $\frac{1}{6} = \frac{4}{24}$, the sum is $\frac{10}{24} = \frac{5}{12}$. Every common denominator gives the right result; with the lowest one there is just less simplifying.
 
@@ -237,7 +237,7 @@ In general: $\frac{a}{b} + \frac{c}{d} = \frac{a \cdot d + c \cdot b}{b \cdot d}
 - $\frac{5}{7}$ of an hour
 ~ You added the numerators and the denominators. You must first convert quarters and thirds to twelfths.
 - $\frac{5}{12}$ of an hour
-~ You expanded only the denominators ($\frac{3}{12} + \frac{2}{12}$). You must multiply the numerators too: $\frac{9}{12}$ and $\frac{8}{12}$.
+~ You multiplied only the denominators ($\frac{3}{12} + \frac{2}{12}$). You must multiply the numerators too: $\frac{9}{12}$ and $\frac{8}{12}$.
 + $1\frac{5}{12}$ hours
 > $v(4, 3) = 12$, $\frac{3}{4} = \frac{9}{12}$ and $\frac{2}{3} = \frac{8}{12}$. The sum is $\frac{17}{12} = 1\frac{5}{12}$ hours, that is $1$ hour and $25$ minutes.
 
@@ -254,8 +254,8 @@ In general: $\frac{a}{b} + \frac{c}{d} = \frac{a \cdot d + c \cdot b}{b \cdot d}
 :::simboli
 a, b | numerators of the fractions | | | in a/b = a · k / (b · k), b is the denominator; in a mixed number, a is the whole part
 c | common denominator | | | c ≠ 0; in a/b + c/d, c is a numerator
-k | the number by which we expand a fraction | | | k ≠ 0
+k | the number by which we multiply the numerator and the denominator | | | k ≠ 0
 x | the fraction of the course we are looking for | | | in Example 2, Tim's distance
 t | the time left for the third stage | | h | in Example 4, the total cycling time
-v | lowest common multiple of the denominators | | | lowest common denominator
+v | lowest common multiple (LCM) of the denominators | | | lowest common denominator
 :::

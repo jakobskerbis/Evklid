@@ -47,7 +47,7 @@ The plaster from the table has base $10\,\text{cm}$ and height $12\,\text{cm}$. 
 Each piece has base $5\,\text{cm}$ and the same height $12\,\text{cm}$, so its area is $\dfrac{5 \cdot 12}{2} = 30\,\text{cm}^2$, half of $60\,\text{cm}^2$. The pieces are right-angled triangles.
 :::
 
-**Right-angled triangle.** The legs are perpendicular, so one leg is simply the height on the other. Only here may you multiply two sides: $p = \dfrac{a \cdot b}{2}$, where $a$ and $b$ are the legs.
+**Right-angled triangle.** The two shorter sides (legs) are perpendicular, so one is simply the height on the other. Only here may you multiply two sides: $p = \dfrac{a \cdot b}{2}$, where $a$ and $b$ are the two shorter sides.
 
 **Obtuse-angled triangle.** The heights on the sides next to the obtuse angle fall outside the triangle, on the extension of the side. The formula is still true, but you have to measure the height to the extension.
 
@@ -65,21 +65,21 @@ The base stays the same, and the vertex is at the same height above it all the t
 
 ### Example 1: a triangular bandage
 
-A triangular bandage from a first-aid cabinet is a right-angled triangle. The legs measure $96\,\text{cm}$, the hypotenuse approximately $136\,\text{cm}$. How much tape do you need to edge the bandage, and how much fabric is in it?
+A triangular bandage from a first-aid cabinet is a right-angled triangle. The two shorter sides measure $96\,\text{cm}$, the hypotenuse approximately $136\,\text{cm}$. How much tape do you need to edge the bandage, and how much fabric is in it?
 
-**Podatki:** legs $a = 96\,\text{cm}$, $b = 96\,\text{cm}$, hypotenuse $c = 136\,\text{cm}$
+**Podatki:** shorter sides $a = 96\,\text{cm}$, $b = 96\,\text{cm}$, hypotenuse $c = 136\,\text{cm}$
 **Iščemo:** the perimeter $o$ (tape) and the area $p$ (fabric)
 
 :::formula
 $o = a + b + c$
 
-Right-angled triangle: $p = \dfrac{a \cdot b}{2}$ ($a$, $b$ legs)
+Right-angled triangle: $p = \dfrac{a \cdot b}{2}$ ($a$, $b$ the two shorter sides)
 :::
 
 **Rešitev:**
 
 1. The tape goes along the edge, so we work out the perimeter: $o = 96 + 96 + 136 = 328\,\text{cm}$.
-2. The legs are perpendicular, so one is the height on the other: $p = \dfrac{96 \cdot 96}{2} = 4608\,\text{cm}^2$.
+2. The two shorter sides are perpendicular, so one is the height on the other: $p = \dfrac{96 \cdot 96}{2} = 4608\,\text{cm}^2$.
 3. Answer: you need $328\,\text{cm}$ of tape, and there is $4608\,\text{cm}^2$ of fabric in the bandage.
 
 ### Example 2: an elbow plaster, the height outside
@@ -122,7 +122,7 @@ $p = \dfrac{a \cdot v_a}{2}$, so $v_a = \dfrac{2 \cdot p}{a}$
 4. Check: $\dfrac{50 \cdot 30}{2} = 750$. ✓
 5. Answer: the cushion must be $30\,\text{cm}$ high.
 
-### Example 4: now you
+### Example 4: your turn
 
 A plaster has the shape of an isosceles triangle. The perimeter measures $16\,\text{cm}$, the base $c = 6\,\text{cm}$, the height on the base $v_c = 4\,\text{cm}$. How long is each of the equal sides, and what is the area?
 
@@ -148,7 +148,7 @@ Equal side: $10 : 2 = 5\,\text{cm}$. Area: $p = \dfrac{6 \cdot 4}{2} = 12\,\text
 
 ## Pogoste napake
 
-- **Two sides instead of a side and a height.** The calculation $\dfrac{13 \cdot 13}{2}$ looks sensible, but a slanting side is not the height. The rule $\dfrac{a \cdot b}{2}$ applies only to the legs of a right-angled triangle. Correction: always find the height that falls on the chosen base.
+- **Two sides instead of a side and a height.** The calculation $\dfrac{13 \cdot 13}{2}$ looks sensible, but a slanting side is not the height. The rule $\dfrac{a \cdot b}{2}$ applies only to the two shorter sides of a right-angled triangle. Correction: always find the height that falls on the chosen base.
 - **Forgetting to divide by 2.** The product $a \cdot v_a$ is the area of the whole rectangle around the triangle. The triangle is only half of it.
 - **“A longer edge, a larger area.”** Perimeter and area are not linked so simply: a wide, low plaster can have a longer edge and an equal or even smaller area. Correction: for the area look at the base and the height, not at the perimeter.
 - **A height that does not belong to the base.** In an obtuse-angled triangle pupils multiply the height that falls on the extension of the side $a$ by some other side. The height and the base must be a pair.
@@ -159,7 +159,7 @@ Equal side: $10 : 2 = 5\,\text{cm}$. Area: $p = \dfrac{6 \cdot 4}{2} = 12\,\text
 - Perimeter of a triangle: $o = a + b + c$, in units of length.
 - Area: $p = \dfrac{a \cdot v_a}{2} = \dfrac{b \cdot v_b}{2} = \dfrac{c \cdot v_c}{2}$, in square units.
 - The base and the height must be corresponding; a slanting side is not the height.
-- Right-angled triangle: $p = \dfrac{a \cdot b}{2}$, where $a$, $b$ are the legs.
+- Right-angled triangle: $p = \dfrac{a \cdot b}{2}$, where $a$, $b$ are the two shorter sides.
 - In an obtuse-angled triangle the height can fall on the extension of a side.
 - You get an unknown height or base from $a \cdot v_a = 2p$.
 - An edge (tape, fence, seam) is a perimeter; a surface (fabric, skin, paint) is an area.
@@ -168,7 +168,7 @@ Equal side: $10 : 2 = 5\,\text{cm}$. Area: $p = \dfrac{6 \cdot 4}{2} = 12\,\text
 
 At a first-aid camp Nika got a square cloth with side $96\,\text{cm}$. The instructor cut it along the diagonal and said: “Now you have two triangular bandages for two arms in a sling.”
 
-Nika thought: the square has $96 \cdot 96 = 9216\,\text{cm}^2$ of fabric. The bandages are identical, so each has half, $4608\,\text{cm}^2$. In this bandage the legs are the sides of the square, so they are also the base and the height.
+Nika thought: the square has $96 \cdot 96 = 9216\,\text{cm}^2$ of fabric. The bandages are identical, so each has half, $4608\,\text{cm}^2$. In this bandage the two shorter sides are the sides of the square, so they are also the base and the height.
 
 Then she was given a plaster with a strange, obtuse-angled shape. Here no side was perpendicular to another. Nika placed a ruler perpendicular to the longest side and measured how high the opposite vertex was. She drew a rectangle with the same bottom and this height and saw that the plaster fills exactly half of the rectangle. Since then she has first asked about every triangle: “How high is the vertex above the bottom?”
 
@@ -245,8 +245,8 @@ The area is the same in all the rows, but the perimeter grows, because the sum o
 
 :::simboli
 o | perimeter of the triangle | o = a + b + c | | isosceles with base c: o = c + 2a
-p | area of the triangle | p = \frac{a \cdot v_a}{2} | | right-angled: p = a · b : 2 (a, b legs)
-a, b | sides of the triangle | | | in a right-angled triangle the legs; in Example 4 a is one of the equal sides
+p | area of the triangle | p = \frac{a \cdot v_a}{2} | | right-angled: p = a · b : 2 (a, b the two shorter sides)
+a, b | sides of the triangle | | | in a right-angled triangle the two shorter sides; in Example 4 a is one of the equal sides
 c | third side | | | in Example 4 the base of the isosceles triangle
 v_a | height on the side a | v_a = \dfrac{2 \cdot p}{a} |
 v_b | height on the side b | |

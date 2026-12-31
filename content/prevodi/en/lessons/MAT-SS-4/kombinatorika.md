@@ -130,7 +130,7 @@ $\binom{6}{3} \cdot \binom{4}{2}$, then we multiply by $P_5 = 5!$
 5. Two successive steps again: $120 \cdot 120 = 14\,400$ trips.
 6. Answer: (a) $120$ selections of places, (b) $14\,400$ different trips.
 
-### Example 4: now you
+### Example 4: your turn
 
 On an airline's map every city is connected to every other by exactly one direct route. There are $45$ routes. How many cities are on the map?
 
@@ -211,11 +211,11 @@ $$P_n^{k_1, \ldots, k_r} = \frac{n!}{k_1! \cdots k_r!}$$
 ## Ponovitev
 
 **Formule**
-- Successive choices $m \cdot n$, separate cases $m + n$ (by heart)
-- $P_n = n!$, $0! = 1$ (by heart)
-- $V_n^k = \frac{n!}{(n-k)!}$, with repetition $n^k$ (by heart)
-- $C_n^k = \binom{n}{k} = \frac{n!}{k!\,(n-k)!}$ (by heart)
-- $P_n^{k_1, \ldots, k_r} = \frac{n!}{k_1! \cdots k_r!}$ (by heart)
+- Successive choices $m \cdot n$, separate cases $m + n$ (learn by heart)
+- $P_n = n!$, $0! = 1$ (learn by heart)
+- $V_n^k = \frac{n!}{(n-k)!}$, with repetition $n^k$ (learn by heart)
+- $C_n^k = \binom{n}{k} = \frac{n!}{k!\,(n-k)!}$ (learn by heart)
+- $P_n^{k_1, \ldots, k_r} = \frac{n!}{k_1! \cdots k_r!}$ (learn by heart)
 
 **Postopek**
 1. Ask yourself: all the elements or only some?
@@ -268,7 +268,7 @@ d) In how many ways can they choose a class president, a vice-president and a tr
 :::premisli
 What is a variation of class $k$ from $n$ elements, and how do we calculate the number of variations without repetition and with repetition?
 ---
-A variation of class $k$ from $n$ elements is an ordered selection of $k$ elements out of $n$ elements, where the order matters. If the elements may not repeat (then $k \le n$), the number of variations is $V_n^k = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$. If the elements may repeat, all $n$ elements are available for each of the $k$ choices, so the number of variations is $n^k$. Both formulae follow from the fundamental counting principle, since we choose element by element and multiply the possibilities.
+A variation of class $k$ from $n$ elements is an ordered selection of $k$ elements out of $n$ elements, where the order matters. If the elements may not repeat (then $k \le n$), the number of variations is $V_n^k = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$. If the elements may repeat, all $n$ elements are available for each of the $k$ choices, so the number of variations is $n^k$. Both formulas follow from the fundamental counting principle, since we choose element by element and multiply the possibilities.
 :::
 
 ### Oral question 2

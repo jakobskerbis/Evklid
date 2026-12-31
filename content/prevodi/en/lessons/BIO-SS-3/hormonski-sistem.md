@@ -126,7 +126,7 @@ carbohydrates $= 0.75 \cdot 80\,\mathrm{g} + 15\,\mathrm{g}$, units $= \dfrac{\t
 3. Units: $\dfrac{75\,\mathrm{g}}{10\,\mathrm{g}} = 7.5$ E.
 4. Answer: Ana needs $7.5$ units of insulin. Her beta cells do not release insulin, so she has to add it herself. The real dose is always set by a doctor; this is only an exercise.
 
-### Example 4: now you
+### Example 4: your turn
 
 Luka was cooking all morning and forgot about breakfast. His blood glucose fell from $5\,\mathrm{mmol/L}$ to $3.5\,\mathrm{mmol/L}$. Which hormone is acting now, and how many grams of glucose must the liver release into $5\,\mathrm{L}$ of blood for the concentration to return to $5\,\mathrm{mmol/L}$? The molar mass of glucose is $180\,\mathrm{g/mol}$.
 

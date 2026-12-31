@@ -116,7 +116,7 @@ Two direct proportions one after the other: first the distance in real life $y =
 
 Lana will walk for $5$ hours and $15$ minutes.
 
-### Example 4: now you
+### Example 4: your turn
 
 The graph of a car's fuel consumption is a line through the origin and the point $(150, 9)$: for $150\,\text{km}$ the car uses $9$ litres. How many litres does it use for $350\,\text{km}$?
 

@@ -240,7 +240,7 @@ $\Delta W_n = \dfrac{3}{2}\,\dfrac{m}{M}\,R\,\Delta T$, $A = -\dfrac{m}{M}R\,\De
 5. Check: $c_p = 5R/(2M)$ is approximately $5194\,\mathrm{J/(kg\,K)}$, so $Q = m c_p \Delta T \approx 41.6\,\mathrm{kJ}$.
 6. Answer: the internal energy increases by $24.9\,\mathrm{kJ}$, the helium receives work $A \approx -16.6\,\mathrm{kJ}$ (which means that it gives out $16.6\,\mathrm{kJ}$ of work), and the Sun gives it $41.6\,\mathrm{kJ}$ of heat. In a rigid steel cylinder $24.9\,\mathrm{kJ}$ would be enough for the same heating.
 
-### Example 4 – now it's your turn: an air pump on the station (advanced topic, Matura Paper 2)
+### Example 4: your turn – an air pump on the station (advanced topic, Matura Paper 2)
 
 In the cylinder of a pump on the station there are $2.0\,\mathrm{L}$ of air at a pressure of $1.0 \cdot 10^5\,\mathrm{Pa}$. We slowly push the piston in so that the air has only $1.0\,\mathrm{L}$ left, while the temperature stays $300\,\mathrm{K}$. In doing so the air receives $139\,\mathrm{J}$ of work. What is the final pressure and how much heat does the air exchange with its surroundings?
 

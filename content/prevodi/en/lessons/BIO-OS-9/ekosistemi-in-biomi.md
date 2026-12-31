@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Maja is buying food for a three-day camp. For $20$ pupils she has $300$ €. A kilogram of dried beans costs about $3$ €, a kilogram of beef about $15$ €. If meat were the main dish at every meal, the money would run out before the end of the camp.
+Maja is buying food for a three-day camp. For $20$ pupils she has €$300$. A kilogram of dried beans costs about €$3$, a kilogram of beef about €$15$. If meat were the main dish at every meal, the money would run out before the end of the camp.
 
 Why is meat so much more expensive? A cow is not a machine that turns a kilogram of feed into a kilogram of meat: it uses most of the energy for respiration, movement and heat. The answer lies in how energy flows through an ecosystem. The same knowledge explains why an abandoned meadow turns into a forest and why there are no trees in the tundra.
 
@@ -161,7 +161,7 @@ $t = \dfrac{E}{D}$, for meat $E_{\mathrm{m}} = p \cdot E_{\mathrm{p}}$
 
 1. Bread: a person eats the wheat directly, so gets all of its energy. $t_{\mathrm{k}} = \dfrac{30\,000\,\mathrm{kJ}}{10\,000\,\mathrm{kJ}} = 3$ days.
 2. Chickens: only a tenth passes into the meat, because chickens use most of the energy for living. $E_{\mathrm{m}} = 0.1 \cdot 30\,000\,\mathrm{kJ} = 3000\,\mathrm{kJ}$.
-3. Now you: calculate how many days the meat is enough for, and say what this means for Maja's shopping.
+3. Your turn: calculate how many days the meat is enough for, and say what this means for Maja's shopping.
 
 :::premisli
 What is $t_{\mathrm{m}}$, and what does it tell us about the price of meat?

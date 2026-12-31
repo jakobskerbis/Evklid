@@ -120,7 +120,7 @@ $S = \dfrac{e \cdot f}{2}$, $o = 2(a + b)$
 5. Perimeter: $o = 2 \cdot (25 + 52) = 2 \cdot 77 = 154\,\text{cm}$. We do not count the diagonals in the perimeter, because they are not on the edge.
 6. Answer: the lengthwise stick is $63\,\text{cm}$ long, and we need $154\,\text{cm}$ of tape.
 
-### Example 4: now you
+### Example 4: your turn
 
 A pond in the shape of a rhombus has frozen over. The side of the rhombus measures $10\,\text{m}$, and the diagonals $16\,\text{m}$ and $12\,\text{m}$. What is the area of the ice, and what is the distance between opposite sides of the rhombus (the height)?
 

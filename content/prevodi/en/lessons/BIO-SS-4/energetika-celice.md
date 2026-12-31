@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Why does an LED lamp for growing basil glow purple rather than white? It emits mainly blue and red light and only a little green. The buyer would have to pay for green light, but the plant would use little of it. And a second question: how does a sandwich costing $3$ euros give you enough energy to cycle $20\,\mathrm{km}$ in the afternoon?
+Why does an LED lamp for growing basil glow purple rather than white? It emits mainly blue and red light and only a little green. The buyer would have to pay for green light, but the plant would use little of it. And a second question: how does a sandwich costing €$3$ give you enough energy to cycle $20\,\mathrm{km}$ in the afternoon?
 
 Both questions lead to the same place: where does a cell get ATP, the currency with which it pays for all its work? In muscle and in a leaf it is made by the same machine, **ATP synthase**. It is driven by protons flowing through a membrane. In your muscles it sits in the membrane of the mitochondrion, in a basil leaf in the membrane of the chloroplast.
 

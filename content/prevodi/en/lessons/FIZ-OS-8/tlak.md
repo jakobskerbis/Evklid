@@ -142,7 +142,7 @@ First $p = \rho \, g \, h$, then from $p = \dfrac{F}{S}$ it follows that $F = p 
 4. $F = 15\,000 \cdot 0.002 = 30\,\mathrm{N}$.
 5. Answer: the water presses on the plug with a force of $30\,\mathrm{N}$, about the same as the weight of an object with a mass of $3\,\mathrm{kg}$. That is why the plug must be fitted well.
 
-### Example 4 – now you: how high is the water tower?
+### Example 4: your turn – how high is the water tower?
 
 A manometer on a water pipe in a cellar shows a hydrostatic pressure of $150\,000\,\mathrm{Pa}$. How high above the cellar is the water surface in the water tower?
 

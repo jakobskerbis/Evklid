@@ -139,7 +139,7 @@ $2n = k \cdot x$, so $x = \dfrac{2n}{k}$
 3. Meiosis would have to split $33$ chromosomes into two equal halves: $\dfrac{33}{2} = 16.5$. This is not a whole number. Of three identical chromosomes, two go into one cell and one into the other, so the gametes have the wrong number of chromosomes.
 4. Answer: a set has $11$ chromosomes, the wild banana $22$. The cultivated banana makes almost no working gametes, so it has no seeds; it is propagated by shoots.
 
-### Example 4: now you
+### Example 4: your turn
 
 The garden strawberry is octoploid: it has $8$ sets and $56$ chromosomes. How many chromosomes are there in one set and how many in its gamete?
 

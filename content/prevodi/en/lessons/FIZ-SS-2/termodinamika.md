@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Ana's family heat their home with a wood-burning stove. In an online shop Ana finds a device for $79$ €: a small heat engine that you place on the hot plate of the stove and that drives a generator for charging phones. The advert promises: “Turns $500\,\mathrm{W}$ of heat into $200\,\mathrm{W}$ of electric power!”
+Ana's family heat their home with a wood-burning stove. In an online shop Ana finds a device for €$79$: a small heat engine that you place on the hot plate of the stove and that drives a generator for charging phones. The advert promises: “Turns $500\,\mathrm{W}$ of heat into $200\,\mathrm{W}$ of electric power!”
 
 The plate of the stove is at about $127\,^\circ\mathrm{C}$, the room is at $27\,^\circ\mathrm{C}$. Ana wonders whether the promise is possible at all or whether she would be throwing her money away.
 
@@ -169,11 +169,11 @@ $\eta = \dfrac{P}{P_1}$, $\eta_{\max} = 1 - \dfrac{T_2}{T_1}$, $P_{\max} = \eta_
 4. Maximum power: $P_{\max} = 0.25 \cdot 500\,\mathrm{W} = 125\,\mathrm{W}$. A real little engine with a generator gives considerably less.
 5. Answer: the advert promises $40\,\%$, but the second law allows at most $25\,\%$, or $125\,\mathrm{W}$. The promise is impossible, so the advert is not to be trusted and Ana will do better to save her money.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
-During one hour of driving, a car engine receives $180\,\mathrm{MJ}$ of heat from burnt petrol and gives off $126\,\mathrm{MJ}$ to the surroundings (exhaust, radiator). The petrol for this hour costs $9$ €. What is the efficiency of the engine, and how many euros of this $9$ € are really turned into work?
+During one hour of driving, a car engine receives $180\,\mathrm{MJ}$ of heat from burnt petrol and gives off $126\,\mathrm{MJ}$ to the surroundings (exhaust, radiator). The petrol for this hour costs €$9$. What is the efficiency of the engine, and how many euros of this €$9$ are really turned into work?
 
-**Podatki:** $Q_1 = 180\,\mathrm{MJ}$, $Q_2 = 126\,\mathrm{MJ}$, price of the petrol $9$ €
+**Podatki:** $Q_1 = 180\,\mathrm{MJ}$, $Q_2 = 126\,\mathrm{MJ}$, price of the petrol €$9$
 **Iščemo:** the efficiency $\eta$ and the part of the price that goes into work
 
 :::formula
@@ -189,7 +189,7 @@ $A = Q_1 - Q_2$, $\eta = \dfrac{A}{Q_1}$
 :::premisli
 What are $\eta$ and the part of the price that drives the car?
 ---
-$\eta = \dfrac{54\,\mathrm{MJ}}{180\,\mathrm{MJ}} = 0.30$, i.e. $30\,\%$. The part that goes into work is $0.30 \cdot 9 = 2.70$ €, and the remaining $6.30$ € leaves as heat through the exhaust and the radiator.
+$\eta = \dfrac{54\,\mathrm{MJ}}{180\,\mathrm{MJ}} = 0.30$, i.e. $30\,\%$. The part that goes into work is $0.30 \cdot 9 = 2.70$ euros, and the remaining €$6.30$ leaves as heat through the exhaust and the radiator.
 :::
 
 ## Pogoste napake
@@ -270,15 +270,15 @@ The analogy has a limit: in a mill the water stays water, but in a heat engine p
 ~ $88\,\%$ is far too high for such an engine; the temperature must be in kelvins.
 > The temperatures must be in kelvins: $\eta_{\max} = 1 - \dfrac{300}{500} = 0.40$, i.e. $40\,\%$.
 
-? You pay $50$ € for petrol for a month of driving, and the engine has an efficiency of $25\,\%$. How many euros' worth of petrol are turned into the work of the engine?
+? You pay €$50$ for petrol for a month of driving, and the engine has an efficiency of $25\,\%$. How many euros' worth of petrol are turned into the work of the engine?
 - $37.50$ €
-~ This is the part that leaves as heat: $0.75 \cdot 50$ €.
+~ This is the part that leaves as heat: $0.75 \cdot 50$ euros.
 - $50$ €
 ~ This would mean an efficiency of $100\,\%$, which is not possible.
 + $12.50$ €
 - $25$ €
-~ $25\,\%$ is not $25$ €; the efficiency is a fraction of the price.
-> The part that goes into work is $\eta \cdot 50$ € $= 0.25 \cdot 50$ € $= 12.50$ €; the rest leaves as heat.
+~ $25\,\%$ is not €$25$; the efficiency is a fraction of the price.
+> The part that goes into work is $\eta \cdot 50$ $= 0.25 \cdot 50$ $= 12.50$ euros; the rest leaves as heat.
 
 ? A gas in a cylinder expands from $2.0\,\mathrm{L}$ to $5.0\,\mathrm{L}$ at a constant pressure of $1.0 \cdot 10^5\,\mathrm{Pa}$ and receives $800\,\mathrm{J}$ of heat in the process. What is the change of its internal energy?
 = 500 J | 1

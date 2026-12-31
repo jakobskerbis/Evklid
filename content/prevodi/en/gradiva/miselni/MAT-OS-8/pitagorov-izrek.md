@@ -3,8 +3,8 @@ izvirnik: d36db39cf509
 avtor: AI
 stanje: osnutek
 ---
-- Legs and hypotenuse
-  - the legs $a$, $b$ enclose the right angle
+- Shorter sides and hypotenuse
+  - the shorter sides $a$, $b$ enclose the right angle
   - the hypotenuse $c$ is opposite the right angle, the longest side
 - Squares on the sides
   - $9 + 16 = 25$ for the triangle $3$, $4$, $5$
@@ -15,11 +15,11 @@ stanje: osnutek
 - Finding the hypotenuse
   - $c = \sqrt{a^2 + b^2}$
   - mistake: root forgotten, $c = 100$ instead of $10$
-- Finding a leg
+- Finding a shorter side
   - $a = \sqrt{c^2 - b^2}$
-  - a leg is always shorter than the hypotenuse
+  - it is always shorter than the hypotenuse
 - Irrational result
-  - legs $1$ and $1$: $c = \sqrt{2} \approx 1.41$
+  - shorter sides $1$ and $1$: $c = \sqrt{2} \approx 1.41$
   - we round to cm or mm
 - Converse of the theorem
   - $a^2 + b^2 = c^2$ means a right angle

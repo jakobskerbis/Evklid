@@ -296,7 +296,7 @@ napis: 23; 7 | U_{AB} = 16 V | desno
 napis: 2,2; 6,6 | + | desno
 :::
 
-### Example 4 – now it's your turn
+### Example 4: your turn
 
 On a bus there is a charging station next to the seat with a $5\,\text{V}$ output. Two phones are connected to it in parallel: a phone with navigation switched on, which draws $2\,\text{A}$, and your sister's phone, which charges at $1\,\text{A}$. How much energy does the station supply in one hour of travel?
 
@@ -311,7 +311,7 @@ $I = I_1 + I_2$, $P = U \cdot I$, $A = P \cdot t$
 
 1. The devices are connected in parallel, so both have a voltage of $5\,\text{V}$.
 2. Total current by Kirchhoff's first law: $I = 2\,\text{A} + 1\,\text{A} = 3\,\text{A}$. Why: the currents of the two branches join at the junction of the station.
-3. Now it's your turn: calculate the total power and then the energy in one hour.
+3. Your turn: calculate the total power and then the energy in one hour.
 
 :::premisli
 What is the energy?

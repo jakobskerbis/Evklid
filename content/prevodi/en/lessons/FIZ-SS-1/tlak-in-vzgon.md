@@ -239,7 +239,7 @@ The body floats: $F_v = F_g$, so $\rho_t\,g\,V_i = \rho\,g\,V$ and $\dfrac{V_i}{
 
 Answer: the iceberg has a volume of approximately $20\,000\,\text{m}^3$ and a mass of about $18\,000$ tonnes, although we see only $2000\,\text{m}^3$ above the water.
 
-### Example 4 – your turn: a watermelon from the market
+### Example 4: your turn – a watermelon from the market
 
 At the market you buy a watermelon with a mass of $6.0\,\text{kg}$. At home you cool it in a trough of water, where it floats. What volume of the watermelon is below the surface?
 

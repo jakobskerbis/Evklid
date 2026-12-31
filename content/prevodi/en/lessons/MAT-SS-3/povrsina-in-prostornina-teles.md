@@ -81,7 +81,7 @@ The side $\frac{a}{2}$ reaches to the midpoint of an edge, $\frac{a\sqrt{2}}{2}$
 
 The inclination of a lateral face is the angle between two planes. We measure it between two line segments that are both perpendicular to the common base edge: in the base this is $\frac{a}{2}$, in the lateral face $v_s$. That is why it involves $v_s$ and not the lateral edge. From the table we read off $\tan\alpha = \frac{2v}{a}$ and $\tan\varphi = \frac{2v}{a\sqrt{2}}$. Because half the diagonal is longer than half the edge, a lateral edge is always less steep than a lateral face: $\varphi < \alpha$.
 
-In a cone the axial section is an isosceles triangle with legs $s$ and base $2r$. The slant height makes an angle $\alpha$ with the base, for which $\cos\alpha = \frac{r}{s}$ and $\tan\alpha = \frac{v}{r}$. The angle at the apex of the axial section is $180^\circ - 2\alpha$.
+In a cone the axial section is an isosceles triangle with equal sides $s$ and base $2r$. The slant height makes an angle $\alpha$ with the base, for which $\cos\alpha = \frac{r}{s}$ and $\tan\alpha = \frac{v}{r}$. The angle at the apex of the axial section is $180^\circ - 2\alpha$.
 
 ## Rešeni primeri
 
@@ -155,7 +155,7 @@ $V = \dfrac{\pi r^2 v}{3} + \dfrac{1}{2} \cdot \dfrac{4\pi r^3}{3}$, $P = \pi r 
 6. Together: $15\pi + 18\pi = 33\pi \approx 103.67\,\text{cm}^2$. We do not count the circular base of the cone, because it is covered with ice cream.
 7. Answer: the cone with ice cream has a volume of $30\pi \approx 94.25\,\text{cm}^3$, and from the outside you see $33\pi \approx 103.67\,\text{cm}^2$.
 
-### Example 4 – your turn: a rain gauge
+### Example 4: your turn – a rain gauge
 
 A rain gauge is a cylindrical container with an opening of radius $r = 8\,\text{cm}$. After a storm there is $0.5\,\text{l}$ of water in it. How many millimetres of rain fell, that is, how high is the water in the container?
 
@@ -233,11 +233,11 @@ You calculate **angles** in solids in right-angled triangles that contain the he
 ## Ponovitev
 
 **Formule**
-- prism: $P = 2S + S_p$, $V = S\,v$ (know by heart)
-- pyramid: $P = S + S_p$, $V = \dfrac{S\,v}{3}$ (know by heart)
-- cylinder: $P = 2\pi r(r+v)$, $V = \pi r^2 v$ (know by heart)
-- cone: $P = \pi r(r+s)$, $V = \dfrac{\pi r^2 v}{3}$ (know by heart)
-- cone: $s = \sqrt{r^2+v^2}$ (know by heart)
+- prism: $P = 2S + S_p$, $V = S\,v$ (learn by heart)
+- pyramid: $P = S + S_p$, $V = \dfrac{S\,v}{3}$ (learn by heart)
+- cylinder: $P = 2\pi r(r+v)$, $V = \pi r^2 v$ (learn by heart)
+- cone: $P = \pi r(r+s)$, $V = \dfrac{\pi r^2 v}{3}$ (learn by heart)
+- cone: $s = \sqrt{r^2+v^2}$ (learn by heart)
 - sphere: $P = 4\pi r^2$, $V = \dfrac{4\pi r^3}{3}$ (on the formula sheet)
 
 **Postopek**
@@ -289,7 +289,7 @@ d) The cylindrical part of the silo is filled to the top with grain of density $
 
 **Točkovanje:** a) 1 mark for the height of the roof $1.40\,\text{m}$ and 1 mark for the slant height $2.44\,\text{m}$; b) 1 mark for the volumes of the cylinder and the cone, 1 mark for $119.0\,\text{m}^3$; c) 1 mark for the areas of both lateral surfaces (without the floor and without the base of the roof), 1 mark for $129\,\text{m}^2$; d) 1 mark for $84.8\,\text{t}$ with the correct conversion of units.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 A right cone has a base of radius $r = 6\,\text{cm}$ and height $v = 8\,\text{cm}$.
 
@@ -302,7 +302,7 @@ d) We move the apex of the cone parallel to the base so that we get an oblique c
 
 1. a) Slant height: $s = \sqrt{6^2 + 8^2} = 10\,\text{cm}$. Surface area: $P = \pi r^2 + \pi r s = 36\pi + 60\pi = 96\pi\,\text{cm}^2$.
 2. a) Volume: $V = \dfrac{\pi r^2 v}{3} = \dfrac{\pi \cdot 36 \cdot 8}{3} = 96\pi\,\text{cm}^3$.
-3. b) The axial section of the cone is an isosceles triangle with base $12\,\text{cm}$, legs $10\,\text{cm}$ and height $8\,\text{cm}$. The section of the sphere is a circle that touches all three sides, so it is the inscribed circle of the triangle.
+3. b) The axial section of the cone is an isosceles triangle with base $12\,\text{cm}$, equal sides $10\,\text{cm}$ and height $8\,\text{cm}$. The section of the sphere is a circle that touches all three sides, so it is the inscribed circle of the triangle.
 4. b) The sphere is symmetric about the axis of the cone, so its centre $O$ lies on the height $TN$, where $T$ is the apex and $N$ the centre of the base. Because the sphere touches the base, $ON = \rho$ and $OT = 8 - \rho$.
 5. b) Let $M$ be a point on the edge of the base in the axial section and $D$ the point of contact on the side $TM$. The triangles $TDO$ and $TNM$ are similar (common angle at $T$, right angle at $D$ and at $N$), so $\dfrac{OD}{OT} = \dfrac{NM}{TM}$, and hence $\dfrac{\rho}{8 - \rho} = \dfrac{6}{10}$.
 6. b) $10\rho = 48 - 6\rho$, $16\rho = 48$, $\rho = 3\,\text{cm}$. (The formula for the radius of the inscribed circle gives the same: the area $48\,\text{cm}^2$ divided by the semi-perimeter $16\,\text{cm}$.)
@@ -358,9 +358,9 @@ Picture volume as layers: a prism and a cylinder are built from equal layers ($S
 
 **Why a third?** A cube with edge $a$ can be divided into three congruent pyramids with square bases whose apex is at one vertex of the cube. Each has a base $a^2$ and a height $a$. So $V_{\text{pyramid}} = \dfrac{a^3}{3} = \dfrac{a^2 \cdot a}{3}$. The general proof for any pyramid is based on Cavalieri's principle.
 
-**Cavalieri's principle (higher level):** if two solids have the same height and all parallel cross-sections at the same height are equally large, they have equal volumes.
+**Cavalieri's principle (Higher Level):** if two solids have the same height and all parallel cross-sections at the same height are equally large, they have equal volumes.
 
-**Deriving the volume of a sphere (higher level).** Compare a hemisphere with radius $r$ and a cylinder with radius $r$ and height $r$ from which we cut out a cone (apex at the centre of the lower base, base the upper circle of the cylinder). At height $h$ above the base:
+**Deriving the volume of a sphere (Higher Level).** Compare a hemisphere with radius $r$ and a cylinder with radius $r$ and height $r$ from which we cut out a cone (apex at the centre of the lower base, base the upper circle of the cylinder). At height $h$ above the base:
 
 - the cross-section of the hemisphere is a circle with radius $\sqrt{r^2 - h^2}$, area $\pi(r^2 - h^2)$,
 - the cross-section of the “cylinder without the cone” is an annulus: the large circle $\pi r^2$ minus the circle of the cone with radius $h$ (the cone has equal height and radius, so at height $h$ the radius is $h$): $\pi r^2 - \pi h^2$.

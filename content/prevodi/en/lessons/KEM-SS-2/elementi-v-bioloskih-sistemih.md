@@ -131,7 +131,7 @@ $n = \dfrac{m}{M}$; from the equation $n(\mathrm{FeS}) = n(\mathrm{H_2S})$; $m(\
 4. Oxidation numbers: iron is $+2$ in $\mathrm{Fe^{2+}}$ and in $\mathrm{FeS}$, sulfur is $-2$ in $\mathrm{H_2S}$ and in $\mathrm{FeS}$, and hydrogen stays $+1$. None of them changes.
 5. Answer: at most about $0.88\,\mathrm{mg}$ of $\mathrm{FeS}$ forms. This is not a redox reaction but a precipitation: the insoluble solid $\mathrm{FeS}$ forms. The ring is harmless, but it shows that both biogenic elements, iron and sulfur, are in the egg.
 
-### Example 4: now you
+### Example 4: your turn
 
 When you burn sugar in a pan, black carbon is left. What is the maximum number of grams of carbon in $10\,\mathrm{g}$ of sucrose $\mathrm{C_{12}H_{22}O_{11}}$? $M(\mathrm{C}) = 12.01\,\mathrm{g/mol}$, $M(\mathrm{C_{12}H_{22}O_{11}}) = 342.30\,\mathrm{g/mol}$.
 

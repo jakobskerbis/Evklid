@@ -150,7 +150,7 @@ $p = \dfrac{a - r}{a} \cdot 100\,\%$
 4. A greater match means that less time has passed since the separation: fewer mutations have accumulated.
 5. Answer: the match is $99.3\,\%$ (gorilla), $94.5\,\%$ (macaque) and $69.2\,\%$ (chicken). The gorilla is closest to us, then the macaque, and the chicken is furthest away. Our common ancestor with the gorilla lived most recently, the one with the chicken earliest. Fossils show the same.
 
-### Example 4: now you
+### Example 4: your turn
 
 Human DNA has about $3\,000\,000\,000$ base pairs. It differs from chimpanzee DNA in about $1.2\,\%$ of the bases. In how many base pairs do they differ?
 

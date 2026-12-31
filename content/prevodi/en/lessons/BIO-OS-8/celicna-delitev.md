@@ -134,7 +134,7 @@ $N = 2^n$, then $t = n \cdot T$
 
 1. The number of cells doubles in each round, so we calculate powers of $2$; we do not add.
 2. After $6$ rounds: $2^6 = 64$. That is still less than $100$.
-3. Now it's your turn: calculate how many cells there are after the next round, and then the total time.
+3. Your turn: calculate how many cells there are after the next round, and then the total time.
 
 :::premisli
 How many cells are there after $7$ rounds, and how many hours and roughly how many days does this take?
@@ -207,7 +207,7 @@ The two copies of a chromosome are called **sister chromatids**. They are joined
 
 You can remember the order by the first syllables: pro, meta, ana, telo.
 
-The rule $N = 2^n$ holds only as long as all the cells divide at the same time. In reality the cells soon begin to divide at different rates, and some stop dividing. Still, it is interesting: $2^{45}$ is about $35\,000$ billion, which is already more than the number of cells in an adult human (around $30\,000$ billion).
+The rule $N = 2^n$ holds only as long as all the cells divide at the same time. In reality the cells soon begin to divide at different rates, and some stop dividing. Still, it is interesting: $2^{45}$ is about $35$ trillion, which is already more than the number of cells in an adult human (around $30$ trillion).
 
 ## Preveri se
 

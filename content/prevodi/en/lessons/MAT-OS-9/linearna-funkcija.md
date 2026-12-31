@@ -87,7 +87,7 @@ The numerator tells us by how much $y$ has changed, and the denominator by how m
 :::premisli
 You empty the glass and measure again, with the rain falling as heavily as before. Is the new line steeper, less steep or just as steep as the old one, and where does it lie? Write down the new rule as well.
 ---
-The new rule is $y = 4x$. The rain is the same, so $k = 4$ stays; at the start there is no water, so $n = 0$. The line has the same slope as before (it is parallel), only $12$ units lower, and it passes through the origin.
+The new rule is $y = 4x$. The rain is the same, so $k = 4$ stays; at the start there is no water, so $n = 0$. The line has the same gradient as before (it is parallel), only $12$ units lower, and it passes through the origin.
 :::
 
 You will learn where the line crosses the $x$-axis in the lesson Graph of a linear function.
@@ -189,7 +189,7 @@ točka: 0; n | (0, {n}) | levo
 podnapis: The line for k = {k} and n = {n}
 :::
 
-- Move only the slider for $n$: the line shifts up and down, but its slope stays the same. It always crosses the $y$-axis at the value $n$.
+- Move only the slider for $n$: the line shifts up and down, but its gradient stays the same. It always crosses the $y$-axis at the value $n$.
 - Move only the slider for $k$: the line turns about the point $(0, n)$. For $k = 0$ it is horizontal, for negative $k$ it is decreasing.
 
 The dashed step shows the meaning of $k$: from the point $(0, n)$ you go $1$ to the right and then $k$ vertically (downwards for negative $k$). For $k = 2$ this is $1$ right and $2$ up. For $k = \dfrac{1}{2}$ it is easier to make a double step: $2$ right and $1$ up.

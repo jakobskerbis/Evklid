@@ -139,7 +139,7 @@ From $j = \sigma T^4$ we express $T = \sqrt[4]{\dfrac{j}{\sigma}}$
 4. In degrees Celsius: $312 - 273 = 39\,^\circ\mathrm{C}$.
 5. Answer: the eardrum is at approximately $39\,^\circ\mathrm{C}$, so the child has a fever. For comparison: at $37\,^\circ\mathrm{C}$ the thermometer would measure about $524\,\mathrm{W/m^2}$, only a little over $2\,\%$ less.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A newborn with a skin area of $0.20\,\mathrm{m^2}$ and a skin temperature of $35\,^\circ\mathrm{C}$ is lying in a room where the walls are at $23\,^\circ\mathrm{C}$. At what rate does it lose heat by radiation?
 

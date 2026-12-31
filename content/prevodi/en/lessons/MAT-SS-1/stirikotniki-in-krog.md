@@ -110,7 +110,7 @@ $a^2 = \left(\dfrac{e}{2}\right)^2 + \left(\dfrac{f}{2}\right)^2$, $\;o = 4a$, $
 
 **Rešitev:**
 
-1. The diagonals of a rhombus bisect each other and are perpendicular, so we get a right-angled triangle with legs $\dfrac{e}{2} = 6\,\text{cm}$ and $\dfrac{f}{2} = 8\,\text{cm}$; its hypotenuse is the side of the rhombus.
+1. The diagonals of a rhombus bisect each other and are perpendicular, so we get a right-angled triangle with shorter sides $\dfrac{e}{2} = 6\,\text{cm}$ and $\dfrac{f}{2} = 8\,\text{cm}$; its hypotenuse is the side of the rhombus.
 2. $a = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\,\text{cm}$.
 3. Perimeter: $o = 4 \cdot 10\,\text{cm} = 40\,\text{cm}$.
 4. Area: $S = \dfrac{12\,\text{cm} \cdot 16\,\text{cm}}{2} = 96\,\text{cm}^2$.
@@ -129,7 +129,7 @@ $S = \dfrac{(a + c)\, v}{2}$, $\;o = a + b + c + d$, the height from Pythagoras'
 
 **Rešitev:**
 
-1. From the vertices of the shorter base we drop heights onto the longer one. We get a rectangle with side $c = 8\,\text{cm}$ and two congruent right-angled triangles. Each has a horizontal leg $x = \dfrac{a - c}{2} = \dfrac{14 - 8}{2} = 3\,\text{cm}$ and hypotenuse $b = 5\,\text{cm}$.
+1. From the vertices of the shorter base we drop heights onto the longer one. We get a rectangle with side $c = 8\,\text{cm}$ and two congruent right-angled triangles. Each has a horizontal side $x = \dfrac{a - c}{2} = \dfrac{14 - 8}{2} = 3\,\text{cm}$ and hypotenuse $b = 5\,\text{cm}$.
 2. Height: $v = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\,\text{cm}$.
 3. Area: $S = \dfrac{(14 + 8)\,\text{cm} \cdot 4\,\text{cm}}{2} = 44\,\text{cm}^2$.
 4. Perimeter: $o = 14 + 5 + 8 + 5 = 32\,\text{cm}$.
@@ -154,7 +154,7 @@ $\varphi = \dfrac{\alpha}{2}$, $\;\varphi + \angle ADB = 180^\circ$, $\;l = \dfr
 4. Sector area: $S_{\text{sec}} = \dfrac{\pi \cdot (9\,\text{cm})^2 \cdot 80^\circ}{360^\circ} = 18\pi\,\text{cm}^2 \approx 56.55\,\text{cm}^2$.
 5. Answer: $\varphi = 40^\circ$, $\angle ADB = 140^\circ$, the lead edging is $4\pi\,\text{cm} \approx 12.57\,\text{cm}$ long, and the coloured glass has an area of $18\pi\,\text{cm}^2 \approx 56.55\,\text{cm}^2$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A carpenter makes a door frame with right angles, $90\,\text{cm}$ wide and $200\,\text{cm}$ high. How long must the diagonals be when he checks them with a tape measure?
 
@@ -167,7 +167,7 @@ $d^2 = a^2 + b^2$ (Pythagoras' theorem in half of the rectangle)
 
 **Rešitev:**
 
-1. The diagonal cuts the rectangle into two right-angled triangles with legs $a$ and $b$; the diagonal is the hypotenuse.
+1. The diagonal cuts the rectangle into two right-angled triangles with shorter sides $a$ and $b$; the diagonal is the hypotenuse.
 2. $d^2 = 90^2 + 200^2 = 8100 + 40000 = 48100$.
 3. Calculate $d$ and write the answer.
 
@@ -217,12 +217,12 @@ $$S = \dfrac{\pi r^2 \alpha}{360^\circ}$$
 ## Ponovitev
 
 **Formule**
-- parallelogram $S = a \cdot v_a$, trapezium $S = \dfrac{(a + c)\, v}{2}$ (by heart)
-- rhombus and kite $S = \dfrac{e \cdot f}{2}$ (by heart)
-- circle $o = 2\pi r$, $S = \pi r^2$ (by heart)
-- arc $l = \dfrac{\pi r \alpha}{180^\circ}$, sector $S = \dfrac{\pi r^2 \alpha}{360^\circ}$ (by heart)
-- an inscribed angle is half of the central angle, on a diameter it is $90^\circ$ (by heart)
-- cyclic: $\alpha + \gamma = 180^\circ$; tangential: $a + c = b + d$ (by heart)
+- parallelogram $S = a \cdot v_a$, trapezium $S = \dfrac{(a + c)\, v}{2}$ (learn by heart)
+- rhombus and kite $S = \dfrac{e \cdot f}{2}$ (learn by heart)
+- circle $o = 2\pi r$, $S = \pi r^2$ (learn by heart)
+- arc $l = \dfrac{\pi r \alpha}{180^\circ}$, sector $S = \dfrac{\pi r^2 \alpha}{360^\circ}$ (learn by heart)
+- an inscribed angle is half of the central angle, on a diameter it is $90^\circ$ (learn by heart)
+- cyclic: $\alpha + \gamma = 180^\circ$; tangential: $a + c = b + d$ (learn by heart)
 
 **Postopek**
 1. Draw a sketch and mark the known quantities.
@@ -262,10 +262,10 @@ c) What proportion of the area of the circle does the trapezium cover? Give the 
 
 **Rešitev:**
 
-1. a) The perpendicular bisector of a chord passes through the centre of the circle, so $SE \perp AB$. The triangle $AES$ is right-angled with hypotenuse $|SA| = r = 13\,\text{cm}$ and leg $|AE| = 12\,\text{cm}$: $|SE| = \sqrt{13^2 - 12^2}\,\text{cm} = \sqrt{25}\,\text{cm} = 5\,\text{cm}$.
+1. a) The perpendicular bisector of a chord passes through the centre of the circle, so $SE \perp AB$. The triangle $AES$ is right-angled with hypotenuse $|SA| = r = 13\,\text{cm}$ and shorter side $|AE| = 12\,\text{cm}$: $|SE| = \sqrt{13^2 - 12^2}\,\text{cm} = \sqrt{25}\,\text{cm} = 5\,\text{cm}$.
 2. a) Likewise in the triangle $DFS$: $|SF| = \sqrt{13^2 - 5^2}\,\text{cm} = \sqrt{144}\,\text{cm} = 12\,\text{cm}$.
 3. a) The points $E$, $S$ and $F$ lie on the common perpendicular bisector of both bases, and $S$ is between the bases, so the height is $v = |SE| + |SF| = 5\,\text{cm} + 12\,\text{cm} = 17\,\text{cm}$.
-4. b) The foot of the height from $D$ to $AB$ is $\dfrac{a - c}{2} = \dfrac{24 - 10}{2}\,\text{cm} = 7\,\text{cm}$ away from $A$. The leg is the hypotenuse of a right-angled triangle with legs $7\,\text{cm}$ and $17\,\text{cm}$: $b = \sqrt{7^2 + 17^2}\,\text{cm} = \sqrt{338}\,\text{cm} \approx 18.3848\,\text{cm} \approx 18.38\,\text{cm}$.
+4. b) The foot of the height from $D$ to $AB$ is $\dfrac{a - c}{2} = \dfrac{24 - 10}{2}\,\text{cm} = 7\,\text{cm}$ away from $A$. The leg is the hypotenuse of a right-angled triangle with shorter sides $7\,\text{cm}$ and $17\,\text{cm}$: $b = \sqrt{7^2 + 17^2}\,\text{cm} = \sqrt{338}\,\text{cm} \approx 18.3848\,\text{cm} \approx 18.38\,\text{cm}$.
 5. b) Perimeter: $o = a + c + 2b = (24 + 10 + 2\sqrt{338})\,\text{cm} \approx 70.770\,\text{cm} \approx 70.77\,\text{cm}$.
 6. c) Area of the trapezium: $\dfrac{(a + c)\, v}{2} = \dfrac{(24 + 10) \cdot 17}{2}\,\text{cm}^2 = 289\,\text{cm}^2$.
 7. c) Area of the circle: $\pi r^2 = 169\pi\,\text{cm}^2 \approx 530.93\,\text{cm}^2$.

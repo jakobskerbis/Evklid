@@ -125,7 +125,7 @@ $\mathrm{(CH_3)_3N + HCl \rightarrow (CH_3)_3NH^+Cl^-}$; $n = \dfrac{m}{M}$; $V(
 3. $V(\mathrm{HCl}) = \dfrac{0.00998\,\mathrm{mol}}{0.100\,\mathrm{mol/L}} = 0.0998\,\mathrm{L}$.
 4. Answer: we use about $99.8\,\mathrm{mL}$, that is around $100\,\mathrm{mL}$ of acid. Trimethylammonium chloride forms, which has no smell.
 
-### Example 4: now you
+### Example 4: your turn
 
 A farmer fertilises a meadow with urea $\mathrm{(NH_2)_2CO}$. He wants to add $23\,\mathrm{kg}$ of nitrogen per hectare. How many kilograms of urea does he need? $M(\mathrm{N}) = 14.01\,\mathrm{g/mol}$, $M(\mathrm{(NH_2)_2CO}) = 60.06\,\mathrm{g/mol}$.
 

@@ -54,7 +54,7 @@ A secant has two points in common with the circle, a tangent has one, and a line
 
 You can picture the last column like this: from the centre you drop a perpendicular to the line. If it is shorter than the radius, the line goes through the interior of the circle and crosses it twice. If it equals the radius, the line only touches the circle.
 
-**6. Tangent (higher level).** A tangent touches the circle at the point $T$ and is perpendicular to the radius $ST$. The vector $\overrightarrow{ST}$ is therefore normal to the tangent: the dot product of $\overrightarrow{ST}$ and any vector along the tangent is $0$.
+**6. Tangent (Higher Level).** A tangent touches the circle at the point $T$ and is perpendicular to the radius $ST$. The vector $\overrightarrow{ST}$ is therefore normal to the tangent: the dot product of $\overrightarrow{ST}$ and any vector along the tangent is $0$.
 
 In the simulation below, “Equation of a circle”, drag the centre $S$ to the origin and watch how the equation becomes simpler. Then switch on the tangent and move the point $T$: the tangent stays perpendicular to the radius.
 
@@ -131,7 +131,7 @@ Substitute $y$ from the line into the equation of the circle; the length of the 
 6. Length: $s = \sqrt{7^2 + 7^2} = \sqrt{98} \approx 9.9$, because $x$ and $y$ both change by $7$.
 7. Answer: Nika enters the area with a signal at the point $(0, -2)$ and leaves it at $(7, 5)$; approximately $9.9\,\mathrm{km}$ of the road have a signal.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Near the tower from Example 3 there is also a forest path along the line $4x + 3y = 43$. Does the path have two, one or no points in common with the circle $(x - 3)^2 + (y - 2)^2 = 25$?
 
@@ -231,11 +231,11 @@ $$x^2 + y^2 + Dx + Ey + F = 0$$
 ## Ponovitev
 
 **Formule**
-- $(x - p)^2 + (y - q)^2 = r^2$, centre $S(p, q)$ (know by heart)
-- $x^2 + y^2 + Dx + Ey + F = 0$ (know by heart)
-- $r^2 = \frac{D^2}{4} + \frac{E^2}{4} - F$ (know by heart)
-- Position of a point: compare the left-hand side with $r^2$ (know by heart)
-- Position of a line: discriminant $> 0$ secant, $= 0$ tangent, $< 0$ line misses the circle (know by heart)
+- $(x - p)^2 + (y - q)^2 = r^2$, centre $S(p, q)$ (learn by heart)
+- $x^2 + y^2 + Dx + Ey + F = 0$ (learn by heart)
+- $r^2 = \frac{D^2}{4} + \frac{E^2}{4} - F$ (learn by heart)
+- Position of a point: compare the left-hand side with $r^2$ (learn by heart)
+- Position of a line: discriminant $> 0$ secant, $= 0$ tangent, $< 0$ line misses the circle (learn by heart)
 
 **Postopek**
 1. Complete the square for the terms with $x$ and with $y$.
@@ -284,7 +284,7 @@ c) Calculate the area of the triangle $S P_1 P_2$. (2 marks)
 
 **Točkovanje:** a) 1 mark for completing the squares, 1 mark for the centre and radius; b) 1 mark for the quadratic equation after substitution, 1 mark for both x-coordinates, 1 mark for both intersections; c) 1 mark for justifying the right angle at $S$ (or another correct method for the area), 1 mark for the area $\frac{25}{2}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The circle with the equation $x^2 + y^2 - 2x + 4y - 20 = 0$ and the point $A(8, -1)$ are given.
 
@@ -330,7 +330,7 @@ An example is the equation $x^2 + y^2 - 2x + 5 = 0$. By completing the square we
 ### Oral question 3
 
 :::premisli
-(higher level) How do you write down the equation of the tangent to a circle at a given point of the circle, and why does the method work?
+(Higher Level) How do you write down the equation of the tangent to a circle at a given point of the circle, and why does the method work?
 ---
 A tangent to a circle is perpendicular to the radius at the point of contact $T$. So the vector $\overrightarrow{ST}$ from the centre to the point of contact is a normal vector of the tangent. For the centre $S(p, q)$ and the point of contact $T(x_0, y_0)$ the equation of the tangent is therefore $(x_0 - p)(x - x_0) + (y_0 - q)(y - y_0) = 0$, since the dot product of the vector $\overrightarrow{ST}$ and the vector from $T$ to any point $(x, y)$ of the tangent equals $0$. Equivalently, a tangent is a line at distance exactly $r$ from the centre, or a line for which the quadratic equation of the system with the circle has a double solution.
 :::

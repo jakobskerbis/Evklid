@@ -147,7 +147,7 @@ $j = \dfrac{L}{4\pi R^2}$, then from $j = \sigma T^4$ it follows that $T = \sqrt
 5. Check with Wien's law: $\lambda_{\max} = \dfrac{2.90\cdot10^{-3}}{5780} \approx 5.02\cdot10^{-7}\,\mathrm{m}$, that is $502\,\mathrm{nm}$, the middle of the visible spectrum.
 6. Answer: the surface of the Sun is at about $5780\,\mathrm{K}$; its radiation is strongest at $502\,\mathrm{nm}$, which agrees with its yellowish-white light.
 
-### Example 4 – now you: how much mass the Sun loses
+### Example 4: your turn – how much mass the Sun loses
 
 The Sun radiates $3.85\cdot10^{26}\,\mathrm{W}$. By how much does its mass decrease every second? How much hydrogen must it fuse every second if $0.71\,\%$ of the mass of the hydrogen is converted into energy?
 

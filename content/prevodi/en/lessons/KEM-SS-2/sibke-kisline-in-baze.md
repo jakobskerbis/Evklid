@@ -147,7 +147,7 @@ $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot \dfrac{[\mathrm{HA}]}{[\mathrm{A^-}]}$; 
 5. In water there is nothing to capture the protons: $[\mathrm{H_3O^+}] = 0.010\,\mathrm{mol/L}$, $\mathrm{pH} = 2.00$.
 6. Answer: the pH of the bath is $5.00$, and after the addition it falls only to $4.93$. In water the same addition would lower the pH from $7$ to $2$.
 
-### Example 4: now you – a made-to-measure buffer
+### Example 4: your turn – a made-to-measure buffer
 
 For another dye the dyer needs a pH of $4.50$. The concentration of acetic acid should be $0.10\,\mathrm{mol/L}$. What must the concentration of acetate be?
 

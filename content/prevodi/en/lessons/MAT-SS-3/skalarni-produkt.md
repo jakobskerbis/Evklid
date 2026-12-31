@@ -167,7 +167,7 @@ The vectors of the angle with vertex $B$ start at $B$: $\overrightarrow{BA} = A 
 5. Cosine: $\cos\alpha = \dfrac{20}{\sqrt{20}\,\sqrt{40}} = \dfrac{20}{\sqrt{800}} \approx 0.707$, so $\alpha = 45^\circ$.
 6. Answer: the roads at $B$ meet at a right angle, and the angle at $A$ measures $45^\circ$. The triangle is an isosceles right-angled triangle, since $|\overrightarrow{BA}| = |\overrightarrow{BC}| = \sqrt{20}$.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A road on a map runs in the direction $\vec c = (4, 3)$. We want to build a straight footpath from it in the direction $\vec p = (6, t)$, which must be perpendicular to the road. Determine $t$.
 
@@ -274,12 +274,12 @@ $$c^2 = a^2 + b^2 - 2ab\cos\gamma$$
 ## Ponovitev
 
 **Formule**
-- $\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\varphi$ (know by heart)
-- $\vec a \cdot \vec b = a_x b_x + a_y b_y + a_z b_z$ (know by heart)
-- $\cos\varphi = \dfrac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$ (know by heart)
-- $\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$ (know by heart)
-- $\vec a \cdot \vec a = |\vec a|^2$ (know by heart)
-- projection of $\vec b$ onto $\vec a$: $\vec b_a = \dfrac{\vec a \cdot \vec b}{|\vec a|^2}\,\vec a$ (know by heart)
+- $\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\varphi$ (learn by heart)
+- $\vec a \cdot \vec b = a_x b_x + a_y b_y + a_z b_z$ (learn by heart)
+- $\cos\varphi = \dfrac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$ (learn by heart)
+- $\vec a \perp \vec b \iff \vec a \cdot \vec b = 0$ (learn by heart)
+- $\vec a \cdot \vec a = |\vec a|^2$ (learn by heart)
+- projection of $\vec b$ onto $\vec a$: $\vec b_a = \dfrac{\vec a \cdot \vec b}{|\vec a|^2}\,\vec a$ (learn by heart)
 
 **Postopek**
 1. Write down the vectors with a common starting point at the vertex of the required angle.

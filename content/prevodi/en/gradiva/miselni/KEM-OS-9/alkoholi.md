@@ -1,0 +1,31 @@
+---
+izvirnik: a8787b231281
+avtor: AI
+stanje: osnutek
+---
+- From alkane to alcohol
+  - we replace H with the group $\mathrm{{-}OH}$
+  - ethane → ethanol $\mathrm{C_2H_5OH}$
+- Naming
+  - alkane + -ol: methanol, propan-1-ol
+  - $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$
+- The OH group
+  - boiling point of ethanol $78\,^\circ\text{C}$, of ethane $-89\,^\circ\text{C}$
+  - short alcohols mix with water
+  - careful: an alcohol is not a base
+- Ethanol
+  - $M = 46\,\text{g/mol}$, six H atoms
+  - a solvent, burns to $\mathrm{CO_2}$ and water
+- Alcoholic fermentation
+  - yeast converts glucose without air
+  - $\mathrm{C_6H_{12}O_6 \rightarrow 2\,C_2H_5OH + 2\,CO_2}$
+- Medicine
+  - disinfectant with $60$ to $80\,\%$ alcohol
+  - destroys the envelope of bacteria
+- Effect on health
+  - the liver breaks down about $7\,\text{g/h}$
+  - coffee does not sober you up, only time helps
+  - damage to the liver and brain, addiction
+- Methanol
+  - poisonous: blindness or death
+  - you cannot tell it by its smell

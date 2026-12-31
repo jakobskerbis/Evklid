@@ -6,22 +6,22 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-A sky-watching app on your phone shows that at five in the afternoon the Sun is $25^\circ$ above the horizon. You are $1.75\,\text{m}$ tall. How long is your shadow on a flat playing field? You, your shadow and the ray of sunlight passing the top of your head form a right-angled triangle. You know one leg and one acute angle. Pythagoras' theorem does not help here, because it contains no angles at all.
+A sky-watching app on your phone shows that at five in the afternoon the Sun is $25^\circ$ above the horizon. You are $1.75\,\text{m}$ tall. How long is your shadow on a flat playing field? You, your shadow and the ray of sunlight passing the top of your head form a right-angled triangle. You know one of the two shorter sides and one acute angle. Pythagoras' theorem does not help here, because it contains no angles at all.
 
 When you studied similarity, you learned that two triangles with two equal angles are similar. So all right-angled triangles with an acute angle of $25^\circ$ are similar and have equal ratios of corresponding sides. The ratio of two sides depends **only on the angle**. We call these ratios **trigonometric functions**: sine, cosine and tangent. As early as 1610, Galileo Galilei used the geometry of a right-angled triangle to estimate how high the mountains on the Moon are. Today trigonometric functions are used by astronomers, surveyors, builders and pilots. Before you read on, estimate: will your shadow be longer or shorter than you are? We calculate it in section 2.
 
 ## Razlaga
 
-**1. Labels.** The right-angled triangle $ABC$ has its right angle at the vertex $C$, so $\gamma = 90^\circ$. The hypotenuse is $c$, and the legs are $a$ (opposite the angle $\alpha$) and $b$ (opposite the angle $\beta$). The acute angles are complementary: $\alpha + \beta = 90^\circ$.
+**1. Labels.** The right-angled triangle $ABC$ has its right angle at the vertex $C$, so $\gamma = 90^\circ$. The hypotenuse is $c$, and the two shorter sides (legs) are $a$ (opposite the angle $\alpha$) and $b$ (opposite the angle $\beta$). The acute angles are complementary: $\alpha + \beta = 90^\circ$.
 
-With respect to the acute angle $\alpha$, the legs have special names:
+With respect to the acute angle $\alpha$, the two shorter sides have special names:
 
 - the **opposite side** of the angle $\alpha$ lies opposite the angle, that is $a$,
-- the **adjacent side** of the angle $\alpha$ is the leg that is an arm of the angle (the other arm is the hypotenuse), that is $b$.
+- the **adjacent side** of the angle $\alpha$ is the shorter side that is an arm of the angle (the other arm is the hypotenuse), that is $b$.
 
-For the angle $\beta$ the roles are swapped: for it, $b$ is the opposite side and $a$ the adjacent side. The hypotenuse is never a leg.
+For the angle $\beta$ the roles are swapped: for it, $b$ is the opposite side and $a$ the adjacent side. The hypotenuse is never the opposite or adjacent side.
 
-*Preizkus:* which leg is adjacent to the angle $\beta$? (The leg $a$, because it is an arm of the angle $\beta$.)
+*Preizkus:* which side is adjacent to the angle $\beta$? (The side $a$, because it is an arm of the angle $\beta$.)
 
 **2. Definitions.** For an acute angle $\alpha$ in a right-angled triangle we define:
 
@@ -39,12 +39,12 @@ In the simulation below (“Trigonometric functions in a right-angled triangle�
 
 *Preizkus:* a triangle has $a = 3$, $b = 4$, $c = 5$. What is $\cos \alpha$? ($\dfrac{4}{5}$.)
 
-**3. The values of sine and cosine are between $0$ and $1$.** A leg is always shorter than the hypotenuse, so for an acute angle $0 < \sin \alpha < 1$ and $0 < \cos \alpha < 1$. The tangent can be any positive number: at $45^\circ$ the legs are equal and $\tan 45^\circ = 1$, while for angles close to $90^\circ$ the tangent is very large. As the angle grows, sine and tangent increase and cosine decreases.
+**3. The values of sine and cosine are between $0$ and $1$.** The opposite and adjacent sides are always shorter than the hypotenuse, so for an acute angle $0 < \sin \alpha < 1$ and $0 < \cos \alpha < 1$. The tangent can be any positive number: at $45^\circ$ the two shorter sides are equal and $\tan 45^\circ = 1$, while for angles close to $90^\circ$ the tangent is very large. As the angle grows, sine and tangent increase and cosine decreases.
 
 :::premisli
 Can $\sin \alpha = 1.2$ for some acute angle? And what about $\tan \alpha = 1.2$? Explain using the sides of the triangle, and predict whether such an angle is smaller or larger than $45^\circ$.
 ---
-Not the sine, because the leg would then be longer than the hypotenuse. The tangent can: the opposite side can be longer than the adjacent side. This happens for angles above $45^\circ$; for $\tan \alpha = 1.2$ we have $\alpha \approx 50.19^\circ$.
+Not the sine, because the opposite side would then be longer than the hypotenuse. The tangent can: the opposite side can be longer than the adjacent side. This happens for angles above $45^\circ$; for $\tan \alpha = 1.2$ we have $\alpha \approx 50.19^\circ$.
 :::
 
 **4. Relations between trigonometric functions of the same angle.** From the definitions and Pythagoras' theorem $a^2 + b^2 = c^2$ it follows that:
@@ -93,7 +93,7 @@ They are equal. The angles $20^\circ$ and $70^\circ$ are the acute angles of the
 
 ### Example 1 (easier)
 
-A right-angled triangle has legs $a = 5\,\text{cm}$ and $b = 12\,\text{cm}$. Calculate the hypotenuse, the values $\sin \alpha$, $\cos \alpha$ and $\tan \alpha$, and the angle $\alpha$ to the nearest hundredth of a degree.
+A right-angled triangle has shorter sides $a = 5\,\text{cm}$ and $b = 12\,\text{cm}$. Calculate the hypotenuse, the values $\sin \alpha$, $\cos \alpha$ and $\tan \alpha$, and the angle $\alpha$ to the nearest hundredth of a degree.
 
 **Podatki:** $a = 5\,\text{cm}$, $b = 12\,\text{cm}$, $\gamma = 90^\circ$; we round the angle to a hundredth of a degree
 **Iščemo:** the hypotenuse $c$, $\sin \alpha$, $\cos \alpha$, $\tan \alpha$ and the angle $\alpha$
@@ -112,10 +112,10 @@ $c^2 = a^2 + b^2$; $\;\sin \alpha = \dfrac{a}{c}$, $\;\cos \alpha = \dfrac{b}{c}
 
 ### Example 2 (medium)
 
-In a right-angled triangle the hypotenuse is $c = 8\,\text{cm}$ and an acute angle is $\alpha = 35^\circ$. Calculate the legs, the other acute angle and the area. Round the lengths to a hundredth of a centimetre.
+In a right-angled triangle the hypotenuse is $c = 8\,\text{cm}$ and an acute angle is $\alpha = 35^\circ$. Calculate the two shorter sides, the other acute angle and the area. Round the lengths to a hundredth of a centimetre.
 
 **Podatki:** $c = 8\,\text{cm}$, $\alpha = 35^\circ$, $\gamma = 90^\circ$; we round to hundredths
-**Iščemo:** the legs $a$ and $b$, the angle $\beta$ and the area $S$
+**Iščemo:** the shorter sides $a$ and $b$, the angle $\beta$ and the area $S$
 
 :::formula
 $a = c \cdot \sin \alpha$, $\;b = c \cdot \cos \alpha$, $\;\beta = 90^\circ - \alpha$, $\;S = \dfrac{a \cdot b}{2}$
@@ -123,12 +123,12 @@ $a = c \cdot \sin \alpha$, $\;b = c \cdot \cos \alpha$, $\;\beta = 90^\circ - \a
 
 **Rešitev:**
 
-1. The leg $a$ is opposite the angle $\alpha$ and the hypotenuse is given, so we use the sine: $\sin \alpha = \dfrac{a}{c}$, so $a = c \sin \alpha = 8\,\text{cm} \cdot \sin 35^\circ \approx 8\,\text{cm} \cdot 0.5736 \approx 4.59\,\text{cm}$.
-2. The leg $b$ is adjacent, so we use the cosine: $b = c \cos \alpha = 8\,\text{cm} \cdot \cos 35^\circ \approx 8\,\text{cm} \cdot 0.8192 \approx 6.55\,\text{cm}$.
+1. The side $a$ is opposite the angle $\alpha$ and the hypotenuse is given, so we use the sine: $\sin \alpha = \dfrac{a}{c}$, so $a = c \sin \alpha = 8\,\text{cm} \cdot \sin 35^\circ \approx 8\,\text{cm} \cdot 0.5736 \approx 4.59\,\text{cm}$.
+2. The side $b$ is adjacent, so we use the cosine: $b = c \cos \alpha = 8\,\text{cm} \cdot \cos 35^\circ \approx 8\,\text{cm} \cdot 0.8192 \approx 6.55\,\text{cm}$.
 3. The other acute angle: $\beta = 90^\circ - 35^\circ = 55^\circ$.
-4. Area (we calculate with the unrounded legs): $S = \dfrac{a \cdot b}{2} \approx \dfrac{4.5886 \cdot 6.5532}{2}\,\text{cm}^2 \approx 15.04\,\text{cm}^2$.
+4. Area (we calculate with the unrounded sides): $S = \dfrac{a \cdot b}{2} \approx \dfrac{4.5886 \cdot 6.5532}{2}\,\text{cm}^2 \approx 15.04\,\text{cm}^2$.
 5. Check with Pythagoras' theorem: $4.5886^2 + 6.5532^2 \approx 21.06 + 42.94 = 64 = 8^2$. ✓
-6. Answer: the legs measure about $4.59\,\text{cm}$ and $6.55\,\text{cm}$, the other acute angle is $55^\circ$, and the area is about $15.04\,\text{cm}^2$.
+6. Answer: the two shorter sides measure about $4.59\,\text{cm}$ and $6.55\,\text{cm}$, the other acute angle is $55^\circ$, and the area is about $15.04\,\text{cm}^2$.
 
 ### Example 3 (harder)
 
@@ -143,7 +143,7 @@ $\tan \alpha = \dfrac{\text{opposite side}}{\text{adjacent side}}$; $\;\tan 45^\
 
 **Rešitev:**
 
-1. Let $d$ be the distance from the nearer observation point to the foot of the tower. The farther observation point is $d + 20\,\text{m}$ from the foot. This gives two right-angled triangles with the common leg $h$.
+1. Let $d$ be the distance from the nearer observation point to the foot of the tower. The farther observation point is $d + 20\,\text{m}$ from the foot. This gives two right-angled triangles with the common side $h$.
 2. From the nearer point: $\tan 45^\circ = \dfrac{h}{d}$, so $h = d$.
 3. From the farther point: $\tan 30^\circ = \dfrac{h}{d + 20}$, so $h = \dfrac{d + 20}{\sqrt{3}}$.
 4. We substitute $d = h$ and multiply by $\sqrt{3}$: $\sqrt{3}\,h = h + 20$, so $h(\sqrt{3} - 1) = 20$ and $h = \dfrac{20}{\sqrt{3} - 1}\,\text{m}$.
@@ -151,7 +151,7 @@ $\tan \alpha = \dfrac{\text{opposite side}}{\text{adjacent side}}$; $\;\tan 45^\
 6. Check: the farther observation point is $47.32\,\text{m}$ from the foot; $\;47.32 \cdot \tan 30^\circ \approx 47.32 \cdot 0.5774 \approx 27.32$. ✓
 7. Answer: the tower is $10(\sqrt{3} + 1)\,\text{m}$ high, which is about $27.32\,\text{m}$.
 
-### Example 4 – now you: a mountain on the Moon
+### Example 4: your turn – a mountain on the Moon
 
 A photo of the Moon shows the shadow of a lone mountain on the flat floor of a crater. The tip of the shadow is a horizontal distance of $15\,\text{km}$ from the point directly below the summit. The Sun there is $6^\circ$ above the horizon. How high is the mountain? Round the result to a hundredth of a kilometre.
 
@@ -176,15 +176,15 @@ $\tan 6^\circ \approx 0.1051$, so $h \approx 15\,\text{km} \cdot 0.1051 \approx 
 
 ## Pogoste napake
 
-- **Swapping the opposite and adjacent sides.** The name of a leg depends on the angle you are looking at. For the angle $\alpha$, $a$ is the opposite side, but for the angle $\beta$ it is the adjacent side. Correct: first mark the angle in the sketch, then find the leg that **lies opposite** the angle and the leg that is an **arm** of the angle.
+- **Swapping the opposite and adjacent sides.** The name of a side depends on the angle you are looking at. For the angle $\alpha$, $a$ is the opposite side, but for the angle $\beta$ it is the adjacent side. Correct: first mark the angle in the sketch, then find the side that **lies opposite** the angle and the shorter side that is an **arm** of the angle.
 - **Calculator in radians.** If you get $\sin 30^\circ \approx -0.988$, the calculator is set to radians (RAD). Set it to degrees (DEG) and check: $\sin 30^\circ = 0.5$.
 - **$\sin^{-1}$ is not the reciprocal.** The key $\sin^{-1}$ turns a value into an **angle**, not into $\dfrac{1}{\sin \alpha}$. From $\sin \alpha = 0.5$ you get $\alpha = 30^\circ$, whereas $\dfrac{1}{\sin 30^\circ} = 2$.
-- **Dividing instead of multiplying.** From $\sin \alpha = \dfrac{a}{c}$ it follows that $a = c \cdot \sin \alpha$, not $a = \dfrac{c}{\sin \alpha}$. Check that the result makes sense: a leg must be shorter than the hypotenuse; with $c = 8\,\text{cm}$ and $\alpha = 35^\circ$ the wrong formula would give $13.95\,\text{cm}$.
+- **Dividing instead of multiplying.** From $\sin \alpha = \dfrac{a}{c}$ it follows that $a = c \cdot \sin \alpha$, not $a = \dfrac{c}{\sin \alpha}$. Check that the result makes sense: the opposite or adjacent side must be shorter than the hypotenuse; with $c = 8\,\text{cm}$ and $\alpha = 35^\circ$ the wrong formula would give $13.95\,\text{cm}$.
 - **Using the definitions in a triangle that is not right-angled.** The ratios $\dfrac{a}{c}$ and $\dfrac{b}{c}$ hold only in a right-angled triangle, where $c$ is the hypotenuse. In other triangles, first find or draw a height that divides the shape into right-angled triangles.
 
 ## Povzetek
 
-- **Right-angled triangle**: $\gamma = 90^\circ$, hypotenuse $c$, legs $a$ and $b$, $\alpha + \beta = 90^\circ$.
+- **Right-angled triangle**: $\gamma = 90^\circ$, hypotenuse $c$, shorter sides $a$ and $b$, $\alpha + \beta = 90^\circ$.
 
 $$\sin \alpha = \frac{a}{c} = \frac{\text{opposite}}{\text{hypotenuse}}$$
 
@@ -221,10 +221,10 @@ $$a = b \tan \alpha$$
 ## Ponovitev
 
 **Formule**
-- $\sin \alpha = \dfrac{a}{c}$, $\;\cos \alpha = \dfrac{b}{c}$, $\;\tan \alpha = \dfrac{a}{b}$ (by heart)
-- $\sin^2 \alpha + \cos^2 \alpha = 1$ (by heart)
-- $\tan \alpha = \dfrac{\sin \alpha}{\cos \alpha}$, $\;\sin \alpha = \cos (90^\circ - \alpha)$ (by heart)
-- $\sin 30^\circ = \dfrac{1}{2}$, $\sin 45^\circ = \dfrac{\sqrt{2}}{2}$, $\tan 60^\circ = \sqrt{3}$ (by heart)
+- $\sin \alpha = \dfrac{a}{c}$, $\;\cos \alpha = \dfrac{b}{c}$, $\;\tan \alpha = \dfrac{a}{b}$ (learn by heart)
+- $\sin^2 \alpha + \cos^2 \alpha = 1$ (learn by heart)
+- $\tan \alpha = \dfrac{\sin \alpha}{\cos \alpha}$, $\;\sin \alpha = \cos (90^\circ - \alpha)$ (learn by heart)
+- $\sin 30^\circ = \dfrac{1}{2}$, $\sin 45^\circ = \dfrac{\sqrt{2}}{2}$, $\tan 60^\circ = \sqrt{3}$ (learn by heart)
 
 **Postopek**
 1. Draw a sketch and mark the right angle and the angle you are looking at.
@@ -232,10 +232,10 @@ $$a = b \tan \alpha$$
 3. Choose the function that connects the known and the unknown quantity.
 4. Rearrange for the unknown, e.g. $a = c \sin \alpha$, and calculate.
 5. You get the angle with $\sin^{-1}$, $\cos^{-1}$ or $\tan^{-1}$.
-6. Check that the result makes sense: a leg is shorter than the hypotenuse.
+6. Check that the result makes sense: the other two sides are shorter than the hypotenuse.
 
 **Pazi na**
-- Name the legs according to the angle you are looking at: the opposite side lies opposite the angle, the adjacent side is its arm.
+- Name the shorter sides according to the angle you are looking at: the opposite side lies opposite the angle, the adjacent side is its arm.
 - The calculator should be in degrees (DEG), not in radians.
 - From $\sin \alpha = \dfrac{a}{c}$ it follows that $a = c \sin \alpha$; do not divide by $\sin \alpha$.
 
@@ -247,13 +247,13 @@ For an acute angle $\alpha$, $\tan \alpha = 2$. Without a calculator, work out t
 
 **Rešitev:**
 
-1. We draw a right-angled triangle with an angle $\alpha$ for which $\tan \alpha = \dfrac{a}{b} = 2$: we take the legs $a = 2$ and $b = 1$ (the ratios depend only on the angle, not on the size of the triangle).
+1. We draw a right-angled triangle with an angle $\alpha$ for which $\tan \alpha = \dfrac{a}{b} = 2$: we take the shorter sides $a = 2$ and $b = 1$ (the ratios depend only on the angle, not on the size of the triangle).
 2. Hypotenuse: $c = \sqrt{2^2 + 1^2} = \sqrt{5}$.
 3. $\sin \alpha = \dfrac{a}{c} = \dfrac{2}{\sqrt{5}} = \dfrac{2\sqrt{5}}{5}$ and $\cos \alpha = \dfrac{b}{c} = \dfrac{1}{\sqrt{5}} = \dfrac{\sqrt{5}}{5}$.
 4. We check: $\sin^2 \alpha + \cos^2 \alpha = \dfrac{4}{5} + \dfrac{1}{5} = 1$. ✓
 5. Answer: $\sin \alpha = \dfrac{2\sqrt{5}}{5}$ and $\cos \alpha = \dfrac{\sqrt{5}}{5}$.
 
-**Točkovanje:** 1 mark for a triangle with legs in the ratio $2 : 1$ and hypotenuse $\sqrt{5}$ (or for the relation $1 + \tan^2 \alpha = \dfrac{1}{\cos^2 \alpha}$ with $\tan \alpha = 2$ substituted), 1 mark for $\cos \alpha = \dfrac{\sqrt{5}}{5}$, 1 mark for $\sin \alpha = \dfrac{2\sqrt{5}}{5}$.
+**Točkovanje:** 1 mark for a triangle with its shorter sides in the ratio $2 : 1$ and hypotenuse $\sqrt{5}$ (or for the relation $1 + \tan^2 \alpha = \dfrac{1}{\cos^2 \alpha}$ with $\tan \alpha = 2$ substituted), 1 mark for $\cos \alpha = \dfrac{\sqrt{5}}{5}$, 1 mark for $\sin \alpha = \dfrac{2\sqrt{5}}{5}$.
 
 ### Question 2: shorter structured question, 7 marks, Paper 2 (with a calculator)
 
@@ -265,7 +265,7 @@ c) Use a trigonometric function to calculate the height of the rhombus $v$. Roun
 
 **Rešitev:**
 
-1. a) The diagonals of a rhombus bisect each other and are perpendicular, so the triangle $AMB$ is right-angled, with the right angle at $M$ and with legs $|AM| = 5\,\text{cm}$ and $|BM| = 3\,\text{cm}$.
+1. a) The diagonals of a rhombus bisect each other and are perpendicular, so the triangle $AMB$ is right-angled, with the right angle at $M$ and with shorter sides $|AM| = 5\,\text{cm}$ and $|BM| = 3\,\text{cm}$.
 2. a) The side is the hypotenuse of this triangle: $|AB| = \sqrt{5^2 + 3^2}\,\text{cm} = \sqrt{34}\,\text{cm} \approx 5.8310\,\text{cm} \approx 5.83\,\text{cm}$.
 3. b) The diagonal $AC$ bisects the angle at the vertex $A$. In the triangle $AMB$, $|BM|$ is the opposite side and $|AM|$ the adjacent side of the angle $\angle MAB$, so $\tan \angle MAB = \dfrac{3}{5}$ and $\angle MAB \approx 30.9638^\circ$.
 4. b) The angle at the vertex $A$: $\angle DAB = 2 \cdot \angle MAB \approx 61.9275^\circ \approx 61.93^\circ$.
@@ -274,7 +274,7 @@ c) Use a trigonometric function to calculate the height of the rhombus $v$. Roun
 7. c) We check with the area: the area of the rhombus is $\dfrac{e \cdot f}{2} = \dfrac{10 \cdot 6}{2} = 30\,\text{cm}^2$, and it is also $|AB| \cdot v$, so $v = \dfrac{30}{\sqrt{34}}\,\text{cm} \approx 5.14\,\text{cm}$. ✓
 8. Answer: a) the side measures about $5.83\,\text{cm}$; b) the angle at $A$ measures about $61.93^\circ$, the angle at $B$ about $118.07^\circ$; c) the height of the rhombus measures about $5.14\,\text{cm}$.
 
-**Točkovanje:** a) 1 mark for the right-angled triangle with legs $5\,\text{cm}$ and $3\,\text{cm}$ (half of each diagonal), 1 mark for $|AB| \approx 5.83\,\text{cm}$; b) 1 mark for $\tan \angle MAB = \dfrac{3}{5}$ (or an equivalent relation with sine or cosine), 1 mark for the angle at $A$, $\angle DAB \approx 61.93^\circ$, and 1 mark for the angle at $B$, $\angle ABC \approx 118.07^\circ$; c) 1 mark for the relation $v = |AD| \cdot \sin \angle DAB$, 1 mark for $v \approx 5.14\,\text{cm}$ (the exact value $5.14496\,\text{cm}$ is close to the rounding boundary: anyone who calculates with the rounded angle $61.93^\circ$ and the unrounded side gets $5.15\,\text{cm}$, which is also accepted).
+**Točkovanje:** a) 1 mark for the right-angled triangle with shorter sides $5\,\text{cm}$ and $3\,\text{cm}$ (half of each diagonal), 1 mark for $|AB| \approx 5.83\,\text{cm}$; b) 1 mark for $\tan \angle MAB = \dfrac{3}{5}$ (or an equivalent relation with sine or cosine), 1 mark for the angle at $A$, $\angle DAB \approx 61.93^\circ$, and 1 mark for the angle at $B$, $\angle ABC \approx 118.07^\circ$; c) 1 mark for the relation $v = |AD| \cdot \sin \angle DAB$, 1 mark for $v \approx 5.14\,\text{cm}$ (the exact value $5.14496\,\text{cm}$ is close to the rounding boundary: anyone who calculates with the rounded angle $61.93^\circ$ and the unrounded side gets $5.15\,\text{cm}$, which is also accepted).
 
 ### Oral question 1
 
@@ -289,7 +289,7 @@ The sine of an acute angle is the ratio of the opposite side to the hypotenuse, 
 :::premisli
 Derive the values of sine, cosine and tangent for the angles $30^\circ$ and $60^\circ$.
 ---
-We take an equilateral triangle with side $2$, in which all the angles are $60^\circ$, and draw the height to the base. The height divides it into two right-angled triangles with angles $30^\circ$, $60^\circ$ and $90^\circ$, with hypotenuse $2$ and shorter leg $1$. By Pythagoras' theorem the height measures $\sqrt{4 - 1} = \sqrt{3}$. The shorter leg lies opposite the angle $30^\circ$, so $\sin 30^\circ = \frac{1}{2}$, $\cos 30^\circ = \frac{\sqrt{3}}{2}$ and $\tan 30^\circ = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$. For the angle $60^\circ$ the legs swap roles, so $\sin 60^\circ = \frac{\sqrt{3}}{2}$, $\cos 60^\circ = \frac{1}{2}$ and $\tan 60^\circ = \sqrt{3}$.
+We take an equilateral triangle with side $2$, in which all the angles are $60^\circ$, and draw the height to the base. The height divides it into two right-angled triangles with angles $30^\circ$, $60^\circ$ and $90^\circ$, with hypotenuse $2$ and shortest side $1$. By Pythagoras' theorem the height measures $\sqrt{4 - 1} = \sqrt{3}$. The shortest side lies opposite the angle $30^\circ$, so $\sin 30^\circ = \frac{1}{2}$, $\cos 30^\circ = \frac{\sqrt{3}}{2}$ and $\tan 30^\circ = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$. For the angle $60^\circ$ the two shorter sides swap roles, so $\sin 60^\circ = \frac{\sqrt{3}}{2}$, $\cos 60^\circ = \frac{1}{2}$ and $\tan 60^\circ = \sqrt{3}$.
 :::
 
 ### Oral question 3
@@ -297,7 +297,7 @@ We take an equilateral triangle with side $2$, in which all the angles are $60^\
 :::premisli
 Derive the relations $\sin^2 \alpha + \cos^2 \alpha = 1$ and $\tan \alpha = \frac{\sin \alpha}{\cos \alpha}$ for an acute angle of a right-angled triangle.
 ---
-In a right-angled triangle with legs $a$ and $b$ and hypotenuse $c$, we have $\sin \alpha = \frac{a}{c}$, $\cos \alpha = \frac{b}{c}$ and $\tan \alpha = \frac{a}{b}$. We divide Pythagoras' theorem $a^2 + b^2 = c^2$ by $c^2$ and get $\left(\frac{a}{c}\right)^2 + \left(\frac{b}{c}\right)^2 = 1$, that is $\sin^2 \alpha + \cos^2 \alpha = 1$. The quotient $\frac{\sin \alpha}{\cos \alpha} = \frac{a/c}{b/c}$ simplifies to $\frac{a}{b}$, which is $\tan \alpha$.
+In a right-angled triangle with shorter sides $a$ and $b$ and hypotenuse $c$, we have $\sin \alpha = \frac{a}{c}$, $\cos \alpha = \frac{b}{c}$ and $\tan \alpha = \frac{a}{b}$. We divide Pythagoras' theorem $a^2 + b^2 = c^2$ by $c^2$ and get $\left(\frac{a}{c}\right)^2 + \left(\frac{b}{c}\right)^2 = 1$, that is $\sin^2 \alpha + \cos^2 \alpha = 1$. The quotient $\frac{\sin \alpha}{\cos \alpha} = \frac{a/c}{b/c}$ simplifies to $\frac{a}{b}$, which is $\tan \alpha$.
 :::
 
 ## Drugače: Na sliki
@@ -311,16 +311,16 @@ Now imagine turning the hypotenuse around the left vertex like the hand of a clo
 **Where the values for $45^\circ$ come from.**
 
 1. Take a square with side $1$ and draw a diagonal. This gives an isosceles right-angled triangle with two angles of $45^\circ$.
-2. The legs measure $1$, and by Pythagoras' theorem the hypotenuse measures $\sqrt{1 + 1} = \sqrt{2}$.
+2. The two shorter sides measure $1$, and by Pythagoras' theorem the hypotenuse measures $\sqrt{1 + 1} = \sqrt{2}$.
 3. $\sin 45^\circ = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2} \approx 0.7071$, the same for $\cos 45^\circ$, $\tan 45^\circ = \dfrac{1}{1} = 1$.
 
 **Where the values for $30^\circ$ and $60^\circ$ come from.**
 
 1. Take an equilateral triangle with side $2$. All its angles measure $60^\circ$.
 2. Draw the height to the base. It divides the triangle into two right-angled triangles with angles $30^\circ$, $60^\circ$ and $90^\circ$.
-3. In each of them the hypotenuse is $2$, the shorter leg (half of the base) is $1$, and the height is $\sqrt{4 - 1} = \sqrt{3}$.
-4. The shorter leg lies opposite the angle $30^\circ$: $\sin 30^\circ = \dfrac{1}{2}$, $\cos 30^\circ = \dfrac{\sqrt{3}}{2} \approx 0.8660$, $\tan 30^\circ = \dfrac{1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3} \approx 0.5774$.
-5. For the angle $60^\circ$ the legs swap roles: $\sin 60^\circ = \dfrac{\sqrt{3}}{2}$, $\cos 60^\circ = \dfrac{1}{2}$, $\tan 60^\circ = \sqrt{3} \approx 1.7321$.
+3. In each of them the hypotenuse is $2$, the shortest side (half of the base) is $1$, and the height is $\sqrt{4 - 1} = \sqrt{3}$.
+4. The shortest side lies opposite the angle $30^\circ$: $\sin 30^\circ = \dfrac{1}{2}$, $\cos 30^\circ = \dfrac{\sqrt{3}}{2} \approx 0.8660$, $\tan 30^\circ = \dfrac{1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3} \approx 0.5774$.
+5. For the angle $60^\circ$ the two shorter sides swap roles: $\sin 60^\circ = \dfrac{\sqrt{3}}{2}$, $\cos 60^\circ = \dfrac{1}{2}$, $\tan 60^\circ = \sqrt{3} \approx 1.7321$.
 
 ## Drugače: Bolj natančno
 
@@ -339,7 +339,7 @@ Now imagine turning the hypotenuse around the left vertex like the hand of a clo
 - $\dfrac{\sqrt{3}}{2}$, $\dfrac{1}{2}$, $\dfrac{\sqrt{3}}{3}$
 ~ The sine and cosine are correct, but the tangent is upside down. We have $\tan 60^\circ = \dfrac{\sin 60^\circ}{\cos 60^\circ}$, not the other way round.
 - $\dfrac{\sqrt{2}}{2}$, $\dfrac{\sqrt{2}}{2}$, $1$
-~ These are the values for $45^\circ$, where the legs are equal.
+~ These are the values for $45^\circ$, where the two shorter sides are equal.
 > At $60^\circ$ we have $\sin 60^\circ = \dfrac{\sqrt{3}}{2}$, $\cos 60^\circ = \dfrac{1}{2}$ and $\tan 60^\circ = \sqrt{3}$.
 
 ? Estimate $\sin 40^\circ$ without a calculator.
@@ -349,7 +349,7 @@ Now imagine turning the hypotenuse around the left vertex like the hand of a clo
 - between $0.71$ and $0.87$
 ~ This interval belongs to angles between $45^\circ$ and $60^\circ$. The angle $40^\circ$ is smaller than $45^\circ$.
 - more than $1$
-~ The sine of an acute angle is always less than $1$, because a leg is shorter than the hypotenuse.
+~ The sine of an acute angle is always less than $1$, because the opposite side is shorter than the hypotenuse.
 > The sine of an acute angle increases: $\sin 30^\circ = 0.5$ and $\sin 45^\circ \approx 0.71$, and $\sin 40^\circ$ is in between. The calculator gives $\sin 40^\circ \approx 0.643$.
 
 ? Why does $\sin 25^\circ$ have the same value in every right-angled triangle with an angle of $25^\circ$, regardless of the size of the triangle?
@@ -364,7 +364,7 @@ Now imagine turning the hypotenuse around the left vertex like the hand of a clo
 
 ? A vertical stick $1.5\,\text{m}$ high casts a shadow $2.6\,\text{m}$ long on level ground. How high above the horizon is the Sun?
 - about $60^\circ$
-~ You swapped the legs. The stick is the opposite side of the angle at the tip of the shadow and the shadow is the adjacent side, so $\tan \alpha = \dfrac{1.5}{2.6}$.
+~ You swapped the two sides. The stick is the opposite side of the angle at the tip of the shadow and the shadow is the adjacent side, so $\tan \alpha = \dfrac{1.5}{2.6}$.
 + about $30^\circ$
 - about $0.52^\circ$
 ~ The calculator was set to radians (RAD). In degrees (DEG) you get about $30^\circ$.
@@ -376,20 +376,20 @@ Now imagine turning the hypotenuse around the left vertex like the hand of a clo
 = 4.70 m | 0.01
 ~ 1.71 | This is $5\,\text{m} \cdot \cos 70^\circ$, the distance of the foot from the wall. The height is the opposite side of the angle at the ground, so use the sine.
 ~ 5.32 | You divided, $\dfrac{5\,\text{m}}{\sin 70^\circ}$. From $\sin 70^\circ = \dfrac{h}{5\,\text{m}}$ it follows that $h = 5\,\text{m} \cdot \sin 70^\circ$. The height cannot be greater than the ladder.
-~ 13.74 | This is $5\,\text{m} \cdot \tan 70^\circ$. The tangent connects the legs, but the ladder is the hypotenuse.
+~ 13.74 | This is $5\,\text{m} \cdot \tan 70^\circ$. The tangent connects the two shorter sides, but the ladder is the hypotenuse.
 > The ladder is the hypotenuse, and the height is the opposite side of the angle at the ground: $h = 5\,\text{m} \cdot \sin 70^\circ \approx 4.70\,\text{m}$.
 
 ? (no calculator) The side opposite the angle $\alpha = 30^\circ$ in a right-angled triangle measures $7\,\text{cm}$. What is the hypotenuse?
 = 14 cm | 0
-~ 3.5 | This is $7\,\text{cm} \cdot \sin 30^\circ$. From $\sin 30^\circ = \dfrac{a}{c}$ it follows that $c = \dfrac{a}{\sin 30^\circ}$; you must divide. The hypotenuse is the longest side, so it cannot be shorter than a leg.
+~ 3.5 | This is $7\,\text{cm} \cdot \sin 30^\circ$. From $\sin 30^\circ = \dfrac{a}{c}$ it follows that $c = \dfrac{a}{\sin 30^\circ}$; you must divide. The hypotenuse is the longest side, so it cannot be shorter than another side.
 > $\sin 30^\circ = \dfrac{a}{c} = \dfrac{1}{2}$, so $c = 2a = 2 \cdot 7\,\text{cm} = 14\,\text{cm}$.
 
 :::simboli
 \alpha | an acute angle of the right-angled triangle (in Example 4 the height of the Sun above the horizon) | | °
 \beta | the other acute angle | \beta = 90^\circ - \alpha | °
 \gamma | the right angle | \gamma = 90^\circ | °
-a | the leg opposite the angle $\alpha$ | a = c \cdot \sin \alpha | cm
-b | the leg adjacent to the angle $\alpha$ | b = c \cdot \cos \alpha | cm
+a | the side opposite the angle $\alpha$ | a = c \cdot \sin \alpha | cm
+b | the side adjacent to the angle $\alpha$ | b = c \cdot \cos \alpha | cm
 c | the hypotenuse | c^2 = a^2 + b^2 | cm
 S | area of the triangle | S = \frac{a \cdot b}{2} | cm^2
 h | height (of the tower in Example 3, of the mountain in Example 4) | h = s \cdot \tan \alpha | m | in km in Example 4

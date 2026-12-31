@@ -120,7 +120,7 @@ $Q = m \cdot c \cdot \Delta T$, then $t = \dfrac{Q}{P}$
 5. Warm air rises, so the upper part of the hall and the balcony warm up first, and only then the space near the floor.
 6. Answer: the heating takes about $17$ minutes (in reality longer, because the walls and chairs are heated too). It will be warm on the balcony first.
 
-### Example 4: now you
+### Example 4: your turn
 
 The guitarist Matic leaves his guitar in its case in the sun beside the stage. The Sun shines on the case with a power of $200\,\mathrm{W}$. A black case absorbs $90\,\%$ of this. How much energy does it absorb in $10$ minutes?
 

@@ -144,7 +144,7 @@ $E = \text{proportion} \cdot \text{total number}$, $\quad \chi^2 = \sum \dfrac{(
 7. Since $1.33 < 3.84$, we do not reject the null hypothesis.
 8. Answer: the deviation from $300 : 100$ may be due to chance; the result agrees with the ratio $3 : 1$.
 
-### Example 4: now you
+### Example 4: your turn
 
 Sixty students each choose one of three music genres that help them study best: $28$ choose classical, $18$ pop and $14$ electronic. Do the students prefer a particular genre, or are the differences due to chance?
 

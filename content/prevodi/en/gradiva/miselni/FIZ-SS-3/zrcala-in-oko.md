@@ -1,0 +1,32 @@
+---
+izvirnik: ddf31684a8cc
+avtor: AI
+stanje: preverjeno
+---
+- Plane mirror
+  - image virtual, upright, the same size
+  - as far behind the mirror as the object is in front
+- Curved mirror
+  - concave (converging) brings rays together, convex (diverging) spreads them
+  - $f = \frac{r}{2}$, focus between the vertex and the centre $C$ (S in the Matura)
+  - mistake: $f = r$
+- Constructing the image
+  - a parallel ray is reflected through $F$
+  - a ray through $F$ is reflected parallel
+  - a ray to the vertex is reflected symmetrically, one through $C$ straight back
+- Mirror equation
+  - $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$, as for a lens
+  - $b > 0$: real image in front of the mirror
+  - $f < 0$: convex mirror, diverging lens
+- Diverging lens
+  - a parallel ray leaves as if from $F$ in front of the lens
+  - a ray heading for $F$ behind the lens leaves it parallel
+  - image always virtual, upright, smaller
+- The eye
+  - a camera moves its lens and changes $b$
+  - eye: the retina is fixed, accommodation changes $f$
+  - power $D = \frac{1}{f}$, unit dioptre
+  - near point about $25\,\mathrm{cm}$
+- Defects of vision
+  - short-sightedness: diverging lens, $D < 0$
+  - long-sightedness: converging lens, $D > 0$

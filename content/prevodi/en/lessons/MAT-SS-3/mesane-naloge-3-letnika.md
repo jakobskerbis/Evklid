@@ -8,7 +8,7 @@ avtor: AI
 
 You have a square metal sheet with side $30\,\mathrm{cm}$. From all four corners you cut out equal small squares with side $x$ and fold the edges up. You get a baking tin without a lid. A sponge cake recipe needs a tin that holds exactly $1\,\mathrm{L}$ of batter, that is, $1000\,\mathrm{cm^3}$. How large must the squares you cut out be?
 
-The question comes from the kitchen, but the answer comes from three chapters of Year 3. The volume of a cuboid is the geometry of solids. It leads to a polynomial of degree three. In the end geometry tells you which zeros of the polynomial are possible at all. Such chains are common in the Matura: the text mentions a baking tin, a circle or a triangle, while the calculation runs through several chapters.
+The question comes from the kitchen, but the answer comes from three chapters of the third year of secondary school. The volume of a cuboid is the geometry of solids. It leads to a polynomial of degree three. In the end geometry tells you which zeros of the polynomial are possible at all. Such chains are common in the Matura: the text mentions a baking tin, a circle or a triangle, while the calculation runs through several chapters.
 
 ## Razlaga
 
@@ -56,7 +56,7 @@ For $n = 4$ we have $D = 0$. Predict where the line touches the circle before yo
 A tangent is perpendicular to the radius at the point of contact. The radius lies on the line $y = -x$ through the centre, which is perpendicular to $y = x + 4$. From $-x = x + 4$ you get $x = -2$ and $y = 2$, the point $(-2, 2)$. The calculation confirms it: for $D = 0$, $x = -\frac{2n}{4} = -2$.
 :::
 
-In every mixed problem the procedure is the same: find what the unknown is and write down the restrictions; translate the words into an equation or a vector; solve it with the tool from that chapter; use the restrictions to choose the solutions that make sense. This list for the Year 3 material tells you which tool the text calls for (the text says → tool and notation):
+In every mixed problem the procedure is the same: find what the unknown is and write down the restrictions; translate the words into an equation or a vector; solve it with the tool from that chapter; use the restrictions to choose the solutions that make sense. This list for the third-year material tells you which tool the text calls for (the text says → tool and notation):
 
 - “angle between vectors” → dot product, $\cos\varphi = \frac{\vec a \cdot \vec b}{\lvert\vec a\rvert\,\lvert\vec b\rvert}$
 - “perpendicular” → dot product $\vec a \cdot \vec b = 0$
@@ -92,7 +92,7 @@ $\cos\alpha = \dfrac{\vec{AB} \cdot \vec{AC}}{|\vec{AB}|\,|\vec{AC}|}$, $\;S = \
 6. Does it make sense? The base $AB$ is $4$ long, the height from $C$ is $2$, and $\frac{4 \cdot 2}{2} = 4$.
 7. Answer: the angle at $A$ is $45^\circ$, the area of the triangle is $4$ square units.
 
-### Example 2 (higher level): where the graph is above the line
+### Example 2 (Higher Level): where the graph is above the line
 
 For which $x$ does the graph of the function $f(x) = \dfrac{x + 6}{x}$ lie above the line $y = x$? (rational functions + rational inequalities + polynomials)
 
@@ -132,7 +132,7 @@ $V = \dfrac{\pi r^2 v}{3}$; the juice forms a similar cone with surface radius $
 6. Does it make sense? Half the height would give only $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ of the volume, because for similar solids the volume changes with the cube of the scale factor. So the surface must be much higher than $6\,\mathrm{cm}$.
 7. Answer: you pour the juice to a height of approximately $9.5\,\mathrm{cm}$ above the tip.
 
-### Example 4 – your turn: finishing the baking tin
+### Example 4: your turn – finishing the baking tin
 
 Finish the problem from the introduction: solve the equation $x^3 - 30x^2 + 225x - 250 = 0$ under the condition $0 < x < 15$. Round the result to the nearest millimetre. (solids + polynomials + quadratic equation)
 
@@ -160,7 +160,7 @@ $x = \frac{20 \pm \sqrt{400 - 100}}{2} = 10 \pm 5\sqrt{3}$, so $x \approx 1.34\,
 - **Cosine without the lengths.** Someone writes $\cos\alpha = \vec a \cdot \vec b$ and gets a “cosine” of $8$. You must divide the dot product by the product of the lengths; cosine is always between $-1$ and $1$.
 - **Calculator in the wrong mode.** In radians $\cos^{-1}\frac{1}{\sqrt{3}}$ gives the value $0.96$, in degrees $54.74^\circ$. Before calculating, check what the question asks for.
 - **A solution that geometry does not allow.** The polynomial for the tin has the zero $18.66$, but a tin with such a side of the square does not exist. Write down the restrictions at the start and use them at the end.
-- (higher level) **Multiplying an inequality by the denominator.** From $\frac{x + 6}{x} > x$, multiplying by $x$ gives $x + 6 > x^2$, which holds only for $x > 0$. You get $(-2, 3)$: you lose the interval $(-\infty, -2)$ and mistakenly add $(-2, 0)$. Move everything to one side and use a sign table.
+- (Higher Level) **Multiplying an inequality by the denominator.** From $\frac{x + 6}{x} > x$, multiplying by $x$ gives $x + 6 > x^2$, which holds only for $x > 0$. You get $(-2, 3)$: you lose the interval $(-\infty, -2)$ and mistakenly add $(-2, 0)$. Move everything to one side and use a sign table.
 - **“Half the height, half the volume.”** For similar solids lengths are multiplied by $k$, areas by $k^2$, volumes by $k^3$. A cone filled to half its height is only one eighth full.
 
 ## Povzetek
@@ -181,16 +181,16 @@ $$S = \frac{1}{2}ab\sin\gamma$$
 
 - You divide a polynomial of degree three with a known zero $x_0$ by $x - x_0$ (Horner) and solve the quadratic factor.
 - **Similar solids:** the volume changes by the factor $k^3$.
-- (higher level) **Rational inequality:** everything on one side, zeros and poles, sign table; do not multiply by the denominator.
+- (Higher Level) **Rational inequality:** everything on one side, zeros and poles, sign table; do not multiply by the denominator.
 
 ## Ponovitev
 
 **Formule**
-- $\cos\varphi = \frac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$ (know by heart)
-- Perpendicularity: $\vec a \cdot \vec b = 0$ (know by heart)
-- $S = \frac{1}{2}ab\sin\gamma$ (know by heart)
-- Tangent: discriminant $D = 0$ (know by heart)
-- Similar solids: areas by $k^2$, volumes by $k^3$ (know by heart)
+- $\cos\varphi = \frac{\vec a \cdot \vec b}{|\vec a|\,|\vec b|}$ (learn by heart)
+- Perpendicularity: $\vec a \cdot \vec b = 0$ (learn by heart)
+- $S = \frac{1}{2}ab\sin\gamma$ (learn by heart)
+- Tangent: discriminant $D = 0$ (learn by heart)
+- Similar solids: areas by $k^2$, volumes by $k^3$ (learn by heart)
 
 **Postopek**
 1. Determine the unknown and write down the restrictions, for example $0 < x < 15$.
@@ -261,7 +261,7 @@ c) Calculate the volume of the pyramid. Round the result to two decimal places. 
 
 **Točkovanje:** a) 1 mark for half the diagonal and 1 mark for the height $6.78\,\mathrm{cm}$; b) 1 mark for the correct trigonometric function in the triangle with the edge and its projection and 1 mark for $57.97^\circ$; c) 1 mark for the formula with $\frac{1}{3}$ and 1 mark for $81.39\,\mathrm{cm^3}$.
 
-### Question 4 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 4 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The circle $K$ with the equation $x^2 + y^2 - 6x - 4y + 8 = 0$ and the line $p$ with the equation $y = x$ are given. (circle + quadratic equation + dot product + tangent + area of a triangle)
 
@@ -299,7 +299,7 @@ The dot product is $\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\varphi$, where 
 ### Oral question 2
 
 :::premisli
-(higher level) When is a line a tangent to a circle? Describe two ways of checking this.
+(Higher Level) When is a line a tangent to a circle? Describe two ways of checking this.
 ---
 A line is a tangent if it has exactly one point in common with the circle. First way: you substitute the equation of the line into the equation of the circle and get a quadratic equation; the line is a tangent when the discriminant is $0$. Second way: the distance from the centre of the circle to the line equals the radius. A tangent is perpendicular to the radius at the point of contact.
 :::
@@ -366,7 +366,7 @@ točka: 0; 3 | (0; 3) | desno
 ~ A polynomial of degree three can have three positive zeros, and this one does: $1.34$; $10$ and $18.66$.
 > The equation $x(30 - 2x)^2 = 1000$ does not know that it is about a baking tin. At $x = 18.66$, $(30 - 2x)^2$ is indeed positive, but the side of the base $30 - 2x \approx -7.3$ is not a length. The geometrical restriction rules out this solution.
 
-? (higher level) The line $y = x + n$ touches the circle $x^2 + y^2 = 2$. Calculate the positive $n$ (no calculator).
+? (Higher Level) The line $y = x + n$ touches the circle $x^2 + y^2 = 2$. Calculate the positive $n$ (no calculator).
 = 2 | 0
 ~ 1.41 | That is the radius $\sqrt{2}$. The number $n$ is the intersection of the line with the $y$-axis, not the distance of the line from the centre.
 ~ 4 | That is $n^2$. From $n^2 = 4$ you still have to take the square root.

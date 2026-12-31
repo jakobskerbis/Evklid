@@ -137,7 +137,7 @@ $A = a \cdot b$, $g = \dfrac{n}{A_\text{v}}$, $N = g \cdot A$
 5. Estimate: $N = 4 \cdot 2400 = 9600$, because on average $4$ sea urchins live on each square metre.
 6. Answer: about $9600$ sea urchins live on the rocky sea floor.
 
-### Example 4: now you
+### Example 4: your turn
 
 On the map of a mountain trail there is a hut at $1000\,\mathrm{m}$, where it is $15\,°\mathrm{C}$. The trail leads to the tree line at $1800\,\mathrm{m}$. For every $100\,\mathrm{m}$ the air cools by about $0.6\,°\mathrm{C}$. What is the temperature at the tree line?
 

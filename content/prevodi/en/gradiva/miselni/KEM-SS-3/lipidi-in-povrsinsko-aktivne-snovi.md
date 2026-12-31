@@ -1,0 +1,32 @@
+---
+izvirnik: 317f5f4dda4b
+avtor: AI
+stanje: osnutek
+---
+- Two groups of lipids
+  - saponifiable: ester bond, $\mathrm{NaOH}$ hydrolyses them
+  - non-saponifiable: cholesterol, squalene, vitamins A, D, E, K
+- Triglyceride and wax
+  - triglyceride: glycerol + three fatty acids
+  - wax: one acid + an alcohol with a long chain
+  - mistake: a wax is not a solid fat
+- Steroids
+  - three six-membered rings and one five-membered ring
+  - the skeleton has $17$ carbons, not $23$
+  - cholesterol: membranes, hormones, vitamin D
+- Fats in the diet
+  - $37\,\mathrm{kJ/g}$, more than sugar
+  - essential: linoleic (omega-6), α-linolenic (omega-3)
+  - vitamins A, D, E, K are absorbed with fat
+- Rancidity
+  - radical chain: $\mathrm{R\cdot + O_2 \rightarrow ROO\cdot}$
+  - more double bonds, faster rancidity
+  - protection: dark, cool, sealed, vitamin E
+- Tail and head
+  - tail hydrophobic, head $\mathrm{{-}COO^-}$ hydrophilic
+  - micelle: tails in the oil, heads in the water
+  - oil is emulsified, not dissolved
+- Soap versus detergent
+  - soap + $\mathrm{Ca^{2+}}$: insoluble precipitate
+  - soap solution is basic, detergent alone almost neutral (washing powder is basic because of additives)
+  - straight chains are biodegradable

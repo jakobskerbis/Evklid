@@ -8,7 +8,7 @@ avtor: AI
 
 Tjaša is a nurse in intensive care. For two hours she gives a patient a drug through an infusion pump, then she stops the pump. The monitor draws the concentration of the drug in the blood, and below the graph it shows how fast the concentration is changing. For two hours it rises steadily, then it starts to fall. But exactly at the moment the pump stops, the monitor shows “undefined” instead of a number.
 
-Is the program broken? Tjaša has to know whether she can trust the reading. The answer is hidden in the shape of the graph: at that moment the graph has a sharp corner. Once you understand this, you will be able to recognise by looking at a graph where the derivative does not exist. At the higher level you will also learn why every differentiable function is continuous, and you will differentiate curves such as the circle and the ellipse, which are not graphs of a single function.
+Is the program broken? Tjaša has to know whether she can trust the reading. The answer is hidden in the shape of the graph: at that moment the graph has a sharp corner. Once you understand this, you will be able to recognise by looking at a graph where the derivative does not exist. At the Higher Level you will also learn why every differentiable function is continuous, and you will differentiate curves such as the circle and the ellipse, which are not graphs of a single function.
 
 ## Razlaga
 
@@ -68,17 +68,17 @@ For $f(x) = \sqrt[3]{x}$ the difference quotient at $0$ is equal to $\frac{\sqrt
 It grows beyond all bounds. At $h = 0.001$ we have $\sqrt[3]{0.001} = 0.1$ and the quotient $\frac{0.1}{0.001} = 100$, at $h = 0.000001$ already $10\,000$. The secants are more and more vertical, and there is no finite derivative.
 :::
 
-**3. A differentiable function is continuous (higher level).** If $f$ is differentiable at the point $a$, it is also continuous there. We write the difference of the values as a product:
+**3. A differentiable function is continuous (Higher Level).** If $f$ is differentiable at the point $a$, it is also continuous there. We write the difference of the values as a product:
 
 $$f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h$$
 
 As $h \to 0$, the first factor approaches $f'(a)$ and the second $0$. The product approaches $f'(a) \cdot 0 = 0$, so $f(a + h) \to f(a)$. This is exactly continuity.
 
-(higher level) The converse is not true: $|x|$ is continuous at $0$ but not differentiable. But an equivalent form of the theorem does hold: where a function is discontinuous, it is not differentiable. So every jump, hole or pole is also a point where the function is not differentiable.
+(Higher Level) The converse is not true: $|x|$ is continuous at $0$ but not differentiable. But an equivalent form of the theorem does hold: where a function is discontinuous, it is not differentiable. So every jump, hole or pole is also a point where the function is not differentiable.
 
-(higher level) The theorem holds at each point separately, so it also holds on an interval: a function that is differentiable at every point of an interval is continuous on that interval. For example, $x^3 - 2x$ is differentiable on $\mathbb{R}$, so it is continuous on $\mathbb{R}$. A function that is continuous on an interval, however, is not necessarily differentiable on it: $|x|$ is continuous on $(-1, 1)$, but differentiable only on $(-1, 0)$ and $(0, 1)$. For a function with several rules you therefore first check continuity at the joining points. Where it is not continuous, it is not differentiable either. Where it is continuous, you also compare the gradients from the left and from the right, as in Example 1.
+(Higher Level) The theorem holds at each point separately, so it also holds on an interval: a function that is differentiable at every point of an interval is continuous on that interval. For example, $x^3 - 2x$ is differentiable on $\mathbb{R}$, so it is continuous on $\mathbb{R}$. A function that is continuous on an interval, however, is not necessarily differentiable on it: $|x|$ is continuous on $(-1, 1)$, but differentiable only on $(-1, 0)$ and $(0, 1)$. For a function with several rules you therefore first check continuity at the joining points. Where it is not continuous, it is not differentiable either. Where it is continuous, you also compare the gradients from the left and from the right, as in Example 1.
 
-**4. The derivative of an implicitly defined function (higher level).** Let us draw the circle $x^2 + y^2 = 25$ and the point $T(3, 4)$ on it.
+**4. The derivative of an implicitly defined function (Higher Level).** Let us draw the circle $x^2 + y^2 = 25$ and the point $T(3, 4)$ on it.
 
 :::risba graf
 opis: A circle with its centre at the origin and radius 5. The point T(3, 4) lies on it. The radius from the origin to T is drawn as a dashed line; the tangent through T, which slopes downwards and is perpendicular to the radius, is drawn in orange.
@@ -138,7 +138,7 @@ f: 8*exp(-0.5*(x - 2)) | modra | 2 .. 8
 točka: 2; 8 | corner | desno
 :::
 
-### Example 2 (higher level): a tangent to the lens of the eye
+### Example 2 (Higher Level): a tangent to the lens of the eye
 
 In a simplified model the cross-section of the lens of the eye has the shape of the ellipse $\frac{x^2}{25} + \frac{y^2}{9} = 1$ (unit mm). Write down the equation of the tangent at the point $T(4, 1.8)$.
 
@@ -168,7 +168,7 @@ f: -4/5*x + 5 | oranžna | 0 .. 6,25
 točka: 4; 1,8 | T | desno
 :::
 
-### Example 3 (harder, higher level): where the plate touches the joint
+### Example 3 (harder, Higher Level): where the plate touches the joint
 
 In cross-section the head of the thigh bone has the shape of the circle $x^2 + y^2 = 625$ (unit mm). An orthopaedic surgeon has to place a flat plate against the head so that it touches it and has the gradient $\frac{3}{4}$. At which points is this possible, and what are the two lines?
 
@@ -189,7 +189,7 @@ $y' = -\dfrac{x}{y}$ for the circle $x^2 + y^2 = r^2$; the condition $-\dfrac{x}
 6. Check: $\frac{3}{4} \cdot 15 - \frac{125}{4} = \frac{45 - 125}{4} = -20$.
 7. Answer: the plate touches at $(15, -20)$ or at $(-15, 20)$, on opposite sides of the head.
 
-### Example 4 (higher level): now you
+### Example 4 (Higher Level): your turn
 
 A curve has the equation $x^2 + xy + y^2 = 7$. Find the gradient of the tangent at the point $T(1, 2)$ and the equation of the tangent.
 
@@ -218,15 +218,15 @@ $k = -\frac{2 + 2}{1 + 4} = -\frac{4}{5} = -0.8$. The tangent: $y - 2 = -0.8(x -
 - **“Continuous, therefore differentiable.”** The graph of $|x|$ has no breaks, and yet it has no derivative at $0$. Continuity is necessary for differentiability but not sufficient. On a graph, also look for corners, cusps and vertical tangents.
 - **The derivative at a corner as an average.** For $|x|$ at $0$ someone calculates $\frac{-1 + 1}{2} = 0$ and says that the tangent is horizontal. The derivative is not an average of directions; when the directions are different, it does not exist.
 - **A vertical tangent “has an infinite derivative”.** Infinity is not a number. At a vertical tangent the derivative does not exist, although the tangent does.
-- **The forgotten $y'$ (higher level).** $y^2$ turns into $2y$ instead of $2y\,y'$. Since $y$ is a function of $x$, you differentiate using the chain rule, just like $(g(x)^2)' = 2g(x)\,g'(x)$.
-- **The constant on the right (higher level).** For $x^2 + y^2 = 25$ someone leaves the right-hand side as $25$. The derivative of a constant is $0$. Also, do not substitute the point before differentiating: you get $25 = 25$, and that gives you no derivative.
+- **The forgotten $y'$ (Higher Level).** $y^2$ turns into $2y$ instead of $2y\,y'$. Since $y$ is a function of $x$, you differentiate using the chain rule, just like $(g(x)^2)' = 2g(x)\,g'(x)$.
+- **The constant on the right (Higher Level).** For $x^2 + y^2 = 25$ someone leaves the right-hand side as $25$. The derivative of a constant is $0$. Also, do not substitute the point before differentiating: you get $25 = 25$, and that gives you no derivative.
 
 ## Povzetek
 
 - $f$ is **differentiable** at $a$ if $f'(a)$ exists: the limits of the difference quotient from the left and from the right exist and are equal.
 - On a graph $f$ is not differentiable at a corner ($|x|$), at a cusp ($\sqrt[3]{x^2}$), at a vertical tangent ($\sqrt[3]{x}$) and at a point of discontinuity.
 
-**Higher level:**
+**Higher Level:**
 
 - A differentiable function is continuous, at a point and on an interval.
 - The converse is not true ($|x|$).
@@ -247,23 +247,23 @@ $$y' = -\frac{x}{y}$$
 ## Ponovitev
 
 **Formule**
-- $f'(a) = \lim\limits_{h \to 0} \frac{f(a + h) - f(a)}{h}$ (by heart)
-- differentiable at $a$: the limits of the difference quotient from the left and from the right are equal (by heart)
-- (higher level) differentiable $\Rightarrow$ continuous, the converse is not true: $|x|$ (by heart)
-- (higher level) $(y^2)' = 2y\,y'$, $(xy)' = y + x\,y'$ (by heart)
-- (higher level) circle $x^2 + y^2 = r^2$: $y' = -\frac{x}{y}$, $y \ne 0$ (by heart)
+- $f'(a) = \lim\limits_{h \to 0} \frac{f(a + h) - f(a)}{h}$ (learn by heart)
+- differentiable at $a$: the limits of the difference quotient from the left and from the right are equal (learn by heart)
+- (Higher Level) differentiable $\Rightarrow$ continuous, the converse is not true: $|x|$ (learn by heart)
+- (Higher Level) $(y^2)' = 2y\,y'$, $(xy)' = y + x\,y'$ (learn by heart)
+- (Higher Level) circle $x^2 + y^2 = r^2$: $y' = -\frac{x}{y}$, $y \ne 0$ (learn by heart)
 
 **Postopek**
 1. For a function with several rules check continuity at the joining point.
 2. Where it is not continuous, it is not differentiable.
 3. Where it is continuous, compare the gradients from the left and from the right.
-4. (higher level) Implicitly: differentiate both sides with respect to $x$, and for every $y$ add $y'$.
+4. (Higher Level) Implicitly: differentiate both sides with respect to $x$, and for every $y$ add $y'$.
 5. Make $y'$ the subject, and only then substitute the point and write down the tangent.
 
 **Pazi na**
 - A continuous function is not necessarily differentiable: look for corners, cusps and vertical tangents.
 - There is no derivative at a corner; do not average the directions.
-- (higher level) $(y^2)' = 2y\,y'$, not $2y$; the derivative of a constant is $0$.
+- (Higher Level) $(y^2)' = 2y\,y'$, not $2y$; the derivative of a constant is $0$.
 
 ## Za maturo
 
@@ -300,7 +300,7 @@ c) Use the definition of the derivative to show that the function $g(x) = (x - 1
 
 **Točkovanje:** a) 1 mark for the rule without the absolute value, 1 mark for the graph with a corner at $(1, 0)$; b) 1 mark for continuity, 1 mark for the gradients $-2$ and $2$ with the conclusion; c) 1 mark for the difference quotient $\lvert h \rvert$, 1 mark for the limit $0$ and the conclusion $g'(1) = 0$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The curve $K$ has the equation $x^2 - xy + y^2 = 12$.
 
@@ -336,7 +336,7 @@ The function $f$ is differentiable at the point $a$ if the limit of the differen
 ### Oral question 2
 
 :::premisli
-(higher level) Prove that a function that is differentiable at the point $a$ is also continuous at that point. Is the converse true?
+(Higher Level) Prove that a function that is differentiable at the point $a$ is also continuous at that point. Is the converse true?
 ---
 For $h \ne 0$ we write $f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h$. As $h \to 0$, the first factor approaches $f'(a)$ and the second $0$. So the difference approaches $f'(a) \cdot 0 = 0$, that is, $f(a + h) \to f(a)$, which means that $f$ is continuous at $a$. The converse is not true: $|x|$ is continuous at $0$ but not differentiable.
 :::
@@ -344,7 +344,7 @@ For $h \ne 0$ we write $f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h$. As
 ### Oral question 3
 
 :::premisli
-(higher level) How do you calculate the derivative of an implicitly defined function? Describe the procedure on the circle $x^2 + y^2 = r^2$.
+(Higher Level) How do you calculate the derivative of an implicitly defined function? Describe the procedure on the circle $x^2 + y^2 = r^2$.
 ---
 We differentiate both sides of the equation with respect to $x$, treating $y$ as a function of the variable $x$. We differentiate the terms with $y$ using the rule for a composite function, for example $(y^2)' = 2y\,y'$, and the derivative of the constant on the right is $0$. For the circle we get $2x + 2y\,y' = 0$, so $y' = -\frac{x}{y}$ for $y \ne 0$. At the points with $y = 0$ the derivative does not exist; the tangent there is vertical.
 :::
@@ -353,13 +353,13 @@ We differentiate both sides of the equation with respect to $x$, treating $y$ as
 
 Imagine the graph as a track along which a train travels. On a smooth track the train has a precisely determined direction of travel at every moment: this is the tangent. If the track is broken into a corner at one place, the train has no direction there, since it would have to turn in an instant. At a cusp it would have to go straight up, and at a jump the track is not even connected.
 
-(higher level) An implicit equation is like a rope between two climbers, $x$ and $y$. When one of them moves, the other must move too, so that the rope stays taut. Differentiating both sides tells us how much $y$ moves when $x$ moves a little: the rope (the equation) must hold after the move as well.
+(Higher Level) An implicit equation is like a rope between two climbers, $x$ and $y$. When one of them moves, the other must move too, so that the rope stays taut. Differentiating both sides tells us how much $y$ moves when $x$ moves a little: the rope (the equation) must hold after the move as well.
 
 ## Drugače: Iz vsakdanjega življenja
 
 On an ECG recording the highest peak of the heartbeat looks like a sharp point. If you looked at it only as a line on paper, there would be a cusp there and no single steepness would exist. But when you zoom in, it turns out that the peak is rounded, so a doctor can talk about the rate of change there too.
 
-(higher level) A car on a roundabout with radius $25\,\mathrm{m}$ drives along the circle $x^2 + y^2 = 625$. When the driver lets go of the steering wheel at the point $(15, -20)$, the car goes straight along the tangent with gradient $y' = -\frac{x}{y} = \frac{3}{4}$. That is why the exit from a roundabout is laid out in the direction of the tangent.
+(Higher Level) A car on a roundabout with radius $25\,\mathrm{m}$ drives along the circle $x^2 + y^2 = 625$. When the driver lets go of the steering wheel at the point $(15, -20)$, the car goes straight along the tangent with gradient $y' = -\frac{x}{y} = \frac{3}{4}$. That is why the exit from a roundabout is laid out in the direction of the tangent.
 
 ## Preveri se
 
@@ -399,7 +399,7 @@ f: abs(x^2 - 4) | modra debelo
 ~ 0 | A continuous function is not necessarily differentiable. Look where the graph has sharp corners.
 > Between $-2$ and $2$ the absolute value reflects the parabola in the $x$-axis. At $x = 2$ the gradient from the left is $(4 - x^2)' = -2x = -4$, from the right $(x^2 - 4)' = 2x = 4$: a corner. The same at $x = -2$. The function is continuous everywhere, and only at these two points is there no derivative.
 
-? (higher level) The function $f$ has a jump at the point $a$. Why does this mean that it is not differentiable at $a$?
+? (Higher Level) The function $f$ has a jump at the point $a$. Why does this mean that it is not differentiable at $a$?
 + Because every differentiable function is continuous, but $f$ is not continuous at $a$.
 - Because the left-hand and right-hand gradients are always opposite numbers.
 ~ This is true for $|x|$ at $0$, but at a jump the difference quotient is unbounded on one side.
@@ -409,7 +409,7 @@ f: abs(x^2 - 4) | modra debelo
 ~ Even with parallel pieces $f(a + h) - f(a)$ does not approach $0$, so the difference quotient grows beyond all bounds on one side.
 > Differentiable ⇒ continuous. Since $f$ is not continuous at $a$, it cannot be differentiable.
 
-? (higher level) The function $f$ is differentiable at every point of the interval $(0, 5)$. What is certainly true?
+? (Higher Level) The function $f$ is differentiable at every point of the interval $(0, 5)$. What is certainly true?
 + $f$ is continuous on the interval $(0, 5)$.
 - $f$ is also continuous at the point $0$.
 ~ The theorem holds only at the points of the interval, and $0$ does not lie in $(0, 5)$. The function $\frac{1}{x}$ is differentiable on $(0, 5)$, but at $0$ it is not even defined.
@@ -419,14 +419,14 @@ f: abs(x^2 - 4) | modra debelo
 ~ Differentiability does not rule out a horizontal tangent: $(x - 2)^2$ is differentiable on $(0, 5)$, but its derivative at $x = 2$ is equal to $0$.
 > A function that is differentiable at every point of an interval is continuous at every point of the interval, and so continuous on that interval. The theorem says nothing about the endpoints or about the converse.
 
-? (higher level) (no calculator) What is the gradient of the tangent to the circle $x^2 + y^2 = 25$ at the point $(-3, 4)$?
+? (Higher Level) (no calculator) What is the gradient of the tangent to the circle $x^2 + y^2 = 25$ at the point $(-3, 4)$?
 = 0.75 | 0.001
 ~ -0.75 | That is the gradient at the point $(3, 4)$. Watch out for the minus at $x = -3$.
 ~ -1.33 | That is the gradient of the radius to the point, $\frac{4}{-3}$. The tangent is perpendicular to it.
 ~ 1.33 | You turned the fraction upside down: $y' = -\frac{x}{y}$, not $-\frac{y}{x}$.
 > $y' = -\frac{x}{y} = -\frac{-3}{4} = \frac{3}{4} = 0.75$.
 
-? (higher level) Put the steps for finding the tangent to an implicitly defined curve in order.
+? (Higher Level) Put the steps for finding the tangent to an implicitly defined curve in order.
 1. Check that the point lies on the curve.
 2. Differentiate both sides of the equation with respect to $x$; differentiate $y$ using the chain rule.
 3. From the resulting equation make $y'$ the subject.

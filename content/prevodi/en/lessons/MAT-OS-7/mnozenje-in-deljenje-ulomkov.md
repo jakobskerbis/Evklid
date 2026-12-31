@@ -17,7 +17,7 @@ The first answer is a **multiplication** of fractions, $\frac{1}{2}\cdot\frac{3}
 
 ## Razlaga
 
-**1. Addition and multiplication side by side.** You can already add. For $\frac{2}{3}+\frac{4}{5}$ you first expand the fractions to the common denominator $15$ and get $\frac{10}{15}+\frac{12}{15}=\frac{22}{15}$.
+**1. Addition and multiplication side by side.** You can already add. For $\frac{2}{3}+\frac{4}{5}$ you first write the fractions as equivalent fractions with the common denominator $15$ and get $\frac{10}{15}+\frac{12}{15}=\frac{22}{15}$.
 
 With multiplication the first difference is that we do **not** look for a common denominator. We multiply numerator by numerator and denominator by denominator:
 
@@ -129,7 +129,7 @@ Order: brackets $\rightarrow$ multiplication and division (from left to right) $
 4. The subtraction at the end: $2-\frac{1}{2}=\frac{4}{2}-\frac{1}{2}=\frac{3}{2}$.
 5. Answer: the value of the calculation is $\frac{3}{2}=1\frac{1}{2}$.
 
-### Example 4 – now you: meals on a space station
+### Example 4: your turn – meals on a space station
 
 There is $\frac{5}{6}\,\text{kg}$ of dried fruit on a space station. In the first week the crew eats $\frac{2}{5}$ of this supply. They divide what is left into bags of $\frac{1}{12}\,\text{kg}$ each. How many bags do they fill?
 
@@ -154,7 +154,7 @@ $\frac{1}{2}:\frac{1}{12}=\frac{1}{2}\cdot\frac{12}{1}=6$. They fill $6$ bags. C
 
 ## Pogoste napake
 
-- **A common denominator in multiplication too.** A pupil works out $\frac{1}{2}\cdot\frac{1}{3}$ as if it were an addition: they expand to $\frac{3}{6}\cdot\frac{2}{6}$, multiply only the numerators and get $\frac{6}{6}=1$. This is wrong, because in multiplication the parts of the whole are cut into smaller ones, so the denominators must be multiplied too. Correction: without expanding, $\frac{1}{2}\cdot\frac{1}{3}=\frac{1}{6}$.
+- **A common denominator in multiplication too.** A pupil works out $\frac{1}{2}\cdot\frac{1}{3}$ as if it were an addition: they write equivalent fractions $\frac{3}{6}\cdot\frac{2}{6}$, multiply only the numerators and get $\frac{6}{6}=1$. This is wrong, because in multiplication the parts of the whole are cut into smaller ones, so the denominators must be multiplied too. Correction: without a common denominator, $\frac{1}{2}\cdot\frac{1}{3}=\frac{1}{6}$.
 - **The wrong fraction turned upside down.** “When dividing I turn something upside down”, so a pupil turns the first one: $\frac{2}{3}:\frac{4}{5}\to\frac{3}{2}\cdot\frac{4}{5}=\frac{6}{5}$. This is wrong, because we are asking how many times $\frac{4}{5}$ goes into $\frac{2}{3}$, so it is the divisor that is replaced by its reciprocal. Correction: $\frac{2}{3}\cdot\frac{5}{4}=\frac{5}{6}$; check $\frac{5}{6}\cdot\frac{4}{5}=\frac{2}{3}$.
 - **A mixed number in parts.** A pupil multiplies only the whole part: $2\frac{1}{2}\cdot 3=6\frac{1}{2}$. They forgot that the half is also multiplied by $3$. Correction: first an improper fraction, $\frac{5}{2}\cdot 3=\frac{15}{2}=7\frac{1}{2}$.
 - **“Multiplication makes greater, division makes smaller.”** This is true for natural numbers greater than $1$. With a fraction less than $1$ it is the other way round: $\frac{1}{2}\cdot\frac{1}{3}=\frac{1}{6}$ is less than both, and $3:\frac{1}{2}=6$ is more than $3$. Correction: before calculating, compare the second number with $1$ and estimate whether the result will be greater or smaller.

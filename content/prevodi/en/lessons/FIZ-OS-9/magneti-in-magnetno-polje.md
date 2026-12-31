@@ -127,7 +127,7 @@ $\alpha_\mathrm{k} = \alpha_\mathrm{z} - \delta$
 3. Check that it makes sense: the difference is small, but over a distance of $2\,\mathrm{km}$ it would already carry you about $175\,\mathrm{m}$ off course.
 4. Answer: you set $57^\circ$ on the compass.
 
-### Example 4: now you
+### Example 4: your turn
 
 On a hike you walk with a compass in the direction with azimuth $200^\circ$, the declination is $5^\circ$ east. At home you want to draw the route on a map. What azimuth do you measure on the map?
 

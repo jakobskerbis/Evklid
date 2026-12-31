@@ -108,7 +108,7 @@ $R = \dfrac{U_1}{I_1}$, then $I_2 = \dfrac{U_2}{R}$
 4. We halved the voltage and the current halved, which agrees with direct proportion.
 5. Answer: the resistance of the bulb is $24\,\Omega$; at $3\,\text{V}$ a current of $0.125\,\text{A}$ ($125\,\text{mA}$) flows through it.
 
-### Example 4: now you
+### Example 4: your turn
 
 A phone charger has an output voltage of $5\,\text{V}$, and a current of $1.2\,\text{A}$ flows through the cable and the phone. What is the total resistance of the cable and the phone? Round the result to one decimal place.
 

@@ -123,7 +123,7 @@ The Sun's rays are parallel, so the ratio $\dfrac{\text{shadow}}{\text{height}}$
 4. Check: $15\,\text{m} \cdot 1.6 = 24\,\text{m}$, which is the measured shadow.
 5. Answer: the bell tower is $15\,\text{m}$ tall.
 
-### Example 4: now you
+### Example 4: your turn
 
 We place a small ball with a diameter of $5\,\text{cm}$ between a small bulb and a screen that is $100\,\text{cm}$ from the bulb. Where do we have to place it so that the shadow on the screen has a diameter of $20\,\text{cm}$?
 

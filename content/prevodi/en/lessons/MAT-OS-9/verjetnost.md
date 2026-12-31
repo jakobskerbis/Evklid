@@ -21,7 +21,7 @@ Both situations hide the same idea: what counts is the **fraction** of winning p
 
 Count the sectors. The wheel has $8$ equal sectors, and only $2$ of them win. If you spin it $80$ times, the pointer stops on a winning sector approximately $20$ times, not $40$ times. The mistake is that “I win” and “I don't win” are not **equally likely** possibilities: “I don't win” covers $6$ sectors, “I win” only $2$. We must count equally likely possibilities, and those are the sectors.
 
-**2. Experiment and outcome.** An **experiment** is an action whose result we cannot predict in advance but which we can repeat: spinning a wheel, drawing a coupon, rolling a dice. An **outcome** is one possible result of the experiment. The wheel has $8$ outcomes (the sectors), a dice has $6$ outcomes ($1, 2, 3, 4, 5, 6$), a coin $2$ (heads and tails).
+**2. Experiment and outcome.** An **experiment** is an action whose result we cannot predict in advance but which we can repeat: spinning a wheel, drawing a coupon, rolling a die. An **outcome** is one possible result of the experiment. The wheel has $8$ outcomes (the sectors), a die has $6$ outcomes ($1, 2, 3, 4, 5, 6$), a coin $2$ (heads and tails).
 
 **3. Event.** An **event** is a statement about the result of an experiment, for example “I win a prize” or “an even number comes up”. The outcomes for which the event happens are the **favourable outcomes**. For “an even number comes up” the favourable outcomes are $2$, $4$ and $6$.
 
@@ -49,7 +49,7 @@ We write a probability as a fraction, a decimal or a percentage: $\dfrac{1}{4} =
 
 | Event | Favourable | All | $P$ |
 |---|---|---|---|
-| I draw a voucher for $100$ € (there is none) | $0$ | $40$ | $0$ |
+| I draw a voucher for €$100$ (there is none) | $0$ | $40$ | $0$ |
 | I draw a discount coupon | $10$ | $40$ | $0.25$ |
 | heads comes up | $1$ | $2$ | $0.5$ |
 | I draw a coupon | $40$ | $40$ | $1$ |
@@ -73,21 +73,21 @@ For the box: $P(\text{no discount}) = 1 - \dfrac{1}{4} = \dfrac{3}{4}$.
 
 **7. Probability and trials.** From statistics you know the relative frequency $f_r = \dfrac{f}{n}$: how many times the event happened ($f$) divided by the number of trials ($n$). The relative frequency is measured, the probability is calculated. With few trials they can differ a lot. With a very large number of trials the relative frequency is as a rule close to the probability.
 
-In the simulation below (“Probability with trials”) choose “rolling a dice” and press “10” a few times. Then press “1000”. Watch how the bars (relative frequencies) get closer to the lines (the probabilities $\dfrac{1}{6}$).
+In the simulation below (“Probability with trials”) choose “rolling a die” and press “10” a few times. Then press “1000”. Watch how the bars (relative frequencies) get closer to the lines (the probabilities $\dfrac{1}{6}$).
 
 :::premisli
-You are going to roll a dice $60$ times. A friend claims: “Because $P = \dfrac{1}{6}$, a six will come up exactly $10$ times.” What do you answer?
+You are going to roll a die $60$ times. A friend claims: “Because $P = \dfrac{1}{6}$, a six will come up exactly $10$ times.” What do you answer?
 ---
-Probability does not dictate the outcomes; it only tells us where the relative frequency settles after a very large number of rolls. In $60$ rolls, $8$ or $13$ sixes are quite usual. A dice does not remember what has already come up, so it does not “correct” anything.
+Probability does not dictate the outcomes; it only tells us where the relative frequency settles after a very large number of rolls. In $60$ rolls, $8$ or $13$ sixes are quite usual. A die does not remember what has already come up, so it does not “correct” anything.
 :::
 
 ## Rešeni primeri
 
-### Example 1 (easier): rolling a dice
+### Example 1 (easier): rolling a die
 
-What is the probability that a number greater than $4$ comes up when we roll a fair dice?
+What is the probability that a number greater than $4$ comes up when we roll a fair die?
 
-**Podatki:** fair dice, outcomes $1, 2, 3, 4, 5, 6$; event $A$: “a number greater than $4$ comes up”
+**Podatki:** fair die, outcomes $1, 2, 3, 4, 5, 6$; event $A$: “a number greater than $4$ comes up”
 **Iščemo:** $P(A)$
 
 :::formula
@@ -96,7 +96,7 @@ $P(A) = \dfrac{\text{number of favourable outcomes}}{\text{number of all outcome
 
 **Rešitev:**
 
-1. There are $6$ outcomes in all. The dice is fair, so they are equally likely and we may use the formula.
+1. There are $6$ outcomes in all. The die is fair, so they are equally likely and we may use the formula.
 2. The favourable outcomes are $5$ and $6$. The number $4$ is not greater than $4$, so it is not a favourable outcome.
 3. $P(A) = \dfrac{2}{6} = \dfrac{1}{3}$.
 4. Check: the result lies between $0$ and $1$.
@@ -105,9 +105,9 @@ The probability is $\dfrac{1}{3}$, approximately $33\,\%$.
 
 ### Example 2: coupons at the checkout
 
-In a box at the checkout there are $40$ coupons: $24$ that say “Thank you for your purchase”, $10$ with a $5\,\%$ discount, $5$ with a $10\,\%$ discount and $1$ gift voucher for $20$ €. A customer draws one coupon without looking. What is the probability of getting a discount or the voucher?
+In a box at the checkout there are $40$ coupons: $24$ that say “Thank you for your purchase”, $10$ with a $5\,\%$ discount, $5$ with a $10\,\%$ discount and $1$ gift voucher for €$20$. A customer draws one coupon without looking. What is the probability of getting a discount or the voucher?
 
-**Podatki:** $24$ “Thank you” coupons, $10$ coupons with $5\,\%$, $5$ coupons with $10\,\%$, $1$ voucher for $20$ €
+**Podatki:** $24$ “Thank you” coupons, $10$ coupons with $5\,\%$, $5$ coupons with $10\,\%$, $1$ voucher for €$20$
 **Iščemo:** $P(\text{discount or voucher})$
 
 :::formula
@@ -143,7 +143,7 @@ $P = \dfrac{\text{winning tickets}}{\text{all tickets}}$
 
 The shopkeeper must add $35$ blank tickets.
 
-### Example 4 – your turn: two coins
+### Example 4: your turn – two coins
 
 We toss two coins at once. What is the probability that exactly one head comes up?
 
@@ -171,7 +171,7 @@ HT and TH are favourable, so $2$ out of $4$: $P = \dfrac{2}{4} = \dfrac{1}{2}$. 
 - **Outcomes that are not equally likely.** With two coins, “$0$ heads, $1$ head, $2$ heads” are not three equally likely outcomes, because one head comes up in two ways (HT and TH). List the outcomes so that you tell the coins apart.
 - **Favourable against unfavourable.** With $15$ winning and $45$ blank coupons the probability is not $\dfrac{15}{45}$. The denominator holds **all** the outcomes: $\dfrac{15}{60} = \dfrac{1}{4}$. And if you get a probability greater than $1$, you have inverted the fraction.
 - **“Now it's due.”** After six blank spins of the wheel the probability of winning is still $\dfrac{1}{4}$, because the wheel does not remember previous spins. (It is different with tickets that we do not put back into the drum: there the number of tickets changes.)
-- **Relative frequency is not probability.** If $13$ sixes come up in $60$ rolls, the dice is not necessarily loaded. The relative frequency $\dfrac{13}{60}$ is measured and varies from trial to trial, while the probability $\dfrac{1}{6}$ is calculated.
+- **Relative frequency is not probability.** If $13$ sixes come up in $60$ rolls, the die is not necessarily loaded. The relative frequency $\dfrac{13}{60}$ is measured and varies from trial to trial, while the probability $\dfrac{1}{6}$ is calculated.
 
 ## Povzetek
 
@@ -196,13 +196,13 @@ Luka calculated: $\dfrac{100}{400} = \dfrac{1}{4}$. With many spins the fraction
 
 A procedure for every problem:
 
-1. What is the experiment? (e.g. rolling a dice)
+1. What is the experiment? (e.g. rolling a die)
 2. List all the outcomes and count them. Are they equally likely?
 3. Write down the event and find the favourable outcomes.
 4. Calculate $P = \dfrac{\text{favourable}}{\text{all}}$ and simplify.
 5. Check whether the result is between $0$ and $1$.
 
-**Example.** The experiment is rolling a dice, the event is “a prime number comes up”. The number $1$ is not a prime number.
+**Example.** The experiment is rolling a die, the event is “a prime number comes up”. The number $1$ is not a prime number.
 
 | Outcome | Prime number? |
 |---|---|
@@ -215,7 +215,7 @@ A procedure for every problem:
 
 The favourable outcomes are $2$, $3$ and $5$, out of $6$ in all: $P = \dfrac{3}{6} = \dfrac{1}{2}$.
 
-**And trials.** We roll a dice $60$ times and a six comes up $13$ times.
+**And trials.** We roll a die $60$ times and a six comes up $13$ times.
 
 | Rolls | Sixes | Relative frequency | Probability |
 |---|---|---|---|
@@ -235,7 +235,7 @@ With so few rolls the difference is usual. With $6\,000$ rolls the relative freq
 ~ $8$ is the number of all the outcomes of the experiment.
 > An event is a statement about the result of an experiment. $2$ outcomes out of $8$ are favourable for it, so its probability is $\dfrac{1}{4}$.
 
-? Arrange the events from least to most likely. $A$: rolling a dice gives $6$. $B$: tossing a coin gives heads. $C$: from a drum with $20$ tickets, $3$ of which win, you draw a winning one.
+? Arrange the events from least to most likely. $A$: rolling a die gives $6$. $B$: tossing a coin gives heads. $C$: from a drum with $20$ tickets, $3$ of which win, you draw a winning one.
 - $A$, $B$, $C$
 ~ You arranged them by the number of favourable outcomes ($C$ has $3$). The fraction is what counts: $\dfrac{3}{20}$ is less than $\dfrac{1}{6}$.
 + $C$, $A$, $B$
@@ -263,8 +263,8 @@ With so few rolls the difference is usual. With $6\,000$ rolls the relative freq
 + $\dfrac{3}{4}$
 > There are $60 - 15 = 45$ coupons without a discount, so $P = \dfrac{45}{60} = \dfrac{3}{4}$. We get the same with $1 - \dfrac{15}{60}$.
 
-? You roll a fair dice $300$ times. How many sixes do you expect?
-- exactly $50$, otherwise the dice is not fair
+? You roll a fair die $300$ times. How many sixes do you expect?
+- exactly $50$, otherwise the die is not fair
 ~ The relative frequency fluctuates. In $300$ rolls, $45$ or $56$ sixes are quite usual.
 + approximately $50$
 - approximately $150$, because a six comes up or it doesn't

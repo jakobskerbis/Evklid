@@ -147,7 +147,7 @@ In the simulation below (“Quadratic function in vertex form”), set p = 2. No
 **6. Zeros.** A zero is a value $x$ for which $f(x) = 0$; there the graph crosses or touches the $x$-axis. The general formula comes in the lesson Quadratic equation; for now we look for zeros in two ways:
 
 - **from the vertex form**: we solve $a(x - p)^2 + q = 0$, that is $(x - p)^2 = -\dfrac{q}{a}$, and take square roots (do not forget the $\pm$);
-- **by factorising**, as you know from the first year of upper secondary school: $x^2 - 5x + 6 = (x - 2)(x - 3)$, the zeros are $2$ and $3$. When $a \ne 1$, first take out $a$: $2x^2 - 10x + 12 = 2(x^2 - 5x + 6)$.
+- **by factorising**, as you know from the first year of secondary school: $x^2 - 5x + 6 = (x - 2)(x - 3)$, the zeros are $2$ and $3$. When $a \ne 1$, first take out $a$: $2x^2 - 10x + 12 = 2(x^2 - 5x + 6)$.
 
 From the position of the vertex and the direction in which the parabola opens, you can see how many real zeros there are: if $a$ and $q$ have different signs, there are two; if $q = 0$, there is one (a double zero, the vertex lies on the $x$-axis); if $a$ and $q$ have the same sign, there are no real zeros. With a double zero the factorised form is $f(x) = a(x - x_1)^2$.
 
@@ -297,7 +297,7 @@ točka: 18; 16 | (18, 16) | nad desno | oranžna
 podnapis: The peak lies between the measurements at 12:00 and 16:00, higher than both
 :::
 
-### Example 4 – now you
+### Example 4: your turn
 
 A parabola has its vertex at the point $T(3, -2)$ and passes through the point $A(1, 6)$. Write down the rule of the quadratic function in vertex, standard and factorised form.
 
@@ -314,7 +314,7 @@ $f(x) = a(x - p)^2 + q$; the coordinates of a point on the graph satisfy the rul
 2. We substitute the point $A$: $6 = a(1 - 3)^2 - 2 = 4a - 2$, so $4a = 8$ and $a = 2$.
 3. Vertex form: $f(x) = 2(x - 3)^2 - 2$.
 4. Standard form: $2(x^2 - 6x + 9) - 2 = 2x^2 - 12x + 18 - 2 = 2x^2 - 12x + 16$.
-5. Now you: use the vertex form to find the zeros and write down the factorised form.
+5. Your turn: use the vertex form to find the zeros and write down the factorised form.
 
 :::premisli
 What are the zeros, and what is the factorised form?
@@ -367,11 +367,11 @@ $$p = \frac{x_1 + x_2}{2}$$
 ## Ponovitev
 
 **Formule**
-- $f(x) = a(x - p)^2 + q$, vertex $T(p, q)$ (by heart)
-- $p = -\dfrac{b}{2a}$, $\;q = f(p)$ (by heart)
-- $f(x) = a(x - x_1)(x - x_2)$ (by heart)
-- $p = \dfrac{x_1 + x_2}{2}$ (by heart)
-- $a > 0$: $Z_f = [q, \infty)$; $a < 0$: $Z_f = (-\infty, q]$ (by heart)
+- $f(x) = a(x - p)^2 + q$, vertex $T(p, q)$ (learn by heart)
+- $p = -\dfrac{b}{2a}$, $\;q = f(p)$ (learn by heart)
+- $f(x) = a(x - x_1)(x - x_2)$ (learn by heart)
+- $p = \dfrac{x_1 + x_2}{2}$ (learn by heart)
+- $a > 0$: $Z_f = [q, \infty)$; $a < 0$: $Z_f = (-\infty, q]$ (learn by heart)
 
 **Postopek**
 1. Use the sign of $a$ to find out whether the parabola opens upwards or downwards.
@@ -421,7 +421,7 @@ c) Write down the range of the function $f$ and the interval on which the functi
 
 **Točkovanje:** a) 1 mark for the vertex $T(-1, 4)$, 1 mark for the vertex form; b) 1 mark for the zeros, 1 mark for the intersection $(0, 3)$, 1 mark for the graph (direction of opening, vertex, zeros); c) 1 mark for the range, 1 mark for the interval on which the function is increasing.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 A farmer wants to use $120\,\text{m}$ of fence to enclose a rectangular pasture along the straight wall of a barn. He does not put a fence along the wall. He divides the pasture into two parts with a partition perpendicular to the wall; the partition is made of the same fence. Let $x$ be the length, in metres, of the side of the pasture that is perpendicular to the wall.
 

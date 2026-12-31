@@ -133,7 +133,7 @@ The first part, the second part and the remainder together make the whole journe
 7. Check: $\dfrac{450}{3}=150$, $\dfrac{2\cdot 450}{5}=180$ and $150+180+120=450$. The parts really do add up to the whole journey.
 8. Answer: the whole journey of the probe is $450$ million kilometres long.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Solve the equation $\dfrac{3x-1}{4}-\dfrac{x-2}{6}=\dfrac{x}{2}+\dfrac{1}{3}$.
 
@@ -179,7 +179,7 @@ $7x-6x=4-1$, so $x=3$. Check: the left-hand side is $\dfrac{3\cdot 3-1}{4}-\dfra
 We draw the price of the telescope as a strip. We divide it into $6$ equal parts, because $6$ is the lowest common multiple of the denominators $2$ and $3$.
 
 :::risba skica
-opis: The strip represents the price of the telescope x and is divided into 6 equal parts. The first three parts are half of the price, the next two parts are a third of the price, the last part is 40 euros.
+opis: The strip represents the price of the telescope x and is divided into 6 equal parts. The first three parts are half of the price, the next two parts are a third of the price, the last part is €40.
 območje: 0; 0 .. 12; 4
 enota: 24
 pravokotnik: 0; 1 .. 6; 2,5 | modra ozadje

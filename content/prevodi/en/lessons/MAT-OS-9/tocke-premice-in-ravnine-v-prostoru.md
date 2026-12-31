@@ -56,7 +56,7 @@ Why is one perpendicular line in the plane not enough, while two are?
 We can “turn” the perpendicular around one line like a door around its hinges, and it stays perpendicular to it while tilting. A second perpendicular line in another direction stops this turning, so only one position is left.
 :::
 
-**Distance of a point from a plane.** From the point $T$ we drop a perpendicular to the plane. The piercing point of the perpendicular is the **orthogonal projection** $T'$ of the point $T$ (we also call it the foot of the perpendicular). The distance of the point $T$ from the plane is the length of the line segment $TT'$. Every other line segment from $T$ to the plane is slanted and longer, because it is the hypotenuse of a right-angled triangle with leg $TT'$.
+**Distance of a point from a plane.** From the point $T$ we drop a perpendicular to the plane. The piercing point of the perpendicular is the **orthogonal projection** $T'$ of the point $T$ (we also call it the foot of the perpendicular). The distance of the point $T$ from the plane is the length of the line segment $TT'$. Every other line segment from $T$ to the plane is slanted and longer, because it is the hypotenuse of a right-angled triangle with a shorter side $TT'$.
 
 In the simulation below, “Points, lines and planes in a cube”, choose the mode “Distance to a plane” and the plane $ABCD$. Where will the foot of the perpendicular from the point $G$ be and what will the distance be? Answer before you choose $G$. The simulation shows the foot $C$ and the distance, equal to the edge of the cube.
 
@@ -104,9 +104,9 @@ A line and a plane: it lies in it, is parallel to it or pierces it. Two planes: 
 
 Answer: the rope pierces the floor at right angles, $EF$ is parallel to the floor, $AB$ lies in the floor, the ceiling and the floor are parallel, the floor and the wall intersect in $AB$.
 
-### Example 3 (harder): a dice cut along a diagonal
+### Example 3 (harder): a die cut along a diagonal
 
-A dice $ABCDEFGH$ has edge $a = 2\,\text{cm}$. We cut the dice along the plane $ACGE$. What is the distance of the vertex $B$ from this plane?
+A die $ABCDEFGH$ has edge $a = 2\,\text{cm}$. We cut the die along the plane $ACGE$. What is the distance of the vertex $B$ from this plane?
 
 **Podatki:** edge $a = 2\,\text{cm}$, plane $ACGE$, point $B$
 **Iščemo:** the distance $d$ of the point $B$ from the plane $ACGE$
@@ -130,7 +130,7 @@ $$d = \sqrt{2} \approx 1.41\,\text{cm}$$
 
 Answer: the vertex $B$ is approximately $1.41\,\text{cm}$ from the plane of the cut.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A sports hall is a cuboid $ABCDEFGH$ with length $AB = 30\,\text{m}$, width $BC = 18\,\text{m}$ and height $AE = 7\,\text{m}$. A lamp is in the corner of the ceiling, at the point $G$. How far is it from the floor and how far from the wall with the goal $ABFE$?
 

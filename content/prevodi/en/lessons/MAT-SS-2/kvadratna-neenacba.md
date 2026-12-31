@@ -134,7 +134,7 @@ Rewrite the inequality as $av^2 + bv + c < 0$; multiplying by a positive number 
 3. Discriminant: $D = 160^2 - 4 \cdot 5500 = 25600 - 22000 = 3600$, zeros $v_{1{,}2} = \dfrac{160 \pm 60}{2}$, so $v_1 = 50$ and $v_2 = 110$.
 4. The parabola $v^2 - 160v + 5500$ opens upwards and is below the axis between the zeros: $v \in (50, 110)$. The interval lies within the range of the model.
 5. Test for $v = 80$: $p(80) = 6.4 - 12.8 + 11 = 4.6 < 5.5$. True.
-6. The second inequality: $0.001v^2 - 0.16v + 11 < 4.5$ gives $v^2 - 160v + 6500 < 0$ after the same steps. Now you: calculate the discriminant and decide.
+6. The second inequality: $0.001v^2 - 0.16v + 11 < 4.5$ gives $v^2 - 160v + 6500 < 0$ after the same steps. Your turn: calculate the discriminant and decide.
 
 :::premisli
 Does the inequality $v^2 - 160v + 6500 < 0$ have a solution?
@@ -179,10 +179,10 @@ $$x_{1{,}2} = \frac{-b \pm \sqrt{D}}{2a}$$
 ## Ponovitev
 
 **Formule**
-- $D = b^2 - 4ac$, $\;x_{1{,}2} = \dfrac{-b \pm \sqrt{D}}{2a}$ (by heart)
-- $a > 0$, $D > 0$: $f(x) < 0$ for $x \in (x_1, x_2)$ (by heart)
-- $a > 0$, $D > 0$: $f(x) > 0$ outside $[x_1, x_2]$ (by heart)
-- $D < 0$: $f(x)$ has the sign of $a$ for all $x$ (by heart)
+- $D = b^2 - 4ac$, $\;x_{1{,}2} = \dfrac{-b \pm \sqrt{D}}{2a}$ (learn by heart)
+- $a > 0$, $D > 0$: $f(x) < 0$ for $x \in (x_1, x_2)$ (learn by heart)
+- $a > 0$, $D > 0$: $f(x) > 0$ outside $[x_1, x_2]$ (learn by heart)
+- $D < 0$: $f(x)$ has the sign of $a$ for all $x$ (learn by heart)
 
 **Postopek**
 1. Move everything to the left so that there is $0$ on the right.
@@ -234,7 +234,7 @@ c) Find $c$ such that the solution of the inequality $f(x) \le 0$ is a closed in
 
 **Točkovanje:** a) 1 mark for the zeros, 1 mark for the solution; b) 1 mark for the condition $D < 0$ (graph above the axis), 1 mark for $c > 1$; c) 1 mark for the axis $x = 1$ (or the zeros $1 \pm 3$), 1 mark for the zeros $-2$ and $4$, 1 mark for $c = -8$ and the interval $[-2, 4]$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 2 (with a calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 The stopping distance of a car is the distance the car travels from the moment the driver notices an obstacle until it stops. It consists of the distance travelled during the reaction time, which is proportional to the speed $v$, and the braking distance, which is proportional to the square of the speed. On a dry road at a speed of $50\,\text{km/h}$, the reaction-time distance is $15\,\text{m}$ and the braking distance is $20\,\text{m}$.
 

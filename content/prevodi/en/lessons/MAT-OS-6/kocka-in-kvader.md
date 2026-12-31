@@ -14,7 +14,7 @@ To decide, we have to separate two questions that we can ask about every box, co
 - How much **cardboard** do I need to make or wrap the box? This is a question about **surface area**.
 - How much **space** is there inside it? This is a question about **volume**.
 
-A phone box has the shape of a **cuboid**, and a dice has the shape of a **cube**. They are not flat shapes like the rectangle and the square, but **solids**: they have a length, a width and a height. You already know how to calculate the area of a rectangle and a square, so you will master surface area quickly. At the end of the explanation we will come back to Tilen.
+A phone box has the shape of a **cuboid**, and a die has the shape of a **cube**. They are not flat shapes like the rectangle and the square, but **solids**: they have a length, a width and a height. You already know how to calculate the area of a rectangle and a square, so you will master surface area quickly. At the end of the explanation we will come back to Tilen.
 
 ## Razlaga
 
@@ -191,7 +191,7 @@ $P = a \cdot b + 2 \cdot a \cdot c + 2 \cdot b \cdot c$, $V = a \cdot b \cdot h$
 7. Conversion: $112\,000\,\text{cm}^3 : 1000 = 112\,\text{dm}^3 = 112\,\text{l}$.
 8. Answer: the glazier needs $15\,200\,\text{cm}^2$ ($152\,\text{dm}^2$) of glass, and there are $112$ litres of water in the aquarium.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 A phone box has a base $16\,\text{cm}$ long and $9\,\text{cm}$ wide, and its volume is $720\,\text{cm}^3$. How high is the box? How much cardboard do we need for it (without flaps)?
 

@@ -134,7 +134,7 @@ Water flows towards the higher concentration of solutes; it enters the cell if t
 4. The reverse question: water would enter if the concentration in the cells were higher than $3\,\%$.
 5. Answer: before salting, water enters the roots; after salting, it leaves them. The cells would need more than $3\,\%$ solutes.
 
-### Example 4: now you – potassium from the soil
+### Example 4: your turn – potassium from the soil
 
 The soil solution contains $0.5\,\mathrm{mmol/L}$ of potassium ions, while a root cell contains $100\,\mathrm{mmol/L}$. How many times higher is the concentration in the cell? In what way must the cell take up potassium?
 

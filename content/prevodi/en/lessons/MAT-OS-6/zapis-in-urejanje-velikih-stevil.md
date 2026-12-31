@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-A million and a billion sound almost the same. Both are “a huge amount of money”, right? Imagine that you get a million euros and spend $1\,000$ € every day. You run out of money after $1\,000$ days, which is less than three years.
+A million and a billion sound almost the same. Both are “a huge amount of money”, right? Imagine that you get a million euros and spend €$1\,000$ every day. You run out of money after $1\,000$ days, which is less than three years.
 
 But with a billion euros and the same spending, you would last more than $2\,700$ years. If you had started spending at the time of the ancient Romans, you would still have some left today.
 
@@ -14,7 +14,7 @@ The difference is hidden in the notation: a million has six zeros, a billion nin
 
 ## Razlaga
 
-**First, an example.** A lottery says that the main prize is $6080250$ €. We cannot simply read a string of digits like this. So we divide it from right to left into groups of three digits and leave a space between them: $6\,080\,250$.
+**First, an example.** A lottery says that the main prize is €$6080250$. We cannot simply read a string of digits like this. So we divide it from right to left into groups of three digits and leave a space between them: $6\,080\,250$.
 
 Each group is one **period**. On the right is the ones period, to the left of it the thousands period, then the millions period. Each period has three places: hundreds, tens and ones.
 
@@ -46,7 +46,7 @@ The number $999\,999$ has six nines, while $1\,000\,000$ has almost only zeros. 
 A million is greater, by $1$. When you add one to the nine in the ones place, it carries through all the places and you get a seven-digit number. The number of digits decides, not the size of the digits.
 :::
 
-**Ordering.** Flat A costs $285\,400$ €, flat B $258\,900$ €. Both numbers have six digits. So we compare the digits from the left: the hundred thousands digit is $2$ in both, and the ten thousands digits are $8$ and $5$. As $8 > 5$, A is more expensive: $285\,400 > 258\,900$.
+**Ordering.** Flat A costs €$285\,400$, flat B €$258\,900$. Both numbers have six digits. So we compare the digits from the left: the hundred thousands digit is $2$ in both, and the ten thousands digits are $8$ and $5$. As $8 > 5$, A is more expensive: $285\,400 > 258\,900$.
 
 The general rule for natural numbers:
 
@@ -55,7 +55,7 @@ The general rule for natural numbers:
 
 We can order numbers in **ascending** order (from the smallest) with the sign $<$ or in **descending** order (from the largest) with the sign $>$.
 
-**Rounding.** A car costs $23\,680$ €. The salesperson says it costs “approximately $24\,000$ €”. They have rounded the number to the nearest **thousand**. On the number line, $23\,680$ lies between $23\,000$ and $24\,000$:
+**Rounding.** A car costs €$23\,680$. The salesperson says it costs “approximately €$24\,000$”. They have rounded the number to the nearest **thousand**. On the number line, $23\,680$ lies between $23\,000$ and $24\,000$:
 
 :::risba premica
 opis: A number line from 23 000 to 24 000 with a mark at every 100. The middle is 23 500. The number 23 680 lies to the right of the middle, closer to 24 000.
@@ -79,9 +79,9 @@ Without drawing a number line, we find the same thing like this:
 4. All the digits to the right of the chosen place become zeros.
 
 :::premisli
-A price rounded to the nearest thousand is $24\,000$ €. What are the lowest and the highest possible prices in whole euros?
+A price rounded to the nearest thousand is €$24\,000$. What are the lowest and the highest possible prices in whole euros?
 ---
-The lowest is $23\,500$ €, because a five in the hundreds place already rounds up. The highest is $24\,499$ €, because $24\,500$ already rounds to $25\,000$.
+The lowest is €$23\,500$, because a five in the hundreds place already rounds up. The highest is €$24\,499$, because $24\,500$ already rounds to $25\,000$.
 :::
 
 In the simulation below (Place values and rounding), use the arrows ▲ and ▼ to set the digit in each place. Choose “round to the nearest thousand” and change only the hundreds digit from $4$ to $5$. Watch how the arrow on the number line jumps from the left boundary to the right one.
@@ -107,13 +107,13 @@ millions | thousands | ones; every period except the first has three digits, emp
 4. We put the groups together: $5\,020\,008$.
 5. Check by reading: five million, twenty thousand, eight. It matches.
 
-The house costs $5\,020\,008$ €.
+The house costs €$5\,020\,008$.
 
 ### Example 2: ordering prices
 
-Four flats cost $312\,500$ €, $98\,900$ €, $321\,050$ € and $312\,050$ €. Order the prices in ascending order.
+Four flats cost €$312\,500$, €$98\,900$, €$321\,050$ and €$312\,050$. Order the prices in ascending order.
 
-**Podatki:** $312\,500$ €, $98\,900$ €, $321\,050$ €, $312\,050$ €
+**Podatki:** €$312\,500$, €$98\,900$, €$321\,050$, €$312\,050$
 **Iščemo:** the prices from the lowest to the highest
 
 :::formula
@@ -127,13 +127,13 @@ more digits means a greater number; with the same number of digits, the first di
 3. $312\,500$ and $312\,050$ are left. They are the same down to the thousands, and in the hundreds place $5 > 0$. So $312\,500$ is larger.
 4. Written in order: $98\,900 < 312\,050 < 312\,500 < 321\,050$.
 
-The cheapest flat costs $98\,900$ €, the most expensive one $321\,050$ €.
+The cheapest flat costs €$98\,900$, the most expensive one €$321\,050$.
 
 ### Example 3 (harder): back from a rounded price
 
-A used-car dealer says that a car costs “$15\,000$ €, rounded to the nearest thousand”. What can the real price in whole euros be? Give the lowest and the highest.
+A used-car dealer says that a car costs “€$15\,000$, rounded to the nearest thousand”. What can the real price in whole euros be? Give the lowest and the highest.
 
-**Podatki:** rounded price $15\,000$ €, rounded to the nearest thousand, price in whole euros
+**Podatki:** rounded price €$15\,000$, rounded to the nearest thousand, price in whole euros
 **Iščemo:** the lowest and the highest possible real price
 
 :::formula
@@ -146,13 +146,13 @@ when rounding to the nearest thousand, the hundreds digit decides: $0$ to $4$ do
 2. Prices from $15\,000$ onwards whose hundreds digit is at most $4$ round down to $15\,000$. The highest of these is $15\,499$.
 3. Checking the boundaries: $14\,499 \approx 14\,000$ and $15\,500 \approx 16\,000$, so these two prices are already outside.
 
-The real price can be from $14\,500$ € to $15\,499$ €.
+The real price can be from €$14\,500$ to €$15\,499$.
 
-### Example 4: now you
+### Example 4: your turn
 
-A municipality spent $2\,349\,950$ € on a new road. Round the amount to the nearest thousand and to the nearest hundred thousand.
+A municipality spent €$2\,349\,950$ on a new road. Round the amount to the nearest thousand and to the nearest hundred thousand.
 
-**Podatki:** amount $2\,349\,950$ €
+**Podatki:** amount €$2\,349\,950$
 **Iščemo:** the amount rounded to the nearest thousand and the amount rounded to the nearest hundred thousand
 
 :::formula
@@ -168,7 +168,7 @@ we look at one digit to the right of the chosen place: $0$ to $4$ down, $5$ to $
 :::premisli
 What are the two rounded amounts?
 ---
-To the nearest thousand $2\,350\,000$ €, to the nearest hundred thousand $2\,300\,000$ €. In the second case we do not look at the nines on the right, because only the digit $4$ decides.
+To the nearest thousand €$2\,350\,000$, to the nearest hundred thousand €$2\,300\,000$. In the second case we do not look at the nines on the right, because only the digit $4$ decides.
 :::
 
 ## Pogoste napake
@@ -194,9 +194,9 @@ To the nearest thousand $2\,350\,000$ €, to the nearest hundred thousand $2\,3
 
 Imagine a cash desk in a bank where money is put into bigger and bigger bundles.
 
-- You swap ten $1$ € coins for a $10$ € note.
-- Ten $10$ € notes are one $100$ € note.
-- Ten $100$ € notes are put into an envelope with $1\,000$ €.
+- You swap ten €$1$ coins for a €$10$ note.
+- Ten €$10$ notes are one €$100$ note.
+- Ten €$100$ notes are put into an envelope with €$1\,000$.
 - Ten envelopes go into a small box, ten small boxes into a crate, ten crates into a large crate with a million euros.
 
 Each place in a number is one kind of bundle. The digit tells you how many bundles of this kind you have. There are never more than nine: you swap the tenth bundle for one of the bigger kind. This is exactly the carrying in $999\,999 + 1$ and when rounding $199\,600$ up.
@@ -219,7 +219,7 @@ A rounded number is not “wrong”. It is an agreed precision: we say which pla
 
 ## Preveri se
 
-? A bill for a flat says $245\,300$ €. What does the digit $4$ mean in this number?
+? A bill for a flat says €$245\,300$. What does the digit $4$ mean in this number?
 - $4$ €
 ~ The digit alone does not tell you the value; what matters is the place where it stands.
 - $4\,000$ €
@@ -227,7 +227,7 @@ A rounded number is not “wrong”. It is an agreed precision: we say which pla
 + $40\,000$ €
 - $400\,000$ €
 ~ The two is in the hundred thousands place. The four is in the ten thousands place.
-> From the right: ones $0$, tens $0$, hundreds $3$, thousands $5$, ten thousands $4$. The four means $40\,000$ €.
+> From the right: ones $0$, tens $0$, hundreds $3$, thousands $5$, ten thousands $4$. The four means €$40\,000$.
 
 ? Which list of prices is in ascending order?
 - $97\,000 < 105\,000 < 99\,500 < 120\,000$
@@ -239,17 +239,17 @@ A rounded number is not “wrong”. It is an agreed precision: we say which pla
 ~ Here only the first digit was compared ($1 < 9$), and the number of digits was not taken into account.
 > The five-digit numbers are smaller than the six-digit ones. Between the five-digit ones the thousands digit decides ($97\,000 < 99\,500$), between the six-digit ones the ten thousands digit ($105\,000 < 120\,000$).
 
-? What happens to the price $52\,000$ € if we write one more zero on the right?
+? What happens to the price €$52\,000$ if we write one more zero on the right?
 - It stays the same, because a zero has no value.
 ~ The zero itself has no value, but it moves all the other digits one place to the left.
-- It increases by $10$ €.
+- It increases by €$10$.
 ~ The added zero does not add ten, it changes the place of every digit.
-+ It becomes ten times as large, $520\,000$ €.
++ It becomes ten times as large, €$520\,000$.
 - It becomes a thousand times as large.
 ~ It would be a thousand times as large if we added three zeros.
-> Every digit moves one place to the left and every place is worth ten times as much, so the price is ten times as large: $520\,000$ €.
+> Every digit moves one place to the left and every place is worth ten times as much, so the price is ten times as large: €$520\,000$.
 
-? Round $2\,649\,500$ € to the nearest hundred thousand.
+? Round €$2\,649\,500$ to the nearest hundred thousand.
 - $2\,700\,000$ €
 ~ You get this by rounding in steps ($2\,650\,000$, then $2\,700\,000$). You may look at only one digit to the right.
 - $2\,650\,000$ €
@@ -257,16 +257,16 @@ A rounded number is not “wrong”. It is an agreed precision: we say which pla
 + $2\,600\,000$ €
 - $3\,000\,000$ €
 ~ This is rounded to the nearest million.
-> The hundred thousands digit is $6$, and to the right of it is $4$. We round down: $2\,600\,000$ €.
+> The hundred thousands digit is $6$, and to the right of it is $4$. We round down: €$2\,600\,000$.
 
-? How many $100$ € notes do you need for a million euros?
+? How many €$100$ notes do you need for a million euros?
 - $1\,000$
-~ $1\,000$ notes of $100$ € are only $100\,000$ €, a tenth of a million.
+~ $1\,000$ notes of €$100$ are only €$100\,000$, a tenth of a million.
 + $10\,000$
 - $100\,000$
-~ That would be $10\,000\,000$ €, ten times too much. Count the zeros: a million has six of them, a hundred has two.
+~ That would be €$10\,000\,000$, ten times too much. Count the zeros: a million has six of them, a hundred has two.
 - $100$
-~ A hundred $100$ € notes are only $10\,000$ €.
+~ A hundred €$100$ notes are only €$10\,000$.
 > $1\,000\,000 : 100 = 10\,000$. You take two zeros away from a million, because a hundred has two zeros.
 
 :::simboli

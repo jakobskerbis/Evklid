@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Luka is in Year 9 at a school in Ljubljana and has asthma. In January he had three attacks in one week, in July none. His doctor gave him a task: every morning he should look at the air pollution data and only then decide whether to go running.
+Luka is in Year 9 of primary school in Ljubljana and has asthma. In January he had three attacks in one week, in July none. His doctor gave him a task: every morning he should look at the air pollution data and only then decide whether to go running.
 
 Now Luka needs answers. What in the air harms him? Where does it come from? Why more in winter than in summer?
 

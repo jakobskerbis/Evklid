@@ -74,7 +74,7 @@ x_0 | zero of the function | x_0 = -\dfrac{n}{k} | | there the graph crosses the
 | Square | $o = 4 a$ | $S = a^2$, $\; d = a\sqrt{2}$ |
 | Rectangle | $o = 2 a + 2 b$ | $S = a b$ |
 | Triangle | $o = a + b + c$ | $S = \dfrac{c \cdot v_c}{2}$ |
-| Right-angled triangle | | $S = \dfrac{a b}{2}$ ($a$, $b$ legs) |
+| Right-angled triangle | | $S = \dfrac{a b}{2}$ ($a$, $b$ the two shorter sides) |
 | Equilateral triangle | $o = 3 a$ | $S = \dfrac{a^2 \sqrt{3}}{4}$, $\; v = \dfrac{a\sqrt{3}}{2}$ |
 | Parallelogram | $o = 2 a + 2 b$ | $S = a \cdot v_a$ |
 | Rhombus | $o = 4 a$ | $S = a \cdot v = \dfrac{e f}{2}$ |
@@ -95,8 +95,8 @@ x_0 | zero of the function | x_0 = -\dfrac{n}{k} | | there the graph crosses the
 :::simboli
 o | perimeter of the figure | | | the sum of the lengths of all sides; for a circle, the circumference
 S | area of the figure | | |
-a | side | | | in a right-angled triangle a leg, in a trapezium a parallel side
-b | side | | | in a right-angled triangle a leg, in a trapezium a non-parallel side
+a | side | | | in a right-angled triangle a shorter side, in a trapezium a parallel side
+b | side | | | in a right-angled triangle a shorter side, in a trapezium a non-parallel side
 c | side | | | in a right-angled triangle the hypotenuse (the longest side), in a trapezium the other parallel side
 d | diagonal of a square or rectangle (for a circle: diameter; for a trapezium: non-parallel side) | | |
 d_n | number of diagonals of an $n$-gon | d_n = \dfrac{n (n - 3)}{2} | |
@@ -107,7 +107,7 @@ e, f | diagonals | | | in a rhombus and a kite they are perpendicular to each ot
 r | radius of the circle | | | the distance from the centre to the circle; for a triangle and a regular polygon the radius of the inscribed circle
 R | radius of the circumscribed circle | | | for a regular $n$-gon the distance from the centre to a vertex, for an equilateral triangle $R = \dfrac{2}{3} v$
 s | midsegment of the trapezium | s = \dfrac{a + c}{2} | | the line segment between the midpoints of the non-parallel sides
-a_1, b_1 | segments of the hypotenuse next to the legs $a$ and $b$ | | | perpendicular projections of the legs onto the hypotenuse; the height $v_c$ divides the hypotenuse into $a_1$ and $b_1$
+a_1, b_1 | segments of the hypotenuse next to the sides $a$ and $b$ | | | perpendicular projections of these sides onto the hypotenuse; the height $v_c$ divides the hypotenuse into $a_1$ and $b_1$
 l | length of the arc | | |
 \alpha | angle (for an arc and a sector: central angle) | | | measured in degrees; in a triangle the angle at vertex $A$
 \beta, \gamma | interior angles of the triangle | | | at vertices $B$ and $C$

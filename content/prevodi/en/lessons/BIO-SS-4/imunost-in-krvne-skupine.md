@@ -118,7 +118,7 @@ The child gets one allele from the mother and one from the father. Probability o
 
 A maternity hospital is buying anti-D protection for next year. It expects $1200$ births. Suppose that $15\,\%$ of mothers are Rh−, and that the child of an Rh− mother is Rh+ with a probability of approximately $60\,\%$. Only an Rh− mother who gives birth to an Rh+ child receives a dose after the birth. One dose costs €$50$. How many doses should they order, and how much will it cost?
 
-**Podatki:** $N = 1200$ births, $p_1 = 0.15$ (fraction of Rh− mothers), $p_2 = 0.60$ (probability of an Rh+ child), $c = 50$ € per dose
+**Podatki:** $N = 1200$ births, $p_1 = 0.15$ (fraction of Rh− mothers), $p_2 = 0.60$ (probability of an Rh+ child), $c = 50$ euros per dose
 **Iščemo:** the number of doses $n_2$ and the cost $C$
 
 :::formula
@@ -129,10 +129,10 @@ $n_1 = N \cdot p_1$, $\quad n_2 = n_1 \cdot p_2$, $\quad C = n_2 \cdot c$
 
 1. Rh− mothers: $n_1 = 1200 \cdot 0.15 = 180$.
 2. Only an Rh− mother who gives birth to an Rh+ child makes anti-D, so we also multiply by $p_2$: $n_2 = 180 \cdot 0.6 = 108$.
-3. Cost: $C = 108 \cdot 50 = 5400$ €.
+3. Cost: $C = 108 \cdot 50 = 5400$ euros.
 4. Answer: they order $108$ doses, which cost €$5400$.
 
-### Example 4 – now you: who can be the father?
+### Example 4: your turn – who can be the father?
 
 A child has group O and the mother group A. Which group can the father have? Can the father be AB?
 

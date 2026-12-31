@@ -117,7 +117,7 @@ Through the vertex $D$ we draw a line parallel to the leg $BC$; it crosses $AB$ 
 7. Let us check by measuring: $|BC|$ must be $4\,\text{cm}$.
 8. Answer: we construct the panel as a trapezium with sides $7$, $4$, $3$ and $5\,\text{cm}$; the key is the auxiliary triangle with sides $4$, $4$ and $5\,\text{cm}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 Construct a kite $ABCD$ with $|AB| = |AD| = a = 5\,\text{cm}$, $|CB| = |CD| = b = 3\,\text{cm}$ and the diagonal of symmetry $e = |AC| = 6\,\text{cm}$.
 

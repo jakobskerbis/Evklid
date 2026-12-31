@@ -192,7 +192,7 @@ $R_{\min} = \dfrac{U}{I_{\max}}$, then $I_2 = \dfrac{U}{R_2}$
 2. We compare: $1.5\,\text{A} > 1\,\text{A}$, because $8\,\Omega < 12\,\Omega$. The two views agree. ✓
 3. Answer: the resistance must be at least $12\,\Omega$. Maja must not connect the $8\,\Omega$ heater, because sooner or later the fuse would blow.
 
-### Example 4 – now it's your turn
+### Example 4: your turn
 
 At night Maja reads a paper map on the back seat by a small light connected to $12\,\text{V}$, which has a resistance of $48\,\Omega$ when lit. How much charge flows through the light in $10$ minutes of reading?
 
@@ -207,7 +207,7 @@ $I = \dfrac{U}{R}$, then $e = I \cdot t$
 
 1. Current through the light: $I = \dfrac{U}{R} = \dfrac{12\,\text{V}}{48\,\Omega} = 0.25\,\text{A}$. Why: we do not know the charge, but we get the current from Ohm's law.
 2. Time in seconds: $t = 10 \cdot 60\,\text{s} = 600\,\text{s}$. Why: the current is in amperes, i.e. $\text{As}$ per second, so the time must be in seconds.
-3. Now it's your turn: from $I = \dfrac{e}{t}$ express the charge and calculate.
+3. Your turn: from $I = \dfrac{e}{t}$ express the charge and calculate.
 
 :::premisli
 How much charge flows through the light?

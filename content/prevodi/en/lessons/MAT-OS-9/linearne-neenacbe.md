@@ -133,7 +133,7 @@ The remaining fuel is $45-0.06x$ litres and must be at least $9$: $45-0.06x \ge 
 
 If you forgot to reverse the sign, you would get $x \ge 600$. That would mean that a short journey is forbidden and a long one allowed, which is obviously nonsense.
 
-### Example 4 – your turn
+### Example 4: your turn
 
 Solve the inequality $5-2x<3x+15$ and draw the solution on a number line.
 

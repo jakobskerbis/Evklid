@@ -131,7 +131,7 @@ $n = \dfrac{P}{P_1}$, then $A = P \cdot t$
 3. We calculate the work in $\mathrm{kWh}$, because $\mathrm{kW}$ and hours are given: $A = 2.4\,\mathrm{kW} \cdot 4\,\mathrm{h} = 9.6\,\mathrm{kWh}$.
 4. Answer: they need $8$ panels, and the sound system uses $9.6\,\mathrm{kWh}$ of electrical work.
 
-### Example 4: now you
+### Example 4: your turn
 
 A nuclear power station with an electric power of $700\,\mathrm{MW}$ runs for one hour. For how many concerts would this energy be enough, if the sound system of one concert has a power of $2\,\mathrm{kW}$ and runs for $5$ hours?
 

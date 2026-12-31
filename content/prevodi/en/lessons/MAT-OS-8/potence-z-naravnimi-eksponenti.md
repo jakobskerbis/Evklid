@@ -147,7 +147,7 @@ $a^m \cdot a^n = a^{m+n}$ for the total number of bytes, then $a^m : a^n = a^{m-
 4. Since $17 \cdot 60 = 1020$, this is $17\,\text{min}$ and $4\,\text{s}$.
 5. Answer: the probe sends $2^{25}$ bytes (that is $33\,554\,432$ bytes), and the transfer takes $1024\,\text{s}$, approximately $17$ minutes. With the rules for powers we did not have to multiply these large numbers.
 
-### Example 4: now you
+### Example 4: your turn
 
 You fold a sheet of paper $0.1\,\text{mm}$ thick $10$ times. Each fold doubles the number of layers. How thick is the stack?
 

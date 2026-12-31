@@ -133,7 +133,7 @@ From $N = N_0 \cdot 2^n$ we first find $n$, then $t_d = \dfrac{t}{n}$.
 3. Six doublings in $180$ minutes: $t_d = \dfrac{180\,\mathrm{min}}{6} = 30\,\mathrm{min}$.
 4. Answer: the bacteria doubled every $30$ minutes.
 
-### Example 4 – your turn: vaccination at a tournament
+### Example 4: your turn – vaccination at a tournament
 
 $240$ children are playing at a football tournament. $95\,\%$ of them are vaccinated against measles. How many children are not protected?
 

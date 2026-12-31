@@ -133,7 +133,7 @@ From $h = \dfrac{1}{2}\,g\,t^2$ we make the time the subject: $t = \sqrt{\dfrac{
 
 **Odgovor:** the co-worker has only $2\,\mathrm{s}$, and the spirit level hits the ground at a speed of $20\,\mathrm{\frac{m}{s}}$.
 
-### Example 4: now you – reaction time
+### Example 4: your turn – reaction time
 
 Let us return to the ruler from the beginning. You caught it when it had fallen $20\,\mathrm{cm}$. What is your reaction time? Take $g = 10\,\mathrm{\frac{m}{s^2}}$.
 

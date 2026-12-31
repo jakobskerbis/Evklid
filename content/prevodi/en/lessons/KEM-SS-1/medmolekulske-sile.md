@@ -127,7 +127,7 @@ A substance is a liquid if $T_t < T < T_v$.
 4. Methane is non-polar, and there are only weak dispersion forces between its molecules. Water forms hydrogen bonds, up to four per molecule.
 5. Answer: on Titan methane is a liquid (lakes, rain), while water is solid ice. The reason is hydrogen bonds, which hold water molecules together much more strongly.
 
-### Example 4 – your turn: clouds on Jupiter
+### Example 4: your turn – clouds on Jupiter
 
 Jupiter's atmosphere contains ammonia $\mathrm{NH_3}$ and phosphine $\mathrm{PH_3}$. The boiling points of these two substances are $-33\,°\mathrm{C}$ and $-88\,°\mathrm{C}$. Which boiling point belongs to which substance?
 

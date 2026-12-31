@@ -151,7 +151,7 @@ $n_\mathrm{k} = n_\mathrm{b} = c_\mathrm{b} \cdot V_\mathrm{b}$; $c_\mathrm{r} =
 
 Phenolphthalein was the right choice: acetic acid is weak, so the equivalence point is in the basic range.
 
-### Example 4: now you
+### Example 4: your turn
 
 How many millilitres of hydrochloric acid with a concentration of $0.0500\,\mathrm{mol/L}$ do we use to titrate $20.0\,\mathrm{mL}$ of limewater, a solution of $\mathrm{Ca(OH)_2}$ with a concentration of $0.0200\,\mathrm{mol/L}$?
 

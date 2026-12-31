@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests the second derivative, convexity, concavity and points of inflection only at higher level.*
+*(Higher Level) The Matura tests the second derivative, convexity, concavity and points of inflection only at Higher Level.*
 
 At the astronomy club you launched a model rocket and used the recording to draw a graph of its height $h$ against time $t$. At first the graph rises more and more steeply, then more and more gently, and at the top it levels out.
 
@@ -76,7 +76,7 @@ No. $12x^2 > 0$ on both sides of the zero, so $x^4$ is convex everywhere and has
 
 - $f'(a) = 0$ and $f''(a) > 0$: around $a$ the graph is a cup, and at $a$ there is a **minimum**;
 - $f'(a) = 0$ and $f''(a) < 0$: the graph is a dome, and at $a$ there is a **maximum**;
-- $f'(a) = 0$ and $f''(a) = 0$: the second derivative does not decide. For $x^4$, $-x^4$ and $x^3$ there is at $0$ a minimum, a maximum and no extremum respectively. Go back to the sign of $f'$.
+- $f'(a) = 0$ and $f''(a) = 0$: the second derivative test is inconclusive. For $x^4$, $-x^4$ and $x^3$ there is at $0$ a minimum, a maximum and no extremum respectively. Go back to the sign of $f'$.
 
 **7. The simulation below**, “The derivative and the shape of the graph”, shows the function $x^3 - 3x$ and below it the graph of the derivative $f'$. Slowly move the point $x_0$ from $-2$ to $2$ and watch the point on the lower graph. The value of $f'$ first falls, at $x_0 = 0$ it reaches its smallest value $-3$, then it rises again. There the tangent crosses the graph: this is the point of inflection.
 
@@ -144,7 +144,7 @@ $v(t) = h'(t)$, the acceleration is $h''(t)$. If $h''$ changes sign only once on
 6. Height: $h(2) = 6 \cdot 4 - 8 = 16$, that is $16\,\mathrm{m}$.
 7. Answer: the rocket rises fastest after $2\,\mathrm{s}$, with a velocity of $12\,\mathrm{m/s}$, at a height of $16\,\mathrm{m}$. The point $(2, 16)$ is the point of inflection of the height graph: before it the graph is convex, after it concave. The top of the flight at $t = 4\,\mathrm{s}$ is not a point of inflection but a maximum.
 
-### Example 4 – now you
+### Example 4: your turn
 
 For $f(x) = x\,e^{-x}$ use the second derivative to determine the type of the stationary point, and find the point of inflection.
 
@@ -201,16 +201,16 @@ $$f''(x) = \bigl(f'(x)\bigr)'$$
 |:-:|:-:|
 | $> 0$ | a minimum |
 | $< 0$ | a maximum |
-| $= 0$ | does not decide |
+| $= 0$ | the test is inconclusive |
 
 ## Ponovitev
 
 **Formule**
-- $f''(x) = \bigl(f'(x)\bigr)'$ (by heart)
-- $f'' > 0$: convex ($\cup$); $f'' < 0$: concave ($\cap$) (by heart)
-- Point of inflection: $f''(x_0) = 0$ and $f''$ changes sign (by heart)
-- $f'(a) = 0$ and $f''(a) > 0$: minimum (by heart)
-- $f'(a) = 0$ and $f''(a) < 0$: maximum (by heart)
+- $f''(x) = \bigl(f'(x)\bigr)'$ (learn by heart)
+- $f'' > 0$: convex ($\cup$); $f'' < 0$: concave ($\cap$) (learn by heart)
+- Point of inflection: $f''(x_0) = 0$ and $f''$ changes sign (learn by heart)
+- $f'(a) = 0$ and $f''(a) > 0$: minimum (learn by heart)
+- $f'(a) = 0$ and $f''(a) < 0$: maximum (learn by heart)
 
 **Postopek**
 1. Calculate $f'$ and $f''$.
@@ -225,13 +225,13 @@ $$f''(x) = \bigl(f'(x)\bigr)'$$
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 8 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 8 marks, Paper 1 (no calculator)
 
 The function $f(x) = x^4 - 4x^3 + 10$ is given.
 
 a) Calculate $f'(x)$ and $f''(x)$. (2 marks)
 b) Determine the intervals on which $f$ is convex or concave, and the points of inflection of the function $f$. (3 marks)
-c) Find the stationary points of the function $f$ and determine their type. Explain why the second derivative test is not enough at one of them. (3 marks)
+c) Find the stationary points of the function $f$ and determine their type. Explain why the second derivative test is inconclusive at one of them. (3 marks)
 
 **Rešitev:**
 
@@ -242,12 +242,12 @@ c) Find the stationary points of the function $f$ and determine their type. Expl
 5. b) $f(0) = 10$ and $f(2) = 16 - 32 + 10 = -6$, so the points of inflection are $P_1(0, 10)$ and $P_2(2, -6)$.
 6. c) From $4x^2(x - 3) = 0$ we get the stationary points $x = 0$ and $x = 3$.
 7. c) $f''(3) = 108 - 72 = 36 > 0$, so at $x = 3$ there is a local minimum $f(3) = 81 - 108 + 10 = -17$, the point $(3, -17)$.
-8. c) $f''(0) = 0$, so the second derivative does not decide the type. The expression $4x^2(x - 3)$ is negative both to the left and to the right of $0$, $f'$ does not change sign, so there is no extremum at $x = 0$: the point $(0, 10)$ is a point of inflection with a horizontal tangent.
+8. c) $f''(0) = 0$, so the second derivative test is inconclusive. The expression $4x^2(x - 3)$ is negative both to the left and to the right of $0$, $f'$ does not change sign, so there is no extremum at $x = 0$: the point $(0, 10)$ is a point of inflection with a horizontal tangent.
 9. Answer: $f$ is convex on $(-\infty, 0)$ and $(2, \infty)$, and concave on $(0, 2)$; the points of inflection are $P_1(0, 10)$ and $P_2(2, -6)$; the local minimum is $(3, -17)$, and there is no extremum at $x = 0$.
 
-**Točkovanje:** a) 1 mark for $f'$, 1 mark for $f''$; b) 1 mark for the zeros of $f''$ with the change of sign checked, 1 mark for the intervals of convexity and concavity, 1 mark for both points of inflection with their y-coordinates; c) 1 mark for the stationary points, 1 mark for the minimum $(3, -17)$ with justification, 1 mark for justifying that there is no extremum at $x = 0$ ($f''(0) = 0$ does not decide, $f'$ does not change sign).
+**Točkovanje:** a) 1 mark for $f'$, 1 mark for $f''$; b) 1 mark for the zeros of $f''$ with the change of sign checked, 1 mark for the intervals of convexity and concavity, 1 mark for both points of inflection with their y-coordinates; c) 1 mark for the stationary points, 1 mark for the minimum $(3, -17)$ with justification, 1 mark for justifying that there is no extremum at $x = 0$ (at $f''(0) = 0$ the test is inconclusive, $f'$ does not change sign).
 
-### Question 2 (higher level): structured question, 10 marks, Paper 2 (with a calculator)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 2 (with a calculator)
 
 The function $f(x) = (x^2 - 3)\,e^x$ is given. Round results that are not integers to two decimal places.
 
@@ -274,7 +274,7 @@ d) Write down the intervals on which $f$ is convex or concave. (2 marks)
 ### Oral question 1
 
 :::premisli
-(higher level) When is a function convex on an interval and when is it concave, and how do you find this out with the second derivative?
+(Higher Level) When is a function convex on an interval and when is it concave, and how do you find this out with the second derivative?
 ---
 A function is convex on an interval if its graph there lies above each of its tangents, and concave if it lies below them. For a twice differentiable function: if $f''(x) > 0$ on an interval, $f$ is convex there. If $f''(x) < 0$ on an interval, $f$ is concave there. The reason is that for $f'' > 0$ the derivative $f'$ is increasing, the gradients of the tangents grow and the graph bends upwards, away from the tangents.
 :::
@@ -282,7 +282,7 @@ A function is convex on an interval if its graph there lies above each of its ta
 ### Oral question 2
 
 :::premisli
-(higher level) What is a point of inflection of a function and how do you find it? Give an example showing that a zero of the second derivative is not necessarily a point of inflection.
+(Higher Level) What is a point of inflection of a function and how do you find it? Give an example showing that a zero of the second derivative is not necessarily a point of inflection.
 ---
 A point of inflection is a point of the graph where convexity changes to concavity or the other way round; the tangent at that point crosses the graph. At a point of inflection the second derivative changes sign, so $f''(x_0) = 0$ there, if $f''(x_0)$ exists. You look for points of inflection among the zeros of the second derivative and check for each whether $f''$ changes sign there. For $f(x) = x^4$ we have $f''(0) = 0$, but $f''(x) = 12x^2$ is positive on both sides, so at $(0, 0)$ there is no point of inflection but a minimum.
 :::
@@ -290,9 +290,9 @@ A point of inflection is a point of the graph where convexity changes to concavi
 ### Oral question 3
 
 :::premisli
-(higher level) How do you use the second derivative to find the type of extremum at a stationary point, and when does this test not decide?
+(Higher Level) How do you use the second derivative to find the type of extremum at a stationary point, and when does this test not decide?
 ---
-Let $a$ be a stationary point, so $f'(a) = 0$. If $f''(a) > 0$, there is a local minimum at $a$: $f'$ is increasing at $a$, so it is negative just to the left of $a$ and positive just to the right. If $f''(a) < 0$, there is a local maximum at $a$, because $f'$ passes from positive to negative values there. If $f''(a) = 0$, the test does not decide: $x^4$, $-x^4$ and $x^3$ have at $0$ a minimum, a maximum and no extremum respectively, so you look at the sign of $f'$ to the left and right of $a$.
+Let $a$ be a stationary point, so $f'(a) = 0$. If $f''(a) > 0$, there is a local minimum at $a$: $f'$ is increasing at $a$, so it is negative just to the left of $a$ and positive just to the right. If $f''(a) < 0$, there is a local maximum at $a$, because $f'$ passes from positive to negative values there. If $f''(a) = 0$, the test is inconclusive: $x^4$, $-x^4$ and $x^3$ have at $0$ a minimum, a maximum and no extremum respectively, so you look at the sign of $f'$ to the left and right of $a$.
 :::
 
 ## Drugače: Korak za korakom s številkami

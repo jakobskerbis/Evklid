@@ -1,0 +1,31 @@
+---
+izvirnik: ce11a5afc6a1
+avtor: AI
+stanje: osnutek
+---
+- Sets of numbers
+  - $\mathbb{N} \subset \mathbb{N}_0 \subset \mathbb{Z}$
+  - $0 \notin \mathbb{N}$, $0 \in \mathbb{N}_0$
+  - $a - (-b) = a + b$
+- Divisibility
+  - $a \mid b$: there is an integer $k$ with $b = k \cdot a$
+  - $a \mid b$ and $a \mid c$ give $a \mid (b \pm c)$
+- Divisibility tests
+  - $4$: the last two digits, because $4 \mid 100$
+  - $3$ and $9$: sum of the digits
+  - a combined test only for coprime divisors
+- Division with remainder
+  - $a = q \cdot b + r$, $0 \le r < b$
+  - $-17 = (-4) \cdot 5 + 3$
+- Prime numbers
+  - exactly two positive divisors
+  - $1$ is not prime, $2$ is the only even one
+  - test with primes $p$, $p^2 \le n$
+  - every $n > 1$ has a single prime factorisation
+- HCF and LCM
+  - HCF $D$: common prime factors, smaller exponent
+  - LCM $v$: all prime factors, larger exponent
+  - $D(a, b) \cdot v(a, b) = a \cdot b$
+- Euclidean algorithm
+  - $D(a, b) = D(b, r)$
+  - the last non-zero remainder is $D$

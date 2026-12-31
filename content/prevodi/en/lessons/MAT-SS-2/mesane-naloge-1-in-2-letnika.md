@@ -56,7 +56,7 @@ No. The equation would be $\left(\frac{1}{2}\right)^{t/6} = \frac{12}{80} = 0.15
 3. **Write down intermediate results.** We wrote down the function $c(t)$ before we put it into an equation. If you make a mistake later, you already have the marks for the model.
 4. **Check the sense and the conditions.** Time must be positive. With a logarithm, the expression under it must be positive; with an even root, it must be non-negative. You discard a solution that does not satisfy the condition.
 
-The first step is the hardest. This table for the topics of Years 1 and 2 will help you.
+The first step is the hardest. This table for the topics of the first and second years of secondary school will help you.
 
 | in the text | tool: notation |
 |---|---|
@@ -68,7 +68,7 @@ The first step is the hardest. This table for the topics of Years 1 and 2 will h
 | smallest | vertex: $-\frac{b}{2a}$ |
 | root | power: $a^{m/n}$ |
 | shadow, scale | similarity: $a' = ka$ |
-| slope, angle | tangent: $\tan \alpha$ |
+| gradient, angle | tangent: $\tan \alpha$ |
 
 :::premisli
 A question says: “The graph of the function $f(x) = \log_2 (x + 1)$ crosses the line $y = 3$.” Which two tools from the table do you need, and why must you not forget the condition at the end?
@@ -138,7 +138,7 @@ $z(t) = z_0 \cdot q^t$, equation $q^8 = \dfrac{1}{4}$, then $q^t = 0.1$
 5. With the unrounded $q$ we get $t \approx 13.3\,\mathrm{h}$. Does it make sense? $10\,\%$ is less than a quarter, so the time must be longer than $8$ hours.
 6. Answer: the body eliminates about $15.9\,\%$ of the drug in one hour; $10\,\%$ of it is left after about $13.3$ hours.
 
-### Example 4 – now you: a logarithmic equation with a condition
+### Example 4: your turn – a logarithmic equation with a condition
 
 Solve the equation $\log_2 x + \log_2 (x - 2) = 3$. (logarithmic equations + quadratic equation)
 
@@ -195,11 +195,11 @@ $$\sqrt[n]{a^m} = a^{m/n}$$
 ## Ponovitev
 
 **Formule**
-- a decrease of $p\,\%$ per unit of time: $c_0 \cdot q^t$, $\;q = 1 - \frac{p}{100}$ (by heart)
-- $q^t = b \Rightarrow t \cdot \log q = \log b$ (by heart)
-- $\sqrt[n]{a^m} = a^{m/n}$ (by heart)
-- $\log_a (AB) = \log_a A + \log_a B$ (by heart)
-- $a^{2x}$ and $a^x$: new unknown $s = a^x > 0$ (by heart)
+- a decrease of $p\,\%$ per unit of time: $c_0 \cdot q^t$, $\;q = 1 - \frac{p}{100}$ (learn by heart)
+- $q^t = b \Rightarrow t \cdot \log q = \log b$ (learn by heart)
+- $\sqrt[n]{a^m} = a^{m/n}$ (learn by heart)
+- $\log_a (AB) = \log_a A + \log_a B$ (learn by heart)
+- $a^{2x}$ and $a^x$: new unknown $s = a^x > 0$ (learn by heart)
 
 **Postopek**
 1. Recognise the tool from the words: percentage, logarithm, vertex, equation.
@@ -240,14 +240,14 @@ c) At a horizontal distance of $2\,\mathrm{m}$ from the lower end there is a ver
 
 **Rešitev:**
 
-1. a) The height and the horizontal distance are the legs, so $\tan \alpha = \frac{0.45}{6} = 0.075$ and $\alpha \approx 4.29^\circ$.
+1. a) The height and the horizontal distance are the two shorter sides, so $\tan \alpha = \frac{0.45}{6} = 0.075$ and $\alpha \approx 4.29^\circ$.
 2. b) The ramp is the hypotenuse: $d = \sqrt{6^2 + 0.45^2} = \sqrt{36.2025} \approx 6.02\,\mathrm{m}$.
 3. c) The pillar, the ramp and the ground form a triangle similar to the whole one (common angle $\alpha$, both right-angled). The similarity ratio is $\frac{2}{6} = \frac{1}{3}$, so the pillar is $\frac{0.45}{3} = 0.15\,\mathrm{m}$ high.
 4. Answer: the angle of inclination is about $4.29^\circ$, the ramp is about $6.02\,\mathrm{m}$ long, and the pillar is $0.15\,\mathrm{m}$ high.
 
 **Točkovanje:** a) 1 mark for $\tan \alpha = 0.075$ and 1 mark for $4.29^\circ$; b) 1 mark for Pythagoras' theorem with the given data and 1 mark for $6.02\,\mathrm{m}$; c) 1 mark for the proportion or $\tan \alpha \cdot 2$ and 1 mark for $0.15\,\mathrm{m}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The function $f(x) = -x^2 + 2x + 8$ and the function $h(x) = \log_2 f(x)$ are given. (quadratic function + quadratic inequality + logarithmic function + logarithmic equation)
 
@@ -309,7 +309,7 @@ A good doctor does not start treatment before making a diagnosis. You too should
 Why do false solutions arise at all? Because some steps are not **equivalent**: the new equation can have more solutions than the old one.
 
 - **Combining logarithms.** The equation $\log_2 x + \log_2 (x - 2) = 3$ is defined for $x > 2$. The equation $\log_2 \big(x(x - 2)\big) = 3$ is already defined for $x(x - 2) > 0$, so also for $x < 0$. That is why $x = -2$ appears.
-- **Squaring (higher level).** From $\sqrt{x + 2} = x$ you get $x + 2 = x^2$ by squaring, which has the solutions $2$ and $-1$. But $\sqrt{1} = 1 \ne -1$, so $-1$ is not a solution.
+- **Squaring (Higher Level).** From $\sqrt{x + 2} = x$ you get $x + 2 = x^2$ by squaring, which has the solutions $2$ and $-1$. But $\sqrt{1} = 1 \ne -1$, so $-1$ is not a solution.
 - **A new unknown.** With $s = 2^x$ we have $s > 0$. If the quadratic equation gave a negative $s$, you would discard it, because $2^x$ is never negative.
 
 Equivalent steps are those you can reverse: adding the same expression, multiplying by a non-zero number, taking logarithms of both sides when they are positive. With all other steps, check the solution.

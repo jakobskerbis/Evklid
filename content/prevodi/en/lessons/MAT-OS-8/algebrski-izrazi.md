@@ -139,7 +139,7 @@ $ma + na = (m + n)a$ (we add the coefficients of like terms)
 5. We check with the original expression: $8 - 3 - 14 + 5 + 1 + 2 = -1$. It agrees, so the simplification is correct.
 6. Answer: the expression equals $-3x + 2y + 7$, and its value is $-1$.
 
-### Example 4 – now you
+### Example 4: your turn
 
 In a board game a blue token is worth $x$ points and a red one $y$ points. The values are decided by a die before the last round. Lara has $5$ blue and $2$ red tokens. In the last round she gets another $3$ blue ones, but has to give back $1$ red one. The die decides $x = 3$ and $y = -2$. How many points does Lara have?
 

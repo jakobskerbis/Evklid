@@ -14,7 +14,7 @@ The scenes seem far apart, but they hide the same insight: **the energy received
 
 Guess before you read on: by how many degrees would the energy that melts $1\,\text{kg}$ of snow heat $1\,\text{kg}$ of water from $0\,^\circ\text{C}$? By $5$, by $20$ or by $80$? You will calculate the answer in the explanation.
 
-The law of conservation of energy from Year 1 will help.
+The law of conservation of energy from the first year of secondary school will help.
 
 ## Razlaga
 
@@ -252,7 +252,7 @@ The process has three sections, because there is a phase transition at $0\,^\cir
 5. **At sea level** the water would have to be heated by another $8\,\text{K}$: $1.0 \cdot 4200 \cdot 8\,\text{J} = 33\,600\,\text{J}$ more.
 6. Answer: the mountaineer needs approximately $740\,\text{kJ}$, which is $33.6\,\text{kJ}$ less than at sea level. Almost half of the energy is taken up by melting, even though the temperature does not change during it. If the burner transfers, say, $750\,\text{J}$ per second to the water, this takes $741\,400\,\text{J} / 750\,\text{W} \approx 990\,\text{s}$, approximately $16\,\text{min}$.
 
-### Example 4 – now it's your turn: ice in a cool bag
+### Example 4: your turn – ice in a cool bag
 
 On a trip there is $0.50\,\text{kg}$ of ice at $0\,^\circ\text{C}$ in a cool bag. By the evening it all melts and the resulting water warms up to $8\,^\circ\text{C}$. How much heat has the ice received from the food and the air in the bag? Use $q_t = 334\,000\,\text{J/kg}$ and $c = 4200\,\text{J/(kg\,K)}$.
 

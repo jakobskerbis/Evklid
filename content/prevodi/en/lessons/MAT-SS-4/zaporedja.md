@@ -193,11 +193,11 @@ $$\lim\limits_{n \to \infty} \frac{1}{n} = 0$$
 ## Ponovitev
 
 **Formule**
-- strictly increasing: $a_{n+1} - a_n > 0$ for every $n$ (by heart)
-- bounded: $m \le a_n \le M$ for every $n$ (by heart)
-- $\lim\limits_{n \to \infty} a_n = L$: every neighbourhood $(L - \varepsilon, L + \varepsilon)$ contains all the terms from some index onwards (by heart)
-- monotonic and bounded $\Rightarrow$ convergent (by heart)
-- $\lim\limits_{n \to \infty} \frac{1}{n} = 0$ (by heart)
+- strictly increasing: $a_{n+1} - a_n > 0$ for every $n$ (learn by heart)
+- bounded: $m \le a_n \le M$ for every $n$ (learn by heart)
+- $\lim\limits_{n \to \infty} a_n = L$: every neighbourhood $(L - \varepsilon, L + \varepsilon)$ contains all the terms from some index onwards (learn by heart)
+- monotonic and bounded $\Rightarrow$ convergent (learn by heart)
+- $\lim\limits_{n \to \infty} \frac{1}{n} = 0$ (learn by heart)
 
 **Postopek**
 1. Calculate a few terms to get a feel for it.

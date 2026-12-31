@@ -10,7 +10,7 @@ Two scenes from one afternoon. In a shop you reach into the fridge for a cube of
 
 An hour later you are at the pharmacy. Your mum has a cold and asks for an antibiotic. The pharmacist shakes her head: “It won't help, a cold is caused by a virus. You would be throwing your money away.” For a throat infection caused by bacteria, however, a doctor does prescribe an antibiotic.
 
-The two scenes look different, but they hide the same idea: **a “microbe” is not one single thing.** The bacterium in yoghurt, the yeast cell in fresh yeast and the cold virus are built in completely different ways. Their structure determines what they can do and what destroys them. Once you can read the structure, you will understand why an 8-euro medicine sometimes works and is sometimes simply wasted money.
+The two scenes look different, but they hide the same idea: **a “microbe” is not one single thing.** The bacterium in yoghurt, the yeast cell in fresh yeast and the cold virus are built in completely different ways. Their structure determines what they can do and what destroys them. Once you can read the structure, you will understand why an €8 medicine sometimes works and is sometimes simply wasted money.
 
 ## Razlaga
 

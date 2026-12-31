@@ -143,7 +143,7 @@ A gas is lighter than air if $1\,\mathrm{L}$ of the gas has a smaller mass than 
 **Rešitev:**
 
 1. Only hydrogen ($0.08\,\mathrm{g}$) and helium ($0.17\,\mathrm{g}$) are lighter than air. Argon and chlorine are heavier, so with them the balloon would stay on the ground.
-2. Now you: which of the two meets the second condition? Also calculate how many times lighter than air it is.
+2. Your turn: which of the two meets the second condition? Also calculate how many times lighter than air it is.
 
 :::premisli
 Which gas do you choose, and how many times lighter than air is it?

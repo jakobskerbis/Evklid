@@ -153,7 +153,7 @@ $t(v) = \dfrac{s}{v - u} + \dfrac{s}{v + u}$
 3. The poles are $v = 3$ and $v = -3$; only $v > 3$ makes sense. For $v$ just above $3$ the boat barely moves upstream, so the time grows without bound.
 4. The numerator has a lower degree than the denominator, so the asymptote is $t = 0$: a very fast boat takes very little time. For example, $t(5) = \dfrac{120}{16} = 7.5\,\mathrm{h}$.
 5. We multiply the condition $\dfrac{24v}{v^2 - 9} = 3$ by $v^2 - 9$: $24v = 3v^2 - 27$, and after dividing by $3$ we get $v^2 - 8v - 9 = 0$.
-6. Now you: solve the quadratic equation and choose the solution that makes sense in the problem.
+6. Your turn: solve the quadratic equation and choose the solution that makes sense in the problem.
 
 :::premisli
 What is the speed $v$?
@@ -222,11 +222,11 @@ $$f(x) = \frac{p(x)}{q(x)}$$
 ## Ponovitev
 
 **Formule**
-- $f(x) = \dfrac{p(x)}{q(x)}$, $D_f$: all $x$ with $q(x) \ne 0$ (know by heart)
-- after cancelling: zeros from $p$ (except at holes), poles from $q$ (know by heart)
-- numerator of lower degree: horizontal asymptote $y = 0$ (know by heart)
-- equal degrees: horizontal asymptote $y = \frac{a_n}{b_n}$ (know by heart)
-- numerator higher by $1$: oblique asymptote $y = k(x)$, $k$ is the quotient $p : q$ (know by heart)
+- $f(x) = \dfrac{p(x)}{q(x)}$, $D_f$: all $x$ with $q(x) \ne 0$ (learn by heart)
+- after cancelling: zeros from $p$ (except at holes), poles from $q$ (learn by heart)
+- numerator of lower degree: horizontal asymptote $y = 0$ (learn by heart)
+- equal degrees: horizontal asymptote $y = \frac{a_n}{b_n}$ (learn by heart)
+- numerator higher by $1$: oblique asymptote $y = k(x)$, $k$ is the quotient $p : q$ (learn by heart)
 
 **Postopek**
 1. Determine the domain.

@@ -145,7 +145,7 @@
 "Klešče filter spustijo počasneje kot magnet kroglico.":"The clamp releases the filter more slowly than the magnet releases the ball.",
 "Zamik klešč je ~12 ms, kar je pri času ~2 s zanemarljivo. Filter je počasnejši ves čas padanja, ker ga zavira zrak.":"The delay of the clamp is ~12 ms, which is negligible for a time of ~2 s. The filter is slower throughout its fall because the air holds it back.",
 "ustavljen":"stopped",
-"teče":"runs",
+"teče":"running",
 "premer":"diameter",
 "višina":"height",
 "Prosti pad: ⟨1⟩ na ⟨2⟩, svetlobna vrata ⟨3⟩ cm niže, žarek ⟨4⟩ mm iz navpičnice.":"Free fall: ⟨1⟩ on the ⟨2⟩, light gate ⟨3⟩ cm lower, beam ⟨4⟩ mm off the vertical.",

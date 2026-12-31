@@ -151,7 +151,7 @@ $m = \rho \cdot V$, $m(\mathrm{H_2SO_4}) = w \cdot m$, $n = \dfrac{m}{M}$
 5. $m(\mathrm{S}) = 18.01 \cdot 32.06\,\mathrm{g} \approx 577.4\,\mathrm{g}$.
 6. Answer: for a litre of concentrated acid we need around $577\,\mathrm{g}$ of sulfur.
 
-### Example 4 – your turn: fertiliser for herbs
+### Example 4: your turn – fertiliser for herbs
 
 We use $50\,\mathrm{g}$ of fertiliser labelled NPK 10-20-10 for the herbs on the kitchen windowsill. How many grams of phosphorus do the plants get?
 

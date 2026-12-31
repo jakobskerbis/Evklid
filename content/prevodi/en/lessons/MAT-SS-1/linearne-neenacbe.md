@@ -134,7 +134,7 @@ delivery $+$ price of a slat $\cdot\, x \le$ money, with $x \ge 0$
 7. Check: for $6$ slats the bill is $6 + 4.5 \cdot 6 = 33\,\text{€}$, which is still all right. For $7$ it would be $37.5\,\text{€}$.
 8. **Answer.** You can order at most $6$ slats.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 Solve the inequality $3(x - 2) \ge 5x + 4$ and write the solution as an interval.
 
@@ -232,7 +232,7 @@ c) What is the least number of T-shirts the company must sell for the profit to 
 
 **Točkovanje:** a) 1 mark for the expression $7.50x - 1350$; b) 1 mark for the inequality and $x > 180$, 1 mark for the answer $181$ T-shirts; c) 1 mark for the inequality $7.50x - 1350 \ge 2.34x$; 1 mark for the boundary value $261.63$; 1 mark for the answer $262$ T-shirts with a justification of why we round up.
 
-### Question 3 (Higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 Consider the linear functions $f(x) = \dfrac{x + 7}{2}$ and $g(x) = \dfrac{4x - 2}{3}$.
 

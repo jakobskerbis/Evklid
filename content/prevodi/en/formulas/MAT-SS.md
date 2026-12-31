@@ -117,7 +117,7 @@ e | Euler's number | | | $e \approx 2.71828$; the base of the natural logarithm 
 :::simboli
 \alpha | angle at vertex $A$ (opposite side $a$) | | | in a right-angled triangle an acute angle; when converting to radians, the size of the angle in degrees
 \beta, \gamma | angles at vertices $B$ and $C$ | | | $\beta$ lies opposite side $b$, $\gamma$ opposite side $c$
-a, b | sides of the triangle (in a right-angled triangle, the legs) | | |
+a, b | sides of the triangle (in a right-angled triangle, the two shorter sides) | | |
 c | side of the triangle (in a right-angled triangle, the hypotenuse) | | |
 x, y | any angles (real numbers in radians) | | | when converting, $x$ is the size of the angle in radians; for $\tan x$, $\cos x \ne 0$ is required; for inverse trigonometric functions, $x$ is the value of the trigonometric function and $y$ is the angle
 k | any integer | | |

@@ -66,7 +66,7 @@ $$\vec c = \alpha\,\vec a + \beta\,\vec b$$
 
 In a plane all vectors are coplanar, so the question makes sense only in space.
 
-**4. Linear independence (higher level).** The vectors $\vec a$ and $\vec b$ are **linearly independent** if:
+**4. Linear independence (Higher Level).** The vectors $\vec a$ and $\vec b$ are **linearly independent** if:
 
 $$\alpha\,\vec a + \beta\,\vec b = \vec 0 \;\Rightarrow\; \alpha = \beta = 0$$
 
@@ -86,7 +86,7 @@ Let $\vec b = 2\vec a$. Write the vector $5\vec a$ in the form $\alpha\vec a + \
 With dependent vectors the same vector can be written in several ways. For $\vec b = 2\vec a$, both $3\vec a + 1\vec b$ and $5\vec a + 0\vec b$ equal $5\vec a$, but the coefficients are different. Comparing would give the nonsense $3 = 5$.
 :::
 
-**5. Division ratio (higher level).** The point $D$ on the line segment $AB$ divides it in the ratio $m : n$ if $AD : DB = m : n$. So from $A$ to $D$ is $\frac{m}{m + n}$ of the way, $\overrightarrow{AD} = \frac{m}{m+n}\overrightarrow{AB}$. We add $\vec r_A$, get $\vec r_D = \vec r_A + \frac{m}{m+n}(\vec r_B - \vec r_A)$, and tidy up:
+**5. Division ratio (Higher Level).** The point $D$ on the line segment $AB$ divides it in the ratio $m : n$ if $AD : DB = m : n$. So from $A$ to $D$ is $\frac{m}{m + n}$ of the way, $\overrightarrow{AD} = \frac{m}{m+n}\overrightarrow{AB}$. We add $\vec r_A$, get $\vec r_D = \vec r_A + \frac{m}{m+n}(\vec r_B - \vec r_A)$, and tidy up:
 
 $$\vec r_D = \frac{n\,\vec r_A + m\,\vec r_B}{m + n}$$
 
@@ -94,13 +94,13 @@ Watch the order: if $D$ is closer to $A$, then $\vec r_A$ has the larger weight,
 
 $$\vec r_S = \frac{\vec r_A + \vec r_B}{2}$$
 
-**6. Centroid of a triangle (higher level).** A median joins a vertex to the midpoint of the opposite side. All three intersect at the centroid $T$. The centroid divides each median in the ratio $2 : 1$, with the longer part next to the vertex. On the median $CS$, where $S$ is the midpoint of $AB$, we have $CT : TS = 2 : 1$. The division ratio gives $\vec r_T = \frac{\vec r_C + 2\vec r_S}{3}$; we substitute $2\vec r_S = \vec r_A + \vec r_B$:
+**6. Centroid of a triangle (Higher Level).** A median joins a vertex to the midpoint of the opposite side. All three intersect at the centroid $T$. The centroid divides each median in the ratio $2 : 1$, with the longer part next to the vertex. On the median $CS$, where $S$ is the midpoint of $AB$, we have $CT : TS = 2 : 1$. The division ratio gives $\vec r_T = \frac{\vec r_C + 2\vec r_S}{3}$; we substitute $2\vec r_S = \vec r_A + \vec r_B$:
 
 $$\vec r_T = \frac{\vec r_A + \vec r_B + \vec r_C}{3}$$
 
 The coordinates of the centroid are the averages of the coordinates of the vertices.
 
-**7. Diagonals of a parallelogram (higher level).** In a parallelogram $ABCD$ take $\vec a = \overrightarrow{AB}$ and $\vec b = \overrightarrow{AD}$. They are not collinear, so they are independent. We reach the intersection of the diagonals $S$ along two paths.
+**7. Diagonals of a parallelogram (Higher Level).** In a parallelogram $ABCD$ take $\vec a = \overrightarrow{AB}$ and $\vec b = \overrightarrow{AD}$. They are not collinear, so they are independent. We reach the intersection of the diagonals $S$ along two paths.
 
 Along the diagonal $AC$: $\overrightarrow{AS} = s(\vec a + \vec b)$. Via $B$ and along the diagonal $BD$: $\overrightarrow{AS} = \vec a + t(\vec b - \vec a) = (1 - t)\vec a + t\,\vec b$. We compare coefficients: $s = 1 - t$ and $s = t$, so $s = t = \frac{1}{2}$. The diagonals bisect each other. The same pattern solves every “in what ratio do they intersect” question.
 
@@ -124,7 +124,7 @@ The points $A$, $B$, $C$ are collinear if $\overrightarrow{AC} = k\,\overrightar
 3. $\overrightarrow{AD} = (7 - 1, 7 - 2) = (6, 5)$. The first component gives $k = \frac{6}{3} = 2$, the second $k = \frac{5}{2} = 2.5$. There is no single $k$, so the vectors are not collinear.
 4. Answer: the road goes through $C$ (three times as far from $A$ as $B$), but not through $D$.
 
-### Example 2 (higher level): the centroid of three villages
+### Example 2 (Higher Level): the centroid of three villages
 
 The villages $A(1, 1)$, $B(7, 4)$ and $C(4, 7)$ (coordinates in km) are going to build a fire station at the centroid of the triangle $ABC$. On the straight road from $A$ to $B$ there will be a pumping station $D$, a third of the way from $A$. Where are the fire station and the pumping station? Also check that the centroid divides the median from $C$ in the ratio $2 : 1$.
 
@@ -158,7 +158,7 @@ točka: 4; 4 | T | desno | oranžna
 točka: 3; 2 | D | pod
 :::
 
-### Example 3 (harder, higher level): in what ratio do they intersect
+### Example 3 (harder, Higher Level): in what ratio do they intersect
 
 In a parallelogram $ABCD$ the point $E$ lies on the side $BC$ so that $BE : EC = 1 : 2$. The line segment $AE$ intersects the diagonal $BD$ at the point $P$. In what ratio does $P$ divide the diagonal $BD$, and in what ratio the line segment $AE$?
 
@@ -194,7 +194,7 @@ We write $\overrightarrow{AP}$ in two ways, $\overrightarrow{AP} = s\,\overright
 6. $t = \frac{1}{4}$ means that $BP$ is a quarter of the diagonal $BD$: $BP : PD = 1 : 3$. From $s = \frac{3}{4}$ it follows that $AP : PE = 3 : 1$.
 7. Answer: $P$ divides the diagonal $BD$ in the ratio $1 : 3$, and the line segment $AE$ in the ratio $3 : 1$.
 
-### Example 4 – now you: a drone flight
+### Example 4: your turn – a drone flight
 
 A drone filming a mountain trail makes three displacements (in hundreds of metres): $\vec a = (1, 2, 0)$, $\vec b = (0, 1, 3)$ and $\vec c = (2, 7, 9)$. Do all three displacements lie in the same plane?
 
@@ -216,16 +216,16 @@ Does the third equation hold, and what does this mean for the drone's flight?
 ---
 It holds: $3\beta = 3 \cdot 3 = 9$. So $\vec c = 2\vec a + 3\vec b$ and all three displacements lie in the same plane (they are coplanar). If the third equation did not hold, $\vec c$ would stick out of the plane of $\vec a$ and $\vec b$.
 
-(higher level) Three coplanar vectors are linearly dependent: $2\vec a + 3\vec b - \vec c = \vec 0$.
+(Higher Level) Three coplanar vectors are linearly dependent: $2\vec a + 3\vec b - \vec c = \vec 0$.
 :::
 
 ## Pogoste napake
 
 - **Collinear vectors, therefore points on one line.** From $\overrightarrow{AB} = k\,\overrightarrow{CD}$ you conclude that $A$, $B$, $C$, $D$ are on the same line. The lines may be only parallel. With points, take vectors with a common starting point: $\overrightarrow{AB}$ and $\overrightarrow{AC}$.
 - **Two vectors always span a plane.** This is true only if they are not collinear. For $\vec b = 2\vec a$ all the combinations $\alpha\vec a + \beta\vec b = (\alpha + 2\beta)\vec a$ are on one line. First check whether one vector is a multiple of the other.
-- (higher level) **Independent means perpendicular.** The vectors $(1, 0)$ and $(1, 1)$ make an angle of $45^\circ$, yet they are independent. For independence it is enough that they are not collinear. You check perpendicularity with the dot product, and independence by whether one is a multiple of the other.
-- (higher level) **Swapped weights in the division ratio.** Anyone who calculates $\frac{1 \cdot \vec r_A + 2\,\vec r_B}{3}$ for $AD : DB = 1 : 2$ gets the point $(5, 3)$ in Example 2, which is closer to $B$. The correct way: the closer point has the larger weight, $\frac{2\vec r_A + \vec r_B}{3}$.
-- (higher level) **The centroid treated as a midpoint.** You divide the sum of the coordinates of three vertices by $2$ instead of by $3$. You divide by the number of points you are averaging.
+- (Higher Level) **Independent means perpendicular.** The vectors $(1, 0)$ and $(1, 1)$ make an angle of $45^\circ$, yet they are independent. For independence it is enough that they are not collinear. You check perpendicularity with the dot product, and independence by whether one is a multiple of the other.
+- (Higher Level) **Swapped weights in the division ratio.** Anyone who calculates $\frac{1 \cdot \vec r_A + 2\,\vec r_B}{3}$ for $AD : DB = 1 : 2$ gets the point $(5, 3)$ in Example 2, which is closer to $B$. The correct way: the closer point has the larger weight, $\frac{2\vec r_A + \vec r_B}{3}$.
+- (Higher Level) **The centroid treated as a midpoint.** You divide the sum of the coordinates of three vertices by $2$ instead of by $3$. You divide by the number of points you are averaging.
 
 ## Povzetek
 
@@ -238,7 +238,7 @@ $$\vec v = \alpha\vec a + \beta\vec b$$
 - The points $A$, $B$, $C$ are on a line when $\overrightarrow{AC} = k\,\overrightarrow{AB}$.
 - **Coplanar** vectors: $\vec c = \alpha\vec a + \beta\vec b$; this matters only in space.
 
-**Higher level:**
+**Higher Level:**
 
 - **Linearly independent**: $\alpha\vec a + \beta\vec b = \vec 0$ only when $\alpha = \beta = 0$.
 - Two are dependent when they are collinear, three when they are coplanar.
@@ -255,23 +255,23 @@ $$\vec r_D = \frac{n\vec r_A + m\vec r_B}{m + n}$$
 ## Ponovitev
 
 **Formule**
-- $\overrightarrow{AB} = \vec r_B - \vec r_A$ (by heart)
-- collinear: $\vec b = k\vec a$; points on a line: $\overrightarrow{AC} = k\,\overrightarrow{AB}$ (by heart)
-- coplanar: $\vec c = \alpha\vec a + \beta\vec b$ (by heart)
-- (higher level) $AD : DB = m : n$: $\vec r_D = \frac{n\vec r_A + m\vec r_B}{m + n}$ (by heart)
-- (higher level) centroid: $\vec r_T = \frac{\vec r_A + \vec r_B + \vec r_C}{3}$ (by heart)
+- $\overrightarrow{AB} = \vec r_B - \vec r_A$ (learn by heart)
+- collinear: $\vec b = k\vec a$; points on a line: $\overrightarrow{AC} = k\,\overrightarrow{AB}$ (learn by heart)
+- coplanar: $\vec c = \alpha\vec a + \beta\vec b$ (learn by heart)
+- (Higher Level) $AD : DB = m : n$: $\vec r_D = \frac{n\vec r_A + m\vec r_B}{m + n}$ (learn by heart)
+- (Higher Level) centroid: $\vec r_T = \frac{\vec r_A + \vec r_B + \vec r_C}{3}$ (learn by heart)
 
 **Postopek**
 1. From the coordinates of the points calculate vectors with a common starting point, e.g. $\overrightarrow{AB}$ and $\overrightarrow{AC}$.
 2. Check whether one vector is a multiple of the other (equal ratios of components).
 3. If it is, the points are on a line; otherwise the vectors span a plane.
-4. (higher level) For the ratio of intersection write the same vector in two ways with independent basis vectors.
-5. (higher level) Compare coefficients and solve the system.
+4. (Higher Level) For the ratio of intersection write the same vector in two ways with independent basis vectors.
+5. (Higher Level) Compare coefficients and solve the system.
 
 **Pazi na**
 - $\overrightarrow{AB} = k\,\overrightarrow{CD}$ means only that the lines are parallel; for points take a common starting point.
 - Two vectors span a plane only if they are not collinear.
-- (higher level) The closer point has the larger weight: for $1 : 2$, $\vec r_D = \frac{2\vec r_A + \vec r_B}{3}$.
+- (Higher Level) The closer point has the larger weight: for $1 : 2$, $\vec r_D = \frac{2\vec r_A + \vec r_B}{3}$.
 
 ## Za maturo
 
@@ -308,7 +308,7 @@ c) Justify whether the vectors $\vec a$, $\vec b$ and $\vec e = (0, 1, 1)$ are c
 
 **Točkovanje:** a) 1 mark for the system of equations in components, 1 mark for $\vec d = 2\vec a + \vec b$; b) 1 mark for the condition $\vec c = \alpha\vec a + \beta\vec b$ with $\alpha = 2$ and $\beta = 3$, 1 mark for $u = 8$; c) 1 mark for $\alpha = -2$ and $\beta = 1$ from two equations, 1 mark for the contradiction in the third component and the conclusion that they are not coplanar.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 In a triangle $ABC$ the point $D$ lies on the side $AB$ so that $AD : DB = 1 : 2$. The point $M$ is the midpoint of the side $AC$. The line segments $CD$ and $BM$ intersect at the point $Q$. Let $\vec a = \overrightarrow{AB}$ and $\vec b = \overrightarrow{AC}$.
 
@@ -342,7 +342,7 @@ Take two non-collinear vectors $\vec a$ and $\vec b$ and a third vector $\vec c 
 ### Oral question 2
 
 :::premisli
-(higher level) When are two vectors linearly independent, and why may we compare coefficients with independent vectors?
+(Higher Level) When are two vectors linearly independent, and why may we compare coefficients with independent vectors?
 ---
 The vectors $\vec a$ and $\vec b$ are linearly independent if $\alpha\vec a + \beta\vec b = \vec 0$ implies $\alpha = \beta = 0$. Two vectors are independent exactly when they are not collinear, three exactly when they are not coplanar. If $\alpha\vec a + \beta\vec b = \gamma\vec a + \delta\vec b$, we subtract the right-hand side and get $(\alpha - \gamma)\vec a + (\beta - \delta)\vec b = \vec 0$. Because of independence both coefficients are zero, so $\alpha = \gamma$ and $\beta = \delta$.
 :::
@@ -350,7 +350,7 @@ The vectors $\vec a$ and $\vec b$ are linearly independent if $\alpha\vec a + \b
 ### Oral question 3
 
 :::premisli
-(higher level) Derive the formula for the position vector of the centroid of a triangle with vertices $A$, $B$ and $C$.
+(Higher Level) Derive the formula for the position vector of the centroid of a triangle with vertices $A$, $B$ and $C$.
 ---
 The centroid $T$ lies on the median $CS$, where $S$ is the midpoint of the side $AB$, and divides it in the ratio $CT : TS = 2 : 1$. The position vector of the midpoint is $\vec r_S = \frac{\vec r_A + \vec r_B}{2}$. By the division ratio formula $\vec r_T = \frac{\vec r_C + 2\,\vec r_S}{3}$, because the closer endpoint $S$ has the larger weight. When we substitute $2\vec r_S = \vec r_A + \vec r_B$, we get $\vec r_T = \frac{\vec r_A + \vec r_B + \vec r_C}{3}$.
 :::
@@ -359,17 +359,17 @@ The centroid $T$ lies on the median $CS$, where $S$ is the midpoint of the side 
 
 A linear combination is like mixing juice. The vectors are the ingredients, the coefficients are the amounts. From apple juice and orange juice you can mix many flavours. But two bottles of the same apple juice, one twice as big, do not give a new flavour: those are collinear vectors. Raspberry syrup, which you cannot mix from the first two juices, is the third vector outside the plane. It opens a new direction.
 
-(higher level) The division ratio is a seesaw. If a child twice as heavy sits on the right, the pivot must be twice as close to them. The point $D$ with $AD : DB = m : n$ is the pivot at which the weight $n$ at $A$ and the weight $m$ at $B$ are in balance. That is why $\vec r_A$ gets $n$ in the formula. The centroid is the pivot for three equal weights at the vertices: a cardboard triangle balances on the tip of a pencil exactly at $T$.
+(Higher Level) The division ratio is a seesaw. If a child twice as heavy sits on the right, the pivot must be twice as close to them. The point $D$ with $AD : DB = m : n$ is the pivot at which the weight $n$ at $A$ and the weight $m$ at $B$ are in balance. That is why $\vec r_A$ gets $n$ in the formula. The centroid is the pivot for three equal weights at the vertices: a cardboard triangle balances on the tip of a pencil exactly at $T$.
 
 ## Drugače: Iz vsakdanjega življenja
 
 A delivery drone has to find a balcony on the fifth floor. On a map two numbers are enough for it, east and north. For the balcony it needs a third direction, up. A drone with only two horizontal motors could reach every point on the ground, but not a single balcony. Two non-collinear directions span a plane, space needs three.
 
-(higher level) Three friends from different towns are deciding where to meet. If they average the east and north coordinates of their homes, they get the centroid of the triangle. For the drive this is not necessarily the shortest route for everyone, but it is a simple and fair choice “in the middle”.
+(Higher Level) Three friends from different towns are deciding where to meet. If they average the east and north coordinates of their homes, they get the centroid of the triangle. For the drive this is not necessarily the shortest route for everyone, but it is a simple and fair choice “in the middle”.
 
 ## Preveri se
 
-? (higher level) A cartographer has the directions $\vec a$ (east) and $\vec b$ (north-east) on a map. What does it mean that they are linearly independent?
+? (Higher Level) A cartographer has the directions $\vec a$ (east) and $\vec b$ (north-east) on a map. What does it mean that they are linearly independent?
 - They are perpendicular.
 ~ East and north-east make an angle of $45^\circ$, yet they are independent. For independence it is enough that they are not collinear.
 + $\alpha\vec a + \beta\vec b = \vec 0$ implies $\alpha = \beta = 0$, neither is a multiple of the other.
@@ -377,7 +377,7 @@ A delivery drone has to find a balcony on the fifth floor. On a map two numbers 
 ~ Length does not decide: $(1, 0)$ and $(3, 0)$ have different lengths, yet they are collinear and therefore dependent.
 > Independent vectors give the zero vector only with zero coefficients. For two vectors this means: they are not collinear.
 
-? (higher level) Put the steps for the question “In what ratio do the line segments intersect?” in order.
+? (Higher Level) Put the steps for the question “In what ratio do the line segments intersect?” in order.
 1. Choose two non-collinear basis vectors, for example two sides.
 2. Express all the vectors you need in terms of the basis vectors.
 3. Write the required vector in two ways, with the unknowns $s$ and $t$.
@@ -402,7 +402,7 @@ točka: 0; 0 | O | levo
 ~ The coefficients can be as large as you like and negative, so you are not limited to the parallelogram. Besides, the vectors are collinear.
 > $\vec b = (4, 2) = 2\vec a$, so $\alpha\vec a + \beta\vec b = (\alpha + 2\beta)\vec a$. All the endpoints lie on one line.
 
-? (higher level) (no calculator) A triangle has vertices $A(2, -1)$, $B(5, 3)$ and $C(-1, 7)$. What is the second coordinate ($y$) of its centroid?
+? (Higher Level) (no calculator) A triangle has vertices $A(2, -1)$, $B(5, 3)$ and $C(-1, 7)$. What is the second coordinate ($y$) of its centroid?
 = 3 | 0
 ~ 4.5 | You divided by $2$ as for a midpoint. For the centroid you average three vertices, so you divide by $3$.
 ~ 9 | That is only the sum $-1 + 3 + 7$. You have to divide it by $3$.

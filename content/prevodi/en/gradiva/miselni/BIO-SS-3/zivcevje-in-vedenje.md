@@ -15,7 +15,7 @@ stanje: osnutek
   - grey matter in the middle (butterfly), white around it
   - dorsal root sensory, ventral root motor
 - Reflex arc
-  - receptor, sensory neurone, interneurone, motor neurone, effector
+  - receptor, sensory neuron, interneuron, motor neuron, effector
   - $t = \dfrac{s}{v}$, e.g. $0.8\,\mathrm{m}$ at $20\,\mathrm{m/s}$ is $40\,\mathrm{ms}$
   - mistake: the command does not come from the brain
 - Parts of the brain

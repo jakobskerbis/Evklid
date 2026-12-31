@@ -150,7 +150,7 @@ $t_z = \mathrm{SPF} \cdot t_0$, so $\mathrm{SPF} = \dfrac{t_z}{t_0}$
 
 1. We convert the time to minutes so that both have the same unit: $t_z = 3 \cdot 60\,\mathrm{min} = 180\,\mathrm{min}$.
 2. With the recommended amount: $\mathrm{SPF} = \dfrac{180\,\mathrm{min}}{15\,\mathrm{min}} = 12$.
-3. Now it's your turn: with a third of the cream the protection is three times weaker, but Luka still has to last $180\,\mathrm{min}$. Think about what factor he needs, and choose a cream from SPF $15$, $30$ and $50$.
+3. Your turn: with a third of the cream the protection is three times weaker, but Luka still has to last $180\,\mathrm{min}$. Think about what factor he needs, and choose a cream from SPF $15$, $30$ and $50$.
 
 :::premisli
 What SPF does Luka need if he applies only a third of the cream?

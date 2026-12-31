@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Break an egg into a pan and look at the yolk. You will notice a tiny white spot on it, a few millimetres across. This is the germinal disc. Eggs from the shop, ten for about $3$ euros, are mostly not fertilised. But if a broody hen kept a fertilised egg warm for $21$ days at about $37.5\,^\circ\mathrm{C}$, this spot would become a chick with a heart, a beak, feathers and eyes.
+Break an egg into a pan and look at the yolk. You will notice a tiny white spot on it, a few millimetres across. This is the germinal disc. Eggs from the shop, ten for about €$3$, are mostly not fertilised. But if a broody hen kept a fertilised egg warm for $21$ days at about $37.5\,^\circ\mathrm{C}$, this spot would become a chick with a heart, a beak, feathers and eyes.
 
 How does a single cell become, in three weeks, an animal with billions of muscle, nerve, bone and blood cells? You too came from a zygote, which measured about $0.1\,\mathrm{mm}$. Today you may be $170\,\mathrm{cm}$ tall. What happened in between?
 
@@ -36,7 +36,7 @@ A chick has no placenta. It gets food from the yolk and water from the egg white
 
 *Preizkus:* Which germ layer does the brain form from? *(From the ectoderm.)*
 
-**4. Differentiation.** All the cells of the body came from the zygote by mitosis. They therefore have **the same genes**. Even so, a neurone is completely different from a muscle cell.
+**4. Differentiation.** All the cells of the body came from the zygote by mitosis. They therefore have **the same genes**. Even so, a neuron is completely different from a muscle cell.
 
 The process in which a cell becomes specialised for one task is **differentiation**. In each type of cell only some of the genes are switched on, in a muscle cell for example the genes for actin and myosin. Other genes are switched off. Which genes are switched on is determined by signals from neighbouring cells and the position of the cell in the embryo.
 
@@ -48,7 +48,7 @@ The nucleus of a cell from a tadpole's intestine was transferred into an egg cel
 The intestinal cell still had all the genes for the whole animal. It did not lose them during differentiation, it only switched most of them off. The egg cell switched them on again.
 :::
 
-*Preizkus:* Does a neurone have different genes from a muscle cell? *(No. It has the same genes, but different ones are switched on.)*
+*Preizkus:* Does a neuron have different genes from a muscle cell? *(No. It has the same genes, but different ones are switched on.)*
 
 **5. Larvae and metamorphosis.** In **direct development** the young animal hatches or is born similar to the adult, only smaller and sexually immature. Mammals, birds and reptiles develop in this way. In **indirect development** a **larva** hatches, which is built differently from the adult, often lives elsewhere and eats different food. It changes into an adult by **metamorphosis**.
 
@@ -156,7 +156,7 @@ Since $2^{40}$ is about $10^{12}$, this is about $40$ doublings. Only about $45 
 
 ## Pogoste napake
 
-- **“Different cells have different genes.”** A neurone is different from a muscle cell, so it seems to have different genes. But all cells came from the zygote by mitosis and have the same genes. They differ in which genes are switched on.
+- **“Different cells have different genes.”** A neuron is different from a muscle cell, so it seems to have different genes. But all cells came from the zygote by mitosis and have the same genes. They differ in which genes are switched on.
 - **“In the pupa the animal just rests.”** The pupa is motionless on the outside, but inside it the tissues of the larva are broken down and rebuilt. This is the stage of the greatest changes.
 - **“All insects have a pupa.”** Grasshoppers, cockroaches and dragonflies do not: the larva changes into an adult by moulting. Only insects with complete metamorphosis have a pupa.
 - **“A small fly is a young one.”** This holds for mammals, but in insects only the larva grows. An adult insect does not moult or grow; a small fly is usually a different species.

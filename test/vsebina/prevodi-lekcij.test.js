@@ -10,6 +10,7 @@ import { loadLesson, lessonView, formulaSheetSections, searchTextbook, prevodovV
 import { enotaPrikaza, prikazBesedila, naslovPrikaza } from "../../server/vsebina/prevod-prikaza.js";
 import { checkNumber, vnosAngleski } from "../../public/preveri-se.js";
 import { answerOk } from "../../server/napredek/weaknesses.js";
+import { sestavi } from "../../scripts/prevodi/lekcije.mjs";
 
 const CONTENT = path.join(import.meta.dirname, "..", "..", "content");
 const EN = path.join(CONTENT, "prevodi", "en");
@@ -60,6 +61,19 @@ test("primerjajPrevod najde drugačen pravilni odgovor, število, formulo in blo
   assert.match(pokvarjen(formula, () => "$987654 = x$"), /formul/);
   assert.match(pokvarjen(/^\+ /m, "- "), /vprašanj|možnost/);
   assert.equal(primerjajPrevod(`${izvor}\nDodana vrstica.`, prevod).zastarelo, true);
+});
+
+test("sestavi: vrstni števnik z »!«, rimski števnik v tabeli, črka v risbi in bilijon", () => {
+  const izvor = ["## Razlaga", "", "V telesu je $30\\,000$ milijard celic.", "", "4. raven: dobi malo.", "", "| kvadrant | predznak |", "|---|---|", "| II. | plus |", "", ":::risba premica", "opis: Hladilnik H je pri 1.", "od: 0", "do: 2", "točka: 1 | H", ":::", ""].join("\n");
+  const vrstice = ["3|There are ⟦1!:$30$⟧ trillion cells in the body.", "5!|Level 4 gets little.", "7|| quadrant | sign |", "9|| II | plus |", "12|The fridge F is at 1.", "15|F"];
+  const { md, napake } = sestavi(izvor, vrstice.join("\n"));
+  assert.deepEqual(napake, []);
+  assert.match(md, /^Level 4 gets little\.$/m);
+  assert.match(md, /^\| II \| plus \|$/m);
+  assert.match(md, /^točka: 1 \| F$/m);
+  assert.deepEqual(primerjajPrevod(izvor, md).napake, []);
+  assert.match(primerjajPrevod(izvor, md.replace("trillion", "billion")).napake.join(), /formule ni v prevodu/);
+  assert.match(sestavi(izvor, vrstice.join("\n").replace("5!|", "5|")).napake.join(), /5!\|/);
 });
 
 test("prevedena lekcija: angleški naslovi in gumbi, decimalna pika, slovenska ostane enaka", () => {

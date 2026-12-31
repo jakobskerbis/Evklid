@@ -142,7 +142,7 @@ Equation: $p^2 + 2pq + q^2 = 1$
 4. Check: $p^2 = 0.6^2 = 0.36$ and $0.36 + 0.48 + 0.16 = 1$.
 5. Answer: the frequency of the allele $L$ is $0.6$, and $48\,\%$ are heterozygotes. So $36\,\% + 48\,\% = 84\,\%$ of adults tolerate milk, because for thousands of years livestock farming gave an advantage to carriers of the allele $L$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The haploid human genome has $3.1 \cdot 10^9$ nucleotides and differs from the chimpanzee's at $1.2\,\%$ of sites. Assume that the difference between species increases by $0.2\,\%$ per million years. How many nucleotides differ, and when did the common ancestor live?
 

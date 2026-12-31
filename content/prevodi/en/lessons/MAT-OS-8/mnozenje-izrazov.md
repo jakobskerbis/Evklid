@@ -136,7 +136,7 @@ $p = (x + 8)(x + 5) - 3x$
 4. Check without the expression: the sheet measures $28 \cdot 25 = 700\,\text{cm}^2$, the legend $20 \cdot 3 = 60\,\text{cm}^2$, the difference is $700 - 60 = 640$.
 5. Answer: $(x^2 + 10x + 40)\,\text{cm}^2$ is left for the map; for $x = 20$ this is $640\,\text{cm}^2$.
 
-### Example 4: now you
+### Example 4: your turn
 
 Multiply and simplify $(2a - 3)(a + 5) - 4a(a - 1)$.
 
@@ -153,7 +153,7 @@ Every term with every term: $(m + n)(k + l) = mk + ml + nk + nl$; a minus in fro
 2. We combine: $2a^2 + 7a - 15$.
 3. The second product: $4a(a - 1) = 4a^2 - 4a$.
 4. There is a minus in front of it, so we change the sign of both terms: $-4a^2 + 4a$.
-5. Now you: combine the like terms in the expression $2a^2 + 7a - 15 - 4a^2 + 4a$.
+5. Your turn: combine the like terms in the expression $2a^2 + 7a - 15 - 4a^2 + 4a$.
 
 :::premisli
 What do you get? Check the result with $a = 2$ too.
@@ -249,7 +249,7 @@ Since $a - b = a + (-b)$, the rule also holds for differences; the sign just sta
 ~ The number in front of the brackets multiplies every term in the brackets, including $-2$.
 > In front of the brackets there is $-3$: $-3 \cdot x = -3x$ and $-3 \cdot (-2) = +6$. The correct result is $4 - 3x + 6 = 10 - 3x$.
 
-? $n$ pupils and $2$ teachers are going on a trip to Postojna. Each pays $c$ euros for an entrance ticket and $4$ euros for the bus. Which expression tells how much they all pay together?
+? $n$ pupils and $2$ teachers are going on a trip to Postojna. Each pays $c$ euros for an entrance ticket and €$4$ for the bus. Which expression tells how much they all pay together?
 + $nc + 4n + 2c + 8$
 - $nc + 8$
 ~ You multiplied only first with first and last with last. The pupils pay for the bus too ($4n$), and the teachers for the entrance tickets too ($2c$).

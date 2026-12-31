@@ -142,7 +142,7 @@ Formula of an alkane $\mathrm{C}_n\mathrm{H}_{2n+2}$, so $M = 12n + 1 \cdot (2n 
 4. Formula: $\mathrm{C_3H_8}$. We check: $3 \cdot 12 + 8 \cdot 1 = 44$.
 5. Answer: the cylinder contains propane, $\mathrm{C_3H_8}$.
 
-### Example 4: now you
+### Example 4: your turn
 
 The molecular formula $\mathrm{C_5H_{12}}$ has three isomers:
 

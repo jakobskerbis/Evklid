@@ -275,7 +275,7 @@ For every $+10\,^\circ\mathrm{C}$ the rate roughly doubles, so the time halves.
 7. With the middle values $150\,\mathrm{s}$ and $25\,\mathrm{s}$, the experiment gives $\dfrac{150\,\mathrm{s}}{25\,\mathrm{s}} = 6$ times faster, much less than $32$ times: about $1.4$ times for every $10\,^\circ\mathrm{C}$ instead of $2$ times.
 8. Answer: by the rule, the tablet would fizz for about $20\,\mathrm{s}$ at $40\,^\circ\mathrm{C}$, and for $10\,\mathrm{s}$ we would need about $50\,^\circ\mathrm{C}$. The experiment shows that for an effervescent tablet the rule overestimates the effect of temperature: about $6$ times instead of $32$ times. The $10\,^\circ\mathrm{C}$ rule is a rough estimate, not a law.
 
-### Example 4: now you – platinum and hydrogen peroxide
+### Example 4: your turn – platinum and hydrogen peroxide
 
 For the decomposition of hydrogen peroxide, measurements gave an activation energy of about $75\,\mathrm{kJ/mol}$ without a catalyst and about $49\,\mathrm{kJ/mol}$ with platinum. The decomposition releases $98\,\mathrm{kJ/mol}$. We put $0.5\,\mathrm{g}$ of platinum into a peroxide solution. (a) By how much does platinum lower the energy hill? (b) How much energy is released with platinum? (c) How much platinum is in the container after the reaction? (d) Why is the reaction with platinum faster, even though the same amount of energy is released? (e) From the energy distribution picture, read off the fractions in the tail at $20\,^\circ\mathrm{C}$ for $E_\mathrm{a} = 10\,\mathrm{kJ/mol}$ and $6\,\mathrm{kJ/mol}$. How many times larger does the tail become?
 

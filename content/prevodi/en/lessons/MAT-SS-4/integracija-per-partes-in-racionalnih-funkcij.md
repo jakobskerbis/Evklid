@@ -6,7 +6,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-*(higher level) The Matura tests integration by parts and integration by splitting into partial fractions only at higher level.*
+*(Higher Level) The Matura tests integration by parts and integration by splitting into partial fractions only at Higher Level.*
 
 In 1569 the Flemish cartographer Gerardus Mercator published a map of the world on which a route with a constant compass bearing is a straight line. A sailor could simply read off the course with a ruler. For the map to preserve angles, Mercator had to space the parallels further and further apart towards the poles.
 
@@ -155,7 +155,7 @@ $\frac{1}{1 - s^2} = \frac{A}{1 - s} + \frac{B}{1 + s}$; $\int \frac{ds}{1 - s} 
 7. On the globe: $46^\circ = \frac{46\pi}{180} \approx 0.8029$, arc $= 10\,\mathrm{cm} \cdot 0.8029 \approx 8.03\,\mathrm{cm}$.
 8. Answer: on the map the $46^\circ$ parallel is $9.06\,\mathrm{cm}$ from the equator, but on the globe only $8.03\,\mathrm{cm}$. The map spaces the parallels further apart towards the poles, which is why Greenland and other northern territories look larger on it than they are.
 
-### Example 4 – now you: by parts twice
+### Example 4: your turn – by parts twice
 
 Calculate $\int x^2\,e^x\,dx$.
 
@@ -219,10 +219,10 @@ $$\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$$
 ## Ponovitev
 
 **Formule**
-- $\int u\,v'\,dx = u\,v - \int u'\,v\,dx$ (formula sheet, higher level)
-- $\int \ln x\,dx = x\ln x - x + C$ (by heart)
-- Form: $\frac{A}{x - a} + \frac{B}{x - b}$ (by heart)
-- $\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ on an interval that does not contain $a$ (by heart)
+- $\int u\,v'\,dx = u\,v - \int u'\,v\,dx$ (formula sheet, Higher Level)
+- $\int \ln x\,dx = x\ln x - x + C$ (learn by heart)
+- Form: $\frac{A}{x - a} + \frac{B}{x - b}$ (learn by heart)
+- $\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ on an interval that does not contain $a$ (learn by heart)
 
 **Postopek**
 1. By parts: for $u$ choose a polynomial or $\ln x$, and for $v'$ choose $e^x$, $\sin x$, $\cos x$ or $1$.
@@ -238,7 +238,7 @@ $$\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$$
 
 ## Za maturo
 
-### Question 1 (higher level): shorter structured question, 6 marks, Paper 1 (no calculator)
+### Question 1 (Higher Level): shorter structured question, 6 marks, Paper 1 (no calculator)
 
 Calculate both integrals using integration by parts.
 
@@ -258,7 +258,7 @@ b) Calculate $\int x\ln x\,dx$ for $x > 0$. (3 marks)
 
 **Točkovanje:** a) 1 mark for the choice $u = 2x + 1$, $v' = e^x$ and for $u' = 2$, $v = e^x$, 1 mark for correct substitution into the formula for integration by parts, 1 mark for the result with the constant $C$; b) 1 mark for the choice $u = \ln x$, $v' = x$ and for $u'$ and $v$, 1 mark for $\frac{x^2}{2}\ln x - \int \frac{x}{2}\,dx$, 1 mark for the result with the constant $C$.
 
-### Question 2 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 2 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The function $f(x) = \dfrac{x^2 + x - 4}{x^2 - 2x - 3}$ is given.
 
@@ -287,7 +287,7 @@ d) On the interval $(3, \infty)$ find the antiderivative $G$ of the function $f$
 ### Oral question 1
 
 :::premisli
-(higher level) Derive the formula for integration by parts and explain how you choose the function $u$.
+(Higher Level) Derive the formula for integration by parts and explain how you choose the function $u$.
 ---
 We start from the product rule for derivatives $(uv)' = u'v + uv'$. When we integrate both sides, we get $uv = \int u'v\,dx + \int uv'\,dx$, from which we obtain $\int uv'\,dx = uv - \int u'v\,dx$. For $u$ we choose the factor that becomes simpler when differentiated, for example a polynomial or $\ln x$. For $v'$ we choose the factor that we know how to integrate, for example $e^x$, $\sin x$ or $\cos x$. The choice is good if the new integral $\int u'v\,dx$ is easier than the original one.
 :::
@@ -295,7 +295,7 @@ We start from the product rule for derivatives $(uv)' = u'v + uv'$. When we inte
 ### Oral question 2
 
 :::premisli
-(higher level) Describe the procedure for integrating a rational function by splitting it into partial fractions, and demonstrate it on the integral $\int \frac{dx}{x(x + 1)}$.
+(Higher Level) Describe the procedure for integrating a rational function by splitting it into partial fractions, and demonstrate it on the integral $\int \frac{dx}{x(x + 1)}$.
 ---
 If the degree of the numerator is not less than the degree of the denominator, we first divide the polynomials and split only the remainder. We factorise the denominator into linear factors; if these are two different factors $x - a$ and $x - b$, we write the fraction as a sum of partial fractions $\frac{A}{x - a} + \frac{B}{x - b}$. We get the coefficients $A$ and $B$ by multiplying the equality by the denominator and substituting the zeros of the denominator. For $\frac{1}{x(x + 1)}$ we get $1 = A(x + 1) + Bx$, so $A = 1$ and $B = -1$. Each partial fraction integrates to a logarithm: $\int \frac{dx}{x(x + 1)} = \ln\lvert x\rvert - \ln\lvert x + 1\rvert + C$.
 :::
@@ -303,7 +303,7 @@ If the degree of the numerator is not less than the degree of the denominator, w
 ### Oral question 3
 
 :::premisli
-(higher level) Give an example of an integral that we calculate by parts even though the integrand is not written as a product, and explain the procedure.
+(Higher Level) Give an example of an integral that we calculate by parts even though the integrand is not written as a product, and explain the procedure.
 ---
 Such an example is $\int \ln x\,dx$ for $x > 0$, which we write as $\int \ln x \cdot 1\,dx$. We choose $u = \ln x$ and $v' = 1$, so $u' = \frac{1}{x}$ and $v = x$. By the formula for integration by parts $\int \ln x\,dx = x\ln x - \int x \cdot \frac{1}{x}\,dx = x\ln x - x + C$.
 :::

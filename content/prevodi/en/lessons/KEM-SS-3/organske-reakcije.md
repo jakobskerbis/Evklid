@@ -139,7 +139,7 @@ $m = n \cdot M$, $\quad E_{\mathrm{at}} = \dfrac{m_{\mathrm{p}}}{m_{\mathrm{r}}}
 5. Atom economy: $E_{\mathrm{at}} = \dfrac{180}{285.0} \approx 0.632$, that is, $63.2\,\%$.
 6. Answer: we need $80.8\,\mathrm{g}$ of ethene and $204.2\,\mathrm{g}$ of chlorine; $63\,\%$ of the mass of the reactants ends up in the record, and the rest leaves as $\mathrm{HCl}$. That is why factories do not throw $\mathrm{HCl}$ away but use it to make new dichloroethane.
 
-### Example 4 – your turn: ethene from ethanol
+### Example 4: your turn – ethene from ethanol
 
 Ethene forms from $23.0\,\mathrm{g}$ of ethanol with conc. $\mathrm{H_2SO_4}$ at $170\,^\circ\mathrm{C}$. How many grams of ethene form if all the ethanol is converted?
 

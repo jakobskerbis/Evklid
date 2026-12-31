@@ -20,9 +20,9 @@ The key tool is factorising from the previous topic. You cannot simplify a fract
 
 $$\frac{60}{t} + \frac{60}{2t} = \frac{120}{2t} + \frac{60}{2t} = \frac{180}{2t} = \frac{90}{t}$$
 
-First, the condition $t \neq 0$ applies, otherwise the denominators make no sense. We expanded the first fraction by $2$ to make the denominators equal. Then we added the numerators. Finally we cancelled the factor $2$. Check at $t = 60$: the beats last $1\,\text{s}$ and $0.5\,\text{s}$, together $1.5\,\text{s}$, and indeed $\dfrac{90}{60} = 1.5$.
+First, the condition $t \neq 0$ applies, otherwise the denominators make no sense. We multiplied the numerator and the denominator of the first fraction by $2$ to make the denominators equal. Then we added the numerators. Finally we cancelled the factor $2$. Check at $t = 60$: the beats last $1\,\text{s}$ and $0.5\,\text{s}$, together $1.5\,\text{s}$, and indeed $\dfrac{90}{60} = 1.5$.
 
-This one calculation already contains all the steps: conditions, expanding, adding and simplifying. Below we generalise them one by one.
+This one calculation already contains all the steps: conditions, equivalent fractions, adding and simplifying. Below we generalise them one by one.
 
 **2. What an algebraic fraction is.** An algebraic fraction is the quotient $\dfrac{A}{B}$ of two algebraic expressions in which the denominator $B$ contains a variable. The fraction is not defined when the denominator equals $0$. So every algebraic fraction requires **conditions**: we exclude the values of the variable for which the denominator is $0$. We factorise the denominator and find the values for which one of the factors equals $0$.
 
@@ -74,11 +74,11 @@ An example of division: $\dfrac{x^2-1}{x} : \dfrac{x+1}{x^2} = \dfrac{(x-1)(x+1)
 
 $$\frac{A}{C} \pm \frac{B}{C} = \frac{A \pm B}{C}.$$
 
-When the denominators are different, we first bring the fractions to a **common denominator**. This is the lowest common multiple of the denominators. We factorise the denominators and take every factor that appears, with the highest exponent it has in any of them. The method:
+When the denominators are different, we first bring the fractions to a **common denominator**. This is the lowest common multiple (LCM) of the denominators. We factorise the denominators and take every factor that appears, with the highest exponent it has in any of them. The method:
 
 1. Factorise the denominators and write down the conditions.
 2. Find the common denominator.
-3. Expand each fraction by the missing factors (multiply the numerator and denominator by the same expression).
+3. Write each fraction as an equivalent fraction with this denominator (multiply the numerator and denominator by the missing factors).
 4. Add or subtract the numerators. When subtracting, always write the second numerator in brackets.
 5. Simplify the numerator and check whether anything can be cancelled.
 
@@ -126,7 +126,7 @@ $\dfrac{A}{C} - \dfrac{B}{C} = \dfrac{A - B}{C}$; the common denominator is the 
 **Rešitev:**
 
 1. We factorise: $x^2 - 9 = (x-3)(x+3)$. Conditions: $x \neq 3$ and $x \neq -3$.
-2. The common denominator is $(x-3)(x+3)$. The first fraction stays as it is, the second we expand by $x-3$: $\dfrac{2}{x+3} = \dfrac{2(x-3)}{(x-3)(x+3)}$.
+2. The common denominator is $(x-3)(x+3)$. The first fraction stays as it is, in the second we multiply the numerator and the denominator by $x-3$: $\dfrac{2}{x+3} = \dfrac{2(x-3)}{(x-3)(x+3)}$.
 3. We subtract; the second numerator is in brackets: $\dfrac{x - 2(x-3)}{(x-3)(x+3)}$.
 4. Numerator: $x - 2(x-3) = x - 2x + 6 = 6 - x$.
 5. The result $\dfrac{6-x}{(x-3)(x+3)}$ cannot be simplified, because the numerator $6 - x$ is not a multiple of any of the factors of the denominator.
@@ -148,13 +148,13 @@ $\dfrac{A}{B} \cdot \dfrac{C}{D} = \dfrac{A \cdot C}{B \cdot D}$; $\quad a^2 - b
 
 1. We factorise the denominators and numerators: $x^2 - 2x = x(x-2)$, $x^2 - 4x + 4 = (x-2)^2$, $x^2 + 4x + 4 = (x+2)^2$.
 2. Conditions: $x \neq 0$, $x \neq 2$ (from $x(x-2)$) and $x \neq -2$ (from $(x+2)^2$).
-3. Bracket: the common denominator is $x(x-2)$. We expand the first fraction by $x$: $\dfrac{x}{x-2} = \dfrac{x^2}{x(x-2)}$. So $\dfrac{x^2 - 4}{x(x-2)}$.
+3. Bracket: the common denominator is $x(x-2)$. We multiply the numerator and the denominator of the first fraction by $x$: $\dfrac{x}{x-2} = \dfrac{x^2}{x(x-2)}$. So $\dfrac{x^2 - 4}{x(x-2)}$.
 4. The numerator is a difference of two squares: $x^2 - 4 = (x-2)(x+2)$. We cancel the factor $x-2$: $\dfrac{(x-2)(x+2)}{x(x-2)} = \dfrac{x+2}{x}$.
 5. We multiply: $\dfrac{x+2}{x} \cdot \dfrac{(x-2)^2}{(x+2)^2}$. We cancel $x+2$ and get $\dfrac{(x-2)^2}{x(x+2)}$.
 6. Check at $x = 3$: the bracket is $3 - \dfrac{4}{3} = \dfrac{5}{3}$, the second fraction is $\dfrac{1}{25}$, the product $\dfrac{5}{75} = \dfrac{1}{15}$. Result: $\dfrac{(3-2)^2}{3 \cdot 5} = \dfrac{1}{15}$.
 7. Answer: the expression equals $\dfrac{(x-2)^2}{x(x+2)}$ for $x \neq 0$, $x \neq 2$ and $x \neq -2$.
 
-### Example 4: now you
+### Example 4: your turn
 
 A song begins with an intro in which the drummer plays $40$ beats at tempo $t$. A chorus follows with $40$ beats at tempo $t + 20$. Write the total time of both parts as one fraction and calculate it for $t = 100$.
 
@@ -207,7 +207,7 @@ $$\dfrac{A}{B} : \dfrac{C}{D} = \dfrac{A}{B} \cdot \dfrac{D}{C}$$
 
 $$\dfrac{A}{C} \pm \dfrac{B}{C} = \dfrac{A \pm B}{C}$$
 
-- With different denominators, find the common denominator, expand the fractions and add the numerators.
+- With different denominators, find the common denominator, write equivalent fractions and add the numerators.
 - When subtracting, write the second numerator in brackets.
 - At the end try to simplify the result further.
 - The factors $a - b$ and $b - a$ are opposite: $b - a = -(a - b)$.
@@ -215,16 +215,16 @@ $$\dfrac{A}{C} \pm \dfrac{B}{C} = \dfrac{A \pm B}{C}$$
 ## Ponovitev
 
 **Formule**
-- $\dfrac{A \cdot C}{B \cdot C} = \dfrac{A}{B}$, $B \neq 0$, $C \neq 0$ (by heart)
-- $\dfrac{A}{B} \cdot \dfrac{C}{D} = \dfrac{A \cdot C}{B \cdot D}$ (by heart)
-- $\dfrac{A}{B} : \dfrac{C}{D} = \dfrac{A}{B} \cdot \dfrac{D}{C}$, $C \neq 0$ (by heart)
-- $\dfrac{A}{C} \pm \dfrac{B}{C} = \dfrac{A \pm B}{C}$ (by heart)
-- $b - a = -(a-b)$ (by heart)
+- $\dfrac{A \cdot C}{B \cdot C} = \dfrac{A}{B}$, $B \neq 0$, $C \neq 0$ (learn by heart)
+- $\dfrac{A}{B} \cdot \dfrac{C}{D} = \dfrac{A \cdot C}{B \cdot D}$ (learn by heart)
+- $\dfrac{A}{B} : \dfrac{C}{D} = \dfrac{A}{B} \cdot \dfrac{D}{C}$, $C \neq 0$ (learn by heart)
+- $\dfrac{A}{C} \pm \dfrac{B}{C} = \dfrac{A \pm B}{C}$ (learn by heart)
+- $b - a = -(a-b)$ (learn by heart)
 
 **Postopek**
 1. Factorise all the numerators and denominators.
 2. Write down the conditions from the original denominators, e.g. $x \neq 0$.
-3. When adding, find the common denominator and expand the fractions.
+3. When adding, find the common denominator and write equivalent fractions.
 4. Add the numerators; when subtracting, write the second numerator in brackets.
 5. Cancel factors and write the result with the conditions from the original denominators.
 
@@ -290,9 +290,9 @@ For $C \neq 0$ we have $\dfrac{C}{C} = 1$, so $\dfrac{A \cdot C}{B \cdot C} = \d
 ### Oral question 3
 
 :::premisli
-Describe how we add two algebraic fractions with different denominators, and explain why expanding does not change the value.
+Describe how we add two algebraic fractions with different denominators, and explain why writing equivalent fractions does not change the value.
 ---
-We add two fractions with equal denominators by adding the numerators and keeping the denominator. With different denominators we factorise them and take their lowest common multiple as the common denominator. We expand each fraction by the missing factors. We multiply the numerator and the denominator by the same non-zero expression, which is multiplying the fraction by $1$, so its value does not change. Then we add the numerators, tidy up the result and try to simplify it. In general $\dfrac{A}{B} + \dfrac{C}{D} = \dfrac{AD + BC}{BD}$.
+We add two fractions with equal denominators by adding the numerators and keeping the denominator. With different denominators we factorise them and take their lowest common multiple as the common denominator. We write each fraction as an equivalent fraction with this denominator, using the missing factors. We multiply the numerator and the denominator by the same non-zero expression, which is multiplying the fraction by $1$, so its value does not change. Then we add the numerators, tidy up the result and try to simplify it. In general $\dfrac{A}{B} + \dfrac{C}{D} = \dfrac{AD + BC}{BD}$.
 :::
 
 ## Drugače: Z analogijo
@@ -322,9 +322,9 @@ The two $x+3$ bricks stand one above the other, so you remove them. What remains
 
 The values agree wherever both expressions are defined. At $x = 3$ the original expression is not defined, but the simplified one is; at $x = -3$ neither is defined.
 
-**Why cancelling works.** Because $\dfrac{C}{C} = 1$ for $C \neq 0$, we have $\dfrac{A \cdot C}{B \cdot C} = \dfrac{A}{B} \cdot \dfrac{C}{C} = \dfrac{A}{B} \cdot 1 = \dfrac{A}{B}$. Expanding is the same step in the opposite direction: we multiply the fraction by $\dfrac{C}{C}$, which does not change its value.
+**Why cancelling works.** Because $\dfrac{C}{C} = 1$ for $C \neq 0$, we have $\dfrac{A \cdot C}{B \cdot C} = \dfrac{A}{B} \cdot \dfrac{C}{C} = \dfrac{A}{B} \cdot 1 = \dfrac{A}{B}$. Writing an equivalent fraction is the same step in the opposite direction: we multiply the fraction by $\dfrac{C}{C}$, which does not change its value.
 
-**Adding.** If we expand the first fraction by $D$ and the second by $B$, we get $\dfrac{A}{B} + \dfrac{C}{D} = \dfrac{AD}{BD} + \dfrac{CB}{BD} = \dfrac{AD + BC}{BD}$. This formula always works, but the product of the denominators can be unnecessarily large. The lowest common multiple is shorter, the calculations are easier, and the result needs further simplifying less often.
+**Adding.** If we multiply the numerator and the denominator of the first fraction by $D$ and those of the second by $B$, we get $\dfrac{A}{B} + \dfrac{C}{D} = \dfrac{AD}{BD} + \dfrac{CB}{BD} = \dfrac{AD + BC}{BD}$. This formula always works, but the product of the denominators can be unnecessarily large. The lowest common multiple is shorter, the calculations are easier, and the result needs further simplifying less often.
 
 **Dividing.** Because $\dfrac{C}{D} \cdot \dfrac{D}{C} = 1$ (if $C \neq 0$ and $D \neq 0$), $\dfrac{D}{C}$ is the reciprocal of the fraction $\dfrac{C}{D}$. Dividing by a fraction is therefore multiplying by its reciprocal. We must not divide by zero, so $\dfrac{C}{D} \neq 0$ is required, that is, $C \neq 0$.
 

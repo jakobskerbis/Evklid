@@ -133,7 +133,7 @@ $V = a \cdot b \cdot c$; $1\,\mathrm{m^3} = 1000\,\mathrm{dm^3} = 1000\,\mathrm{
 2. A litre is $1\,\mathrm{dm^3}$, and there are $1000$ cubic decimetres in a cubic metre, so we multiply by $1000$: $2500 \cdot 1000 = 2\,500\,000$.
 3. Answer: there are $2\,500\,000\,\mathrm{l}$ of water in the pool, which is two and a half million litres.
 
-### Example 4 – now you: a cycling stage
+### Example 4: your turn – a cycling stage
 
 A cyclist rides a stage $185\,\mathrm{km}$ long in $4\,\mathrm{h}$ and $20\,\mathrm{min}$. Write the distance in metres and the time in seconds.
 

@@ -74,7 +74,7 @@ Neither. The filaments keep their length; they only slide past each other: the a
 
 **How the filaments slide.** Contraction is triggered by a nerve signal like the one you met at the synapse:
 
-1. At the neuromuscular junction a motor neurone releases acetylcholine. An action potential arises on the membrane of the fibre.
+1. At the neuromuscular junction a motor neuron releases acetylcholine. An action potential arises on the membrane of the fibre.
 2. The signal spreads into the interior of the fibre. From the sarcoplasmic reticulum, a network of internal membranes that stores calcium, $\mathrm{Ca^{2+}}$ ions are released.
 3. $\mathrm{Ca^{2+}}$ binds to the protein troponin. This moves tropomyosin, which had been covering the binding sites on actin.
 4. The myosin heads attach to the actin and pull it towards the middle of the sarcomere (the power stroke).
@@ -163,7 +163,7 @@ The knee needs protecting for much longer than the arm. With a physiotherapist, 
 
 ## Drugače: Kot zgodba
 
-Maja is hanging on the overhang and decides to grab the next hold. A signal runs from the motor cortex of the brain down the spinal cord to a motor neurone, and then along its long axon to the forearm.
+Maja is hanging on the overhang and decides to grab the next hold. A signal runs from the motor cortex of the brain down the spinal cord to a motor neuron, and then along its long axon to the forearm.
 
 At the end of the axon acetylcholine pours out. An action potential flares up on the membrane of the muscle fibre and slips inside. Calcium ions stream from the stores and attach to troponin. Tropomyosin moves aside like a curtain and reveals the sites on actin.
 
@@ -215,7 +215,7 @@ Only the gaps have become smaller, not the filaments. This is the essence of the
 ~ The stiffness arises in the muscles, not in the bones or tendons.
 > ATP is needed for the head to detach from actin. Without it the heads stay attached and the muscle is rigid.
 
-? A student wrote down the steps of contraction. Which one is wrong? (1) The neurone releases acetylcholine. (2) $\mathrm{Ca^{2+}}$ ions are released. (3) $\mathrm{Ca^{2+}}$ binds to myosin and shortens it. (4) The myosin heads pull actin towards the middle.
+? A student wrote down the steps of contraction. Which one is wrong? (1) The neuron releases acetylcholine. (2) $\mathrm{Ca^{2+}}$ ions are released. (3) $\mathrm{Ca^{2+}}$ binds to myosin and shortens it. (4) The myosin heads pull actin towards the middle.
 - step 1
 ~ Acetylcholine is the transmitter at the neuromuscular junction; this step is correct.
 - step 2

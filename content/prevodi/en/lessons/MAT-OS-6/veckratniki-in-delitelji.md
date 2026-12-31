@@ -186,7 +186,7 @@ $36 : 3 = 12$, $36 : 4 = 9$, $36 : 6 = 6$, $36 : 9 = 4$, $36 : 12 = 3$. The choi
 
 ## Drugače: Iz vsakdanjega življenja
 
-**Paying.** If you only have $20$ € notes, you can pay $20$ €, $40$ €, $60$ € … These are the multiples of $20$. You cannot pay $70$ € with them without getting change.
+**Paying.** If you only have €$20$ notes, you can pay €$20$, €$40$, €$60$ … These are the multiples of $20$. You cannot pay €$70$ with them without getting change.
 
 **Fair sharing.** You can share $24$ sweets with no remainder between $2, 3, 4, 6, 8, 12$ or $24$ children, because these are divisors of $24$. It does not work with $5$ children: $24 : 5 = 4$, remainder $4$.
 

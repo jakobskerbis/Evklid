@@ -254,7 +254,7 @@ $n_i = c \cdot V$, $n_o = 2 \cdot n_i$, $m_o = n_o \cdot M$, $m_p = m_0 - m_o$
 opis: Interactive sketch. A washbasin with 5.0 L of water and 10.0 g of soap, and above it a bar showing how much soap precipitates. At 2.0 mmol/L of calcium and magnesium ions, 6.1 g precipitates and 3.9 g is left for cleaning. The student changes the hardness of the water and swaps the soap for detergent, which precipitates much less; the sketch does not count this part.
 :::
 
-### Example 4 – your turn: which fat is in the sample
+### Example 4: your turn – which fat is in the sample
 
 The complete saponification of $8.91\,\mathrm{g}$ of a pure triglyceride uses up $1.20\,\mathrm{g}$ of $\mathrm{NaOH}$. Is it trilaurin ($639\,\mathrm{g/mol}$), tripalmitin ($807\,\mathrm{g/mol}$) or tristearin ($891\,\mathrm{g/mol}$)?
 

@@ -128,7 +128,7 @@ $m_\text{salt} = m_\text{mixture} - m_\text{sand}$, fraction $= \dfrac{m_\text{s
 5. Fraction: $\dfrac{18\,\mathrm{g}}{50\,\mathrm{g}} = 0.36 = 36\,\%$.
 6. Answer: by dissolving, filtering and evaporating you get $18\,\mathrm{g}$ of salt, which was $36\,\%$ of the mixture.
 
-### Example 4: now you
+### Example 4: your turn
 
 Let us return to the bottle from the beginning. The mineral water has a dry residue of $300\,\mathrm{mg/L}$, and the bottle holds $1.5\,\mathrm{L}$. How much dry residue is there in one bottle, and how much in a pack of $6$ bottles (in grams)?
 

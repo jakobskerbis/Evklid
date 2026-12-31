@@ -127,7 +127,7 @@ $\alpha + \alpha' = 180^\circ$, $\;\alpha' = \dfrac{360^\circ}{n}$, $\;D_n = \df
 4. The diagonals: $D_9 = \dfrac{9 \cdot 6}{2} = 27$.
 5. Answer: this is a regular nonagon, which has $27$ diagonals.
 
-### Example 4: now you
+### Example 4: your turn
 
 The sum of the interior angles of a polygon is $1440^\circ$. How many vertices does it have?
 

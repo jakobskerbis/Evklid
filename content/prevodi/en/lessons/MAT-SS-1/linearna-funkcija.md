@@ -221,7 +221,7 @@ Consider the linear function $f(x) = -\dfrac{2}{3}x + 4$. Calculate the zero of 
 
 1. The zero: $-\dfrac{2}{3}x + 4 = 0$, so $\dfrac{2}{3}x = 4$ and $x_0 = 6$. The graph crosses the $x$-axis at the point $(6, 0)$.
 2. The y-intercept is $n = 4$, so the graph crosses the $y$-axis at the point $(0, 4)$.
-3. The triangle with vertices $(0, 0)$, $(6, 0)$ and $(0, 4)$ is right-angled, with legs of length $6$ and $4$: $P = \dfrac{6 \cdot 4}{2} = 12$.
+3. The triangle with vertices $(0, 0)$, $(6, 0)$ and $(0, 4)$ is right-angled, with shorter sides of length $6$ and $4$: $P = \dfrac{6 \cdot 4}{2} = 12$.
 4. Answer: the zero is $x_0 = 6$, the area of the triangle is $12$ square units.
 
 **Točkovanje:** 1 mark for the zero $x_0 = 6$, 1 mark for the intersection with the $y$-axis at $(0, 4)$, 1 mark for the area $12$.
@@ -276,7 +276,7 @@ A zero is a solution of the equation $kx + n = 0$. For $k \ne 0$ the function ha
 
 In the demonstration “Graph of the function $y = kx + n$” above, move the sliders for $k$ and $n$ and watch the line.
 
-- When you change **$n$**, the line moves up and down, while its slope stays the same. It always passes through the point $(0, n)$ on the $y$-axis.
+- When you change **$n$**, the line moves up and down, while its gradient stays the same. It always passes through the point $(0, n)$ on the $y$-axis.
 - When you change **$k$**, the line turns about the point $(0, n)$. For positive $k$ it goes up, for negative it goes down, and at $k = 0$ it is horizontal.
 - Find the point where the line crosses the $x$-axis. Its first coordinate is the zero. Notice that the zero moves when you change $k$ or $n$.
 

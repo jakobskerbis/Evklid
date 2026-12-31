@@ -60,10 +60,14 @@ function poljeJeBesedilo(p) {
   return true;
 }
 
+// Napis v risbi, ki je ena sama velika črka (»napis: 1; 2 | K«): prevajalec ga ne dobi, lahko pa ga prevede (glej sestavi).
+const NAPIS_CRKA = /^\s*\p{Lu}\s*$/u;
+
 /** Razčleni vrstice: [{ n, vrsta, predpona, polja: [indeksi], deli }]; besedilo je za prevajalca. */
 export function segmenti(src) {
   const vrstice = src.replace(/\r\n/g, "\n").split("\n");
   const out = [];
+  const crke = new Map(); // vrstica risbe → polja z napisom iz ene črke
   let i = 0;
   if (vrstice[0] === "---") {
     i = 1;
@@ -115,6 +119,10 @@ export function segmenti(src) {
       const deli = g[2].split(/(?<!\\)\|/);
       const polja = deli.map((_, k) => k).filter((k) => poljeJeBesedilo(deli[k]));
       if (polja.length) out.push({ n: i, tip: "polja", pred: g[1], deli, polja, risba: true });
+      else {
+        const enaCrka = deli.map((_, k) => k).filter((k) => k > 0 && NAPIS_CRKA.test(deli[k]));
+        if (enaCrka.length) crke.set(i, { pred: g[1], deli, polja: enaCrka });
+      }
       continue;
     }
     if (GLAVE.test(t)) continue;
@@ -131,7 +139,7 @@ export function segmenti(src) {
     if (!/[A-Za-zčšžČŠŽ]{2,}/.test(brez) && !/(?:^|\s)[a-zA-Z](?:\s|$)/.test(brez)) continue;
     out.push({ n: i, tip: "vrstica", t: v });
   }
-  return { vrstice, seg: out };
+  return { vrstice, seg: out, crke };
 }
 
 // Prikaz za prevajalca: vrstica z oštevilčenimi formulami ⟦k:…⟧; v prevodu zadošča ⟦k⟧.
@@ -168,18 +176,25 @@ function vstavi(prevod, izvor, risba, napaka) {
 const SKLADNJA = ["**Podatki:**", "**Iščemo:**", "**Rešitev:**", "**Odgovor:**", "*Preveri:*", "**Preveri:**", "**Preizkus:**", "**Točkovanje:**", "**Postopek**", "**Formule**", "**Pazi na**"];
 const OBVEZNA = new Set(["**Podatki:**", "**Iščemo:**", "**Rešitev:**"]);
 
-/** Sestavi prevedeno lekcijo. Vrne { md, napake }. */
+/**
+ * Sestavi prevedeno lekcijo. Vrne { md, napake }.
+ * Poleg »št|besedilo« sprejme dve posebni obliki:
+ *   »76!|Level 4 gets …«  vrstni števnik na začetku (»4. raven: …«) ni številka seznama, v prevodu odpade;
+ *   »486|F«               črka v risbi (»točka: -2 | H«), ki je kratica slovenske besede; več črk loči » ¦ «.
+ */
 export function sestavi(src, prevodTxt) {
-  const { vrstice, seg } = segmenti(src);
+  const { vrstice, seg, crke } = segmenti(src);
   const napake = [];
+  const brezStevnika = new Set();
   const prevod = new Map();
   let zadnja = null;
   for (const l of prevodTxt.replace(/\r\n/g, "\n").split("\n")) {
-    const m = /^(\d+)\|(.*)$/.exec(l);
+    const m = /^(\d+)(!?)\|(.*)$/.exec(l);
     if (m) {
       zadnja = +m[1];
       if (prevod.has(zadnja)) napake.push(`${zadnja}: vrstica je prevedena dvakrat`);
-      prevod.set(zadnja, m[2]);
+      prevod.set(zadnja, m[3]);
+      if (m[2]) brezStevnika.add(zadnja);
     } else if (l.trim() && zadnja !== null) napake.push(`po vrstici ${zadnja}: vrstica brez številke »${l.slice(0, 60)}«`);
   }
   const out = vrstice.slice();
@@ -222,17 +237,34 @@ export function sestavi(src, prevodTxt) {
       continue;
     }
     const zacetek = /^(\s*)(#{1,4} |[-*] |\d+\. |[?+\-~>=] |\| ?|> )?/.exec(x.t);
+    const stevnik = /^\d+\. $/.test(zacetek[2] || "");
     let v = vstavi(p, x.t, false, napaka);
-    if (zacetek[2] && !v.trimStart().startsWith(zacetek[2].trim())) napaka(`vrstica se mora začeti z »${zacetek[2].trim()}«`);
+    if (brezStevnika.has(nr)) {
+      if (!stevnik) napaka("oznaka »!« velja le za vrstico, ki se v izvirniku začne s števnikom (»4. raven«)");
+    } else if (zacetek[2] && !v.trimStart().startsWith(zacetek[2].trim())) napaka(`vrstica se mora začeti z »${zacetek[2].trim()}«${stevnik ? ` (če je to vrstni števnik in ne seznam, piši »${nr}!|…«)` : ""}`);
     if (zacetek[1] && !v.startsWith(zacetek[1])) v = zacetek[1] + v.trimStart();
     if (/^\s*## Drugače: /.test(x.t) && !/^\s*## Drugače: /.test(v)) napaka("glava mora ostati »## Drugače: …« (prevedi samo del za dvopičjem)");
     if (/^\s*\|/.test(x.t) && (x.t.match(/(?<!\\)\|/g) || []).length !== (v.match(/(?<!\\)\|/g) || []).length) napaka("drugačno število celic tabele");
     for (const s of SKLADNJA) {
       const a = x.t.split(s).length, b = v.split(s).length;
-      if (a !== b && (OBVEZNA.has(s) || a > b)) napaka(`oznaka ${s} mora ostati slovenska`);
+      const beseda = s === "**Podatki:**" && x.t.trim().startsWith(`- ${s}`) && v.trim().startsWith("- **Data:**"); // alineja o podatkih, ne »Given:«
+      if (a !== b && !beseda && (OBVEZNA.has(s) || a > b)) napaka(`oznaka ${s} mora ostati slovenska`);
     }
     if (/^= /.test(x.t.trim()) && x.t.split("|").length !== v.split("|").length) napaka("vrstica »= vrednost enota | toleranca« ima drugačno obliko");
     out[x.n] = v;
+  }
+  for (const [i, x] of crke) {
+    const p = prevod.get(i + 1);
+    if (p === undefined) continue;
+    prevod.delete(i + 1);
+    const nove = p.split("¦").map((c) => c.trim());
+    if (nove.length !== x.polja.length || nove.some((c) => !NAPIS_CRKA.test(c))) {
+      napake.push(`${i + 1}: napis v risbi mora biti ena velika črka (polj ${x.polja.length})`);
+      continue;
+    }
+    const d = x.deli.slice();
+    x.polja.forEach((k, j) => (d[k] = d[k].replace(/\p{Lu}/u, nove[j])));
+    out[i] = `${x.pred}${d.join("|")}`;
   }
   for (const nr of prevod.keys()) napake.push(`${nr}: opozorilo: vrstica ni med besedili za prevod (prezrta)`);
   // Neprevedene vrstice zunaj risb: v formulah decimalna pika.
@@ -247,6 +279,7 @@ export function sestavi(src, prevodTxt) {
     if (/^:::[ \t]*(risba|skica|simboli)/.test(t)) blok = "r";
     else if (t === ":::") blok = null;
     if (/^<<\s*RA[CČ]UN/.test(t)) blok = "x";
+    if (blok === null && t.startsWith("|")) out[i] = out[i].replace(/(\|\s*)([IVX]{1,4})\.(?=\s)/g, "$1$2"); // »II.« (drugi) → »II«
     if (!rabljene.has(i)) {
       if (blok === null && /^[=~] /.test(t)) out[i] = out[i].replace(/(\d),(?=\d)/g, "$1.");
       else if (blok === null) out[i] = formulaVrstice(out[i], mnogovrstica(vrstice, i));

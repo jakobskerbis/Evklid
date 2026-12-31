@@ -119,7 +119,7 @@ $L = 4\pi R^2 \sigma T^4$ and $j = \dfrac{L}{4\pi d^2}$
 3. From this $d^2 = 4\,(\mathrm{au})^2$, so $d = 2\,\mathrm{au}$
 4. Answer: the star radiates four times more than the Sun, so the planet would have to be twice as far away, $2\,\mathrm{au}$
 
-### Example 4 – your turn: a comet with an orbital period of 64 years
+### Example 4: your turn – a comet with an orbital period of 64 years
 
 A comet orbits the Sun in $64$ years. What is the semi-major axis of its orbit?
 

@@ -57,7 +57,7 @@ Predict where the centre of the ellipse $\frac{(x + 1)^2}{4} + \frac{(y - 5)^2}{
 The centre is $S(-1, 5)$, because $x + 1 = x - (-1)$. The larger denominator $25$ is under $y$, so the longer axis is vertical. The foci lie on the line $x = -1$, at a distance $\sqrt{25 - 4} = \sqrt{21}$ from the centre.
 :::
 
-**2. From a circle by stretching (higher level).** In the picture the dashed curve is the circle $x^2 + y^2 = 25$. We bring each of its points closer to the $x$-axis: we multiply the coordinate $y$ by $\frac35$, while the coordinate $x$ stays. The solid ellipse is formed.
+**2. From a circle by stretching (Higher Level).** In the picture the dashed curve is the circle $x^2 + y^2 = 25$. We bring each of its points closer to the $x$-axis: we multiply the coordinate $y$ by $\frac35$, while the coordinate $x$ stays. The solid ellipse is formed.
 
 :::risba graf
 opis: A grey dashed circle with its centre at the origin and radius 5. A blue solid ellipse with semi-axes 5 (horizontal) and 3 (vertical). Arrows show where the points of the circle move: from (0, 5) to (0, 3), from (3, 4) to (3; 2.4) and from (−4, 3) to (−4; 1.8).
@@ -81,7 +81,7 @@ puščica: -4; 3 -> -4; 1,8
 
 Now with symbols. The point $(x, y)$ on the ellipse came from the point $\left(x, \frac53 y\right)$ on the circle, since going back we multiply by the reciprocal factor $\frac53$. This point satisfies the equation of the circle: $x^2 + \left(\frac53 y\right)^2 = 25$. We divide by $25$ and get $\frac{x^2}{25} + \frac{y^2}{9} = 1$. In general: the circle $x^2 + y^2 = a^2$, stretched along the $y$-axis by the factor $\frac{b}{a}$, is an ellipse with semi-axes $a$ and $b$. A factor less than $1$ compresses the circle, a larger one stretches it. For a circle with centre $S(x_0, y_0)$ we stretch relative to the line $y = y_0$ and get a translated ellipse.
 
-**3. A hyperbola in translated position (higher level).** The translation works in the same way:
+**3. A hyperbola in translated position (Higher Level).** The translation works in the same way:
 
 $$\frac{(x - x_0)^2}{a^2} - \frac{(y - y_0)^2}{b^2} = 1$$
 
@@ -105,13 +105,13 @@ točka: -3; -1 | F_1 | pod
 točka: 7; -1 | F_2 | pod
 :::
 
-**4. A parabola in translated position (higher level).** A parabola with vertex $T(x_0, y_0)$ and an axis parallel to the $x$-axis has the equation
+**4. A parabola in translated position (Higher Level).** A parabola with vertex $T(x_0, y_0)$ and an axis parallel to the $x$-axis has the equation
 
 $$(y - y_0)^2 = 2p(x - x_0)$$
 
 The focus is $F\left(x_0 + \frac{p}{2}, y_0\right)$, the directrix $x = x_0 - \frac{p}{2}$. If you swap the roles of $x$ and $y$, you get the parabola $(x - x_0)^2 = 2p(y - y_0)$, which opens upwards. This is the graph of a quadratic function: from $y = x^2 - 4x + 7$ you get $(x - 2)^2 = y - 3$, vertex $(2, 3)$.
 
-Which conic a general equation hides can be seen just by looking at the squares $x^2$ and $y^2$ in the equation (the hyperbola and the parabola are higher level):
+Which conic a general equation hides can be seen just by looking at the squares $x^2$ and $y^2$ in the equation (the hyperbola and the parabola are Higher Level):
 
 | $x^2$ and $y^2$ | conic |
 |---|---|
@@ -140,7 +140,7 @@ točka: -8; -3 | P_2 | pod
 
 Graphically, you read the intersections off a sketch. The sketch also tells you how many solutions the calculation must give. For a hyperbola and a parabola the procedure is the same. Only for a line parallel to an asymptote of the hyperbola (but not the asymptote itself, which does not intersect the hyperbola at all) or to the axis of the parabola is the equation linear, giving just one intersection.
 
-**6. The tangent at a point of a conic (higher level).** For a point $T_1(x_1, y_1)$ that **lies** on the conic the rule is short: in each square replace one factor with the coordinate of the point. For an ellipse the equation of the tangent is
+**6. The tangent at a point of a conic (Higher Level).** For a point $T_1(x_1, y_1)$ that **lies** on the conic the rule is short: in each square replace one factor with the coordinate of the point. For an ellipse the equation of the tangent is
 
 $$\frac{(x_1 - x_0)(x - x_0)}{a^2} + \frac{(y_1 - y_0)(y - y_0)}{b^2} = 1$$
 
@@ -150,7 +150,7 @@ $$(y_1 - y_0)(y - y_0) = p\big((x - x_0) + (x_1 - x_0)\big)$$
 
 For a conic with its centre or vertex at the origin the rule becomes shorter: the tangent of an ellipse is $\frac{x_1 x}{a^2} + \frac{y_1 y}{b^2} = 1$, of a hyperbola $\frac{x_1 x}{a^2} - \frac{y_1 y}{b^2} = 1$, and of the parabola $y^2 = 2px$ it is $y_1 y = p(x + x_1)$.
 
-**7. The tangent with the discriminant (higher level).** When you know the direction of the tangent or a point outside the conic, use the same procedure as for a circle. You substitute the line $y = kx + n$ into the equation of the conic and get a quadratic equation in $x$. The discriminant tells you the position: $D > 0$ a secant, $D = 0$ a tangent, $D < 0$ a line that misses the conic. For conics with their centre or vertex at the origin this calculation gives the tangency condition: for an ellipse $a^2k^2 + b^2 = n^2$, for a hyperbola $a^2k^2 - b^2 = n^2$ (for lines that are not parallel to an asymptote, that is, $a^2k^2 \ne b^2$; otherwise the condition gives $n = 0$, which is an asymptote and not a tangent), for the parabola $y^2 = 2px$ the condition $p = 2kn$.
+**7. The tangent with the discriminant (Higher Level).** When you know the direction of the tangent or a point outside the conic, use the same procedure as for a circle. You substitute the line $y = kx + n$ into the equation of the conic and get a quadratic equation in $x$. The discriminant tells you the position: $D > 0$ a secant, $D = 0$ a tangent, $D < 0$ a line that misses the conic. For conics with their centre or vertex at the origin this calculation gives the tangency condition: for an ellipse $a^2k^2 + b^2 = n^2$, for a hyperbola $a^2k^2 - b^2 = n^2$ (for lines that are not parallel to an asymptote, that is, $a^2k^2 \ne b^2$; otherwise the condition gives $n = 0$, which is an asymptote and not a tangent), for the parabola $y^2 = 2px$ the condition $p = 2kn$.
 
 :::premisli
 A line parallel to an asymptote of a hyperbola (but not the asymptote itself) intersects the hyperbola in exactly one point. Why is it nevertheless not a tangent?
@@ -180,7 +180,7 @@ $x^2 - 4x = (x - 2)^2 - 4$; $\frac{(x - x_0)^2}{a^2} + \frac{(y - y_0)^2}{b^2} =
 5. The centre is $S(2, -3)$, $a = 3$, $b = 2$. Linear eccentricity $e = \sqrt{9 - 4} = \sqrt5 \approx 2.24$.
 6. Answer: this is the solid ellipse from the first picture. Centre $S(2, -3)$, semi-axes $3$ and $2$, foci $F_{1{,}2}(2 \pm \sqrt5, -3)$.
 
-### Example 2 (higher level): a parabola and the tangent at one of its points
+### Example 2 (Higher Level): a parabola and the tangent at one of its points
 
 A curve has the equation $y^2 - 4y - 8x + 28 = 0$. Determine the vertex, the focus and the directrix. Also write down the tangent at the point of the curve with y-coordinate $6$.
 
@@ -215,7 +215,7 @@ točka: 5; 6 | T_1 | levo
 
 6. Answer: vertex $T(3, 2)$, focus $F(5, 2)$, directrix $x = 1$, the tangent at $T_1(5, 6)$ is $y = x + 1$.
 
-### Example 3 (harder, higher level): stalls beside the fountain
+### Example 3 (harder, Higher Level): stalls beside the fountain
 
 The fountain from the introduction has the equation $\frac{(x - 12)^2}{36} + \frac{(y - 8)^2}{16} = 1$ (the unit is the metre). The trader wants a row of stalls along the straight path $y = \frac12 x + n$ that touches the edge of the fountain on the south side (below the fountain). Determine $n$ and the point of contact.
 
@@ -235,7 +235,7 @@ $\frac{(x - 12)^2}{36} + \frac{(y - 8)^2}{16} = 1$, $y = \frac12 x + n$; a tange
 5. Double solution: $u = \frac{-36m}{2 \cdot 25} = \frac{180}{50} = 3.6$ and $v = \frac12 \cdot 3.6 - 5 = -3.2$. Back: $x = 15.6$, $y = 4.8$.
 6. Answer: the path has the equation $y = \frac12 x - 3$ and touches the fountain at the point $(15.6, 4.8)$.
 
-### Example 4 – your turn (higher level): a tangent to an ellipse
+### Example 4: your turn (Higher Level) – a tangent to an ellipse
 
 The point $T_1(3.8, -1.4)$ lies on the ellipse from Example 1, $\frac{(x - 2)^2}{9} + \frac{(y + 3)^2}{4} = 1$. Write down the equation of the tangent at $T_1$.
 
@@ -264,7 +264,7 @@ $0.2x - 0.4 + 0.4y + 1.2 = 1$, so $0.2x + 0.4y = 0.2$ and after multiplying by $
 - **Forgotten coefficient when completing the square.** Writing $4(y^2 + 2y) = 4(y + 1)^2 - 1$ is wrong, because $4(y + 1)^2$ adds $4 \cdot 1 = 4$. You must subtract $4$.
 - **Semi-axes before dividing.** From $4(x - 2)^2 + 9(y + 3)^2 = 36$ you cannot read off $a = 2$ and $b = 3$. First divide so that the right-hand side is $1$; only the denominators $9$ and $4$ give $a = 3$, $b = 2$.
 - **Foci without the translation.** The foci of a translated ellipse are not $(\pm e, 0)$, but $(x_0 \pm e, y_0)$. The whole picture moves, including the foci.
-- (higher level) **The rule with the coordinates of the point used for a point outside the conic.** The equation of the tangent $\frac{x_1 x}{a^2} + \frac{y_1 y}{b^2} = 1$ holds only for a point on the conic. For a point outside, it gives a line that is not a tangent. There, set up a line through the point and require $D = 0$.
+- (Higher Level) **The rule with the coordinates of the point used for a point outside the conic.** The equation of the tangent $\frac{x_1 x}{a^2} + \frac{y_1 y}{b^2} = 1$ holds only for a point on the conic. For a point outside, it gives a line that is not a tangent. There, set up a line through the point and require $D = 0$.
 
 ## Povzetek
 
@@ -275,15 +275,15 @@ $$\frac{(x - x_0)^2}{a^2} + \frac{(y - y_0)^2}{b^2} = 1$$
 - Foci $(x_0 \pm e, y_0)$, $e = \sqrt{a^2 - b^2}$.
 - A **circle** is the case $a = b = r$.
 - You convert the **general form** by completing the square; you subtract what you added, multiplied by the coefficient; then you divide so that the right-hand side is $1$.
-- (higher level) An ellipse is formed from the circle $x^2 + y^2 = a^2$ by stretching along the $y$-axis by the factor $\frac{b}{a}$.
+- (Higher Level) An ellipse is formed from the circle $x^2 + y^2 = a^2$ by stretching along the $y$-axis by the factor $\frac{b}{a}$.
 
-**Hyperbola** (higher level):
+**Hyperbola** (Higher Level):
 
 $$\frac{(x - x_0)^2}{a^2} - \frac{(y - y_0)^2}{b^2} = 1$$
 
 - Asymptotes $y - y_0 = \pm\frac{b}{a}(x - x_0)$, $e = \sqrt{a^2 + b^2}$.
 
-**Parabola** (higher level):
+**Parabola** (Higher Level):
 
 $$(y - y_0)^2 = 2p(x - x_0)$$
 
@@ -292,18 +292,18 @@ $$(y - y_0)^2 = 2p(x - x_0)$$
 **A conic and a line:**
 
 - **Intersections**: you substitute one variable from the line into the equation of the conic; each solution gives one intersection.
-- (higher level) **Tangent at a point** of the conic: you replace one factor of each square with the coordinate of the point.
-- (higher level) **Tangent with a given direction** or through an outside point: you substitute $y = kx + n$ and require $D = 0$.
+- (Higher Level) **Tangent at a point** of the conic: you replace one factor of each square with the coordinate of the point.
+- (Higher Level) **Tangent with a given direction** or through an outside point: you substitute $y = kx + n$ and require $D = 0$.
 
 ## Ponovitev
 
 **Formule**
-- ellipse: $\frac{(x - x_0)^2}{a^2} + \frac{(y - y_0)^2}{b^2} = 1$ (know by heart)
+- ellipse: $\frac{(x - x_0)^2}{a^2} + \frac{(y - y_0)^2}{b^2} = 1$ (learn by heart)
 - ellipse: $e^2 = a^2 - b^2$ (on the formula sheet)
-- foci for $a > b$: $(x_0 \pm e, y_0)$ (know by heart)
-- (higher level) hyperbola: $e^2 = a^2 + b^2$ (on the formula sheet)
-- (higher level) tangent at the point $T_1$ of a conic: in each square replace one factor with the coordinate of $T_1$ (know by heart)
-- (higher level) tangent through an outside point or with a given direction: $y = kx + n$, $D = 0$ (know by heart)
+- foci for $a > b$: $(x_0 \pm e, y_0)$ (learn by heart)
+- (Higher Level) hyperbola: $e^2 = a^2 + b^2$ (on the formula sheet)
+- (Higher Level) tangent at the point $T_1$ of a conic: in each square replace one factor with the coordinate of $T_1$ (learn by heart)
+- (Higher Level) tangent through an outside point or with a given direction: $y = kx + n$, $D = 0$ (learn by heart)
 
 **Postopek**
 1. Complete the square for the terms with $x$ and with $y$; subtract what you added, multiplied by the coefficient.
@@ -352,7 +352,7 @@ c) Through the focus with the larger y-coordinate we draw a line parallel to the
 
 **Točkovanje:** a) 1 mark for completing the squares with $25$ and $36$ correctly subtracted, 1 mark for the equation with the right-hand side $1$, 1 mark for the centre and semi-axes; b) 1 mark for the foci, 1 mark for the vertices and the sketch; c) 1 mark for the equation $(x - 1)^2 = \frac{81}{25}$, 1 mark for the length of the chord $\frac{18}{5}$.
 
-### Question 3 (higher level): structured question, 10 marks, Paper 1 (no calculator)
+### Question 3 (Higher Level): structured question, 10 marks, Paper 1 (no calculator)
 
 The curve with the equation $8x^2 - y^2 + 32x + 2y + 23 = 0$ is given.
 
@@ -389,7 +389,7 @@ We get the translated ellipse by moving every point of the ellipse in central po
 ### Oral question 2
 
 :::premisli
-(higher level) Explain how you get an ellipse by stretching the circle $x^2 + y^2 = a^2$ along the $y$-axis, and derive its equation.
+(Higher Level) Explain how you get an ellipse by stretching the circle $x^2 + y^2 = a^2$ along the $y$-axis, and derive its equation.
 ---
 When we stretch along the $y$-axis by the factor $\frac{b}{a}$, the x-coordinate of every point of the circle stays the same, while the y-coordinate is multiplied by $\frac{b}{a}$. So the point $(x, y)$ of the ellipse came from the point $\left(x, \frac{a}{b}y\right)$ on the circle. This point satisfies the equation of the circle, so $x^2 + \frac{a^2}{b^2}y^2 = a^2$. After dividing by $a^2$ we get $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, which is an ellipse with semi-axes $a$ and $b$.
 :::
@@ -397,7 +397,7 @@ When we stretch along the $y$-axis by the factor $\frac{b}{a}$, the x-coordinate
 ### Oral question 3
 
 :::premisli
-(higher level) Give an example of a line that has exactly one common point with a hyperbola but is not its tangent, and explain why.
+(Higher Level) Give an example of a line that has exactly one common point with a hyperbola but is not its tangent, and explain why.
 ---
 An example is the line $y = \frac{b}{a}x + 1$, which is parallel to an asymptote of the hyperbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$. When we substitute it into the equation of the hyperbola, the terms with $x^2$ cancel and a linear equation with just one solution remains. The line intersects the hyperbola and passes from one side of the branch to the other, so it does not touch it. A tangent is only a line for which the quadratic equation has a double solution, that is, $D = 0$.
 :::
@@ -406,15 +406,15 @@ An example is the line $y = \frac{b}{a}x + 1$, which is parallel to an asymptote
 
 Translating a conic is like moving a shelf in a shop. The shelf stays the same, we only measure its position from another place. A customer measures the distance from the door, the shop assistant from the till. If the till is $x_0$ metres from the door, a shelf that is $x$ metres from the door is $x - x_0$ from the till. It is the same in the equation: $x - x_0$ is the distance measured from the new centre. That is why there is a minus in the brackets.
 
-(higher level) Stretching is like a picture on a stretchy T-shirt. A circle on the T-shirt becomes an ellipse when you pull the T-shirt upwards; the horizontal measurements stay, the vertical ones are multiplied by the same factor.
+(Higher Level) Stretching is like a picture on a stretchy T-shirt. A circle on the T-shirt becomes an ellipse when you pull the T-shirt upwards; the horizontal measurements stay, the vertical ones are multiplied by the same factor.
 
-(higher level) A tangent is like a ruler that you lay against the edge of a plate. If you push it a little forwards, it crosses the edge twice; a little back, and it does not reach it at all. In between there is a single position in which it touches the edge. In the equations these are two solutions, none, and in between a double solution with $D = 0$.
+(Higher Level) A tangent is like a ruler that you lay against the edge of a plate. If you push it a little forwards, it crosses the edge twice; a little back, and it does not reach it at all. In between there is a single position in which it touches the edge. In the equations these are two solutions, none, and in between a double solution with $D = 0$.
 
 ## Drugače: Iz vsakdanjega življenja
 
 On the plan of a shopping centre everything has its place: the fountain, the shelves, the stalls. The origin is in a corner of the building, so almost no round or elliptical shape has its centre at the origin. That is exactly why you meet translated equations in plans: for an elliptical table in a café, for a round revolving stand or for the arch of an entrance.
 
-(higher level) A parabolic satellite dish on the roof of a shop has the cross-section $(y - y_0)^2 = 2p(x - x_0)$: the vertex is on the bracket, not at the origin of the plan, and the receiver must be at the focus $\left(x_0 + \frac{p}{2}, y_0\right)$. When a trader wants a straight row of stalls beside a round or elliptical edge, he is looking for a tangent.
+(Higher Level) A parabolic satellite dish on the roof of a shop has the cross-section $(y - y_0)^2 = 2p(x - x_0)$: the vertex is on the bracket, not at the origin of the plan, and the receiver must be at the focus $\left(x_0 + \frac{p}{2}, y_0\right)$. When a trader wants a straight row of stalls beside a round or elliptical edge, he is looking for a tangent.
 
 ## Preveri se
 
@@ -457,13 +457,13 @@ točka: 0; 3
 ~ -2 | That is the y-coordinate of the intersection $(2, -2)$, not the x-coordinate.
 > From the line $x = 2y + 6$. We substitute: $(2y + 6)^2 + 4y^2 = 20$, so $8y^2 + 24y + 16 = 0$, that is, $y^2 + 3y + 2 = 0$. The solutions $y = -1$ and $y = -2$ give $x = 4$ and $x = 2$. The intersections are $(4, -1)$ and $(2, -2)$; the one closer to the $y$-axis is $(2, -2)$.
 
-? (higher level) The line $y = x + n$ is a tangent of the parabola $(y - 1)^2 = 4(x + 2)$. Enter $n$.
+? (Higher Level) The line $y = x + n$ is a tangent of the parabola $(y - 1)^2 = 4(x + 2)$. Enter $n$.
 = 4 | 0
 ~ 3 | The line through the vertex $(-2, 1)$ is not a tangent: it intersects the parabola in one more point.
 ~ -4 | You got the sign wrong in the discriminant. From $-16n + 64 = 0$ it follows that $n = 4$.
 > You substitute $y = x + n$: $x^2 + (2n - 6)x + (n - 1)^2 - 8 = 0$. $D = (2n - 6)^2 - 4\big((n - 1)^2 - 8\big) = -16n + 64 = 0$, so $n = 4$. The point of contact is $(-1, 3)$.
 
-? (higher level) Put in order the steps for finding a tangent to a conic with a given gradient $k$.
+? (Higher Level) Put in order the steps for finding a tangent to a conic with a given gradient $k$.
 1. Write down the line $y = kx + n$ with the unknown $n$.
 2. Substitute $y$ into the equation of the conic.
 3. Rearrange into a quadratic equation in $x$.

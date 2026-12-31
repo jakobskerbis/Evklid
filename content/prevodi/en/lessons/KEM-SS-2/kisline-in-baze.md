@@ -138,7 +138,7 @@ An amphoteric particle is an acid in one reaction and a base in the other. Conju
 4. We get the conjugate acid by adding one proton to the base. We add H to the ion $\mathrm{CO_3^{2-}}$, and the charge goes up from $-2$ to $-1$: we get $\mathrm{HCO_3^-}$. This agrees with the first pair.
 5. Answer: $\mathrm{HCO_3^-}$ is amphoteric; the conjugate acid of the carbonate ion is $\mathrm{HCO_3^-}$.
 
-### Example 4: now you – Martian soil
+### Example 4: your turn – Martian soil
 
 In 2008 the Phoenix lander found the perchlorate ion $\mathrm{ClO_4^-}$ in the soil of Mars. It is the conjugate base of a very strong acid. Which one? Write the reaction of this acid with water and both conjugate pairs.
 

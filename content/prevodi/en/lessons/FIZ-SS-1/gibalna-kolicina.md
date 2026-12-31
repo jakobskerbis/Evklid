@@ -192,7 +192,7 @@ $m_1 v_1 + m_2 v_2 = (m_1 + m_2)\,v'$, then $F\,\Delta t = \Delta p_2$
 
 A peregrine falcon often attacks its prey in a steep dive from above, but sometimes it also chases it horizontally. We chose such a catch so that the calculation is along a straight line.
 
-### Example 4: now you
+### Example 4: your turn
 
 A snowball with a mass of $0.15\,\mathrm{kg}$ flies horizontally into a stationary sledge with a mass of $2.85\,\mathrm{kg}$ on a frozen pond and sticks to it. The sledge moves off at a speed of $0.6\,\mathrm{m/s}$. What was the speed of the snowball?
 

@@ -196,7 +196,7 @@ In steady lifting $F = m g$; work $A = F \cdot s$, power $P = \dfrac{A}{t}$
 
 **Odgovor:** to raise the piano, the lift uses about $350\,\text{W}$, which is almost half a horsepower. Watt would say: the power of half a horse.
 
-### Example 4: now you (the reverse problem)
+### Example 4: your turn (the reverse problem)
 
 A winch with a power of $300\,\text{W}$ steadily lifts a lighting rig with a mass of $120\,\text{kg}$ by $6.0\,\text{m}$. At what velocity does it lift the rig and how long does the lift take? Take $g = 10\,\text{m/s}^2$.
 

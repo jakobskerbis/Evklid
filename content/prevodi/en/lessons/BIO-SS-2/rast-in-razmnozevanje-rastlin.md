@@ -152,7 +152,7 @@ $N_\mathrm{k} = \dfrac{n}{p}$, then $N = \dfrac{N_\mathrm{k}}{k}$
 3. Check: of 100 seeds 75 germinate, and of these 60 survive.
 4. Answer: he has to sow 100 seeds.
 
-### Example 4 – now you: where the root grows
+### Example 4: your turn – where the root grows
 
 In the experiment from the introduction, there were four distances of $2\,\mathrm{mm}$ on the root, counting from the tip upwards. After 24 hours you measure: $3\,\mathrm{mm}$, $9\,\mathrm{mm}$, $2\,\mathrm{mm}$ and $2\,\mathrm{mm}$. By how much has the marked part elongated, and where does the root grow?
 

@@ -163,7 +163,7 @@ $v = \dfrac{s}{t}$, $\quad \delta v \approx \delta s + \delta t$, $\quad \Delta 
 6. $\Delta t \le 0.01 \cdot 40 = 0.4\,\mathrm{s}$.
 7. Answer: the stream flows at a speed of approximately $(1.25 \pm 0.04)\,\mathrm{m/s}$. The larger part of the error comes from the time; for $2\,\%$ she would have to measure the time to an accuracy of $0.4\,\mathrm{s}$.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A field of sunflowers is a rectangle with sides $(120 \pm 1)\,\mathrm{m}$ and $(80 \pm 1)\,\mathrm{m}$. Estimate the area and its absolute error.
 

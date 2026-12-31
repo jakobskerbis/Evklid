@@ -167,7 +167,7 @@ In a trapezium: $\alpha + \delta = 180^\circ$; in an isosceles trapezium: $\beta
 7. We check: $45^\circ + 45^\circ + 135^\circ + 135^\circ = 360^\circ$. ✓
 8. Answer: the angles along road $AB$ measure $45^\circ$ each, and the angles along road $CD$ measure $135^\circ$ each.
 
-### Example 4 – now you
+### Example 4: your turn
 
 A cycle route on a map has the shape of a rhombus $ABCD$. The shortcut from $A$ to $C$ makes an angle of $35^\circ$ with the section $AB$. How large are the angles of the rhombus?
 

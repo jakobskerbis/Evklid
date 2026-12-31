@@ -231,7 +231,7 @@ $t = \sqrt{\dfrac{2h}{g}}$, $v_0 = \dfrac{x}{t}$, $v_y = g t$, $v = \sqrt{v_0^2 
 4. The components are perpendicular: $v = \sqrt{(2.0\,\text{m/s})^2 + (24.3\,\text{m/s})^2} \approx 24\,\text{m/s}$.
 5. Answer: a push-off of about $2\,\text{m/s}$ is enough, which is the speed of a slow jog. The diver hits the water at approximately $24\,\text{m/s}$ (about $88\,\text{km/h}$), almost vertically.
 
-### Example 4: now it's your turn
+### Example 4: your turn
 
 A pupil uses a phone to film a small ball rolling off a shelf. From the video the pupil measures that it rolled off the shelf at a speed of $1.8\,\text{m/s}$ and landed $0.90\,\text{m}$ from the edge of the shelf. How high is the shelf and at what speed does the ball hit the floor?
 
