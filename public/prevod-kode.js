@@ -15,7 +15,9 @@ const najdi = (m, s) => {
 const VIDNE = new Set(["aria-label", "title", "placeholder", "alt", "aria-description", "aria-roledescription", "aria-valuetext"]);
 const dodaj = (v) => (v === undefined ? v : `${v}.`);
 
-export function prevajalec(besede = {}) {
+export const neprevedene = new Set(); // strežnik: slovenske besede v kodi, ki še nimajo prevoda
+export function prevajalec(besede = {}, manjka = "") {
+  for (const b of manjka ? manjka.split(" ") : []) neprevedene.add(b);
   const lastne = new Map(Object.entries(besede));
   for (const [k, v] of lastne) if (!skupno.has(k)) skupno.set(k, v);
   // Natančno ujemanje niza (tudi z drugačno začetnico, brez pike na koncu in s presledki ob robu); vse drugo gre nespremenjeno.

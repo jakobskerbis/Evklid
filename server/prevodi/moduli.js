@@ -33,16 +33,28 @@ function nalozi() {
   return (pretvornik ||= zahtevaj("./pretvornik.js")); // acorn šele, ko ga kdo potrebuje (sinhrono: kliče ga tudi kljuka za nalaganje modulov)
 }
 const RAZLICICA = crypto.createHash("sha1").update(fs.readFileSync(new URL("./pretvornik.js", import.meta.url))).digest("hex");
+// Mapa v /tmp je prava samo, če je naša: tuji uporabnik istega računalnika ne sme podtakniti kode.
+let varna = null;
+function mapaVarna() {
+  if (varna !== null) return varna;
+  try {
+    fs.mkdirSync(MAPA, { recursive: true, mode: 0o700 });
+    const st = fs.lstatSync(MAPA);
+    varna = st.isDirectory() && (!process.getuid || (st.uid === process.getuid() && !(st.mode & 0o022)));
+  } catch {
+    varna = false;
+  }
+  return varna;
+}
 function pretvorjeno(datoteka, moznosti, sol) {
   const src = fs.readFileSync(datoteka, "utf8");
   const s = slovar(datoteka);
-  const ime = path.join(MAPA, `${crypto.createHash("sha256").update(RAZLICICA).update(src).update("\0").update(JSON.stringify(s)).update("\0").update(sol).digest("hex").slice(0, 32)}.js`);
+  const ime = path.join(MAPA, `${crypto.createHash("sha256").update(RAZLICICA).update(src).update("\0").update(JSON.stringify(s)).update("\0").update(`${moznosti.pomoc || ""}|${sol}`).digest("hex").slice(0, 32)}.js`);
   try {
-    return fs.readFileSync(ime, "utf8");
+    if (mapaVarna()) return fs.readFileSync(ime, "utf8");
   } catch {}
   const out = nalozi().pretvori(src, s, moznosti);
-  try {
-    fs.mkdirSync(MAPA, { recursive: true, mode: 0o700 });
+  if (mapaVarna()) try {
     const zacasno = `${ime}.${process.pid}.${Math.random().toString(36).slice(2)}`;
     fs.writeFileSync(zacasno, out);
     fs.renameSync(zacasno, ime);
