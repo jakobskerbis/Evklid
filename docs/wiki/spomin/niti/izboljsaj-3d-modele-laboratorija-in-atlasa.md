@@ -3,11 +3,11 @@ nit: Izboljšaj 3D modele laboratorija in atlasa
 stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: lab-388b
-commit: a45dccaec4d5
+veja: lab-izbira
+commit: "37f22e1ca2a8"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T01:19Z
+posodobljeno: 2026-12-31T01:23Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-preverjam, zakaj je test/3d/3d-izbira.test.js v CI uspel šele v ponovitvi
+PR za nezanesljivi test/3d/3d-izbira.test.js (lažji nabor telo) odprt, teče pregled in CI
 
 ## Naslednji korak
 
-31. 12. 5:20 preveri #1677, #1669, #1720 v živo
+po pregledu in zelenem CI združi (samo test); 31. 12. ob 5:20 preveri atlas, laboratorij in gumb v živo ter sporoči j
 
 ## Neizvedeno in znane napake
 
@@ -50,4 +50,4 @@ preverjam, zakaj je test/3d/3d-izbira.test.js v CI uspel šele v ponovitvi
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista. 2 commitov še ni na GitHubu.
+Delovna mapa je čista.
