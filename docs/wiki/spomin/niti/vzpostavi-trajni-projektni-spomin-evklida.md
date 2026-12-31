@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: b9cc7106124d
+commit: b84e8305e675
 pr: ["1705", "1738"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T09:58Z
+posodobljeno: 2026-12-31T11:13Z
 prebral: 2026-12-31T11:02Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,11 +26,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-Tedenski pregled 31. 12.: PR #1738 (ADR-163, 166, 167, --pr samo številke) čaka CI
+Tedenski pregled 31. 12. končan: #1738 združen (b84e8305e), spletni wiki osvežen
 
 ## Naslednji korak
 
-Ko je CI zelen: združi #1738, objavi spletni wiki; nato četrtek 7. 1. 2027 tedenski in mesečni pregled s preizkusom izgube konteksta
+Četrtek 7. 1. 2027 (10.47): tedenski in mesečni pregled s preizkusom izgube konteksta
 
 ## Odobritve
 
@@ -39,6 +39,7 @@ Ko je CI zelen: združi #1738, objavi spletni wiki; nato četrtek 7. 1. 2027 ted
 
 ## Opravljeno
 
+- 2026-12-31 11:13Z: #1738 združen, wiki objavljen iz b84e8305e
 - 2026-12-31 09:58Z: tedenski pregled 31. 12.: dodano manjkajoče navodilo j (ADR-167), 4 zastareli zapisi niti popravljeni
 - 2026-12-30 07:24Z: združitev #1705, zaprtje #1689, objava wikija 1798615364-ca84, arhiv table, koordinator obveščen
 - 2026-12-30 06:15Z: rešeno (čaka j): 2026-12-30 06:14Z: kartica 30. 12.: združitev #1705 (nov tok s pravico pisanja), zapre se #1689
