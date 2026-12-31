@@ -33,7 +33,7 @@ test("vsak prevod ima izvirnik in enako zgradbo, odgovore, formule in risbe", ()
 });
 
 // Besede, ki so v angleškem besedilu upravičeno slovenske: { "lessons/…/….md": ["beseda"] }.
-const DOVOLJENE = {};
+const DOVOLJENE = { "lessons/BIO-OS-8/dna-in-dedna-informacija.md": ["oče"] }; // razloži oznako O na risbi
 test("v prevodih ni slovenskih ostankov", () => {
   const ostanki = [];
   for (const f of VSE) {
