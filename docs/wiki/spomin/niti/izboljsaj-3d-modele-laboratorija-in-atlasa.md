@@ -3,11 +3,11 @@ nit: Izboljšaj 3D modele laboratorija in atlasa
 stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: (ločen HEAD)
-commit: "5a8450f96f17"
+veja: lab-389
+commit: "859bc78829d0"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T06:04Z
+posodobljeno: 2026-12-31T08:52Z
 prebral: 2026-12-31T08:50Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-31T08:50Z
 
 ## Zdaj
 
-Vse združeno in preverjeno v živo 31. 12. ob 7:03 (atlas #1677, laboratorij #1669, gumb #1720: datoteke na evklid.app enake main)
+AUDIT-389 (naročil j 31. 12. na kartici »Popravi vseh deset«): PR odprt z veje claude/project-thread-fsvpsk, pregled in CI tečeta
 
 ## Naslednji korak
 
-7. korak načrta (tretji krog črevesa, želodec, uho; veja atlas-organi f41acd1fe, varnostne kopije v 3d-atlas/{crevo,zelodec,uho}-24dec), ko koordinator potrdi prostor v dnevni meji
+po pregledu in zelenem CI združi, SHA pošlji revizijski niti; nato 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji
 
 ## Neizvedeno in znane napake
 
@@ -50,4 +50,4 @@ Vse združeno in preverjeno v živo 31. 12. ob 7:03 (atlas #1677, laboratorij #1
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
+Delovna mapa je čista.
