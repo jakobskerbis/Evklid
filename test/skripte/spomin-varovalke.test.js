@@ -110,8 +110,8 @@ test("varovalke: --pr sprejme samo številko in počisti stare vrednosti z besed
   const slab = sp(a, ["zapisi", "Nit s PR", "--pr", "#14 združen e9b8ef06"]);
   assert.notEqual(slab.koda, 0); assert.match(slab.izpis, /samo številko/);
   assert.deepEqual(razcleni(naZivi(pot)).meta.pr, ["12", "13"]);
-  const star = naZivi(pot).replace(/^pr: .*$/m, 'pr: ["#12 CI teče", "13", "#12"]');
-  assert.deepEqual(razcleni(posodobi(star, "Nit s PR", { pr: ["15"] }).besedilo).meta.pr, ["12", "13", "15"]);
+  const star = naZivi(pot).replace(/^pr: .*$/m, 'pr: ["#12 CI teče", "13", "PR #11, #12 AUDIT-323"]');
+  assert.deepEqual(razcleni(posodobi(star, "Nit s PR", { pr: ["15"] }).besedilo).meta.pr, ["12", "13", "11", "15"]);
 });
 
 test("varovalke: ponovljen izid testa ostane, --reseno zapre natanko eno stvar", () => {

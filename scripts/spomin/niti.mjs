@@ -77,7 +77,7 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
     // Polje pr so samo številke: »#12 združen« pregledi iščejo kot PR z imenom »12 združen« in ga ne najdejo nikoli.
     const slab = [].concat(vnosi.pr).find((x) => !/^#?\d+$/.test(String(x).trim()));
     if (slab !== undefined) throw new Error(`NEVELJAVNO\n--pr »${slab}«: napiši samo številko; kaj se je s PR zgodilo, sodi v --opravljeno ali --test`);
-    meta.pr = [...new Set([].concat(meta.pr || [], vnosi.pr).map((x) => (String(x).match(/^\s*#?(\d+)/) || [])[1]).filter(Boolean))];
+    meta.pr = [...new Set([].concat(meta.pr || [], vnosi.pr).flatMap((x) => [...String(x).matchAll(/^\s*(\d+)|#(\d+)/g)].map((m) => m[1] || m[2])))];
   }
   if (g) {
     meta.veja = g.veja; meta.commit = g.commit;

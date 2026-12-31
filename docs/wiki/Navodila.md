@@ -15,7 +15,7 @@ tags: [wiki/zacetek]
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:52 UTC, odtis virov `78970eeb4a`.
+> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:57 UTC, odtis virov `4e69adbd03`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je
@@ -127,7 +127,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Prevod v angleščino se objavi takoj po združitvi; vse drugo ponoči *Razlaga koordinatorja (ne beseda j):* Oznaka [nujno] in združevanje delov v čim manj objav sta izvedba koordinatorja. | 30. 12. 2026 | [ADR-000167](odlocitve/ADR-000167.md) |
+| Prevod v angleščino se objavi takoj po združitvi; vse drugo ponoči *Razlaga koordinatorja (ne beseda j):* Da »takoj« velja samo za prevod v angleščino in pomeni izjemo od nočne objave, je razlaga koordinatorja iz prejšnjih treh sporočil j; prav tako oznaka [nujno] in združevanje delov v čim manj objav. | 30. 12. 2026 | [ADR-000167](odlocitve/ADR-000167.md) |
 | Objava samo ponoči med 3. in 5. uro (Ljubljana), za vse niti obeh profilov; `[nujno]` in ročni zagon takoj; vrnitev na prejšnjo različico z enim klikom | 10. 12. 2026 | [ADR-000111](odlocitve/ADR-000111.md), [B10](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Produkcijske spremembe se uvajajo postopno, z možnostjo hitre vrnitve na prejšnjo različico *Razlaga koordinatorja (ne beseda j):* združljivo z eno nočno objavo (ADR-000111) – postopnost dajejo stikala, ki so privzeto izklopljena (ADR-000044), vrnitev pa postopek v docs/objava.md | 26. 11. 2026 | [ADR-000159](odlocitve/ADR-000159.md) |
 
