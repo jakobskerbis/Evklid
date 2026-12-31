@@ -3,11 +3,11 @@ nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
-veja: claude/project-thread-nlvj2s-a393
-commit: b78ab468985b
+veja: claude/project-thread-nlvj2s-ostanki
+commit: "8cb051eb169d"
 pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče", "#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T09:50Z
+posodobljeno: 2026-12-31T16:36Z
 prebral: 2026-12-31T16:35Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -22,10 +22,11 @@ nič ne teče
 
 ## Naslednji korak
 
-AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
+čakam nove odobrene najdbe iz niti revizije
 
 ## Neizvedeno in znane napake
 
+- 2026-12-31 16:36Z: register: sqrt(x−1)=−1e-8 da x≈1 (meja plavajoče vejice); t(1).inv(1e-300) napačen (betaI podkoračitev)
 - 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob
 - 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
@@ -35,6 +36,7 @@ AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Opravljeno
 
+- 2026-12-31 16:36Z: 31. 12. 16.37 UTC: #1742 (AUDIT-273 ostanek, 301 ostanek, 322, 324, 325, 329; j »Popravi vseh deset« in »Popravi vseh pet« 24. 12.) združen 5c9531a6; pregled FAIL (3) popravljen, potrditev PASS
 - 2026-12-31 09:50Z: 31. 12. 09.51 UTC: #1736 (AUDIT-391, 393, 395, 397, 399; j »Popravi vseh deset«) združen 6a663888
 - 2026-12-31 09:20Z: 31. 12.: #1736 odprt (AUDIT-391, 393, 395, 397, 399; j »Popravi vseh deset« 08.49 UTC); pregled FAIL popravljen, potrditev PASS
 - 2026-12-30 21:35Z: 30. 12. 21.36 UTC: #1721 (AUDIT-384, 385, 386; j »Popravi vseh osem«) združen 248b0f85
@@ -49,6 +51,7 @@ AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Testi
 
+- 2026-12-31 16:36Z: 31. 12.: kalkulator 801/0, preverjanje 466/0, ostali prizadeti 242/0; CI zelen
 - 2026-12-30 08:43Z: kalkulator 786/0; vogali 191: staro 79 sprejetih → 0; gladke 1540: zavrnjenih 271 → 2; reševalnik ~1,7× počasnejši (59→104 ms)
 
 ## Ugotovitve
