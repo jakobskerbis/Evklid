@@ -6,7 +6,7 @@ const skupno = new Map();
 const zamenjajPrvo = (s, velika) => (velika ? s[0].toUpperCase() : s[0].toLowerCase()) + s.slice(1);
 const najdi = (m, s) => {
   const v = m.get(s);
-  if (v !== undefined || !s) return v;
+  if (v !== undefined || !s || s.length < 3) return v; // »Ga«, »In« in »Ni« so simboli elementov
   const velika = s[0] !== s[0].toLowerCase();
   const w = m.get(zamenjajPrvo(s, !velika)); // isti niz z drugačno začetnico (koda jo spreminja na začetku in sredi stavka)
   return w ? zamenjajPrvo(w, velika) : undefined;
@@ -16,14 +16,15 @@ const VIDNE = new Set(["aria-label", "title", "placeholder", "alt", "aria-descri
 const dodaj = (v) => (v === undefined ? v : `${v}.`);
 
 export const neprevedene = new Set(); // strežnik: slovenske besede v kodi, ki še nimajo prevoda
-export function prevajalec(besede = {}, manjka = "") {
+// Dvočrkovni ključ (»as« → »an ace«, »in« → »yne«) velja samo v svojem modulu, sicer bi se prevedla enota »As«; izjema je skupni slovar (kratke).
+export function prevajalec(besede = {}, manjka = "", kratke = false) {
   for (const b of manjka ? manjka.split(" ") : []) neprevedene.add(b);
   const lastne = new Map(Object.entries(besede));
-  for (const [k, v] of lastne) if (!skupno.has(k)) skupno.set(k, v);
+  for (const [k, v] of lastne) if (!skupno.has(k) && (kratke || k.length > 2)) skupno.set(k, v);
   // Natančno ujemanje niza (tudi z drugačno začetnico, brez pike na koncu in s presledki ob robu); vse drugo gre nespremenjeno.
   const beseda = (x) => {
     const v = najdi(lastne, x) ?? najdi(skupno, x);
-    if (v !== undefined || x.length < 12) return v;
+    if (v !== undefined || (x.length < 12 && !/^\p{Lu}\p{Ll}{3,}\.$/u.test(x))) return v; // »Železo.« je poved, »min.« okrajšava
     if (x.endsWith(".")) return dodaj(najdi(lastne, x.slice(0, -1)) ?? najdi(skupno, x.slice(0, -1)));
     const w = najdi(lastne, `${x}.`) ?? najdi(skupno, `${x}.`);
     return w?.replace(/\.$/, "");

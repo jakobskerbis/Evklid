@@ -204,6 +204,7 @@
 "sani":"a sledge",
 "jih":"it",
 "voziček":"a trolley",
+"ga":"it",
 "kovček na kolesih":"a suitcase on wheels",
 "⟨1⟩ vleče ⟨2⟩ s silo $⟨3⟩\\ \\mathrm{N}$ pod kotom $⟨4⟩^\\circ$ glede na vodoravna tla in ⟨5⟩ premakne za $⟨6⟩\\ \\mathrm{m}$ po vodoravnih tleh. Koliko dela opravi sila? Zaokroži na cele joule.":"⟨1⟩ pulls ⟨2⟩ with a force of $⟨3⟩\\ \\mathrm{N}$ at an angle of $⟨4⟩^\\circ$ to the horizontal ground and moves it by $⟨6⟩\\ \\mathrm{m}$ along the horizontal ground. How much work does the force do? Round to a whole number of joules.",
 "Sila in premik nista vzporedna; upoštevaj kosinus kota med njima.":"The force and the displacement are not parallel; take the cosine of the angle between them into account.",
@@ -403,6 +404,8 @@
 "Pri strogi neenačbi ničle števca niso rešitve.":"For a strict inequality, the zeros of the numerator are not solutions.",
 "Ničle števca so rešitve, saj je ulomek tam 0.":"The zeros of the numerator are solutions, since the fraction is 0 there.",
 "Razstavi števec. Imenovalec je kvadrat, torej povsod (razen v polu) pozitiven: predznak ulomka določa števec.":"Factorise the numerator. The denominator is a square, so it is positive everywhere (except at the pole): the sign of the fraction is determined by the numerator.",
+"(x - q)^2 > 0 \\text{ za } x \\ne q":"(x - q)^2 > 0 \\text{ for } x \\ne q",
 "Števec: $⟨1⟩ = ⟨2⟩(⟨3⟩)(⟨4⟩)$, ničli $⟨5⟩$ in $⟨6⟩$.\n⟨7⟩Imenovalec je pozitiven za $x \\ne ⟨8⟩$, zato je rešitev $⟨9⟩$ brez $x = ⟨10⟩$.\nCela števila: $⟨11⟩$, skupaj $⟨12⟩$.":"Numerator: $⟨1⟩ = ⟨2⟩(⟨3⟩)(⟨4⟩)$, zeros $⟨5⟩$ and $⟨6⟩$.\n⟨7⟩The denominator is positive for $x \\ne ⟨8⟩$, so the solution is $⟨9⟩$ without $x = ⟨10⟩$.\nIntegers: $⟨11⟩$, altogether $⟨12⟩$.",
-"Neenačba je enakovredna $\\dfrac{(⟨1⟩)(⟨2⟩)}{(⟨3⟩)^2} ⟨4⟩ 0$.\n":"The inequality is equivalent to $\\dfrac{(⟨1⟩)(⟨2⟩)}{(⟨3⟩)^2} ⟨4⟩ 0$.\n"
+"Neenačba je enakovredna $\\dfrac{(⟨1⟩)(⟨2⟩)}{(⟨3⟩)^2} ⟨4⟩ 0$.\n":"The inequality is equivalent to $\\dfrac{(⟨1⟩)(⟨2⟩)}{(⟨3⟩)^2} ⟨4⟩ 0$.\n",
+"3D-tiskane figurice":"3D-printed figurines"
 }

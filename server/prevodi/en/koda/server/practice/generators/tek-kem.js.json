@@ -77,6 +77,7 @@
 "Koliko molov atomov elementa ⟨1⟩ je v ⟨2⟩ g snovi ⟨3⟩? ⟨4⟩. ⟨5⟩":"How many moles of atoms of the element ⟨1⟩ are there in ⟨2⟩ g of the substance ⟨3⟩? ⟨4⟩. ⟨5⟩",
 "Najprej izračunaj množino snovi, nato upoštevaj, koliko atomov tega elementa je v eni formulski enoti.":"First calculate the amount of substance, then take into account how many atoms of this element there are in one formula unit.",
 "$n = \\dfrac{⟨1⟩}{⟨2⟩} = ⟨3⟩$ mol; v formulski enoti ⟨4⟩ ⟨5⟩.\n$n(\\mathrm{⟨6⟩}) = ⟨7⟩ \\cdot ⟨8⟩ ⟨9⟩$.":"$n = \\dfrac{⟨1⟩}{⟨2⟩} = ⟨3⟩$ mol; number of ⟨5⟩ atoms in a formula unit: ⟨7⟩.\n$n(\\mathrm{⟨6⟩}) = ⟨7⟩ \\cdot ⟨8⟩ ⟨9⟩$.",
+"je 1 atom":"there is 1 atom",
 "sta 2 atoma":"2 atoms",
 "so ⟨1⟩ atomi":"⟨1⟩ atoms",
 "je ⟨1⟩ atomov":"⟨1⟩ atoms",
@@ -401,6 +402,7 @@
 "C₂H₆ + Br₂ → C₂H₅Br + HBr (UV svetloba)":"C₂H₆ + Br₂ → C₂H₅Br + HBr (UV light)",
 "Kateri tip reakcije (mehanizem) je: ⟨1⟩?":"What type of reaction (mechanism) is this: ⟨1⟩?",
 "Ali se kaj zamenja (substitucija), doda na dvojno vez (adicija) ali odcepi in nastane dvojna vez (eliminacija)? Kdo napada: radikal, elektrofil ali nukleofil?":"Is something replaced (substitution), added to a double bond (addition), or removed so that a double bond forms (elimination)? What attacks: a radical, an electrophile or a nucleophile?",
+"To je ⟨1⟩.":"This is ⟨1⟩.",
 "Kateri je glavni produkt adicije HBr na propen?":"What is the main product of the addition of HBr to propene?",
 "2-bromopropan":"2-bromopropane",
 "1-bromopropan":"1-bromopropane",
@@ -477,5 +479,7 @@
 "En ion permanganata oksidira pet ionov $\\mathrm{Fe^{2+}}$.":"One permanganate ion oxidises five $\\mathrm{Fe^{2+}}$ ions.",
 "Vzorec apnenca z maso ⟨1⟩ g raztopimo v ⟨2⟩ mL klorovodikove kisline s koncentracijo ⟨3⟩ mol/L (kislina je v prebitku). Prebitek kisline titriramo z raztopino NaOH s koncentracijo ⟨4⟩ mol/L in porabimo ⟨5⟩ mL. Kolikšen je masni delež $\\mathrm{CaCO_3}$ v vzorcu? ⟨6⟩. ⟨7⟩":"We dissolve a sample of limestone with a mass of ⟨1⟩ g in ⟨2⟩ mL of hydrochloric acid with a concentration of ⟨3⟩ mol/L (the acid is in excess). We titrate the excess acid with NaOH solution with a concentration of ⟨4⟩ mol/L and use ⟨5⟩ mL. What is the mass fraction of $\\mathrm{CaCO_3}$ in the sample? ⟨6⟩. ⟨7⟩",
 "Povratna titracija: od vse dodane kisline odštej tisto, ki je ostala (titrirana z NaOH). Razlika je reagirala s $\\mathrm{CaCO_3}$ v razmerju 2 : 1.":"Back titration: from all the acid added, subtract the acid that was left over (titrated with NaOH). The difference reacted with the $\\mathrm{CaCO_3}$ in the ratio 2 : 1.",
-"Vsa kislina: $⟨1⟩$ mmol, prebitek: $⟨2⟩ \\cdot ⟨3⟩ = ⟨4⟩$ mmol, reagiralo je $⟨5⟩$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ⟨6⟩$ mmol, $m = ⟨7⟩$ g, $w = \\dfrac{⟨8⟩}{⟨9⟩} \\cdot 100\\,\\% ⟨10⟩$.":"All the acid: $⟨1⟩$ mmol, excess: $⟨2⟩ \\cdot ⟨3⟩ = ⟨4⟩$ mmol, reacted: $⟨5⟩$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ⟨6⟩$ mmol, $m = ⟨7⟩$ g, $w = \\dfrac{⟨8⟩}{⟨9⟩} \\cdot 100\\,\\% ⟨10⟩$."
+"Vsa kislina: $⟨1⟩$ mmol, prebitek: $⟨2⟩ \\cdot ⟨3⟩ = ⟨4⟩$ mmol, reagiralo je $⟨5⟩$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ⟨6⟩$ mmol, $m = ⟨7⟩$ g, $w = \\dfrac{⟨8⟩}{⟨9⟩} \\cdot 100\\,\\% ⟨10⟩$.":"All the acid: $⟨1⟩$ mmol, excess: $⟨2⟩ \\cdot ⟨3⟩ = ⟨4⟩$ mmol, reacted: $⟨5⟩$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ⟨6⟩$ mmol, $m = ⟨7⟩$ g, $w = \\dfrac{⟨8⟩}{⟨9⟩} \\cdot 100\\,\\% ⟨10⟩$.",
+"bor":"boron",
+"T-oblika":"T-shaped"
 }

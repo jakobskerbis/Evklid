@@ -4,6 +4,7 @@
 "leto":"year",
 "leti":"years",
 "leta":"years",
+"let":"years",
 "za nov avto":"for a new car",
 "za opremo frizerskega salona":"for hair salon equipment",
 "za sončno elektrarno na strehi":"for a rooftop solar power system",
@@ -648,7 +649,7 @@
 "sedmica":"a seven",
 "slika (fant, dama ali kralj)":"a picture card (jack, queen or king)",
 "srce":"a heart",
-"fant":"boy",
+"fant":"a jack",
 "osmica":"an eight",
 "križ":"a club",
 "dvojka":"a two",
@@ -1191,5 +1192,10 @@
 "Dogodka sta neodvisna, ne nezdružljiva: $P(A \\cdot B) = P(A) \\cdot P(B)$, ne $0$.":"The events are independent, not mutually exclusive: $P(A \\cdot B) = P(A) \\cdot P(B)$, not $0$.",
 "To je verjetnost, da ⟨1⟩ naloge ne reši.":"This is the probability that ⟨1⟩ does not solve the problem.",
 "V produktu $P(A) \\cdot P(B)$ nastopa neznana $P(B)$, ne še enkrat $P(A)$.":"The product $P(A) \\cdot P(B)$ contains the unknown $P(B)$, not $P(A)$ once more.",
-"Uporabi nasprotni dogodek: nobeden ne reši naloge, $P = (1 - P(A))(1 - P(B))$.":"Use the complementary event: neither of them solves the problem, $P = (1 - P(A))(1 - P(B))$."
+"Uporabi nasprotni dogodek: nobeden ne reši naloge, $P = (1 - P(A))(1 - P(B))$.":"Use the complementary event: neither of them solves the problem, $P = (1 - P(A))(1 - P(B))$.",
+"n_{\\text{dekleta}} = ⟨1⟩":"n_{\\text{girls}} = ⟨1⟩",
+"modra":"blue",
+"zelena":"green",
+"as":"an ace",
+"Ustreli ⟨1⟩.":"The archer shoots ⟨1⟩."
 }

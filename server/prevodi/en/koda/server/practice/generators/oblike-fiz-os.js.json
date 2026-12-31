@@ -142,6 +142,7 @@
 "uro":"hour",
 "uri":"hours",
 "ure":"hours",
+"ur":"hours",
 "Moč moraš pretvoriti v kilovate: $1\\ \\mathrm{kW} = 1000\\ \\mathrm{W}$.":"You must convert the power into kilowatts: $1\\ \\mathrm{kW} = 1000\\ \\mathrm{W}$.",
 "Energija je moč krat čas, ne moč, deljena s časom.":"Energy is power times time, not power divided by time.",
 "Moč pretvori v kilovate (deli s 1000), nato $E = P \\cdot t$.":"Convert the power into kilowatts (divide by 1000), then $E = P \\cdot t$."

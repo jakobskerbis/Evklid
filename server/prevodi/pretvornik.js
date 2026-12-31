@@ -106,7 +106,15 @@ export function analiziraj(src, { streznik = false } = {}) {
     return deli;
   };
 
+  // Soseda niza: naslednji (sicer prejšnji) niz v seznamu ali druga veja pogoja. Ključ »pet|sob« ali »Ne|Da« v slovarju loči pomena iste besede.
+  const sosede = new Map();
+  const zapomniSosede = (xs) => xs.forEach((x, i) => {
+    const y = xs[i + 1] || xs[i - 1];
+    if (x && jeNiz(x) && y && jeNiz(y)) sosede.set(x, y.value);
+  });
   const obdelaj = (n, st, vloga) => {
+    if (n?.type === "ArrayExpression") zapomniSosede(n.elements);
+    if (n?.type === "ConditionalExpression") zapomniSosede([n.consequent, n.alternate]);
     // st: { oznaka: niz je oznaka, kljuc: ime lastnosti, ki ji je dodeljen }
     if (jeNiz(n)) {
       if (st.oznaka || KLJUCI_OZNAK.has(st.kljuc)) primerjani.add(n.value);
@@ -199,6 +207,10 @@ export function analiziraj(src, { streznik = false } = {}) {
           // decimalna vejica: .replace(".", ",") → pika
           const isci = a[0]?.regex ? a[0].regex.pattern : a[0]?.value;
           if ([".", "\\.", "[.,]", "[,.]"].includes(isci) && jeNiz(a[1]) && [",", "{,}"].includes(a[1].value)) popravki.push({ start: a[1].start, end: a[1].end, vrsta: "pika" });
+          // "A, B, C" → "A, B in C": .replace(/, ([^,]*)$/, " in $1")
+          if (jeNiz(a[1]) && a[1].value === " in $1") popravki.push({ start: a[1].start, end: a[1].end, vrsta: "in" });
+          // "kalcijev hidroksid".replace("hidroksid", "klorid"): ime mora biti pri zamenjavi še slovensko, prevede se ob izpisu.
+          if (streznik && jeNiz(a[0]) && jeNiz(a[1]) && /^\p{L}{4,}$/u.test(a[0].value)) preizkusi.push((x) => x.includes(a[0].value));
           a.forEach((x, i) => obdelaj(x, { oznaka: i === 0 || jeNiz(x) }));
           return;
         }
@@ -248,7 +260,8 @@ export function analiziraj(src, { streznik = false } = {}) {
   };
   obdelaj(ast, {});
   for (const x of nizi) {
-    x.preizkusen = preizkusi.some((p) => p(x.kljuc));
+    x.soseda = sosede.get(x.node);
+    x.preizkusen = /\p{L}/u.test(x.kljuc) && preizkusi.some((p) => p(x.kljuc));
     x.oznaka = x.kljucPredmeta || primerjani.has(x.kljuc) || kljuci.has(x.kljuc) || x.preizkusen;
     const presledek = /\S\s+\S/.test(x.kljuc);
     x.neposredno = !x.oznaka && (presledek || BESEDILNI_KLJUCI.has(x.pod)) && !(streznik && !presledek);
@@ -287,8 +300,11 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
   const klic = (ime, ...arg) => `${IME}.${ime}(${arg.join(", ")})`;
   for (const p of a.predloge) {
     const arg = () => p.izrazi.map((e) => (e.velika ? klic("c", izris(e.node)) : izris(e.node)));
-    if (ima(p.kljuc)) {
-      urejanja.push({ start: p.node.start, end: p.node.end, red: 1, v: () => (p.izrazi.length ? klic("f", JSON.stringify(slovar[p.kljuc]), ...arg()) : JSON.stringify(slovar[p.kljuc])) });
+    // X[0].toUpperCase() + X.slice(1) v predlogi brez besed (»⟨1⟩: ⟨2⟩.«) sta dva izraza za eno besedo: predloga ostane, beseda se prevede cela.
+    const cela = streznik && !ZLEPEK.test(p.kljuc) && p.izrazi.some((e) => e.velika) ? p.kljuc : null;
+    const prevod = ima(p.kljuc) ? slovar[p.kljuc] : cela;
+    if (prevod !== null) {
+      urejanja.push({ start: p.node.start, end: p.node.end, red: 1, v: () => (p.izrazi.length ? klic("f", JSON.stringify(prevod), ...arg()) : JSON.stringify(prevod)) });
       continue;
     }
     // Sestavljen niz, ki ga koda potem preizkuša (o.startsWith("realna")), ostane slovenski in se prevede ob izpisu.
@@ -303,12 +319,18 @@ export function pretvori(src, slovar, { uvoz = (s) => s, pomoc = "/prevod-kode.j
   }
   const besede = {};
   for (const x of a.nizi) {
+    const pomen = `${x.kljuc}|${x.soseda}`;
+    if (x.soseda !== undefined && ima(pomen)) {
+      urejanja.push({ start: x.node.start, end: x.node.end, red: 2, v: () => JSON.stringify(slovar[pomen]) });
+      continue;
+    }
     if (!ima(x.kljuc)) continue;
     if (x.neposredno && !samoPonori) urejanja.push({ start: x.node.start, end: x.node.end, red: 2, v: () => JSON.stringify(slovar[x.kljuc]) });
     else besede[x.kljuc] = slovar[x.kljuc];
   }
   for (const x of a.popravki) {
-    if (x.vrsta === "pika") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => '"."' });
+    if (x.vrsta === "in") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => '" and $1"' });
+    else if (x.vrsta === "pika") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => '"."' });
     else if (x.vrsta === "en-GB") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => '"en-GB"' });
     else if (x.vrsta === "uvoz") urejanja.push({ start: x.start, end: x.end, red: 2, v: () => JSON.stringify(uvoz(x.spec)) });
     else if (x.vrsta === "uvozIzraz") urejanja.push({ start: x.start, end: x.end, red: 0, v: () => klic("u", obseg(x.start, x.end)) });

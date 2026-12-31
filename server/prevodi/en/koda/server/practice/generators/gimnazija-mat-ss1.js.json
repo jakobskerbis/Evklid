@@ -60,6 +60,7 @@
 "radioaktivnega izotopa":"a radioactive isotope",
 "dni":"days",
 "zdravila v krvi":"a drug in the blood",
+"ur":"hours",
 "Razpolovni čas ⟨1⟩ je $⟨2⟩$ ⟨3⟩. Od začetnih $⟨4⟩\\ \\mathrm{mg}$ je ostalo še $⟨5⟩\\ \\mathrm{mg}$. Koliko ⟨6⟩ je minilo?":"The half-life of ⟨1⟩ is $⟨2⟩$ ⟨3⟩. Of the initial $⟨4⟩\\ \\mathrm{mg}$, $⟨5⟩\\ \\mathrm{mg}$ is left. How many ⟨6⟩ have passed?",
 "To je število razpolovnih časov; pretvori ga še v čas.":"This is the number of half-lives; now convert it into a time.",
 "Po prvem razpolovnem času ostane polovica, torej $2^{-1}$ začetne mase: preštej razpolovitve.":"After the first half-life, half remains, i.e. $2^{-1}$ of the initial mass: count the halvings.",
@@ -153,6 +154,7 @@
 "Enačbo za števec še deli s koeficientom pri $x$.":"Now divide the equation for the numerator by the coefficient of $x$.",
 "Pazi na predznak pri reševanju.":"Watch the sign when solving.",
 "Ulomek je enak 0, ko je njegov števec enak 0 (imenovalec pa ne).":"A fraction equals 0 when its numerator equals 0 (and its denominator does not).",
+"\\dfrac{A}{B} = 0 \\iff A = 0 \\text{ in } B \\ne 0":"\\dfrac{A}{B} = 0 \\iff A = 0 \\text{ and } B \\ne 0",
 "Imenovalec pri $x = ⟨1⟩$: $⟨2⟩ ⟨3⟩ = ⟨4⟩ \\ne 0$":"Denominator at $x = ⟨1⟩$: $⟨2⟩ ⟨3⟩ = ⟨4⟩ \\ne 0$",
 "Enačba $x^2 = a^2$ ima tudi negativno rešitev.":"The equation $x^2 = a^2$ also has a negative solution.",
 "Vsota kvadratov $x^2 + a^2$ je za vsak realni $x$ pozitivna.":"The sum of squares $x^2 + a^2$ is positive for every real $x$.",
@@ -339,5 +341,7 @@
 "To je le števka desetic; vprašanje je celo število.":"This is only the tens digit; the question asks for the whole number.",
 "Naj bo $x$ števka desetic in $y$ števka enic. Število je $10x + y$, z zamenjanima števkama $10y + x$.":"Let $x$ be the tens digit and $y$ the units digit. The number is $10x + y$, and with the digits swapped $10y + x$.",
 "$(10y + x) - (10x + y) = ⟨1⟩$, torej $9(y - x) = ⟨2⟩$, $y - x = ⟨3⟩$":"$(10y + x) - (10x + y) = ⟨1⟩$, so $9(y - x) = ⟨2⟩$, $y - x = ⟨3⟩$",
-"Število: $⟨1⟩$":"Number: $⟨1⟩$"
+"Število: $⟨1⟩$":"Number: $⟨1⟩$",
+"⟨1⟩ v ⟨2⟩, ⟨3⟩ v ⟨4⟩. ⟨5⟩":"⟨1⟩ in ⟨2⟩, ⟨3⟩ in ⟨4⟩. ⟨5⟩",
+"$ in $x = ":"$ and $x = "
 }

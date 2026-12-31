@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 83cb039c0a); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 781cfb0bbf); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -20,20 +20,20 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `server/pilot/` | 12 | 4188 | [pilot-naloge.js](https://github.com/jakobskerbis/Evklid/blob/main/server/pilot/pilot-naloge.js) Naloge za člane pilota (j 2026-11-06): »Pomagaj izboljšati Evklid« v zavihku Jaz. | – |
 | `server/placila/` | 9 | 2104 | [odstop.js](https://github.com/jakobskerbis/Evklid/blob/main/server/placila/odstop.js) Funkcija za odstop od pogodbe (ZVPot-1A, nov 138.a člen; Direktiva (EU) 2023/2673, člen 11a Direktive 2011/83/EU). | – |
 | `server/poraba/` | 8 | 1812 | [usage.js](https://github.com/jakobskerbis/Evklid/blob/main/server/poraba/usage.js) Poraba AI: beleženje žetonov in stroška, dnevne omejitve, mesečni proračun. | – |
-| `server/practice/` | 63 | 93398 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/practice/index.js) Register generatorjev in ustvarjanje nalog. | Prevzemi kalkulator |
+| `server/practice/` | 63 | 93453 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/practice/index.js) Register generatorjev in ustvarjanje nalog. | Prevzemi kalkulator |
 | `server/preverjanje/` | 37 | 11734 | [sodba-cas.js](https://github.com/jakobskerbis/Evklid/blob/main/server/preverjanje/sodba-cas.js) Sodba učenčevega koraka s SymPy (naročilo j, 6. 12. 2026: »čim več matematičnih sodb naj temelji na neodvisnem, | – |
-| `server/prevodi/` | 6 | 894 | [pretvornik.js](https://github.com/jakobskerbis/Evklid/blob/main/server/prevodi/pretvornik.js) Prevod besedil v izvorni kodi JS (naročilo j, 30. 12. 2026: »Naj bo prevod vsega v angleščino prioriteta«). | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
+| `server/prevodi/` | 7 | 963 | [pretvornik.js](https://github.com/jakobskerbis/Evklid/blob/main/server/prevodi/pretvornik.js) Prevod besedil v izvorni kodi JS (naročilo j, 30. 12. 2026: »Naj bo prevod vsega v angleščino prioriteta«). | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
 | `server/priprava/` | 12 | 3375 | [poti.js](https://github.com/jakobskerbis/Evklid/blob/main/server/priprava/poti.js) Poti priprave na test iz zapiskov (docs/priprava.md, PR 2a): seznam, nova, ena, sprememba in izbris priprave ter | – |
 | `server/proces/` | 3 | 161 | [opravila.js](https://github.com/jakobskerbis/Evklid/blob/main/server/proces/opravila.js) Opravila strežnika, ki morajo končati pred zaustavitvijo (REV-SRV-001; server/jedro/zaustavitev.js). | – |
 | `server/varnost/` | 8 | 2382 | [kopije.js](https://github.com/jakobskerbis/Evklid/blob/main/server/varnost/kopije.js) Dnevne varnostne kopije baze in obnova iz kopije (docs/objava.md → »Varnostna kopija«). | – |
-| `server/vsebina/` | 23 | 61454 | [university-extra.js](https://github.com/jakobskerbis/Evklid/blob/main/server/vsebina/university-extra.js) Dodatne naravoslovne fakultete in strokovni predmeti. | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
+| `server/vsebina/` | 23 | 61455 | [university-extra.js](https://github.com/jakobskerbis/Evklid/blob/main/server/vsebina/university-extra.js) Dodatne naravoslovne fakultete in strokovni predmeti. | Prevedi cel Evklid v angleščino; kdor spremeni slovensko lekcijo, posodobi tudi njen prevod |
 
 ## public/
 
 | Del | Datotek | Vrstic | Glavna datoteka | Lastnik |
 |---|---:|---:|---|---|
 | `public/3d/` | 111 | 51042 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/3d/modeli/celice/index.js)  | – |
-| `public/ (vrh mape)` | 158 | 46311 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
+| `public/ (vrh mape)` | 158 | 46312 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
 | `public/ai-oznaka/` | 3 | 184 | [ai-oznaka.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ai-oznaka/ai-oznaka.js) Oznaka »pogovarjaš se z umetno inteligenco, ne s človekom« (EU AI Act, čl. 50(1); j 18. 11. 2026). | – |
 | `public/games/` | 44 | 31839 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/games/index.js) Razdelek IGRE: mreža pisanih ploščic (kot na portalih z igrami), filtri po področjih in vrstah, | – |
 | `public/graph/` | 58 | 31807 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |
