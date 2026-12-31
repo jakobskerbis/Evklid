@@ -69,7 +69,7 @@ Preverimo smer. Če telo 1 prejme $\mathrm dE$, se skupna entropija spremeni za 
 Definicija pove tudi, kaj je $k_BT$. Ko telesu pri stalni temperaturi dodamo energijo $\varepsilon$, se $\Omega$ pomnoži z $\mathrm e^{\varepsilon/(k_BT)}$. Energija $k_BT$ torej število mikrostanj poveča za faktor $\mathrm e$. V hladnem telesu za to zadošča manj energije.
 
 :::premisli
-Izolirani telesi v stiku imata skupaj deset milijonov milijard delcev. Osnovni postulat dopušča tudi mikrostanja, pri katerih je skoraj vsa energija v enem telesu. Zakaj tega nikoli ne opazimo?
+Izolirani telesi v stiku imata skupaj deset milijonov milijard ($10^{16}$) delcev. Osnovni postulat dopušča tudi mikrostanja, pri katerih je skoraj vsa energija v enem telesu. Zakaj tega nikoli ne opazimo?
 ---
 Vsako posamezno mikrostanje je enako verjetno, vendar je takih, ki pripadajo delitvi daleč od najverjetnejše, neprimerno manj. Število mikrostanj raste eksponentno s številom delcev. Relativni odmiki od najverjetnejše delitve so reda $1/\sqrt N$, tu približno $10^{-8}$. Drugi zakon je zato statističen, a pri velikih telesih praktično brez izjem.
 :::
@@ -134,7 +134,7 @@ Pri $g = 1$ segrevanje ne spravi zgoraj več kot polovice. Zelo vroče pomeni, d
 
 ### Negativna temperatura
 
-Imejmo $N$ spinov, od tega jih je $n$ v zgornjem od dveh stanj. Potem je $E = n\varepsilon$ in $\Omega = \binom{N}{n}$. S Stirlingovim približkom $\ln N! \approx N\ln N - N$ dobimo
+Imejmo $N$ spinov. Vsak ima dve stanji, razmaknjeni za $\varepsilon$, in $n$ spinov je v zgornjem. Potem je $E = n\varepsilon$ in $\Omega = \binom{N}{n}$. S Stirlingovim približkom $\ln N! \approx N\ln N - N$ dobimo
 
 $$\frac{1}{T} = \frac{1}{\varepsilon}\frac{\partial S}{\partial n} = \frac{k_B}{\varepsilon}\ln\frac{N - n}{n}$$
 
@@ -143,7 +143,7 @@ To je ista porazdelitev, $\frac{n}{N - n} = \mathrm e^{-\varepsilon/(k_BT)}$, iz
 :::premisli
 Ali bi lahko tudi plin v posodi, katerega molekule se prosto gibljejo, dosegel ravnovesno stanje z negativno temperaturo?
 ---
-Ne. Kinetična energija nima zgornje meje, zato je z več energije dostopnih več stanj in $\Omega$ z energijo vedno raste. Odvod entropije po energiji ostane pozitiven. Pri spinih se rast ustavi, ker je v najvišjem stanju prostora le za eno razporeditev: vsi zgoraj.
+Ne. Kinetična energija nima zgornje meje, zato je z več energije dostopnih več stanj in $\Omega$ z energijo vedno raste. Odvod entropije po energiji ostane pozitiven. Pri spinih se rast ustavi, ker najvišji energiji pripada ena sama razporeditev: vsi zgoraj.
 :::
 
 ## Rešeni primeri
@@ -183,7 +183,7 @@ $n(z) = n(0)\,\mathrm e^{-m'g_0z/(k_BT)}$, $\quad z_{1/2} = \dfrac{k_BT\ln 2}{m'
 
 **Rešitev:**
 
-1. (a) V enako debelih plasteh je enako leg, zato je $g_2/g_1 = 1$ in ostane samo Boltzmannov faktor. Ker voda kroglico podpira z vzgonom, šteje presežna masa:
+1. (a) Enako debeli plasti kroglici ponujata enako mnogo leg, zato je $g_2/g_1 = 1$ in ostane samo Boltzmannov faktor. Ker voda kroglico podpira z vzgonom, šteje presežna masa:
    $$m' = \frac{4\pi \cdot (2{,}00 \cdot 10^{-7})^3}{3} \cdot 200 \approx 6{,}702 \cdot 10^{-18}\,\mathrm{kg}$$
 2. $k_BT = 1{,}380649 \cdot 10^{-23} \cdot 293{,}15 \approx 4{,}047 \cdot 10^{-21}$ (v $\mathrm J$).
 3. Razpolovna višina:
@@ -289,7 +289,7 @@ V kristalu je $N = 6{,}0 \cdot 10^{20}$ neodvisnih elektronskih spinov v polju $
 2. (b) $\varepsilon = 2 \cdot 9{,}27401 \cdot 10^{-24} \cdot 2{,}00 \approx 3{,}7096 \cdot 10^{-23}$ (v $\mathrm J$) in $\varepsilon/k_B \approx 2{,}6869\,\mathrm K$.
 3. Delež zgoraj je $x = \dfrac{1}{\mathrm e^{2{,}6869} + 1} \approx 0{,}0638$. Energija, merjena od spodnjega stanja, je
    $$E = 6{,}0 \cdot 10^{20} \cdot 0{,}06375 \cdot 3{,}7096 \cdot 10^{-23} \approx 1{,}42 \cdot 10^{-3}\,\mathrm J$$
-4. Entropija na spin je $-k_B\left[x\ln x + (1 - x)\ln(1 - x)\right] \approx 0{,}237\,k_B$, skupaj
+4. V izraz za $S/k_B$ vstavimo $n = xN$ in delimo z $N$. Entropija na spin je $-k_B\left[x\ln x + (1 - x)\ln(1 - x)\right] \approx 0{,}237\,k_B$, skupaj
    $$S = 6{,}0 \cdot 10^{20} \cdot 0{,}2372 \cdot 1{,}380649 \cdot 10^{-23} \approx 1{,}96 \cdot 10^{-3}\,\mathrm{J/K}$$
 5. (c) Zgoraj je zdaj delež $1 - x$. Logaritem $\ln\frac{N - n}{n}$ spremeni predznak, zato je $T = -1{,}00\,\mathrm K$. Entropija je enaka, ker je $\binom{N}{n} = \binom{N}{N - n}$.
 6. (d) Število spinov zgoraj se zmanjša z $(1 - x)N$ na $xN$:
@@ -306,6 +306,7 @@ S kroglicami iz Primera 2 ($m' = 6{,}702 \cdot 10^{-18}\,\mathrm{kg}$, $T = 293{
 2. (b) Logaritmi so $5{,}2983$; $4{,}8040$; $4{,}3307$; $3{,}8286$. Povprečna višina je $45\,\mathrm{\mu m}$, odmiki so $-45$; $-15$; $15$; $45$.
 3. Vsota kvadratov odmikov je $2 \cdot 45^2 + 2 \cdot 15^2 = 4500$, vsota zmnožkov odmikov z logaritmi pa $45 \cdot (3{,}8286 - 5{,}2983) + 15 \cdot (4{,}3307 - 4{,}8040) \approx -73{,}236$. Naklon na mikrometer je
    $$a = \frac{-73{,}236}{4500} \approx -0{,}016275$$
+   Na meter je to milijonkrat več, $-1{,}6275 \cdot 10^4\,\mathrm{m^{-1}}$.
 4. Iz $\lvert a\rvert = \frac{m'g_0}{k_BT}$ sledi
    $$k_B = \frac{6{,}702 \cdot 10^{-18} \cdot 9{,}80665}{1{,}6275 \cdot 10^4 \cdot 293{,}15} \approx 1{,}378 \cdot 10^{-23}\,\mathrm{J/K}$$
 5. (c) $N_A = \dfrac{8{,}31446}{1{,}378 \cdot 10^{-23}} \approx 6{,}03 \cdot 10^{23}$ (na mol).
@@ -342,7 +343,7 @@ Vrstice od $5$ do $8$ smo izpustili; vseh načinov je $\binom{17}{8} = 24\,310$.
 
 **Korak 2: kje je vrh.** Med $q_A = 2$ in $3$ se zmnožek skoraj ne spremeni. En kvant več poveča $\Omega_A$ za faktor $10/6 \approx 1{,}67$, en kvant manj zmanjša $\Omega_B$ za faktor $792/462 \approx 1{,}71$. Enaka faktorja pomenita enaki temperaturi, saj je $\ln(\Omega'/\Omega) = \varepsilon/(k_BT)$.
 
-**Korak 3: telo A je en oscilator.** Preostalih osem je rezervoar. Verjetnost, da ima izbrani $n$ kvantov, je sorazmerna z $\binom{16 - n}{7}$:
+**Korak 3: telo A je en oscilator.** Preostalih osem je rezervoar; če ima izbrani $n$ kvantov, jih rezervoarju ostane $9 - n$. Verjetnost, da ima izbrani $n$ kvantov, je sorazmerna z $\binom{16 - n}{7}$:
 
 | $n$ | $\Omega_R$ | razmerje s prejšnjim |
 |---|---|---|

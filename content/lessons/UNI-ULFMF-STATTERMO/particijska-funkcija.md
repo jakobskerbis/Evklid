@@ -31,11 +31,11 @@ Povprečna energija je $U = \sum_r E_rP_r$. Odvod vsote po $\beta$ pred vsak čl
 
 $$U = -\frac{\partial \ln Z}{\partial\beta} = k_BT^2\,\frac{\partial\ln Z}{\partial T}$$
 
-Pri odvajanju so nivoji stalni (stalna $V$ in $N$). Še en odvod da razpršenost:
+Pri odvajanju so nivoji stalni (stalna $V$ in $N$). Še en odvod da razpršenost energije. Oglati oklepaji pomenijo povprečje, $\langle E\rangle = U$:
 
 $$\frac{\partial^2\ln Z}{\partial\beta^2} = \langle E^2\rangle - \langle E\rangle^2$$
 
-Ker je $C_V = \frac{\partial U}{\partial T}$ in $\frac{\partial\beta}{\partial T} = -\frac{1}{k_BT^2}$, sledi
+Leva stran je $-\frac{\partial U}{\partial\beta}$. Ker je $C_V = \frac{\partial U}{\partial T}$ in $\frac{\partial\beta}{\partial T} = -\frac{1}{k_BT^2}$, sledi
 
 $$C_V = \frac{\langle E^2\rangle - \langle E\rangle^2}{k_BT^2}$$
 
@@ -59,7 +59,7 @@ $$p = -\left(\frac{\partial F}{\partial V}\right)_{T, N}$$
 
 $$\mu = \left(\frac{\partial F}{\partial N}\right)_{T, V}$$
 
-**Dokaz.** Iz $\ln P_r = -\beta E_r - \ln Z$ sledi $S = k_B\beta\sum_r P_rE_r + k_B\ln Z = \frac{U}{T} + k_B\ln Z$, torej $F = -k_BT\ln Z$. Preverimo, da je to res termodinamska entropija. Pri stalnih nivojih je $\mathrm d(\ln Z) = -U\,\mathrm d\beta$, zato
+**Dokaz.** Iz $\ln P_r = -\beta E_r - \ln Z$ sledi $S = k_B\beta\sum_r P_rE_r + k_B\ln Z = \frac{U}{T} + k_B\ln Z$, torej $F = -k_BT\ln Z$. Preverimo, da je to res termodinamska entropija. Zapišimo jo kot $S = k_B(\beta U + \ln Z)$. Pri stalnih nivojih je $\mathrm d(\ln Z) = -U\,\mathrm d\beta$, zato
 
 $$\mathrm dS = k_B\left(\beta\,\mathrm dU + U\,\mathrm d\beta - U\,\mathrm d\beta\right) = k_B\beta\,\mathrm dU$$
 
@@ -70,7 +70,7 @@ To je $\mathrm dS = \mathrm dU/T$. Splošno je $\mathrm dU = T\,\mathrm dS - p\,
 :::premisli
 Molekula ima dve obliki. Prva je eno stanje z nižjo energijo, druga ima višjo energijo in veliko stanj. Zakaj pri nizki temperaturi prevlada prva, pri visoki pa druga, in katera količina o tem odloča?
 ---
-Odloča prosta energija oblike $F = \varepsilon - k_BT\ln g$. Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\ln g$ povečuje s temperaturo. Obliki sta enako pogosti, ko sta prosti energiji enaki, torej pri $\varepsilon = k_BT\ln g$. To je tudi najpreprostejši model za taljenje lasnice DNA.
+Odloča prosta energija oblike. Vsota po $g$ stanjih z energijo $\varepsilon$ je $g\,\mathrm e^{-\varepsilon/(k_BT)}$, zato je $F = \varepsilon - k_BT\ln g$. Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\ln g$ povečuje s temperaturo. Obliki sta enako pogosti, ko sta prosti energiji enaki, torej pri $\varepsilon = k_BT\ln g$. To je tudi najpreprostejši model za taljenje lasnice DNA.
 :::
 
 ### Četrti kos: neodvisni deli se množijo
@@ -87,7 +87,7 @@ $$Z \approx \frac{z^N}{N!}$$
 
 Približek velja, če je dostopnih enodelčnih stanj mnogo več kot delcev, da dva skoraj nikoli nista v istem. Kaj se zgodi, ko to ne drži, pove lekcija o kvantnih plinih.
 
-*Preizkus:* protein ima dve neodvisni vezavni mesti z $z = 1 + x$. $Z = (1 + x)^2$, člen $2x$ šteje oba načina z eno vezano molekulo.
+*Preizkus:* protein ima dve neodvisni vezavni mesti. Prazno ima utež $1$, zasedeno $x$, zato je za vsako $z = 1 + x$. Skupaj je $Z = (1 + x)^2$, člen $2x$ šteje oba načina z eno vezano molekulo.
 
 ### Dva osnovna gradnika
 
@@ -127,9 +127,9 @@ $$z = \frac{V}{h^3}\left(\int_{-\infty}^{\infty}\mathrm e^{-\beta p_x^2/(2m)}\,\
 
 $$\lambda = \frac{h}{\sqrt{2\pi mk_BT}}$$
 
-$\lambda$ je **termična valovna dolžina**. Pogoj za $Z = z^N/N!$ je $\frac{N}{V}\lambda^3 \ll 1$. Pri argonu v sobi je vrednost približno $10^{-7}$.
+Vsak od treh enakih integralov je $\sqrt{2\pi mk_BT}$. $\lambda$ je **termična valovna dolžina**. Pogoj za $Z = z^N/N!$ je $\frac{N}{V}\lambda^3 \ll 1$. Pri argonu v sobi je vrednost približno $10^{-7}$.
 
-Iz $\ln Z \approx N\ln\frac{V}{N\lambda^3} + N$ in $\lambda \propto T^{-1/2}$ dobimo vse:
+Stirlingov približek $\ln N! \approx N\ln N - N$ da $\ln Z \approx N\ln\frac{V}{N\lambda^3} + N$. Iz tega in $\lambda \propto T^{-1/2}$ dobimo vse:
 
 - $p = k_BT\,\frac{\partial\ln Z}{\partial V} = \frac{Nk_BT}{V}$, plinska enačba;
 - $U = \frac{3}{2}Nk_BT$, kar že poznaš iz kinetične teorije;
@@ -295,7 +295,7 @@ Na površini je $M$ enakih mest. Na vsako se lahko veže največ en atom argona 
    $$Z = \binom{M}{N}\,\mathrm e^{\beta N\varepsilon_0}$$
 2. Po Stirlingu je $\frac{\partial}{\partial N}\ln\binom{M}{N} = \ln\frac{M - N}{N}$, zato je $\mu_{\mathrm{vez}} = -\varepsilon_0 + k_BT\ln\frac{\Theta}{1 - \Theta}$.
 3. (b) $F = -k_BT\left(N\ln\frac{V}{N\lambda^3} + N\right)$, zato $\mu_{\mathrm{pl}} = k_BT\ln\frac{N\lambda^3}{V} = k_BT\ln\frac{p\lambda^3}{k_BT}$. Tu $N$ šteje atome plina.
-4. (c) Izmenjava atomov izenači kemijska potenciala:
+4. (c) Izmenjava atomov izenači kemijska potenciala. Od tod je $\frac{\Theta}{1 - \Theta} = \frac{p}{p_0}$ in
    $$\Theta = \frac{p}{p + p_0}, \qquad p_0 = \frac{k_BT}{\lambda^3}\,\mathrm e^{-\varepsilon_0/(k_BT)}$$
    To je Langmuirjeva izoterma. Pri $p = p_0$ je zasedena polovica mest.
 5. (d) Pri $80\,\mathrm K$ je $\lambda \approx 3{,}088 \cdot 10^{-11}\,\mathrm m$, $\dfrac{k_BT}{\lambda^3} \approx 3{,}75 \cdot 10^{10}\,\mathrm{Pa}$ in $\dfrac{\varepsilon_0}{k_BT} \approx 14{,}51$. Od tod $p_0 \approx 1{,}88 \cdot 10^4\,\mathrm{Pa}$ in $\Theta = \dfrac{10}{10 + 18{,}8} \approx 0{,}35$.
@@ -489,6 +489,7 @@ N_A | Avogadrova konstanta | | mol^{-1}
 q | klasična spremenljivka v kvadratnem členu | |
 a | pozitivna konstanta kvadratnega člena | |
 e | osnova naravnih logaritmov | | –
+d | znak za diferencial | |
 :::
 
 <<RACUN
