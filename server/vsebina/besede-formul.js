@@ -28,7 +28,7 @@ const INDEKSI = par(`ne=no; tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp
 // m_soda je masa sode (snov), sicer je »soda« sodo število.
 const PO_OZNAKI = par(`F vz=b; j č=b; \\rho tek=liq; V izp=disp; n izp=purge; y izp=purge; I kor=corr; E kor=corr; m tal=soil; m sode=soda; m soda=soda; \\beta tek=liq; V izt=out; F vzg=b; V nad=above; V pot=sub; h pot=sub; P ok=eye; P ob=obj; f ok=eye;
   S pl=lat; P pl=lat; A pl=gas; m pl=pl; W pr=el; j pr=free; \\varrho pr=free; \\sigma pr=eq; V sp=low; g sp=low; p sp=low; v sp=low; T ln=lm; I ob=enc; I obj=enc; m OH=carb;
-  V mp=dead; V pre=in; V dr=other; h č=p; w č=p; G č=p; t č=w; n roka=hand; t let=flight; \\Delta tr=trs;
+  V mp=dead; V pre=in; V dr=other; h č=p; w č=p; G č=p; t č=w; n roka=hand; E sp=low; t let=flight; \\Delta tr=trs;
   d greben-greben=crest-crest; d greben-dolina=crest-trough`);
 const OPERATORJI = [[/(?<=\{\s*|_)p\s?0(?:\{,\}|,)2/g, "p0.2"], [/\\text\{sin\}/g, "\\text{son}"], [/\\operatorname\{sl\}|\\mathrm\{sl\}(?=\s*[A-Z(])/g, "\\operatorname{tr}"], [/\\operatorname\{rang\}/g, "\\operatorname{rank}"], [/\\operatorname\{Lin\}/g, "\\operatorname{span}"], [/\\operatorname\{rot\}/g, "\\operatorname{curl}"], [/\\operatorname\{sh\}/g, "\\sinh"], [/\\operatorname\{ch\}/g, "\\cosh"], [/\\operatorname\{arsh\}/g, "\\operatorname{arsinh}"], [/\\operatorname\{arch\}/g, "\\operatorname{arcosh}"]];
 

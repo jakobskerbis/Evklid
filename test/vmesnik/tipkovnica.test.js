@@ -109,6 +109,20 @@ test("a/b za številom: število gre v števec, kazalec v imenovalec (UX-168)", 
   assert.equal(ab("2 34").value, "2 (34)/()");
 });
 
+test("AUDIT-398: a/b vzame znanstveni zapis 2e-3 kot eno število, ⌫ ga vrne nespremenjenega", () => {
+  for (const n of ["2e-3", "2e+3", "2e3", "2E−3", "1,5e-12", "2.5E10"]) for (const pred of ["", "x = ", "3+", "-"]) {
+    const v = pred + n;
+    const r = steviloVStevec(v, v.length, v.length, "(@)/()");
+    assert.equal(r?.value, `${pred}(${n})/()`, v);
+    const nazaj = steviloIzUlomka(r.value, r.caret);
+    assert.equal(r.value.slice(0, nazaj.start) + nazaj.text + r.value.slice(nazaj.end), v, `⌫ ${v}`);
+  }
+  assert.equal(evaluate("(2e-3)/(4)").value, 0.0005);
+  // Del potence, spremenljivke ali korena ni število zase, niti le njegov eksponent.
+  for (const v of ["x^2e-3", "x2e-3", "√2e-3", "1 000e3", "12 500e-3", "10^-2e3", "x^−2,5e-3"]) assert.equal(steviloVStevec(v, v.length, v.length, "(@)/()"), null, v);
+  for (const [v, r] of [["2e-3+5", "2e-3+(5)/()"], ["2e−3-4", "2e−3-(4)/()"], ["2+3", "2+(3)/()"]]) assert.equal(steviloVStevec(v, v.length, v.length, "(@)/()").value, r);
+});
+
 test("⌫ po pomotni a/b vrne število (UX-168)", () => {
   assert.deepEqual(steviloIzUlomka("(12)/()", 6), { text: "12", start: 0, end: 7 });
   assert.deepEqual(steviloIzUlomka("x = -(2,5)/() cm", 12), { text: "2,5", start: 5, end: 13 });

@@ -3743,7 +3743,7 @@ async function loadProgress() {
     ? p.topics
         .map(
           (t) => `<tr><td>${t.subject ?? "–"}</td><td>${escapeHtml(t.topic)}<small class="tp-subj">${t.subject ?? ""}</small></td><td>${t.turns}</td>
-            <td class="${(t.weak ?? (t.rate >= 0.4 && t.turns >= 3)) ? "bad" : ""}">${t.errors} (${Math.round(t.rate * 100)} %)<span class="tp-bar" aria-hidden="true"><i style="width:${Math.round((1 - t.rate) * 100)}%"></i></span></td></tr>`,
+            <td class="${(t.weak ?? (t.rate >= 0.4 && t.turns >= 3)) ? "bad" : ""}">${t.errors} (${Math.round((100 * t.errors) / (t.turns || 1))} %)<span class="tp-bar" aria-hidden="true"><i style="width:${100 - Math.round((100 * t.errors) / (t.turns || 1))}%"></i></span></td></tr>`,
         )
         .join("")
     : `<tr><td colspan="4" class="muted">${t("common.noData")}</td></tr>`;
