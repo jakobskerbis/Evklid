@@ -72,6 +72,14 @@ export function lessonLinks(demos) {
 const ALT_PREFIX = /^drugače\s*:\s*/i;
 const CHECKS = /^preveri se$/i;
 
+// Podrazdelek, v katerem se besedilo konča: { r: naslov ##, h: vrstica ### }; null zunaj podrazdelka ### ter pri
+// »Drugače: …« in »Preveri se«, ki se ne izrišeta kot razdelek lekcije.
+export function podrazdelek(pred) {
+  const r = [...pred.matchAll(/^## +(.*)$/gm)].pop();
+  const h = [...pred.matchAll(/^### .*$/gm)].pop();
+  return r && h && h.index > r.index && !/^(?:Drugače|Preveri se)/.test(r[1]) ? { r: r[1].trim(), h: h[0].trim() } : null;
+}
+
 // Razčleni lekcijo. Glava med --- vrsticama: "ključ: vrednost".
 // Razdelki so ## naslovi; "## Drugače: …" so druge razlage, "## Preveri se"
 // vsebuje vprašanja (? vprašanje, - napačen, + pravilen odgovor, > pojasnilo).
@@ -86,12 +94,18 @@ export function parseLesson(src) {
     }
     body = body.slice(fm[0].length);
   }
-  // Oznake lekcije (:::simboli, kjerkoli v datoteki): za klikljive formule, ne izpišejo se.
+  // Oznake lekcije (:::simboli): za klikljive formule, ne izpišejo se. Zadnji blok velja za vso lekcijo, prejšnji pa samo
+  // v svojem podrazdelku ### (npr. »### Naloga 26 …«) in tam namesto oznak lekcije (AUDIT-400, public/obseg-oznak.js).
+  const bloki = [...body.matchAll(SYMBOLS_BLOCK_RE)];
   const symbols = [];
-  body = body.replace(SYMBOLS_BLOCK_RE, (_, block) => {
-    symbols.push(...parseSymbolsBlock(block).list);
-    return "";
+  const obsegi = []; // { r: naslov razdelka ##, h: vrstica naslova ###, symbols }
+  bloki.forEach((m, i) => {
+    const { list } = parseSymbolsBlock(m[1]);
+    const o = i < bloki.length - 1 ? podrazdelek(body.slice(0, m.index)) : null;
+    if (o) obsegi.push({ ...o, symbols: list });
+    else symbols.push(...list);
   });
+  body = body.replace(SYMBOLS_BLOCK_RE, "");
   const sections = [];
   const alternatives = [];
   let checks = [];
@@ -104,7 +118,10 @@ export function parseLesson(src) {
     const md = nl === -1 ? "" : part.slice(nl + 1).trim();
     if (ALT_PREFIX.test(title)) alternatives.push({ title: title.replace(ALT_PREFIX, "").trim(), md });
     else if (CHECKS.test(title)) checks = parseChecks(md);
-    else sections.push({ title, md });
+    else {
+      const oznake = obsegi.filter((o) => o.r === title).map(({ h, symbols: s }) => ({ h, symbols: s }));
+      sections.push({ title, md, ...(oznake.length ? { oznake } : {}) });
+    }
   }
   return { meta, sections, alternatives, checks, symbols };
 }
@@ -333,7 +350,7 @@ export function hideQuickAnswers(md) {
   });
 }
 const withFormulas = (parts, mode, lang) =>
-  parts.map((x) => prikazRazdelka({ ...x, md: mode === "html" ? hideSolutions(hideQuickAnswers(expandFormulaBlocks(x.md, mode, lang))) : expandFormulaBlocks(x.md, mode, lang) }, lang));
+  parts.map((x) => prikazRazdelka({ ...x, ...(x.oznake ? { oznake: x.oznake.map((o) => ({ ...o, symbols: oznakePrikaza(o.symbols, lang) })) } : {}), md: mode === "html" ? hideSolutions(hideQuickAnswers(expandFormulaBlocks(x.md, mode, lang))) : expandFormulaBlocks(x.md, mode, lang) }, lang));
 
 function lessonFile(topicId) {
   const [pathKey, slug] = topicId.split("/");
@@ -415,8 +432,10 @@ function readLesson(file, izvirnik) {
     shramba.delete(file);
     return null;
   }
+  // Prevod velja le za izvirnik, s katerim je bil primerjan: ob spremembi izvirnika ga primerjamo znova.
+  const izvor = izvirnik ? fs.statSync(izvirnik, { throwIfNoEntry: false })?.mtimeMs : undefined;
   const hit = shramba.get(file);
-  if (hit && hit.mtime === st.mtimeMs) {
+  if (hit && hit.mtime === st.mtimeMs && hit.izvor === izvor) {
     if (izvirnik) (shramba.delete(file), shramba.set(file, hit)); // LRU: na konec
     return hit.lesson;
   }
@@ -440,12 +459,12 @@ function readLesson(file, izvirnik) {
     const vir = readLesson(izvirnik)?.checks;
     if (!imamo) cache.delete(izvirnik);
     if (!vir || !enakaVprasanja(vir, lesson.checks)) {
-      shramba.set(file, { mtime: st.mtimeMs, lesson: null });
+      shramba.set(file, { mtime: st.mtimeMs, izvor, lesson: null });
       return null;
     }
     lesson.checks = lesson.checks.map((c, i) => vprasanjePrikaza(c, vir[i]));
   }
-  shramba.set(file, { mtime: st.mtimeMs, lesson });
+  shramba.set(file, { mtime: st.mtimeMs, izvor, lesson });
   if (izvirnik) while (shramba.size > PREVODOV_MAX) shramba.delete(shramba.keys().next().value);
   return lesson;
 }

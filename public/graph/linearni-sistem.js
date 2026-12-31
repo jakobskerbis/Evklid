@@ -1,8 +1,10 @@
 // Sistem linearnih enačb (iz scisolve.js): koeficienti iz vrednosti G = L − R, Gaussova eliminacija z delnim pivotiranjem.
 
 const near = (a, b, eps = 1e-9) => Math.abs(a - b) <= eps * Math.max(1, Math.abs(a), Math.abs(b));
-// celo število le ob šumu zaokrožitve (10⁻¹²): 10⁹ + 0,5 in 1 + 2⁻³¹ nista celi (AUDIT-384; prej 10⁻⁹)
-const clean = (x) => (Math.abs(x - Math.round(x)) < 1e-12 * Math.max(1, Math.abs(x)) ? Math.round(x) : Math.abs(x) < 1e-12 ? 0 : x);
+// šum zaokrožitve: 10⁻¹² ali nekaj ulp (pri 10¹² ne 1: 10¹² + 0,5 ni celo; AUDIT-391)
+export const tla = (x) => Math.max(1e-12, 16 * Number.EPSILON * Math.abs(x));
+// celo število le ob šumu zaokrožitve: 10⁹ + 0,5 in 1 + 2⁻³¹ nista celi (AUDIT-384; prej 10⁻⁹)
+const clean = (x) => (Math.abs(x - Math.round(x)) < tla(x) ? Math.round(x) : Math.abs(x) < 1e-12 ? 0 : x);
 
 /** Gs: funkcije G(vec) = L − R (z G.mera = |L| + |R|); vrne { kind: "system", values | none | many } ali null (ni linearen). */
 export function solveLinear(Gs, unknowns) {
@@ -77,7 +79,7 @@ export function solveLinear(Gs, unknowns) {
   pivCol.forEach((col, r) => (sumX[col] = (2 * Number.EPSILON * M[r].slice(n + 1).reduce((s, v, i) => s + Math.abs(v) * (Math.max(mera[i], Math.abs(c0[i])) + A[i].reduce((t, a, k) => t + Math.abs(a * values[k]), 0)), 0)) / Math.abs(M[r][col])));
   values.forEach((x, j) => {
     const c = Math.abs(x) < 1e-12 ? 0 : Math.round(x);
-    if (Math.abs(x - c) < 1e-9 * Math.max(1, Math.abs(x)) && Math.abs(x - c) <= Math.max(sumX[j], 1e-12 * Math.max(1, Math.abs(x)))) values[j] = c;
+    if (Math.abs(x - c) < 1e-9 * Math.max(1, Math.abs(x)) && Math.abs(x - c) <= Math.max(sumX[j], tla(x))) values[j] = c;
   });
   // šum rešitve za izpis (systemTex): bližje celemu od tega ni »necelo«
   return { kind: "system", unknowns, values, sum: sumX };

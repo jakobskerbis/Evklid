@@ -70,3 +70,20 @@ test("enote: število v e-zapisu pred enoto (AUDIT-381)", async () => {
   assert.equal(await r("1/2e3 m"), "= 0{,}0005\\,\\mathrm{m}");
   assert.equal(await r("5e3 eV → keV"), "= 5\\,\\mathrm{keV}");
 });
+
+test("enote: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394)", async () => {
+  const v = (s) => vEnote(s, knownUnit);
+  assert.equal(v("3e2km → m"), "300⟦km⟧→⟦m⟧");
+  assert.equal(v(".5e3 km → m"), "500⟦km⟧→⟦m⟧");
+  assert.equal(v("2e3m"), null, "enočrkovna enota brez presledka ostane kot pri 2t (spremenljivka)");
+  assert.equal(v("x2e3 m"), null, "sredi besede ni število");
+  const r = async (s) => (await izracunaj(s, { comma: true })).rez;
+  assert.equal(await r("3e2km → m"), "= 300000\\,\\mathrm{m}");
+  assert.equal(await r("1e3kg → g"), "= 1000000\\,\\mathrm{g}");
+  assert.equal(await r("2.5e-3mm → m"), "= 0{,}0000025\\,\\mathrm{m}");
+  assert.equal(await r(".5e3 km → m"), "= 500000\\,\\mathrm{m}");
+  assert.equal(await r("3e2km + 2 km"), "= 302\\,\\mathrm{km}");
+  // zapisi s presledkom ostanejo enaki (AUDIT-381)
+  assert.equal(await r("3e2 km → m"), "= 300000\\,\\mathrm{m}");
+  assert.equal(await r("2,5e-3 m → mm"), "= 2{,}5\\,\\mathrm{mm}");
+});

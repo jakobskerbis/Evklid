@@ -3,6 +3,7 @@ import { mountSim } from "./sim/index.js";
 import { t, locale, currentLang, jezikVsebine } from "./i18n.js";
 import { uiLanguage } from "./i18n/languages.js";
 import { withFormulaSubject, plainTex } from "./formula-data.js";
+import { izrisZObsegom } from "./obseg-oznak.js";
 import { lessonSteps, demoSteps, kindOf } from "./lesson-steps.js";
 import { gradivaHtml, wireGradiva, stopReading } from "./gradiva.js";
 import { prilagodiSirino } from "./sirina.js";
@@ -689,7 +690,8 @@ async function renderLesson(topicId, name = "", y = 0) {
   // Fakultetna tema (UNI-…) ima predmet v podatkih (KEM, FIZ …); »UNI« sam ni predmet (bila bi tabela MAT).
   const lessonSubject = L.subject || (/^UNI-/.test(L.id || "") ? null : (/^([A-Z]{3})-/.exec(L.id || "") || [])[1]);
   // Tema za pomen dvoumnih črk: ime lekcije in sklopa (x₁ je ničla le v lekciji o kvadratni enačbi).
-  const R = (text) => withFormulaSubject(lessonSubject, () => ctx.renderRich(text), L.lesson?.symbols, [L.name, L.unit].filter(Boolean).join(" · "));
+  const R = (text, symbols = L.lesson?.symbols) => withFormulaSubject(lessonSubject, () => ctx.renderRich(text), symbols, [L.name, L.unit].filter(Boolean).join(" · "));
+  const Rs = (md, s) => izrisZObsegom(md, s?.oznake, L.lesson?.symbols, R); // naloga z lastnimi oznakami
   const lesson = L.lesson;
   const sections = lesson?.sections || [];
   // Demonstracijo postavimo za rešene primere (ali za razlago, če primerov ni).
@@ -723,7 +725,7 @@ async function renderLesson(topicId, name = "", y = 0) {
   const sectionCls = (title) => ({ summary: "tb-summary", mistakes: "tb-mistakes", why: "tb-why" })[kindOf(title || "")] || "";
   const sectionHtml = () => sections
     .map((s, i) => {
-      return `<section class="card tb-section ${sectionCls(s.title)}">${s.title ? `<h2>${esc(s.title)}</h2>` : ""}<div class="explanation">${R(s.md)}</div>${
+      return `<section class="card tb-section ${sectionCls(s.title)}">${s.title ? `<h2>${esc(s.title)}</h2>` : ""}<div class="explanation">${Rs(s.md, s)}</div>${
         i === altAt ? altHtml : ""
       }</section>${i === demoAfter ? SLOT : ""}`;
     })
@@ -775,7 +777,7 @@ async function renderLesson(topicId, name = "", y = 0) {
     const st = steps[k];
     return st.type === "check"
       ? checksCard(st.checks, st.final ? t("mob.checkYourself") : t("tb.steps.quick"))
-      : `<section class="card tb-section ${sectionCls(st.title)}">${st.title ? `<h2>${esc(st.title)}</h2>` : ""}<div class="explanation">${R(st.md)}</div>${
+      : `<section class="card tb-section ${sectionCls(st.title)}">${st.title ? `<h2>${esc(st.title)}</h2>` : ""}<div class="explanation">${Rs(st.md, sections[st.section])}</div>${
           st.last && st.section === altAt ? altHtml : ""
         }</section>`;
   };

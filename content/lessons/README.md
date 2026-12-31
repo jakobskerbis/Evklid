@@ -250,6 +250,10 @@ Ena vrstica na oznako, polja ločena z `|`:
 4. enota v TeX (`kg/m^3`, `mol/L`, `L\,mol^{-1}\,cm^{-1}`); `–`, če nima enote; prazno pri čisti matematiki;
 5. neobvezna kratka opomba (`število med 0 in 1`).
 
+Kadar ista črka v dveh nalogah pomeni različno (zbirka nalog, maturitetna pola), dobi naloga svoj blok: stoji v njenem
+podrazdelku `###` (najbolje na koncu) in v njem velja **namesto** oznak lekcije. Zadnji blok v datoteki vedno velja za vso
+lekcijo, zato naj ima le črke, ki povsod pomenijo isto. Zgled: `MAT-SS-4/vadbena-maturitetna-pola.md` (AUDIT-400).
+
 Formula v imenu ali opombi je med `$…$` (`največje odstopanje od $\bar{h}$`), sicer se izpiše surov TeX.
 
 Preverjevalnik opozori na oznake iz izpostavljenih formul (`$$…$$` in `:::formula`),
