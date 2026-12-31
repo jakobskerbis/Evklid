@@ -1,18 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `cb25f15c5a`. Vsebina nazadnje spremenjena: 2026-12-31 10:07 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 10:29 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `6f13cd5aa20a`. **Odprtih PR:** 26.
+- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 25.
 
 ## Združeno, a še ne objavljeno
 
-- [nujno] Izpitne pole v angleščini (#1737)
-- Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, 397, 399) (#1736)
-- Zvezek: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394) (#1734)
-- Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) (#1732)
+- Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) (#1735)
 
 ## Niti
 

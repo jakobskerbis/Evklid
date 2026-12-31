@@ -9,14 +9,6 @@
    }
   },
   {
-   "number": 1735,
-   "title": "Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-onj59l-n539-deset"
-   }
-  },
-  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -245,13 +237,10 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1738": "CI teče"
+  "1738": "CI zelen"
  },
- "objavljeno": "6f13cd5aa20a",
+ "objavljeno": "cb25f15c5a92",
  "neobjavljeno": [
-  "Laboratorij: gumb za fotografije v varčnem načinu kaže, kar je na sliki (AUDIT-389) (#1732)",
-  "Zvezek: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394) (#1734)",
-  "Kalkulator: »6/2+1« ni količnik, točen izpis velikih in majhnih rešitev, ena točka dotika, logaritemske enačbe v RAD (AUDIT-391, 393, 395, 397, 399) (#1736)",
-  "[nujno] Izpitne pole v angleščini (#1737)"
+  "Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) (#1735)"
  ]
 }
