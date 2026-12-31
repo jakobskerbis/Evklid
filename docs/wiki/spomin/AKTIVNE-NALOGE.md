@@ -1,7 +1,7 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 11:10 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b84e8305e6`. Vsebina nazadnje spremenjena: 2026-12-31 11:13 UTC.
 
 ## Prevedi cel Evklid v angleščino
 
@@ -23,7 +23,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
 - **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
 - **Naslednji korak:** Ko je CI zelen: združi #1738, objavi spletni wiki; nato četrtek 7. 1. 2027 tedenski in mesečni pregled s preizkusom izgube konteksta
-- **Veja:** `claude/project-thread-movcnb` na `b9cc7106124d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (odprt, CI teče)
+- **Veja:** `claude/project-thread-movcnb` na `b9cc7106124d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026)
 
 ## Naredi zvezek, ki bere in riše natančno
 
@@ -90,7 +90,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
@@ -105,7 +105,6 @@
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
 - [#1739](https://github.com/jakobskerbis/Evklid/pull/1739) Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže · veja `claude/project-thread-kz8mvz`
-- [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami · veja `claude/project-thread-movcnb`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`

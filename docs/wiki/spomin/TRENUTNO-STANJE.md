@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b51602ca44`. Vsebina nazadnje spremenjena: 2026-12-31 11:10 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b84e8305e6`. Vsebina nazadnje spremenjena: 2026-12-31 11:13 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 26.
+- **Objava:** na evklid.app teče `cb25f15c5a92`. **Odprtih PR:** 25.
 
 ## Združeno, a še ne objavljeno
 
+- Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami (#1738)
 - Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) (#1735)
 
 ## Niti
@@ -31,7 +32,7 @@
 
 ## Zadnje odločitve
 
-- 30. 12. 2026 [ADR-000167](cakajo/ADR-000167.md) Prevod v angleščino gre na evklid.app takoj po združitvi, brez čakanja na noč
+- 30. 12. 2026 [ADR-000167](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000167.md) Prevod v angleščino gre na evklid.app takoj po združitvi, brez čakanja na noč
 - 30. 12. 2026 [ADR-000163](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami
 - 30. 12. 2026 [ADR-000165](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000165.md) Za prevod v angleščino omejitev pomočnikov ne velja
 - 30. 12. 2026 [ADR-000164](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000164.md) Prevod celega Evklida v angleščino je prednostna naloga
