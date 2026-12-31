@@ -1,5 +1,5 @@
 ---
-izvirnik: 76265824396b
+izvirnik: 90b1b45f2e13
 stanje: preverjeno
 avtor: AI
 ---
@@ -478,7 +478,7 @@ d) Find the point $D$ such that the quadrilateral $ABDC$ is a parallelogram. (2 
 **Točkovanje:** a) $1$ mark for the vectors, $1$ mark for the lengths; b) $1$ mark for $\cos \alpha = \frac{1}{2}$, $1$ mark for $60°$; c) $1$ mark; d) $1$ mark for $\vec{CD} = \vec{AB}$ (or $\vec{BD} = \vec{AC}$), $1$ mark for $D(2, 4, 1)$.
 
 :::simboli
-\alpha | angle between the vectors $\vec{AB}$ and $\vec{AC}$ | | ° |
+\alpha | angle $BAC$ (between the two vectors from $A$) | | ° |
 :::
 
 ### Question 14: shorter structured question, 7 marks, Paper 1 (no calculator)

@@ -477,7 +477,7 @@ d) Določite točko $D$, da bo štirikotnik $ABDC$ paralelogram. (2 točki)
 **Točkovanje:** a) $1$ točka za vektorja, $1$ točka za dolžini; b) $1$ točka za $\cos \alpha = \frac{1}{2}$, $1$ točka za $60°$; c) $1$ točka; d) $1$ točka za $\vec{CD} = \vec{AB}$ (ali $\vec{BD} = \vec{AC}$), $1$ točka za $D(2, 4, 1)$.
 
 :::simboli
-\alpha | kot med vektorjema $\vec{AB}$ in $\vec{AC}$ | | ° |
+\alpha | kot $BAC$ (med vektorjema iz točke $A$) | | ° |
 :::
 
 ### Naloga 14: krajša strukturirana naloga, 7 točk, pola 1 (brez računala)
