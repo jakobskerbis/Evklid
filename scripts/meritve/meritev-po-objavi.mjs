@@ -5,7 +5,7 @@
 // Stanje in knjiga stroška: mapa baze (EVKLID_DB), v delovnem toku .meritev v predpomnilniku Actions.
 // Brez ključa ANTHROPIC_API_KEY (skrivnost v GitHubu) se ne zgodi nič in nič ne stane.
 import fs from "node:fs";
-import { vklopljeno, zaženi, preberiStanje, stateFile, knjigaFile, porabaKnjige, isoTeden, povzetekBesedilo } from "../../server/pilot/meritev-po-objavi.js";
+import { vklopljeno, zaženi, preberiStanje, stateFile, knjigaFile, porabaKnjige, isoTeden, povzetekBesedilo, opozoriloZagona } from "../../server/pilot/meritev-po-objavi.js";
 
 if (!vklopljeno(process.env)) {
   console.log("Meritev po objavi: izklopljena (ni GitHub Actions, ni EVKLID_MERITEV_PO_OBJAVI=1 ali ni skrivnosti ANTHROPIC_API_KEY).");
@@ -14,8 +14,11 @@ if (!vklopljeno(process.env)) {
   process.exit(0);
 }
 
-await zaženi({ env: process.env });
+const r = await zaženi({ env: process.env });
 const s = preberiStanje(stateFile()) || { zgodovina: [] };
 const besedilo = povzetekBesedilo(s, { knjiga: porabaKnjige(knjigaFile(), isoTeden()) });
 console.log(besedilo);
+// Uspešen zagon ni nujno meritev: opozorilo na strani zagona, kadar ta zagon ni izmeril vseh izbranih lekcij (AUDIT-382).
+const opozorilo = opozoriloZagona(r);
+if (opozorilo) console.log(`::warning title=Meritev natančnosti::${opozorilo}`);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "```\n" + besedilo + "```\n");

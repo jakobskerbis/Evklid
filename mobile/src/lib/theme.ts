@@ -4,14 +4,14 @@
 import { useColorScheme, type TextStyle } from "react-native";
 
 const light = {
-  bg: "#F6F7F9",
+  bg: "#E9EEF8",
   surface: "#FFFFFF",
-  surface2: "#EEF1F5",
-  text: "#141821",
-  muted: "#566070",
-  border: "#E1E5EB",
+  surface2: "#EEF2FA",
+  text: "#121A30",
+  muted: "#4F5A75",
+  border: "#DCE4F2",
   accent: "#2353D1",
-  accentSoft: "#E8EEFC",
+  accentSoft: "#E3EBFF",
   accentText: "#FFFFFF",
   ok: "#1E7A4C",
   okSoft: "#E5F4EC",
@@ -57,8 +57,8 @@ export function useTheme(): Theme {
   return useColorScheme() === "dark" ? DARK : LIGHT;
 }
 
-// --radius 14 px (kartice) in --radius-sm 10 px (gumbi, polja) kot na spletu.
-export const radius = { card: 14, button: 10, pill: 999 };
+// --radius 20 px (kartice) in --radius-sm 14 px (gumbi, polja) kot na spletu.
+export const radius = { card: 20, button: 14, pill: 999 };
 
 // Pisava Instrument Sans (spletni --font). Statične datoteke TTF v assets/fonts so izrezane iz
 // spremenljive pisave @fontsource-variable/instrument-sans (latin + latin-ext, OFL); Android ne bere woff2.

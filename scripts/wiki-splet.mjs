@@ -11,6 +11,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { razcleni } from "./spomin/format.mjs";
+import * as odl from "./spomin/splet-odlocitve.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = path.join(ROOT, "docs");
@@ -58,7 +60,11 @@ export function zberi() {
     .map((abs) => {
       const rel = path.relative(DOCS, abs).split(path.sep).join("/");
       const besedilo = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
-      const skupina = rel.startsWith("wiki/samodejno/") ? "samodejno" : rel.startsWith("wiki/predloge/") ? "predloge" : rel.startsWith("wiki/") ? "wiki" : "docs";
+      const skupina = /^wiki\/odlocitve\/ADR-/.test(rel) ? "odlocitve" : rel.startsWith("wiki/samodejno/") ? "samodejno" : rel.startsWith("wiki/predloge/") ? "predloge" : rel.startsWith("wiki/") ? "wiki" : "docs";
+      if (skupina === "odlocitve") {
+        const id = path.basename(rel, ".md"), z = { id, ...razcleni(besedilo) };
+        return { rel, id: oznaka(rel), naslov: `${id}: ${z.meta.naslov}`, skupina, razdelek: "", stanje: z.meta.stanje, md: odl.zaSplet(z) };
+      }
       const { meta, md: telo } = skupina === "wiki" ? lastnosti(besedilo) : { meta: {}, md: besedilo };
       return { rel, id: oznaka(rel), naslov: naslov(telo, rel), skupina, razdelek: meta.razdelek || "", md: telo };
     })
@@ -68,8 +74,8 @@ export function zberi() {
 }
 
 // Razdelki menija (polje »razdelek« na vrhu strani) in vrstni red strani v njih, kot na strani Domov.
-export const RAZDELKI = ["Začetek", "Kako delamo", "Evklid", "Zgodovina", "Tvoj prostor"];
-const RED = ["Domov", "Navodila", "Slovar", "Obsidian", "Pot-spremembe", "Pravila", "Procesi", "Preizkusi", "Recepti", "Zgradba", "Stanje", "Odlocitve", "Zgodovina", "README"];
+export const RAZDELKI = ["Začetek", "Projektni spomin", "Kako delamo", "Evklid", "Zgodovina", "Tvoj prostor"];
+const RED = ["Domov", "ZACNI-TUKAJ", "VZDRZEVANJE", "POMEMBNE-UGOTOVITVE", "ZAVRNJENE-RESITVE", "Navodila", "Slovar", "Obsidian", "Pot-spremembe", "Procesi", "Preizkusi", "Recepti", "Zgradba", "Odlocitve", "Zgodovina", "README"];
 
 // Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
 // najprej. Upoštevane so relativne povezave Markdown na .md (tudi v blokih kode, kar ni škodljivo); samodejni seznami
@@ -104,8 +110,8 @@ export function sestavi(datum) {
     s.red = i < 0 ? 99 : i;
   }
   povratne(strani);
-  const podatki = JSON.stringify({ datum, strani, platno, razdelki: RAZDELKI }).replace(/</g, "\\u003c");
-  return PREDLOGA.replace("__PODATKI__", () => podatki).replace(/__DATUM__/g, datum);
+  const podatki = JSON.stringify({ datum, strani, platno, razdelki: RAZDELKI, odlocitve: odl.podatki(ROOT) }).replace(/</g, "\\u003c");
+  return PREDLOGA.replace("/*ODL-SLOG*/", () => odl.SLOG).replace("/*ODL-KODA*/", () => odl.KODA).replace("__PODATKI__", () => podatki).replace(/__DATUM__/g, datum);
 }
 
 const PREDLOGA = String.raw`<!DOCTYPE html>
@@ -178,6 +184,7 @@ button.kr strong{display:block;font-size:18px;margin:2px 0 6px}
 button.kr span.opis{color:var(--mut);font-size:14px}
 #zoom{display:flex;gap:8px;margin:0 0 10px}
 #zoom button{min-width:44px;min-height:44px;font:600 18px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink)}
+/*ODL-SLOG*/
 @media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 25% 0 0;z-index:5;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 0 40px #0005}#app.odprt #side{transform:none;visibility:visible}#vrh{display:flex}article{padding:18px 16px 80px}article h1{font-size:28px}}
 @media(max-width:560px){#side{inset:0 8% 0 0}}
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
@@ -224,7 +231,8 @@ function zgradiMeni(filter) {
   const mape = {};
   for (const d of docs) { const m = d.rel.includes("/") ? d.rel.split("/")[0] + "/" : "docs/"; (mape[m] = mape[m] || []).push(d); }
   const raz = [...P.razdelki, ""].map(r => [r, wiki.filter(x => (P.razdelki.includes(x.razdelek) ? x.razdelek : "") === r)]).filter(([r, l]) => l.length || r === "Evklid");
-  meni.innerHTML = raz.map(([r, l]) => '<h2>' + esc(r || "Wiki") + '</h2>' + l.map(x => vrsta(x)).join("") + (r === "Evklid" ? '<a href="#zemljevid">Zemljevid Evklida</a>' : "")).join("") +
+  const ISCI_ODL = '<a href="#odlocitve">Išči odločitve (' + P.odlocitve.vse.length + ')</a>';
+  meni.innerHTML = raz.map(([r, l]) => '<h2>' + esc(r || "Wiki") + '</h2>' + l.map(x => vrsta(x)).join("") + (r === "Evklid" ? '<a href="#zemljevid">Zemljevid Evklida</a>' : r === "Projektni spomin" ? ISCI_ODL : "")).join("") +
     '<h2>Samodejni seznami</h2>' + sam.map(x => vrsta(x)).join("") +
     '<h2>Predloge</h2>' + pred.map(x => vrsta(x)).join("") +
     '<h2>Vsi dokumenti (' + docs.length + ')</h2>' +
@@ -346,12 +354,14 @@ function isci(q) {
     return { s, ocena };
   }).filter(Boolean).sort((a, b) => b.ocena - a.ocena).slice(0, 40);
   const izsek = s => { const t = s.md.replace(/\s+/g, " "); const i = t.toLowerCase().indexOf(besede[0]); const iz = t.slice(Math.max(0, i - 70), i + 130); let h = esc(iz); for (const b of besede) h = h.replace(new RegExp(b.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&"), "gi"), m => "<mark>" + m + "</mark>"); return "… " + h + " …"; };
-  vsebina.innerHTML = '<h1>Iskanje: ' + esc(q) + '</h1>' + (zad.length ? zad.map(z => '<div class="zadetek"><a href="#' + z.s.id + '">' + esc(z.s.naslov) + '</a><p>' + izsek(z.s) + '</p></div>').join("") : "<p>Ni zadetkov.</p>");
+  vsebina.innerHTML = '<h1>Iskanje: ' + esc(q) + '</h1>' + (zad.length ? zad.map(z => '<div class="zadetek"><a href="#' + z.s.id + '">' + esc(z.s.naslov) + '</a>' + (z.s.stanje ? " " + znak(z.s.stanje) : "") + '<p>' + izsek(z.s) + '</p></div>').join("") : "<p>Ni zadetkov.</p>");
 }
 
 function prikazi() {
   const h = decodeURIComponent(location.hash.slice(1)) || "wiki-domov";
-  if (h === "zemljevid") { pokaziPlatno(); $("vrhnaslov").textContent = "Zemljevid"; }
+  if (PRESKOK[h]) { location.replace("#" + PRESKOK[h]); return; }
+  if (h === "odlocitve") { pokaziOdlocitve(); $("vrhnaslov").textContent = "Odločitve"; document.title = "Odločitve · Evklid wiki"; }
+  else if (h === "zemljevid") { pokaziPlatno(); $("vrhnaslov").textContent = "Zemljevid"; }
   else { const s = poId.get(h) || poId.get("wiki-domov"); pokaziStran(s); $("vrhnaslov").textContent = s.naslov; document.title = s.naslov + " · Evklid wiki"; }
   glavno.scrollTop = 0; oznaci();
   if (cakaSidro) { pojdiNaSidro(cakaSidro); cakaSidro = null; }
@@ -364,6 +374,8 @@ function zapri() {
   app.classList.remove("odprt");
   if (vMeniju) $("odpri").focus();
 }
+
+/*ODL-KODA*/
 
 let cakaSidro = null;
 function pojdiNaSidro(id) {

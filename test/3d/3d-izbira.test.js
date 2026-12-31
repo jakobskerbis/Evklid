@@ -83,7 +83,12 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
   // v CI (sličica celega telesa traja več sekund) en sam prelet traja več kot minuto – od tod občasni padci.
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   try {
+    // Kot šibkejša naprava (deviceMemory < 4): nižja kakovost in lažji nabor telo. S podrobnim tipka Home po vklopu kože v CI
+    // ni prišla na vrsto niti v 10 s. Izbiranje je v obeh naborih ista koda; podrobni nabor naloži preizkus spodaj.
+    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "deviceMemory", { get: () => 3 }));
     const p = await ctx.newPage();
+    const podrobni = [];
+    p.on("request", (r) => /\/telo-hd\//.test(r.url()) && podrobni.push(r.url()));
     const napake = [];
     p.on("pageerror", (e) => napake.push(String(e)));
     await p.goto(`${base}/3d#atlas`, { waitUntil: "load" });
@@ -133,7 +138,7 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
       await p.locator("canvas").first().focus();
       const prej = await p.evaluate(() => window.__tipke);
       await p.keyboard.press("Home");
-      await p.waitForFunction((n) => window.__tipke > n, prej, { timeout: 10000 });
+      await p.waitForFunction((n) => window.__tipke > n, prej, { timeout: 30000 }); // enako kot pri spustu: dogodek čaka na konec sličice
       await brezPreleta();
       assert.equal(await p.evaluate(() => window.__atlas.izbran), null, "izbira ni počiščena");
     };
@@ -142,6 +147,17 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
     const pecnica = vrstice.find((r) => r.ime === "Greater omentum");
     const izbranPecnica = await tap(pecnica.c, "veliki pečni");
     assert.equal(izbranPecnica, pecnica.id, `veliki pečni ni izbirljiv: tap na njegovo središče je izbral ${izbranPecnica}`);
+    // Kviz »Najdi«: skozi prosojno pečico se vidi tanko črevo, zato zadetek pove tudi, kaj je za njo (kviz ta del sprejme).
+    const zaPecnico = await p.evaluate(() => {
+      const o = {};
+      for (let x = -0.3; x <= 0.3; x += 0.03) for (let y = -0.8; y <= 0.8; y += 0.05) {
+        const z = window.__atlas.zadetek({ x, y });
+        if (z.id === "Greater omentum") o[z.za] = (o[z.za] || 0) + 1;
+        else if (z.za && !/^Meso|omentum$/.test(z.id)) o.napaka = z.id; // oporek in mala pečica sta prav tako prosojna
+      }
+      return o;
+    });
+    assert.ok(zaPecnico.Jejunum && zaPecnico.Ileum && !zaPecnico.napaka, `za pečico: ${JSON.stringify(zaPecnico)}`);
     // Koža: tap na sredino prsnega koša (telo prsnice) izbere kost ali organ, drugi tap kožo, tretji počisti.
     // preklopiSloj vrne obljubo, ki se izpolni, ko je plast naložena in vidna.
     await p.evaluate(() => window.__atlas.preklopiSloj("koza", true));
@@ -155,8 +171,45 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
     const tretji = await tap(prsi, "tretji tap");
     assert.equal(tretji, null, `tretji tap ne počisti izbire (izbrano: ${tretji})`);
     assert.deepEqual(napake, []);
+    assert.deepEqual(podrobni, [], "preizkus nalaga podrobni nabor");
   } finally {
     await ctx.close();
+    await browser.close();
+    server.close();
+  }
+});
+
+test("atlas: podrobni nabor (telo-hd) se v brskalniku naloži brez napak, tudi koža", { skip: playwright ? false : "Playwright ni nameščen", timeout: 180000 }, async (t) => {
+  let browser;
+  try {
+    browser = await playwright.chromium.launch();
+  } catch {
+    return t.skip("Chromium ni nameščen");
+  }
+  const app = createApp(openDb(":memory:"), { accounts: true, scheduler: false, log: { error() {}, info() {}, warn() {} } });
+  const server = app.listen(0);
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "deviceMemory", { get: () => 8 }));
+    const p = await ctx.newPage();
+    const napake = [];
+    const nalozeni = new Set();
+    p.on("pageerror", (e) => napake.push(String(e)));
+    // Napako ene plasti atlas ujame in jo samo izpiše (ali naloži lažji nabor), zato šteje tudi izpis.
+    p.on("console", (m) => /3D atlas:/.test(m.text()) && napake.push(m.text()));
+    p.on("response", (r) => {
+      const m = r.url().match(/\/modeli\/(telo[^/]*)\/(\w+)\.glb/);
+      if (m) nalozeni.add(`${m[1]}/${m[2]} ${r.status()}`);
+    });
+    await p.goto(`http://127.0.0.1:${server.address().port}/3d?kakovost=visoka#atlas`, { waitUntil: "load" });
+    await p.waitForFunction(() => window.__atlas?.kit, null, { timeout: 60000 });
+    await p.evaluate(() => window.__atlas.preklopiSloj("koza", true));
+    for (const d of ["organi", "okostje", "koza"]) assert.ok(nalozeni.has(`telo-hd/${d} 200`), `${d}: ${[...nalozeni].join(", ")}`);
+    // Žarek skozi sredino kadra zadene del telesa.
+    const zadet = await p.evaluate(() => window.__atlas.zadetek({ x: 0, y: 0 }));
+    assert.ok(zadet?.id, `zadetek: ${JSON.stringify(zadet)}`);
+    assert.deepEqual(napake, []);
+  } finally {
     await browser.close();
     server.close();
   }

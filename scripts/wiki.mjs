@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Samodejne strani wikija za razvoj (docs/wiki/samodejno/, j 20. 12. 2026: »wiki za Evklid v Obsidianu«).
 // Wiki je mapa docs/ kot trezor Obsidian (docs/wiki/Domov.md). Ročne strani razložijo, ta skript pa iz repozitorija
-// sestavi sezname, ki bi ročno hitro zastareli: vsi dokumenti, nastavitve in stikala EVKLID_*, področja testov, lekcije.
+// sestavi sezname, ki bi ročno hitro zastareli: vsi dokumenti, nastavitve in stikala EVKLID_*, področja testov, lekcije;
+// merila kakovosti, pokritost načrtov, delovni tokovi in deli kode so v scripts/spomin/seznami.mjs.
 //
 //   node scripts/wiki.mjs            → zapiše docs/wiki/samodejno/*.md
 //   node scripts/wiki.mjs --izpis    → samo izpiše imena strani in število vrstic (nič ne zapiše)
@@ -10,7 +11,9 @@
 // Strani niso preverjene v CI na svežino, da PR drugih niti ne pade zaradi novega dokumenta.
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { dodatneStrani } from "./spomin/seznami.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GITHUB = "https://github.com/jakobskerbis/Evklid/blob/main/";
@@ -247,18 +250,20 @@ export function vseStrani(datum) {
     "stikala.md": stranStikala(datum),
     "testi.md": stranTesti(datum),
     "lekcije.md": stranLekcije(datum),
+    ...dodatneStrani(ROOT, datum),
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const datum = new Date().toISOString().slice(0, 10);
+  const commit = spawnSync("git", ["rev-parse", "--short=10", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout?.trim();
+  const datum = `${new Date().toISOString().slice(0, 10)}${commit ? `, izhodiščni commit ${commit}` : ""}`;
   const strani = vseStrani(datum);
   const samoIzpis = process.argv.includes("--izpis");
   if (!samoIzpis) fs.mkdirSync(path.join(ROOT, IZHOD), { recursive: true });
   for (const [ime, vsebina] of Object.entries(strani)) {
     const cilj = path.join(ROOT, IZHOD, ime);
-    // Stran, ki se je spremenil samo datum, ostane nespremenjena (manj šuma v git).
-    const brezDatuma = (t) => t.replace(/\(\d{4}-\d{2}-\d{2}\)/, "");
+    // Stran, na kateri se je spremenil samo datum ali commit, ostane nespremenjena (manj šuma v git).
+    const brezDatuma = (t) => t.replace(/\(\d{4}-\d{2}-\d{2}(, izhodiščni commit \w+)?\)/, "");
     let prej = null;
     try { prej = fs.readFileSync(cilj, "utf8"); } catch { /* stran še ne obstaja */ }
     const enako = prej !== null && brezDatuma(prej) === brezDatuma(vsebina);

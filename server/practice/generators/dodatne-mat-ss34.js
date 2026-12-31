@@ -651,7 +651,8 @@ const GENS = [
           answer: num(ans, null, wrong.slice(0, 2).map((w) => ({ value: w, why: `Preveri predznak: v katerih kvadrantih je ${FN_NAME[fn]} ${v > 0 ? "pozitiven" : "negativen"}?` }))),
           hint: `Najprej poišči ostri kot, za katerega je $|\\${fn} x| = ${vt.replace("-", "")}$, nato ga prenesi v kvadrante s pravim predznakom.`,
           data: { given: [eq], find: ["x"] },
-          formula: RULE[fn],
+          // Negativni sinus in tangens: obe rešitvi iz ostrega kota φ, da obrazec da zahtevano (AUDIT-361).
+          formula: v > 0 || fn === "cos" ? RULE[fn] : [`x_1 = 180^\\circ ${fn === "sin" ? "+" : "-"} \\varphi,\\ x_2 = 360^\\circ - \\varphi`, "\\varphi \\text{ je ostri kot}"],
           solution: `Referenčni kot je $${ref}^\\circ$.\n${FN_NAME[fn][0].toUpperCase() + FN_NAME[fn].slice(1)} je ${v > 0 ? "pozitiven" : "negativen"}, zato sta rešitvi na $${D}$: $x_1 = ${sol[0]}^\\circ$, $x_2 = ${sol[1]}^\\circ$.\n${big ? "Večja" : "Manjša"} rešitev je $${ans}^\\circ$.`,
         };
       }

@@ -38,7 +38,7 @@ function withDb(fn) {
       school = Number(db.prepare("INSERT INTO classes (code, name, kind, school_id) VALUES ('OKN4A', '4.a', 'class', ?)").run(sch).lastInsertRowid);
     }
     const id = student();
-    db.prepare("INSERT INTO class_members (class_id, student_id) VALUES (?, ?)").run(school, id);
+    db.prepare("INSERT INTO class_members (class_id, student_id, joined_at) VALUES (?, ?, '2026-10-01 00:00:00')").run(school, id);
     return id;
   };
   try {
@@ -135,7 +135,7 @@ test("AUDIT-246: iztek šolske licence pred ali med oknom ni osip; licenca do za
       db.prepare("INSERT INTO school_licences (school_id, plan, seats, valid_from, valid_until) VALUES (?, 'pilot', 30, '2026-01-01', ?)").run(sch, validUntil);
       const cls = Number(db.prepare("INSERT INTO classes (code, name, kind, school_id) VALUES (?, '4.a', 'class', ?)").run(`K${code}`, sch).lastInsertRowid);
       const id = student();
-      db.prepare("INSERT INTO class_members (class_id, student_id) VALUES (?, ?)").run(cls, id);
+      db.prepare("INSERT INTO class_members (class_id, student_id, joined_at) VALUES (?, ?, '2026-10-01 00:00:00')").run(cls, id);
       row(id, "pre", "2027-01-05 09:00:00");
       return { id, cls };
     };
@@ -181,7 +181,7 @@ test("AUDIT-246: meja licence točno ob zaprtju, licenca po koncu pilota, neznan
       db.prepare("INSERT INTO school_licences (school_id, plan, seats, valid_from, valid_until) VALUES (?, 'pilot', ?, '2026-01-01', ?)").run(sch, seats, validUntil);
       return { sch, cls: Number(db.prepare("INSERT INTO classes (code, name, kind, school_id) VALUES (?, '4.a', 'class', ?)").run(`K${code}`, sch).lastInsertRowid) };
     };
-    const join = (cls, id) => db.prepare("INSERT INTO class_members (class_id, student_id) VALUES (?, ?)").run(cls, id);
+    const join = (cls, id) => db.prepare("INSERT INTO class_members (class_id, student_id, joined_at) VALUES (?, ?, '2026-10-01 00:00:00')").run(cls, id);
     const one = (now) => {
       const q = impactReport(db, 1, { now: new Date(now) }).quiz;
       return [q.dropped, q.waiting, q.cutByEnd];

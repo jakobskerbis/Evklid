@@ -1259,6 +1259,7 @@
   "sc.eq.ratio": "Proportion",
   "sc.eq.ratioHint": "Enter three numbers and leave the unknown's field empty (or type x).",
   "sc.eq.ratioZero": "This proportion has no solution because it would divide by 0.",
+  "sc.eq.ratioAll": "The proportion holds for every value of the unknown except 0.",
   "sc.copy": "Copy",
   "sc.copied": "Copied",
   "sc.try": "Try:",
@@ -1686,6 +1687,8 @@
   "sc.ode.hint": "E.g. y' = y, y' = x − y, y'' = −y. The solution is numerical.",
   "sc.ode.bad": "The initial conditions are incomplete.",
   "sc.ode.blowup": "The solution goes to infinity at x = {x}.",
+  "sc.ode.pol": "The solution breaks down at x ≈ {x}: it goes to infinity or the right-hand side is undefined there.",
+  "sc.ode.inexact": "A more accurate calculation gives y({x}) ≈ {v}. Increase the number of steps.",
   "sc.ode.chart": "Graph of the solution",
   "sc.err.rep": "Repeated measurements",
   "sc.err.prop": "Error propagation",
@@ -2528,6 +2531,10 @@
   "logout.zvezekUnsaved": {
     "one": "{n} notebook page is not saved to Evklid yet. Logging out deletes it from this device. Log out anyway?",
     "other": "{n} notebook pages are not saved to Evklid yet. Logging out deletes them from this device. Log out anyway?"
+  },
+  "logout.answersUnsaved": {
+    "one": "{n} answer is not saved to Evklid yet. Logging out deletes it from this device. Log out anyway?",
+    "other": "{n} answers are not saved to Evklid yet. Logging out deletes them from this device. Log out anyway?"
   },
   "guest.off": "Using Evklid without an account is no longer possible. Create an account to keep your progress.",
   "games.e.diner": "Diner",

@@ -67,6 +67,12 @@ function nalozi(poskus) {
   return p;
 }
 
+// Sloje, ki jih bo stanje kmalu potrebovalo, naloži vnaprej (vsakega enkrat); napaka ni pomembna, sloj se ob izrisu naloži znova.
+export function prednalozi(paket, imena) {
+  paket.vnaprej ||= new Set();
+  for (const ime of imena) if (!paket.vnaprej.has(ime)) (paket.vnaprej.add(ime), paket.pred(ime).catch(() => {}));
+}
+
 // ---------------------------------------------------------------- gradniki
 const rgb = (c) => `rgb(${c.map((v) => Math.round(v)).join(",")})`;
 export const eksponent = (v) => -Math.log(Math.max(4, Math.min(255, v)) / 255);
@@ -186,7 +192,7 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       cakam = neuspel = false;
       kazi();
       ponovno();
-    }, () => { cakam = false; neuspel = true; znova = Date.now() + 10000; kazi(); });
+    }, () => { cakam = false; neuspel = true; znova = Date.now() + 10000; kazi(); ponovno(); });
   };
   if (el) {
     queueMicrotask(() => {
@@ -197,13 +203,15 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       const btn = h("button", { type: "button", class: "lab-foto-gumb", "aria-pressed": String(vklop()), html: icon("camera") }, napis);
       prevodi.then(() => (napis.textContent = t("sim.lab.foto"))); // gumb lahko nastane, preden je i18n.js naložen
       kazi = () => btn.setAttribute("aria-pressed", String(vklop()));
-      btn.addEventListener("click", () => { pisi(vklop() ? "0" : "1"); pokvarjen = neuspel = false; znova = 0; kazi(); zacni(); ponovno(); });
+      // preklopi, kar gumb kaže: pri hitrosti reakcije je lahko na sliki fotografija drugega paketa, ko se ta ni naložil (AUDIT-388)
+      btn.addEventListener("click", () => { pisi(btn.getAttribute("aria-pressed") === "true" ? "0" : "1"); pokvarjen = neuspel = false; znova = 0; kazi(); zacni(); ponovno(); });
       ctl.prepend(btn);
     });
   }
   zacni();
   return {
     get pripravljen() { return !!oder && fotoVklopljen(); },
+    get odpovedal() { return pokvarjen || neuspel; },
     risi(narisi) {
       if (!fotoVklopljen()) return oder?.g.remove(), svg.classList.remove("lab-foto-on"), false;
       if (!oder) return svg.classList.remove("lab-foto-on"), zacni(), false;

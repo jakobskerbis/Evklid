@@ -111,7 +111,7 @@ export function runGame(host, opts) {
 
   const G = {
     W: 300, H: 300, time: 0, speed: 1, chapter: 1, tier: opts.tier || 1, score: 0, lives: 3, correct: 0, wrong: 0, streak: 0, badStreak: 0,
-    q: null, opts: [], running: false, paused: false, over: false, reduced: reduced(), t,
+    q: null, opts: [], teme: [], running: false, paused: false, over: false, reduced: reduced(), t,
     mistakes: [],
     fx: [], shakeT: 0,
   };
@@ -193,6 +193,8 @@ export function runGame(host, opts) {
   // Odgovor igralca. keep: naloga ostane (npr. baloni), sicer nova po kratkem premoru.
   G.answer = (ok, x = G.W / 2, y = G.H / 2, { keep = false, delay = 0.45, silent = false, note = "" } = {}) => {
     if (G.over) return;
+    // pravilne in napačne po vrsti naloge, kadar ima pojem več tem (q.tema, AUDIT-364)
+    if (Number.isInteger(G.q?.tema)) (G.teme[G.q.tema] ||= [0, 0])[ok ? 0 : 1]++;
     if (ok) {
       G.correct++;
       G.streak++;
@@ -476,7 +478,7 @@ export function runGame(host, opts) {
   function start() {
     sensorsOn();
     // opts: []: napisi pred prvo nalogo ne kažejo odgovorov prejšnje igre
-    Object.assign(G, { chapter: 1, speed: PACES[getPace()], time: 0, tier: opts.tier || 1, score: 0, lives: 3, correct: 0, wrong: 0, streak: 0, badStreak: 0, mistakes: [], fx: [], over: false, paused: false, waiting: false, q: null, opts: [] });
+    Object.assign(G, { chapter: 1, speed: PACES[getPace()], time: 0, tier: opts.tier || 1, score: 0, lives: 3, correct: 0, wrong: 0, streak: 0, badStreak: 0, mistakes: [], fx: [], over: false, paused: false, waiting: false, q: null, opts: [], teme: [] });
     showFb("", "");
     overlay.hidden = true;
     eng.reset?.();
@@ -494,7 +496,7 @@ export function runGame(host, opts) {
     uiLive();
     G.stopTimer();
     beep("over");
-    const res = { score: G.score, correct: G.correct, wrong: G.wrong, tier: G.tier };
+    const res = { score: G.score, correct: G.correct, wrong: G.wrong, tier: G.tier, ...(G.teme.length ? { teme: G.teme } : {}) };
     const mist = G.mistakes.length
       ? `<div class="gm-mist"><b>${esc(t("games.review"))}</b><ul>${G.mistakes.map(([q, a]) => `<li><span>${esc(q)}</span><b>${esc(a)}</b></li>`).join("")}</ul></div>`
       : "";

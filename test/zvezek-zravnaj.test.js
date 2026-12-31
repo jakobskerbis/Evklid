@@ -204,10 +204,15 @@ test("dva bloka drug ob drugem (račun levo, opomba desno) se ne porivata navzdo
 test("1800 potez v 30 vrsticah je hitro", () => {
   const v = [];
   for (let r = 0; r < 30; r++) v.push(...zasukaj(beseda(40, 120 + r * 30, 60, 16, 8, 3), 40, 120 + r * 30, (r % 5) - 2));
-  const t0 = performance.now();
-  const { vrstic } = zravnajRokopis(v, { predloga: "crte", H: 1120 });
-  const ms = performance.now() - t0;
-  assert.ok(vrstic >= 25, `vrstic ${vrstic}`);
+  // Najkrajši od največ petih zagonov: drugi testi na istem procesorju čas lahko le podaljšajo (CI 424–570 ms, sam 60–120 ms),
+  // počasnejši algoritem pa podaljša vse. Meja ostane 400 ms.
+  let ms = Infinity;
+  for (let i = 0; i < 5 && ms >= 400; i++) {
+    const t0 = performance.now();
+    const { vrstic } = zravnajRokopis(v, { predloga: "crte", H: 1120 });
+    ms = Math.min(ms, performance.now() - t0);
+    assert.ok(vrstic >= 25, `vrstic ${vrstic}`);
+  }
   assert.ok(ms < 400, `${ms} ms (manjše je boljše)`);
 });
 

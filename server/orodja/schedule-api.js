@@ -20,9 +20,12 @@ import { jeFaks } from "../../public/stopnja.js";
 
 export function mountSchedule(app, store, { loadStudent, progress, usage, schedules = new Schedules(store.db), photoFn = readTimetablePhoto, fetchFn = null /* samo testi; brez njega prenos .ics prek server/jedro/prenos-uporabnik.js */, lookup, modelCapFor = () => null } = {}) {
   // Pogled urnika + Priprava na test, usklajena z najbližjim testom.
-  const view = (s) => {
+  const view = (s, prej = null) => {
     const v = scheduleView(schedules.get(s.id), s.settings);
-    v.testPlan = syncTestPlan(progress, s.id, v);
+    // Prej izbrani sklopi, zdaj nobeden: priprava se vrne na privzete (AUDIT-360).
+    const imeli = new Set((prej?.events || []).filter((e) => e.units?.length).map((e) => e.id));
+    const odkljukani = new Set(v.events.filter((e) => imeli.has(e.id) && !e.units?.length).map((e) => e.id));
+    v.testPlan = syncTestPlan(progress, s.id, v, { odkljukani });
     return v;
   };
   // Predmeti za obrazec: pri fakulteti predmeti letnika in izbirni predmeti programa.
@@ -52,7 +55,7 @@ export function mountSchedule(app, store, { loadStudent, progress, usage, schedu
       },
       s.settings,
     );
-    res.json({ schedule: view(s), courses: courses(s) });
+    res.json({ schedule: view(s, cur), courses: courses(s) });
   });
 
   app.delete("/api/students/:id/schedule", (req, res) => {
