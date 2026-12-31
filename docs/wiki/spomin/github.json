@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1741,
+   "title": "Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-kz8mvz"
+   }
+  },
+  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,

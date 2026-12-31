@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3bd1c842f3`. Vsebina nazadnje spremenjena: 2026-12-31 15:31 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `3bd1c842f3`. Vsebina nazadnje spremenjena: 2026-12-31 15:54 UTC.
 
 ## Prevedi cel Evklid v angleščino
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
 - **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Popravki, testi, neodvisen pregled, PR, združitev (objava ponoči)
-- **Veja:** `claude/project-thread-kz8mvz` na `3bd1c842f3a4`
+- **Naslednji korak:** Združi #1741, ko je CI zelen (brez [nujno]); nato prevedi 6 novih lekcij fizike in njihovih 6 miselnih vzorcev (lekcije.mjs stanje)
+- **Veja:** `claude/project-thread-kz8mvz` na `4b4fc3db6bcd`
 
 ## Popravi nezanesljive teste v CI
 
@@ -104,6 +104,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1741](https://github.com/jakobskerbis/Evklid/pull/1741) Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en) · veja `claude/project-thread-kz8mvz`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`
