@@ -9,6 +9,7 @@
 
 ## Združeno, a še ne objavljeno
 
+- Lekcije: statistična termodinamika (Boltzmannova porazdelitev, particijska funkcija) (#1727)
 - Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)
 
 ## Niti

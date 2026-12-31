@@ -222,16 +222,17 @@
   "1725": "združen 31. 12. 2026"
  },
  "stanjePr": {
-  "1422": "CI rdeč (1)",
+  "1422": "**spor z main**, CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "CI zelen",
+  "1717": "**spor z main**, CI zelen",
   "1726": "za main, CI teče"
  },
  "objavljeno": "a515457cd960",
  "neobjavljeno": [
-  "Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)"
+  "Štiri lekcije sodobne fizike (UL FMF): atom, spin, perturbacije, trdna snov (#1725)",
+  "Lekcije: statistična termodinamika (Boltzmannova porazdelitev, particijska funkcija) (#1727)"
  ]
 }
