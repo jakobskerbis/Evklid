@@ -25,8 +25,17 @@ export function zadnjiTeki(teki) {
   return [...po.values()].sort((a, b) => a.name.localeCompare(b.name, "sl"));
 }
 
-// Iz seznama check-runov naredi povzetek: stanje (zeleno | teče | preklicano | padlo), padli, preklicani, nestabilni.
-export function povzemi(teki) {
+// Najnovejši tek vsakega poteka. Posel z `needs` še nima check-runa, dokler čaka, potek z napako ob zagonu pa ga nima
+// nikoli; oboje se vidi samo na teku poteka.
+function zadnjiPoteki(poteki) {
+  const po = new Map();
+  for (const w of poteki) if (!po.has(w.path) || w.id > po.get(w.path).id) po.set(w.path, w);
+  return [...po.values()];
+}
+
+// Iz seznama check-runov in tekov potekov naredi povzetek: stanje (zeleno | teče | preklicano | padlo), padli, preklicani,
+// nestabilni.
+export function povzemi(teki, poteki = []) {
   const zadnji = zadnjiTeki(teki);
   const deli = (cel) => zadnji.filter((t) => t.potek === cel.potek && t.name.startsWith(`${cel.name} (`));
   const tece = zadnji.filter((t) => t.status !== "completed");
@@ -43,6 +52,14 @@ export function povzemi(teki) {
       padli.push(t);
     }
   }
+  for (const w of zadnjiPoteki(poteki)) {
+    const potek = { id: w.id, name: "(cel potek)", potek: w.name, status: w.status, conclusion: w.conclusion, html_url: w.html_url };
+    const svoji = (seznam) => seznam.some((t) => t.potek === w.name);
+    if (w.status !== "completed") {
+      if (!svoji(tece)) tece.push(potek);
+    } else if (PADLO.has(w.conclusion) && !svoji(padli) && !svoji(zaradiPreklica)) padli.push(potek);
+    else if (w.conclusion === "cancelled" && !svoji(preklicani)) preklicani.push(potek);
+  }
   const nestabilni = zadnji.filter(
     (t) => t.status === "completed" && t.conclusion === "success" && /^testi \(\d+\/\d+\)$/.test(t.name) && (t.output?.annotations_count || 0) > 0,
   );
@@ -50,7 +67,7 @@ export function povzemi(teki) {
   if (padli.length) stanje = "padlo";
   else if (tece.length) stanje = "teče";
   else if (preklicani.length || zaradiPreklica.length) stanje = "preklicano";
-  else if (!zadnji.length) stanje = "brez";
+  else if (!zadnji.length && !poteki.length) stanje = "brez";
   return { stanje, skupaj: zadnji.length, tece, padli, preklicani, zaradiPreklica, nestabilni };
 }
 
@@ -69,15 +86,19 @@ function vsiTeki(sha) {
     teki.push(...odg.check_runs);
     if (odg.check_runs.length < 100) break;
   }
-  const potek = new Map();
+  const poteki = [];
   for (let stran = 1; stran <= 10; stran++) {
     const { workflow_runs: teciPotekov } = gh(`repos/${REPO}/actions/runs?head_sha=${polni(sha, teki)}&per_page=100&page=${stran}`);
-    for (const w of teciPotekov) potek.set(w.check_suite_id, w.name);
+    poteki.push(...teciPotekov);
     if (teciPotekov.length < 100) break;
   }
-  for (const t of teki) t.potek = potek.get(t.check_suite?.id) ?? t.app?.slug;
-  return teki;
+  const ime = new Map(poteki.map((w) => [w.check_suite_id, w.name]));
+  // Posel GitHub Actions brez znanega poteka se loči po check suite, da se dva taka ne zlijeta v enega.
+  for (const t of teki) t.potek = ime.get(t.check_suite?.id) ?? (t.app?.slug === "github-actions" ? `suite ${t.check_suite?.id}` : t.app?.slug);
+  return { teki, poteki };
 }
+
+const polnoIme = (t) => (t.potek ? `${t.potek} / ` : "") + t.name;
 
 const OPIS = {
   zeleno: "ZELENO: vsi preizkusi so uspeli.",
@@ -100,7 +121,8 @@ function main(argv) {
     pr = gh(`repos/${REPO}/pulls/${cilj}`);
     sha = pr.head.sha;
   }
-  const p = povzemi(vsiTeki(sha));
+  const { teki, poteki } = vsiTeki(sha);
+  const p = povzemi(teki, poteki);
   // Ponovitev označi .github/workflows/testi.yml z »::warning::Ponovitev (1x) padlih testov: …«; druge opombe
   // (npr. GitHubova opozorila o zastarelih akcijah) niso nestabilni testi.
   p.nestabilni = p.nestabilni.filter((t) => {
@@ -115,18 +137,18 @@ function main(argv) {
     }
   });
   if (argv.includes("--json")) {
-    const kratko = (t) => ({ ime: t.name, sklep: t.conclusion, povezava: t.html_url, opombe: t.opombe });
+    const kratko = (t) => ({ ime: t.name, potek: t.potek, sklep: t.conclusion, povezava: t.html_url, opombe: t.opombe });
     console.log(JSON.stringify({ sha, pr: pr?.number ?? null, zdruzljivost: pr?.mergeable_state ?? null, stanje: p.stanje, skupaj: p.skupaj,
-      padli: p.padli.map(kratko), tece: p.tece.map((t) => t.name), preklicani: [...p.preklicani, ...p.zaradiPreklica].map((t) => t.name),
+      padli: p.padli.map(kratko), tece: p.tece.map(polnoIme), preklicani: [...p.preklicani, ...p.zaradiPreklica].map(polnoIme),
       nestabilni: p.nestabilni.map(kratko) }, null, 2));
   } else {
     console.log(`${pr ? `PR #${pr.number} · ` : ""}commit ${sha.slice(0, 10)} · ${p.skupaj} preizkusov`);
     if (pr) console.log(`Združljivost: ${pr.mergeable_state} (behind/dirty = najprej uskladi z main)`);
     console.log(OPIS[p.stanje === "preklicano" && pr ? "preklicanoPR" : p.stanje]);
-    for (const t of p.padli) console.log(`  ✗ ${t.potek ? `${t.potek} / ` : ""}${t.name} (${t.conclusion}) ${t.html_url}`);
-    if (p.tece.length) console.log(`  … še teče: ${p.tece.map((t) => t.name).join(", ")}`);
+    for (const t of p.padli) console.log(`  ✗ ${polnoIme(t)} (${t.conclusion}) ${t.html_url}`);
+    if (p.tece.length) console.log(`  … še teče: ${p.tece.map(polnoIme).join(", ")}`);
     const prek = [...p.preklicani, ...p.zaradiPreklica];
-    if (prek.length) console.log(`  ○ preklicano: ${prek.map((t) => t.name).join(", ")}`);
+    if (prek.length) console.log(`  ○ preklicano: ${prek.map(polnoIme).join(", ")}`);
     for (const t of p.nestabilni) {
       console.log(`  ! nestabilen test v ${t.name} (uspel šele v ponovitvi, docs/pregled.md §1):`);
       for (const o of t.opombe) console.log(`      ${o}`);
