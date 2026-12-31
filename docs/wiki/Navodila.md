@@ -9,13 +9,13 @@ tags: [wiki/zacetek]
 [Domov](Domov.md) › Začetek
 
 > [!summary] Na kratko
-> - **125** navodil, ki **veljajo zdaj**, po temah, z datumom in povezavo na odločitev (zakaj, kdo je potrdil, dokaz).
+> - **126** navodil, ki **veljajo zdaj**, po temah, z datumom in povezavo na odločitev (zakaj, kdo je potrdil, dokaz).
 > - Zamenjana navodila so na dnu pod »Ne velja več«; pri vsakem piše, s čim so zamenjana.
 > - Kjer odločitev vsebuje tudi **razlago koordinatorja**, je ta napisana ločeno in ni beseda j.
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 165 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 20:08 UTC, odtis virov `9e0b4c91ab`.
+> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:52 UTC, odtis virov `78970eeb4a`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je
@@ -127,6 +127,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
+| Prevod v angleščino se objavi takoj po združitvi; vse drugo ponoči *Razlaga koordinatorja (ne beseda j):* Oznaka [nujno] in združevanje delov v čim manj objav sta izvedba koordinatorja. | 30. 12. 2026 | [ADR-000167](odlocitve/ADR-000167.md) |
 | Objava samo ponoči med 3. in 5. uro (Ljubljana), za vse niti obeh profilov; `[nujno]` in ročni zagon takoj; vrnitev na prejšnjo različico z enim klikom | 10. 12. 2026 | [ADR-000111](odlocitve/ADR-000111.md), [B10](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Produkcijske spremembe se uvajajo postopno, z možnostjo hitre vrnitve na prejšnjo različico *Razlaga koordinatorja (ne beseda j):* združljivo z eno nočno objavo (ADR-000111) – postopnost dajejo stikala, ki so privzeto izklopljena (ADR-000044), vrnitev pa postopek v docs/objava.md | 26. 11. 2026 | [ADR-000159](odlocitve/ADR-000159.md) |
 
@@ -220,6 +221,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Prej | Zamenjano z |
 |---|---|
+| [ADR-000166](odlocitve/ADR-000166.md) Samo 30. 12. 2026: omejitev na 2 pomočnika ne velja v nobeni niti (30. 12. 2026) | preklicano brez naslednice |
 | [ADR-000125](odlocitve/ADR-000125.md) Izboljšave v kodi samo zapisane v wikiju, združitev na kartici (22. 12. 2026) | [ADR-000144](odlocitve/ADR-000144.md) Manj kartic: preverjen popravek kode se združi brez kartice (30. 12. 2026) |
 | [ADR-000124](odlocitve/ADR-000124.md) Brez omejitve števila pomočnikov (21. 12. 2026) | [ADR-000143](odlocitve/ADR-000143.md) Največ 2 pomočnika naenkrat na nit (29. 12. 2026) |
 | [ADR-000112](odlocitve/ADR-000112.md) Koordinator B objavlja takoj po zelenih testih (10. 12. 2026) | [ADR-000111](odlocitve/ADR-000111.md) Objava samo ponoči med 3. in 5. uro (10. 12. 2026) |

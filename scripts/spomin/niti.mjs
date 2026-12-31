@@ -72,7 +72,13 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
     if (!n) neujeto.push(iskano);
   }
   for (const k of ["stanje", "profil", "podrocje", "lastnik", "rok"]) if (vnosi[k]) meta[k] = [].concat(vnosi[k])[0];
-  for (const k of ["pr", "adr"]) if (vnosi[k]) meta[k] = [...new Set([...(Array.isArray(meta[k]) ? meta[k] : meta[k] ? [meta[k]] : []), ...[].concat(vnosi[k])])];
+  if (vnosi.adr) meta.adr = [...new Set([].concat(meta.adr || [], vnosi.adr))];
+  if (vnosi.pr) {
+    // Polje pr so samo številke: »#12 združen« pregledi iščejo kot PR z imenom »12 združen« in ga ne najdejo nikoli.
+    const slab = [].concat(vnosi.pr).find((x) => !/^#?\d+$/.test(String(x).trim()));
+    if (slab !== undefined) throw new Error(`NEVELJAVNO\n--pr »${slab}«: napiši samo številko; kaj se je s PR zgodilo, sodi v --opravljeno ali --test`);
+    meta.pr = [...new Set([].concat(meta.pr || [], vnosi.pr).map((x) => (String(x).match(/^\s*#?(\d+)/) || [])[1]).filter(Boolean))];
+  }
   if (g) {
     meta.veja = g.veja; meta.commit = g.commit;
     const n = g.spremenjene.length;

@@ -102,6 +102,18 @@ test("varovalke: dve imeni z isto datoteko se ne prepišeta, dnevnik in nit se n
   assert.match(naZivi("docs/wiki/spomin/niti/arhiv/delo-dnevnik.md"), /nit: Delo dnevnik/);
 });
 
+test("varovalke: --pr sprejme samo številko in počisti stare vrednosti z besedilom", () => {
+  const a = klon("pr-stevilka");
+  assert.equal(sp(a, ["zapisi", "Nit s PR", ...NIT, "--pr", "#12", "--pr", "13"]).koda, 0);
+  const pot = "docs/wiki/spomin/niti/nit-s-pr.md";
+  assert.deepEqual(razcleni(naZivi(pot)).meta.pr, ["12", "13"]);
+  const slab = sp(a, ["zapisi", "Nit s PR", "--pr", "#14 združen e9b8ef06"]);
+  assert.notEqual(slab.koda, 0); assert.match(slab.izpis, /samo številko/);
+  assert.deepEqual(razcleni(naZivi(pot)).meta.pr, ["12", "13"]);
+  const star = naZivi(pot).replace(/^pr: .*$/m, 'pr: ["#12 CI teče", "13", "#12"]');
+  assert.deepEqual(razcleni(posodobi(star, "Nit s PR", { pr: ["15"] }).besedilo).meta.pr, ["12", "13", "15"]);
+});
+
 test("varovalke: ponovljen izid testa ostane, --reseno zapre natanko eno stvar", () => {
   let b = null;
   for (const [i, t] of ["zelen", "rdeč", "zelen", "zelen"].entries()) b = posodobi(b, "N", { narocilo: "x", naslednji: "y", test: t }, { cas: `2026-12-01T10:0${i}Z` }).besedilo;
