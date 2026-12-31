@@ -31,7 +31,7 @@ Of all the integer powers only one survives, and the radius disappears.
 **2. Cauchy's theorem.** **Theorem.** If $f$ is holomorphic on a simple closed curve $C$ and everywhere in its interior, then
 $$\oint_C f(z)\,dz = 0.$$
 
-**Derivation** (for continuous $f'$). With $f = u + iv$ we have $f\,dz = (u\,dx - v\,dy) + i(v\,dx + u\,dy)$. Green's theorem gives surface integrals of the functions $-v_x - u_y$ and $u_x - v_y$. By the Cauchy–Riemann equations both are zero. $\square$
+**Derivation** (for continuous $f'$). With $f = u + iv$ we have $f\,dz = (u\,dx - v\,dy) + i(v\,dx + u\,dy)$. Green's theorem gives double integrals of the functions $-v_x - u_y$ and $u_x - v_y$. By the Cauchy–Riemann equations both are zero. $\square$
 
 Consequence: we may move a closed curve continuously and the value of the integral does not change, as long as we do not cross a point where $f$ is not holomorphic while moving it.
 

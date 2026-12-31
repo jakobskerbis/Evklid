@@ -239,7 +239,7 @@ Service: $200 \cdot 0.095 = 19$ euros; in total $11 + 19 = 30$ euros.
 
 ## Pogoste napake
 
-- **“The call chooses the static type.”** Wrong reasoning: `Product i` is a product, so `i.price()` comes from `Product`. For overridden methods the object decides. The static type only decides *whether* the call compiles and which signature applies.
+- **“The static type chooses the method.”** Wrong reasoning: `Product i` is a product, so `i.price()` comes from `Product`. For overridden methods the object decides. The static type only decides *whether* the call compiles and which signature applies.
 - **Overloading instead of overriding.** `double price(int quantity)` in the subclass does not override `double price()` but adds a new method; the call `i.price()` stays the old one. The annotation `@Override` catches this kind of mistake at compile time.
 - **Dynamic choice by argument.** As in Example 3: `price(s)` with `Customer s = new Regular()` does not choose `price(Regular)`. The compiler chooses an overloaded method from the static types of the arguments.
 - **Instantiating an abstract class or an interface.** `new Investment(100, 0.03)` does not compile. We create a concrete subclass, but the variable can have the type `Investment`.

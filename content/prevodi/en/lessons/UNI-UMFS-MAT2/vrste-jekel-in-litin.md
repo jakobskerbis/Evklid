@@ -249,7 +249,7 @@ Justify why X5CrNi18-10 is stainless, non-magnetic and cannot be hardened by que
 3. Because it stays austenitic at all temperatures, there is no transformation to martensite on cooling; moreover, it has only $0.05\,\%$ C. Quenching does not harden it; we can strengthen it only by cold working.
 4. X20Cr13 has no nickel; at high temperature it is austenitic, at room temperature it consists of ferrite and carbides. On rapid cooling the austenite transforms to martensite; $0.20\,\%$ C gives sufficient hardness.
 5. Ferrite and martensite are ferromagnetic, so X20Cr13 is magnetic.
-6. Conclusion: chromium determines the corrosion resistance, while the microstructure is determined by the ratio between the elements that stabilise austenite (Ni, C, N, Mn) and those that stabilise ferrite (Cr, Mo, Si). This is shown by the Schaeffler diagram (In more depth).
+6. Conclusion: chromium determines the corrosion resistance, while the microstructure is determined by the ratio between the elements that stabilise austenite (Ni, C, N, Mn) and those that stabilise ferrite (Cr, Mo, Si). This is shown by the Schaeffler diagram (More precisely).
 
 ## Drugače: Z analogijo
 

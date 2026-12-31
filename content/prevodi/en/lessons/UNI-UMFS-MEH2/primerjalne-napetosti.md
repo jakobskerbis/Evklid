@@ -54,7 +54,7 @@ It agrees with measurements on ductile metals better than Tresca. Hydrostatic pr
 
 *Preveri:* uniaxial tension $\sigma_1 = \sigma$, $\sigma_2 = \sigma_3 = 0$. What does the formula give? (Odgovor: $\sqrt{\tfrac12 (\sigma^2 + \sigma^2)} = \sigma$, as it must.)
 
-**Step 7: bending and torsion together.** In a shaft a normal stress $\sigma$ (bending) and a shear stress $\tau$ (torsion) act in the same fibre, while the other normal stress is $0$. The principal stresses need not be calculated separately, because the general formulas simplify (the derivation is in the section “In more depth”):
+**Step 7: bending and torsion together.** In a shaft a normal stress $\sigma$ (bending) and a shear stress $\tau$ (torsion) act in the same fibre, while the other normal stress is $0$. The principal stresses need not be calculated separately, because the general formulas simplify (the derivation is in the section “More precisely”):
 
 $$\sigma_{\mathrm{eq,M}} = \sqrt{\sigma^2 + 3\tau^2}$$
 
@@ -115,7 +115,7 @@ $\sigma_{\mathrm{eq,T}} = \sigma_1 - \sigma_3$, $\quad \sigma_{\mathrm{eq,M}} = 
 3. Von Mises: $\sigma_{\mathrm{eq,M}} = \sqrt{\tfrac{1}{2}\left[22.5^2 + 22.5^2 + 45^2\right]} \approx 38.97\,\mathrm{MPa}$.
 4. Safety according to Tresca: $\nu_{\mathrm{T}} = \dfrac{300}{45} \approx 6.67$.
 5. Safety according to von Mises: $\nu_{\mathrm{M}} = \dfrac{300}{38.97} \approx 7.70$.
-6. Answer: $\nu_{\mathrm{T}} \approx 6.7$ and $\nu_{\mathrm{M}} \approx 7.7$. The siphon is safe with a large margin. Anyone who took $\sigma_1 - \sigma_2$ in Tresca would get a safety factor twice too large.
+6. Answer: $\nu_{\mathrm{T}} \approx 6.7$ and $\nu_{\mathrm{M}} \approx 7.7$. The siphon is safe with a large margin. Anyone who took $\sigma_1 - \sigma_2$ in Tresca would get a safety factor twice as large as it should be.
 
 ### Example 3 (harder): how much torque the shaft of a food processor can carry
 

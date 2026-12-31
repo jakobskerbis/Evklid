@@ -106,9 +106,9 @@ The line of ice rises more than the line of water, so the intersection moves to 
 
 Let the point slide along the boundary between $\alpha$ and $\beta$. Since the potentials stay equal, their changes are equal too.
 
-**Derivation (Clapeyron equation).** From $\mathrm{d}\mu^\alpha = \mathrm{d}\mu^\beta$ it follows that $-S^\alpha\,\mathrm{d}T + V^\alpha\,\mathrm{d}p = -S^\beta\,\mathrm{d}T + V^\beta\,\mathrm{d}p$ (molar quantities). We rearrange to $\mathrm{d}p/\mathrm{d}T = \Delta_\mathrm{fr}S/\Delta_\mathrm{fr}V$. A transition at equilibrium is reversible, so $\Delta_\mathrm{fr}S = \Delta_\mathrm{fr}H/T$ and
+**Derivation (Clapeyron equation).** From $\mathrm{d}\mu^\alpha = \mathrm{d}\mu^\beta$ it follows that $-S^\alpha\,\mathrm{d}T + V^\alpha\,\mathrm{d}p = -S^\beta\,\mathrm{d}T + V^\beta\,\mathrm{d}p$ (molar quantities). We rearrange to $\mathrm{d}p/\mathrm{d}T = \Delta_\mathrm{trs}S/\Delta_\mathrm{trs}V$. A transition at equilibrium is reversible, so $\Delta_\mathrm{trs}S = \Delta_\mathrm{trs}H/T$ and
 
-$$\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta_\mathrm{fr}H}{T\,\Delta_\mathrm{fr}V}.$$
+$$\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta_\mathrm{trs}H}{T\,\Delta_\mathrm{trs}V}.$$
 
 The equation is **exact** and holds for every boundary between two phases of a pure substance; the label tr stands for transition. Let us check ice: $\Delta_\mathrm{fus}H = 6010\,\mathrm{J/mol}$, and the volume decreases by $1.63\,\mathrm{cm^3/mol}$ on melting. The gradient is
 
@@ -301,7 +301,7 @@ $$F = C - P + 2$$
 - **Pure substance:** region $F = 2$, boundary $F = 1$, triple point $F = 0$.
 - **The Clapeyron equation** is exact for every boundary:
 
-$$\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta_\mathrm{fr}H}{T\,\Delta_\mathrm{fr}V}$$
+$$\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta_\mathrm{trs}H}{T\,\Delta_\mathrm{trs}V}$$
 
 - **The Clausius–Clapeyron equation** holds for a transition to vapour (ideal vapour, volume of the liquid neglected, constant enthalpy):
 
@@ -352,11 +352,11 @@ State precisely the condition for equilibrium between two phases of a pure subst
 **Rešitev:**
 
 1. Condition: at the same $T$ and $p$, $\mu^\alpha(T, p) = \mu^\beta(T, p)$. Along the boundary it holds at every point, so $\mathrm{d}\mu^\alpha = \mathrm{d}\mu^\beta$.
-2. For a pure substance $\mathrm{d}\mu = -S_\mathrm{m}\,\mathrm{d}T + V_\mathrm{m}\,\mathrm{d}p$. We substitute for both phases and get $\Delta_\mathrm{fr}V\,\mathrm{d}p = \Delta_\mathrm{fr}S\,\mathrm{d}T$.
-3. At equilibrium $\Delta_\mathrm{fr}G = 0$, so $\Delta_\mathrm{fr}S = \Delta_\mathrm{fr}H/T$. It follows that $\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{fr}H}{T\,\Delta_\mathrm{fr}V}$, with no approximations.
-4. For a transition to vapour we neglect the volume of the condensed phase: $\Delta_\mathrm{fr}V \approx V_\mathrm{m}(\mathrm{g})$.
-5. The vapour is ideal, $V_\mathrm{m}(\mathrm{g}) = RT/p$. We get $\dfrac{1}{p}\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{fr}H}{RT^2}$; the left-hand side is $\mathrm{d}\ln p/\mathrm{d}T$.
-6. The enthalpy is constant, so we integrate $\int T^{-2}\,\mathrm{d}T = -1/T$: $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{fr}H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$.
+2. For a pure substance $\mathrm{d}\mu = -S_\mathrm{m}\,\mathrm{d}T + V_\mathrm{m}\,\mathrm{d}p$. We substitute for both phases and get $\Delta_\mathrm{trs}V\,\mathrm{d}p = \Delta_\mathrm{trs}S\,\mathrm{d}T$.
+3. At equilibrium $\Delta_\mathrm{trs}G = 0$, so $\Delta_\mathrm{trs}S = \Delta_\mathrm{trs}H/T$. It follows that $\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{trs}H}{T\,\Delta_\mathrm{trs}V}$, with no approximations.
+4. For a transition to vapour we neglect the volume of the condensed phase: $\Delta_\mathrm{trs}V \approx V_\mathrm{m}(\mathrm{g})$.
+5. The vapour is ideal, $V_\mathrm{m}(\mathrm{g}) = RT/p$. We get $\dfrac{1}{p}\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{trs}H}{RT^2}$; the left-hand side is $\mathrm{d}\ln p/\mathrm{d}T$.
+6. The enthalpy is constant, so we integrate $\int T^{-2}\,\mathrm{d}T = -1/T$: $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{trs}H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$.
 7. Measurements: we plot $\ln p$ against $1/T$ and draw a straight line through all five points. The enthalpy of sublimation is $-R$ times the gradient. If the points deviate systematically from the line, the enthalpy is not constant or another crystal form has appeared in between.
 
 ### Task 3
@@ -486,14 +486,14 @@ G | Gibbs energy | | kJ
 \mu | chemical potential | | kJ/mol | pure substance: Gibbs energy of one mole
 \alpha, \beta | labels of two phases in contact | | –
 n | amount of substance | | mol
-\Delta_\mathrm{fr} | change in a phase transition (per mole) | | | $\Delta_\mathrm{fr}H$: enthalpy, $\Delta_\mathrm{fr}V$: volume of transition
+\Delta_\mathrm{trs} | change in a phase transition (per mole) | | | $\Delta_\mathrm{trs}H$: enthalpy, $\Delta_\mathrm{trs}V$: volume of transition
 \Delta_\mathrm{vap} | change in vaporisation (per mole) | | | $\Delta_\mathrm{vap}H$: enthalpy of vaporisation
 \Delta_\mathrm{sub} | change in sublimation (per mole) | | | at the triple point the sum of those for fusion and vaporisation
 \Delta_\mathrm{fus} | change in melting (per mole) | | | $\Delta_\mathrm{fus}H$: enthalpy of fusion
 \Delta | change or difference | | | $\Delta p$: additional external pressure
 H | enthalpy | | kJ/mol
 S | entropy (per mole) | | J\,mol^{-1}\,K^{-1}
-V | volume | | m^3 | $V^\alpha$ and $\Delta_\mathrm{fr}V$: per mole
+V | volume | | m^3 | $V^\alpha$ and $\Delta_\mathrm{trs}V$: per mole
 V_\mathrm{m} | molar volume | V_\mathrm{m} = \frac{V}{n} | m^3/mol
 R | universal gas constant | | J\,mol^{-1}\,K^{-1} | $8.314$
 :::

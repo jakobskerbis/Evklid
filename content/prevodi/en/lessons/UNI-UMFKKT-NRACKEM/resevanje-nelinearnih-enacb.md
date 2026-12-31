@@ -53,7 +53,7 @@ $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.$$
 
 Near the point of contact the tangent fits the graph well, so its intersection with the axis is often almost the zero. For our $f$ we have $f'(t) = 10\,e^{-t/2}\left(1 - \frac{t}{2}\right)$. From $t_0 = 8$ we get $t_1 \approx 7.0268$, $t_2 \approx 7.1519$, $t_3 \approx 7.1543$, which is already correct to four decimal places.
 
-But Newton's method has its price. It needs the derivative, has no trapping interval and can fail.
+But Newton's method has its price. It needs the derivative, has no bracketing interval and can fail.
 
 :::premisli
 What happens if we start Newton's method at $t_0 = 2$, right at the peak of the concentration?
@@ -239,7 +239,7 @@ Derive Newton's iteration formula from the equation of the tangent. Then state p
 3. If $f'(x_n) \ne 0$, we divide: $x_{n+1} - x_n = -\frac{f(x_n)}{f'(x_n)}$, so $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.
 4. Bisection: if $f$ is continuous on $[a, b]$ and $f(a)\,f(b) < 0$, then by Bolzano's theorem there is a zero $r \in (a, b)$. In every step we keep the half on which the sign still changes, so the conditions also hold on the new interval and the zero stays trapped.
 5. Error estimate: after $n$ steps the width of the interval is $\frac{b-a}{2^n}$, and its midpoint is at most $\frac{b-a}{2^{n+1}}$ away from the zero. This bound tends to $0$, so bisection converges for every such function, and it does so linearly.
-6. Newton has no trapping interval: the approximation depends only on the tangent at one point. If $f'(x_n) = 0$ and $f(x_n) \neq 0$, the tangent does not cross the axis and the formula divides by zero; if $f'(x_n)$ is small, the approximation flies far away and may converge to another zero or not at all.
+6. Newton has no bracketing interval: the approximation depends only on the tangent at one point. If $f'(x_n) = 0$ and $f(x_n) \neq 0$, the tangent does not cross the axis and the formula divides by zero; if $f'(x_n)$ is small, the approximation flies far away and may converge to another zero or not at all.
 7. Conclusion: the quadratic convergence of Newton's method is guaranteed only in a sufficiently small neighbourhood of a simple zero ($f'(r) \ne 0$, $f$ twice continuously differentiable). That is why a program needs a maximum number of steps, and the initial approximation is often found by bisection.
 
 ### Task 3

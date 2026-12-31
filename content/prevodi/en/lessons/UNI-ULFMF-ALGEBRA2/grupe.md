@@ -103,7 +103,7 @@ The order is the $\operatorname{lcm}$ of the lengths of the disjoint cycles; a c
 
 **Rešitev:**
 
-1. $\sigma\tau$, the point $1$: $\tau$ sends it to $2$, $\sigma$ sends the two to $4$; so $1 \mapsto 4$. The point $4$: $\tau$ to $5$, $\sigma$ to $1$; so $4 \mapsto 1$.
+1. $\sigma\tau$, the point $1$: $\tau$ sends it to $2$, $\sigma$ sends the 2 to $4$; so $1 \mapsto 4$. The point $4$: $\tau$ to $5$, $\sigma$ to $1$; so $4 \mapsto 1$.
 2. The point $2$: $\tau$ to $1$, $\sigma$ to $3$; the point $3$: $\tau$ to $4$, $\sigma$ to $2$. The point $5$: $\tau$ to $3$, $\sigma$ to $5$, so it is fixed. It follows that $\sigma\tau = (1\;4)(2\;3)$.
 3. In the same way $\tau\sigma = (1\;4)(2\;5)$. Since $\sigma\tau \ne \tau\sigma$, $S_5$ is not commutative.
 4. Order: cycles of lengths $3$ and $2$ give $\operatorname{lcm}(3, 2) = 6$.

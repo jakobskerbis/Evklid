@@ -193,7 +193,7 @@ A static element with a bounded input always gives a bounded output. A dynamic s
 
 **Theorem.** Let $G$ be a proper rational function in lowest terms. The system is stable if and only if **all** poles have a negative real part.
 
-**Proof.** Let us write $G(s) = c + G_1(s)$, where $c$ is a constant and the numerator of $G_1$ has a lower degree than the denominator. The constant has no effect on stability. By partial fraction decomposition, the original $g(t)$ of the function $G_1$ is a sum of terms of the form $A\,t^k e^{pt}$, where $p$ is a pole. The output is then a convolution
+**Proof.** Let us write $G(s) = c + G_1(s)$, where $c$ is a constant and the numerator of $G_1$ has a lower degree than the denominator. The constant has no effect on stability. By partial fraction decomposition, the inverse transform $g(t)$ of the function $G_1$ is a sum of terms of the form $A\,t^k e^{pt}$, where $p$ is a pole. The output is then a convolution
 
 $$y(t) = c\,u(t) + \int_0^t g(\tau)\,u(t - \tau)\,d\tau$$
 
@@ -586,7 +586,7 @@ p_{1,2} | poles of a second-order system | p_{1{,}2} = -\sigma \pm \mathrm{j}\om
 \omega_d | angular frequency of the damped oscillation | \omega_d = \omega_0\sqrt{1 - \zeta^2} | rad/s
 t_p | time of the first peak | t_p = \frac{\pi}{\omega_d} | s
 M_p | overshoot | M_p = e^{-\pi\sigma/\omega_d} | –
-g | original of the function $G_1$ (impulse response) | |
+g | inverse transform of the function $G_1$ (impulse response) | |
 e | base of the natural logarithm | | – | approximately $2.718$
 c | constant part of the transfer function | |
 \mathrm{j} | imaginary unit | \mathrm{j}^2 = -1 | –

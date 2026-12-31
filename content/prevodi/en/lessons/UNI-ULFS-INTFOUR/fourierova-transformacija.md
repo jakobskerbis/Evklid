@@ -76,7 +76,7 @@ podnapis: Spectrum of a pulse with half-duration a = {a}
 :::
 
 :::premisli
-A telecommunications channel sends bits as rectangular pulses. You want to double the transmission rate, so you shorten each pulse to a half. Predict what happens to the frequency band up to the first zero and to the value $F(0)$ if the height of the pulse stays the same.
+A telecommunications channel sends bits as rectangular pulses. You want to double the transmission rate, so you shorten each pulse to half its length. Predict what happens to the frequency band up to the first zero and to the value $F(0)$ if the height of the pulse stays the same.
 ---
 The band doubles, since the product of the duration and the first zero is constant. $F(0)$ halves: it equals the area of the pulse $\int f\,dt$. Faster transmission therefore does not come for free; you pay for it with a wider band.
 :::

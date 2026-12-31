@@ -253,7 +253,7 @@ A shaft with $\sigma_D = 240\,\mathrm{MPa}$, $N_D = 2 \cdot 10^6$ and $k = 8$. W
 3. $\sigma_a = 360\,\mathrm{MPa}$: $(240/360)^8 = (2/3)^8 \approx 0.039$, so $N \approx 7.8 \cdot 10^4$.
 4. $\sigma_a = 480\,\mathrm{MPa}$, twice $\sigma_D$: $N = 2 \cdot 10^6/256 \approx 7.8 \cdot 10^3$.
 
-The amplitude rose from $250$ to $480\,\mathrm{MPa}$, less than twofold, while the number of cycles fell almost two hundredfold.
+The amplitude rose from $250$ to $480\,\mathrm{MPa}$, less than twofold, while the number of cycles fell by a factor of almost 200.
 
 ## Preveri se
 

@@ -14,7 +14,7 @@ This is not just a curiosity. You need the distinction between countable and unc
 
 ## Razlaga
 
-**1. Sets of equal cardinality.** “Every student on their own seat, no seat empty” is exactly a **bijection** from relations and functions: a function that is injective (it maps different elements to different elements) and surjective (it hits every element of the codomain). The sets $A$ and $B$ have **equal cardinality** (are equinumerous), $A \sim B$ or $|A| = |B|$, if there is some bijection $f\colon A \to B$.
+**1. Sets of equal cardinality.** “Every student on their own seat, no seat empty” is exactly a **bijection**, which you know from relations and functions: a function that is injective (it maps different elements to different elements) and surjective (it hits every element of the codomain). The sets $A$ and $B$ have **equal cardinality** (are equinumerous), $A \sim B$ or $|A| = |B|$, if there is some bijection $f\colon A \to B$.
 
 Pay attention to the word *some*. For $A \sim B$ a single bijection is sufficient. To show that two sets do not have equal cardinality, you must show that **no** function is a bijection.
 

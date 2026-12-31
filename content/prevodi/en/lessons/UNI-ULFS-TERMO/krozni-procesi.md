@@ -75,7 +75,7 @@ The efficiency remains $0.585$, because it depends only on $\varepsilon$. The wo
 
 $$\eta_\mathrm{D} = 1 - \frac{1}{\varepsilon^{\kappa-1}} \cdot \frac{\varphi^\kappa - 1}{\kappa(\varphi - 1)}.$$
 
-For $\varphi > 1$ the second factor is greater than $1$ (see Task 2). At **the same** $\varepsilon$ the Diesel cycle is therefore worse than the Otto cycle; in practice it is better, because it may have a $\varepsilon$ almost twice as large.
+For $\varphi > 1$ the second factor is greater than $1$ (see Task 2). At **the same** $\varepsilon$ the Diesel cycle is therefore worse than the Otto cycle; in practice it is better, because it may have an $\varepsilon$ almost twice as large.
 
 **6. The Joule cycle** (gas turbine, called the Brayton cycle in English-language literature). Air flows through the machines continuously: compressor (1–2 adiabatic), combustion chamber (2–3 isobaric), turbine (3–4 adiabatic), heat rejection (4–1 isobaric). The **pressure ratio** is $r_p = \frac{p_2}{p_1}$ (denoted by $\pi$ in some places).
 

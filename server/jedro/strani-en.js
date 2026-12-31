@@ -42,15 +42,33 @@ function zamenjajDel(html, zacetek, konec, fn) {
   const a = html.indexOf(zacetek), b = a < 0 ? -1 : html.indexOf(konec, a + zacetek.length);
   return b < 0 ? html : html.slice(0, a) + fn(html.slice(a, b + konec.length)) + html.slice(b + konec.length);
 }
+/** Konec oznake, ki se začne pri a (narekovaji smejo vsebovati »>«); -1, če oznake ni ali se ne konča. */
+function konecOznake(html, a) {
+  if (!/^<!?\/?[a-z]/i.test(html.slice(a, a + 4))) return -1;
+  for (let i = a + 2; ; i++) {
+    const n = html.indexOf('"', i), k = html.indexOf(">", i);
+    if (k < 0) return -1;
+    if (n < 0 || k < n) return k + 1;
+    i = html.indexOf('"', n + 1);
+    if (i < 0) return -1;
+  }
+}
 const razrezi = (html) => {
   // Oznake in neprevedeni deli (skripte, slogi, ikone) kot celota.
-  const out = [];
-  const re = /<(script|style|svg)\b[\s\S]*?<\/\1>|<!?\/?[a-z](?:"[^"]*"|[^">])*>/gi;
+  const out = [], male = html.toLowerCase();
   let i = 0;
-  for (const m of html.matchAll(re)) {
-    if (m.index > i) out.push({ t: html.slice(i, m.index) });
-    out.push({ o: m[0], ikona: /^<svg/i.test(m[0]), vrstica: VRSTICNE.test(m[0]) || /^<svg/i.test(m[0]) });
-    i = m.index + m[0].length;
+  for (let a = html.indexOf("<"); a >= 0; a = html.indexOf("<", Math.max(i, a + 1))) {
+    const celota = /^<(script|style|svg)\b/.exec(male.slice(a, a + 8))?.[1];
+    const z = celota ? male.indexOf(`</${celota}>`, a) : -1;
+    const konec = z < 0 ? konecOznake(html, a) : z + celota.length + 3;
+    if (konec < 0) {
+      if (/^<!?\/?[a-z]/.test(male.slice(a, a + 4))) break; // oznaka brez konca: ostanek je besedilo
+      continue;
+    }
+    if (a > i) out.push({ t: html.slice(i, a) });
+    const o = html.slice(a, konec), ikona = celota === "svg";
+    out.push({ o, ikona, vrstica: ikona || VRSTICNE.test(o) });
+    i = konec;
   }
   if (i < html.length) out.push({ t: html.slice(i) });
   return out;
@@ -142,9 +160,9 @@ const LD = `<script type="application/ld+json">`;
 /** Angleška stran iz pripravljene slovenske (pot: naslov strani za povezave rel=alternate). */
 export function angleskaStran(html, pot) {
   const s = slovar();
-  let en = prevediStran(html, (k) => s[k]).replace(/<html([^>]*)lang="sl"/i, '<html$1lang="en"');
+  let en = zamenjajDel(prevediStran(html, (k) => s[k]), "<html", ">", (o) => o.replace('lang="sl"', 'lang="en"'));
   const naslov = `https://${BRAND.domain}${pot}`;
-  en = en.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${naslov}?l=en">`).replace(/(<meta property="og:url" content=")[^"]*"/i, `$1${naslov}?l=en"`).replace(/(<meta property="og:locale" content=")[^"]*"/i, '$1en_GB"');
+  en = zamenjajDel(en, '<link rel="canonical"', ">", () => `<link rel="canonical" href="${naslov}?l=en">`).replace(/(<meta property="og:url" content=")[^"]*"/i, `$1${naslov}?l=en"`).replace(/(<meta property="og:locale" content=")[^"]*"/i, '$1en_GB"');
   // Strukturirani podatki vprašanj (server/jedro/vidnost.js faqData) iz angleškega besedila.
   const vprasanjaEn = (j) => JSON.stringify(vprasanja(JSON.parse(j), en)).replace(/</g, "\\u003c");
   en = zamenjajDel(en, `${LD}{"@context":"https://schema.org","@type":"FAQPage"`, "</script>", (d) => `${LD}${vprasanjaEn(d.slice(LD.length, -"</script>".length))}</script>`);
@@ -155,8 +173,13 @@ export function angleskaStran(html, pot) {
 }
 const golo = (h) => brezOznak(h).replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
 function vprasanja(podatki, html) {
-  const vsa = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
-  return { ...podatki, inLanguage: "en", mainEntity: vsa.map(([, q, a]) => ({ "@type": "Question", name: golo(q), acceptedAnswer: { "@type": "Answer", text: golo(a) } })) };
+  const vsa = [];
+  for (const del of html.split("<details").slice(1)) {
+    const v = del.slice(del.indexOf(">") + 1).trimStart();
+    const q = v.indexOf("</summary>"), a = q < 0 ? -1 : v.indexOf("</details>", q);
+    if (v.startsWith("<summary>") && a > 0) vsa.push([v.slice("<summary>".length, q), v.slice(q + "</summary>".length, a)]);
+  }
+  return { ...podatki, inLanguage: "en", mainEntity: vsa.map(([q, a]) => ({ "@type": "Question", name: golo(q), acceptedAnswer: { "@type": "Answer", text: golo(a) } })) };
 }
 
 const kopije = new Map(); // zgoščena vrednost slovenske strani → angleška

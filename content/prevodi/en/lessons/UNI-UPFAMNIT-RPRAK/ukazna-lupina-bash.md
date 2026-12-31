@@ -14,7 +14,7 @@ Why does a computer scientist need this? Because data often do not come in a nic
 
 We start every section with a thought that seems self-evident but is wrong, and we correct it.
 
-### Wrong thought 1: “the command itself understands what I have typed”
+### Misconception 1: “the command itself understands what I have typed”
 
 **Definition.** A **shell** is a program that reads a command line, parses it and starts other programs. It is not part of the kernel of the operating system but an ordinary user process.
 
@@ -40,7 +40,7 @@ Files form a tree of directories with the root `/`. An **absolute path** starts 
 
 The basic commands we need: `pwd`, `cd`, `ls`, `cp`, `mv`, `rm`, `mkdir`, `cat`, `man` (the manual for any command) and the filters `head`, `tail`, `grep`, `cut`, `sort`, `uniq`, `wc`.
 
-### Wrong thought 2: “permissions are a property of the user”
+### Misconception 2: “permissions are a property of the user”
 
 In Linux it is the **file** that has permissions (more precisely, its inode), for three classes: the **owner** (u), the **group** (g) and **others** (o). Each class has three permissions:
 
@@ -60,7 +60,7 @@ No. The user can list the names in the directory but cannot get to the file, bec
 
 An important consequence: deleting a file is a change of the *directory*. You can delete a file without the `w` permission if you have `w` and `x` on the directory it is in.
 
-### Wrong thought 3: “output always goes to the screen”
+### Misconception 3: “output always goes to the screen”
 
 When it starts, every process gets three **file descriptors** (numbers of open streams):
 
@@ -88,7 +88,7 @@ By default $0$ is the keyboard, while $1$ and $2$ are the screen. **Redirections
 
 Redirections are carried out **from left to right**. So `command 2>&1 > f` is not the same as `command > f 2>&1`: in the first case stderr copies the old target of stdout (the screen), and only then do we redirect stdout to `f`.
 
-### Wrong thought 4: “a pipe is a temporary file”
+### Misconception 4: “a pipe is a temporary file”
 
 **Definition.** A **pipe** `command1 | command2` connects the stdout of the first process to the stdin of the second. Both processes run **at the same time**; the kernel keeps a small buffer between them. When it is full, the first process waits; when it is empty, the second waits.
 

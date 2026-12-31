@@ -97,7 +97,7 @@ $$L = \tfrac{1}{2}mR^2\dot\theta^2 + \tfrac{1}{2}mR^2\omega^2\sin^2\theta + mgR\
 
 $$\ddot\theta = \sin\theta\left(\omega^2\cos\theta - \frac{g}{R}\right)$$
 
-The second line is Lagrange's equation for $\theta$ divided by $mR^2$. The bead is at rest at the bottom, at the top and, if $\omega^2R > g$, at $\cos\theta_0 = \frac{g}{\omega^2R}$. The right-hand side multiplied by $mR^2$ is equal to $-\frac{\mathrm dV_{\mathrm{eff}}}{\mathrm d\theta}$. So the bead moves as if the hoop were at rest and it had the **effective potential energy**
+The second line is Lagrange's equation for $\theta$ divided by $mR^2$. The bead is at rest at the bottom, at the top and, if $\omega^2R > g$, at $\cos\theta_0 = \frac{g}{\omega^2R}$. The right-hand side multiplied by $mR^2$ is equal to $-\frac{\mathrm dV_{\mathrm{eff}}}{\mathrm d\theta}$. So the bead moves as if the hoop were at rest and the bead had the **effective potential energy**
 
 $$V_{\mathrm{eff}} = -mgR\cos\theta - \tfrac{1}{2}mR^2\omega^2\sin^2\theta$$
 

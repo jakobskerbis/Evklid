@@ -227,7 +227,7 @@ State precisely and derive Malus's law. Then prove Brewster's law $\tan\theta_B 
 3. The law of refraction with $\sin\theta_2 = \sin(90^\circ - \theta_1) = \cos\theta_1$ gives $n_1\sin\theta_B = n_2\cos\theta_B$, so $\tan\theta_B = n_2/n_1$.
 4. Perpendicularity: the reflected ray makes an angle $90^\circ - \theta_B$ with the boundary surface, the refracted ray (on the other side of the normal) an angle $90^\circ - \theta_2$. The angle between the rays is therefore $(90^\circ - \theta_B) + (90^\circ - \theta_2) = 180^\circ - (\theta_B + \theta_2) = 90^\circ$.
 5. Water–glass: $\tan\theta_B = 1.52/1.33 \approx 1.143$, so $\theta_B \approx 48.8^\circ$. The angle exists for every pair $n_1 \ne n_2$, since $\tan$ takes all positive values; since $n_2 > n_1$, there is no total internal reflection.
-6. Answer: $\theta_B \approx 48.8^\circ$; at this angle the light reflected from water onto glass is completely s-polarised.
+6. Answer: $\theta_B \approx 48.8^\circ$; at this angle the light reflected at the water–glass boundary is completely s-polarised.
 
 ### Task 3
 

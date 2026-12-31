@@ -102,7 +102,7 @@ $|\mathcal{P}(A)| = 2^{|A|}$
 2. We list them by size so as not to miss any. Size $0$: $\emptyset$. Size $1$: $\{a\}, \{b\}, \{c\}$. Size $2$: $\{a, b\}, \{a, c\}, \{b, c\}$. Size $3$: $\{a, b, c\}$.
 3. In total $1 + 3 + 3 + 1 = 8$, which agrees with step 1.
 4. Subsets with $a$: the decision for $a$ has already been made, two free decisions remain (for $b$ and $c$), so $2^2 = 4$. Indeed: $\{a\}, \{a, b\}, \{a, c\}, \{a, b, c\}$.
-5. Answer: $\mathcal{P}(A) = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}$; the element $a$ is contained in $4$ subsets, half of them all.
+5. Answer: $\mathcal{P}(A) = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}$; the element $a$ is contained in $4$ subsets, half of all of them.
 
 ### Example 3 (harder): proof of a law
 

@@ -464,7 +464,7 @@ where $\delta^3$ is the Dirac delta function. This term is not a computational d
 ~ The $z$ component of the curl is $\partial_xA_y - \partial_yA_x = -B$: the field is reversed.
 + $(-By, 0, 0)$
 - $(-By, Bx, 0)$
-~ Both terms contribute $B$ each, so the field is twice too strong. A factor of one half in front of the potential is also needed.
+~ Both terms contribute $B$ each, so the field is twice as strong as it should be. A factor of one half in front of the potential is also needed.
 - $(By, Bx, 0)$
 ~ The contributions cancel; this is the gradient of the function $Bxy$ and gives no field.
 > The potentials differ by the gradient of the function $\chi = -Bxy$, and the curl is $(0, 0, B)$ for both.

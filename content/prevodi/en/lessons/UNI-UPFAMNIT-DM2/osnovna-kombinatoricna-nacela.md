@@ -194,7 +194,7 @@ A network has $20$ weather stations connected by $42$ radio links. Each link con
 
 ### Task 3
 
-State the generalised pigeonhole principle precisely and prove it. Then justify that the bound in the principle cannot be improved, and derive the smallest number of objects you need for some one of $k$ boxes to be certain to contain at least $r$ objects.
+State the generalised pigeonhole principle precisely and prove it. Then justify that the bound in the principle cannot be improved, and derive the smallest number of objects you need for at least one of $k$ boxes to be certain to contain at least $r$ objects.
 
 **Rešitev:**
 

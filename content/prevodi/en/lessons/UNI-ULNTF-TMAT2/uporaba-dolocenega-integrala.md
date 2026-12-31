@@ -284,7 +284,7 @@ f | function (upper curve) | | | for a solid of revolution, the function being r
 g | function (lower curve) | | | the graph of f lies above the graph of g
 f' | derivative of the function f | | | determines the gradient of the curve
 x | independent variable
-d | sign of the differential (dx) in the integral
+d | symbol of the differential (dx) in the integral
 V | volume of the solid of revolution about the x axis | V = \pi \int_a^b f(x)^2\,dx
 L | arc length of the curve | L = \int_a^b \sqrt{1 + f'(x)^2}\,dx
 :::

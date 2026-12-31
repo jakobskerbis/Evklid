@@ -256,7 +256,7 @@ $\dfrac{M}{M_S} = \dfrac{a^3}{T^2}$ ($a$ in $\mathrm{au}$, $T$ in years), $\quad
 
 1. A parsec is the distance from which an astronomical unit is seen at an angle of $1''$. Therefore $a = 0.1250 \cdot 8277 \approx 1034.6$ (in $\mathrm{au}$).
 2. (a) We divide Kepler's third law by the equation for the Earth and the Sun. The mass is $\dfrac{1034.6^3}{16.05^2} \approx 4.30 \cdot 10^6$ solar masses.
-3. (b) Pericentre: $r_p = 1034.6 \cdot (1 - 0.8844) \approx 120$ (in $\mathrm{au}$), about four times further than Neptune is from the Sun.
+3. (b) Pericentre: $r_p = 1034.6 \cdot (1 - 0.8844) \approx 120$ (in $\mathrm{au}$), about four times as far as Neptune is from the Sun.
 4. We obtain the formula for $v_p$ from the one in Example 1 by writing $\sqrt{GM/a}$ as $2\pi a/T$. A year has $3.15576 \cdot 10^7\,\mathrm{s}$, so $\dfrac{2\pi a}{T} \approx 1.920 \cdot 10^3\,\mathrm{km/s}$.
 5. The square root is $\sqrt{1.8844/0.1156} \approx 4.037$. The speed at the pericentre is $v_p \approx 7.75 \cdot 10^3\,\mathrm{km/s}$, which is $2.6\,\%$ of the speed of light.
 6. (c) From observations we directly obtain the angle and the time, so the calculated speed is proportional to the distance $R_0$. With the estimate at that time it is $7.752 \cdot 8122/8277 \approx 7.61$ (in $10^3\,\mathrm{km/s}$).

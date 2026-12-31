@@ -108,7 +108,7 @@ Unix-like systems distinguish **permissions** for the owner, the group and other
 
 ### Example 1: the order in FCFS
 
-On a computer at an experiment three processes are ready at time $0$: the analysis of a spectrum needs $24\,\mathrm{ms}$, reading the detector $3\,\mathrm{ms}$ and writing to a file $3\,\mathrm{ms}$ of processor time. Calculate the average waiting time for FCFS if they arrive in the order analysis, reading, writing, and if they arrive in the reverse order of length.
+On a computer at an experiment three processes are ready at time $0$: the analysis of a spectrum needs $24\,\mathrm{ms}$, reading the detector $3\,\mathrm{ms}$ and writing to a file $3\,\mathrm{ms}$ of processor time. Calculate the average waiting time for FCFS if they arrive in the order analysis, reading, writing, and if they arrive in the order of increasing length (shortest first).
 
 **Podatki:** $b_\mathrm{A} = 24\,\mathrm{ms}$, $b_\mathrm{B} = 3\,\mathrm{ms}$, $b_\mathrm{Z} = 3\,\mathrm{ms}$, all arrive at $t = 0$
 **Iščemo:** the average waiting time $\bar{t}$ in both orders

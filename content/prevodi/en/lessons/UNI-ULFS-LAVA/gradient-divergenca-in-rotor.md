@@ -75,9 +75,9 @@ $$\operatorname{curl}(\nabla f) = \vec 0, \qquad \operatorname{div}(\operatornam
 
 **Proof.** The first component of $\operatorname{curl}(\nabla f)$ is $f_{zy} - f_{yz} = 0$ by Schwarz's theorem (the mixed derivatives are equal for $C^2$); the other two likewise. For the second identity: $\operatorname{div}(\operatorname{curl}\vec F) = (R_y - Q_z)_x + (P_z - R_x)_y + (Q_x - P_y)_z$; the terms cancel in pairs, for example $R_{yx} - R_{xy} = 0$. $\square$
 
-The field $\vec F$ is **potential** if there exists $\varphi$ with $\nabla\varphi = \vec F$; $\varphi$ is a **potential**. By the theorem a potential field has zero curl. The converse also holds, if the region is nice enough:
+The field $\vec F$ is a **potential field** if there exists $\varphi$ with $\nabla\varphi = \vec F$; $\varphi$ is a **potential**. By the theorem a potential field has zero curl. The converse also holds, if the region is nice enough:
 
-**Theorem.** If $\vec F$ is of class $C^1$ on $\mathbb R^3$ (or on a cuboid or a ball) and $\operatorname{curl}\vec F = \vec 0$, then $\vec F$ is potential. (The proof with a line integral follows in the next topic.)
+**Theorem.** If $\vec F$ is of class $C^1$ on $\mathbb R^3$ (or on a cuboid or a ball) and $\operatorname{curl}\vec F = \vec 0$, then $\vec F$ is a potential field. (The proof with a line integral follows in the next topic.)
 
 Two more rules: $\operatorname{div}(f\vec F) = \nabla f \cdot \vec F + f\operatorname{div}\vec F$ and the **Laplace operator** $\Delta f = \operatorname{div}(\nabla f) = f_{xx} + f_{yy} + f_{zz}$.
 
@@ -130,7 +130,7 @@ For small deformations the relative change in volume is $\frac{\Delta V}{V} = \o
 
 ### Example 3 (harder)
 
-The field $\vec F = (2xy + z^3,\; x^2 + 2yz,\; axz^2 + y^2)$ is given. Find $a$ such that $\vec F$ is potential, find the potential $\varphi$ with $\varphi(0, 0, 0) = 0$ and calculate $\operatorname{div}\vec F$ at the point $(1, -1, 2)$.
+The field $\vec F = (2xy + z^3,\; x^2 + 2yz,\; axz^2 + y^2)$ is given. Find $a$ such that $\vec F$ is a potential field, find the potential $\varphi$ with $\varphi(0, 0, 0) = 0$ and calculate $\operatorname{div}\vec F$ at the point $(1, -1, 2)$.
 
 **Podatki:** $\vec F = (2xy + z^3,\; x^2 + 2yz,\; axz^2 + y^2)$, $\varphi(0, 0, 0) = 0$, point $(1, -1, 2)$
 **Iščemo:** $a$, $\varphi$ and $\operatorname{div}\vec F(1, -1, 2)$
@@ -142,7 +142,7 @@ $\operatorname{curl}\vec F = (R_y - Q_z,\; P_z - R_x,\; Q_x - P_y)$; on $\mathbb
 **Rešitev:**
 
 1. The components of the curl: $R_y - Q_z = 2y - 2y = 0$; $P_z - R_x = 3z^2 - az^2$; $Q_x - P_y = 2x - 2x = 0$.
-2. The curl is zero exactly when $a = 3$. The field is of class $C^1$ on the whole of $\mathbb R^3$, so by the theorem it is then potential.
+2. The curl is zero exactly when $a = 3$. The field is of class $C^1$ on the whole of $\mathbb R^3$, so by the theorem it is then a potential field.
 3. From $\varphi_x = 2xy + z^3$, integrating with respect to $x$: $\varphi = x^2y + xz^3 + g(y, z)$.
 4. From $\varphi_y = x^2 + g_y = x^2 + 2yz$ it follows that $g_y = 2yz$, so $g = y^2z + h(z)$.
 5. From $\varphi_z = 3xz^2 + y^2 + h'(z) = 3xz^2 + y^2$ it follows that $h' = 0$, $h = C$; the condition at the origin gives $C = 0$.
@@ -177,7 +177,7 @@ $\operatorname{div}\vec v = 0$ (a rigid rotation does not compress the material)
 - **The gradient of a vector field or the divergence of a scalar.** The gradient acts on a scalar field and gives a vector; the divergence acts on a vector field and gives a scalar; the curl acts on a vector field and gives a vector. The expression $\operatorname{div} f$ for a scalar $f$ has no meaning.
 - **A direction that is not a unit vector.** For $\vec a = (2, -1, 2)$ we have $\nabla f \cdot \vec a = 18$, but the directional derivative is $6$. Always divide the direction by its length first.
 - **Signs in the curl.** The second component is $P_z - R_x$, not $R_x - P_z$. To be safe, expand the determinant along the first row with the signs $+, -, +$, or use the cyclic pattern $x \to y \to z$.
-- **“The curl is zero, so there is no circulation anywhere.”** The curl is a property of a point. The field $\left(\frac{-y}{x^2 + y^2}, \frac{x}{x^2 + y^2}, 0\right)$ has zero curl away from the $z$ axis, yet it circulates around the axis; it is not potential on this region (see “More precisely”).
+- **“The curl is zero, so there is no circulation anywhere.”** The curl is a property of a point. The field $\left(\frac{-y}{x^2 + y^2}, \frac{x}{x^2 + y^2}, 0\right)$ has zero curl away from the $z$ axis, yet it circulates around the axis; it is not a potential field on this region (see “More precisely”).
 - **A potential without checking the curl.** Integrating with respect to $x$, $y$, $z$ seems to “succeed” even for a non-potential field if you forget to check that $g_y$ matches. First calculate $\operatorname{curl}\vec F$.
 
 ## Povzetek
@@ -255,7 +255,7 @@ Imagine a landscape and a river.
 
 ## Drugače: Bolj natančno
 
-**The region matters.** The field $\vec F = \left(\frac{-y}{x^2 + y^2}, \frac{x}{x^2 + y^2}, 0\right)$ on $D = \mathbb R^3 \setminus \{\text{the axis } z\}$ has $\operatorname{curl}\vec F = \vec 0$, but it is not potential: the line integral along a circle around the $z$ axis is $2\pi$, while for a gradient it would be $0$. The theorem “rot $= 0$ ⇒ potential” holds on **simply connected** regions (every loop can be continuously shrunk to a point); because of the axis $D$ is not such a region.
+**The region matters.** The field $\vec F = \left(\frac{-y}{x^2 + y^2}, \frac{x}{x^2 + y^2}, 0\right)$ on $D = \mathbb R^3 \setminus \{\text{the axis } z\}$ has $\operatorname{curl}\vec F = \vec 0$, but it is not a potential field: the line integral along a circle around the $z$ axis is $2\pi$, while for a gradient it would be $0$. The theorem “rot $= 0$ ⇒ potential field” holds on **simply connected** regions (every loop can be continuously shrunk to a point); because of the axis $D$ is not such a region.
 
 **The Helmholtz decomposition.** A sufficiently nice field that decays sufficiently fast at infinity is the sum of an irrotational and a source-free part, $\vec F = \nabla\varphi + \operatorname{curl}\vec A$. The first part is determined by the divergence, the second by the curl.
 

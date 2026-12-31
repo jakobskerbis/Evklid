@@ -14,7 +14,7 @@ stanje: osnutek
   - $\mu^\alpha = \mu^\beta$
   - the stable phase is the one with the smallest $\mu$
 - Clapeyron equation
-  - $\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{fr}H}{T\,\Delta_\mathrm{fr}V}$
+  - $\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{trs}H}{T\,\Delta_\mathrm{trs}V}$
   - exact, also holds for melting
   - ice: the melting point falls under pressure
 - Clausius–Clapeyron equation

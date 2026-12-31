@@ -419,7 +419,7 @@ In a cylindrical region of empty space around the $z$ axis there is, to a first 
 
 ### Task 3
 
-a) Write down Maxwell's equations in empty space with sources and derive the continuity equation from them. b) Derive Poynting's theorem for empty space with sources. c) Justify whether this is true: “If in some region $\vec B = 0$ at every time, then $\vec E$ there is an electrostatic field that does not change with time.”
+a) Write down Maxwell's equations in empty space with sources and derive the continuity equation from them. b) Derive Poynting's theorem for empty space with sources. c) Justify whether this is true: “If in some region $\vec B = 0$ at every time, then in that region $\vec E$ is an electrostatic field that does not change with time.”
 
 **Rešitev:**
 

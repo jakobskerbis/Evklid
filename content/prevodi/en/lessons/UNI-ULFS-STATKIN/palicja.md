@@ -86,7 +86,7 @@ With the method of joints we have to “walk through” all the joints from the 
 4. Write the moment equation about the **Ritter point**: the intersection of the lines of action of the other two cut members. These two have no moment, so only the force you are looking for remains in the equation.
 5. If the other two members are parallel (there is no intersection), use the force equation perpendicular to them.
 
-The Ritter point may lie far from the panel you have cut, even at a support or outside the truss (in Task 1 of the section For the exam it is at the support $L_0$); this does not change the calculation. Each force you are looking for comes from its own equation, so an error is not carried forward as it can be with the method of joints.
+The Ritter point may lie far from the panel you have cut, even at a support or outside the truss (in Task 1 of the section “For the exam” it is at the support $L_0$); this does not change the calculation. Each force you are looking for comes from its own equation, so an error is not carried forward as it can be with the method of joints.
 
 :::premisli
 In a truss with horizontal top and bottom chords you cut the top chord, a diagonal and the bottom chord. Why can you not get the force in the diagonal from a single moment equation, and what do you do instead?

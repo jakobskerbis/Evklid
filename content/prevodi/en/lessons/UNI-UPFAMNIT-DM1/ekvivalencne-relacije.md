@@ -113,7 +113,7 @@ the kernel of a map $f$: $x \sim_f y \iff f(x) = f(y)$ is always an equivalence
 
 Two relations are given on the set of patients in a hospital. $x \approx y$: $x$ and $y$ have the same blood group in the ABO and Rh systems. $x \to y$: patient $y$ can receive red blood cells from donor $x$ (the antigens $\mathrm A$, $\mathrm B$, $\mathrm D$ on the red blood cells of $x$ are a subset of the antigens of $y$). Which relation is an equivalence? What is the largest possible number of classes? What kind of relation is the other one?
 
-**Podatki:** the ABO system (groups $\mathrm A$, $\mathrm B$, $\mathrm{AB}$, $0$), the Rh system (positive or negative), $x \to y \iff$ antigens of $x$ $\subseteq$ antigens of $y$
+**Podatki:** the ABO system (groups $\mathrm A$, $\mathrm B$, $\mathrm{AB}$, $\mathrm O$), the Rh system (positive or negative), $x \to y \iff$ antigens of $x$ $\subseteq$ antigens of $y$
 **Iščemo:** the properties of the relations $\approx$ and $\to$, the largest number of classes
 
 :::formula
@@ -125,7 +125,7 @@ equivalence: reflexive, symmetric, transitive; partial order: reflexive, antisym
 1. $\approx$ is the kernel of the map “patient $\mapsto$ blood group”, so it is an equivalence.
 2. There are $4 \cdot 2 = 8$ groups, so $\approx$ has at most $8$ classes (fewer if some group does not occur among the patients).
 3. $\to$ is reflexive ($S \subseteq S$) and transitive (inclusion is transitive).
-4. It is not symmetric: a donor with $0$ Rh$-$ has no antigens, so they can donate to a patient with $\mathrm A$ Rh$+$, but not the other way round.
+4. It is not symmetric: a donor with group $\mathrm O$ Rh$-$ has no antigens, so they can donate to a patient with group $\mathrm A$ Rh$+$, but not the other way round.
 5. It is not antisymmetric either: two *different* patients with the same group are related to each other in both directions. A reflexive and transitive relation is called a **preorder** (quasi-order).
 6. The connection: $x \to y$ and $y \to x$ hold at the same time if and only if $x \approx y$. When we “merge” the patients by $\approx$, $\to$ becomes a true partial order on the $8$ groups, the inclusion of sets of antigens.
 7. Answer: $\approx$ is an equivalence with at most $8$ classes; $\to$ is a preorder that becomes a partial order on the quotient set.

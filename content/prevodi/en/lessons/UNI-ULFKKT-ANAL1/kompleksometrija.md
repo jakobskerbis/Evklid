@@ -44,7 +44,7 @@ One step means one sharp jump. The titration therefore gives simply: $n(\mathrm{
 
 $$\alpha_{\mathrm{Y^{4-}}} = \frac{[\mathrm{Y^{4-}}]}{[\mathrm{EDTA}]'}, \qquad [\mathrm{EDTA}]' = [\mathrm{H_4Y}] + [\mathrm{H_3Y^-}] + [\mathrm{H_2Y^{2-}}] + [\mathrm{HY^{3-}}] + [\mathrm{Y^{4-}}]$$
 
-*Derivation:* the acid constants of EDTA are denoted by $K_1, \ldots, K_4$ (these are not the stepwise formation constants from above; $\mathrm{p}K_4 = 10.37$). They give $[\mathrm{HY^{3-}}] = \dfrac{[\mathrm{H^+}][\mathrm{Y^{4-}}]}{K_4}$, $[\mathrm{H_2Y^{2-}}] = \dfrac{[\mathrm{H^+}]^2[\mathrm{Y^{4-}}]}{K_3K_4}$ and so on. We insert these into the sum, $[\mathrm{Y^{4-}}]$ cancels, and after multiplying by $K_1K_2K_3K_4$ we obtain the expression in the section “In more detail”. The fraction depends only on the pH:
+*Derivation:* the acid constants of EDTA are denoted by $K_1, \ldots, K_4$ (these are not the stepwise formation constants from above; $\mathrm{p}K_4 = 10.37$). They give $[\mathrm{HY^{3-}}] = \dfrac{[\mathrm{H^+}][\mathrm{Y^{4-}}]}{K_4}$, $[\mathrm{H_2Y^{2-}}] = \dfrac{[\mathrm{H^+}]^2[\mathrm{Y^{4-}}]}{K_3K_4}$ and so on. We insert these into the sum, $[\mathrm{Y^{4-}}]$ cancels, and after multiplying by $K_1K_2K_3K_4$ we obtain the expression in the section “More precisely”. The fraction depends only on the pH:
 
 | pH | $\alpha_{\mathrm{Y^{4-}}}$ | $\log \alpha_{\mathrm{Y^{4-}}}$ |
 |---|---|---|

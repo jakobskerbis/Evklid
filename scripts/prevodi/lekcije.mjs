@@ -300,9 +300,9 @@ export function sestavi(src, prevodTxt) {
   return { md, napake };
 }
 // Vrstica samih števil (tabela, pisno računanje), ki je prevajalec ne dobi: 0,5 → 0.5. Seznam »1, 2« ali »1,2,3«, par »(1,2)« in
-// formule ostanejo.
+// formule ($…$) ostanejo.
 const decimalnePike = (s) => s.split(/(\$[^$]*\$)/).map((d, k) => (k % 2 ? d : d.replace(/(?<![\d,([{])(\d+),(\d+)(?![\d,])/g, "$1.$2"))).join("");
-// Je vrstica znotraj večvrstične $ … $$?
+// Je vrstica znotraj večvrstične $$ … $$?
 function mnogovrstica(v, i) {
   let n = 0;
   for (let k = 0; k <= i; k++) n += (v[k].match(/(?<!\\)\$\$/g) || []).length * (k < i ? 1 : 0);

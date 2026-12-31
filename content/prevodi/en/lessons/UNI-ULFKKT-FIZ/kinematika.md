@@ -83,9 +83,9 @@ $$y = x\tan\alpha - \frac{g x^2}{2v_0^2\cos^2\alpha}.$$
 
 For a throw from horizontal ground with landing at the same height:
 
-$$t_{\text{years}} = \frac{2v_0\sin\alpha}{g}, \qquad h_{\max} = \frac{v_0^2\sin^2\alpha}{2g}, \qquad D = \frac{v_0^2\sin 2\alpha}{g}.$$
+$$t_{\text{flight}} = \frac{2v_0\sin\alpha}{g}, \qquad h_{\max} = \frac{v_0^2\sin^2\alpha}{2g}, \qquad D = \frac{v_0^2\sin 2\alpha}{g}.$$
 
-*Derivation.* Landing: $y = 0$ gives $t(v_0\sin\alpha - \tfrac{1}{2}gt) = 0$, and the solution $t \ne 0$ is $t_{\text{years}}$. Highest point: $v_y = 0$ at $t = t_{\text{years}}/2$; we substitute this into $y(t)$ and obtain $h_{\max}$. Range: $D = v_0\cos\alpha \cdot t_{\text{years}} = 2v_0^2\sin\alpha\cos\alpha/g$. Since $\sin 2\alpha \le 1$ with equality at $2\alpha = 90^\circ$, the range is greatest at $\alpha = 45^\circ$, while the angles $\alpha$ and $90^\circ - \alpha$ give the same range. At the highest point $v_y = 0$, but the velocity is not zero: $v_x$ remains.
+*Derivation.* Landing: $y = 0$ gives $t(v_0\sin\alpha - \tfrac{1}{2}gt) = 0$, and the solution $t \ne 0$ is $t_{\text{flight}}$. Highest point: $v_y = 0$ at $t = t_{\text{flight}}/2$; we substitute this into $y(t)$ and obtain $h_{\max}$. Range: $D = v_0\cos\alpha \cdot t_{\text{flight}} = 2v_0^2\sin\alpha\cos\alpha/g$. Since $\sin 2\alpha \le 1$ with equality at $2\alpha = 90^\circ$, the range is greatest at $\alpha = 45^\circ$, while the angles $\alpha$ and $90^\circ - \alpha$ give the same range. At the highest point $v_y = 0$, but the velocity is not zero: $v_x$ remains.
 
 ### Circular motion and relative motion
 
@@ -136,18 +136,18 @@ $v = v_0 + at$, $s = v_0 t + \tfrac{1}{2}at^2$
 We throw a ball from horizontal ground with a speed of $20\,\mathrm{m/s}$ at an angle of $35^\circ$ to the horizontal. How long is the ball in the air, how high does it rise and how far away does it land? Neglect air resistance, $g = 9.81\,\mathrm{m/s^2}$.
 
 **Podatki:** $v_0 = 20\,\mathrm{m/s}$, $\alpha = 35^\circ$, the initial and final heights are equal, $g = 9.81\,\mathrm{m/s^2}$
-**Iščemo:** the time of flight $t_{\text{years}}$, the maximum height $h_{\max}$, the range $D$
+**Iščemo:** the time of flight $t_{\text{flight}}$, the maximum height $h_{\max}$, the range $D$
 
 :::formula
-$v_x = v_0\cos\alpha$, $v_{0y} = v_0\sin\alpha$; $t_{\text{years}} = \dfrac{2v_{0y}}{g}$, $h_{\max} = \dfrac{v_{0y}^2}{2g}$, $D = v_x\,t_{\text{years}}$
+$v_x = v_0\cos\alpha$, $v_{0y} = v_0\sin\alpha$; $t_{\text{flight}} = \dfrac{2v_{0y}}{g}$, $h_{\max} = \dfrac{v_{0y}^2}{2g}$, $D = v_x\,t_{\text{flight}}$
 :::
 
 **Rešitev:**
 
 1. The components of the motion are independent, so we resolve the initial velocity: $v_x = 20 \cdot \cos 35^\circ\,\mathrm{m/s} \approx 16.4\,\mathrm{m/s}$, $v_{0y} = 20 \cdot \sin 35^\circ\,\mathrm{m/s} \approx 11.5\,\mathrm{m/s}$.
-2. The ball lands when $y = 0$ again: $v_{0y}t - \tfrac{1}{2}gt^2 = 0$, so $t_{\text{years}} = 2v_{0y}/g = 2 \cdot 11.47 / 9.81\,\mathrm{s} \approx 2.34\,\mathrm{s}$.
+2. The ball lands when $y = 0$ again: $v_{0y}t - \tfrac{1}{2}gt^2 = 0$, so $t_{\text{flight}} = 2v_{0y}/g = 2 \cdot 11.47 / 9.81\,\mathrm{s} \approx 2.34\,\mathrm{s}$.
 3. At the highest point $v_y = 0$: $h_{\max} = v_{0y}^2/(2g) = 11.47^2 / (2 \cdot 9.81)\,\mathrm{m} \approx 6.71\,\mathrm{m}$.
-4. Horizontally the motion is uniform: $D = v_x t_{\text{years}} = 16.38\,\mathrm{m/s} \cdot 2.339\,\mathrm{s} \approx 38.3\,\mathrm{m}$.
+4. Horizontally the motion is uniform: $D = v_x t_{\text{flight}} = 16.38\,\mathrm{m/s} \cdot 2.339\,\mathrm{s} \approx 38.3\,\mathrm{m}$.
 5. Check: $D = v_0^2\sin 70^\circ / g = 400 \cdot 0.940 / 9.81\,\mathrm{m} \approx 38.3\,\mathrm{m}$.
 6. Answer: the ball is in the air for approximately $2.34\,\mathrm{s}$, rises to a height of approximately $6.71\,\mathrm{m}$ and lands approximately $38.3\,\mathrm{m}$ away.
 
@@ -375,7 +375,7 @@ a_t | tangential acceleration | a_t = \frac{\mathrm{d}v}{\mathrm{d}t} | m/s^2 | 
 a_r | radial acceleration | a_r = \frac{v^2}{R} | m/s^2 | in circular motion a_r = ω² r
 R | radius of curvature of the trajectory | | m
 t | time | | s
-t_{\text{years}} | time of flight | t_{\text{years}} = \frac{2v_0\sin\alpha}{g} | s
+t_{\text{flight}} | time of flight | t_{\text{flight}} = \frac{2v_0\sin\alpha}{g} | s
 x, y, z | position coordinates of the body | | m
 \dot{x}, \dot{y}, \dot{z} | velocity components (derivatives of the coordinates with respect to time) | | m/s
 x_0 | initial position | | m
@@ -384,7 +384,7 @@ x_0 | initial position | | m
 g | acceleration due to gravity | | m/s^2 | 9{,}81 m/s²
 h | height | | m
 h_{\max} | maximum height of the projectile | h_{\max} = \frac{v_0^2\sin^2\alpha}{2g} | m
-D | range | D = v_x\,t_{\text{years}} | m | greatest at 45°
+D | range | D = v_x\,t_{\text{flight}} | m | greatest at 45°
 \vec{u} | velocity of frame S' relative to frame S | | m/s
 \vec{e}_t | unit tangent vector | \vec{e}_t = \frac{\vec{v}}{v} | – | points in the direction of the velocity
 \vec{e}_n | unit normal vector | | – | points towards the centre of curvature
