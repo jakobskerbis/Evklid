@@ -509,7 +509,7 @@ f: 1/x | modra debelo | 3 .. 5,2
 ~ 1.20 | This is $\mu_0M$ and holds in a long rod. In a sphere you must subtract the demagnetising field.
 ~ 0.40 | This is the magnitude of $\mu_0H$, not $B$.
 ~ 1.60 | You added the demagnetising field; it points opposite to the magnetisation.
-> $B = \mu_0(H + M) = \mu_0\left(-\frac{M}{3} + M\right) = \frac{2}{3} \cdot 1.20 = 0.80$ (v $\mathrm T$).
+> $B = \mu_0(H + M) = \mu_0\left(-\frac{M}{3} + M\right) = \frac{2}{3} \cdot 1.20 = 0.80$ (in $\mathrm T$).
 
 :::simboli
 \vec B | magnetic flux density | \vec B = \nabla\times\vec A | T

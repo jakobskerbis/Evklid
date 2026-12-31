@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-9/newtonovi-zakoni.md
-sha256: 943b75332fd89a42fc7fb53500285df16cdf13bf703e276838fcd84ae796926e
+sha256: e1561ee5bf2e18e356e10ddbc1fddd53f96d6d8b552a2d8fb48b833da82a39ba
 Model: vektorski del je v prostoru `E` (trirazsežni evklidski prostor): lega r, hitrost v = r′, rezultanta F(t); 2. Newtonov
 zakon v obliki v′ = F/m (m > 0) je struktura `Gibanje`; 1. zakon je iz nje izpeljan, 3. zakon pa iz ohranitve skupne gibalne
 količine osamljenega para teles. Naloge so v eni razsežnosti: sile in pospeški so realna števila s predznakom (naprej oziroma

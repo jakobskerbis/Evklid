@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave.md
-sha256: 2bf12d454e9147c4398339de1840ab103b43746122346161ae476a9fd2009a49
+sha256: 0ded50ff9dd6c26a074e13433d2d089205fbe17199969ff2a5e9748bfc85468b
 Model: preslikava ℝⁿ → ℝⁿ v ortonormirani bazi je matrika `Matrix (Fin n) (Fin n) ℝ`, ⟨x, y⟩ je `x ⬝ᵥ y`, dolžina je `dol x` = √(x · x),
 transponiranka `Aᵀ`; na splošnem prostoru V je adjungiranka `LinearMap.adjoint`, sebiadjungirana preslikava `LinearMap.IsSymmetric`.
 `JeSeb A` in `JeOrt Q` sta definiciji iz lekcije, `LV A l`: l je lastna vrednost, `forma A x` = xᵀAx, `PD A`: forma je pozitivno
@@ -1340,7 +1340,7 @@ theorem n3_4 (a : ℝ) : Aa a *ᵥ ![1, 1, -2] = ![1 + a - 2 * a, a + 1 - 2 * a,
 
 /-- Naloga 3, korak 5.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#n3-5
-besedilo: »Vektorji $(1, 1, 1)$, $(1, -1, 0)$, $(1, 1, -2)$ so paroma pravokotni: $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$, $1 - 1 + 0 = 0$. Po normiranju (dolžine $\sqrt3$, $\sqrt2$, $\sqrt6$) so stolpci ortogonalne $Q$. Pri $a = 0$ je $A = I$ in je vsak vektor lasten.« -/
+besedilo: »Vektorji $(1, 1, 1)$, $(1, -1, 0)$, $(1, 1, -2)$ so paroma pravokotni: $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$, $1 - 1 + 0 = 0$. Po normiranju (dolžine $\sqrt3$, $\sqrt2$, $\sqrt6$) so stolpci ortogonalne $Q$. Pri $a = 0$ je $A = I$ in je vsak neničelni vektor lasten.« -/
 theorem n3_5 : ![(1 : ℝ), 1, 1] ⬝ᵥ ![1, -1, 0] = 1 - 1 + 0 ∧ (1 : ℝ) - 1 + 0 = 0 ∧ ![(1 : ℝ), 1, 1] ⬝ᵥ ![1, 1, -2] = 1 + 1 - 2 ∧
     (1 : ℝ) + 1 - 2 = 0 ∧ ![(1 : ℝ), -1, 0] ⬝ᵥ ![1, 1, -2] = 1 - 1 + 0 ∧ dol ![1, 1, 1] = √3 ∧ dol ![1, -1, 0] = √2 ∧ dol ![1, 1, -2] = √6 ∧
     !![1 / √3, 1 / √2, 1 / √6; 1 / √3, -(1 / √2), 1 / √6; 1 / √3, 0, -2 * (1 / √6)]ᵀ *

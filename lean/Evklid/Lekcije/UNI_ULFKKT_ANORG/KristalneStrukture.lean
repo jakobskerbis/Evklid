@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-ANORG/kristalne-strukture.md
-sha256: 759c8b5911f4f9c09daeed657b183c020ba9b5751c1edb181eed96a39da6bc46
+sha256: ed4879edbc85e7d786006e57823b17ffdace90e589a2302c4eb810f3b0c558ce
 Model: mrežne točke kubične celice z robom a so trojice celih števil v enotah a/2 (`Tocka`); razdalja točke od izhodišča je a/2·√N, N = x² + y² + z².
 Preprosta kubična mreža `Sc`: vse koordinate sode; `Bcc`: vse sode ali vse lihe; `Fcc`: soda vsota; `Okt`: liha vsota (oktaedrske luknje fcc,
 Na⁺ v NaCl); `Tel`: vse lihe (Cs⁺ v CsCl). Delež točke v celici je 1/(število celic, ki jo vsebujejo), Z je vsota deležev mrežnih točk celice,

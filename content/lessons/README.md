@@ -7,6 +7,9 @@ oz. se izpiše z `node scripts/vsebina/generate-lessons.js --list`.
 Lekcije se berejo brez stroškov AI. Datoteko lahko učitelj popravi kar tukaj;
 aplikacija spremembo pobere ob naslednjem odprtju lekcije.
 
+**Angleščina:** nova ali spremenjena lekcija dobi angleški prevod v istem PR (`docs/prevodi.md`, »Ko spremeniš slovensko besedilo«;
+kaj manjka, pove `node scripts/prevodi/lekcije.mjs stanje`).
+
 ## Oblika
 
 ```markdown

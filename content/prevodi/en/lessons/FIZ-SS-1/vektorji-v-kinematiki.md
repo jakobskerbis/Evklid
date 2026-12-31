@@ -179,7 +179,7 @@ The velocities are perpendicular: $v = \sqrt{v_1^2 + v_2^2}$
 **Rešitev:**
 
 1. The directions are perpendicular, so we do not add the velocities but use Pythagoras' theorem.
-2. $v_1^2 + v_2^2 = 36 + 6.25 = 42.25$ (v $\text{m}^2/\text{s}^2$).
+2. $v_1^2 + v_2^2 = 36 + 6.25 = 42.25$ (in $\text{m}^2/\text{s}^2$).
 3. $v = \sqrt{42.25}\,\text{m/s} = 6.5\,\text{m/s}$.
 4. Direction: every second the drone flies $6\,\text{m}$ towards the north and $2.5\,\text{m}$ towards the east. The arrows form the same kind of triangle as for the kayak:
 

@@ -274,7 +274,7 @@ $\{q, p\}$ with respect to $Q, P$ equal to $1$; $\quad p = \dfrac{\partial F}{\p
 5. (c) $F$ does not contain time, so $K = H$. We substitute: $\frac{p^2}{2m} + \frac{1}{2}m\omega^2q^2 = \omega P\cos^2Q + \omega P\sin^2Q$, so
    $$K = \omega P$$
 6. $Q$ is cyclic: $P = E/\omega$ is constant, $\dot Q = \frac{\partial K}{\partial P} = \omega$. The solution is $q = \sqrt{\frac{2E}{m\omega^2}}\sin(\omega t + Q_0)$. We did not solve a second-order differential equation.
-7. (d) $\omega = 2\pi \cdot 1.50 \cdot 10^5 \approx 9.425 \cdot 10^5$ (v $\mathrm{s^{-1}}$), $E = 1.381 \cdot 10^{-23} \cdot 300 \approx 4.14 \cdot 10^{-21}$ (v $\mathrm{J}$).
+7. (d) $\omega = 2\pi \cdot 1.50 \cdot 10^5 \approx 9.425 \cdot 10^5$ (in $\mathrm{s^{-1}}$), $E = 1.381 \cdot 10^{-23} \cdot 300 \approx 4.14 \cdot 10^{-21}$ (in $\mathrm{J}$).
 8. The maximum speed is $\sqrt{\dfrac{2E}{m}} = \sqrt{\dfrac{2 \cdot 4.143 \cdot 10^{-21}}{3.24 \cdot 10^{-25}}} \approx 160$ (in $\mathrm{m/s}$), and the amplitude is $q_m = \dfrac{160}{9.425 \cdot 10^5} \approx 1.7 \cdot 10^{-4}$ (in metres).
 9. The trajectory is an ellipse with semi-axes $q_m$ and $p_m = m\omega q_m$, and its area is $S_f = \pi q_mp_m = 2\pi E/\omega = 2\pi P$. Numerically: $2\pi \cdot 4.143 \cdot 10^{-21}/(9.425 \cdot 10^5) \approx 2.76 \cdot 10^{-26}$ (in $\mathrm{J\,s}$).
 10. Answer: the ion oscillates with an amplitude of $0.17\,\mathrm{mm}$. The enclosed area is approximately $4.2 \cdot 10^7$ times larger than the Planck constant, so the classical description is sufficient here.

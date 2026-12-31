@@ -277,7 +277,7 @@ $\nu = \dfrac{\gamma}{2\pi}B$, $\quad p = \dfrac{N_\uparrow - N_\downarrow}{N_\u
 **Rešitev:**
 
 1. (a) $\nu = 42.5764 \cdot 10^6 \cdot 48.0 \cdot 10^{-6} \approx 2044$ (in $\mathrm{Hz}$), in the audible range.
-2. (b) $\nu = 42.5764 \cdot 1.50 \approx 63.86$ (v $\mathrm{MHz}$).
+2. (b) $\nu = 42.5764 \cdot 1.50 \approx 63.86$ (in $\mathrm{MHz}$).
 3. (c) The populations are in the ratio $\mathrm e^{h\nu/(k_BT)}$, which leads to the formula with $\tanh$. The exponent is very small:
    $$\frac{h\nu}{k_BT} = \frac{6.62607 \cdot 10^{-34} \cdot 6.386 \cdot 10^7}{1.38065 \cdot 10^{-23} \cdot 310.15} \approx 9.88 \cdot 10^{-6}$$
 4. For such a small argument $\tanh u \approx u$, so $p \approx 4.94 \cdot 10^{-6}$.
@@ -296,7 +296,7 @@ $P_\downarrow = \dfrac{\nu_1^2}{\nu_2^2}\,\sin^2(\pi\nu_2t)$, $\quad \nu_2 = \sq
 
 **Rešitev:**
 
-1. (a) $\Delta\nu = 3.5 \cdot 10^{-6} \cdot 63.86 \cdot 10^6 \approx 223.5$ (v $\mathrm{Hz}$).
+1. (a) $\Delta\nu = 3.5 \cdot 10^{-6} \cdot 63.86 \cdot 10^6 \approx 223.5$ (in $\mathrm{Hz}$).
 2. (b) A $\frac{\pi}{2}$ pulse means $2\pi\nu_1t = \frac{\pi}{2}$, so $\nu_1 = \dfrac{1}{4t} = 250\,\mathrm{Hz}$ and $B_1 = \dfrac{250}{42.5764 \cdot 10^6} \approx 5.87 \cdot 10^{-6}$ (in teslas). This is about two hundred and fifty thousand times less than the main field.
 3. (c) For water $\nu_1t = \frac{1}{2}$, so that the sine equals $1$. For fat $\nu_2t$ must be an integer. The first one greater than $\frac{1}{2}$ is $1$.
 4. We divide the two conditions: $\nu_2 = \sqrt{\nu_1^2 + \Delta\nu^2} = 2\nu_1$, so $\nu_1 = \dfrac{\Delta\nu}{\sqrt 3} \approx 129.0\,\mathrm{Hz}$.

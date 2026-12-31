@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-7/prastevila-in-razcep.md
-sha256: 953e5c8d61f378b3a22e0472d1c89c9def5db440b978fc989e009975691f4794
+sha256: ef307fd95bed714787d86ddf4c3dc92c5ba133a81e5e8962608cc0aed3f379ac
 Model: pravilo za 3 je Mathlibov `Nat.three_dvd_iff` (vsota števk v desetiškem zapisu). Razcep je
 seznam `Nat.primeFactorsList` (naraščajoč); »do vrstnega reda« je permutacija seznamov (`List.Perm`).
 Najmanjše praštevilo, ki deli n ≥ 2, je `Nat.minFac n`; zmnožki »nekaterih prafaktorjev« so zmnožki podseznamov.
@@ -266,9 +266,9 @@ theorem razcep_360 : Nat.primeFactorsList 360 = [2, 2, 2, 3, 3, 5] ∧ (360 : �
 example := razcep_360.2.2 [5, 2, 2, 2, 3, 3] rfl (by decide)
 
 /-- Razlaga in Povzetek: vsak delitelj števila n ≠ 0 je zmnožek nekaterih njegovih prafaktorjev (podseznama
-razcepa), in vsak tak zmnožek je delitelj.
+razcepa; delitelju 1 pripada prazen podseznam, lekcija ga izpusti), in vsak tak zmnožek je delitelj.
 trditev: MAT-OS-7/prastevila-in-razcep#delitelj-iz-prafaktorjev
-besedilo: »Vsak delitelj števila je zmnožek nekaterih njegovih prafaktorjev.« -/
+besedilo: »Vsak delitelj števila, večji od $1$, je zmnožek nekaterih njegovih prafaktorjev.« -/
 theorem delitelj_iff (n d : ℕ) (hn : n ≠ 0) :
     d ∣ n ↔ ∃ l : List ℕ, l.Sublist (Nat.primeFactorsList n) ∧ l.prod = d := by
   constructor
