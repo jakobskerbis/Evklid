@@ -7,7 +7,7 @@ veja: claude/fakultetne-lekcije-4
 commit: "2da81b48a9ee"
 pr: ["#1725", "#1726"]
 zacetek: 2026-12-31
-posodobljeno: 2026-12-31T04:57Z
+posodobljeno: 2026-12-31T05:00Z
 ---
 # Koordinator profila B
 
@@ -21,15 +21,19 @@ pravilnost za kvantni-plini, kristalne-strukture, linearna-vezja, izmenicni-tok;
 
 ## Naslednji korak
 
-skici, pregled, branje in objava teh štirih; #1726: kartica j; para 10 in 11
+AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
 
 ## Čaka j
 
 - 2026-12-31 04:37Z: združitev #1726 (8 dokazov Lean)
-- 2026-12-31 04:01Z: odobritev popravkov AUDIT-371
+
+## Odobritve
+
+- 2026-12-31 05:00Z: j, kartica 31. 12. 2026: #1726 »Združi, ko je zelen«; AUDIT-371 »Popravi« (združitev na svoji kartici)
 
 ## Opravljeno
 
+- 2026-12-31 05:00Z: rešeno (čaka j): 2026-12-31 04:01Z: odobritev popravkov AUDIT-371
 - 2026-12-31 04:57Z: #1727 združen 31. 12. (statistična termodinamika; 16 od 88 tem fizike na main)
 - 2026-12-31 04:37Z: 8 dokazov Lean: zvestoba, napad in ponovni pregled opravljeni
 - 2026-12-31 04:17Z: #1725 združen 31. 12. (4 lekcije sodobne fizike; 14 od 88 tem fizike na main)
