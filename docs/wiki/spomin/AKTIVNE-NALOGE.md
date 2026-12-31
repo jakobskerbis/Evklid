@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `19ded467ef`. Vsebina nazadnje spremenjena: 2026-12-31 07:16 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `19ded467ef`. Vsebina nazadnje spremenjena: 2026-12-31 08:00 UTC.
+
+## Prevedi cel Evklid v angleščino
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
+- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
+- **Naslednji korak:** Pregled unc1-6, zelen CI, združi z [nujno], preveri evklid.app, nato ostanki (docs/prevodi.md)
+- **Veja:** `(ločen HEAD)` na `a755971b8dc8`
 
 ## Prenovi vizualne elemente Evklida
 
@@ -24,13 +31,6 @@
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 - **Naslednji korak:** AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
 - **Veja:** `claude/fakultetne-lekcije-4` na `457908737045`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026)
-
-## Prevedi cel Evklid v angleščino
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
-- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Popravki najdb, PR 1, CI, združitev in takojšnja objava ([nujno]); nato tekmovalne in fakultetne lekcije, imena, gradiva.
-- **Veja:** `claude/project-thread-kz8mvz` na `781cfb0bbf09`
 
 ## Popravi nezanesljive teste v CI
 
