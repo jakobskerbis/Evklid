@@ -1,13 +1,13 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b6f123ded`. Vsebina nazadnje spremenjena: 2027-01-01 14:40 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `0d338f578f`. Vsebina nazadnje spremenjena: 2027-01-01 14:54 UTC.
 
 ## Naredi zvezek, ki bere in riše natančno
 
 - **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
 - **Naročilo:** Zvezek bere rokopis in riše natančno
-- **Naslednji korak:** Ko CI 21/21, behind 0, clean: squash merge (preverjanje in merge v ločenih klicih); SHA niti revizije cmsg_011HYzNBAS5HRU1H7PcSE7JtNKgZoNRaaZ5JvjiHvbfJ9j
+- **Naslednji korak:** Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
 - **Veja:** `a405` na `344d1a58afd9`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## UI/UX
@@ -90,7 +90,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
@@ -104,7 +104,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1747](https://github.com/jakobskerbis/Evklid/pull/1747) Zvezek: enote pri e-zapisu pod −20 in znak mikro (AUDIT-405) · veja `claude/project-thread-oq9k7t-a405`
+- [#1748](https://github.com/jakobskerbis/Evklid/pull/1748) Kalkulator: AUDIT-409, 410, 413, 414, 419 · veja `claude/project-thread-nlvj2s-n16`
 - [#1746](https://github.com/jakobskerbis/Evklid/pull/1746) Paket brez povezave se oceni v jeziku ob izdaji (AUDIT-406) · veja `claude/project-thread-onj59l-n539-stolpec`
 - [#1745](https://github.com/jakobskerbis/Evklid/pull/1745) Osem popravkov: angleški učbenik, vzporednice, datum cilja, dva zavihka pole, ustno (AUDIT-401, 407, 408, 411, 412, 415–417) · veja `claude/project-thread-onj59l-n539-januar`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
