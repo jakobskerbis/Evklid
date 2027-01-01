@@ -1,25 +1,17 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `499e281ea6`. Vsebina nazadnje spremenjena: 2027-01-01 15:46 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-01 18:10 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `9b6f123ded50`. **Odprtih PR:** 25.
-
-## Združeno, a še ne objavljeno
-
-- Osem popravkov: angleški učbenik, vzporednice, datum cilja, dva zavihka pole, ustno (AUDIT-401, 407, 408, 411, 412, 415–417) (#1745)
-- Skener brez SymPy: dotikalna ničla v racionalni neenačbi (AUDIT-404), podkoračitev ni ničla eksponentne enačbe (AUDIT-418) (#1750)
-- Paket brez povezave se oceni v jeziku ob izdaji (AUDIT-406) (#1746)
-- Kalkulator: AUDIT-409, 410, 413, 414, 419 (#1748)
-- Zvezek: enote pri e-zapisu pod −20 in znak mikro s tipkovnice (AUDIT-405) (#1747)
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 24.
 
 ## Niti
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 17 napak iz kartic j 1. 1. 2027 (AUDIT-401, 404–419) je združenih: #1745, #1746 (nov stolpec offline_issued.lang), #1747, #1748, #1750. V registru so PRIPRAVLJENO. #1749 … | 2. 1. po nočni objavi preveri 401 in 404–419 na evklid.app in jih zaključi; preberi #539 po 8272934713 in #934 po 8261748733; kartica j za nenaročene AUDIT-420–424. | 2027-01-01 15:46Z |
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | AUDIT-401 in 404–419 so objavljeni (83bff1dd) in ZAKLJUČENI v registru; #1749 združen in objavljen 1. 1. 2027. | 2. 1. zjutraj preberi #539 po 8272934713 in #934 po 8261748733; ena kartica j za nove najdbe in nenaročene AUDIT-420–424. | 2027-01-01 18:10Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | nič ne teče | čakam nove odobrene najdbe iz niti revizije | 2027-01-01 15:07Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-405 ZDRUŽEN: PR #1747 squash 0d338f57 (21/21, pregled OK); SHA poslan niti revizije. AUDIT-420/421 (vpisala nit revizije) nista naročeni, ne popravljam. | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-01 14:54Z |
 | [UI/UX](niti/ui-ux.md) | DEJAVNA | Meritev Sonneta 5.6 stoji: zagon 53108696731 (1. 1. 2027) padel, dobroimetje API porabljeno (block.creditOut), ocenjenih 0/20, dejanski strošek 0 $, knjiga je zaračunala mejo 1,5 … | j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $ | 2027-01-01 07:47Z |
