@@ -5,7 +5,7 @@ profil: A
 veja: (ločen HEAD)
 commit: "9b6f123ded50"
 zacetek: 2027-01-01
-posodobljeno: 2027-01-01T07:45Z
+posodobljeno: 2027-01-01T07:47Z
 ---
 # UI/UX
 
@@ -15,11 +15,11 @@ j 30. 12. 2026 (kartica): Izmeri januarja, ADR-000149. Sonnet 5.6 proti 5.5 kot 
 
 ## Zdaj
 
-Meritev se je začela 1. 1. 2027, 24 delov zaporedno v meri.yml na 9b6f123d; prvi del preveri, ali je AI na voljo
+Meritev Sonneta 5.6 stoji: zagon 53108696731 (1. 1. 2027) padel, dobroimetje API porabljeno (block.creditOut), ocenjenih 0/20, dejanski strošek 0 $, knjiga je zaračunala mejo 1,5 $. Neznano: ali je zato inštruktor nedosegljiv tudi v aplikaciji
 
 ## Naslednji korak
 
-Po 24 delih: izid z intervali, strošek, nato kartica j o zamenjavi modela. Ob napaki ustavi, zagone poglej v meri.yml
+j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $
 
 ## Neshranjene spremembe
 
