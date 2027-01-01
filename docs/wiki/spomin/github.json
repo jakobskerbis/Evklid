@@ -1,6 +1,30 @@
 {
  "pri": [
   {
+   "number": 1747,
+   "title": "Zvezek: enote pri e-zapisu pod −20 in znak mikro (AUDIT-405)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-oq9k7t-a405"
+   }
+  },
+  {
+   "number": 1746,
+   "title": "Paket brez povezave se oceni v jeziku ob izdaji (AUDIT-406)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-stolpec"
+   }
+  },
+  {
+   "number": 1745,
+   "title": "Osem popravkov: angleški učbenik, vzporednice, datum cilja, dva zavihka pole, ustno (AUDIT-401, 407, 408, 411, 412, 415–417)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-januar"
+   }
+  },
+  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,

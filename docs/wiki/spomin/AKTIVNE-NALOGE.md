@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b6f123ded`. Vsebina nazadnje spremenjena: 2027-01-01 07:47 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b6f123ded`. Vsebina nazadnje spremenjena: 2027-01-01 14:40 UTC.
+
+## Naredi zvezek, ki bere in riše natančno
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
+- **Naročilo:** Zvezek bere rokopis in riše natančno
+- **Naslednji korak:** Ko CI 21/21, behind 0, clean: squash merge (preverjanje in merge v ločenih klicih); SHA niti revizije cmsg_011HYzNBAS5HRU1H7PcSE7JtNKgZoNRaaZ5JvjiHvbfJ9j
+- **Veja:** `a405` na `344d1a58afd9`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## UI/UX
 
@@ -47,13 +54,6 @@
 - **Naslednji korak:** 1. 1. po nočni objavi preveri 387, 389, 391 in 393–400 na evklid.app in jih zaključi v registru; preberi nove komentarje na #539 (po 8244037604) in #934 (po 8232332390). Nova, nenaročena: AUDIT-401 in 402.
 - **Veja:** `(ločen HEAD)` na `b51602ca4438`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
-
-## Naredi zvezek, ki bere in riše natančno
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
-- **Naročilo:** Zvezek bere rokopis in riše natančno
-- **Naslednji korak:** Čaka novo najdbo ali naročilo j
-- **Veja:** `main` na `6a663888476c`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## Prevzemi delo profila B
 
@@ -104,6 +104,9 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1747](https://github.com/jakobskerbis/Evklid/pull/1747) Zvezek: enote pri e-zapisu pod −20 in znak mikro (AUDIT-405) · veja `claude/project-thread-oq9k7t-a405`
+- [#1746](https://github.com/jakobskerbis/Evklid/pull/1746) Paket brez povezave se oceni v jeziku ob izdaji (AUDIT-406) · veja `claude/project-thread-onj59l-n539-stolpec`
+- [#1745](https://github.com/jakobskerbis/Evklid/pull/1745) Osem popravkov: angleški učbenik, vzporednice, datum cilja, dva zavihka pole, ustno (AUDIT-401, 407, 408, 411, 412, 415–417) · veja `claude/project-thread-onj59l-n539-januar`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`
