@@ -1047,15 +1047,16 @@ export class Progress {
     if (packsToday >= RULES.offlinePacksPerDay) return { limited: true };
     this.db.prepare("INSERT INTO offline_packs (student_id) VALUES (?)").run(studentId);
     // Izdane naloge (seme, raven): sinhronizacija sprejme samo te, ne poljubnih semen (P2: neomejen XP).
-    const issue = this.db.prepare("INSERT OR IGNORE INTO offline_issued (student_id, topic_id, seed, level, year, generator, odtis) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    const issue = this.db.prepare("INSERT OR IGNORE INTO offline_issued (student_id, topic_id, seed, level, year, generator, odtis, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    const lang = this.taskLang(studentId);
     this.db.prepare(`DELETE FROM offline_issued WHERE created_at < datetime('now','-${RULES.offlineIssuedDays} days')`).run();
     for (const t of topics) {
       const topic = getTopic(t.id);
       info[t.id] = { id: t.id, name: topic.name, goals: topic.goals, unit: topic.unit, path: pathKey, subject: topic.subject, pathLabel: path.label };
       tasks[t.id] = Array.from({ length: perTopic }, (_, i) => {
         const level = Math.max(1, Math.min(3, t.level + (i % 3 === 2 ? 1 : 0)));
-        const task = generateTask(t.id, level, undefined, this.taskLang(studentId), this.taskYear(studentId));
-        issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId), task.generator, odtisIzdaje(t.id, level, task.seed, this.taskYear(studentId), task.generator));
+        const task = generateTask(t.id, level, undefined, lang, this.taskYear(studentId));
+        issue.run(studentId, t.id, task.seed, level, this.taskYear(studentId), task.generator, odtisIzdaje(t.id, level, task.seed, this.taskYear(studentId), task.generator), lang === "en-GB" && task.textLang !== "en" ? "en" : lang); // brez prevoda jo je učenec dobil slovensko
         return { level, seed: task.seed, task: publicTask(task), answer: task.answer, solution: task.solution, hint: task.hint, ...(task.izvirnik ? { izvirnik: task.izvirnik } : {}) };
       });
     }
@@ -1063,11 +1064,15 @@ export class Progress {
   }
 
   // Naloga iz paketa, kot je bila izdana, ali null, če je ni mogoče zanesljivo sestaviti.
-  #izdanaNaloga(studentId, topicId, level, seed, { year, generator, odtis }) {
+  #izdanaNaloga(studentId, topicId, level, seed, { year, generator, odtis, lang }) {
     if (!generator && generatorIds(topicId, year).some(spremenjenGenerator)) return null;
     if (generator && odtisIzdaje(topicId, level, seed, year, generator) !== odtis) return null;
     try {
-      return generateTask(topicId, level, seed, this.taskLang(studentId), year, generator);
+      // Jezik ob izdaji (AUDIT-406), ne zdajšnji: »1,020« je v angleški nalogi 1020, v slovenski 1,02.
+      const t = generateTask(topicId, level, seed, lang || this.taskLang(studentId), year, generator);
+      // Izdana angleško, zdaj pa prevoda ni (angleški generatorji se niso naložili): decimalna pika velja vseeno.
+      const pika = lang === "en-GB" && t && !t.answer.dot && ["number", "fraction"].includes(t.answer.type);
+      return pika ? { ...t, answer: { ...t.answer, dot: true } } : t;
     } catch {
       return null;
     }
@@ -1086,7 +1091,7 @@ export class Progress {
     let noXp = 0;
     const seen = this.db.prepare("INSERT OR IGNORE INTO offline_results (student_id, topic_id, seed) VALUES (?, ?, ?)");
     const issued = this.db.prepare(
-      `SELECT year, generator, odtis FROM offline_issued WHERE student_id = ? AND topic_id = ? AND seed = ? AND level = ? AND created_at >= datetime('now','-${RULES.offlineIssuedDays} days')`,
+      `SELECT year, generator, odtis, lang FROM offline_issued WHERE student_id = ? AND topic_id = ? AND seed = ? AND level = ? AND created_at >= datetime('now','-${RULES.offlineIssuedDays} days')`,
     );
     // Naloga, katere prvi odgovor je že na strežniku (popravek je prišel po sinhronizaciji): še odprta vrstica te naloge.
     // XP samo, če je prvi odgovor prišel danes (dnevna meja jo je že štela).

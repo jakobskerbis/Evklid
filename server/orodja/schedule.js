@@ -8,6 +8,7 @@ import "../env.js";
 import crypto from "node:crypto";
 import { prenesiJavno, privateIp, readLimited } from "../jedro/prenos-uporabnik.js";
 import { cleanText, normalizeSettings } from "../accounts/settings.js";
+import { localParts, nowParts, weekdayOf } from "./slovenski-cas.js";
 import { PROGRAMS, UNI_PATHS } from "../vsebina/university-data.js";
 import { ALL_SUBJECTS } from "../vsebina/subjects.js";
 import { getPath, pathKeyFor } from "../vsebina/curriculum.js";
@@ -231,8 +232,6 @@ function unescapeIcs(s) {
 }
 
 const WEEKDAY = { MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6, SU: 7 };
-const ZONE = "Europe/Ljubljana";
-const localParts = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 // Vrednost DTSTART/DTEND → { date: 'YYYY-MM-DD', time: 'HH:MM' | '' } v slovenskem času.
 function icsTime(value) {
@@ -247,7 +246,6 @@ function icsTime(value) {
   }
   return { date: `${m[1]}-${m[2]}-${m[3]}`, time: `${m[4]}:${m[5]}` };
 }
-const weekdayOf = (date) => ((new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7) + 1;
 
 // Ime ure v slogu FMF: »Analiza 1 (MAT-1, PM-1), Predavanja (P), [2]« → ime, vrsta, skupina.
 export function splitSummary(summary) {
@@ -518,12 +516,7 @@ export class Schedules {
   }
 }
 
-// Lokalni čas strežnika (aplikacija teče v Sloveniji); za teste se da podati.
-export function nowParts(now = new Date()) {
-  const p = Object.fromEntries(localParts.formatToParts(now).map((x) => [x.type, x.value]));
-  const date = `${p.year}-${p.month}-${p.day}`;
-  return { date, time: `${p.hour}:${p.minute}`, day: weekdayOf(date) };
-}
+export { nowParts };
 const daysBetween = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
 
 export function scheduleView(data, settings, now = new Date()) {

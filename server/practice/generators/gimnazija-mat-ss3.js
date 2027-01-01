@@ -446,6 +446,7 @@ const sinkos = {
       const al = r.int(20, 160);
       if (al === 90) return null;
       const R = a / (2 * S(al));
+      const m2R = mestaZa(2 * R, 3, (x) => x / 2, 2); // izpisani premer da isti polmer (AUDIT-412)
       return {
         text: `V trikotniku $ABC$ je $a = ${tx(a)}\\ \\mathrm{cm}$ in $\\alpha = ${al}^\\circ$. Izračunaj polmer trikotniku očrtane krožnice. Zaokroži na dve decimalki.`,
         answer: num(R, 2, [
@@ -456,7 +457,7 @@ const sinkos = {
         hint: "Razširjeni sinusni izrek: razmerje stranice in sinusa nasprotnega kota je enako premeru očrtane krožnice.",
         data: { given: [`a = ${tx(a)}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: ["R"] },
         formula: "\\dfrac{a}{\\sin\\alpha} = 2R",
-        solution: `$2R = \\dfrac{${tx(a)}}{\\sin ${al}^\\circ} \\approx ${tx(2 * R, 3)}\\ \\mathrm{cm}$\n$R \\approx ${tx(R, 2)}\\ \\mathrm{cm}$`,
+        solution: `$2R = \\dfrac{${tx(a)}}{\\sin ${al}^\\circ} \\approx ${tx(2 * R, m2R)}\\ \\mathrm{cm}$\n$R \\approx \\dfrac{${tx(2 * R, m2R)}}{2} \\approx ${tx(R, 2)}\\ \\mathrm{cm}$`,
       };
     }
     if (level === 2) {

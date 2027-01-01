@@ -2385,6 +2385,7 @@ const LINEARNE = [
           // vzporedna: k' = p/q, pravokotna: k' = -q/p
           const [kn, kd] = par ? [p, q] : fr(-q, p);
           const nN = y0 * kd - kn * x0;
+          if (par && nN === n * kd) return null; // točka na dani premici: vzporednica bi bila ista premica (AUDIT-408)
           return {
             text: `Premica $p$ poteka skozi točko $T(${x0}, ${y0})$ in je ${par ? "vzporedna premici" : "pravokotna na premico"} $y = ${fT(p, q, n)}$. Zapiši enačbo premice $p$ v obliki $y = kx + n$. Koliko je $n$?`,
             answer: qA(nN, kd, [
@@ -2482,6 +2483,7 @@ const LINEARNE = [
           const K = r.nonZero(-5, 5);
           const NN = r.int(-5, 5);
           N = K - b; D = a;
+          if (c * N + d * D === NN * D) return null; // isti začetni vrednosti: premici bi sovpadali (AUDIT-408)
           cond = `je graf funkcije $f$ vzporeden premici $y = ${fT(K, 1, NN)}$`;
           sol = `Vzporedni premici imata enak smerni koeficient:\n$${mE(a, b)} = ${K}$\n$${a === 1 ? "" : a}m = ${K - b}$`;
           ms = [{ value: (K + b) / a, why: "Pri prenosu števila na drugo stran pazi na predznak." }, { value: (-1 / K - b) / a, why: "Vzporedni premici imata enak smerni koeficient; $-\\frac{1}{k}$ velja za pravokotni." }];

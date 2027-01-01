@@ -128,3 +128,14 @@ test("teden samo z vprašanji inštruktorju ni tih; teden brez pravilnih nalog j
   assert.equal(wb.accuracy, 0);
   assert.match(weekly.headline(wb), /^Zahteven teden: 2 dneva vaje, 4 naloge\.$/);
 });
+
+test("AUDIT-401: odstotek v prvem poskusu se na polovici zaokroži navzgor (23 od 40 = 58 %), na ploščici in pri temi", () => {
+  const { task, report } = fixture();
+  for (let i = 0; i < 40; i++) task.run(X, 1, 1, i < 23 ? 1 : 0, "2026-11-14 10:00:00");
+  const r = report(Date.parse("2026-11-15T18:00:00Z"));
+  assert.equal(r.children[0].accuracy, 58);
+  const t = text(r.html);
+  assert.match(t, /Zapis in urejanje velikih števil 40 nalog, 40 rešenih 58 %/);
+  assert.match(t, /58 % prav v prvem poskusu/);
+  assert.doesNotMatch(t, /57 %/);
+});

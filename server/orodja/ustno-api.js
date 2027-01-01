@@ -255,6 +255,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
     const raw = typeof req.body?.besedilo === "string" ? req.body.besedilo : "";
     if (raw.length > MAX_ANSWER) return res.status(400).json({ error: "Odgovor je predolg." });
     const answer = raw.replace(/\s+/g, " ").trim();
+    const prepis = raw.replace(/[^\S\n]+/g, " ").trim(); // z vrsticami: alineja »- 6 cm« ni minus (AUDIT-417)
     const resultText = cleanText(req.body?.rezultat, 60) || "";
     const dodatno = req.body?.dodatno === true;
     const prev = st.odgovori[i];
@@ -263,13 +264,13 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
     const unlock = lock(row.id, i);
     if (!unlock) return res.status(409).json({ error: "Počakaj, ocena še poteka." });
     try {
-      await answerOne(req, res, { s, row, qs, i, q, prev, nacin, answer, resultText, dodatno });
+      await answerOne(req, res, { s, row, qs, i, q, prev, nacin, answer, prepis, resultText, dodatno });
     } finally {
       unlock();
     }
   });
 
-  async function answerOne(req, res, { s, row, qs, i, q, prev, nacin, answer, resultText, dodatno }) {
+  async function answerOne(req, res, { s, row, qs, i, q, prev, nacin, answer, prepis, resultText, dodatno }) {
     const nujno = nujnoOf(`${answer} ${resultText}`, s);
     const skip = req.body?.preskoci === true || !answer && !resultText;
 
@@ -280,7 +281,7 @@ export function mountUstno(app, store, { loadStudent, usage, progress = null, ac
     let razlaga = "";
     if (!skip) {
       // Rezultat računske naloge preveri koda (polje z rezultatom ali zadnje število v prepisu).
-      if (q.vrsta === "izracunaj" && kps.includes(1)) points = points.map((p) => (p.kp === 1 ? { kp: 1, ...resultStatus(q.odgovor, resultText, answer) } : p));
+      if (q.vrsta === "izracunaj" && kps.includes(1)) points = points.map((p) => (p.kp === 1 ? { kp: 1, ...resultStatus(q.odgovor, resultText, prepis) } : p));
       if (modelKps.length && answer) {
         const user = gradeUser(q, answer, { language: s.settings?.language || "sl", kps: modelKps, followups: !dodatno, resultText });
         let r;
