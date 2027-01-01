@@ -170,6 +170,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       year INTEGER,
       generator TEXT,
       odtis TEXT,
+      lang TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (student_id, topic_id, seed)
     );
@@ -340,6 +341,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Generator in odtis izdane naloge (AUDIT-263, server/practice/odtis.js); NULL = paket, izdan pred tem.
   if (!issuedCols.includes("generator")) db.exec("ALTER TABLE offline_issued ADD COLUMN generator TEXT");
   if (!issuedCols.includes("odtis")) db.exec("ALTER TABLE offline_issued ADD COLUMN odtis TEXT");
+  // Jezik izdane naloge (AUDIT-406): vejica in pika v odgovoru pomenita, kar sta ob izdaji; NULL = paket, izdan pred tem.
+  if (!issuedCols.includes("lang")) db.exec("ALTER TABLE offline_issued ADD COLUMN lang TEXT");
   if (!convCols.includes("path_topic")) db.exec("ALTER TABLE conversations ADD COLUMN path_topic TEXT");
   if (!convCols.includes("deep")) db.exec("ALTER TABLE conversations ADD COLUMN deep INTEGER NOT NULL DEFAULT 0");
   // Način (A/B), s katerim je inštruktor nazadnje odgovoril v tem pogovoru: ob zamenjavi v glavi dobi opombo (server/instruktor/nacin.js).
