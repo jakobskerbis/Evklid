@@ -1,11 +1,11 @@
 {
  "pri": [
   {
-   "number": 1748,
-   "title": "Kalkulator: AUDIT-409, 410, 413, 414, 419",
+   "number": 1749,
+   "title": "Ustno spraševanje: hitrejše branje dolgih prepisov",
    "draft": false,
    "head": {
-    "ref": "claude/project-thread-nlvj2s-n16"
+    "ref": "claude/project-thread-onj59l-n539-zapis"
    }
   },
   {
@@ -255,6 +255,7 @@
  },
  "objavljeno": "9b6f123ded50",
  "neobjavljeno": [
-  "Zvezek: enote pri e-zapisu pod −20 in znak mikro s tipkovnice (AUDIT-405) (#1747)"
+  "Zvezek: enote pri e-zapisu pod −20 in znak mikro s tipkovnice (AUDIT-405) (#1747)",
+  "Kalkulator: AUDIT-409, 410, 413, 414, 419 (#1748)"
  ]
 }
