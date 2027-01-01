@@ -17,6 +17,7 @@ import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import { brezLocilTisocic } from "../../public/enote-izbira.js";
+import { parseUnit } from "../../public/preveri-se-enote.js";
 import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -838,23 +839,40 @@ const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{
 const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
 const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
 const SINGLE = new RegExp(String.raw`[-−]?${NUMBER}${UNIT}`, "g");
-// AUDIT-417: število, ki je člen vsote, razlike ali zmnožka (»3 + 5«, »20 − 17«, »3 krat 2«, »3 m + 5 m«), ni povedan rezultat.
-// Pred znakom in za njim mora stati število (»Rezultat − 3« je rezultat, »x1 − 3« pa oznaka). Presledki so omejeni (ReDoS).
-const ZNAK_BESEDA = "(?:-?krat|plus|minus|times)";
-const VEZNIK = String.raw`(?:in|ali|ter|pa|je|ni|do|od|and|or|is|to)`; // »3 in −2« sta dve števili
-const ZNAK = String.raw`(?:[-+−–·×*÷]|${ZNAK_BESEDA}(?![A-Za-zČŠŽčšž]))`;
+// AUDIT-417: člen številskega računa (»3 + 5«, »20 − 17«, »3 krat 2«, »3 m + 5 m«) ni povedan rezultat. Na obeh straneh znaka mora
+// stati golo število ali število s pravo enoto (parseUnit), pri vsoti in razliki obe z enoto ali obe brez; »y = −3x + 12«, »−3 + 9i«,
+// »2 minus 7 dobim −5« in »x1 − 3« zato ostanejo rezultat. Izjema je enačba »2x + 16 = 48«. Presledki so omejeni (ReDoS).
+const ZNAK_BESEDA = "(?:-?[Kk]rat|[Pp]lus|[Mm]inus|[Mm]anj|[Tt]imes)";
+const SP = String.raw`[^\S\r\n]{0,3}`; // znak v novi vrstici je alineja (»- 6 cm«)
+const ZNAK = String.raw`[-+−–—·×*÷]|${ZNAK_BESEDA}(?![A-Za-zČŠŽčšž])`;
 const OZNAKA = String.raw`(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{0,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{0,3})`;
-const ZNAK_ZA = new RegExp(String.raw`^(?:\s{0,3}${ZNAK}\s{0,3}\(?\s{0,3}[-+−]?|\([-+−]?)\d`);
-const ZNAK_PRED = new RegExp(String.raw`(?:${OZNAKA}\d|\d\s?(?!${VEZNIK}\s)[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?)\)?\s{0,3}${ZNAK}\s{0,3}\(?\s{0,3}[-−]?$`);
-const KONEC_BESEDA = new RegExp(String.raw`\s*${ZNAK_BESEDA}$`);
-const KONEC_VEZNIK = new RegExp(String.raw`\s${VEZNIK}$`);
+const PRIPONA = String.raw`\s?([A-Za-zČŠŽčšžΩµμ°%€][A-Za-zČŠŽčšžΩµμ°%€/²³]{0,11}(?:\^[23])?)`; // enota, spremenljivka ali beseda ob številu
+const ZNAK_ZA = new RegExp(String.raw`^(?:${SP}(${ZNAK})${SP}\(?${SP}[-+−]?|\([-+−]?)\d{1,15}(?:[.,]\d{1,15})?(?:${PRIPONA})?`);
+const ZNAK_PRED = new RegExp(String.raw`(?:${OZNAKA}\d|\d${PRIPONA})\)?${SP}(${ZNAK})${SP}\(?${SP}[-−]?$`);
+const V_IZRAZU = /[A-Za-z)]\s?[/^]\s?\(?\d{1,9}(?:[.,]\d{1,9})?\)?\s{0,3}[^\s\d]{1,5}\s{0,3}[-−]?$/; // »x/2 + 12«, »9x^2 + 54«: 2 ni člen številskega računa
+const OB_STEVILU = new RegExp(`^${PRIPONA}`);
 const NI_OZNAKA = new RegExp(`${OZNAKA}$`); // »x1 − 3«, »naloga 1 − 3«: 1 je oznaka, 3 rezultat
+const JE_STEVILO = /^\s{0,3}=\s{0,3}[-−]?\d{1,15}(?:[.,]\d{1,15})?(?![.,]?\d)(?!\s?[A-Za-z](?![A-Za-z]))/;
+const JE_ZNAK = new RegExp(`^(?:${ZNAK_BESEDA})$`);
+const SPREMENLJIVKA = /^(?:[A-Za-z]|[xyz]{2,3})(?:\^[23]|[²³])?$/;
+// Kaj stoji ob številu: 0 = nič, 1 = prava enota, 2 = spremenljivka (»3x«, »9i«), 3 = beseda (»5 je 8«, »7 dobim«).
+const pripona = (p) => (!p || JE_ZNAK.test(p) ? 0 : parseUnit(p) ? 1 : SPREMENLJIVKA.test(p) ? 2 : 3);
 function clenRacuna(s, m) {
-  const zapis = m[0].trimEnd().replace(KONEC_BESEDA, ""); // »3 krat«: beseda ni enota, ampak računski znak
-  const pred = s.slice(Math.max(0, m.index - 30), m.index);
-  const konec = m.index + zapis.length;
-  if (NI_OZNAKA.test(pred) && !KONEC_VEZNIK.test(zapis) && ZNAK_ZA.test(s.slice(konec, konec + 20))) return true;
-  return ZNAK_PRED.test(pred + (/^[-−]/.test(zapis) ? zapis[0] : ""));
+  const pred = s.slice(Math.max(0, m.index - 40), m.index) + (/^[-−]/.test(m[0]) ? m[0][0] : "");
+  const stevilo = m[0].trimEnd().replace(/\s*[A-Za-zΩµμ°%][A-Za-zΩµμ°%/²³]*(?:\^[23])?$/, "");
+  const po = s.slice(m.index + stevilo.length, m.index + stevilo.length + 60);
+  const ob = po.match(OB_STEVILU);
+  const sam = pripona(ob?.[1]);
+  if (sam === 2) return false;
+  const za = sam ? po.slice(ob[0].length) : po;
+  // Vsota in razlika: obe strani z enoto ali obe brez (»v = 3t + 12« ni račun s tonami).
+  const racun = (znak, drugi) => !/^(?:[-+−–—]|plus|minus|manj)$/i.test(znak || "·") || (sam === 1) === (drugi === 1);
+  const desno = sam < 3 && NI_OZNAKA.test(s.slice(Math.max(0, m.index - 40), m.index)) && za.match(ZNAK_ZA);
+  if (desno && pripona(desno[2]) !== 2 && racun(desno[1], pripona(desno[2]))) return true;
+  const levo = pred.match(ZNAK_PRED);
+  if (!levo) return false;
+  const drugi = V_IZRAZU.test(pred) ? 2 : pripona(levo[1]);
+  return drugi < 2 ? racun(levo[2], drugi) : drugi === 2 && sam === 0 && JE_STEVILO.test(za);
 }
 function spokenNumbers(s) {
   const spans = [];
@@ -895,7 +913,8 @@ function statusRezultata(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push({ text: String(resultText).trim(), final: true });
   const typed = tries.length > 0;
-  const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`);
+  const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`)
+    .replace(/(\d)(\s?)x\2(?=\d)|[•⋅∙]|\\(?:cdot|times)(?![A-Za-z])|(?:pomnoženo\s[sz]|multiplied\sby)(?=\s)/g, (_, d) => `${d || ""} · `).replace(/(?:deljeno(?:\s[sz])?|divided\sby)(?=\s)/g, "÷");
   // Neizračunan izraz (»teče 1/2 A«) je »delno« le kot končni odgovor, ne kot korak pred napačnim izidom.
   tries.push(...spokenNumbers(s).map((n) => ({ text: n.text, final: n.final && !typed })));
   if (!tries.length) return { status: "manjka", quote: "" };

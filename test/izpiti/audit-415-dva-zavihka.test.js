@@ -91,4 +91,36 @@ test("AUDIT-415: čas v drugem zavihku ne prepiše ocen, novo pisanje ne prepiš
     assert.equal(Object.keys((await stanje(b)).pts).length, 1, "ocena iz A ostane");
   }, { brezDogodka: true }));
 
+test("AUDIT-415: med shranjevanjem v A shrani in začne znova B; A pokaže rezultat, novo pisanje ostane", opts, () =>
+  okolje(async ({ store, zavihek, stanje, tocka }) => {
+    const a = await zavihek();
+    await a.click(".op-sim [data-sim-start]");
+    await a.click(".op-sim [data-sim-finish]");
+    await tocka(a, 0).click();
+    const b = await zavihek();
+    await b.waitForSelector(".op-sim [data-sim-save]");
+    let spusti;
+    const caka = new Promise((ok) => (spusti = ok));
+    let ujeta;
+    const prislo = new Promise((ok) => (ujeta = ok));
+    await a.route(/\/api\/.*(pola|sim)/, async (r) => {
+      if (r.request().method() !== "POST") return r.continue();
+      ujeta();
+      await caka;
+      return r.continue();
+    });
+    await a.click(".op-sim [data-sim-save]");
+    await prislo;
+    await b.click(".op-sim [data-sim-save]");
+    await b.waitForSelector(".op-sim-result");
+    await b.click(".op-sim-end [data-op-close]");
+    await b.click(`#exams-content [data-sim-id="${POLA}"]`);
+    await b.click(".op-sim [data-sim-start]");
+    const { start } = await stanje(b);
+    spusti();
+    await a.waitForSelector(".op-sim-result", { timeout: 15000 });
+    assert.equal((await stanje(b))?.start, start, "novo pisanje iz B ostane v napravi");
+    assert.equal(store.db.prepare("SELECT COUNT(*) n FROM sessions WHERE kind = 'pola'").get().n, 1, "isto pisanje se zapiše enkrat");
+  }));
+
 test.after(() => chromium?.close());

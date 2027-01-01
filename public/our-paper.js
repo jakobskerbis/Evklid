@@ -429,7 +429,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
   };
   // true = drug zavihek je pisanje končal, shranil ali začel znova: pogled je nov, klik ne velja več.
   const uskladi = (razen = null) => {
-    if (!st || shranjeno) return false;
+    if (!st || saving || shranjeno) return false; // med shranjevanjem se stanje ne zamenja, rezultat ga še potrebuje
     const z = veljavno(store.get());
     if (JSON.stringify(z) === zapisano) return false;
     const prej = st;
@@ -597,6 +597,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         zapisano = JSON.stringify(z);
         return nadaljuj();
       }
+      shranjeno = false;
       st = { pola: v === "" ? null : Number(v), start: Date.now(), phase: "write", pts: {} };
       st.konec = st.start + info().minutes * 60_000; // gumb pole ve, da je čas potekel (exam-papers.js simNapis)
       save();
@@ -682,7 +683,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         const extra = notCounted();
         const izbira = (st.izbira || []).filter((k) => tasksOf(st.pola).some((tk) => taskKey(tk) === k && groupOf(tk)));
         const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0, zacetek: st.start }); // začetek označi pisanje (AUDIT-304)
-        store.clear();
+        if (store.get()?.start === st.start) store.clear(); // drug zavihek je medtem morda začel novo pisanje
         shranjeno = true;
         if (current?.el === el) result(res, extra, res.open ?? counting().open);
       } catch {
