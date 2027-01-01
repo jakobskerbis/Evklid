@@ -8,7 +8,7 @@ commit: b51602ca4438
 pr: ["1697", "1696", "1701", "1708", "1715", "1718"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-31T11:06Z
-prebral: 2027-01-01T14:26Z
+prebral: 2027-01-01T15:07Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
 
