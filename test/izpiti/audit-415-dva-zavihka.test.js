@@ -117,6 +117,8 @@ test("AUDIT-415: med shranjevanjem v A shrani in začne znova B; A pokaže rezul
     await b.click(`#exams-content [data-sim-id="${POLA}"]`);
     await b.click(".op-sim [data-sim-start]");
     const { start } = await stanje(b);
+    await tocka(a, 1).click(); // klik med shranjevanjem ne obudi starega pisanja
+    assert.equal((await stanje(b))?.start, start);
     spusti();
     await a.waitForSelector(".op-sim-result", { timeout: 15000 });
     assert.equal((await stanje(b))?.start, start, "novo pisanje iz B ostane v napravi");

@@ -587,6 +587,8 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
 
   el.addEventListener("click", async (e) => {
     if (e.target.closest("[data-op-close]")) return close();
+    // Med shranjevanjem se stanje ne spreminja: drug zavihek je medtem morda že začel novo pisanje (AUDIT-415).
+    if (saving) return e.target.closest("input[data-sim-izb]") && e.preventDefault();
     const start = e.target.closest("[data-sim-start]");
     if (start) {
       const v = start.dataset.simStart;
@@ -668,7 +670,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
       return updateRest();
     }
     const sv = e.target.closest("[data-sim-save]");
-    if (sv && !saving) {
+    if (sv) {
       if (uskladi()) return;
       if (!graded()) {
         // Brez ene same ocene rezultata ni: razlog je ob gumbu, pogled ostane na mestu (UX-148).

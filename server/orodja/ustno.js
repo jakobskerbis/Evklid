@@ -17,7 +17,7 @@ import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import { brezLocilTisocic } from "../../public/enote-izbira.js";
-import { parseUnit } from "../../public/preveri-se-enote.js";
+import { parseUnit, sameDim } from "../../public/preveri-se-enote.js";
 import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -845,7 +845,7 @@ const SINGLE = new RegExp(String.raw`[-−]?${NUMBER}${UNIT}`, "g");
 const ZNAK_BESEDA = "(?:-?[Kk]rat|[Pp]lus|[Mm]inus|[Mm]anj|[Tt]imes)";
 const SP = String.raw`[^\S\r\n]{0,3}`; // znak v novi vrstici je alineja (»- 6 cm«)
 const ZNAK = String.raw`[-+−–—·×*÷]|${ZNAK_BESEDA}(?![A-Za-zČŠŽčšž])`;
-const OZNAKA = String.raw`(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{0,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{0,3})`;
+const OZNAKA = String.raw`(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{0,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj|[Kk]orak|[Qq]uestion|[Tt]ask|[Pp]roblem|[Ee]xercise|[Ee]xample|[Ss]tep|[Pp]art)[a-z]{0,3}\s\d{0,3})`;
 const PRIPONA = String.raw`\s?([A-Za-zČŠŽčšžΩµμ°%€][A-Za-zČŠŽčšžΩµμ°%€/²³]{0,11}(?:\^[23])?)`; // enota, spremenljivka ali beseda ob številu
 const ZNAK_ZA = new RegExp(String.raw`^(?:${SP}(${ZNAK})${SP}\(?${SP}[-+−]?|\([-+−]?)\d{1,15}(?:[.,]\d{1,15})?(?:${PRIPONA})?`);
 const ZNAK_PRED = new RegExp(String.raw`(?:${OZNAKA}\d|\d${PRIPONA})\)?${SP}(${ZNAK})${SP}\(?${SP}[-−]?$`);
@@ -865,14 +865,14 @@ function clenRacuna(s, m) {
   const sam = pripona(ob?.[1]);
   if (sam === 2) return false;
   const za = sam ? po.slice(ob[0].length) : po;
-  // Vsota in razlika: obe strani z enoto ali obe brez (»v = 3t + 12« ni račun s tonami).
-  const racun = (znak, drugi) => !/^(?:[-+−–—]|plus|minus|manj)$/i.test(znak || "·") || (sam === 1) === (drugi === 1);
+  // Vsota in razlika: obe strani z enakovrstno enoto ali obe brez (»v = 3t + 12« ni račun s tonami, »po 2 h −5 °C« ni razlika).
+  const racun = (znak, drugi, enota) => !/^(?:[-+−–—]|plus|minus|manj)$/i.test(znak || "·") || ((sam === 1) === (drugi === 1) && (sam !== 1 || sameDim(parseUnit(ob[1]), parseUnit(enota))));
   const desno = sam < 3 && NI_OZNAKA.test(s.slice(Math.max(0, m.index - 40), m.index)) && za.match(ZNAK_ZA);
-  if (desno && pripona(desno[2]) !== 2 && racun(desno[1], pripona(desno[2]))) return true;
+  if (desno && pripona(desno[2]) !== 2 && racun(desno[1], pripona(desno[2]), desno[2])) return true;
   const levo = pred.match(ZNAK_PRED);
   if (!levo) return false;
-  const drugi = V_IZRAZU.test(pred) ? 2 : pripona(levo[1]);
-  return drugi < 2 ? racun(levo[2], drugi) : drugi === 2 && sam === 0 && JE_STEVILO.test(za);
+  const drugi = pripona(levo[1]) !== 1 && V_IZRAZU.test(pred) ? 2 : pripona(levo[1]);
+  return drugi < 2 ? racun(levo[2], drugi, levo[1]) : drugi === 2 && sam === 0 && JE_STEVILO.test(za);
 }
 function spokenNumbers(s) {
   const spans = [];
@@ -913,7 +913,7 @@ function statusRezultata(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push({ text: String(resultText).trim(), final: true });
   const typed = tries.length > 0;
-  const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`)
+  const s = String(transcript || "").replace(/(\d)[^\S\n](?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`)
     .replace(/(\d)(\s?)x\2(?=\d)|[•⋅∙]|\\(?:cdot|times)(?![A-Za-z])|(?:pomnoženo\s[sz]|multiplied\sby)(?=\s)/g, (_, d) => `${d || ""} · `).replace(/(?:deljeno(?:\s[sz])?|divided\sby)(?=\s)/g, "÷");
   // Neizračunan izraz (»teče 1/2 A«) je »delno« le kot končni odgovor, ne kot korak pred napačnim izidom.
   tries.push(...spokenNumbers(s).map((n) => ({ text: n.text, final: n.final && !typed })));

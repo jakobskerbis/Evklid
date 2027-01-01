@@ -44,6 +44,14 @@ test("AUDIT-417: predznak za besedo ni odštevanje", () => {
   assert.equal(status(-5, "s 3 na −5 °C", "°C"), "povedal");
 });
 
+test("AUDIT-417: različni količini, oznaka naloge in števili v dveh vrsticah niso račun", () => {
+  for (const t of ["po 2 h -5 °C", "ob 20 h -5 °C"]) assert.equal(status(-5, t, "°C"), "povedal", t);
+  assert.equal(status(3, "pot v 2 s - 3 m", "m"), "povedal");
+  for (const t of ["question 1 - 3", "task 2 - 3", "problem 1 – 3", "step 2 - 3", "korak 2 - 3"]) assert.equal(status(3, t), "povedal", t);
+  assert.equal(status(118, "N = 1 · 118 = 118\n118"), "povedal");
+  for (const v of [3, 5]) assert.notEqual(status(v, "3 cm^2 + 5 cm^2", "cm^2"), "povedal");
+});
+
 test("AUDIT-417: drugi znaki za množenje in deljenje so računski", () => {
   for (const t of ["3 x 5 = 15", "3x5 = 15", "3 • 5 = 15", "3 ⋅ 5 = 15", "3 \\cdot 5", "3 pomnoženo s 5 je 15", "3 multiplied by 5", "3 manj 2 je 1", "3 deljeno z 2", "3 divided by 2", "3 — 2", "3 Plus 5", "3 plus 5 je 8", "3 kilogrami krat 5"]) assert.notEqual(status(3, t), "povedal", t);
   assert.equal(status(15, "3 x 5 = 15"), "povedal");
