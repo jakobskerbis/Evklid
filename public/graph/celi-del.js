@@ -33,10 +33,12 @@ function potenca(a, e) {
   if ((a.n.toString(2).length + a.d.toString(2).length) * Number(k) > MEJA_BITOV) return null;
   return e.n < 0n ? ulomek(a.d ** k, a.n ** k) : ulomek(a.n ** k, a.d ** k);
 }
+const veljavna = (t) => t.split(/e/i)[0].replace(".", "").replace(/^0+/, "").length;
 function vrednost(n) {
   switch (n?.k) {
     case "num":
-      return Number.isFinite(n.v) && n.v >= 0 ? izNiza(n.raw ?? String(n.v)) : null;
+      // brez vpisanega zapisa le do 15 veljavnih mest: shranjena spremenljivka 1/3 = 0,3333333333333333 ni točna tretjina
+      return Number.isFinite(n.v) && n.v >= 0 && (n.raw || veljavna(String(n.v)) <= 15) ? izNiza(n.raw ?? String(n.v)) : null;
     case "grp":
       return vrednost(n.a);
     case "neg": {
@@ -61,9 +63,12 @@ function vrednost(n) {
   }
 }
 const navzdol = (q) => (q.n >= 0n ? q.n / q.d : -((-q.n + q.d - 1n) / q.d));
+// ulomek → double: količnik s 64 biti, nato premik (Number(n)/Number(d) bi pri d > 10³⁰⁸ dal 0)
 const vStevilo = (q) => {
-  const v = Number(q.n) / Number(q.d);
-  return Number.isFinite(v) ? v : Number(navzdol({ n: q.n * 10n ** 20n, d: q.d })) / 1e20;
+  if (q.n === 0n) return 0;
+  const k = 64 - (abs(q.n).toString(2).length - q.d.toString(2).length);
+  const m = Number(k >= 0 ? (q.n << BigInt(k)) / q.d : q.n / (q.d << BigInt(-k)));
+  return m * 2 ** -Math.trunc(k / 2) * 2 ** -(k - Math.trunc(k / 2));
 };
 
 /** f: floor, ceil, round, Int ali frac; arg: drevo argumenta. Točen rezultat (število) ali null. */

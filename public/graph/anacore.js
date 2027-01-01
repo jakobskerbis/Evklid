@@ -222,6 +222,8 @@ export const V = {
   // determinanta iz šestih trojnih produktov brez izgube (a·(b × c) bi zaokrožil že b × c)
   triple(a, b, c) {
     const [A, B, C] = [a, b, c].map(V.pad3);
+    // zunaj [10⁻¹⁰⁰; 10¹⁰⁰] bi A·B pred C prekoračil obseg: kot prej, a·(b × c)
+    if (![...A, ...B, ...C].every((x) => x === 0 || (Math.abs(x) >= 1e-100 && Math.abs(x) <= 1e100))) return V.dot(A, V.cross(B, C));
     const cleni = [];
     for (const [i, j, k, z] of [[0, 1, 2, 1], [1, 2, 0, 1], [2, 0, 1, 1], [0, 2, 1, -1], [1, 0, 2, -1], [2, 1, 0, -1]])
       for (const p of dvojniProdukt(z * A[i], B[j])) cleni.push(...dvojniProdukt(p, C[k]));

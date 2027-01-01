@@ -28,6 +28,11 @@ test("AUDIT-409: celi del konstantnega izraza točno, brez epsilona", () => {
   assert.equal(vrednost("floor(2^0.5)"), 1);
   assert.equal(vrednost("floor(1/0)"), Infinity);
   assert.equal(vrednost("floor(2.9999999999999996)"), 2); // vpisano število ostane, kot je
+  // shranjena vrednost (1/3 v spremenljivki) ni točen decimalni zapis: računa se kot prej (pregled 1)
+  assert.equal(analyze("limita(floor(3A)+x; x; 0)", { comma: true, vars: { A: 1 / 3 } }).value, 1);
+  assert.equal(analyze("∫(floor(10B)·x; 0; 1)", { comma: true, vars: { B: 0.1 + 0.2 } }).value, 1.5);
+  assert.ok(Math.abs(vrednost("frac((2/3)^700)") / 5.4465144605104e-124 - 1) < 1e-12);
+  assert.equal(vrednost("frac(10^-310*5)"), 5e-310);
 });
 
 test("AUDIT-410: F(1; 1) pri zelo majhni verjetnosti", () => {
@@ -63,6 +68,8 @@ test("AUDIT-419: skalarni, vektorski in mešani produkt pri velikih komponentah"
   assert.deepEqual(V.cross(a, b), [0, 0, -1]);
   assert.equal(V.triple(a, b, [0, 0, 1]), -1);
   // kot prej
+  assert.equal(V.triple([1e200, 0, 0], [0, 1e200, 0], [0, 0, 1e-200]), 1e200);
+  assert.equal(V.triple([Infinity, 0, 0], [0, 1, 0], [0, 0, 1]), Infinity);
   assert.equal(V.dot([1, 2, 3], [4, 5, 6]), 32);
   assert.deepEqual(V.cross([1, 2, 3], [4, 5, 6]), [-3, 6, -3]);
   assert.equal(V.triple([1, 2, 3], [4, 5, 6], [7, 8, 10]), -3);
