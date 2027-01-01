@@ -6,6 +6,7 @@ import { goalPrompt } from "../../public/goal-data.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanText } from "../accounts/settings.js";
+import { nowParts } from "../orodja/slovenski-cas.js";
 import { IME_OZNAKA, pupilGender } from "../varnost/ime-oznaka.js";
 import { interestById } from "../../public/interests.js";
 import { studyProgramPrompt } from "../vsebina/curriculum.js";
@@ -89,7 +90,7 @@ export function buildSystemPrompt({ settings, weaknesses = [], studentName = "",
     student_results: results || "še ni podatkov. Predlagana začetna zahtevnost: osnovna.",
     language: languagePrompt(settings.language, settings.region),
     dialect: dialectPrompt(settings),
-    school_system: schoolSystemPrompt(settings) + goalPrompt(settings),
+    school_system: schoolSystemPrompt(settings) + goalPrompt(settings, nowParts().date), // slovenski dan kot v urniku, ne dan strežnika (AUDIT-411)
     // Stikalo »Podrobna razlaga« (j, 27. 11. 2026): izklopljeno = kratki odgovori (prompt, Šolski sistem in lahki način).
     reply_length: lite ? "kratka (lahki način)" : settings.detailed ? "podrobna" : "kratka",
     student_schedule: schedule || "(ni podatkov)",

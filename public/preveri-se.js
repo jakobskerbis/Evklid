@@ -212,10 +212,14 @@ const normUnit = (u) =>
     .replace(/[\s$·⋅*{}\\^]/g, "");
 /**
  * Vnos pri angleški lekciji: »1,500« in »12,345.6« imata vejico za tisočice, zato ločili zamenjamo (»1.500« ima v token
- * obe branji); »0,4« in »0.4« ostaneta. Isti niz gre tudi strežniku, da sodi enako.
+ * obe branji); »10.000« je v angleščini deset in ne deset tisoč, zato pika postane decimalna vejica (AUDIT-407); »0,4« in
+ * »0.4« ostaneta. Oznaka pred enačajem (»x = 10.000«) ne moti. Isti niz gre tudi strežniku, da sodi enako.
  */
 export const vnosAngleski = (s) =>
-  String(s ?? "").replace(/^(\s*[+−-]?\s*[1-9]\d{0,2}(?:,\d{3})+)(\.\d+)?(?![\d.,])/, (_, celi, dec = "") => celi.replace(/,/g, ".") + dec.replace(".", ","));
+  String(s ?? "").replace(
+    /^((?:[^\d+\-.,=]{0,12}=)?\s*[+−-]?\s*)(?:([1-9]\d{0,2}(?:,\d{3})+)(\.\d+)?|([1-9]\d{0,2})\.(\d{3}))(?![\d.,])/,
+    (_, pred, tisocice, dec = "", celi, tri) => pred + (tisocice ? tisocice.replace(/,/g, ".") + dec.replace(".", ",") : `${celi},${tri}`),
+  );
 const fmt = (x) => String(Number(x.toPrecision(10))).replace(".", ",").replace("-", "−");
 const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ? { remark } : {}) });
 

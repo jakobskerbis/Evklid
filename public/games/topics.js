@@ -166,7 +166,8 @@ const WORDS = {
   slope: ["naklon", "slope"],
   sol: ["rešitev", "solution"],
   scale: ["merilo", "scale factor"],
-  sides: ["kotnik", "-gon"],
+  sides: ["kotnik", "gon"],
+  regular: ["pravilni", "regular"],
   inner: ["notranji kot", "interior angle"],
   outer: ["zunanji kot", "exterior angle"],
   diag: ["diagonale", "diagonals"],
@@ -765,8 +766,8 @@ def("angles_lines", "ge", 6, "Sokoti, sovršni in sosednji koti", "Angles on lin
 def("polygon_angle", "ge", 8, "Koti v mnogokotniku", "Angles in polygons", (t) => {
   const n = pick([3, 4, 5, 6, 8, 9, 10, 12]);
   if (t === 1) return num(`n = ${n}: Σ = ?°`, (n - 2) * 180, [n * 180, (n - 1) * 180, 360]);
-  if (t === 2) return num(`${n}-${w("sides")}: ${w("inner")} = ?°`, ((n - 2) * 180) / n, [360 / n, (n * 180) / n, 180 - 360 / n + 10]);
-  return Math.random() < 0.5 ? num(`${n}-${w("sides")}: ${w("outer")} = ?°`, 360 / n, [((n - 2) * 180) / n, 180 / n, 360 / (n - 1)]) : num(`${n}-${w("sides")}: ${w("diag")}`, (n * (n - 3)) / 2, [n * (n - 3), n - 3, (n * (n - 1)) / 2]);
+  if (t === 2) return num(`${w("regular")} ${n}-${w("sides")}: ${w("inner")} = ?°`, ((n - 2) * 180) / n, [360 / n, (n * 180) / n, 180 - 360 / n + 10]);
+  return Math.random() < 0.5 ? num(`${w("regular")} ${n}-${w("sides")}: ${w("outer")} = ?°`, 360 / n, [((n - 2) * 180) / n, 180 / n, 360 / (n - 1)]) : num(`${n}-${w("sides")}: ${w("diag")}`, (n * (n - 3)) / 2, [n * (n - 3), n - 3, (n * (n - 1)) / 2]);
 });
 def("perimeter", "ge", 5, "Obseg likov", "Perimeter", (t) => {
   const a = R(2, 20), b = R(2, 20), c = R(2, 20);

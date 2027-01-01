@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { Alert, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { lessonSteps } from "../../../../public/lesson-steps.js";
-import { checkNumber, moveItem, orderHits, orderOk, placeItem } from "../../../../public/preveri-se.js";
+import { checkNumber, moveItem, orderHits, orderOk, placeItem, vnosAngleski } from "../../../../public/preveri-se.js";
 import { api } from "@/lib/api";
 import { useStudent } from "@/lib/session";
 import { t } from "@/lib/i18n";
@@ -19,7 +19,7 @@ import { appDevice, ReportSheet } from "@/components/ReportSheet";
 // Vrste vprašanj »Preveri se« (public/preveri-se.js). Aplikacija pošlje glavo x-app-kviz (src/lib/api.ts), zato
 // strežnik pošlje tudi vpis števila in razvrščanje; starejše različice dobijo samo izbiro (server/vsebina/textbook.js).
 type ChoiceCheck = { type?: undefined; q: string; options: string[]; correct: number; why?: string; optionWhy?: string[] };
-type NumberCheck = { type: "stevilo"; q: string; answer: string; value: number; tol: number; unit: string; wrong: { answer: string; value: number; tol?: number; why: string }[]; why?: string };
+type NumberCheck = { type: "stevilo"; q: string; answer: string; value: number; tol: number; unit: string; wrong: { answer: string; value: number; tol?: number; why: string }[]; why?: string; vir?: object | null };
 type OrderCheck = { type: "razvrsti"; q: string; items: string[]; shown: number[]; why?: string };
 type Check = ChoiceCheck | NumberCheck | OrderCheck;
 type Answer = { o: number } | { v: string } | { order: number[] };
@@ -254,7 +254,7 @@ function NumberItem({ c, interactive, onAnswer }: { c: NumberCheck; interactive:
     const r = checkNumber(c, value);
     setRes(r);
     if (r.empty) return;
-    onAnswer(value);
+    onAnswer(c.vir ? vnosAngleski(value) : value); // strežnik sodi isti niz kot telefon (AUDIT-407)
     (r.ok ? success : failure)();
   };
   const ok = !!res?.ok;
