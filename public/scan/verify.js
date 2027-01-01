@@ -1133,7 +1133,13 @@ function checkInequality(problemText, ai, v) {
   // truthAt, sicer ne sodimo.
   const blizuKrajisca = (z) => ends.some((e) => Math.abs(z - e.x) <= 1e-6 * Math.max(1, Math.abs(e.x)));
   for (let i = 0; i < ast.ops.length; i++) {
-    const nicle = scanRoots({ k: "cmp", ops: ["="], terms: [ast.terms[i], ast.terms[i + 1]] }, v).filter((z) => !blizuKrajisca(z));
+    // plato (1/(1 + eˣ) = 1 pri x < −37 zaradi zaokrožitve): strani sta enaki na celem odseku, ni osamljena točka
+    const enako = (x) => {
+      const [a, b] = [fs[i]({ [v]: x }), fs[i + 1]({ [v]: x })];
+      return fin(a) && fin(b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+    };
+    const plato = (z) => [-1, 1].every((d) => enako(z + d * 1e-3 * Math.max(1, Math.abs(z))));
+    const nicle = scanRoots({ k: "cmp", ops: ["="], terms: [ast.terms[i], ast.terms[i + 1]] }, v).filter((z) => !blizuKrajisca(z) && !plato(z));
     for (const z of nicle) {
       const s = [1, 2, 4, 8].map((k) => Math.round(z * k) / k).find((q) => Math.abs(q - z) <= 1e-7 * Math.max(1, Math.abs(q)));
       const t = s !== undefined && !blizuKrajisca(s) ? truthAt(s, true) : null;
