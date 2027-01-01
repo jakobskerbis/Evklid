@@ -40,12 +40,15 @@ const UCENEC = /^\/api\/students\/(\d+)\/./;
 const RAZRED = /^\/api\/teacher\/classes\/\d+\/gradiva/; // delovni list za razred (?lang=en)
 // Prve zahteve strani po prijavi: nalog ne sestavljajo, zato ne čakajo.
 const BREZ_NALOG = /^\/api\/students\/\d+\/(?:path|conversations|modes)$/;
+// Paket brez povezave, izdan v angleščini, se oceni v angleščini, tudi če ima učenec zdaj drug jezik (AUDIT-406).
+const SINHRONIZACIJA = /^\/api\/students\/\d+\/offline-sync$/;
+const angleskiPaket = (req, store, id) => SINHRONIZACIJA.test(req.path) && !!store.db.prepare("SELECT 1 FROM offline_issued WHERE student_id = ? AND lang = 'en-GB' LIMIT 1").get(id);
 const angleskaZahteva = (req, store) => {
   if (RAZRED.test(req.path)) return contentLanguage(String(req.query.lang || "sl")) === "en";
   const id = UCENEC.exec(req.path)?.[1];
   const s = id ? store.getStudent(Number(id)) : null;
   // Naloge sledijo jeziku profila (progress.js taskLang), ustno spraševanje in gradiva tudi glavi ali ?lang=.
-  return Boolean(s) && (contentLanguage(s.settings?.language || "sl") === "en" || jezikZahteve(req) === "en" || req.query.lang === "en");
+  return Boolean(s) && (contentLanguage(s.settings?.language || "sl") === "en" || jezikZahteve(req) === "en" || req.query.lang === "en" || angleskiPaket(req, store, s.id));
 };
 /** Vmesnik Express pred potmi: angleški generatorji so naloženi, preden jih pot potrebuje. */
 export const angleskiGeneratorji = (store) => (req, res, next) => {
