@@ -16,6 +16,8 @@ import { htmlVaje, htmlFotoNaloge, najdiNalogo, htmlNaloge, htmlResitveVaje, por
 const mereZaPredmete = (stran) => (jeNeskoncna(stran) ? { mere: obseg(stran).slice(2), y0: obseg(stran)[1] } : { mere: mereStrani(stran), y0: 0 });
 
 export function ustvariPredmete(ur) {
+  // Tisk ima celo stran, tudi prirejanja z drugih listov in iz kosov, ki jih urejevalnik ni naložil.
+  const stranPredmeta = (p, za) => za.stran ?? ur.strani.find((st) => st.predmeti?.includes(p));
   // za.tisk: izvoz v PDF (ostrina 2 tudi na zaslonu z dpr 1)
   function ustvariPredmet(p, za = {}) {
     const q = za.tisk ? 2 : Math.min(2, Math.max(1, devicePixelRatio || 1));
@@ -29,7 +31,7 @@ export function ustvariPredmete(ur) {
         .then((s) => el.setAttribute("aria-label", `${p.pred} → ${p.vnos}: ${s ? ur.t(`zv.step.${s}`) : ur.t("zv.step.unknown")}`))
         .catch(() => (el.dataset.ok = "0"));
     } else if (p.vrsta === "namig") {
-      const predloga = ur.strani.find((st) => st.predmeti?.includes(p))?.predloga;
+      const predloga = stranPredmeta(p, za)?.predloga;
       izrisiNamig(el, p, { vrstica: vrstaPapirja(predloga) === "karo" ? KARO : vrstaPapirja(predloga) === "crte" ? CRTE : 0 });
     } else if (p.vrsta === "oznaka") {
       izrisiOznako(el, p, { t: ur.t, icon });
@@ -92,7 +94,7 @@ export function ustvariPredmete(ur) {
     } else if (p.vrsta === "tabela") {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
-      const st = ur.strani.find((s) => s.predmeti?.includes(p));
+      const st = stranPredmeta(p, za);
       gotovo = spremenljivkeNa(st?.predmeti, p)
         .then((vars) => izrisiTabelo(el, p, { q, vars, mreza: vrstaPapirja(st?.predloga) === "karo" ? KARO : 0 }))
         .catch(() => (el.dataset.ok = "0"));
@@ -100,7 +102,7 @@ export function ustvariPredmete(ur) {
       el.style.width = `${p.w}px`;
       el.style.height = `${p.h}px`;
       // na karu se okno grafa poravna na kvadratke strani (cela števila na črtah, kot narisano v zvezek)
-      const st = ur.strani.find((s) => s.predmeti?.includes(p));
+      const st = stranPredmeta(p, za);
       const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       // spremenljivke s strani nad grafom (a = 5)
       const drsniki = !ur.samoBranje && !za.tisk; // 3D ploskev pusti prostor za drsnika pogleda le, ko sta na grafu
@@ -108,7 +110,7 @@ export function ustvariPredmete(ur) {
       gotovo = spremenljivkeNa(st?.predmeti, p)
         .then(async (vars) => {
           const r = await izrisiGraf(el, p, moznosti(vars));
-          ur.tockeGrafov.set(p, r?.tocke || []);
+          if (!za.tisk) ur.tockeGrafov.set(p, r?.tocke || []);
           // 3D ploskev (ideja 39): drsnika zasuka in nagiba; med vlečenjem ostrina 1 (sproti tudi na iPadu)
           if (r?.ploskev) {
             el.setAttribute("aria-label", ur.t("zv.graph3d.aria", { vnos: p.vnos }));
@@ -121,7 +123,7 @@ export function ustvariPredmete(ur) {
           el.dataset.tocke = (r?.tocke || []).map((t) => `${t.k}:${Math.round(t.px)},${Math.round(t.py)}`).join(" ");
           // med vlečenjem: isto okno (osi ne skačejo) in ostrina 1, da je sproti tudi na iPadu; točke se premaknejo
           // (teme ostane teme), dotik zadene, kar je zdaj narisano
-          if (r?.parametri && !ur.samoBranje)
+          if (r?.parametri && drsniki)
             ur.dodajDrsnike(el, p, r.parametri, async (par) => {
               const q = await izrisiGraf(el, { ...p, par }, { ...moznosti(vars), q: 1, okno: r.okno });
               ur.tockeGrafov.set(p, q?.tocke || []);
@@ -133,7 +135,7 @@ export function ustvariPredmete(ur) {
       const hex = barvaHex(p.b);
       el.style.setProperty("--zv-tisk", hex);
       el.style.setProperty("--zv-tisk-temen", crniloNaTemnem(hex));
-      const st = ur.strani.find((s) => s.predmeti?.includes(p));
+      const st = stranPredmeta(p, za);
       gotovo = ur.katex.then(() => izrisiTisk(el, p, { izrisiTex: ur.izrisiTex, ...mereZaPredmete(st), predloga: st?.predloga })).catch(() => (el.dataset.ok = "0"));
     } else if (p.sk === 1 && !ur.odkritiVBranju.has(p.id)) {
       // skrit rezultat (funkcija 5): bled »= ?« v velikosti rezultata, dotik ga pokaže
@@ -143,7 +145,7 @@ export function ustvariPredmete(ur) {
       el.setAttribute("aria-label", ur.t("zv.result.hiddenLabel", { vnos: p.vnos }));
     } else {
       // na karu vsak znak v svoj kvadratek (kot pisano v karo zvezek)
-      const st = ur.strani.find((s) => s.predmeti?.includes(p));
+      const st = stranPredmeta(p, za);
       const mreza = vrstaPapirja(st?.predloga) === "karo" ? KARO : 0;
       gotovo = Promise.all([ur.katex, spremenljivkeNa(st?.predmeti, p)])
         .then(([, vars]) => izrisiRacun(el, p, { izrisiTex: ur.izrisiTex, multText: ur.multText, mreza, vars, predloga: st?.predloga, ...mereZaPredmete(st) }))
