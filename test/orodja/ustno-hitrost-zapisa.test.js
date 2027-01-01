@@ -8,7 +8,7 @@ const status = (v, t) => resultStatus({ type: "number", value: v, tolerance: 1e-
 test("ustno: dolg prepis s ponovljenimi izrazi se prebere v delu sekunde", () => {
   for (const kos of ["3/ ", "3 / ", "3^ ", "3·10^ ", "3/( ", "3 ^ ( ", "3 · 10 ^ { ", "1 3/4 ", "√ 3 ", "3e3 ", "3 : "]) {
     const zacetek = performance.now();
-    status(7, `${kos.repeat(26)}3`); // kratek niz: tudi počasna različica test konča, namesto da bi obstal
+    status(7, `${kos.repeat(26)}3`); // najprej kratek niz, nato dolg
     if (performance.now() - zacetek < 100) status(7, kos.repeat(3000).slice(0, 3000));
     assert.ok(performance.now() - zacetek < 1500, kos);
   }
