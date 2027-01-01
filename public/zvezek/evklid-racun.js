@@ -68,9 +68,10 @@ const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
 const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");
 const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").split("/").map(kosEnote).join("/");
 // 2,5 in -3 → »0,0025«: decimalna vejica premaknjena v nizu (brez zaokroževanja), ločilo kot v zapisu (brez ločila pika,
-// ki jo kalkulator sprejme v obeh načinih); pri |eksponent| > 20 null (zapis ostane, kot je)
+// ki jo kalkulator sprejme v obeh načinih); varovalka dolžine: pri |eksponent| > 100 null (zapis ostane, kot je); fizikalne
+// konstante (1,66e-27 kg, 6,626e-34 J) so znotraj meje (AUDIT-405)
 function izEZapisa(st, e) {
-  if (!Number.isInteger(e) || Math.abs(e) > 20) return null;
+  if (!Number.isInteger(e) || Math.abs(e) > 100) return null;
   const sep = st.match(/[.,]/)?.[0] || ".";
   const [cel, dec = ""] = st.split(/[.,]/);
   const stevke = cel + dec, k = cel.length + e;
@@ -79,8 +80,11 @@ function izEZapisa(st, e) {
 }
 export function vEnote(besedilo, znana, spremenljivke = []) {
   // e-zapis števila (2,5e-3, 3E2, .5e3) kot navadno število (AUDIT-381): sicer črka e ni del števila in enota ni
-  // prepoznana; enota sme biti tik za eksponentom (3e2km, AUDIT-394)
+  // prepoznana; enota sme biti tik za eksponentom (3e2km, AUDIT-394). Znak mikro (U+00B5) in ohm (U+2126) s tipkovnice
+  // sta ista enota kot grška μ in Ω (AUDIT-405).
   const s = String(besedilo ?? "")
+    .replace(/\u00B5/g, "μ")
+    .replace(/\u2126/g, "Ω")
     .replace(/\s*\^\s*/g, "^")
     .replace(/(?<![\w.,^])(\d*[.,]\d+|\d+(?:[.,]\d+)?)[eE]([-+−]?\d+)(?![\d.,])/gu, (m, st, e) => izEZapisa(st, Number(e.replace("−", "-"))) ?? m);
   if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
