@@ -112,8 +112,8 @@ export function texPlain(tex) {
     .replace(/\\(left|right)(?![a-z])/g, "")
     .replace(/\\(quad|,|;)/g, " ")
     .replace(/\\approx/g, "≈")
-    .replace(/\\le(?![a-z])/g, "≤")
-    .replace(/\\ge(?![a-z])/g, "≥")
+    .replace(/\\(le|ge|ne)q?(?![a-z])/g, (_, o) => ({ le: "≤", ge: "≥", ne: "≠" })[o]) // tudi \ne, \neq (AUDIT-414)
+    .replace(/\\([lg])t(?![a-z])/g, (_, o) => (o === "l" ? "<" : ">"))
     .replace(/\\in(?![a-z])/g, "∈")
     // funkcije in grške črke (integral, Taylor): ime ostane, sicer bi »\ln|x|« postal »|x|«
     .replace(/\\(arcsin|arccos|arctan|arccot|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp)(?![a-z])/g, (_, f, i, str) => `${/[\w)|]/.test(str[i - 1] || "") ? " " : ""}${f}`)

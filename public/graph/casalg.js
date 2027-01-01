@@ -843,6 +843,19 @@ function evenRootShown(text, p) {
   const re = new RegExp(`\\\\sqrt(?:\\[(\\d+)\\])?\\{${body}(?:\\^\\{(\\d+)\\})?\\}`, "g");
   return [...text.matchAll(re)].some((m) => (!m[1] || Number(m[1]) % 2 === 0) && (!m[2] || Number(m[2]) % 2 === 1));
 }
+// Faktor f (ena spremenljivka, stopnje ≤ 2) ima le realne ničle, kjer izvirni imenovalec d ni 0? Potem je pogoj f ≠ 0
+// le posledica racionalizacije. Neznano (več spremenljivk, višja stopnja, d ni izračunljiv) šteje kot prava ničla.
+function tujeNicle(ctx, f, d) {
+  const vs = f.vars();
+  if (vs.length !== 1 || isAtom(vs[0]) || f.degree(vs[0]) > 2) return false;
+  const [c, b, a = 0] = KIT.coeffsIn(f, vs[0]).map((q) => q.constValue().num());
+  const D = b * b - 4 * a * c;
+  const rs = a === 0 ? [-c / b] : D < 0 ? [] : [(-b + Math.sqrt(D)) / (2 * a), (-b - Math.sqrt(D)) / (2 * a)];
+  return rs.length > 0 && rs.every((r) => {
+    const y = d.eval(atomEnv(ctx, { [vs[0]]: r, ...KIT.SYMBOLS }));
+    return Number.isFinite(y) && Math.abs(y) > 1e-7 * Math.max(1, Math.abs(r));
+  });
+}
 /**
  * Pogoji »Velja za …« za prikazani rezultat shown (R ali null pri matriki), text = njegov TeX.
  * Vrne { list: [TeX], dom: [{ p, op }] } (dom: prikazani pogoji p > 0 / p ≥ 0 za preverjanje s števili).
@@ -852,9 +865,11 @@ export function condList(ctx, shown, dec, text = "", extraDens = []) {
   // π − e ali e^x + 1 ni nikoli 0
   const isFree = (d) => d.vars().some((v) => (!isAtom(v) && v !== "π" && v !== "e") || ctx.byName.get(v)?.free);
   const dens = [...ctx.dens, ...extraDens]
-    .map((d) => {
+    .flatMap((d0) => {
+      let d = d0;
       for (const a of ctx.atoms) if ((a.kind === "rad" || a.kind === "abs") && d.degree(a.name) > 0) d = reduce(d.mul(cofactor(d, a, ctx)), ctx);
-      return d;
+      // množenje s kofaktorjem doda njegove ničle: √x + 1 ni nikoli 0, (√x + 1)(√x − 1) = x − 1 pa je pri x = 1 (AUDIT-413)
+      return d === d0 ? [d] : KIT.factorP(d).fs.map((f) => f.p).filter((f) => !tujeNicle(ctx, f, d0));
     })
     .filter(isFree)
     // e^x ≠ 0 vedno

@@ -314,8 +314,8 @@ function kvantil(cdf, sf, p, lo, hi) {
   while (!pod(lo) && lo > -1e300 && lo < 0) lo *= 16;
   const sredina = (a, b) => {
     if (a < 0 && b > 0) return 0;
-    if (a >= 0) return a === 0 ? b / 16 : b / a > 4 ? Math.sqrt(a * b) : a + (b - a) / 2;
-    return b === 0 ? a / 16 : a / b > 4 ? -Math.sqrt(a * b) : a + (b - a) / 2;
+    if (a >= 0) return a === 0 ? b / 16 : b / a > 4 ? Math.sqrt(a) * Math.sqrt(b) : a + (b - a) / 2; // ne √(a·b): pod 10⁻³⁰⁸ je 0 (AUDIT-410)
+    return b === 0 ? a / 16 : a / b > 4 ? -Math.sqrt(-a) * Math.sqrt(-b) : a + (b - a) / 2;
   };
   for (let i = 0; i < 4000; i++) {
     const m = sredina(lo, hi);
