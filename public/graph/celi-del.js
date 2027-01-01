@@ -82,6 +82,10 @@ export function tocenCeliDel(f, arg) {
   if (f === "ceil") return Number(ce) || 0;
   if (f === "round") return Number(navzdol({ n: 2n * q.n + q.d, d: 2n * q.d })) || 0; // kot Math.round: pol navzgor
   if (f === "Int") return Number(tr) || 0;
-  if (f === "frac") return vStevilo({ n: q.n - tr * q.d, d: q.d });
+  if (f === "frac") {
+    // tik pod 1 se zaokroži na 1, ki ni decimalni del: največje število pod 1
+    const r = vStevilo({ n: q.n - tr * q.d, d: q.d });
+    return Math.abs(r) >= 1 ? Math.sign(r) * (1 - 2 ** -53) : r;
+  }
   return null;
 }

@@ -33,6 +33,8 @@ test("AUDIT-409: celi del konstantnega izraza točno, brez epsilona", () => {
   assert.equal(analyze("∫(floor(10B)·x; 0; 1)", { comma: true, vars: { B: 0.1 + 0.2 } }).value, 1.5);
   assert.ok(Math.abs(vrednost("frac((2/3)^700)") / 5.4465144605104e-124 - 1) < 1e-12);
   assert.equal(vrednost("frac(10^-310*5)"), 5e-310);
+  for (const t of ["0.99999999999999999", "2.99999999999999999"]) assert.equal(vrednost(`frac(${t})`), 1 - 2 ** -53, t);
+  assert.equal(vrednost("frac(-0.99999999999999999)"), -(1 - 2 ** -53));
 });
 
 test("AUDIT-410: F(1; 1) pri zelo majhni verjetnosti", () => {
