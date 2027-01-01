@@ -2,10 +2,10 @@
 // Vrednosti racionalnih izrazov so pari polinomov; izvirne domenske pogoje
 // preverimo PRED krajsanjem. Logaritem obravnavamo le pod operatorjem odvoda.
 // Ni PV motor, parser ali formalni certifikat.
-import { racionalniOrodja } from './jedro-matura-vr-preveri.mjs';
+import { omejenaRacionalnaOrodja } from './jedro-matura-vr-omejena-racionalna.mjs';
 import { trim,plus,times,derivative } from './jedro-matura-vr-polinomska-analiza.mjs';
 import { predznakNaOdprtemIntervalu } from './jedro-matura-vr-kvadratne-neenacbe.mjs';
-const R=racionalniOrodja(Object.create(null)),Z=[0n,1n],I=[1n,1n],one=[I];
+const R=omejenaRacionalnaOrodja(),Z=[0n,1n],I=[1n,1n],one=[I];
 const str=r=>r[0].toString()+(r[1]===1n?"":"/"+r[1].toString());
 const C=(op,...args)=>R.ev({op,args:args.map(r=>({op:"rat",vrednost:str(r)}))});
 const mul=(a,b)=>C("mul",a,b),div=(a,b)=>C("div",a,b),sub=(a,b)=>C("sub",a,b),zero=r=>r[0]===0n;

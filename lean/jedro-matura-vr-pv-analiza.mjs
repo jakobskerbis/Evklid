@@ -40,10 +40,29 @@ function trigEquation(s,x){
  if(!a||!rat.test(a)||!rat.test(m[3]))return null;
  return {funkcija:m[1],a,b:"0",vrednost:m[3],enota:"pi",obmocje:"R"};
 }
+// Exact coefficient of pi or k*pi. Accept explicit rational factors and
+// division after pi; omitted factor is 1. Never concatenate separated tokens.
+function piCoefficient(s,period){
+ const atom=period?"k[ \\t]*\\*[ \\t]*pi":"pi";
+ const re=new RegExp("^(-?)(?:(\\d{1,12})(?:/([1-9]\\d{0,11}))?[ \\t]*\\*[ \\t]*)?"+atom+"(?:[ \\t]*/[ \\t]*([1-9]\\d{0,11}))?$");
+ const m=re.exec(s.trim());if(!m)throw Error("koeficient");
+ let n=BigInt(m[2]??"1")*(m[1]==="-"?-1n:1n),d=BigInt(m[3]??"1")*BigInt(m[4]??"1");
+ if(period&&n<=0n)throw Error("perioda");
+ let x=n<0n?-n:n,y=d;while(y)[x,y]=[y,x%y];
+ n/=x;d/=x;
+ const value=String(n)+(d===1n?"":"/"+String(d));
+ if(!/^-?\d{1,12}(?:\/[1-9]\d{0,11})?$/.test(value))throw Error("meja");
+ return value;
+}
 function branches(s,visible){
  s=s.trim();if(s===(visible?"{}":"none"))return [];
  if(visible){if(!/^\{[^{}]+\}$/.test(s))throw Error("mnozica");s=s.slice(1,-1);}
- return s.split(",").map(b=>{const m=/^(-?\d+(?:\/[1-9]\d*)?)\*pi[ \t]*\+[ \t]*(\d+(?:\/[1-9]\d*)?)\*k\*pi$/.exec(b.trim());if(!m||!rat.test(m[1])||!rat.test(m[2]))throw Error("veja");return {zacetek:m[1],perioda:m[2]};});
+ return s.split(",").map(b=>{
+  const parts=b.split("+");
+  if(parts.length===1)return {zacetek:"0",perioda:piCoefficient(parts[0],true)};
+  if(parts.length!==2)throw Error("veja");
+  return {zacetek:piCoefficient(parts[0],false),perioda:piCoefficient(parts[1],true)};
+ });
 }
 export function zahtevaTrig(t){
  try{

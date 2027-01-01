@@ -1,6 +1,7 @@
 // Primerjava na ISTIH 122 odgovorih. Vidni ASCII in RACUN sta ustvarjena
 // iz referenčnega AST (ne iz živega inštruktorja ali uporabniškega prikaza).
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { novaTrditev } from '../public/preverjanje/trditev.js';
 import { ucniPrimeri } from './jedro-matura-vr-ucni-primeri.mjs';
 import { preveriIzvirneIntervale } from './jedro-matura-vr-domena-ast.mjs';
@@ -43,8 +44,12 @@ function benchmarkPV(registry,source){
   else{out.besedilni++;p.besedilni++;if(got.diagnostika!==e)out.errors.push({id:r.id,problem:"besedilni",got});}
   if(!Array.isArray(got.dokazi)||got.dokazi.length||["holds","how","complete","izid","dokaz"].some(k=>Object.hasOwn(got,k)))out.errors.push({id:r.id,problem:"neupravicen dokaz"});
  }
- if(out.odgovori!==122||out.ast!==106||out.besedilni+out.niZapisa+out.brezSodbe!==out.odgovori)out.errors.push({problem:"spremenjen referencni nabor"});
- if(out.besedilni<98)out.errors.push({problem:"regresija besedilne pokritosti",minimum:98,dejansko:out.besedilni});
+ // Pin the fixture source, not a historically observed number of decisions.
+ const fixture=readFileSync(new URL("./jedro-matura-vr-ucni-primeri.mjs",import.meta.url));
+ const fixtureBlob=createHash("sha1").update("blob "+fixture.length+"\0").update(fixture).digest("hex");
+ if(fixtureBlob!=="bedb24b89d99153937f33b201019ff4235b67dc9"||out.odgovori!==122||out.besedilni+out.niZapisa+out.brezSodbe!==out.odgovori)out.errors.push({problem:"spremenjen referencni nabor"});
+ if(out.ast<110||out.ast>out.odgovori)out.errors.push({problem:"regresija AST pokritosti",minimum:110,dejansko:out.ast});
+ if(out.besedilni<100)out.errors.push({problem:"regresija besedilne pokritosti",minimum:100,dejansko:out.besedilni});
  return out;
 }
 const registry=readFileSync(new URL("./jedro-matura-vr.json",import.meta.url),"utf8");

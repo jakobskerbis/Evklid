@@ -1,0 +1,130 @@
+name: Lean coverage offline comparison
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lean/**', '.github/workflows/lean-coverage-offline.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'chatgpt/lean-pokritost-trig'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          path: frozen-core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 47a5bb8b34dda37d912d035c5061cd7825522d0f
+          path: frozen-evaluator
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: aef7c31776d373fe149570bb04cc0121adfc4c6f
+          path: previous-coverage
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ce2b53544b895d103b997195d0adb684bddf41ce
+          path: frozen-cov-review
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c639901c6684f8daca6bb5d4ba2eb97f79ce7730
+          path: frozen-cov-008
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Compare original unchanged development fixtures (not holdout)
+        run: |
+          set -eu
+          test "$(git -C frozen-core rev-parse HEAD)" = c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          test "$(git -C frozen-evaluator rev-parse HEAD)" = 47a5bb8b34dda37d912d035c5061cd7825522d0f
+          git rev-parse HEAD
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          test "$(git -C previous-coverage rev-parse HEAD)" = aef7c31776d373fe149570bb04cc0121adfc4c6f
+          for item in before previous after; do
+            root=frozen-core
+            if [ "$item" = previous ]; then root=previous-coverage; fi
+            if [ "$item" = after ]; then root=.; fi
+            timeout 45s node --max-old-space-size=256 frozen-evaluator/scripts/lean-shadow-development.mjs "$root" frozen-evaluator/scripts/fixtures/lean-shadow-development.json frozen-evaluator/scripts/fixtures/lean-shadow-development-extra.json > "$work/$item.json"
+          done
+          node --input-type=module - "$work/before.json" "$work/after.json" "$work/previous.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const [a,b,prev]=process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')));
+          assert.equal(a.cases.length,300);
+          assert.equal(b.cases.length,300);
+          const count=(r,s)=>r.cases.filter(c=>c.outcome===s).length;
+          assert.equal(count(a,'correct'),162);
+          assert.equal(prev.cases.length,300);
+          assert.equal(count(prev,'correct'),250);
+          assert.ok(count(b,'correct')>=250);
+          for(const [i,c] of a.cases.entries()){
+            const n=b.cases[i];
+            for(const k of ['id','topic','truth','expected']){assert.equal(n[k],c[k]);assert.equal(prev.cases[i][k],c[k]);}
+            if(prev.cases[i].outcome==='correct'||prev.cases[i].outcome==='safeAbstention')assert.equal(n.outcome,prev.cases[i].outcome,'regression previous '+c.id);
+            if(c.outcome==='correct'||c.outcome==='safeAbstention')assert.equal(n.outcome,c.outcome,'regression '+c.id);
+          }
+          assert.equal(count(b,'safeAbstention'),30);
+          assert.equal(count(b,'incorrect'),0);
+          assert.equal(count(b,'unsafeDecision'),0);
+          const gains=b.cases.filter((c,i)=>c.outcome==='correct'&&a.cases[i].outcome==='abstained').map(c=>c.id);
+          console.log(JSON.stringify({kind:'development-comparison-not-holdout',before:count(a,'correct'),after:count(b,'correct'),labelled:270,gains,topics:b.topics,remaining:b.cases.filter(c=>c.outcome==='abstained').map(({id,topic,reason})=>({id,topic,reason}))}));
+          JS
+      - name: Preserve all 84 original regression cases, per case
+        run: |
+          set -eu
+          timeout 45s node --max-old-space-size=256 --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {resolve,join} from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {createHash} from 'node:crypto';
+          const fixture=readFileSync('frozen-evaluator/scripts/fixtures/lean-shadow-advanced.json');
+          assert.equal(createHash('sha1').update('blob '+fixture.length+'\0').update(fixture).digest('hex'),'690c9a6de27e535e2e43a13626164a24c1b5dc1e');
+          const rows=JSON.parse(fixture);
+          assert.equal(rows.length,84);
+          assert.equal(new Set(rows.map(r=>r.claim.id)).size,84);
+          async function run(root){
+            const r=resolve(root),{ustvariPVSenčniMost}=await import(pathToFileURL(join(r,'lean/jedro-matura-vr-pv-senca.mjs')).href);
+            const bridge=ustvariPVSenčniMost(readFileSync(join(r,'lean/jedro-matura-vr.json'),'utf8'),readFileSync(join(r,'lean/Evklid/Jedro/MaturaVR.lean'),'utf8'));
+            return rows.map(({claim,truth},i)=>{
+              assert.equal(claim.id,'advanced-'+(i+1));
+              assert.ok(['drzi','ne_drzi'].includes(truth));
+              const before=JSON.stringify(claim),v=bridge.preveri(claim);
+              assert.equal(JSON.stringify(claim),before);
+              assert.deepEqual(v.dokazi,[]);
+              assert.ok(!['holds','how','complete','izid','dokaz'].some(k=>Object.hasOwn(v,k)));
+              assert.ok(v.diagnostika===truth||v.diagnostika==='brez_sodbe',claim.id);
+              return {id:claim.id,verdict:v.diagnostika,truth};
+            });
+          }
+          const before=await run('frozen-core'),previous=await run('previous-coverage'),after=await run('.');
+          assert.equal(before.filter(c=>c.verdict===c.truth).length,83);
+          for(let i=0;i<rows.length;i++){
+            for(const old of [before,previous])if(old[i].verdict===old[i].truth)assert.equal(after[i].verdict,after[i].truth,'regression '+after[i].id);
+          }
+          console.log(JSON.stringify({kind:'original-84-regression',before:before.filter(c=>c.verdict===c.truth).length,previous:previous.filter(c=>c.verdict===c.truth).length,after:after.filter(c=>c.verdict===c.truth).length,incorrect:0,remaining:after.filter(c=>c.verdict==='brez_sodbe').map(c=>c.id)}));
+          JS
+
+      - name: Per-request isolated offline comparison and resource stress
+        run: python3 lean/jedro_matura_vr_izolacija_test.py frozen-evaluator
+
+      - name: COV-REV-004–007 real pre-fix reproductions and regression tests
+        run: |
+          test "$(git -C frozen-cov-review rev-parse HEAD)" = ce2b53544b895d103b997195d0adb684bddf41ce
+          python3 lean/jedro_matura_vr_cov_rev_004_007_test.py frozen-cov-review
+      - name: COV-REV-008–010 exact oracle and isolated process regressions
+        run: |
+          test "$(git -C frozen-cov-008 rev-parse HEAD)" = c639901c6684f8daca6bb5d4ba2eb97f79ce7730
+          python3 lean/jedro_matura_vr_cov_rev_008_010_test.py frozen-cov-008

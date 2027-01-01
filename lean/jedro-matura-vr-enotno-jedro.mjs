@@ -7,6 +7,8 @@ import { preveriKvadratneResitve } from './jedro-matura-vr-kvadratne-resitve.mjs
 import { preveriIzvirneIntervale } from './jedro-matura-vr-domena-ast.mjs';
 import { preveriPeriodicneResitve, preveriTrigInterval } from './jedro-matura-vr-trig-periodicnost.mjs';
 import { preveriAnalizo } from './jedro-matura-vr-analiza-adapter.mjs';
+import {veljavenAnaliticniIzid} from './jedro-matura-vr-analiza-izid.mjs';
+import { preveriEksponentnoTrigAnalizo } from './jedro-matura-vr-eksponentno-trig-analiza.mjs';
 const keys=(o,...k)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
 const unknown=razlog=>({diagnostika:"brez_sodbe",razlog,dokazi:[]});
 // JSON.parse sam prepiše ponovljene ključe. Zavrnemo dvoumne ovojnice in
@@ -32,6 +34,7 @@ function strictParse(s){
 const forbidden=new Set(["holds","how","complete","izid","dokaz","lean_izrek","statusTrditve","odobreno_za_runtime"]);
 function safeOutput(t,d=0){
  if(d>24)throw Error("izid");
+ if(typeof t==="number"&&!Number.isFinite(t))throw Error("nefinite number");
  if(t===null||typeof t!=="object")return;
  for(const [k,v] of Object.entries(t)){
   if(forbidden.has(k)||k==="dokazi"&&(!Array.isArray(v)||v.length))throw Error("neupravicen dokaz");
@@ -52,6 +55,7 @@ export function ustvariMatematicnoJedro(registryJson,leanSource){
   intervali:preveriIzvirneIntervale,
   trig_periodicno:preveriPeriodicneResitve,
   trig_interval:preveriTrigInterval,
+  identiteta:json=>{const x=JSON.parse(json);if(!keys(x,"izraz","odgovor","neznanka","obmocje")||x.obmocje!=="R")return unknown("nepodprta_identiteta");const input=JSON.stringify({vrsta:"identiteta",...x});const got=preveriEksponentnoTrigAnalizo(input);return veljavenAnaliticniIzid("eksponentno_trig","identiteta",got,input)?got:unknown("neveljaven_izid_motorja");},
   analiza:preveriAnalizo
  });
  function preveri(json){

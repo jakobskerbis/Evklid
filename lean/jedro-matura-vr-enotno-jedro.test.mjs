@@ -61,7 +61,13 @@ function testJedro(registry,source){
   '{"verzija":1,"vrsta":"racun","vhod":'+ '['.repeat(34)+'0'+']'.repeat(34)+'}'
  ])check("neveljavno",s,"brez_sodbe",true);
  check("neveljavno",null,"brez_sodbe",true);
- if(j.vrste.length!==7||j.racunskeDruzine!==13||!Object.isFrozen(j)||!Object.isFrozen(j.vrste))out.errors.push({problem:"manifest"});
+ const identity={izraz:O("pow",O("add",x,N(1)),N(2)),odgovor:O("add",O("add",O("pow",x,N(2)),O("mul",N(2),x)),N(1)),neznanka:"x",obmocje:"R"};
+ check("identiteta",identity,"drzi");
+ check("identiteta",{...identity,odgovor:N(1)},"ne_drzi");
+ check("identiteta",{...identity,obmocje:"C"},"brez_sodbe");
+ check("identiteta",{...identity,izraz:O("div",x,x),odgovor:N(1)},"brez_sodbe");
+ const expectedRoutes=["racun","afini_korak","kvadratne_resitve","intervali","trig_periodicno","trig_interval","analiza","identiteta"].sort();
+ if(JSON.stringify([...j.vrste].sort())!==JSON.stringify(expectedRoutes)||j.racunskeDruzine!==13||!Object.isFrozen(j)||!Object.isFrozen(j.vrste))out.errors.push({problem:"manifest"});
  let rejected=false;try{ustvariMatematicnoJedro("{}",source);}catch{rejected=true;}
  if(!rejected)out.errors.push({problem:"neveljaven register"});
  return out;
