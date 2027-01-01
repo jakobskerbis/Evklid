@@ -38,5 +38,7 @@ const SPREMENJENI = new Set(["gim-sistemi-dop", "dod-mat-ss12-podatki", "dod-mat
   "gim-plinska-dop", "dod-fiz-ss-plinska-enacba", "tek-delo-hitrost", "ploscina-trikotnika", "tek-fiz-graf-gibanja", "bio-populacije", "bio-piramida", "dod-kem-ss-1-topnost-raztopin", "exk-mole", "exi-fiz-electric-power", "exi-bio-ecology-calc", "exi-mat-solids", "exi-mat-gst",
   "dod-kem-ss-plini", "tek-fiz-plin", "tek-fiz-energija-izkoristek", "dod-mat-os-kocka-kvader", "mat-ss4-matura-bernoulli",
   // 23. 12. 2026 (AUDIT-320): drug sprejeti odgovor (polovica centa navzgor); tretji generator je »telesa-druge«
-  "odstotki", "mat-ss4-matura-anuitete"]);
+  "odstotki", "mat-ss4-matura-anuitete",
+  // 1. 1. 2027 (AUDIT-408): brez vzporednic, ki sovpadajo
+  "mat-ss1-matura-linearna-funkcija"]);
 export const spremenjenGenerator = (generatorId) => /-(oblike|druge)$/.test(generatorId) || SPREMENJENI.has(generatorId);

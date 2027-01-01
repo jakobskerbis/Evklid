@@ -838,6 +838,24 @@ const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{
 const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
 const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
 const SINGLE = new RegExp(String.raw`[-−]?${NUMBER}${UNIT}`, "g");
+// AUDIT-417: število, ki je člen vsote, razlike ali zmnožka (»3 + 5«, »20 − 17«, »3 krat 2«, »3 m + 5 m«), ni povedan rezultat.
+// Pred znakom in za njim mora stati število (»Rezultat − 3« je rezultat, »x1 − 3« pa oznaka). Presledki so omejeni (ReDoS).
+const ZNAK_BESEDA = "(?:-?krat|plus|minus|times)";
+const VEZNIK = String.raw`(?:in|ali|ter|pa|je|ni|do|od|and|or|is|to)`; // »3 in −2« sta dve števili
+const ZNAK = String.raw`(?:[-+−–·×*÷]|${ZNAK_BESEDA}(?![A-Za-zČŠŽčšž]))`;
+const OZNAKA = String.raw`(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{0,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{0,3})`;
+const ZNAK_ZA = new RegExp(String.raw`^(?:\s{0,3}${ZNAK}\s{0,3}\(?\s{0,3}[-+−]?|\([-+−]?)\d`);
+const ZNAK_PRED = new RegExp(String.raw`(?:${OZNAKA}\d|\d\s?(?!${VEZNIK}\s)[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?)\)?\s{0,3}${ZNAK}\s{0,3}\(?\s{0,3}[-−]?$`);
+const KONEC_BESEDA = new RegExp(String.raw`\s*${ZNAK_BESEDA}$`);
+const KONEC_VEZNIK = new RegExp(String.raw`\s${VEZNIK}$`);
+const NI_OZNAKA = new RegExp(`${OZNAKA}$`); // »x1 − 3«, »naloga 1 − 3«: 1 je oznaka, 3 rezultat
+function clenRacuna(s, m) {
+  const zapis = m[0].trimEnd().replace(KONEC_BESEDA, ""); // »3 krat«: beseda ni enota, ampak računski znak
+  const pred = s.slice(Math.max(0, m.index - 30), m.index);
+  const konec = m.index + zapis.length;
+  if (NI_OZNAKA.test(pred) && !KONEC_VEZNIK.test(zapis) && ZNAK_ZA.test(s.slice(konec, konec + 20))) return true;
+  return ZNAK_PRED.test(pred + (/^[-−]/.test(zapis) ? zapis[0] : ""));
+}
 function spokenNumbers(s) {
   const spans = [];
   const out = [];
@@ -845,12 +863,14 @@ function spokenNumbers(s) {
     spans.push([m.index, m.index + m[0].length]);
     // »12/4 = 5«: račun, ki mu sledi njegov izid, je vmesni korak; šteje izid.
     if (/^\s*=\s*[-−√\d]/.test(s.slice(m.index + m[0].length))) continue;
+    if (clenRacuna(s, m)) continue;
     out.push({ text: m[0].trim(), at: m.index });
   }
   for (const m of s.matchAll(SINGLE)) {
     if (spans.some(([a, b]) => m.index >= a && m.index < b)) continue;
     // »x^2«, »x/2«: števka za potenco ali ulomkovo črto tudi brez števila pred njo ni rezultat.
     if (/(?:[\^/√]|\\sqrt)\s*[({]?\s*$/.test(s.slice(0, m.index))) continue;
+    if (clenRacuna(s, m)) continue;
     out.push({ text: m[0].trim(), at: m.index });
   }
   const last = Math.max(...out.map((n) => n.at));

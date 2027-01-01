@@ -410,7 +410,46 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
       .join(", ");
   };
   const sum = () => Math.min(info().points, countedParts().reduce((a, x) => a + (st.pts[x.key] || 0), 0));
-  const save = () => store.set(st);
+  // Isto pisanje je lahko odprto v dveh zavihkih (AUDIT-415): zapisano = stanje v napravi, kot ga ta zavihek pozna. Če se
+  // razlikuje, ga je spremenil drug zavihek; pred vsako spremembo ga prevzamemo, da njegovih ocen ne prepišemo. Kadar
+  // zapis v napravo ne uspe, se stanje ne razlikuje in ostane to v zavihku.
+  let zapisano = JSON.stringify(st);
+  let shranjeno = false; // rezultat je že na strežniku
+  const veljavno = (z) => (z && polas.some((x) => x.pola === z.pola) ? z : null);
+  const save = () => {
+    store.set(st);
+    zapisano = JSON.stringify(veljavno(store.get()));
+  };
+  const nadaljuj = () => {
+    clearInterval(timer);
+    if (!st) intro();
+    else if (st.phase === "grade") grade();
+    else if (left() > 0) write();
+    else finish(true);
+  };
+  // true = drug zavihek je pisanje končal, shranil ali začel znova: pogled je nov, klik ne velja več.
+  const uskladi = (razen = null) => {
+    if (!st || shranjeno) return false;
+    const z = veljavno(store.get());
+    if (JSON.stringify(z) === zapisano) return false;
+    const prej = st;
+    st = z;
+    zapisano = JSON.stringify(z);
+    if (z?.start !== prej.start || z.pola !== prej.pola || z.phase !== prej.phase) {
+      nadaljuj();
+      return true;
+    }
+    for (const li of el.querySelectorAll("[data-op]")) {
+      const key = li.dataset.op;
+      if (st.phase === "write") oznaciIzbiro(li, st.izb?.[key] || []);
+      const g = li.querySelectorAll("[data-sim-pt]");
+      if (g.length) oznaciTocke(g[0], [...g].find((b) => Number(b.dataset.simPt) === st.pts[key]) || null);
+    }
+    for (const c of el.querySelectorAll("input[data-sim-izb]")) if (c !== razen) c.checked = !!st.izbira?.includes(c.dataset.simIzb);
+    if (st.phase === "grade") updateRest();
+    return false;
+  };
+  const drugZavihek = () => uskladi();
   const bar = (right) => `<header class="pv-bar">
       <button type="button" class="ghost pv-ic" data-op-close aria-label="${esc(t("pp.viewerClose"))}" title="${esc(t("pp.viewerClose"))}">${icon("x")}</button>
       <div class="pv-title"><b>${esc(title)}</b><small>${esc(st?.pola ? t("pp.oursPola", { n: st.pola }) : st ? t("pi.whole") : t("pp.oursInfo", { minutes: paper.minutes, points: polas.reduce((a, x) => a + x.points, 0) }))}</small></div>
@@ -465,6 +504,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
   };
 
   const finish = (timeUp = false) => {
+    if (uskladi()) return;
     clearInterval(timer);
     st.phase = "grade";
     st.spent = Math.min(info().minutes * 60, Math.round((Date.now() - st.start) / 1000));
@@ -550,6 +590,13 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     const start = e.target.closest("[data-sim-start]");
     if (start) {
       const v = start.dataset.simStart;
+      // Pisanje je medtem začel drug zavihek: nadaljuje se tisto, novo ga ne prepiše.
+      const z = veljavno(store.get());
+      if (z) {
+        st = z;
+        zapisano = JSON.stringify(z);
+        return nadaljuj();
+      }
       st = { pola: v === "" ? null : Number(v), start: Date.now(), phase: "write", pts: {} };
       st.konec = st.start + info().minutes * 60_000; // gumb pole ve, da je čas potekel (exam-papers.js simNapis)
       save();
@@ -559,10 +606,14 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     const ch = e.target.closest("[data-op-ch]");
     if (ch) {
       if (st?.phase !== "write") return;
+      const bila = ch.getAttribute("aria-pressed") === "true";
+      if (uskladi()) return;
       const li = ch.closest("[data-op]");
       const x = li && partsOf(st.pola).find((y) => y.key === li.dataset.op);
       if (!x) return;
-      const sel = izberi(x.p, st.izb?.[x.key], Number(ch.dataset.opCh));
+      const n = Number(ch.dataset.opCh);
+      const zdaj = st.izb?.[x.key];
+      const sel = !bila && zdaj?.includes(n) ? zdaj : izberi(x.p, zdaj, n); // isti odgovor je že izbral drug zavihek
       st.izb = { ...(st.izb || {}) };
       if (sel.length) st.izb[x.key] = sel;
       else delete st.izb[x.key];
@@ -579,11 +630,13 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
       clearInterval(timer);
       store.clear();
       st = null;
+      zapisano = "null";
       return intro();
     }
     // Označi izbirno nalogo, ki šteje; več kot solve v skupini ni mogoče (AUDIT-198).
     const iz = e.target.closest("input[data-sim-izb]");
     if (iz) {
+      if (uskladi(iz)) return;
       const k = iz.dataset.simIzb;
       const g = groupOf(tasksOf(st.pola).find((tk) => taskKey(tk) === k));
       if (!g) return;
@@ -598,12 +651,14 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     }
     const pt = e.target.closest("[data-sim-pt]");
     if (pt) {
+      const bile = pt.getAttribute("aria-pressed") === "true";
+      if (uskladi()) return;
       blocked = "";
       const key = pt.closest("[data-op]").dataset.op;
       // Ponovni dotik izbranih točk odstrani oceno dela, a samo pri izbirnih nalogah (drugačna izbira, AUDIT-198);
       // drugod ostane kot prej (dotik izbranega gumba, npr. samodejne ocene, ne spremeni ničesar).
       const izbirna = (info().groups || []).some((g) => g.tasks.some((tk) => tk.parts.some((p) => label(tk, p) === key)));
-      const off = izbirna && st.pts[key] === Number(pt.dataset.simPt);
+      const off = izbirna && bile && st.pts[key] === Number(pt.dataset.simPt);
       if (off) delete st.pts[key];
       else st.pts[key] = Number(pt.dataset.simPt);
       if (st.auto?.includes(key)) st.auto = st.auto.filter((k) => k !== key); // učenec je del ocenil sam
@@ -613,6 +668,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     }
     const sv = e.target.closest("[data-sim-save]");
     if (sv && !saving) {
+      if (uskladi()) return;
       if (!graded()) {
         // Brez ene same ocene rezultata ni: razlog je ob gumbu, pogled ostane na mestu (UX-148).
         el.querySelector("[data-sim-rest]").textContent = t("pi.gradeFirst");
@@ -627,6 +683,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         const izbira = (st.izbira || []).filter((k) => tasksOf(st.pola).some((tk) => taskKey(tk) === k && groupOf(tk)));
         const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0, zacetek: st.start }); // začetek označi pisanje (AUDIT-304)
         store.clear();
+        shranjeno = true;
         if (current?.el === el) result(res, extra, res.open ?? counting().open);
       } catch {
         sv.disabled = false;
@@ -656,6 +713,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     current = null;
     clearInterval(timer);
     document.removeEventListener("keydown", naEsc, true);
+    window.removeEventListener("storage", drugZavihek);
     sprosti({ vrni: false });
     el.remove();
     document.documentElement.classList.remove("pv-open");
@@ -665,10 +723,8 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
   current = { close, el, writing: () => st?.phase === "write" };
   document.body.append(el);
   document.documentElement.classList.add("pv-open");
-  if (!st) intro();
-  else if (st.phase === "grade") grade();
-  else if (left() > 0) write();
-  else finish(true);
+  nadaljuj();
+  window.addEventListener("storage", drugZavihek);
   sprosti = zadrziFokus(el, { zacetni: el.querySelector("[data-op-close]"), prej: back });
   return el;
 }
