@@ -9,14 +9,6 @@
    }
   },
   {
-   "number": 1745,
-   "title": "Osem popravkov: angleški učbenik, vzporednice, datum cilja, dva zavihka pole, ustno (AUDIT-401, 407, 408, 411, 412, 415–417)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-onj59l-n539-januar"
-   }
-  },
-  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -236,20 +228,24 @@
   "1726": "združen 31. 12. 2026",
   "1734": "združen 31. 12. 2026",
   "1738": "združen 31. 12. 2026",
-  "1740": "združen 31. 12. 2026"
+  "1740": "združen 31. 12. 2026",
+  "1745": "združen 1. 1. 2027",
+  "1746": "združen 1. 1. 2027"
  },
  "stanjePr": {
   "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
-  "1471": "CI zelen"
+  "1471": "CI zelen",
+  "1749": "CI teče"
  },
  "objavljeno": "9b6f123ded50",
  "neobjavljeno": [
   "Zvezek: enote pri e-zapisu pod −20 in znak mikro s tipkovnice (AUDIT-405) (#1747)",
   "Kalkulator: AUDIT-409, 410, 413, 414, 419 (#1748)",
   "Paket brez povezave se oceni v jeziku ob izdaji (AUDIT-406) (#1746)",
-  "Skener brez SymPy: dotikalna ničla v racionalni neenačbi (AUDIT-404), podkoračitev ni ničla eksponentne enačbe (AUDIT-418) (#1750)"
+  "Skener brez SymPy: dotikalna ničla v racionalni neenačbi (AUDIT-404), podkoračitev ni ničla eksponentne enačbe (AUDIT-418) (#1750)",
+  "Osem popravkov: angleški učbenik, vzporednice, datum cilja, dva zavihka pole, ustno (AUDIT-401, 407, 408, 411, 412, 415–417) (#1745)"
  ]
 }
