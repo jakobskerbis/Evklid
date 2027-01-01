@@ -212,9 +212,7 @@
   "1705": "združen 30. 12. 2026",
   "1708": "združen 30. 12. 2026",
   "1709": "združen 30. 12. 2026",
-  "1714": "združen 30. 12. 2026",
   "1715": "združen 30. 12. 2026",
-  "1717": "združen 31. 12. 2026",
   "1718": "združen 30. 12. 2026",
   "1719": "združen 30. 12. 2026",
   "1723": "združen 31. 12. 2026",
@@ -231,14 +229,6 @@
   "1427": "CI zelen",
   "1471": "CI zelen"
  },
- "objavljeno": "cb25f15c5a92",
- "neobjavljeno": [
-  "Učbenik: pomen črk po nalogah v vadbeni poli; odstotek v Napredku; a/b pri 2e-3 (AUDIT-396, 398, 400) (#1735)",
-  "Projektni spomin: tedenski pregled 31. 12. in --pr samo s številkami (#1738)",
-  "Prevodi: zastarel angleški prevod z drugim odstopanjem ali enoto se ne pokaže (#1739)",
-  "Test menjave service workerja: brez zastoja, ki ga povzroči razhroščevalnik (AUDIT-390) (#1740)",
-  "Vsebina: popravljene napake v 27 lekcijah, 7 polah in nalogah (sl in en) (#1741)",
-  "Kalkulator: ostanki AUDIT-273, 301, 322, 324, 325, 329 (#1742)",
-  "Angleščina: 6 novih lekcij fizike; dokazi Lean po popravkih lekcij; ci-stanje loči poteke (#1743)"
- ]
+ "objavljeno": "9b6f123ded50",
+ "neobjavljeno": []
 }
