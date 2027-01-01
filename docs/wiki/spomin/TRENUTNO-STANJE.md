@@ -1,14 +1,16 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `98ae83e1c0`. Vsebina nazadnje spremenjena: 2027-01-01 15:07 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `bd52c0a2d9`. Vsebina nazadnje spremenjena: 2027-01-01 15:33 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 4. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `9b6f123ded50`. **Odprtih PR:** 27.
+- **Objava:** na evklid.app teče `9b6f123ded50`. **Odprtih PR:** 26.
 
 ## Združeno, a še ne objavljeno
 
+- Skener brez SymPy: dotikalna ničla v racionalni neenačbi (AUDIT-404), podkoračitev ni ničla eksponentne enačbe (AUDIT-418) (#1750)
+- Paket brez povezave se oceni v jeziku ob izdaji (AUDIT-406) (#1746)
 - Kalkulator: AUDIT-409, 410, 413, 414, 419 (#1748)
 - Zvezek: enote pri e-zapisu pod −20 in znak mikro s tipkovnice (AUDIT-405) (#1747)
 
