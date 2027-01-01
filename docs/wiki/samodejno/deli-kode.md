@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-01, izhodiščni commit 0146c92742); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-01, izhodiščni commit f27d820584); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -49,4 +49,4 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/skice/` | 46 | 3738 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice/index.js) Katera kartica lista s formulami ima skico: ključ »<list>\|<ime kartice>« (ime kot v content/formulas/*.md). | – |
 | `public/ustno/` | 3 | 836 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ustno/ustno.js) Ustno spraševanje »Vprašaj me« (server/orodja/ustno-api.js). Naloži se šele ob odprtju (ni del prvega odprtja). | – |
 | `public/zapiski/` | 3 | 814 | [zapiski.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zapiski/zapiski.js) »Moji zapiski« (korak 1): do 5 fotografij ali prilepljeno besedilo → učenec preveri prepis → snov z učne poti | – |
-| `public/zvezek/` | 47 | 16095 | [stran.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zvezek/stran.js) Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo, | Naredi zvezek, ki bere in riše natančno |
+| `public/zvezek/` | 47 | 16099 | [stran.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zvezek/stran.js) Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo, | Naredi zvezek, ki bere in riše natančno |
