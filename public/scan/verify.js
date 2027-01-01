@@ -308,7 +308,7 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
   const podTlemi = (t) => [L({ [v]: t }), R({ [v]: t })].every((y) => fin(y) && Math.abs(y) < 1e-300);
   const podkoracitev = (r) => {
     const h = 1e-3 * Math.max(1, Math.abs(r));
-    if (!(Math.abs(r) > 100 && podTlemi(r) && podTlemi(r - h) && podTlemi(r + h))) return false;
+    if (!(podTlemi(r) && podTlemi(r - h) && podTlemi(r + h))) return false;
     for (let t = r / 2; Math.abs(t) >= 1; t /= 2) if (!podTlemi(t)) return true;
     return false;
   };
@@ -377,7 +377,9 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
         if (Math.abs(g(c)) < Math.abs(g(d))) b = d;
         else a = c;
       }
-      add((a + b) / 2);
+      // Dotik je globok minimum (|L − D| v njem ≪ v sosednjih točkah). Pri majhnih straneh (5^(3x − 2) = 25^(2x + 1) pri
+      // x ≈ −4,2: obe ~10⁻¹¹) je plitev minimum pod absolutno toleranco 10⁻⁹, a ni ničla (pregled AUDIT-418).
+      if (Math.abs(g((a + b) / 2)) <= 1e-3 * Math.max(Math.abs(py), Math.abs(ys[i + 1]))) add((a + b) / 2);
     }
   }
   return roots.sort((a, b) => Math.abs(a) - Math.abs(b));
@@ -1133,13 +1135,20 @@ function checkInequality(problemText, ai, v) {
   // truthAt, sicer ne sodimo.
   const blizuKrajisca = (z) => ends.some((e) => Math.abs(z - e.x) <= 1e-6 * Math.max(1, Math.abs(e.x)));
   for (let i = 0; i < ast.ops.length; i++) {
-    // plato (1/(1 + eˣ) = 1 pri x < −37 zaradi zaokrožitve): strani sta enaki na celem odseku, ni osamljena točka
-    const enako = (x) => {
+    // Prava ničla: |L − D| z razdaljo od z raste vsaj linearno (dvojna ničla kvadratno …). Plato zaradi zaokrožitve
+    // (1/(1 + eˣ) = 1 pri x < −37) ali šum na repu tega ne kaže: ni osamljena točka, zanjo ne sodimo (pregled).
+    const razlika = (x) => {
       const [a, b] = [fs[i]({ [v]: x }), fs[i + 1]({ [v]: x })];
-      return fin(a) && fin(b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+      return fin(a) && fin(b) ? Math.abs(a - b) : NaN;
     };
-    const plato = (z) => [-1, 1].every((d) => enako(z + d * 1e-3 * Math.max(1, Math.abs(z))));
-    const nicle = scanRoots({ k: "cmp", ops: ["="], terms: [ast.terms[i], ast.terms[i + 1]] }, v).filter((z) => !blizuKrajisca(z) && !plato(z));
+    const prava = (z) => {
+      const h = 1e-3 * Math.max(1, Math.abs(z));
+      return [-1, 1].every((d) => {
+        const [blizu, dlje] = [razlika(z + d * h), razlika(z + d * 10 * h)];
+        return dlje > 0 && dlje >= 10 * blizu;
+      });
+    };
+    const nicle = scanRoots({ k: "cmp", ops: ["="], terms: [ast.terms[i], ast.terms[i + 1]] }, v).filter((z) => !blizuKrajisca(z) && prava(z));
     for (const z of nicle) {
       const s = [1, 2, 4, 8].map((k) => Math.round(z * k) / k).find((q) => Math.abs(q - z) <= 1e-7 * Math.max(1, Math.abs(q)));
       const t = s !== undefined && !blizuKrajisca(s) ? truthAt(s, true) : null;
