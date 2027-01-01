@@ -379,7 +379,11 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
       }
       // Dotik je globok minimum (|L − D| v njem ≪ v sosednjih točkah). Pri majhnih straneh (5^(3x − 2) = 25^(2x + 1) pri
       // x ≈ −4,2: obe ~10⁻¹¹) je plitev minimum pod absolutno toleranco 10⁻⁹, a ni ničla (pregled AUDIT-418).
-      if (Math.abs(g((a + b) / 2)) <= 1e-3 * Math.max(Math.abs(py), Math.abs(ys[i + 1]))) add((a + b) / 2);
+      // Primerjava tudi na razdalji 10⁻³: točke okolice navedene rešitve (√2 ± 10⁻¹⁵) so tik ob dotiku (drugi pregled).
+      const r = (a + b) / 2;
+      const h = 1e-3 * Math.max(1, Math.abs(r));
+      const okolica = Math.max(Math.abs(py), Math.abs(ys[i + 1]), ...[g(r - h), g(r + h)].filter(fin).map(Math.abs));
+      if (Math.abs(g(r)) <= 1e-3 * okolica) add(r);
     }
   }
   return roots.sort((a, b) => Math.abs(a) - Math.abs(b));

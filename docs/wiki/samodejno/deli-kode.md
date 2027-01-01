@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-01, izhodiščni commit 9b6f123ded); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-01, izhodiščni commit 89437b0f2b); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -43,7 +43,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/naloga-pole/` | 2 | 242 | [klepet.js](https://github.com/jakobskerbis/Evklid/blob/main/public/naloga-pole/klepet.js) Naloga iz pretekle pole, omenjena v klepetu (j 19. 11. 2026: »naj učenec napiše številko naloge, raven in predmet in | – |
 | `public/preverjanje/` | 2 | 205 | [trditev.js](https://github.com/jakobskerbis/Evklid/blob/main/public/preverjanje/trditev.js) Zapis matematične trditve, skupen vsem delom Evklida (docs/preverjanje.md, PV-01). Vsak vir (inštruktor, skener, | – |
 | `public/priprava/` | 3 | 1134 | [priprava.js](https://github.com/jakobskerbis/Evklid/blob/main/public/priprava/priprava.js) Vmesnik priprave na test (docs/priprava.md, PR 7; makete potrdil j 25. 11. 2026): ena učna izkušnja od testa do | – |
-| `public/scan/` | 17 | 8536 | [solvecore.js](https://github.com/jakobskerbis/Evklid/blob/main/public/scan/solvecore.js) Skeniranje nalog – reševalnik po korakih (brez AI, brez DOM; teče tudi v Node in v mobilni aplikaciji). | Naredi skener zanesljiv |
+| `public/scan/` | 17 | 8555 | [solvecore.js](https://github.com/jakobskerbis/Evklid/blob/main/public/scan/solvecore.js) Skeniranje nalog – reševalnik po korakih (brez AI, brez DOM; teče tudi v Node in v mobilni aplikaciji). | Naredi skener zanesljiv |
 | `public/sim/` | 96 | 39923 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/sim/index.js) Seznam simulacij: id → [datoteka, ime izvožene funkcije]. | – |
 | `public/skice-lekcij/` | 58 | 14249 | [skica.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice-lekcij/nihanje/skica.js) Interaktivne skice lekcije o dušenem in vsiljenem nihanju. Predloge (HTML in SVG) so v slike.html, slog v slog.css. | – |
 | `public/skice/` | 46 | 3738 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice/index.js) Katera kartica lista s formulami ima skico: ključ »<list>\|<ime kartice>« (ime kot v content/formulas/*.md). | – |
