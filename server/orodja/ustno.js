@@ -833,7 +833,7 @@ export function codeCheckPoint(point, status, quote, answer, vzorec = "") {
 // iz njih ni povedan rezultat: izraz gre v preverjanje kot celota.
 const NUMBER = String.raw`\d+(?:[.,]\d+)?`;
 // Dvopičje je razmerje le tesno ali s presledkoma na obeh straneh in ne za oznako (»x1: 3«, »m1:3 kg« sta rezultata).
-const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
+const JOIN = String.raw`(?:\s*\/\s*(?:[({]\s*)?[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*(?:[({]\s*)?[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*(?:[({]\s*)?[-−]?)`;
 const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{1,3}(?:\^[23])?)?)?`;
 const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
 const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
