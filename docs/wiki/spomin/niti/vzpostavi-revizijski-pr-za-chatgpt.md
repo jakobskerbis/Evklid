@@ -3,11 +3,11 @@ nit: Vzpostavi revizijski PR za ChatGPT
 stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
-veja: (ločen HEAD)
-commit: b51602ca4438
-pr: ["1697", "1696", "1701", "1708", "1715", "1718"]
+veja: claude/project-thread-onj59l-n539-zapis
+commit: "09c28032ae36"
+pr: ["1697", "1696", "1701", "1708", "1715", "1718", "1745", "1746", "1749"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T11:06Z
+posodobljeno: 2027-01-01T15:46Z
 prebral: 2027-01-01T15:33Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,11 +18,11 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih: #1732, #1734, #1735, #1736. V register so vpisane kot PRIPRAVLJENO. AUDIT-390 je znova odprt, preiskuje ga nit za nezanesljive teste.
+Vseh 17 napak iz kartic j 1. 1. 2027 (AUDIT-401, 404–419) je združenih: #1745, #1746 (nov stolpec offline_issued.lang), #1747, #1748, #1750. V registru so PRIPRAVLJENO. #1749 čaka na odločitev j.
 
 ## Naslednji korak
 
-1. 1. po nočni objavi preveri 387, 389, 391 in 393–400 na evklid.app in jih zaključi v registru; preberi nove komentarje na #539 (po 8244037604) in #934 (po 8232332390). Nova, nenaročena: AUDIT-401 in 402.
+2. 1. po nočni objavi preveri 401 in 404–419 na evklid.app in jih zaključi; preberi #539 po 8272934713 in #934 po 8261748733; kartica j za nenaročene AUDIT-420–424.
 
 ## Neizvedeno in znane napake
 
@@ -31,6 +31,7 @@ Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih:
 
 ## Opravljeno
 
+- 2027-01-01 15:46Z: Združeno 1. 1. 2027: #1745, #1746; niti Zvezka #1747, kalkulatorja #1748, skenerja #1750
 - 2026-12-30 20:59Z: AUDIT-382 in 383 združena v #1718, 381 v #1719, 388 v #1720; 390 zavrnjen z dokazi
 - 2026-12-30 11:16Z: rešeno (čaka j): 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
 - 2026-12-30 11:16Z: rešeno (čaka j): 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
@@ -48,4 +49,4 @@ Vseh deset napak iz kartice j 31. 12. (AUDIT-389, 391, 393–400) je združenih:
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
+Delovna mapa je čista.
