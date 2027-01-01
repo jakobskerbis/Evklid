@@ -1,13 +1,13 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b6f123ded`. Vsebina nazadnje spremenjena: 2027-01-01 07:45 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `9b6f123ded`. Vsebina nazadnje spremenjena: 2027-01-01 07:47 UTC.
 
 ## UI/UX
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [UI/UX](niti/ui-ux.md)
 - **Naročilo:** j 30. 12. 2026 (kartica): Izmeri januarja, ADR-000149. Sonnet 5.6 proti 5.5 kot MODEL_MID, 3+3 zagoni, trda meja 36 $
-- **Naslednji korak:** Po 24 delih: izid z intervali, strošek, nato kartica j o zamenjavi modela. Ob napaki ustavi, zagone poglej v meri.yml
+- **Naslednji korak:** j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $
 - **Veja:** `(ločen HEAD)` na `9b6f123ded50`
 
 ## Prevedi cel Evklid v angleščino
