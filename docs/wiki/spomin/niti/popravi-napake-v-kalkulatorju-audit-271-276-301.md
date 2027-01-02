@@ -4,10 +4,10 @@ stanje: PREMOR
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
 veja: claude/project-thread-nlvj2s-n455
-commit: "67cb132d5990"
+commit: "91e4ae59ebb8"
 pr: ["1683", "1699", "1703", "1709", "1711", "1712", "1721", "1757", "1762", "1766"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T11:51Z
+posodobljeno: 2027-01-02T12:10Z
 prebral: 2027-01-02T12:10Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,7 +18,7 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-Paket Pro, novo delo ustavljeno. Čakam, da revizijska nit združi #1764; nato uskladim #1766 (AUDIT-455, pregled PASS) z main, zelen CI, združim. AUDIT-466–468 po navodilu revizijske niti 11:49 UTC ostanejo v registru.
+Paket Pro, novo delo ustavljeno. Vse odprto delo kalkulatorja je združeno. AUDIT-466–468 ostanejo v registru.
 
 ## Naslednji korak
 
@@ -38,6 +38,7 @@ AUDIT-467: veja claude/project-thread-nlvj2s-n467 (d0b81779a, brez PR): Taylor n
 
 ## Opravljeno
 
+- 2027-01-02 12:10Z: #1766 (AUDIT-455) združen 6f37d777
 - 2027-01-02 11:51Z: #1762 (AUDIT-461–463) združen b146475d
 - 2027-01-02 08:26Z: #1757 združen 5ba1eaea
 - 2027-01-01 15:07Z: 1. 1. 2027 15.08 UTC: #1748 (AUDIT-409, 410, 413, 414, 419; j »Popravi vseh 16« 1. 1. 14.26 UTC) združen 98ae83e1; pregled FAIL (3) popravljen, potrditev našla frac≈1 (popravljeno)
