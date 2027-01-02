@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-02, izhodiščni commit a9cf80ea0c); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-02, izhodiščni commit b3bd768f9e); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
