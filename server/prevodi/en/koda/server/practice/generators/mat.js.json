@@ -291,6 +291,8 @@
 "Dni se ne spremenijo za razliko delavcev; produkt delavci · dnevi ostane enak.":"The days do not change by the difference in workers; the product workers · days stays the same.",
 "Več delavcev, manj dni: to je obratno sorazmerje. Produkt delavci · dnevi ostane enak.":"More workers, fewer days: this is inverse proportion. The product workers · days stays the same.",
 "⟨1⟩ je za ⟨2⟩ kg jabolk ⟨3⟩ $⟨4⟩$ €. Koliko bi ⟨5⟩ za ⟨6⟩ kg?":"⟨1⟩ paid €$⟨4⟩$ for ⟨2⟩ kg of apples. How much would ⟨6⟩ kg cost?",
+"Cena se ne poveča za razliko kilogramov; enak ostane količnik med ceno in maso.":"The price does not increase by the difference in kilograms; the ratio of price to mass stays the same.",
+"⟨1⟩ je za $⟨2⟩$ kg jabolk ⟨3⟩ $⟨4⟩$ €. Koliko bi ⟨5⟩ za $⟨6⟩$ kg?":"⟨1⟩ paid €$⟨4⟩$ for $⟨2⟩$ kg of apples. How much would $⟨6⟩$ kg cost?",
 "plačal":"paid",
 "plačala":"paid",
 "Najprej izračunaj ceno za 1 kg; plačilo za vse ne množiš s kilogrami.":"First calculate the price of 1 kg; you do not multiply the total payment by the kilograms.",
