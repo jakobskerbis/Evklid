@@ -146,7 +146,7 @@ function limitNaMrezi(f, c, side) {
         const dd = pts.slice(m + 2).map((v, j) => v - pts[m + 1 + j]);
         const r = dd.slice(1).map((v, j) => v / dd[j]);
         const realno = r.length >= 2 && r.every((x) => x >= 5) && Math.max(...r) <= 2 * Math.min(...r);
-        if (!realno && d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 1) konec = m + 2;
+        if (!realno && d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 1 && (m >= 2 || d[m] > 0)) konec = m + 2; // tri enake točke (x·⌊1/x⌋ = 1) niso šum
         break;
       }
     }

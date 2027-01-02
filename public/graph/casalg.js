@@ -464,7 +464,7 @@ function lnOf(ctx, r, domain = true) {
   if (sign < 0) foldSign(fs);
   // ln(x² − 1) ni ln(x + 1) + ln(x − 1): pogoj je (x + 1)(x − 1) > 0, ne x > −1 in x > 1. Več faktorjev brez znanega
   // predznaka (vsi na prvo potenco) ostane en logaritem produkta (AUDIT-461)
-  const neznani = domain ? fs.filter((f) => !f.p.isConst() && !isNonneg(ctx, f.p) && !ctx.byName.get(f.p.vars()[0])?.kind) : [];
+  const neznani = domain && !ctx.razvij ? fs.filter((f) => !f.p.isConst() && !isNonneg(ctx, f.p) && !ctx.byName.get(f.p.vars()[0])?.kind) : [];
   if (neznani.length >= 2 && neznani.every((f) => f.e === 1)) {
     let produkt = ONE();
     for (const f of neznani) produkt = produkt.mul(f.p);
@@ -842,7 +842,10 @@ function combineLogs(ctx, r, Bt) {
     if (k > 0) num = num.mul(KIT.powP(a.base, k));
     else den = den.mul(KIT.powP(a.base, -k));
   }
-  const inner = KIT.factoredTex(KIT.cancel(new KIT.R(num, den)), false);
+  const arg = KIT.cancel(new KIT.R(num, den));
+  // ln(xy) − ln x − ln y: argument 1, logaritem je 0 (ne »−ln 1«)
+  if (arg.n.isConst() && arg.d.isConst() && arg.n.constValue().div(arg.d.constValue()).toString() === "1") return new KIT.R(rest, r.d);
+  const inner = KIT.factoredTex(arg, false);
   const t = `${LOG_PRE(Bt)}${inner.startsWith("\\frac") ? inner : argTex(inner)}`;
   const lc = atom(ctx, "logc:" + t, { kind: "logc", tex: t, free: true, val: (env) => list.reduce((s, [a, c]) => s + Number(c.div(g).n) * env[a.name], 0) });
   return new KIT.R(rest.add(mono({ [lc.name]: 1 }, g)), r.d);
@@ -1026,6 +1029,7 @@ export const lineFn = origFn;
 
 export function runAtoms(cmd, line, env, name, innerTex) {
   const ctx = newCtx(line, env);
+  ctx.razvij = cmd.op === "expand"; // razvij(ln(xy)) = ln x + ln y: logaritem produkta razstavi kot prej
   try {
     const r = attempt(ctx, () => KIT.rat(line.ast, ctx));
     const vs = [...ctx.vars].filter((v) => !(v in KIT.SYMBOLS)).sort(KIT.varCmp);

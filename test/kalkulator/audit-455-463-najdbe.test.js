@@ -31,6 +31,10 @@ test("AUDIT-461: pogoj pri potenci z ulomkom in pri ln produkta", () => {
   assert.equal(cas("poenostavi(ln(x)+ln(x-1))"), "\\ln\\left(x\\left(x - 1\\right)\\right) | x > 0,\\; x > 1");
   assert.match(cas("poenostavi(ln(x^2-1)-ln(x-1))"), /^\\ln\\left\(x \+ 1\\right\) \| .*x > 1$/);
   assert.equal(cas("poenostavi(x^(1/2))"), "\\sqrt{x} | ");
+  // pregled: razvij še uporabi pravilo za logaritem produkta; ln(xy) − ln x − ln y je 0, ne »−ln 1«
+  assert.equal(cas("razvij(ln(x*y))"), "\\ln x + \\ln y | x, y > 0");
+  assert.match(cas("poenostavi(ln(x*y)-ln(x)-ln(y))"), /^0 \|/);
+  assert.match(cas("poenostavi(ln(x^2-1)-ln(x+1)-ln(x-1))"), /^0 \|/);
 });
 
 test("AUDIT-462: limite v 0 ob popolnem odštevanju", () => {
@@ -44,6 +48,10 @@ test("AUDIT-462: limite v 0 ob popolnem odštevanju", () => {
   assert.equal(limit(fn("(1-cos(x))/x^2"), 0), 0.5);
   assert.equal(limit(fn("x*sin(6.39/x)"), 0) + 0, 0);
   assert.equal(limit(fn("round(100x)/x"), 0), 0);
+  // pregled: tri enake točke niso šum (x·⌊1/x⌋ → 1)
+  assert.equal(limit(fn("x*floor(1/x)"), 0, -1), 1);
+  assert.equal(limit(fn("x*ceil(1/x)"), 0), 1);
+  assert.equal(limit(fn("x*floor(3/x)"), 0, -1), 3);
   assert.equal(limit(fn("1/x"), 0), Infinity);
   assert.ok(Number.isNaN(limit(fn("sin(1/x)"), 0)));
 });
