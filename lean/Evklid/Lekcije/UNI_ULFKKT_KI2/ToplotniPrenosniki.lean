@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KI2/toplotni-prenosniki.md
-sha256: 50578d1619b4c58849d23355889b821f9c751206ebc8ef6b1022b4d6d6521657
+sha256: 61e46269efc89f2526aa3c1ecd414af36a9bb10b8757b20c2a67454e04cc54e8
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene; temperature so v °C, kjer nastopajo le razlike.
 Prenosnik je opisan z bilancama in enačbo prenosa na košček površine (`Prenosnik`): dφ = U(T_t − T_h)dA, dT_t = −p dφ, dT_h = r dφ, kjer je
 p = 1/C_t in r = 1/C_h v sotoku, r = −1/C_h v protitoku (površino štejemo od toplega vstopa), p = 0 pri kondenzaciji. Pogoji lekcije
@@ -1022,26 +1022,26 @@ theorem iv_E {x a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h₁ : Real.log a ≤ x) (
   exact ⟨one_div_le_one_div_of_le (Real.exp_pos x) ((Real.le_log_iff_exp_le hb).1 h₂), one_div_le_one_div_of_le ha ((Real.log_le_iff_le_exp ha).1 h₁)⟩
 
 /-- pomozno -/
-theorem iv_E1 : 0.638543 ≤ Real.exp (-(1250 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ∧
-    Real.exp (-(1250 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ≤ 0.638545 := by
-  have a := (iv_ln (y := 1.566061) (z := 1.566061) (a := 0) (b := 0.448564) 0 7 (by norm_num) (by norm_num)
+theorem iv_E1 : 0.63854403 ≤ Real.exp (-(1250 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ∧
+    Real.exp (-(1250 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ≤ 0.63854408 := by
+  have a := (iv_ln (y := 1.5660626) (z := 1.5660626) (a := 0) (b := 0.44856458) 0 9 (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])).2
-  have b := (iv_ln (y := 1.566064) (z := 1.566064) (a := 0.448565) (b := 1) 0 7 (by norm_num) (by norm_num)
+  have b := (iv_ln (y := 1.5660627) (z := 1.5660627) (a := 0.44856460) (b := 1) 0 9 (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])).1
-  exact iv_w (iv_E (a := 1.566061) (b := 1.566064) (by norm_num) (by norm_num) (a.trans (by norm_num)) (le_trans (by norm_num) b)) (by norm_num) (by norm_num)
+  exact iv_w (iv_E (a := 1.5660626) (b := 1.5660627) (by norm_num) (by norm_num) (a.trans (by norm_num)) (le_trans (by norm_num) b)) (by norm_num) (by norm_num)
 
 /-- pomozno -/
-theorem iv_E2 : 0.723997 ≤ Real.exp (-(900 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ∧
-    Real.exp (-(900 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ≤ 0.723999 := by
-  have a := (iv_ln (y := 1.381218) (z := 1.381218) (a := 0) (b := 0.322966) 0 7 (by norm_num) (by norm_num)
+theorem iv_E2 : 0.72399809 ≤ Real.exp (-(900 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ∧
+    Real.exp (-(900 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) ≤ 0.72399815 := by
+  have a := (iv_ln (y := 1.3812190) (z := 1.3812190) (a := 0) (b := 0.3229665) 0 9 (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])).2
-  have b := (iv_ln (y := 1.381220) (z := 1.381220) (a := 0.322967) (b := 1) 0 7 (by norm_num) (by norm_num)
+  have b := (iv_ln (y := 1.3812191) (z := 1.3812191) (a := 0.32296651) (b := 1) 0 9 (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])).1
-  exact iv_w (iv_E (a := 1.381218) (b := 1.381220) (by norm_num) (by norm_num) (a.trans (by norm_num)) (le_trans (by norm_num) b)) (by norm_num) (by norm_num)
+  exact iv_w (iv_E (a := 1.3812190) (b := 1.3812191) (by norm_num) (by norm_num) (a.trans (by norm_num)) (le_trans (by norm_num) b)) (by norm_num) (by norm_num)
 
 /-- pomozno -/
 theorem iv_tok1 {Tt Th φ : ℝ → ℝ} (h : Prenosnik Tt Th φ 1250 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180)))) (h₁ : Tt 0 = 80) (h₂ : Th 2.0 = 12) :
-    85486.5 ≤ φ 2.0 ∧ φ 2.0 ≤ 85488 := by
+    85487.1 ≤ φ 2.0 ∧ φ 2.0 ≤ 85487.3 := by
   have k := iv_E1
   have f := (naloga_1_formula Tt Th φ 1250 2.0 (0.50 * 4180) (0.80 * 4180) 68 _ (by norm_num) h (by rw [h₁, h₂]; norm_num) rfl).2.2.2.1
   have d := iv_sub (iv_c (1 / (0.50 * 4180))) (iv_div k (iv_c (0.80 * 4180)) (by norm_num) (by norm_num))
@@ -1050,7 +1050,7 @@ theorem iv_tok1 {Tt Th φ : ℝ → ℝ} (h : Prenosnik Tt Th φ 1250 2.0 (1 / (
 
 /-- pomozno -/
 theorem iv_tok2 {Tt Th φ : ℝ → ℝ} (h : Prenosnik Tt Th φ 900 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180)))) (h₁ : Tt 0 = 80) (h₂ : Th 2.0 = 12) :
-    71644 ≤ φ 2.0 ∧ φ 2.0 ≤ 71645 := by
+    71644.3 ≤ φ 2.0 ∧ φ 2.0 ≤ 71644.5 := by
   have k := iv_E2
   have f := (naloga_1_formula Tt Th φ 900 2.0 (0.50 * 4180) (0.80 * 4180) 68 _ (by norm_num) h (by rw [h₁, h₂]; norm_num) rfl).2.2.2.1
   have d := iv_sub (iv_c (1 / (0.50 * 4180))) (iv_div k (iv_c (0.80 * 4180)) (by norm_num) (by norm_num))
@@ -1084,15 +1084,15 @@ example : ∃ φ : ℝ → ℝ, |φ 2.0 - 85490| ≤ 5 :=
   let ⟨Tt, Th, φ, h, h1, h2⟩ := obstaja_protitok 1250 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180))) 80 12 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   ⟨φ, (naloga_1a Tt Th φ h h1 h2).2.2.2.2.1⟩
 
-/-- Naloga 1 b in c: E in tok z oblogami, faktor mašenja (na 0,05·10⁻⁴), izgubljeni tok 13,9 kW (na 0,1, ker lekcija odšteje zaokroženi vrednosti),
-energija (na 300 kWh) in strošek (na 50 €) na leto; U pade za 28 %, tok le za 16 % (na 0,5), ΔT_ln pa naraste.
+/-- Naloga 1 b in c: E in tok z oblogami, faktor mašenja (na 0,05·10⁻⁴), izgubljeni tok 13,843 kW (na 0,0005),
+energija (na 5 kWh) in strošek (na 50 €) na leto; U pade za 28 %, tok le za 16 % (na 0,5), ΔT_ln pa naraste.
 trditev: UNI-ULFKKT-KI2/toplotni-prenosniki#naloga-1bc
 besedilo: »Prehodnost je zaradi oblog padla za $28\,\%$, tok pa le za $16\,\%$, ker se je hkrati povečala $\Delta T_\mathrm{ln}$.« -/
 theorem naloga_1bc (Tt Th φ Tt' Th' φ' : ℝ → ℝ) (Rf : ℝ) (h : Prenosnik Tt Th φ 1250 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180)))) (h₁ : Tt 0 = 80)
     (h₂ : Th 2.0 = 12) (h' : Prenosnik Tt' Th' φ' 900 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180)))) (h₁' : Tt' 0 = 80) (h₂' : Th' 2.0 = 12)
     (hR : 1 / 900 = 1 / 1250 + Rf) :
     |Real.exp (-(900 * 2.0 * (1 / (0.50 * 4180) - 1 / (0.80 * 4180)))) - 0.7240| ≤ 0.00005 ∧ |φ' 2.0 / 1000 - 71.6| ≤ 0.05 ∧ |Rf - 3.1e-4| ≤ 0.05e-4 ∧
-      |(φ 2.0 - φ' 2.0) / 1000 - 13.9| ≤ 0.1 ∧ |(φ 2.0 - φ' 2.0) / 1000 * 4000 - 55600| ≤ 300 ∧ |(φ 2.0 - φ' 2.0) / 1000 * 4000 * 0.08 - 4400| ≤ 50 ∧
+      |(φ 2.0 - φ' 2.0) / 1000 - 13.843| ≤ 0.0005 ∧ |(φ 2.0 - φ' 2.0) / 1000 * 4000 - 55370| ≤ 5 ∧ |(φ 2.0 - φ' 2.0) / 1000 * 4000 * 0.08 - 4400| ≤ 50 ∧
       (900 / 1250 : ℝ) = 1 - 0.28 ∧ |φ' 2.0 / φ 2.0 - (1 - 0.16)| ≤ 0.005 ∧
       lmtd (Tt 0 - Th 0) (Tt 2.0 - Th 2.0) < lmtd (Tt' 0 - Th' 0) (Tt' 2.0 - Th' 2.0) := by
   have p := iv_tok1 h h₁ h₂
@@ -1110,7 +1110,7 @@ theorem naloga_1bc (Tt Th φ Tt' Th' φ' : ℝ → ℝ) (Rf : ℝ) (h : Prenosni
     iv_abs (iv_div p' p (by norm_num) (by norm_num)) (by norm_num) (by norm_num), ?_⟩
   linarith [p.1, p.2, p'.1, p'.2]
 
-example : ∃ φ φ' : ℝ → ℝ, |(φ 2.0 - φ' 2.0) / 1000 - 13.9| ≤ 0.1 :=
+example : ∃ φ φ' : ℝ → ℝ, |(φ 2.0 - φ' 2.0) / 1000 - 13.843| ≤ 0.0005 :=
   let ⟨Tt, Th, φ, h, h1, h2⟩ := obstaja_protitok 1250 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180))) 80 12 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   let ⟨Tt', Th', φ', h', h1', h2'⟩ := obstaja_protitok 900 2.0 (1 / (0.50 * 4180)) (-(1 / (0.80 * 4180))) 80 12 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   ⟨φ, φ', (naloga_1bc Tt Th φ Tt' Th' φ' (1 / 900 - 1 / 1250) h h1 h2 h' h1' h2' (by norm_num)).2.2.2.1⟩

@@ -20,6 +20,9 @@ const stanje = (t, cela, h) => {
   return "Vrhovi spet malo prevladajo nad dolinama. Brum se vrne, tokrat neobrnjen in šibkejši.";
 };
 
+/** Dolžina okna, ki jo nastavi ročaj, ima isti korak kot drsnik (0,5 ms). */
+export const naKorak = (ms, korak) => round(ms / korak) * korak;
+
 export const SKICE = {};
 
 SKICE.brum = (root) => {
@@ -123,7 +126,7 @@ SKICE.brum = (root) => {
   const obRobu = (q) => abs(q.d - q.rob) <= PRIJEM;
   const premakni = (e) => {
     const q = polozaj(e);
-    nastavi(round((q.d - vlece) * q.naMs * 2));
+    nastavi(naKorak((q.d - vlece) * q.naMs * 2, +drs.step));
   };
   // Na ročaju prst premika okno v vse smeri, drugod po sliki navpični poteg pomika stran (touch-action: pan-y).
   svg.addEventListener(

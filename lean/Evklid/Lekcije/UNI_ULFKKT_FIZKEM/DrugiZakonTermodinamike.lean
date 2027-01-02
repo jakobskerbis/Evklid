@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike.md
-sha256: dd5d1ad76dd68306978b6eb458afaef9b9200fd3cea7de74ffd9f303edcac57d
+sha256: 1a92d52cde1d1824640eaaff66ea2e842c339752aec2689aefd78027b1a2aca8
 Model: količine so realna števila v osnovnih enotah SI (Pa, m³, J, K, mol), enote so izpuščene; `R0` = 8,314, `K t` = t + 273,15.
 Reverzibilna pot idealnega plina `Pot` je zvezno odvedljiva pot T(s), V(s), s ∈ [0, 1]; `dSpot` = ∫ δQ_rev/T vzdolž nje.
 Naravni zakoni so predpostavke izrekov: prvi zakon `Prvi dU Q W` (dU = Q + W), drugi zakon `Drugi dS Q T` (Clausiusova neenačba
@@ -719,24 +719,24 @@ theorem primer4_obrazca (H Sr : ℝ → ℝ) (dC Tm T : ℝ) (hm : 0 < Tm) (hT :
 example := primer4_obrazca (fun t => t) (fun t => Real.log t + 1) 1 1 2 one_pos two_pos (fun t _ => hasDerivAt_id' t)
   (fun t ht => by simpa using (Real.hasDerivAt_log ht.ne').add_const 1) (by norm_num)
 
-/-- Primer 4, koraka 1 in 2: entropija razvitja pri 348 K in pri 298 K (na 0,001 kJ/(mol K)).
+/-- Primer 4, koraka 1 in 2: entropija razvitja pri 348 K in pri 298 K (na 0,0005 kJ/(mol K)).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#primer4-entropija
-besedilo: »$$\Delta S = 1{,}463 - 0{,}977 = 0{,}486\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$« -/
-theorem primer4_S : |(509 / 348 : ℝ) - 1.463| ≤ 0.0005 ∧ |6.3 * Real.log (298 / 348) - -0.977| ≤ 0.0005 ∧ (1.463 : ℝ) - 0.977 = 0.486 ∧
-    |509 / 348 + 6.3 * Real.log (298 / 348) - 0.486| ≤ 0.001 := by
+besedilo: »$$\Delta S = 1{,}4626 - 0{,}9772 \approx 0{,}485\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$« -/
+theorem primer4_S : |(509 / 348 : ℝ) - 1.4626| ≤ 0.00005 ∧ |6.3 * Real.log (298 / 348) - -0.9772| ≤ 0.00005 ∧ |(1.4626 - 0.9772 : ℝ) - 0.485| ≤ 0.0005 ∧
+    |509 / 348 + 6.3 * Real.log (298 / 348) - 0.485| ≤ 0.0005 := by
   have := lnC
-  refine ⟨by rw [abs_le]; constructor <;> norm_num, ?_, by norm_num, ?_⟩ <;> rw [abs_le] <;> constructor <;> linarith
+  refine ⟨by rw [abs_le]; constructor <;> norm_num, ?_, by rw [abs_le]; constructor <;> norm_num, ?_⟩ <;> rw [abs_le] <;> constructor <;> linarith
 
 /-- Primer 4, korak 3: entalpija razvitja pri 298 K.
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#primer4-entalpija
 besedilo: »$$\Delta H = 509 + 6{,}3 \cdot (298 - 348) = 194\,\mathrm{kJ/mol}$$« -/
 theorem primer4_H : (509 + 6.3 * (298 - 348) : ℝ) = 194 := by norm_num
 
-/-- Primer 4, odgovor: skupna entropija je negativna, −0,165 (na 0,001), zato razvitje pri 298 K ni spontano.
+/-- Primer 4, odgovor: skupna entropija je negativna, −0,166 (na 0,0005), zato razvitje pri 298 K ni spontano.
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#primer4-odgovor
-besedilo: »$\Delta S_\mathrm{ok} = -\frac{194}{298} \approx -0{,}651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, skupaj $0{,}486 - 0{,}651 = -0{,}165\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Vsota je negativna, zato razvitje pri $25\,^\circ\mathrm{C}$ ni spontano« -/
-theorem primer4_odgovor : |dSok 194 298 - -0.651| ≤ 0.0005 ∧ (0.486 : ℝ) - 0.651 = -0.165 ∧
-    |509 / 348 + 6.3 * Real.log (298 / 348) + dSok 194 298 - -0.165| ≤ 0.001 ∧
+besedilo: »$\Delta S_\mathrm{ok} = -\frac{194}{298} \approx -0{,}651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, skupaj $0{,}485 - 0{,}651 = -0{,}166\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Vsota je negativna, zato razvitje pri $25\,^\circ\mathrm{C}$ ni spontano« -/
+theorem primer4_odgovor : |dSok 194 298 - -0.651| ≤ 0.0005 ∧ (0.485 : ℝ) - 0.651 = -0.166 ∧
+    |509 / 348 + 6.3 * Real.log (298 / 348) + dSok 194 298 - -0.166| ≤ 0.0005 ∧
     0 < 509 / 348 + 6.3 * Real.log (298 / 348) ∧ ¬Drugi (509 / 348 + 6.3 * Real.log (298 / 348)) 194 298 := by
   have := lnC
   refine ⟨by rw [dSok, abs_le]; constructor <;> norm_num, by norm_num, ?_, by linarith, ?_⟩

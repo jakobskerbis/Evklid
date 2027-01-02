@@ -17,5 +17,6 @@
 "Δ<i>T</i><sub>ln</sub> (na koncih":"Δ<i>T</i><sub>ln</sub> (at the ends",
 "Preneseni tok":"Heat flow transferred",
 "<b>Opazi:</b> v sotoku dodatna cev samo nadaljuje krivulji, ki se bližata 30 °C, temperaturi mešanice. V protitoku se s površino premakneta obe krivulji in izstopa se lahko prehitita. Na istem mestu cevi je topla voda vedno toplejša od hladne.":"<b>Notice:</b> in parallel flow the extra tube only continues the curves, which approach 30 °C, the temperature of the mixture. In counterflow both curves move with the area, and the outlet temperatures can cross over. At the same place in the tube the hot water is always warmer than the cold water.",
-"Topla voda: 0,050 kg/s, vstop 60 °C. Hladna: 0,100 kg/s, vstop 15 °C. Prehodnost je 1100 W/(m² K). Izziv: poišči površino, pri kateri sta izstopni temperaturi v protitoku enaki.":"Hot water: 0.050 kg/s, inlet 60 °C. Cold: 0.100 kg/s, inlet 15 °C. The overall heat transfer coefficient is 1100 W/(m² K). Challenge: find the area for which the outlet temperatures are equal in counterflow."
+"Topla voda: 0,050 kg/s, vstop 60 °C. Hladna: 0,100 kg/s, vstop 15 °C. Prehodnost je 1100 W/(m² K). Izziv: poišči površino, pri kateri sta izstopni temperaturi v protitoku skoraj enaki.":"Hot water: 0.050 kg/s, inlet 60 °C. Cold: 0.100 kg/s, inlet 15 °C. The overall heat transfer coefficient is 1100 W/(m² K). Challenge: find the area for which the outlet temperatures are almost equal in counterflow.",
+"35,0 in 25,0&nbsp;K":"35.0 and 25.0&nbsp;K"
 }
