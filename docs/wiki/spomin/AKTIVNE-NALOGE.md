@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83d56f961a`. Vsebina nazadnje spremenjena: 2027-01-02 10:48 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c50105106b`. Vsebina nazadnje spremenjena: 2027-01-02 10:59 UTC.
+
+## Vzpostavi trajni projektni spomin Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
+- **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
+- **Naslednji korak:** Ob zelenem CI združi #1759, predaj vrsto #1761 (Zvezek), objavi spletni wiki; drugega dela ne začenjaj. ADR-000169 prevzemi ob tedenskem pregledu 7. 1.
+- **Veja:** `claude/project-thread-movcnb` na `2d17c007201c`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (združen 2. 1. 2027)
 
 ## Popravi najpomembnejše težave v Evklidu
 
@@ -31,13 +38,6 @@
 - **Naročilo:** Zvezek bere rokopis in riše natančno
 - **Naslednji korak:** Čakaj sporočilo niti »Vzpostavi trajni projektni spomin Evklida«, da je #1759 v main; nato uskladi z main, CI 21/21, združi #1761, SHA niti revizije + kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH), da je na vrsti.
 - **Veja:** `a454` na `0b9996fc1de9`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
-
-## Vzpostavi trajni projektni spomin Evklida
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
-- **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
-- **Naslednji korak:** Ko je #1755 v main: uskladi, zelen CI, združi #1759, sporoči niti »Naredi zvezek, ki bere in riše natančno« (#1761), objavi spletni wiki
-- **Veja:** `claude/project-thread-movcnb` na `8d74d2f29731`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, CI teče)
 
 ## Koordinator profila B
 
@@ -124,7 +124,6 @@ Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 - [#1762](https://github.com/jakobskerbis/Evklid/pull/1762) Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) · veja `claude/project-thread-nlvj2s-n461`
 - [#1761](https://github.com/jakobskerbis/Evklid/pull/1761) Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) · veja `claude/project-thread-oq9k7t-a454`
 - [#1760](https://github.com/jakobskerbis/Evklid/pull/1760) docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221) · veja `claude/ux-najdbe-obhod`
-- [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) · veja `claude/project-thread-movcnb`
 - [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv · veja `claude/obhod-digitalni-razred`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`

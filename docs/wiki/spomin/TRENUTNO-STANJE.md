@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83d56f961a`. Vsebina nazadnje spremenjena: 2027-01-02 10:48 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c50105106b`. Vsebina nazadnje spremenjena: 2027-01-02 10:59 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 2 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 30.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 29.
 
 ## Združeno, a še ne objavljeno
 
+- Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)
 - Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)
 - 15 popravkov iz revizije: naloge v Vadnici, ustno, angleške strani, kartice, polna shramba (AUDIT-422, 426, 427, 430, 432, 439, 441, 443, 445–450, 452) (#1752)
 - Lekciji: linearna vezja, izmenični tok (UL FMF), slovensko in angleško (#1763)
@@ -22,11 +23,11 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1759 usklajen z main po #1755, CI teče; ADR-000169 čaka v živem delu na naslednji PR | Ob zelenem CI združi #1759, predaj vrsto #1761 (Zvezek), objavi spletni wiki; drugega dela ne začenjaj. ADR-000169 prevzemi ob tedenskem pregledu 7. 1. | 2027-01-02 10:48Z |
 | [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md) | DEJAVNA | Veja claude/popravki-obhoda-2027-01-02 (lokalno): računi, zaklep laboratorija, geslo-dialog, fokus, glava/zavihki/lekcija/3D pri 200 % | Igre (filtri, razlaga), nastavitve videza, AUDIT-464 na ločeni veji, testi, PR | 2027-01-02 10:06Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | PR #1765 odprt (AUDIT-456, 457, 458), na main po #1752; neodvisen pregled opravljen, ciljni testi zeleni, CI teče. Združitev brez kartice: ADR-000168. | Počakaj, da je #1762 v main, uskladi, zelen CI, združi; PR in SHA koordinatorju in niti revizije. | 2027-01-02 10:05Z |
 | [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | j izbral popravke visokih in srednjih najdb; izvaja jih nit »Popravi najpomembnejše težave v Evklidu«, ne ta nit. PR #1756 in #1760 zelena. | Skrbeti za PR #1756 in #1760 (CI, konflikti, pregledi); AI obhod na j-jevem PC, ko bo dostopen. | 2027-01-02 09:50Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-454: PR #1761 (glava 0b9996fc), pravilo j ADR-000168 zapisano (skupina 2), CI teče. Koordinator 2. 1. 09:34: vrstni red 1752, 1755, 1759, 1761 (jaz 4.), 1762 kalkulator. | Čakaj sporočilo niti »Vzpostavi trajni projektni spomin Evklida«, da je #1759 v main; nato uskladi z main, CI 21/21, združi #1761, SHA niti revizije + kalkulatorju … | 2027-01-02 09:34Z |
-| [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1759 pregledan in je bil zelen; po vrsti koordinatorja čaka, da skener sporoči združitev #1755 | Ko je #1755 v main: uskladi, zelen CI, združi #1759, sporoči niti »Naredi zvezek, ki bere in riše natančno« (#1761), objavi spletni wiki | 2027-01-02 09:34Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1763 (linearna vezja, izmenični tok) čaka CI; rentgenska-difrakcija in fononi: neodvisni pregled; pasovna-struktura in diode: pisanje | združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej | 2027-01-02 09:26Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | PR #1762: AUDIT-461, 462, 463 (nit revizije 2. 1. 08:33 UTC; pravilo j »Razširjeni seznam (1–6)« po koordinatorju, NEPREVERJENO v odločitvah); pregled FAIL popravljen, potrditev … | zelen CI, zacni, združitev, SHA niti revizije; nato AUDIT-455 (cal 4,184/4,1868) po PR niti Zvezek za AUDIT-454 (dogovor: smem spremeniti le presodiKorak v evklid-racun.js in test) | 2027-01-02 09:07Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | AUDIT-431: #1751 je združen 2. 1. 2027 (main 56ba838f4), pregled opravljen, tri P3 popravljene, 21 preizkusov zelenih. Isti izpad: prej 26 napak v 124 s, zdaj 1 v okoli 14 s … | 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši … | 2027-01-02 07:47Z |
@@ -40,7 +41,8 @@
 
 ## Zadnje odločitve
 
-- 2. 1. 2027 [ADR-000168](cakajo/ADR-000168.md) Stalno dovoljenje: šest vrst sprememb gre brez kartice
+- 2. 1. 2027 [ADR-000169](cakajo/ADR-000169.md) Začasno varčna poraba v obeh profilih
+- 2. 1. 2027 [ADR-000168](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000168.md) Stalno dovoljenje: šest vrst sprememb gre brez kartice
 - 30. 12. 2026 [ADR-000155](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice
 - 24. 12. 2026 [ADR-000140](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000140.md) Fakultetne lekcije: 237 tem iz vsaj 5 programov (po fiziki UL FMF)
 - 24. 12. 2026 [ADR-000136](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000136.md) Laboratorij je odmrznjen za boljše modele
@@ -49,6 +51,5 @@
 - 25. 11. 2026 [ADR-000068](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000068.md) Odobren načrt ni odobrena koda; odobrena koda ni odobrena združitev
 - 30. 12. 2026 [ADR-000144](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000144.md) Manj kartic: preverjen popravek kode se združi brez kartice
 - 1. 12. 2026 [ADR-000083](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000083.md) Vsaka odločitev gre na kartico
-- 30. 12. 2026 [ADR-000167](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000167.md) Prevod v angleščino gre na evklid.app takoj po združitvi, brez čakanja na noč
 
 Podrobno: [aktivne naloge](AKTIVNE-NALOGE.md), [blokade](BLOKADE.md), [odprte odločitve](ODPRTE-ODLOCITVE.md), [opozorila](OPOZORILA.md); [veljavna navodila](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/Navodila.md), [začni tukaj](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/spomin/ZACNI-TUKAJ.md).

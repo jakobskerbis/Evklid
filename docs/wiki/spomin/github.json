@@ -41,14 +41,6 @@
    }
   },
   {
-   "number": 1759,
-   "title": "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-movcnb"
-   }
-  },
-  {
    "number": 1756,
    "title": "Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv",
    "draft": false,
@@ -278,6 +270,7 @@
   "1749": "združen 1. 1. 2027",
   "1757": "združen 2. 1. 2027",
   "1758": "združen 2. 1. 2027",
+  "1759": "združen 2. 1. 2027",
   "1763": "združen 2. 1. 2027"
  },
  "stanjePr": {
@@ -287,7 +280,6 @@
   "1427": "CI zelen",
   "1471": "CI zelen",
   "1756": "CI zelen",
-  "1759": "CI teče",
   "1762": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
@@ -299,6 +291,7 @@
   "Lekciji: kvantni plini, kristalne strukture (UL FMF), slovensko in angleško (#1758)",
   "Lekciji: linearna vezja, izmenični tok (UL FMF), slovensko in angleško (#1763)",
   "15 popravkov iz revizije: naloge v Vadnici, ustno, angleške strani, kartice, polna shramba (AUDIT-422, 426, 427, 430, 432, 439, 441, 443, 445–450, 452) (#1752)",
-  "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)"
+  "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)",
+  "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)"
  ]
 }
