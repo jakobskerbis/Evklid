@@ -100,9 +100,7 @@ j-jev posnetek. Možnosti:
 
 ## 8. Po združitvi
 
-ZAKLJUČENO nastavi **samo j** (README registra §6; po združitvi brez kartice, B1c, ostane PRIPRAVLJENO ZA PONOVNI
-PREGLED, dokler README registra ne določi drugače): Claude ga vpiše šele, ko j na kartici združi, z virom
-»j, kartica <datum>«. P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
+ZAKLJUČENO nastavi Claude (nit revizije) ali j, ko so izpolnjeni pogoji iz glave registra (README registra §6). P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
 različico). Potrditev ChatGPT je zaželena, a ni pogoj (j, 8. 12.: »Chat gpt recenzija naj ne bo nujna«); do preizkusa ostane PRIPRAVLJENO ZA PONOVNI PREGLED.
 
 ## 9. Učenje iz napak

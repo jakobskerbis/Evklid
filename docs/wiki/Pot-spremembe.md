@@ -9,8 +9,8 @@ tags: [wiki/kako-delamo]
 [Domov](Domov.md) › Kako delamo
 
 > [!summary] Na kratko
-> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica** (samo za novo)
-> (pri preverjenem popravku kode je ni) → združitev v `main` → objava ponoči → preverjanje v živo.
+> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica**
+> (pri šestih vrstah iz stalnega dovoljenja in pri pospešitvah je ni) → združitev v `main` → objava ponoči → preverjanje v živo.
 
 Vsaka sprememba gre po isti poti. Podrobnosti: [Koordinacija](../koordinacija.md) in [Pregled](../pregled.md).
 
@@ -26,9 +26,9 @@ flowchart TD
   E --> F["PR: kaj, zakaj, kako preizkušeno"]
   F --> G["Prehod 1: zelen CI"]
   G --> H["Prehoda 2 in 3: neodvisna pregledovalca"]
-  H --> P{"Samo popravek kode<br/>ali pospešitev?"}
+  H --> P{"Vrsta iz stalnega dovoljenja<br/>ali pospešitev?"}
   P -->|da| J
-  P -->|"ne: videz, vsebina, cene, ljudje …"| I{"Kartica j: združi?"}
+  P -->|"ne: nov videz, nova funkcija ali lekcija, cene, ljudje …"| I{"Kartica j: združi?"}
   I -->|da| J["Združitev v main"]
   I -->|ne| E
   J --> K["Objava na Render ponoči 3–5 h"]

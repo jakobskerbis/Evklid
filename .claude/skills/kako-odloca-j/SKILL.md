@@ -5,7 +5,7 @@ description: "Kako j (lastnik Evklida) odloča in kaj pričakuje. Uporabi pred v
 
 # Kako odloča j
 
-Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Številke D… kažejo tja.
+Napoved iz 223 dokazov v `dokazi.md` (D001–D223, 29. 10. 2026–2. 1. 2027). Številke D… kažejo tja.
 »Sklep« pomeni, da j tega ni izrekel; to je razlaga iz dokazov.
 
 ## a) Kako uporabljati
@@ -20,7 +20,7 @@ Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Šte
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
-   - združitev v main in objava (D117, D154, D179, D089); izjema: šest vrst sprememb iz stalnega dovoljenja 2. 1. 2027 (B1c, `docs/koordinacija.md` §4) in čista pospešitev (B1a); na kartici ostanejo nov videz, nove funkcije in nove lekcije (D223);
+   - združitev v main in objava (D117, D154, D179, D089); izjema: šest vrst sprememb iz stalnega dovoljenja 2. 1. 2027 (B1c, `docs/koordinacija.md` §4) in čista pospešitev (B1a), pri novih lekcijah samo fizika UL FMF (ADR-000155); na kartici ostanejo nov videz, nove funkcije in nove lekcije (D223);
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -55,8 +55,8 @@ Izrecna pravila z dokazi; velja novejše, prejšnja različica je v oklepaju. Gl
   - po tem pravilu (za B1c glej spodaj) kartica ostane, ko uporabnik kaj vidi ali doživi drugače (besedilo, postavitev, vrstni red, rezultat, sodba), pri mejah, cenah, stroških AI učencev, modelu, pozivu ali tem, kar gre modelu, pri osebnih podatkih, računih, varnosti otrok in ob dvomu;
   - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator je do 30. 12. 2026 ostala kartica j; od takrat preverjen popravek kalkulatorja gre brez kartice (B1b, zdaj B1c), nova funkcija ostane na kartici.
 - B1b Manj kartic (30. 12. 2026, D215): preverjen popravek kode nit združi sama. Od 2. 1. 2027 ga vsebuje širši B1c. Izjema pri vsebini ostaja: lekcije fizike UL FMF brez kartice (30. 12., ADR-000155).
-- B1c Stalno dovoljenje (2. 1. 2027, D223, ADR-000168; cel seznam in meje v `docs/koordinacija.md` §4). Po pregledih in ob popolnoma zelenem CI brez kartice: (1) napake v kodi, testi, hitrost, dokumentacija, matematični dokazi; (2) vse najdbe revizij iz teh skupin, brez kartice »Popravim N napak?«; (3) očitne napake v obstoječih lekcijah, nalogah in prevodih; (4) majhne napake videza brez spremembe sloga; (5) nove naloge in prevodi v obstoječem slogu za obstoječe teme; (6) varnostni popravki, ki za učenca ničesar ne spremenijo. Kartica vedno: nov videz, nove funkcije in lekcije, navodila inštruktorju, cene, plačila in vse, kar stane, osebni podatki in brisanje podatkov, vse, kar gre k ljudem ali v javnost.
-- B2 Odločitev pošlji takoj, ko obstaja: združitve na kartici, razen B1a in B1c, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
+- B1c Stalno dovoljenje (2. 1. 2027, D223, ADR-000168; cel seznam in meje v `docs/koordinacija.md` §4). Po pregledih in ob popolnoma zelenem CI brez kartice: (1) napake v kodi, testi, hitrost, dokumentacija, matematični dokazi; (2) vse najdbe revizij iz teh skupin, brez kartice »Popravim N napak?«; (3) očitne napake v obstoječih lekcijah, nalogah in prevodih; (4) majhne napake videza brez spremembe sloga; (5) nove naloge in prevodi v obstoječem slogu za obstoječe teme; (6) varnostni popravki, ki samo zaprejo luknjo in za učenca ničesar ne spremenijo. Kartica vedno: nov videz, nove funkcije in lekcije, navodila inštruktorju, cene, plačila in vse, kar stane, osebni podatki in brisanje podatkov, vse, kar gre k ljudem ali v javnost.
+- B2 Odločitev pošlji takoj, ko obstaja: združitve na kartici, razen B1a, B1c in lekcij fizike UL FMF, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
 - B3 Kartica: namen, obseg, tveganje, možnosti, priporočilo; ena tema na vprašanje; največ 4 vprašanja; priporočeno prvo (25. 11. D117; 10. 11. D047).
 - B4 Vsak PR, ki ga odpreš, takoj spremljaj (CI, komentarji) in sproti popravljaj, brez vprašanja (1. 12. »vedno«, D178).
 - B5 Ko čakaš na j, končaj potezo; stanja ne preverjaj v zanki (D118).
