@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1766,
-   "title": "Zvezek: 1 cal je 4,184 J ali 4,1868 J, korak 1 cal → 4,19 J ni narobe (AUDIT-455)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-nlvj2s-n455"
-   }
-  },
-  {
    "number": 1760,
    "title": "docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221)",
    "draft": false,
@@ -248,7 +240,8 @@
   "1758": "združen 2. 1. 2027",
   "1759": "združen 2. 1. 2027",
   "1762": "združen 2. 1. 2027",
-  "1763": "združen 2. 1. 2027"
+  "1763": "združen 2. 1. 2027",
+  "1766": "združen 2. 1. 2027"
  },
  "stanjePr": {
   "1422": "CI rdeč (1)",
@@ -256,8 +249,7 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1756": "CI zelen",
-  "1766": "CI zelen"
+  "1756": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
@@ -273,6 +265,7 @@
   "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)",
   "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)",
   "Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) (#1765)",
-  "Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465) (#1764)"
+  "Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465) (#1764)",
+  "Zvezek: 1 cal je 4,184 J ali 4,1868 J, korak 1 cal → 4,19 J ni narobe (AUDIT-455) (#1766)"
  ]
 }
