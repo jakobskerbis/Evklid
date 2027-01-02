@@ -8,14 +8,14 @@
 - **Stanje:** DEJAVNA; **profil:** B; **področje:** fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B; [Koordinator profila B](niti/koordinator-profila-b.md)
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 - **Naslednji korak:** združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej
-- **Veja:** `claude/fakultetne-lekcije-4` na `44aea5e09270`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (združen 2. 1. 2027), [#1758](https://github.com/jakobskerbis/Evklid/pull/1758) (združen 2. 1. 2027), [#1763](https://github.com/jakobskerbis/Evklid/pull/1763) (odprt)
+- **Veja:** `claude/fakultetne-lekcije-4` na `44aea5e09270`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (združen 2. 1. 2027), [#1758](https://github.com/jakobskerbis/Evklid/pull/1758) (združen 2. 1. 2027), [#1763](https://github.com/jakobskerbis/Evklid/pull/1763) (odprt, CI teče)
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
 - **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
 - **Naslednji korak:** zelen CI, zacni, združitev, SHA niti revizije; nato AUDIT-455 (cal 4,184/4,1868) po PR niti Zvezek za AUDIT-454 (dogovor: smem spremeniti le presodiKorak v evklid-racun.js in test)
-- **Veja:** `claude/project-thread-nlvj2s-n461` na `9dc6b4dcd60b`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711](https://github.com/jakobskerbis/Evklid/pull/1711) (združen 30. 12. 2026), [#1712](https://github.com/jakobskerbis/Evklid/pull/1712) (združen 30. 12. 2026), [#1721](https://github.com/jakobskerbis/Evklid/pull/1721) (združen 30. 12. 2026), [#1757](https://github.com/jakobskerbis/Evklid/pull/1757) (združen 2. 1. 2027), [#1762](https://github.com/jakobskerbis/Evklid/pull/1762) (odprt, CI teče)
+- **Veja:** `claude/project-thread-nlvj2s-n461` na `9dc6b4dcd60b`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711](https://github.com/jakobskerbis/Evklid/pull/1711) (združen 30. 12. 2026), [#1712](https://github.com/jakobskerbis/Evklid/pull/1712) (združen 30. 12. 2026), [#1721](https://github.com/jakobskerbis/Evklid/pull/1721) (združen 30. 12. 2026), [#1757](https://github.com/jakobskerbis/Evklid/pull/1757) (združen 2. 1. 2027), [#1762](https://github.com/jakobskerbis/Evklid/pull/1762) (odprt, **spor z main**, CI teče)
 - **Neizvedeno in znane napake:** 2027-01-01 15:07Z: register (obstoječe): poenostavi(sqrt(x^2-1)) pogoj x ≥ −1, x ≥ 1; (√(1−x²)+x)/(…) napačno območje; inverz([[1/(sqrt(x)+1);0];[0;1]]) še x ≠ 1 2026-12-31 16:36Z: register: sqrt(x−1)=−1e-8 da x≈1 (meja plavajoče vejice); t(1).inv(1e-300) napačen (betaI podkoračitev) 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v …
 
 ## Naredi zvezek, ki bere in riše natančno
@@ -37,7 +37,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
 - **Naročilo:** j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu novega in obstoječega, iz čim več perspektiv; naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost in UI/UX.
 - **Naslednji korak:** Počakati odgovor j o popravkih; PR #1756 in #1760 čakata pregled/j; AI obhod na j-jevem PC (AI inštruktor, ustno, skener) ostaja odprt.
-- **Veja:** `claude/obhod-digitalni-razred` na `a8107cefceaf`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, CI teče)
+- **Veja:** `claude/obhod-digitalni-razred` na `a8107cefceaf`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, za main, CI teče)
 - **Neizvedeno in znane napake:** 2027-01-02 08:01Z: Pravi obhod z AI uporabniki (naročnina) na j-jevem PC še ni tekel; pregledi po docs/pregled.md
 
 ## Vzpostavi trajni projektni spomin Evklida
@@ -45,7 +45,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
 - **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
 - **Naslednji korak:** Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027
-- **Veja:** `claude/project-thread-movcnb` na `d2753be56f1d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, CI teče)
+- **Veja:** `claude/project-thread-movcnb` na `d2753be56f1d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, za main, CI teče)
 
 ## Popravi nezanesljive teste v CI
 
@@ -98,7 +98,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
