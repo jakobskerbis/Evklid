@@ -24,7 +24,7 @@ export function zaGlas(besedilo, jezik = "sl") {
   s = s
     .replace(/\\(?:cdot|times)/g, "·")
     // decimalna pika ali vejica brez vodilne ničle (.5 + 1 je »0,5 plus 1«, ne »5 plus 1«; AUDIT-440)
-    .replace(/(^|[\s([{=+\-−*/·×:<>≤≥±])([.,])(?=\d)/gu, "$10$2")
+    .replace(/(^|[\s([{=+\-−*/·×:;,<>≤≥≈≠±])([.,])(?=\d)/gu, "$10$2")
     .replace(/\bsqrt\s*\(/gi, ` ${b.koren} (`)
     .replace(/√\s*/g, ` ${b.koren} `)
     .replace(/\bpi\b|π/gi, ` ${b.pi} `)

@@ -77,6 +77,8 @@ test("bralnik: decimalna pika brez vodilne ničle ne izgine (AUDIT-440)", () => 
   assert.equal(zaGlas("Konec. 5 jabolk", "sl"), "Konec. 5 jabolk", "pika na koncu stavka ostane");
   assert.equal(zaGlas("1,5 + 2", "sl"), "1,5 plus 2");
   assert.equal(zaGlas("(.5)", "sl"), "(0.5)");
+  assert.equal(zaGlas("(.5,.5)", "sl"), "(0.5,0.5)");
+  assert.equal(zaGlas("1,2,3", "sl"), "1,2,3");
   assert.equal(zaGlas("f(2),3", "sl"), "f(2),3", "vejica za oklepajem ni decimalna");
   assert.equal(zaGlas("x²,5", "sl"), "x na 2,5", "kot prej, brez vrinjene ničle");
 });
