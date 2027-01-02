@@ -165,6 +165,11 @@ test("preveri korak: zaokroženo na celo in velike zaokrožene decimalke (AUDIT-
   assert.equal(await k("-10/4", "-2"), "narobe");
   assert.equal(await k("-2/3", "-0,67"), "prav");
   assert.equal(await k("pi", "3,15"), "narobe");
+  // odštevanje skoraj enakih števil pusti šum večjega člena; daleč od vrednosti je narobe tudi ob velikem šumu
+  assert.equal(await k("acos(-1)*10000 - 1799999,6635", "0,336"), "narobe", "0,3365 se zaokroži na 0,337");
+  assert.equal(await k("acos(-1)*10000 - 1799999,6635", "0,34"), null);
+  assert.equal(await k("1e12/3", "5,5"), "narobe");
+  assert.equal(await k("3x = 1e12", "x = 5,5"), "narobe");
   assert.equal(await k("sqrt(2)*1000", "1414,21"), "prav");
   assert.equal(await k("2000/3", "666,66"), "narobe");
   assert.equal(await k("10/3", "3,33"), "prav", "kot prej");

@@ -327,28 +327,32 @@ function naDecimalke(tocno, dd, globlje = true) {
   let t = Math.abs(tocno) * k;
   const sum = (1e-13 + 1e-11 * Math.abs(tocno)) * k;
   const del = t - Math.floor(t);
-  const tocnoNa = Math.min(del, 1 - del) <= Math.max(sum, 1e-9);
+  // dopustni šum: vsaj 1e-9 relativno (odštevanje skoraj enakih števil pusti šum večjega člena), a največ 0,01 enote
+  const dop = Math.max(sum, Math.min(1e-9 * t, 0.01), 1e-9);
+  const tocnoNa = Math.min(del, 1 - del) <= dop;
   let negotovo = sum >= 0.5;
-  if (!negotovo && !tocnoNa && Math.abs(del - 0.5) <= sum) {
+  if (!negotovo && !tocnoNa && Math.abs(del - 0.5) <= dop) {
     // blizu polovice: prava polovica, ko je vrednost točna na 6 decimalk (3,75 na 1 decimalko), sicer šum odloči smer
     const r6 = globlje && dd < 6 ? naDecimalke(tocno, 6, false) : null;
     if (r6 && r6.tocno && !r6.negotovo) t = Math.round(Math.abs(tocno) * 1e6) / 10 ** (6 - dd);
     else negotovo = true;
   }
   // pol navzgor stran od 0 (−2,5 → −3, 1,55 → 1,6)
-  return { z: Math.sign(tocno) * Math.floor(t + 0.5), tocno: tocnoNa, negotovo };
+  return { z: Math.sign(tocno) * Math.floor(t + 0.5), tocno: tocnoNa, negotovo, sum };
 }
+// ob negotovosti brez sodbe le, ko je zapisano znotraj šuma in ene enote; daleč stran je narobe
+const blizu = (tocno, zapisano, dd, r) => Math.abs((tocno - zapisano) * 10 ** dd) <= r.sum + 1;
 const stevkeNa = (x, dd) => Math.round(x * 10 ** dd);
 // Vrednost, zaokrožena na celo (1000/3 → 333, ne 0): ali je dovoljeno, ve le naloga, zato brez sodbe (AUDIT-454).
 function naCelo(tocno, zapisano) {
   if (!Number.isFinite(tocno) || !Number.isInteger(zapisano) || zapisano === 0) return false;
   const r = naDecimalke(tocno, 0);
-  return !r.tocno && (r.negotovo || r.z === zapisano);
+  return !r.tocno && (r.negotovo ? blizu(tocno, zapisano, 0, r) : r.z === zapisano);
 }
 function zaokrozeno(tocno, zapisano, d) {
   if (!(d > 0) || !Number.isFinite(tocno)) return 0;
   const r = naDecimalke(tocno, d);
-  if (r.negotovo) return 1;
+  if (r.negotovo) return blizu(tocno, zapisano, d, r) ? 1 : 0;
   if (r.tocno || r.z === 0 || r.z !== stevkeNa(zapisano, d)) return 0;
   // dolga ali kratka decimalka: pri šestih decimalkah še ni točna (√2) ali je (3,75); ob negotovosti brez sodbe
   const r6 = naDecimalke(tocno, 6);
