@@ -8,7 +8,7 @@ commit: "9dc6b4dcd60b"
 pr: ["1683", "1699", "1703", "1709", "1711", "1712", "1721", "1757", "1762"]
 zacetek: 2026-12-30
 posodobljeno: 2027-01-02T09:07Z
-prebral: 2027-01-02T08:33Z
+prebral: 2027-01-02T11:35Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
