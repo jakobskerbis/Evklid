@@ -1,13 +1,13 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 00:05 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 05:40 UTC.
 
 ## Vzpostavi revizijski PR za ChatGPT
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
 - **Naročilo:** Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
-- **Naslednji korak:** 2. 1. zjutraj preberi #539 po 8272934713 in #934 po 8261748733; ena kartica j za nove najdbe in nenaročene AUDIT-420–424.
+- **Naslednji korak:** Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalkulator 420, 423, 424, 429, 435, 442, 444, 453; Zvezek 421, 438, 440, 451; testi 431; ostalo ta nit). #539 prebran do 8299702933, #934 do 8261748733.
 - **Veja:** `(ločen HEAD)` na `83bff1ddcd0b`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026), [#1745](https://github.com/jakobskerbis/Evklid/pull/1745) (združen 1. 1. 2027), [#1746](https://github.com/jakobskerbis/Evklid/pull/1746) (združen 1. 1. 2027), [#1749](https://github.com/jakobskerbis/Evklid/pull/1749) (združen 1. 1. 2027)
 - **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 

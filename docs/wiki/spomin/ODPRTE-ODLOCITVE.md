@@ -1,11 +1,11 @@
 # Odprte odločitve
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `6a66388847`. Vsebina nazadnje spremenjena: 2026-12-31 09:58 UTC.
+> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 05:40 UTC.
 
 ## Iz delovnih zapisov
 
-Nobena nit ni zapisala, da čaka j.
+- [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2027-01-02 05:40Z: Kartica: popravek 34 najdb (AUDIT-420–453)
 
 ## Predlogi v registru (niso odobreni)
 
