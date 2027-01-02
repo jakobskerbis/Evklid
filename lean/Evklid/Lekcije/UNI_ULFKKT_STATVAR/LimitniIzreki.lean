@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/limitni-izreki.md
-sha256: 243320f3e80b9a6b1f711a089732a5d554aebc2fab490fef325a54bfad76b733
+sha256: 21acfcc3f033741eb5730149078996180befba00a314ea37a6a4c26fef079d02
 Model: P je verjetnostna mera, E(X) = ∫ X dP, D(X) = `Var[X; P]`, σ(X) = `sd P X`. X₁, X₂, … so v Leanu X 0, X 1, …;
 `S X n` je vsota prvih n, `pov X n` povprečje. `Zap P X μ v`: neodvisne, končen drugi moment, E = μ, D = v (= σ²);
 `Enake`: poleg tega enako porazdeljene; `Ber P X p`: neodvisni poskusi z vrednostma 0 in 1, P(X_i = 1) = p. `Zvezna P X f` je

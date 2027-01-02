@@ -2,8 +2,6 @@
 "oba pola":"both poles",
 "samo pol ⟨1⟩":"only the pole ⟨1⟩",
 "Gumica gre skozi pol ⟨1⟩: tam funkcija ni definirana in integrala po taki poti ni.":"The rubber band passes through the pole ⟨1⟩: the function is not defined there and the integral along such a path does not exist.",
-"Gumica objame ⟨1⟩: integral je ⟨2⟩, kakršnakoli že je njena oblika.":"The rubber band encloses ⟨1⟩: the integral is ⟨2⟩, whatever its shape.",
-"Gumica ne objame nobenega pola: integral je 0, kakršnakoli že je njena oblika.":"The rubber band encloses no pole: the integral is 0, whatever its shape.",
 "pola":"poles",
 "nobeden":"none",
 "⟨1⟩ od sredine":"⟨1⟩ from the centre",
@@ -12,5 +10,12 @@
 "Skozi pol ne gre.":"It cannot pass through a pole.",
 "prehojeni del poti":"part of the path covered",
 "Pot gre skozi pol, integrala ni.":"The path passes through a pole, there is no integral.",
-"Realni del integrala se od 0 nabere do ⟨1⟩.":"The real part of the integral builds up from 0 to ⟨1⟩."
+"Realni del integrala se od 0 nabere do ⟨1⟩.":"The real part of the integral builds up from 0 to ⟨1⟩.",
+" Tik ob polih 1 in 2 gre, a ne skoznju.":" The band passes very close to the poles 1 and 2, but not through them.",
+" Tik ob polu ⟨1⟩ gre, a ne skozenj.":" The band passes very close to the pole ⟨1⟩, but not through it.",
+"Gumica objame ⟨1⟩: integral je ⟨2⟩, kakršnakoli že je njena oblika.⟨3⟩":"The rubber band encloses ⟨1⟩: the integral is ⟨2⟩, whatever its shape.⟨3⟩",
+"Gumica ne objame nobenega pola: integral je 0, kakršnakoli že je njena oblika.⟨1⟩":"The rubber band encloses no pole: the integral is 0, whatever its shape.⟨1⟩",
+"Sredina ⟨1⟩; ⟨2⟩":"Centre ⟨1⟩; ⟨2⟩",
+" in ":" and ",
+"ga ni":"undefined"
 }
