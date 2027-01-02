@@ -5683,6 +5683,18 @@
    "h": "6dde4fb4f99b",
    "o": "D"
   },
+  "UNI-ULFMF-FTS/kristalne-strukture#p0": {
+   "h": "958b5a434e1b",
+   "o": "D"
+  },
+  "UNI-ULFMF-FTS/kristalne-strukture#p1": {
+   "h": "03d501a75f69",
+   "o": "D",
+   "k": [
+    "Primerjati smemo energiji pri *njunih* ravnovesnih razdaljah",
+    "V strukturi $\\mathrm{CsCl}$ se ion odriva z osmimi sosedi namesto s šestimi, zato je ravnovesna razdalja večja"
+   ]
+  },
   "UNI-ULFMF-KLASMEH/hamiltonov-formalizem#p1": {
    "h": "c508dbecb753",
    "o": "D"
@@ -5813,6 +5825,14 @@
    "k": [
     "Ne. Kinetična energija nima zgornje meje, zato je z več energije dostopnih več stanj in $\\Omega$ z energijo vedno raste",
     "Odvod entropije po energiji ostane pozitiven"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/kvantni-plini#p1": {
+   "h": "8924b3b601fa",
+   "o": "D",
+   "k": [
+    "Atom $\\mathrm{^4He}$ ima sodo število delcev s spinom $\\frac{1}{2}$ (dva protona, dva nevtrona, dva elektrona) in je bozon",
+    "$\\mathrm{^3He}$ jih ima pet in je fermion: v istem stanju je lahko le en atom, zato se tak plin ne more kondenzirati"
    ]
   },
   "UNI-ULFMF-STATTERMO/particijska-funkcija#p0": {
