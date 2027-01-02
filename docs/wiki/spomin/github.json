@@ -17,14 +17,6 @@
    }
   },
   {
-   "number": 1754,
-   "title": "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-oq9k7t-a438"
-   }
-  },
-  {
    "number": 1753,
    "title": "Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450)",
    "draft": false,
@@ -266,16 +258,17 @@
   "1749": "združen 1. 1. 2027"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
   "1728": "CI teče",
-  "1756": "**spor z main**, CI ni tekel"
+  "1756": "CI ni tekel"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
-  "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) (#1751)"
+  "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) (#1751)",
+  "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) (#1754)"
  ]
 }

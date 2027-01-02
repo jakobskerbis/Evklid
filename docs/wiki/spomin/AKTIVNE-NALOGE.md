@@ -1,14 +1,21 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `56ba838f45`. Vsebina nazadnje spremenjena: 2027-01-02 08:01 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `46ba6f2bd8`. Vsebina nazadnje spremenjena: 2027-01-02 08:03 UTC.
+
+## Naredi zvezek, ki bere in riše natančno
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
+- **Naročilo:** Zvezek bere rokopis in riše natančno
+- **Naslednji korak:** Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
+- **Veja:** `a438` na `10628fffc20c`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## Razširi digitalni razred na ves Evklid
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
 - **Naročilo:** j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu novega in obstoječega, iz čim več perspektiv; naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost in UI/UX.
 - **Naslednji korak:** Prvi pravi obhod na j-jevem PC (Remote Control) z nekaj uporabniki; najdbe pošiljati sproti po funkcijah.
-- **Veja:** `claude/obhod-digitalni-razred` na `1b254da2b740`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, **spor z main**, CI ni tekel)
+- **Veja:** `claude/obhod-digitalni-razred` na `1b254da2b740`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, CI ni tekel)
 - **Neizvedeno in znane napake:** 2027-01-02 08:01Z: Pravi obhod z AI uporabniki (naročnina) na j-jevem PC še ni tekel; pregledi po docs/pregled.md
 
 ## Popravi nezanesljive teste v CI
@@ -18,13 +25,6 @@
 - **Naslednji korak:** 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši v docs/wiki/Preizkusi.md.
 - **Veja:** `claude/project-thread-vz5jiw` na `56ba838f4532`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (združen 31. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
-
-## Naredi zvezek, ki bere in riše natančno
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
-- **Naročilo:** Zvezek bere rokopis in riše natančno
-- **Naslednji korak:** Ko CI 21/21, behind 0, clean: squash merge (ločen klic); SHA niti revizije
-- **Veja:** `a438` na `4b8ee2a14296`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -98,7 +98,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
@@ -114,7 +114,6 @@ Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
 - [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv · veja `claude/obhod-digitalni-razred`
 - [#1755](https://github.com/jakobskerbis/Evklid/pull/1755) Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) · veja `claude/project-thread-0kda1p`
-- [#1754](https://github.com/jakobskerbis/Evklid/pull/1754) Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) · veja `claude/project-thread-oq9k7t-a438`
 - [#1753](https://github.com/jakobskerbis/Evklid/pull/1753) Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450) · veja `claude/project-thread-onj59l-n539-razno`
 - [#1752](https://github.com/jakobskerbis/Evklid/pull/1752) Deset popravkov nalog v Vadnici (AUDIT-426, 427, 430, 432, 443, 446–449, 452) · veja `claude/project-thread-onj59l-n539-vadnica`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
