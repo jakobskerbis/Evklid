@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: B
 podrocje: fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B
 veja: claude/fakultetne-lekcije-4
-commit: e25d8b903b30
+commit: c80de7856bdd
 pr: ["1725", "1726", "1728", "1758"]
 zacetek: 2026-12-31
-posodobljeno: 2027-01-02T08:32Z
+posodobljeno: 2027-01-02T08:52Z
 prebral: 2027-01-02T07:14Z
 ---
 # Koordinator profila B
@@ -31,6 +31,7 @@ združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in ob
 
 ## Opravljeno
 
+- 2027-01-02 08:52Z: #1728 združen 2. 1. 2027 (AUDIT-371 in zaokroževanja, sl in en)
 - 2026-12-31 05:18Z: rešeno (čaka j): 2026-12-31 04:37Z: združitev #1726 (8 dokazov Lean)
 - 2026-12-31 05:18Z: #1726 združen 31. 12. (8 dokazov Lean)
 - 2026-12-31 05:00Z: rešeno (čaka j): 2026-12-31 04:01Z: odobritev popravkov AUDIT-371
