@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: B
 podrocje: fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B
 veja: claude/fakultetne-lekcije-4
-commit: "457908737045"
-pr: ["#1725", "#1726"]
+commit: "3003911e42e8"
+pr: ["#1725", "#1726", "#1728"]
 zacetek: 2026-12-31
-posodobljeno: 2026-12-31T05:18Z
+posodobljeno: 2027-01-02T07:15Z
 prebral: 2027-01-02T07:14Z
 ---
 # Koordinator profila B
@@ -18,11 +18,11 @@ Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 
 ## Zdaj
 
-pravilnost za kvantni-plini, kristalne-strukture, linearna-vezja, izmenicni-tok; #1726 (8 dokazov Lean) čaka CI in kartico j
+#1728 (AUDIT-371, zaokroževanja): drugi neodvisni pregled; kvantni-plini in kristalne-strukture: neodvisni pregled; linearna-vezja in izmenicni-tok: skici narejeni
 
 ## Naslednji korak
 
-AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
+#1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11
 
 ## Odobritve
 
@@ -40,6 +40,7 @@ AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v prever
 
 ## Ugotovitve
 
+- 2027-01-02 07:15Z: 31. 12.–2. 1. delo stalo zaradi limita
 - 2026-12-31 04:01Z: Delovna veja lekcij: claude/fakultetne-lekcije-4
 
 ## Neshranjene spremembe
