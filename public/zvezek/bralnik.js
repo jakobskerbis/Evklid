@@ -23,6 +23,8 @@ export function zaGlas(besedilo, jezik = "sl") {
   if (!s) return "";
   s = s
     .replace(/\\(?:cdot|times)/g, "·")
+    // decimalna pika ali vejica brez vodilne ničle (.5 + 1 je »0,5 plus 1«, ne »5 plus 1«; AUDIT-440)
+    .replace(/(?<![\d\p{L}.,])([.,])(?=\d)/gu, "0$1")
     .replace(/\bsqrt\s*\(/gi, ` ${b.koren} (`)
     .replace(/√\s*/g, ` ${b.koren} `)
     .replace(/\bpi\b|π/gi, ` ${b.pi} `)
@@ -106,7 +108,8 @@ export function kosi(besedilo, naj = 200) {
   if (!s) return [];
   const out = [];
   let kos = "";
-  for (const st of s.match(/[^.!?;]+[.!?;]*\s*/g) || [s]) {
+  // ločilo na začetku (».5 + 1«) ostane v kosu (AUDIT-440)
+  for (const st of s.match(/[^.!?;]+[.!?;]*\s*|[.!?;]+\s*/g) || [s]) {
     if (kos && (kos + st).length > naj) (out.push(kos.trim()), (kos = ""));
     if (st.length <= naj) kos += st;
     else {

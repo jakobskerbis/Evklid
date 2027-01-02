@@ -59,14 +59,16 @@ const naloziRacunalo = () =>
 // zapis roke »5 km + 300 m« ali »72 km/h → m/s« (tudi »->« ali »v«): enota je simbol takoj za številom. Ker je
 // »m« lahko tudi spremenljivka, se zapis prevede le, ko je račun brez enačaja in brez drugih črk (2x + 3 m ostane
 // kot je), črka ni spremenljivka s strani (m = 3) in ni a ali d (pogosti spremenljivki, ar in dan sta redka).
-const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
+// produkt enot v števcu (J·s, N·m, kg·m/s²; AUDIT-421)
+const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*[·⋅*]\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)*(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
 // število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)) in potenca pred ulomkom (3^2/2 m → (3^2/2)·m, ne
-// 3^(2/2)·m; AUDIT-339); ne sredi števila in ne v eksponentu
-const STEVILO = "(?<![\\d.,])(?<!\\^[-+−]?)\\d+(?:[.,]\\d+)?(?:\\^[-+−]?\\d+(?:[.,]\\d+)?)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
+// 3^(2/2)·m; AUDIT-339); ne sredi števila in ne v eksponentu; eksponent tudi v oklepaju (10^(-27) kg, AUDIT-421)
+const STEVILO = "(?<![\\d.,])(?<!\\^[-+−]?)\\d+(?:[.,]\\d+)?(?:\\^(?:[-+−]?\\d+(?:[.,]\\d+)?|\\([-+−]?\\d+(?:[.,]\\d+)?\\)))?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
 const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
 // kos enote: l → L (ml, dl, cl, hl, kl), u → μ (um, ug)
 const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");
-const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").split("/").map(kosEnote).join("/");
+const cistaEnota = (s) =>
+  s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").replace(/[⋅*]/g, "·").split("/").map((d) => d.split("·").map(kosEnote).join("·")).join("/");
 // 2,5 in -3 → »0,0025«: decimalna vejica premaknjena v nizu (brez zaokroževanja), ločilo kot v zapisu (brez ločila pika,
 // ki jo kalkulator sprejme v obeh načinih); varovalka dolžine: pri |eksponent| > 100 null (zapis ostane, kot je); fizikalne
 // konstante (1,66e-27 kg, 6,626e-34 J) so znotraj meje (AUDIT-405)
@@ -326,15 +328,27 @@ function zaokrozeno(tocno, zapisano, d) {
   if (z === 0 || !enako(z / k, zapisano)) return 0;
   return decimalnoTocno(6) ? 1 : 2;
 }
-// Zapis → množica rešitev ali izraz v obliki za primerjavo; null, ko zanesljive oblike ni.
-function oblikaKoraka(S, besedilo, env) {
+// Decimalke količine (3,75 m), le brez pretvorbe (→) in brez drugih števil.
+function decimalkeKolicine(besedilo) {
+  const m = /^\s*[-−]?\d+[.,](\d+)\s*[^\d\s→>][^\d→>]*$/.exec(besedilo);
+  return m ? m[1].length : 0;
+}
+// Zapis → množica rešitev ali izraz v obliki za primerjavo; null, ko zanesljive oblike ni. racun: zapis z enotami kot
+// žetoni (vEnote), izvirnik: zapis, kot ga je učenec napisal.
+function oblikaKoraka(S, racun, env, besedilo = racun) {
   let r;
   try {
-    r = S.analyze(besedilo, env);
+    r = S.analyze(racun, env);
   } catch {
     return null;
   }
   if (!r || r.error) return null;
+  // količina z enoto (1 m → cm je 100 cm): primerja se vrednost v osnovnih enotah in razsežnost, ne samo število
+  // (AUDIT-438). °C in °F nista sorazmerni z osnovno enoto (premik), zato brez sodbe.
+  if (r.kind === "value" && r.unit) {
+    if (!Number.isFinite(r.value) || !(r.unit.f > 0) || !Array.isArray(r.unit.d) || /°/.test(r.unit.sym || "")) return null;
+    return { tip: "kolicina", vrednost: r.value, f: r.unit.f, dim: r.unit.d.join(","), d: decimalkeKolicine(besedilo) };
+  }
   const d = decimalke(besedilo);
   if (r.kind === "value" && r.assign && Number.isFinite(r.value)) return { tip: "tocke", v: r.assign, tocke: [r.value], obmocje: "", koncno: true, d };
   if (r.kind === "value") return Number.isFinite(r.value) ? { tip: "vrednost", vrednost: r.value, d } : null;
@@ -368,11 +382,20 @@ export async function presodiKorak(prej, potem, { comma = true, rad = false } = 
   const a = String(prej ?? "").trim().slice(0, MAX_VNOS);
   const b = String(potem ?? "").trim().slice(0, MAX_VNOS);
   if (!a || !b) return null;
-  const [S] = await naloziRacunalo();
+  const [S, , E] = await naloziRacunalo();
   const env = { comma, deg: !rad, grad: false, vars: {}, funcs: {} };
-  const A = oblikaKoraka(S, a, env);
-  const B = oblikaKoraka(S, b, env);
+  const A = oblikaKoraka(S, vEnote(a, E.knownUnit) ?? a, env, a);
+  const B = oblikaKoraka(S, vEnote(b, E.knownUnit) ?? b, env, b);
   if (!A || !B) return null;
+  // količine: enota le na eni strani (1 m → cm, nato 100) nima zanesljive sodbe; druga razsežnost (m in s) je narobe
+  if (A.tip === "kolicina" || B.tip === "kolicina") {
+    if (A.tip !== B.tip) return null;
+    if (A.dim !== B.dim) return "narobe";
+    const tocno = (A.vrednost * A.f) / B.f;
+    if (enako(tocno, B.vrednost)) return "prav";
+    const z = zaokrozeno(tocno, B.vrednost, B.d);
+    return z === 2 ? "prav" : z === 1 ? null : "narobe";
+  }
   const mnozica = (X) => ["tocke", "vse", "prazno"].includes(X.tip);
   if (mnozica(A) && mnozica(B)) {
     if (A.v && B.v && A.v !== B.v) return null;

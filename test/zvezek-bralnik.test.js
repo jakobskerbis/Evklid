@@ -68,3 +68,12 @@ test("zaGlas: večmesten nadpisan eksponent je en eksponent (AUDIT-290)", () => 
   assert.equal(zaGlas("x²+1"), "x na kvadrat plus 1");
   assert.equal(zaGlas("x³"), "x na kub");
 });
+
+test("bralnik: decimalna pika brez vodilne ničle ne izgine (AUDIT-440)", () => {
+  assert.deepEqual(kosi(".5+1"), [".5+1"]);
+  assert.deepEqual(kosi(zaGlas(".5+1", "sl")), ["0.5 plus 1"]);
+  assert.equal(zaGlas("x = .5", "sl"), "x je enako 0.5");
+  assert.equal(zaGlas(",5 + 1", "sl"), "0,5 plus 1");
+  assert.equal(zaGlas("Konec. 5 jabolk", "sl"), "Konec. 5 jabolk", "pika na koncu stavka ostane");
+  assert.equal(zaGlas("1,5 + 2", "sl"), "1,5 plus 2");
+});

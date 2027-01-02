@@ -2,7 +2,7 @@
 // rezultat in napake računa kalkulator (public/graph/scicore.js, enote.js).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { vEnote, izracunaj } from "../public/zvezek/evklid.js";
+import { vEnote, izracunaj, presodiKorak, zapisVrednosti } from "../public/zvezek/evklid.js";
 import { knownUnit } from "../public/graph/enote.js";
 
 test("enote: enota takoj za številom postane žeton, spremenljivke in enačbe ostanejo, kot so", () => {
@@ -101,4 +101,39 @@ test("enote: e-zapis pod −20 in znak mikro s tipkovnice (AUDIT-405)", async ()
   assert.equal(await r("1e-6 m → \u00B5m"), "= 1\\,\\mathrm{\\mu m}");
   assert.equal(await r("0,000001 m → \u00B5m"), "= 1\\,\\mathrm{\\mu m}");
   assert.equal(await r("5 \u00B5m + 3 μm"), "= 8\\,\\mathrm{\\mu m}");
+});
+
+test("enote: preveri korak primerja količine z enoto, ne samo števil (AUDIT-438)", async () => {
+  const k = (a, b) => presodiKorak(a, b, { comma: true });
+  assert.equal(await k("1 m → cm", "100 s → s"), "narobe", "druga razsežnost");
+  assert.equal(await k("1 m → cm", "100 s"), "narobe");
+  assert.equal(await k("1 m → cm", "100 cm → m"), "prav", "ista količina v drugi enoti");
+  assert.equal(await k("1 m → cm", "100 cm"), "prav");
+  assert.equal(await k("5 km + 300 m", "5300 m"), "prav");
+  assert.equal(await k("5 km + 300 m", "5,4 km"), "narobe");
+  assert.equal(await k("72 km/h → m/s", "20 m/s"), "prav");
+  assert.equal(await k("1 m → cm", "100"), null, "enota le na eni strani: brez sodbe");
+  assert.equal(await k("300 K → °C", "26,85 °C"), null, "°C ni sorazmerna z osnovno enoto: brez sodbe");
+  assert.equal(await k("2x = 4", "x = 2"), "prav", "koraki brez enot kot prej");
+});
+
+test("enote: produkt enot in eksponent v oklepaju (AUDIT-421)", async () => {
+  const v = (s) => vEnote(s, knownUnit);
+  assert.equal(v("3 N·m → J"), "3⟦N·m⟧→⟦J⟧");
+  assert.equal(v("2 kg*m/s^2 → N"), "2⟦kg·m/s²⟧→⟦N⟧");
+  assert.equal(v("1,66·10^(-27) kg → g"), "1,66·10^(-27)⟦kg⟧→⟦g⟧");
+  assert.equal(v("5 m · x"), null, "spremenljivka za piko ni enota");
+  const r = async (s) => (await izracunaj(s, { comma: true })).rez;
+  assert.equal(await r("6,626e-34 J·s"), "= 6{,}626\\cdot 10^{-34}\\,\\mathrm{J\\cdot s}");
+  assert.equal(await r("1,66·10^(-27) kg → g"), "= 1{,}66\\cdot 10^{-24}\\,\\mathrm{g}");
+  assert.equal(await r("3 kW·h → J"), "= 10800000\\,\\mathrm{J}");
+  assert.equal(await r("2 m · 3 m"), "= 6\\,\\mathrm{m^{2}}", "zmnožek količin kot prej");
+});
+
+test("tabela vrednosti: zelo velike končne vrednosti niso Infinity (AUDIT-451)", () => {
+  assert.equal(zapisVrednosti(5e306, 1), "5·10³⁰⁶");
+  assert.equal(zapisVrednosti(-5e306, 0), "−5·10³⁰⁶");
+  assert.equal(zapisVrednosti(1e21, 1), "1·10²¹", "ne 1e+21");
+  assert.equal(zapisVrednosti(1.2345e15, 1), "1,23·10¹⁵");
+  assert.equal(zapisVrednosti(123456.789, 1), "123456,789", "manjše vrednosti kot prej");
 });
