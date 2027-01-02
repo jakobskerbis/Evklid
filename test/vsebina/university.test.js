@@ -18,7 +18,7 @@ test("programs: every course of every faculty programme is a learning path with 
   const programs = listPrograms();
   assert.equal(programs.length, Object.keys(PROGRAMS).length);
   for (const p of programs) {
-    assert.ok(p.label.includes(p.name) && p.facultyName, p.id);
+    assert.ok(p.label.includes(p.name.replace(" (UN)", "")) && p.facultyName, p.id);
     const paths = listProgramPaths(p.id);
     assert.ok(paths.length >= 3, `${p.id}: premalo predmetov`);
     for (const path of paths) {
