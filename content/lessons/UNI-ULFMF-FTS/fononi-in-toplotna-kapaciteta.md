@@ -16,7 +16,7 @@ Ugibaj, preden bereš naprej. Mol svinca in mol diamanta imata enako število at
 
 Svinec potrebuje več kot štirikrat toliko kot diamant, čeprav atomi v obeh nihajo v treh smereh. Še bolj nenavadno je pri ohlajanju: pri vseh gre toplotna kapaciteta proti nič. Zato lahko kriostat za merilnik v astrofiziki ohladimo z malo tekočega helija, če prej uporabimo tekoči dušik. Koliko helija prihranimo, bomo izračunali v Primeru 3.
 
-Vse štiri snovi bo na koncu opisala ena sama krivulja.
+Vse štiri snovi bo na koncu približno opisala ena sama krivulja.
 
 ## Razlaga
 
@@ -28,7 +28,7 @@ Klasični oscilator ima v toplotnem ravnovesju povprečno energijo $k_BT$. Za mo
 
 $$C_V = 3N_Ak_B = 3R \approx 24{,}9\,\mathrm{J/(mol\,K)}$$
 
-*Preizkus:* kateri snovi v tabeli ga kršita? Silicij in predvsem diamant. Drobni presežek pri svincu nastane, ker merimo $C_p$, ki vsebuje tudi prispevek raztezanja.
+*Preizkus:* kateri snovi v tabeli ga kršita? Silicij in predvsem diamant. Drobni presežek pri svincu nastane predvsem zato, ker merimo $C_p$, ki vsebuje tudi prispevek raztezanja; nekaj dodajo še elektroni.
 
 ### Drugi kos: Einsteinov oscilator
 
@@ -38,12 +38,12 @@ $$C_V = 3Nk_B\,\frac{x^2\,\mathrm e^x}{(\mathrm e^x - 1)^2}, \qquad x = \frac{\h
 
 Lahki atomi s trdimi vezmi nihajo hitro. Za diamant je obrok velik, zato pri sobni temperaturi večina nihanj miruje v osnovnem stanju. To razloži tabelo.
 
-Pri $T \ll \theta_E$ model napove padanje kot $\mathrm e^{-\theta_E/T}$. Meritve na izolatorjih pokažejo mnogo počasnejše padanje, sorazmerno s $T^3$.
+Pri $T \ll \theta_E$ model napove eksponentno padanje, sorazmerno z $\left(\frac{\theta_E}{T}\right)^2\mathrm e^{-\theta_E/T}$. Meritve na kristalnih izolatorjih pokažejo mnogo počasnejše padanje, sorazmerno s $T^3$.
 
 :::premisli
 Vsak posamezni oscilator pri nizki temperaturi res »zamrzne« eksponentno. Kako je potem mogoče, da toplotna kapaciteta celega kristala pada le kot potenca?
 ---
-Oscilatorji nimajo enakih frekvenc. Pri vsaki, še tako nizki temperaturi ostane nekaj počasnih nihanj s $\hbar\omega < k_BT$, ki se še vedno vzbujajo. Z ohlajanjem zamrzuje vedno več nihanj, a v velikem kristalu nikoli ne vsa naenkrat. Za račun potrebujemo porazdelitev frekvenc.
+Oscilatorji nimajo enakih frekvenc. V zelo velikem kristalu ostane pri vsaki, še tako nizki temperaturi nekaj počasnih nihanj s $\hbar\omega < k_BT$, ki se še vedno vzbujajo. Z ohlajanjem zamrzuje vedno več nihanj, a ne vsa pri isti temperaturi. Za račun potrebujemo porazdelitev frekvenc.
 :::
 
 ### Tretji kos: veriga atomov
@@ -85,7 +85,7 @@ podnapis: Prva Brillouinova cona; črtkani premici sta dolgovalovni približek
 
 ### Četrti kos: dva atoma v bazi
 
-Če ima osnovna celica $p$ atomov, je v treh razsežnostih pri vsakem $\vec k$ po $3p$ nihanj, razporejenih v **veje**. Pri treh gre $\omega \to 0$, ko gre $k \to 0$: to so **akustične** veje, ena pretežno vzdolžna in dve pretežno prečni. Preostalih $3p - 3$ vej je **optičnih**. Pri njih se atomi v celici nihajo drug proti drugemu, zato frekvenca tudi pri $k = 0$ ostane velika. V ionskem kristalu tako nihanje vzbudi infrardeča svetloba, od tod ime.
+Če ima osnovna celica $p$ atomov, je v treh razsežnostih pri vsakem $\vec k$ po $3p$ nihanj, razporejenih v **veje**. Pri treh gre $\omega \to 0$, ko gre $k \to 0$: to so **akustične** veje, ena pretežno vzdolžna in dve pretežno prečni. Preostalih $3p - 3$ vej je **optičnih**. Pri njih atomi v celici pri dolgih valovih nihajo drug proti drugemu, zato frekvenca tudi pri $k = 0$ ni nič. V ionskem kristalu tako nihanje vzbudi infrardeča svetloba, od tod ime.
 
 :::risba graf
 opis: Disperzija verige z dvema atomoma v celici. Spodnja, akustična veja gre od 0 do 4,15 teraherca na robu cone. Zgornja, optična, od 6,61 teraherca pri k = 0 pade na 5,15 teraherca na robu. Med 4,15 in 5,15 teraherca ni nihanj.
@@ -160,7 +160,7 @@ $$C_V \approx \frac{12\pi^4}{5}\,Nk_B\left(\frac{T}{\Theta}\right)^3$$
 
 **Dokaz.** Pri $T \gg \Theta$ je $x$ majhen v celem območju, integrand za $C_V$ je približno $x^2$, integral $\frac{1}{3}\left(\frac{\Theta}{T}\right)^3$ in $C_V \to 3Nk_B$. Pri $T \ll \Theta$ zgornjo mejo v $U$ nadomestimo z neskončno; integral je tedaj $\frac{\pi^4}{15}$. Zato je $U \approx \frac{3\pi^4}{5}Nk_B\frac{T^4}{\Theta^3}$ in odvod da izrek. $\blacksquare$
 
-Zakon $T^3$ brez integrala: vzbujena so nihanja s $\hbar\omega \lesssim k_BT$, teh je delež $\left(\frac{T}{\Theta}\right)^3$, vsako prispeva približno $k_B$. Pri $T = \frac{\Theta}{10}$ zakon kapaciteto preceni za približno $3\,\%$, pri $\frac{\Theta}{20}$ je napaka že zanemarljiva. V tem območju je rezultat dober tudi za prave kristale: vzbujeni so le dolgi valovi, za katere $\omega = vk$ res velja.
+Zakon $T^3$ brez integrala: vzbujena so nihanja s $\hbar\omega \lesssim k_BT$, teh je delež $\left(\frac{T}{\Theta}\right)^3$, vsako prispeva približno $k_B$. Pri $T = \frac{\Theta}{10}$ zakon kapaciteto preceni za približno $3\,\%$, pri $\frac{\Theta}{20}$ je napaka že zanemarljiva. To velja *znotraj modela*. Pravi kristali zakonu dobro sledijo šele, ko so vzbujeni le dolgi valovi, za katere $\omega = vk$ res velja. Navadno je to pri še nižji temperaturi, nekaj stotink $\Theta$ ali manj.
 
 :::risba graf
 opis: Toplotna kapaciteta, deljena s 3R, v odvisnosti od T deljeno z Debyevo temperaturo. Krivulja iz nič najprej raste počasi, pri 0,25 doseže polovico, pri 1 je 0,95, nato se bliža 1. Na njej ali blizu nje so štiri snovi pri 298 kelvinih: diamant pri 0,16 in 0,25, silicij pri 0,46 in 0,80, baker pri 0,86 in 0,98, svinec pri 2,84 in 1,08.
@@ -175,7 +175,7 @@ točka: 2,84; 1,076 | svinec | nad | oranžna
 podnapis: Črta je model, točke so meritve pri stalnem tlaku in 298 K
 :::
 
-Točke smo postavili z $\Theta = 105\,\mathrm K$ za svinec, $347\,\mathrm K$ za baker in $645\,\mathrm K$ za silicij. Pri diamantu smo $\Theta = 1861\,\mathrm K$ prilagodili meritvi, zato leži natanko na krivulji. Baker in svinec sta nad njo, ker sta $C_p$ izmerjeni pri stalnem tlaku.
+Točke smo postavili z $\Theta = 105\,\mathrm K$ za svinec, $347\,\mathrm K$ za baker in $645\,\mathrm K$ za silicij. To so približne vrednosti, kakršne dobimo iz toplotne kapacitete pri nizki temperaturi; viri se razlikujejo, za baker najdeš tudi $315\,\mathrm K$. Pri diamantu smo $\Theta = 1861\,\mathrm K$ prilagodili meritvi, zato leži natanko na krivulji. Baker in svinec sta nad njo predvsem zato, ker smo merili pri stalnem tlaku; nekaj prispevajo tudi elektroni.
 
 :::premisli
 V kovini so poleg fononov še elektroni s toplotno kapaciteto $\gamma T$. Pri sobni temperaturi so skoraj nepomembni. Zakaj pri dovolj nizki temperaturi prevladajo in kako iz meritev razbereš oba prispevka?
@@ -200,11 +200,11 @@ $C_V \approx \dfrac{12\pi^4}{5}R\left(\dfrac{T}{\Theta}\right)^3$, $\quad c_V = 
 
 **Rešitev:**
 
-1. Pogoj: $\frac{T}{\Theta}$ je $0{,}012$ in $0{,}040$, obakrat pod $\frac{1}{20}$.
+1. Pogoj: $\frac{T}{\Theta}$ je $0{,}012$ in $0{,}040$, obakrat pod $\frac{1}{20}$. V modelu je zakon $T^3$ tu točen, za pravi svinec je izid ocena.
 2. Baker: $C_V = 1944 \cdot \left(\dfrac{4{,}22}{347}\right)^3 \approx 0{,}00350$ (v $\mathrm{J/(mol\,K)}$).
 3. Svinec: $C_V = 1944 \cdot \left(\dfrac{4{,}22}{105}\right)^3 \approx 0{,}126$ (v $\mathrm{J/(mol\,K)}$).
 4. Na kilogram: $\dfrac{0{,}00350}{0{,}06355} \approx 0{,}055$ in $\dfrac{0{,}126}{0{,}2072} \approx 0{,}61$ (v $\mathrm{J/(kg\,K)}$).
-5. Odgovor: svinec ima na mol $36$-krat, na kilogram $11$-krat večjo kapaciteto. Pri sobni temperaturi je na mol skoraj enaka.
+5. Odgovor: svinec ima na mol $36$-krat, na kilogram $11$-krat večjo kapaciteto. Pri sobni temperaturi je na mol večja le za desetino.
 
 ### Primer 2: kateri model opiše diamant
 
@@ -248,6 +248,8 @@ $U = 9RT\left(\dfrac{T}{\Theta}\right)^3\displaystyle\int_0^{\Theta/T}\dfrac{x^3
 4. (a) $Q = 157{,}4 \cdot 4{,}738 \approx 746$ (v $\mathrm{kJ}$), helija $\dfrac{746}{20{,}56} \approx 36{,}3$ (v $\mathrm{kg}$).
 5. (b) Dušik prevzame $157{,}4 \cdot (4{,}738 - 0{,}283) \approx 701$ (v $\mathrm{kJ}$), izpari ga $\dfrac{701}{199{,}2} \approx 3{,}52$ (v $\mathrm{kg}$). Za helij ostane $157{,}4 \cdot 0{,}283 \approx 44{,}5$ (v $\mathrm{kJ}$), izpari ga $\dfrac{44{,}5}{20{,}56} \approx 2{,}17$ (v $\mathrm{kg}$).
 6. Odgovor: s $3{,}5\,\mathrm{kg}$ dušika porabo helija zmanjšamo s $36$ na $2{,}2\,\mathrm{kg}$, skoraj $17$-krat. Pri $298\,\mathrm K$ je izmerjena $C_p$ bakra za $5\,\%$ večja od modelske, zato je prvi del računa malo prenizek.
+
+Račun velja, če hladni hlapi uidejo neizkoriščeni. Kilogram helija se od vrelišča do $300\,\mathrm K$ segreje s približno $1540\,\mathrm{kJ}$, kar je $75$-krat več od izparilne toplote. Kriostat, v katerem hlapi na poti ven hladijo baker, zato porabi precej manj helija.
 
 ### Primer 4 – zdaj ti: elektroni ali mreža
 
@@ -314,17 +316,17 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Aluminij ima gostoto $2700\,\mathrm{kg/m^3}$, molsko maso $26{,}98\,\mathrm{g/mol}$ in $\Theta = 433\,\mathrm K$. (a) Izračunaj $k_D$, $\omega_D$ in povprečno hitrost $v$. (b) Hitrost vzdolžnega zvoka je $5120\,\mathrm{m/s}$. Oceni hitrost prečnega. (c) Kolikšna je najkrajša valovna dolžina v modelu? (d) Izračunaj $C_V$ pri $20\,\mathrm K$.
+Aluminij ima gostoto $2700\,\mathrm{kg/m^3}$, molsko maso $26{,}98\,\mathrm{g/mol}$ in $\Theta = 433\,\mathrm K$. (a) Izračunaj $k_D$, $\omega_D$ in povprečno hitrost $v$. (b) Hitrost vzdolžnega zvoka v velikem kosu aluminija je približno $6330\,\mathrm{m/s}$. Oceni hitrost prečnega. (c) Kolikšna je najkrajša valovna dolžina v modelu? (d) Izračunaj $C_V$ pri $20\,\mathrm K$.
 
 **Rešitev:**
 
 1. (a) $\dfrac{N}{V} = \dfrac{2700 \cdot 6{,}022 \cdot 10^{23}}{0{,}02698} \approx 6{,}03 \cdot 10^{28}$ (v $\mathrm{m^{-3}}$).
 2. $k_D = (6\pi^2 \cdot 6{,}03 \cdot 10^{28})^{1/3} \approx 1{,}53 \cdot 10^{10}$ (v $\mathrm{m^{-1}}$).
 3. $\omega_D = \dfrac{k_B\Theta}{\hbar} = \dfrac{1{,}381 \cdot 10^{-23} \cdot 433}{1{,}0546 \cdot 10^{-34}} \approx 5{,}67 \cdot 10^{13}$ (v $\mathrm{s^{-1}}$), zato je $v = \dfrac{\omega_D}{k_D} \approx 3{,}71 \cdot 10^3$ (v $\mathrm{m/s}$).
-4. (b) Iz $\frac{3}{v^3} = \frac{1}{v_L^3} + \frac{2}{v_T^3}$ sledi $v_T = \left(\dfrac{2}{3/3710^3 - 1/5120^3}\right)^{1/3} \approx 3390$ (v $\mathrm{m/s}$). Povprečje je bliže počasnejšima, prečnima valovoma, ker imata pri isti frekvenci več stanj.
+4. (b) Iz $\frac{3}{v^3} = \frac{1}{v_L^3} + \frac{2}{v_T^3}$ sledi $v_T = \left(\dfrac{2}{3/3710^3 - 1/6330^3}\right)^{1/3} \approx 3320$ (v $\mathrm{m/s}$). Povprečje je bliže počasnejšima, prečnima valovoma, ker imata pri isti frekvenci več stanj. Iz strižnega modula $2{,}5 \cdot 10^{10}\,\mathrm{Pa}$ dobimo $v_T = \sqrt{G/\varrho} \approx 3040\,\mathrm{m/s}$. Razlika ni računska napaka: $\Theta$ iz toplotne kapacitete in $\Theta$ iz elastičnih konstant se pri realni snovi nekoliko razlikujeta.
 5. (c) $\lambda_{min} = \dfrac{2\pi}{k_D} \approx 4{,}1 \cdot 10^{-10}$ (v $\mathrm m$), reda velikosti razdalje med atomi.
 6. (d) $\frac{T}{\Theta} \approx \frac{1}{22}$, zato velja zakon $T^3$: $C_V = 1944 \cdot \left(\dfrac{20}{433}\right)^3 \approx 0{,}19$ (v $\mathrm{J/(mol\,K)}$).
-7. Odgovor: $v \approx 3{,}7\,\mathrm{km/s}$, $v_T \approx 3{,}4\,\mathrm{km/s}$, $\lambda_{min} \approx 0{,}41\,\mathrm{nm}$, $C_V$ je manj kot stotina klasične vrednosti.
+7. Odgovor: $v \approx 3{,}7\,\mathrm{km/s}$, $v_T \approx 3{,}3\,\mathrm{km/s}$, $\lambda_{min} \approx 0{,}41\,\mathrm{nm}$, $C_V$ je manj kot stotina klasične vrednosti.
 
 ### Naloga 2
 
@@ -351,7 +353,7 @@ a) Navedi predpostavke Debyevega modela. b) Izpelji, s katero potenco $T$ pri ni
 2. b) V ravnini pride na vrednost $\vec k$ ploščina $\frac{(2\pi)^2}{S}$. Do $k$ je v eni veji $\frac{S\pi k^2}{(2\pi)^2}$ nihanj, zato je $g(\omega) \propto \omega$.
 3. $U \propto \int_0^{\omega_D}\frac{\omega \cdot \hbar\omega}{\mathrm e^{\hbar\omega/(k_BT)} - 1}\,\mathrm d\omega$. Z $x = \frac{\hbar\omega}{k_BT}$ gre predenj $T^3$. Pri $T \ll \Theta$ je zgornja meja praktično neskončna in integral je število.
 4. Zato je $U \propto T^3$ in $C \propto T^2$. Splošno v $D$ razsežnostih $C \propto T^D$.
-5. c) Ne drži. Pri $k_BT \gg \hbar\omega$ je $\bar n \approx \frac{k_BT}{\hbar\omega}$: število fononov raste sorazmerno s $T$. Stalna je kapaciteta, ker energija raste enako.
+5. c) Ne drži. Pri $k_BT \gg \hbar\omega$ je $\bar n \approx \frac{k_BT}{\hbar\omega}$: število fononov raste sorazmerno s $T$. Kapaciteta je stalna, ker tudi energija raste sorazmerno s $T$ in je njen odvod stalen.
 
 ## Drugače: Na sliki
 
@@ -378,7 +380,7 @@ Einsteinov model je na tej sliki ena tanka lupina: dokler je mala krogla ne dose
 
 ## Drugače: Bolj natančno
 
-**Debyeva temperatura ni ena sama številka.** Za diamant pri sobni temperaturi najbolje ustreza $1861\,\mathrm K$, v tabelah za $T \to 0$ pa najdeš $2250\,\mathrm K$. S to vrednostjo bi model pri $298\,\mathrm K$ napovedal $3{,}99$ namesto $6{,}11\,\mathrm{J/(mol\,K)}$. Prava gostota stanj ni parabola: disperzija se ukrivi in diamant ima tudi optične veje. Vrednosti $\Theta$ zato navajaj skupaj s temperaturo in načinom določitve.
+**Debyeva temperatura ni ena sama številka.** Za diamant pri sobni temperaturi najbolje ustreza $1861\,\mathrm K$, v tabelah za $T \to 0$ pa najdeš približno $2250\,\mathrm K$. S to vrednostjo bi model pri $298\,\mathrm K$ napovedal le $3{,}98$ namesto $6{,}11\,\mathrm{J/(mol\,K)}$. Prava gostota stanj ni parabola: disperzija se ukrivi in diamant ima tudi optične veje. Vrednosti $\Theta$ zato navajaj skupaj s temperaturo in načinom določitve.
 
 **Ničelna energija.** V Debyevem modelu je
 
@@ -400,12 +402,12 @@ Za diamant s $\Theta = 2250\,\mathrm K$ je to približno $21\,\mathrm{kJ/mol}$.
 ~ $3N$ je število nihanj. Število fononov je odvisno od temperature.
 > Pri $T \gg \Theta$ ima vsako nihanje klasično energijo $k_BT$.
 
-? Izolator ima pri $10{,}0\,\mathrm K$ molsko toplotno kapaciteto $0{,}240\,\mathrm{J/(mol\,K)}$. Oceni Debyevo temperaturo v kelvinih ($\frac{12\pi^4}{5}R = 1944\,\mathrm{J/(mol\,K)}$).
+? Izmišljen izolator ima pri $10{,}0\,\mathrm K$ molsko toplotno kapaciteto $0{,}240\,\mathrm{J/(mol\,K)}$. Oceni Debyevo temperaturo v kelvinih ($\frac{12\pi^4}{5}R = 1944\,\mathrm{J/(mol\,K)}$).
 = 200,8 | 1,5
 ~ 47,0 | Namesto 1944 si uporabil 3R. To je klasična meja, ne koeficient zakona T³.
 ~ 900 | Namesto tretjega korena si vzel kvadratnega.
 ~ 81000 | Korena nisi izračunal: to je 10 · 1944/0,240.
-> $\Theta = 10{,}0 \cdot \left(\frac{1944}{0{,}240}\right)^{1/3} \approx 201\,\mathrm K$. Razmerje $\frac{T}{\Theta} \approx \frac{1}{20}$ uporabo zakona opravičuje.
+> $\Theta = 10{,}0 \cdot \left(\frac{1944}{0{,}240}\right)^{1/3} \approx 201\,\mathrm K$. Razmerje $\frac{T}{\Theta} \approx \frac{1}{20}$ uporabo zakona v Debyevem modelu opravičuje.
 
 ? Študent računa toplotno kapaciteto bakra ($\Theta = 347\,\mathrm K$) pri $150\,\mathrm K$: »$C_V = 1944 \cdot \left(\frac{150}{347}\right)^3 \approx 157\,\mathrm{J/(mol\,K)}$.« Kje je napaka?
 - Temperaturi bi moral vstaviti v stopinjah Celzija.
@@ -449,6 +451,7 @@ podnapis: Krivulji A in B
 
 :::simboli
 C, C_V | toplotna kapaciteta pri stalni prostornini | C_V = \frac{\mathrm dU}{\mathrm dT} | J/K | v primerih na mol
+C_p | toplotna kapaciteta pri stalnem tlaku | | J/(mol\,K) | to merimo
 c_V | specifična toplota | c_V = \frac{C_V}{M} | J/(kg\,K)
 U, U_{300}, U_{77} | energija nihanj brez ničelne | | J | v Primeru 3 na mol, indeks je temperatura
 U_0 | ničelna energija | U_0 = \frac{9}{8}Nk_B\Theta | J
@@ -479,6 +482,15 @@ q | vsota obratnih mas | q = \frac{1}{m_1} + \frac{1}{m_2} | kg^{-1}
 \gamma | koeficient elektronskega prispevka | | J/(mol\,K^2)
 A | koeficient zakona $T^3$ | A = \frac{12\pi^4R}{5\,\Theta^3} | J/(mol\,K^4)
 M | molska masa | | kg/mol
+\varrho | gostota | | kg/m^3
+G | strižni modul | | Pa
+p | število atomov v osnovni celici | | –
+s | zaporedna številka atoma ali celice | | –
+\nu | frekvenca | \nu = \frac{\omega}{2\pi} | Hz
+\lambda, \lambda_{min} | valovna dolžina; najkrajša v modelu | \lambda_{min} = \frac{2\pi}{k_D} | m
+d | znak za diferencial v odvodih in integralih | | –
+e | osnova naravnih logaritmov | | –
+i | imaginarna enota | | – | $\mathrm i^2 = -1$
 :::
 
 <<RACUN
@@ -512,7 +524,10 @@ vrednost: 2700*6.02214/0.0269815/10^5 | 6.02627
 vrednost: (6*pi^2*60.26)^(1/3) | 15.281
 vrednost: 1.380649*433/1.0545718/10 | 56.689
 vrednost: 56.689/15.281*1000 | 3709.8
-vrednost: (2/(3/3710^3-1/5120^3))^(1/3) | 3390.85
+vrednost: (2/(3/3710^3-1/6330^3))^(1/3) | 3316.91
+vrednost: sqrt((7.5+4/3*2.5)*10^10/2700) | 6334.3
+vrednost: sqrt(2.5*10^10/2700) | 3042.9
+vrednost: (1563.3-20.56)/20.56 | 75.04
 vrednost: 2*pi/15.281 | 0.41118
 vrednost: 1944*(20/433)^3 | 0.19157
 vrednost: sqrt(2*20/(35.45*1.6605)*10^27)/(2*pi)/10^12 | 4.1488

@@ -55,9 +55,9 @@ Ker je $\sin\theta \le 1$, vrha ni, če je $\lambda > 2d$. Detektor meri kot med
 Od pravega zrcala se kristal loči. Zrcalo odbija pri *vsakem* kotu, kristal le pri nekaterih. Zakon tudi ne pove nič o *jakosti* vrha.
 
 :::premisli
-Zakaj rdeče svetlobe laserskega kazalnika z $\lambda = 650\,\mathrm{nm}$ noben razmik med ravninami atomov v siliciju ne more ojačati pod Braggovim kotom?
+Zakaj rdeče svetlobe z $\lambda = 650\,\mathrm{nm}$, na primer iz laserskega kazalnika, noben razmik med ravninami atomov v siliciju ne more ojačati pod Braggovim kotom?
 ---
-Največji razmik med mrežnimi ravninami je manjši od nanometra. Razlika poti $2d\sin\theta$ je zato kvečjemu približno nanometer, kar je mnogo manj od valovne dolžine. Za difrakcijo mora biti $\lambda \le 2d$, torej reda velikosti razdalje med atomi.
+Največji razmik med mrežnimi ravninami je manjši od nanometra. Razlika poti $2d\sin\theta$ je zato kvečjemu približno nanometer, kar je mnogo manj od valovne dolžine. Za difrakcijo mora biti $\lambda \le 2d$, torej kvečjemu reda velikosti razdalje med atomi.
 :::
 
 ### Popravek: sipajo atomi
@@ -100,13 +100,13 @@ Za razliko od zveze iz prejšnje lekcije velja to v *vsakem* kristalnem sistemu.
 
 ### Lauejev pogoj je Braggov zakon
 
-**Izrek.** Kristal z zelo mnogo celicami ojačano siplje natanko tedaj, ko je razlika valovnih vektorjev vektor recipročne mreže (**Lauejev pogoj**):
+**Izrek.** V kristalu z zelo mnogo celicami se prispevki vseh celic ojačajo natanko tedaj, ko je razlika valovnih vektorjev vektor recipročne mreže (**Lauejev pogoj**):
 
 $$\Delta\vec k = \vec G$$
 
-Pri elastičnem sipanju je to enakovredno Braggovemu zakonu.
+Pri elastičnem sipanju in $\vec G \ne 0$ je to enakovredno Braggovemu zakonu za ravnine, pravokotne na $\vec G$.
 
-**Dokaz.** Prvi del je definicija recipročne mreže. Za drugi del narišemo enakokraki trikotnik iz $\vec k$, $\vec k'$ in $\vec G$. Kot med $\vec k$ in $\vec k'$ je $2\theta$, zato je $\lvert\vec G\rvert = 2\cdot\frac{2\pi}{\lambda}\sin\theta$. Dolžina $\vec G$ je $n$-kratnik najkrajšega recipročnega vektorja v tej smeri, $\frac{2\pi n}{d}$. Izenačimo in dobimo $2d\sin\theta = n\lambda$. Simetrala trikotnika je vzporedna z ravninami, zato je »odbojni« kot enak vpadnemu. $\blacksquare$
+**Dokaz.** Prvi del je definicija recipročne mreže. Za drugi del narišemo enakokraki trikotnik iz $\vec k$, $\vec k'$ in $\vec G$. Kot med $\vec k$ in $\vec k'$ je $2\theta$, zato je $\lvert\vec G\rvert = 2\cdot\frac{2\pi}{\lambda}\sin\theta$. Dolžina $\vec G$ je $n$-kratnik najkrajšega recipročnega vektorja v tej smeri, $\frac{2\pi n}{d}$. Izenačimo in dobimo $2d\sin\theta = n\lambda$. Simetrala trikotnika je vzporedna z ravninami, zato je »odbojni« kot enak vpadnemu. Vsi koraki veljajo tudi v obratni smeri. $\blacksquare$
 
 Red $n$ navadno skrijemo v indekse: drugi red na $(111)$ zapišemo kot odboj $222$. Tedaj je vedno $2d_{hkl}\sin\theta = \lambda$.
 
@@ -153,7 +153,7 @@ Pri naključno izbranem $\vec k$ na krogli navadno ni nobene točke razen izhodi
 
 Pri Lauejevi metodi kristal miruje, svetloba pa vsebuje zvezen pas valovnih dolžin.
 
-Pri prahu so med zrni zastopane vse smeri. Točka $\vec G$ se razleze v kroglo, uklonjeni žarki tvorijo stožce s kotom $2\theta$ okrog vpadnega žarka.
+Pri prahu so med zrni zastopane vse smeri. Točka $\vec G$ se razleze v kroglo, uklonjeni žarki tvorijo stožce, katerih plašč oklepa z vpadnim žarkom kot $2\theta$.
 
 ### Strukturni faktor: kateri vrhovi res so
 
@@ -174,8 +174,8 @@ Vzemimo običajno kocko in en atom na mrežno točko:
 Silicij ima diamantno strukturo. Odboj $100$ odpade, ker indeksi niso iste parnosti: val s ploskev kock izniči val z atomov na pol poti. Odboj $200$ odpade zaradi baze. Prvi, ki ostane, je $111$.
 
 :::risba graf
-opis: Silicijev prah v bakrovi svetlobi. Sive črtkane črte so vsi koti, ki jih za kocko z robom 543,1 pikometra dovoli Braggov zakon: 16,3; 23,1; 28,4; 33,0; 37,0; 40,7; 47,3; 50,4; 53,3; 56,1 in 58,9 stopinje. Le pri 28,4; 47,3 in 56,1 stoji visoka črta z indeksi 111, 220 in 311.
-x: 10 .. 62 | 10 | 2θ (°)
+opis: Silicijev prah v bakrovi svetlobi. Sive črtkane črte so vsi koti do 60 stopinj, ki jih za kocko z robom 543,1 pikometra dovoli Braggov zakon: 16,3; 23,1; 28,4; 33,0; 37,0; 40,7; 47,3; 50,4; 53,3; 56,1 in 58,9 stopinje. Le pri 28,4; 47,3 in 56,1 stoji visoka črta z indeksi 111, 220 in 311.
+x: 10 .. 60 | 10 | 2θ (°)
 y: 0 .. 1,3 | 1 | shematsko
 oznake: ne
 oznakax: 10 | 10
@@ -322,6 +322,8 @@ $$d_{hkl} = \frac{2\pi}{\lvert\vec G_{hkl}\rvert}$$
 
 $$F_{hkl} = \sum_j f_j\,\mathrm e^{-2\pi\mathrm i(hx_j + ky_j + lz_j)}$$
 
+Če je na vsakem mestu enak atom, so dovoljeni odboji:
+
 | struktura | dovoljeni odboji |
 |---|---|
 | bcc | $h + k + l$ sodo |
@@ -349,7 +351,7 @@ Prah elementa s kubično mrežo in enim atomom na mrežno točko ima gostoto $7{
 2. (b) Zadnji vrh ima $\sin68{,}6^\circ \approx 0{,}9311$. Za preprosto kubično: $a = \dfrac{154{,}06 \cdot \sqrt6}{2 \cdot 0{,}9311} \approx 202{,}6$ (v $\mathrm{pm}$).
 3. Za bcc: $a = \dfrac{154{,}06 \cdot \sqrt{12}}{2 \cdot 0{,}9311} \approx 286{,}6$ (v $\mathrm{pm}$).
 4. (c) Molska masa je $M = \dfrac{\varrho a^3N_A}{Z}$, kjer je $Z$ število atomov v kocki. Preprosta kubična ($Z = 1$) da $39{,}4\,\mathrm{g/mol}$, bcc ($Z = 2$) pa $55{,}7\,\mathrm{g/mol}$.
-5. Druga vrednost se ujema z železom ($55{,}85\,\mathrm{g/mol}$). Blizu $39{,}4$ sta kalij z gostoto le $0{,}86\,\mathrm{g/cm^3}$ in argon, ki je pri sobnih pogojih plin. Mreža je bcc.
+5. Druga vrednost se ujema z železom ($55{,}85\,\mathrm{g/mol}$). Blizu $39{,}4$ so kalij z gostoto le $0{,}86\,\mathrm{g/cm^3}$, kalcij z $1{,}55\,\mathrm{g/cm^3}$ in argon, ki je pri sobnih pogojih plin. Mreža je bcc.
 6. (d) Sedma vrstica loči mreži: vsote $7$ ni mogoče zapisati s tremi kvadrati, vsota $14$ pa je odboj $321$. Pri bakrovi svetlobi bi moral biti $\sin\theta = \dfrac{154{,}06 \cdot \sqrt{14}}{2 \cdot 286{,}6} \approx 1{,}006$, kar ni mogoče. Z molibdenovo je $\sin\theta \approx 0{,}463$ in vrh pri $2\theta \approx 55{,}2^\circ$.
 7. Odgovor: bcc z $a \approx 286{,}6\,\mathrm{pm}$, železo.
 
@@ -369,7 +371,7 @@ Prah elementa s kubično mrežo in enim atomom na mrežno točko ima gostoto $7{
 
 ### Naloga 3
 
-a) Izpelji, kako široka je interferenčna črta zrna z $N$ vzporednimi ravninami. b) Silicijev vrh $111$ pri $2\theta = 28{,}44^\circ$ je po odštetem vplivu naprave širok $0{,}50^\circ$ (izmišljena meritev). Oceni velikost zrn. c) Utemelji, ali drži: »Čim več ravnin sodeluje, tem širši je vrh.«
+a) Izpelji, kako široka je interferenčna črta zrna z $N$ vzporednimi ravninami. b) Silicijev vrh $111$ pri $2\theta = 28{,}44^\circ$ je po odštetem vplivu naprave na polovici višine širok $0{,}50^\circ$ (izmišljena meritev). Oceni velikost zrn. c) Utemelji, ali drži: »Čim več ravnin sodeluje, tem širši je vrh.«
 
 **Rešitev:**
 
@@ -378,16 +380,17 @@ a) Izpelji, kako široka je interferenčna črta zrna z $N$ vzporednimi ravninam
 2. Vrh je pri $\varphi = 2\pi n$, prva ničla pa pri $\varphi = 2\pi n + \frac{2\pi}{N}$. Iz $\Delta\varphi = \frac{4\pi d\cos\theta}{\lambda}\,\Delta\theta$ sledi $\Delta\theta = \frac{\lambda}{2Nd\cos\theta}$.
 3. Širina vrha, merjena z $2\theta$, je približno $\beta = 2\Delta\theta$. Z debelino zrna $L = Nd$ je
    $$\beta \approx \frac{\lambda}{L\cos\theta}$$
+   To je razdalja od vrha do prve ničle. Širina na polovici višine je pri veliki vsoti $0{,}89$-krat tolikšna; z oblikami zrn se ta faktor nekoliko spreminja. Za oceno vzamemo $1$.
 4. b) $\beta = 0{,}50^\circ \approx 0{,}00873\,\mathrm{rad}$, $\cos14{,}22^\circ \approx 0{,}9694$. Zato $L \approx \dfrac{0{,}15406}{0{,}00873 \cdot 0{,}9694} \approx 18{,}2$ (v $\mathrm{nm}$), to je $58$ ravnin $(111)$.
-5. c) Ne drži. Širina je obratno sorazmerna z $N$: več ravnin da ožji in višji vrh. Vrednost $18\,\mathrm{nm}$ je ocena: vrh širijo tudi napetosti v zrnih.
+5. c) Ne drži. Širina je obratno sorazmerna z $N$: več ravnin da ožji in višji vrh. Vrednost $18\,\mathrm{nm}$ je ocena: s faktorjem $0{,}89$ bi dobili $16\,\mathrm{nm}$, vrh pa širijo tudi neenakomerne napetosti v zrnih.
 
 ## Drugače: Uporaba v stroki
 
-**Monokromator.** Kristal, postavljen pod izbranim kotom, iz svetlobe rentgenske cevi izloči ozek pas okrog ene valovne dolžine. 
+**Monokromator.** Kristal, postavljen pod izbranim kotom, iz svetlobe rentgenske cevi izloči ozek pas okrog izbrane valovne dolžine $\lambda$. Pod istim kotom lahko pridejo skozi še višji redi, $\frac{\lambda}{2}$, $\frac{\lambda}{3}$ in tako dalje.
 
 **Usmerjanje kristalov.** Z Lauejevo metodo določijo, kako je monokristal obrnjen. Lega peg pove smeri ravnin; valovna dolžina posamezne pege ni znana, zato mrežnega parametra iz kotov ne dobijo.
 
-**Zgradba velikih molekul.** S kristali beljakovin, na primer lizocima iz jajčnega beljaka, posnamejo vzorec peg in iz njega sklepajo o zgradbi molekule. Tudi pri odkritju dvojne vijačnice DNA leta 1953 so bili odločilni rentgenski posnetki, ki jih je naredila Rosalind Franklin. Ker detektor izmeri $\lvert F\rvert^2$ in ne faze, gostote elektronov ni mogoče izračunati neposredno. To je **fazni problem**.
+**Zgradba velikih molekul.** S kristali beljakovin, na primer lizocima iz jajčnega beljaka, posnamejo vzorec peg in iz njega sklepajo o zgradbi molekule. Tudi pri odkritju dvojne vijačnice DNA leta 1953 so bili odločilni rentgenski posnetki iz raziskav Rosalind Franklin. Ker detektor izmeri $\lvert F\rvert^2$ in ne faze, gostote elektronov ni mogoče izračunati neposredno. To je **fazni problem**.
 
 ## Drugače: Korak za korakom s številkami
 
@@ -418,7 +421,7 @@ Enako seštevanje razloži manjkajoči odboj $200$ v siliciju. Osem atomov v koc
 ~ Vsi indeksi so lihi, odboj je dovoljen.
 > V $210$ so sodi in lihi indeksi pomešani: $F = f(1 - 1 + 1 - 1) = 0$.
 
-? Difraktometer s svetlobo $\lambda = 154{,}06\,\mathrm{pm}$ pokaže vrh prvega reda pri $2\theta = 38{,}0^\circ$. Kolikšen je razmik ravnin v $\mathrm{pm}$?
+? Difraktometer s svetlobo $\lambda = 154{,}06\,\mathrm{pm}$ pokaže vrh prvega reda pri $2\theta = 38{,}0^\circ$ (izmišljena meritev). Kolikšen je razmik ravnin v $\mathrm{pm}$?
 = 236,6 | 0,5
 ~ 125,1 | V sinus si vstavil ves izmerjeni kot. Na osi je 2θ, torej je θ = 19,0°.
 ~ 473,2 | Pozabil si faktor 2: dodatna pot nastane pred ravnino in za njo.
@@ -483,6 +486,9 @@ f_j, f_+, f_- | atomski (ionski) sipalni faktor | | – | pri $\theta = 0$ štev
 x_j, y_j, z_j | lega atoma v enotah robov celice | | –
 j | zaporedna številka atoma v bazi | | –
 a | rob kubične celice | | m
+n_1, n_2, n_3 | cela števila | | –
+e | osnova naravnih logaritmov | | –
+i | imaginarna enota | | – | $\mathrm i^2 = -1$
 \Delta\lambda | razlika valovnih dolžin | \Delta\lambda = \lambda_2 - \lambda_1 | m
 \Delta\theta | razlika Braggovih kotov | \Delta\theta = \tan\theta\,\frac{\Delta\lambda}{\lambda} | rad
 \varphi | fazna razlika sosednjih ravnin | \varphi = \frac{4\pi d\sin\theta}{\lambda} | rad
@@ -536,6 +542,8 @@ vrednost: 2*pi*sqrt(3)/0.3615 | 30.105
 vrednost: 4*pi/30.105 | 0.41742
 vrednost: 0.15406/(0.5*pi/180*cos(14.22*pi/180)) | 18.212
 vrednost: 18.21/0.31356 | 58.07
+vrednost: 0.886*18.21 | 16.13
+vrednost: 2*asin(154.059*sqrt(13)/(2*543.102))*180/pi | 61.51
 vrednost: sin(100*pi*0.001)/sin(pi*0.001) | 98.3633
 vrednost: sin(10*pi*0.01)/sin(pi*0.01) | 9.838
 vrednost: 154.06/(2*sin(19*pi/180)) | 236.60

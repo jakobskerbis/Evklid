@@ -20,7 +20,7 @@ stanje: osnutek
   - število se ne ohranja, $\mu = 0$
 - Debyev model
   - $\omega = vk$ do $\omega_D$, skupaj $3N$ nihanj
-  - $\Theta = \frac{\hbar\omega_D}{k_B}$: baker $347\,\mathrm K$, svinec $105\,\mathrm K$
+  - $\Theta = \frac{\hbar\omega_D}{k_B}$: baker približno $347\,\mathrm K$, svinec $105\,\mathrm K$
 - Nizke temperature
   - $C_V = \frac{12\pi^4}{5}Nk_B\left(\frac{T}{\Theta}\right)^3$ za $T \ll \Theta$
   - kovina: $\frac{C}{T} = \gamma + AT^2$, premica v $T^2$
