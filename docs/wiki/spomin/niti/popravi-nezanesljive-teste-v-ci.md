@@ -8,7 +8,7 @@ commit: "3bd1c842f3a4"
 pr: ["1702", "1723", "1740"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-31T12:19Z
-prebral: 2026-12-31T01:42Z
+prebral: 2027-01-02T07:14Z
 ---
 # Popravi nezanesljive teste v CI
 
