@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:40 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `56ba838f45`. Vsebina nazadnje spremenjena: 2027-01-02 07:47 UTC.
+
+## Popravi nezanesljive teste v CI
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
+- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
+- **Naslednji korak:** 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši v docs/wiki/Preizkusi.md.
+- **Veja:** `claude/project-thread-vz5jiw` na `56ba838f4532`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (združen 31. 12. 2026)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
 
 ## Naredi zvezek, ki bere in riše natančno
 
@@ -18,14 +26,6 @@
 - **Veja:** `claude/project-thread-onj59l-n539-razno` na `3256a492a823`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026), [#1745](https://github.com/jakobskerbis/Evklid/pull/1745) (združen 1. 1. 2027), [#1746](https://github.com/jakobskerbis/Evklid/pull/1746) (združen 1. 1. 2027), [#1749](https://github.com/jakobskerbis/Evklid/pull/1749) (združen 1. 1. 2027)
 - **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
-## Popravi nezanesljive teste v CI
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
-- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
-- **Naslednji korak:** Ob zelenem CI squash #1751, številko PR in SHA pošlji niti revizijskega PR. 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov (cilj pod 10 %, manjše je boljše; izhodišče 54 %).
-- **Veja:** `claude/project-thread-vz5jiw` na `86304e965a06`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (združen 31. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
-
 ## Razširi digitalni razred na ves Evklid
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
@@ -38,7 +38,7 @@
 - **Stanje:** DEJAVNA; **profil:** B; **področje:** fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B; [Koordinator profila B](niti/koordinator-profila-b.md)
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 - **Naslednji korak:** #1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11
-- **Veja:** `claude/fakultetne-lekcije-4` na `3003911e42e8`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (odprt, **spor z main**, CI zelen)
+- **Veja:** `claude/fakultetne-lekcije-4` na `3003911e42e8`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (odprt, CI zelen)
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -97,7 +97,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Priklopi ChatGPT-jevo jedro k sodbi SymPy
 
@@ -114,7 +114,6 @@ Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 - [#1754](https://github.com/jakobskerbis/Evklid/pull/1754) Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) · veja `claude/project-thread-oq9k7t-a438`
 - [#1753](https://github.com/jakobskerbis/Evklid/pull/1753) Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450) · veja `claude/project-thread-onj59l-n539-razno`
 - [#1752](https://github.com/jakobskerbis/Evklid/pull/1752) Deset popravkov nalog v Vadnici (AUDIT-426, 427, 430, 432, 443, 446–449, 452) · veja `claude/project-thread-onj59l-n539-vadnica`
-- [#1751](https://github.com/jakobskerbis/Evklid/pull/1751) Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) · veja `claude/project-thread-vz5jiw`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`
 - [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja · veja `claude/lekcije-popravki-371`

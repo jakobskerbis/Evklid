@@ -25,14 +25,6 @@
    }
   },
   {
-   "number": 1751,
-   "title": "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-vz5jiw"
-   }
-  },
-  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,
@@ -258,13 +250,15 @@
   "1749": "združen 1. 1. 2027"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1728": "**spor z main**, CI zelen"
+  "1728": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
- "neobjavljeno": []
+ "neobjavljeno": [
+  "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) (#1751)"
+ ]
 }
