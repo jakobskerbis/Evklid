@@ -318,22 +318,41 @@ function decimalke(besedilo) {
 // Velja le, ko ima točna vrednost več decimalk, kot jih je zapisanih, zaokroženo navzgor pri 5 (1,55 → 1,6, ne 1,5)
 // in ne na 0 (x = ±0,01 ni x = 0,0). Vrne 2 (zaokrožena dolga ali neskončna decimalka, npr. √2 → 1,41),
 // 1 (zaokrožena kratka decimalka, 3,75 → 3,8: ali je zaokroževanje dovoljeno, ve le naloga, zato ni sodbe) ali 0.
-// Toleranca »točno« je relativna le do šuma računanja (1e-14), sicer je pri velikih vrednostih večja od ene enote in
-// pravilno zaokrožena decimalka (2000/3 → 666,67) ostane brez sodbe (AUDIT-454).
-const decimalnoTocno = (tocno, dd) => {
-  const t = Math.abs(tocno) * 10 ** dd;
-  return Math.abs(t - Math.round(t)) <= Math.max(1e-9, 1e-14 * t);
-};
+// Zaokroževanje na d decimalk ob šumu računanja (isti kot pri enako): vrne { z, tocno, negotovo } v enotah zadnje
+// decimalke; negotovo, ko šum ne dovoli odločitve (vrednost blizu polovice enote ali šum ≥ pol enote). Prej je bila
+// toleranca 1e-9 · vrednost · 10^d: pri velikih vrednostih večja od ene enote, zato je pravilno zaokrožena decimalka
+// (2000/3 → 666,67) ostala brez sodbe (AUDIT-454).
+function naDecimalke(tocno, dd, globlje = true) {
+  const k = 10 ** dd;
+  let t = Math.abs(tocno) * k;
+  const sum = (1e-13 + 1e-11 * Math.abs(tocno)) * k;
+  const del = t - Math.floor(t);
+  const tocnoNa = Math.min(del, 1 - del) <= Math.max(sum, 1e-9);
+  let negotovo = sum >= 0.5;
+  if (!negotovo && !tocnoNa && Math.abs(del - 0.5) <= sum) {
+    // blizu polovice: prava polovica, ko je vrednost točna na 6 decimalk (3,75 na 1 decimalko), sicer šum odloči smer
+    const r6 = globlje && dd < 6 ? naDecimalke(tocno, 6, false) : null;
+    if (r6 && r6.tocno && !r6.negotovo) t = Math.round(Math.abs(tocno) * 1e6) / 10 ** (6 - dd);
+    else negotovo = true;
+  }
+  // pol navzgor stran od 0 (−2,5 → −3, 1,55 → 1,6)
+  return { z: Math.sign(tocno) * Math.floor(t + 0.5), tocno: tocnoNa, negotovo };
+}
+const stevkeNa = (x, dd) => Math.round(x * 10 ** dd);
 // Vrednost, zaokrožena na celo (1000/3 → 333, ne 0): ali je dovoljeno, ve le naloga, zato brez sodbe (AUDIT-454).
-const naCelo = (tocno, zapisano) =>
-  Number.isFinite(tocno) && Number.isInteger(zapisano) && zapisano !== 0 && !decimalnoTocno(tocno, 0) && Math.round(tocno) === zapisano;
+function naCelo(tocno, zapisano) {
+  if (!Number.isFinite(tocno) || !Number.isInteger(zapisano) || zapisano === 0) return false;
+  const r = naDecimalke(tocno, 0);
+  return !r.tocno && (r.negotovo || r.z === zapisano);
+}
 function zaokrozeno(tocno, zapisano, d) {
   if (!(d > 0) || !Number.isFinite(tocno)) return 0;
-  if (decimalnoTocno(tocno, d)) return 0;
-  const k = 10 ** d;
-  const z = Math.sign(tocno) * Math.round(Math.abs(tocno) * k * (1 + 1e-12));
-  if (z === 0 || !enako(z / k, zapisano)) return 0;
-  return decimalnoTocno(tocno, 6) ? 1 : 2;
+  const r = naDecimalke(tocno, d);
+  if (r.negotovo) return 1;
+  if (r.tocno || r.z === 0 || r.z !== stevkeNa(zapisano, d)) return 0;
+  // dolga ali kratka decimalka: pri šestih decimalkah še ni točna (√2) ali je (3,75); ob negotovosti brez sodbe
+  const r6 = naDecimalke(tocno, 6);
+  return r6.negotovo || r6.tocno ? 1 : 2;
 }
 // Decimalke količine (3,75 m), le brez pretvorbe (→) in brez drugih števil.
 function decimalkeKolicine(besedilo) {

@@ -154,7 +154,17 @@ test("preveri korak: zaokroženo na celo in velike zaokrožene decimalke (AUDIT-
   assert.equal(await k("1/3", "0"), "narobe", "ne na 0");
   assert.equal(await k("2000/3", "666,67"), "prav");
   assert.equal(await k("2000/3", "666,7"), "prav");
-  assert.equal(await k("2000000/3", "666666,67"), "prav");
+  assert.equal(await k("2000000/3", "666666,67"), null, "šum računanja večji od pol enote: brez sodbe");
+  // pregled PR: šum inverznih kotnih funkcij blizu polovice enote, napačna zadnja števka pri velikih vrednostih
+  assert.equal(await k("acos(-1)*100 - 17999,65", "0,3"), "narobe", "0,35 se zaokroži na 0,4");
+  assert.equal(await k("acos(-1)*100 - 17999,65", "0,4"), null, "kratka decimalka");
+  assert.equal(await k("2*asin(0,5)-59,65", "0,4"), null);
+  assert.equal(await k("300300951/1001", "300000,9501"), null);
+  assert.equal(await k("1050037/9", "116670,777779"), null);
+  assert.equal(await k("-10/4", "-3"), null, "pol stran od 0");
+  assert.equal(await k("-10/4", "-2"), "narobe");
+  assert.equal(await k("-2/3", "-0,67"), "prav");
+  assert.equal(await k("pi", "3,15"), "narobe");
   assert.equal(await k("sqrt(2)*1000", "1414,21"), "prav");
   assert.equal(await k("2000/3", "666,66"), "narobe");
   assert.equal(await k("10/3", "3,33"), "prav", "kot prej");
