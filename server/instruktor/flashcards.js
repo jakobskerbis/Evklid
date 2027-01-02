@@ -23,7 +23,7 @@ const clean = (s, max) =>
 // samo črko oziroma ukazom TeX; sicer ločilo.
 const FAKULTETA = /([\p{N})\]}$|]|\\[A-Za-z]+|(?<!\p{L})\p{L}) ?(!+)$/u;
 // Velikost črk loči enote, oznake in formule (»1 mW« in »1 MW«, »v« in »V«, »Co« in »CO«), zato tam ostane (AUDIT-445):
-// velika črka sredi besede, beseda do dveh črk, ki ne začne povedi (»Aa« in »aa«), kratka enota za številom (»5 Mg«), enote
+// velika črka sredi besede, beseda do dveh črk, ki ne začne povedi (»Aa« in »aa«), genotip (»Aabb«), kratka enota za številom (»5 Mg«), enote
 // Mg, Mm, Ms, Pg, Pm, Ps in ukaz TeX (»\Delta«).
 // Začetnica navadne besede in vprašanje, napisano samo z velikimi črkami, ne štejeta.
 const BESEDA = /(\\)?(?<!\p{L})\p{L}+/gu;
@@ -38,6 +38,7 @@ function maleCrke(s) {
       /\p{Lu}/u.test(b.slice(1)) ||
       (b.length <= 2 && !(/(?:^|[.?!]\s*)$/.test(pred) && /^\s+\p{L}/u.test(s.slice(i + 1)))) ||
       /^(?:Mg|Mm|Ms|Pg|Pm|Ps)$/.test(b) ||
+      /^(?:(\p{L})\1){2,}$/iu.test(b) ||
       (b.length <= 3 && ob);
     return ostane ? b : b.toLowerCase();
   });

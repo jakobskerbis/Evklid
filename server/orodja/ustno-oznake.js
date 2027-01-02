@@ -5,7 +5,7 @@
 import { parseUnit } from "../../public/preveri-se-enote.js";
 
 const BESEDA = "(?:nalog[aeio]|vaj[aeio]|primer(?:a|u|om)?|vpra[šs]anj(?:e|a|u|em)|korak(?:a|u|om)?|question|task|problem|exercise|example|step)";
-const ZACETEK = "(?<=(?:^|[.!?;:,(\\n–]|(?<!\\p{L})(?:in|and|nato|potem|then)\\s)\\s{0,3}(?:(?:pri|v|po|in|at|on|na(?=\\s{1,3}vpra))\\s{1,3})?)";
+const ZACETEK = "(?<=(?:^|[.!?;:,(\\n–]|(?<!\\p{L})(?:in|and|nato|potem|then)\\s)\\s{0,3}(?:(?:pri|v|po|in|at|on|(?:na|za)(?=\\s{1,3}(?:vpra|nalog|vaj))|for(?=\\s{1,3}(?:question|task|problem|exercise)))\\s{1,3})?)";
 const ST = "\\s{0,3}(?:(?:(?<=\\s)(?:[šs]t|[šs]tevilka|number|no|nr)(?:\\.|(?=\\s))|#)\\s{0,3})?\\d{1,3}(?![\\d.,]?\\d)(?:\\s(?:od|of)\\s\\d{1,3}(?!\\d))?";
 const IZID = "(?=\\s{0,3}(?::|(?:je|is)\\s{1,3}[-−]?\\d))";
 const OZNAKA = new RegExp(
@@ -20,7 +20,7 @@ const OZNAKA = new RegExp(
 );
 const RED = new RegExp(`${ZACETEK}$|(?<!\\p{L})(?:pri|v|na|po|za|in|at|on|to)\\s{1,3}$`, "iu");
 // »na primer 5: …«, »v tem primeru 12: …«: beseda ni oznaka.
-const NI_OZNAKA = /(?<!\p{L})(?:na|za|for|t[aeio]|tem|tej|tega|naš\p{L}{1,3}|zadnj\p{L}{1,3}|this|that|last)\s{1,3}$/iu;
+const NI_OZNAKA = /(?<!\p{L})(?:na|za|for|t[aeio]|tem|tej|tega|(?:naš|zadnj|dan|moj|tak|prv|drug|konkretn|takšn|splošn)\p{L}{1,3}|this|that|last|our|my|given|first)\s{1,3}$/iu;
 const ANGLESKA = /^(?:question|task|problem|exercise|step)/iu;
 const PRIMER = /^(?:primer|example)/iu;
 
@@ -35,7 +35,7 @@ export function brezOznak(s) {
       // »Odgovor je 5. naloga je končana«, »5. Naloga je končana«: pika konča poved.
       if (!RED.test(pred) && !(/\.\s+(?:nalog[ei]|vaj[ei]|primer[au]|vpra[šs]anj[au]|korak[au])$/u.test(x) && /\p{L}\s+$/u.test(pred) && !/(?<!\p{L})(?:je|is|dobi\p{L}{1,3}|znaša)\s+$/iu.test(pred))) return x;
       if (/\.\s+\p{Lu}\p{Ll}/u.test(x) && !/^\s{0,3}:/.test(po)) return x;
-    } else if (NI_OZNAKA.test(pred) && !(/(?<!\p{L})na\s+$/iu.test(pred) && !PRIMER.test(x)) && !(/(?<!\p{L})to\s+$/iu.test(pred) && ANGLESKA.test(x))) return x;
+    } else if (NI_OZNAKA.test(pred) && !(/(?<!\p{L})(?:na|za|for)\s+$/iu.test(pred) && !PRIMER.test(x)) && !(/(?<!\p{L})to\s+$/iu.test(pred) && ANGLESKA.test(x))) return x;
     // »Korak 80 cm«: mera, ne oznaka (»V koraku 2 s kalkulatorjem« je oznaka).
     if (zacetek) {
       const enota = /^\s?([\p{L}°%€µΩ][\p{L}°%€µΩ/²³]*)(?!\s\p{L})/u.exec(po)?.[1] || /^\s?((?!s\s)[\p{L}°%€µΩ][\p{L}°%€µΩ/²³]*)/u.exec(po)?.[1];
