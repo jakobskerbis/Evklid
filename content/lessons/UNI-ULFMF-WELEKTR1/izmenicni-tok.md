@@ -87,7 +87,7 @@ $$\omega_m = \frac{1}{\tau}, \qquad f_m = \frac{1}{2\pi\tau}$$
 :::risba graf
 opis: Absolutna vrednost prenosne funkcije v odvisnosti od omega tau, vodoravna os je logaritemska od 0,01 do 100. Nizkoprepustni filter, polna črta, je pri nizkih frekvencah 1 in pade proti 0. Visokoprepustni, črtkano, je njegovo zrcalo. Sekata se pri omega tau enako 1 in vrednosti 0,71.
 x: -2 .. 2 | 1 | ωτ
-y: 0 .. 1,1 | 0,2 | H
+y: 0 .. 1,1 | 0,2 | razmerje amplitud
 oznake: ne
 oznakax: -2 | 0,01
 oznakax: -1 | 0,1
@@ -138,7 +138,7 @@ $$H = \frac{R}{R + \mathrm j\left(\omega L - \frac{1}{\omega C}\right)} = \frac{
 :::risba graf
 opis: Absolutna vrednost prenosne funkcije zaporednega kroga v odvisnosti od razmerja frekvence in resonančne frekvence, pri kvaliteti {q}. Vrh z vrednostjo 1 je pri razmerju 1. Vodoravna črta je pri 0,71; krivulja je nad njo v pasu širine približno {1/q:.2}.
 x: 0,5 .. 1,5 | 0,25 | ω/ω₀
-y: 0 .. 1,1 | 0,2 | H
+y: 0 .. 1,1 | 0,2 | razmerje amplitud
 drsnik: q | 2 .. 50 | 2 | 10 | kvaliteta Q
 črta: 0,5; 0,707 -> 1,5; 0,707 | siva črtkano
 f: 1/sqrt(1 + q^2*(x - 1/x)^2) | modra debelo
@@ -392,7 +392,7 @@ To je Lorentzova krivulja, ista kot za naravno širino spektralne črte. Faza gr
 :::risba graf
 opis: Absolutna vrednost prenosne funkcije pasovnega filtra v odvisnosti od frekvence v kilohercih. Vrh z vrednostjo 1 je pri 10 kHz. Vodoravno črtkano črto pri 0,71 krivulja seka pri približno 9 in 11 kHz.
 x: 6 .. 14 | 1 | f [kHz]
-y: 0 .. 1,1 | 0,2 | H
+y: 0 .. 1,1 | 0,2 | razmerje amplitud
 črta: 6; 0,707 -> 14; 0,707 | siva črtkano
 f: 1/sqrt(1 + 25*(x/10 - 10/x)^2) | modra debelo
 :::

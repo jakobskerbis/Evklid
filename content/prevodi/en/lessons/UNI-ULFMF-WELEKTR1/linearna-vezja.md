@@ -87,7 +87,7 @@ How to get the equations of a larger circuit from the laws is explained in the l
 
 $$U = U_\mathrm{Th} - R_\mathrm{Th}I$$
 
-$I$ is the current that the load draws from the terminals. $U_\mathrm{Th}$ is the voltage of the open terminals, and $R_\mathrm{Th}$ is the resistance between the terminals with the sources switched off (voltage sources short-circuited, current sources open). The *load* may be anything, even nonlinear.
+$I$ is the current that the load draws from the terminals. $U_\mathrm{Th}$ is the voltage across the open terminals, and $R_\mathrm{Th}$ is the resistance between the terminals with the sources switched off (voltage sources short-circuited, current sources open). The *load* may be anything, even nonlinear.
 
 **Proof** for the usual case in which every voltage source has its own series resistor. We write such a source as a current source with a parallel resistor. The current law at all the nodes is the system $GV = s$. $V$ are the potentials relative to one of the terminals, $G$ contains the conductances, and $s$ the source currents. The sum
 
@@ -138,7 +138,7 @@ $$t = \tau\ln\frac{x_0 - x_\infty}{x - x_\infty}$$
 
 Test the rule on the film from the first example ($6.0\,\mathrm V$, $3.0\,\mathrm{ms}$). Let the cable have $100\,\mathrm{pF}$ per metre, so $250\,\mathrm{pF}$ means $2.5\,\mathrm m$. Each time we change just one thing. Before you close the switch, predict the final voltage and $\tau$, the time to $63\,\%$ of the final value:
 
-- The source has $20\,\mathrm V$ instead of $10\,\mathrm V$.
+- The source voltage is $20\,\mathrm V$ instead of $10\,\mathrm V$.
 - The film has $80\,\mathrm{M\Omega}$ instead of $30\,\mathrm{M\Omega}$.
 - The cable is $5.0\,\mathrm m$ long instead of $2.5\,\mathrm m$.
 
@@ -172,7 +172,7 @@ $R_\mathrm{Th} = \dfrac{U_\mathrm{Th} - U}{I}$, $\quad \tau = R_\mathrm{Th}C$
 **Rešitev:**
 
 1. Current in the measurement with the load: $I = \dfrac{3.60}{1.00} = 3.60$ (in $\mathrm{mA}$).
-2. The difference of the voltages is across the internal resistance: $R_\mathrm{Th} = \dfrac{4.50 - 3.60}{3.60} = 0.250$ (in $\mathrm{k\Omega}$).
+2. The difference between the two voltages drops across the internal resistance: $R_\mathrm{Th} = \dfrac{4.50 - 3.60}{3.60} = 0.250$ (in $\mathrm{k\Omega}$).
 3. With the load $500\,\Omega$ we get a voltage divider: $U = 4.50 \cdot \dfrac{500}{750} = 3.00$ (in $\mathrm V$).
 4. $\tau = 250 \cdot 2.0 \cdot 10^{-6} = 5.0 \cdot 10^{-4}$ (in $\mathrm s$).
 5. Answer: the box is $4.50\,\mathrm V$ with $250\,\Omega$; the voltage with the load is $3.00\,\mathrm V$, $\tau = 0.50\,\mathrm{ms}$. We did not have to open the box.
@@ -190,7 +190,7 @@ $i(t) = i_0\,\mathrm e^{-t/\tau}$, $\quad \tau = \dfrac{L}{R}$, $\quad W = \dfra
 
 **Rešitev:**
 
-1. The current of the coil is continuous. When the power supply drops out, all of the $100\,\mathrm A$ flows through the resistor: $U_0 = 0.50 \cdot 100 = 50$ (in $\mathrm V$).
+1. The current of the coil is continuous. When the power supply is disconnected, all of the $100\,\mathrm A$ flows through the resistor: $U_0 = 0.50 \cdot 100 = 50$ (in $\mathrm V$).
 2. Energy of the field: $W = \dfrac{1}{2} \cdot 2.0 \cdot 100^2 = 1.0 \cdot 10^4$ (in $\mathrm J$).
 3. $\tau = \dfrac{2.0}{0.50} = 4.0$ (in $\mathrm s$), so $t = 4.0 \cdot \ln 20 \approx 12.0$ (in $\mathrm s$).
 4. With $2.0\,\Omega$ the initial voltage is $200\,\mathrm V$, $\tau = 1.0\,\mathrm s$ and the time is $3.0\,\mathrm s$. The energy is the same.
@@ -232,7 +232,7 @@ $\tau = \dfrac{t}{\ln(u_0/u)}$, $\quad \dfrac{1}{R} = \dfrac{1}{R_x} + \dfrac{1}
 
 1. $\tau = \dfrac{8.0}{\ln 2.5} \approx 8.73$ (in $\mathrm s$).
 2. Total resistance through which the capacitor discharges: $R = \dfrac{\tau}{C} \approx 8.73\,\mathrm{G\Omega}$.
-3. Continue on your own: separate out the resistance of the voltmeter. Also think about whether the measurement is reliable.
+3. Continue on your own: take out the contribution of the voltmeter's resistance. Also think about whether the measurement is reliable.
 
 :::premisli
 The film and a voltmeter of $10.0\,\mathrm{G\Omega}$ are connected in parallel and together have $8.73\,\mathrm{G\Omega}$. What is the resistance of the film? Why is this result sensitive to a small error in the time?
@@ -243,7 +243,7 @@ $\frac{1}{R_x} = \frac{1}{8.73} - \frac{1}{10.0} \approx 0.0145\,\mathrm{(G\Omeg
 ## Pogoste napake
 
 - **For $\tau$ I just take the resistor next to the source.** What matters is what the *capacitor* sees with the sources switched off. In the first example $R_1$ and $R_2$ are in parallel for it, although $R_1$ is drawn in series with the source.
-- **All quantities are continuous at switching.** $u_C$ and $i_L$ are continuous. The current through a resistor can jump, as in Example 3; so take $x_0$ *after* switching.
+- **All quantities are continuous at switching.** Only $u_C$ and $i_L$ are continuous. The current through a resistor can jump, as in Example 3; so take $x_0$ *after* switching.
 - **“A higher voltage speeds up the circuit.”** The rate in volts per second is indeed higher, but the time to a given fraction of the final value is the same.
 - **For a coil $\tau = RL$.** The unit $\mathrm{\Omega\,H}$ is not the second. The right one is $\mathrm H/\Omega = \mathrm s$.
 - **When a coil is disconnected the current vanishes at once.** The current has to find a path. Without a parallel resistor or another element the voltage rises until the switch breaks down.
@@ -251,8 +251,8 @@ $\frac{1}{R_x} = \frac{1}{8.73} - \frac{1}{10.0} \approx 0.0145\,\mathrm{(G\Omeg
 ## Povzetek
 
 - **Kirchhoff's laws** hold in the model of circuit elements: charge builds up only in capacitors, flux changes only in coils, and the signal is slow compared with the time it takes to travel across the circuit.
-- **Thévenin:** at its terminals a resistive circuit with sources is $U = U_\mathrm{Th} - R_\mathrm{Th}I$.
-- **Continuous** are $u_C$ and $i_L$.
+- **Thévenin:** at its terminals a resistive circuit with sources obeys $U = U_\mathrm{Th} - R_\mathrm{Th}I$.
+- $u_C$ and $i_L$ are **continuous**.
 - **Three-number rule** (initial value, final value, $\tau$) for one capacitor or one coil:
 
 $$x(t) = x_\infty + (x_0 - x_\infty)\,\mathrm e^{-t/\tau}$$
@@ -301,7 +301,7 @@ An electromagnet ($L = 0.40\,\mathrm H$, winding resistance $R_L = 4.0\,\Omega$)
 
 ### Task 3
 
-a) State Thévenin's theorem with its conditions and prove it. b) Prove the three-number rule for a coil. c) Give reasons whether this is true: “An uncharged capacitor in a circuit with a resistive divider and one constant source reaches $90\,\%$ of the final voltage sooner if we double the source voltage.” d) Does the theorem on the three-number rule hold for a circuit with two capacitors?
+a) State Thévenin's theorem with its conditions and prove it. b) Prove the three-number rule for a coil. c) Decide, with reasons, whether this is true: “An uncharged capacitor in a circuit with a resistive divider and one constant source reaches $90\,\%$ of the final voltage sooner if we double the source voltage.” d) Does the theorem on the three-number rule hold for a circuit with two capacitors?
 
 **Rešitev:**
 
@@ -363,7 +363,7 @@ y: 0 .. 11 | 1 | u [V]
 f: 10 - 8*exp(-x/3) | modra debelo
 :::
 = 3 ms | 2.7 do 3.3
-~ 2.1 | This is the time to half of the way (6 V). A bit is still missing to the time constant: after τ, 63% of the way has been covered.
+~ 2.1 | This is the time to half of the way (6 V). The time constant is a little longer: after τ, 63% of the way has been covered.
 ~ 2.3 | Here the voltage is 6.3 V, which is 63% of the final value. But the curve starts at 2 V: after τ, 63% of the way has been covered and the voltage is 2 + 0.63 · 8 V.
 ~ 4 | Here the voltage is already almost 8 V and 74% of the way has been covered. After τ the voltage is 2 + 0.63 · 8 V, about 7 V.
 > After the time $\tau$, $63\,\%$ of the way from $2$ to $10\,\mathrm V$ has been covered: $2 + 0.632 \cdot 8 \approx 7.06\,\mathrm V$. The curve reaches this value at $3\,\mathrm{ms}$.

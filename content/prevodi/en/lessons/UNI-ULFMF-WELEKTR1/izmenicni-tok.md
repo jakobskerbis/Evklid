@@ -1,5 +1,5 @@
 ---
-izvirnik: 05a05019d8cc
+izvirnik: eaeee3f9bbb1
 stanje: osnutek
 avtor: AI
 ---
@@ -16,7 +16,7 @@ The tempting calculation is $0.71 \cdot 0.71 = 0.50$. The measurement shows $0.3
 
 ### Find the pattern
 
-A current $i(t) = i_0\cos\omega t$, $\omega = 2\pi f$ flows through an element. In all the cases below the voltage is again a cosine with the *same* frequency. Only the ratio of the amplitudes $u_0/i_0$ and the phase shift change.
+A current $i(t) = i_0\cos\omega t$, with $\omega = 2\pi f$, flows through an element. In all the cases below the voltage is again a cosine with the *same* frequency. Only the ratio of the amplitudes $u_0/i_0$ and the phase shift change.
 
 | $f$ | $1.0\,\mathrm{\mu F}$ | $10\,\mathrm{mH}$ |
 |---|---|---|
@@ -66,7 +66,7 @@ This is the whole table from the beginning in three expressions. The complex amp
 :::premisli
 We connect an alternating voltage with an amplitude of $5\,\mathrm V$ to two elements in series. We measure an amplitude of $3\,\mathrm V$ across the first and $4\,\mathrm V$ across the second. What can you say about them? Could both be capacitors?
 ---
-The phasors have the lengths $3$ and $4$ and their sum has $5$, so they are at right angles. Examples are a resistor and a capacitor, or a resistor and a coil. Two ideal capacitors have voltages in phase, and the amplitudes would give $7\,\mathrm V$. The measurement tells us only that the angle between the phasors is $90^\circ$, not what is in the boxes.
+The phasors have lengths $3$ and $4$ and their sum has length $5$, so they are at right angles. Examples are a resistor and a capacitor, or a resistor and a coil. Two ideal capacitors have voltages in phase, and the amplitudes would give $7\,\mathrm V$. The measurement tells us only that the angle between the phasors is $90^\circ$, not what is in the boxes.
 :::
 
 ### A filter is a divider with impedances
@@ -88,7 +88,7 @@ $$\omega_m = \frac{1}{\tau}, \qquad f_m = \frac{1}{2\pi\tau}$$
 :::risba graf
 opis: Magnitude of the transfer function against omega tau; the horizontal axis is logarithmic from 0.01 to 100. The low-pass filter, solid line, is 1 at low frequencies and falls towards 0. The high-pass filter, dashed, is its mirror image. They cross at omega tau equal to 1 and a value of 0.71.
 x: -2 .. 2 | 1 | ωτ
-y: 0 .. 1,1 | 0,2 | H
+y: 0 .. 1,1 | 0,2 | amplitude ratio
 oznake: ne
 oznakax: -2 | 0,01
 oznakax: -1 | 0,1
@@ -139,7 +139,7 @@ $$H = \frac{R}{R + \mathrm j\left(\omega L - \frac{1}{\omega C}\right)} = \frac{
 :::risba graf
 opis: Magnitude of the transfer function of a series circuit against the ratio of the frequency to the resonant frequency, for a quality factor of {q}. The peak with a value of 1 is at the ratio 1. The horizontal line is at 0.71; the curve is above it in a band about {1/q:.2} wide.
 x: 0,5 .. 1,5 | 0,25 | ω/ω₀
-y: 0 .. 1,1 | 0,2 | H
+y: 0 .. 1,1 | 0,2 | amplitude ratio
 drsnik: q | 2 .. 50 | 2 | 10 | quality factor Q
 črta: 0,5; 0,707 -> 1,5; 0,707 | siva črtkano
 f: 1/sqrt(1 + q^2*(x - 1/x)^2) | modra debelo
@@ -161,7 +161,7 @@ A narrow line means long ringing. So you can measure $Q$ in two ways: from the w
 :::premisli
 A very narrow resonant filter is tuned to the frequency of a signal. We switch the signal on. Why must you not read off the output amplitude immediately? Is the filter badly made?
 ---
-A narrow band $\Delta\omega$ means a large $Q$ and therefore a long decay, $\tau_E = 1/\Delta\omega$. When we switch on, too, the oscillation has yet to build up, its amplitude with the time $2\tau_E$. Until several such times have passed, the output does not show the steady value. This is not a flaw of the elements, as it holds for every such circuit.
+A narrow band $\Delta\omega$ means a large $Q$ and therefore a long decay, $\tau_E = 1/\Delta\omega$. When we switch on, too, the oscillation first has to build up, and its amplitude does so with the time constant $2\tau_E$. Until several such times have passed, the output does not show the steady value. This is not a flaw of the elements, as it holds for every such circuit.
 :::
 
 ## Rešeni primeri
@@ -205,7 +205,7 @@ $|H_n| = \dfrac{1}{\sqrt{1 + \omega^2\tau^2}}$, $\quad$ with the load $\tau_b = 
 2. (b) $t = \tau\ln 100 = 0.318 \cdot 4.605 \approx 1.47$ (in $\mathrm s$).
 3. (c) For a constant signal the capacitor is an open circuit and a divider remains: $\dfrac{100}{110} \approx 0.909$.
 4. At $50\,\mathrm{Hz}$ we have $H = \dfrac{1}{1 + \frac{R}{R_b} + \mathrm j\omega RC}$, so $|H| = \dfrac{1}{\sqrt{1.1^2 + 100^2}} \approx 0.0100$.
-5. Answer: $32\,\mathrm{\mu F}$ and approximately $1.5\,\mathrm s$. The meter reduces the temperature signal by $9\,\%$ but hardly changes the disturbance, because at $50\,\mathrm{Hz}$ the current already flows through the capacitor anyway. So the ratio of the signal to the disturbance gets worse.
+5. Answer: $32\,\mathrm{\mu F}$ and approximately $1.5\,\mathrm s$. The meter reduces the temperature signal by $9\,\%$ but hardly changes the disturbance, because at $50\,\mathrm{Hz}$ the current already flows through the capacitor anyway. So the signal-to-disturbance ratio gets worse.
 
 ### Example 3 (exam level): what is in the coil
 
@@ -258,12 +258,12 @@ The second stage contributes $\frac{1}{1 + \mathrm j} = \frac{1 - \mathrm j}{2}$
 - **Multiplying the transfer functions of connected stages.** This holds only if the second does not load the first.
 - **“A filter lets everything through up to the cut-off frequency and nothing above it.”** At the cut-off frequency the amplitude is already $0.71$, and ten times higher it is still $0.10$.
 - **Sign of the phase.** With $\mathrm e^{+\mathrm j\omega t}$ we have $Z_C = -\frac{\mathrm j}{\omega C}$. In a book that uses $\mathrm e^{-\mathrm i\omega t}$ the sign is opposite. Do not mix conventions.
-- **Phasors for power or for different frequencies.** You must not take a product of amplitudes as the power, and you must not add phasors with different $\omega$ into one.
+- **Phasors for power or for different frequencies.** You must not take a product of amplitudes as the power, and you must not combine phasors with different $\omega$ into one.
 
 ## Povzetek
 
 - $x(t) = \operatorname{Re}(X\mathrm e^{\mathrm j\omega t})$; the time derivative is multiplication by $\mathrm j\omega$. A positive phase means leading.
-- **Impedances:** $R$, $\mathrm j\omega L$, $\frac{1}{\mathrm j\omega C}$. Kirchhoff, the divider and Thévenin hold for them.
+- **Impedances:** $R$, $\mathrm j\omega L$, $\frac{1}{\mathrm j\omega C}$. Kirchhoff's laws, the voltage divider rule and Thévenin's theorem hold for them.
 - **RC filter:** cut-off frequency
 
 $$\omega_m = \frac{1}{RC}$$
@@ -299,7 +299,7 @@ During vapour deposition the thickness of the layer is monitored by an oscillati
    The difference is $5.033 \cdot 10^6 \cdot 0.0025 \approx 1.26 \cdot 10^4$ (in $\mathrm{Hz}$).
 5. (d) The relative change is $\dfrac{500}{5.033 \cdot 10^6} \approx 9.93 \cdot 10^{-5}$. Mass of the layer: $88 \cdot 9.93 \cdot 10^{-5} \approx 8.7 \cdot 10^{-3}$ (in $\mathrm{mg/cm^2}$).
 6. Thickness: $\dfrac{8.7 \cdot 10^{-6}}{10} = 8.7 \cdot 10^{-7}$ (in $\mathrm{cm}$), which is $8.7\,\mathrm{nm}$.
-7. Answer: $5.033\,\mathrm{MHz}$, $Q \approx 63\,000$, $80\,\mathrm{Hz}$; $2.0\,\mathrm{ms}$; $12.6\,\mathrm{kHz}$ above $f_0$; $8.7\,\mathrm{\mu g/cm^2}$ or $8.7\,\mathrm{nm}$. A shift of $500\,\mathrm{Hz}$ is six widths of the resonance, so we see it easily.
+7. Answer: $5.033\,\mathrm{MHz}$, $Q \approx 63\,000$, $80\,\mathrm{Hz}$; $2.0\,\mathrm{ms}$; $12.6\,\mathrm{kHz}$ above $f_0$; $8.7\,\mathrm{\mu g/cm^2}$, that is $8.7\,\mathrm{nm}$. A shift of $500\,\mathrm{Hz}$ is six widths of the resonance, so we see it easily.
 
 ### Task 2
 
@@ -319,7 +319,7 @@ We connect a resistor $R$ and a capacitor $C$ in series, followed by a parallel 
 
 ### Task 3
 
-a) Derive the impedance of a capacitor and say for which convention it holds. b) Derive $\bar P = \frac{1}{2}\operatorname{Re}(UI^*)$ and show that it is zero for a capacitor. c) Give reasons whether this is true: “If at a given frequency we replace a whole circuit by one impedance $Z = 50 + 50\,\mathrm j\,\Omega$, it is a resistor of $50\,\Omega$ in series with a coil.”
+a) Derive the impedance of a capacitor and say for which convention it holds. b) Derive $\bar P = \frac{1}{2}\operatorname{Re}(UI^*)$ and show that it is zero for a capacitor. c) Decide, with reasons, whether this is true: “If at a given frequency we replace a whole circuit by one impedance $Z = 50 + 50\,\mathrm j\,\Omega$, it is a resistor of $50\,\Omega$ in series with a coil.”
 
 **Rešitev:**
 
@@ -393,7 +393,7 @@ This is the Lorentzian curve, the same as for the natural width of a spectral li
 :::risba graf
 opis: Magnitude of the transfer function of a band-pass filter against frequency in kilohertz. The peak with a value of 1 is at 10 kHz. The curve crosses the horizontal dashed line at 0.71 at about 9 and 11 kHz.
 x: 6 .. 14 | 1 | f [kHz]
-y: 0 .. 1,1 | 0,2 | H
+y: 0 .. 1,1 | 0,2 | amplitude ratio
 črta: 6; 0,707 -> 14; 0,707 | siva črtkano
 f: 1/sqrt(1 + 25*(x/10 - 10/x)^2) | modra debelo
 :::
@@ -423,7 +423,7 @@ f: 1/sqrt(1 + 25*(x/10 - 10/x)^2) | modra debelo
 ~ The width is ω₀/Q, so it is not the same.
 > $\Delta\omega = \omega_0/Q$ and $\tau_E = Q/\omega_0$; their product is $1$.
 
-? The signal of a balance in a factory changes more slowly than $1\,\mathrm{Hz}$, and there is a $50\,\mathrm{Hz}$ disturbance on it. You choose an RC filter with a cut-off frequency of $5.0\,\mathrm{Hz}$. What fraction of the disturbance amplitude is left? Enter it as a decimal number.
+? The signal from a weighing scale in a factory changes more slowly than $1\,\mathrm{Hz}$, and a $50\,\mathrm{Hz}$ disturbance is superimposed on it. You choose an RC filter with a cut-off frequency of $5.0\,\mathrm{Hz}$. What fraction of the disturbance amplitude is left? Enter it as a decimal number.
 = 0.0995 | 0.002
 ~ 0.995 | This is the fraction for a high-pass filter. You want to suppress the disturbance, so the output is across the capacitor.
 ~ 0.71 | This much is left at the cut-off frequency, 5 Hz, not at 50 Hz.
