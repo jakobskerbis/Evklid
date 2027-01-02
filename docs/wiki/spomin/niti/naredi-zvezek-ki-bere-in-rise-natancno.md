@@ -4,10 +4,10 @@ stanje: PREMOR
 profil: A
 podrocje: Zvezek
 veja: a454
-commit: ec205e0511f2
+commit: "0b9996fc1de9"
 pr: ["1719", "1734"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T09:04Z
+posodobljeno: 2027-01-02T09:34Z
 prebral: 2027-01-02T09:31Z
 ---
 # Naredi zvezek, ki bere in riše natančno
@@ -18,11 +18,11 @@ Zvezek bere rokopis in riše natančno
 
 ## Zdaj
 
-AUDIT-454 (dodelila nit revizije; j kartica »Razširjeni seznam (1–6)« 2. 1. 08:32 UTC po njenih besedah, v spominu še NEPREVERJENO): PR #1761, veja claude/project-thread-oq9k7t-a454, glava ec205e05; 3 krogi pregleda, zadnji brez ovir. Kalkulator nit bo po mojem PR spremenila presodiKorak za AUDIT-455 (dogovor).
+AUDIT-454: PR #1761 (glava 0b9996fc), pravilo j ADR-000168 zapisano (skupina 2), CI teče. Koordinator 2. 1. 09:34: vrstni red 1752, 1755, 1759, 1761 (jaz 4.), 1762 kalkulator.
 
 ## Naslednji korak
 
-Združi šele, ko zacni izpiše pravilo (1–6) in je CI 21/21; nato SHA niti revizije in kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH)
+Čakaj sporočilo niti »Vzpostavi trajni projektni spomin Evklida«, da je #1759 v main; nato uskladi z main, CI 21/21, združi #1761, SHA niti revizije + kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH), da je na vrsti.
 
 ## Opravljeno
 
