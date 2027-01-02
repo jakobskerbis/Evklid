@@ -4,7 +4,7 @@ import { FUNKCIJE, PODROCJA, findFunkcije } from "../../sim/obhod/funkcije.js";
 import { UPORABNIKI, findUporabniki, perspektiva } from "../../sim/obhod/uporabniki.js";
 import { agentSystemPrompt, korakPrompt, elementIzDrevesa, naslednjiKorak, oceniFunkcijo, povzemi, DEJANJA } from "../../sim/obhod/agent.js";
 import { contextOptions } from "../../sim/obhod/brskalnik.js";
-import { povzetekObhoda, primerjajObhod, markdownObhod, htmlObhod, dnevnikMarkdown } from "../../sim/obhod/porocilo.js";
+import { povzetekObhoda, primerjajObhod, markdownObhod, htmlObhod, dnevnikMarkdown, celica } from "../../sim/obhod/porocilo.js";
 import { funkcijeZa } from "../../sim/obhod/run.js";
 import { setClient, setEngine } from "../../sim/llm.js";
 
@@ -136,4 +136,11 @@ test("obhod: korak, ocena in povzetek prek modela (strukturiran JSON), poročilo
   } finally {
     setClient(null);
   }
+});
+
+test("obhod: celica tabele ubeži poševnice in navpičnice (CodeQL), HTML jih vrne", () => {
+  assert.equal(celica("a|b\\c\nd"), "a\\|b\\\\c d");
+  const meta = { uporabniki: [], povzetekAi: { povzetek: "-", predlogi: [{ funkcija: "vadnica", predlog: "x | y \\ z", zakaj: "-", kdo: [], resnost: "nizka", trud: "majhen" }] } };
+  const html = htmlObhod(povzetekObhoda([], meta), null, []);
+  assert.match(html, /<td>x \| y \\ z<\/td>/);
 });

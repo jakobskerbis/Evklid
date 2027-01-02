@@ -92,6 +92,8 @@ export function primerjajObhod(s, base) {
   };
 }
 
+// Besedilo v celici tabele Markdown: najprej poševnice, nato navpičnice in prelomi (besedilo modela lahko vsebuje oboje).
+export const celica = (t) => String(t ?? "").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 const imeUporabnika = (s, id) => s.uporabniki.find((u) => u.id === id)?.ime || id;
 const zvezdice = (x) => (x === null || x === undefined ? "–" : `${x}/5`);
 
@@ -112,7 +114,7 @@ export function markdownObhod(s, cmp) {
   if (s.povzetekAi) {
     L.push(`## Povzetek`, "", s.povzetekAi.povzetek, "", `## Prednostni predlogi izboljšav`, "");
     L.push(`| # | Funkcija | Predlog | Zakaj | Kdo | Resnost | Trud |`, `|---|---|---|---|---|---|---|`);
-    s.povzetekAi.predlogi.forEach((p, i) => L.push(`| ${i + 1} | ${p.funkcija} | ${p.predlog} | ${p.zakaj} | ${p.kdo.map((k) => imeUporabnika(s, k)).join(", ")} | ${p.resnost} | ${p.trud} |`));
+    s.povzetekAi.predlogi.forEach((p, i) => L.push(`| ${i + 1} | ${celica(p.funkcija)} | ${celica(p.predlog)} | ${celica(p.zakaj)} | ${p.kdo.map((k) => imeUporabnika(s, k)).join(", ")} | ${p.resnost} | ${p.trud} |`));
     L.push("");
   }
   L.push(`## Funkcije`, "");
@@ -145,7 +147,7 @@ export function markdownObhod(s, cmp) {
   if (!s.dostopnost.length) L.push("Brez najdb.", "");
   else {
     L.push(`| Resnost | Najdba | WCAG | Pojavitev | Funkcije | Perspektive | Primeri |`, `|---|---|---|---|---|---|---|`);
-    for (const d of s.dostopnost) L.push(`| ${d.resnost} | ${d.opis} (${d.id}) | ${d.wcag} | ${d.pojavitev} | ${d.funkcije.length} | ${d.uporabniki.map((u) => imeUporabnika(s, u)).join(", ")} | ${d.primeri.slice(0, 3).join("; ").replace(/\|/g, "\\|")} |`);
+    for (const d of s.dostopnost) L.push(`| ${d.resnost} | ${celica(d.opis)} (${d.id}) | ${d.wcag} | ${d.pojavitev} | ${d.funkcije.length} | ${d.uporabniki.map((u) => imeUporabnika(s, u)).join(", ")} | ${celica(d.primeri.slice(0, 3).join("; "))} |`);
     L.push("");
   }
   L.push(`## Perspektive`, "");
@@ -170,7 +172,7 @@ export function htmlObhod(s, cmp, rezultati) {
   const zapriSeznam = () => seznam && (out.push("</ul>"), (seznam = false));
   for (const l of vrstice) {
     if (l.startsWith("|")) {
-      const cells = l.slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+      const cells = l.slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\([\\|])/g, "$1"));
       if (cells.every((c) => /^-+$/.test(c))) continue;
       if (!tabela) zapriSeznam(), out.push("<table>"), (tabela = "th");
       out.push(`<tr>${cells.map((c) => `<${tabela}>${inline(c)}</${tabela}>`).join("")}</tr>`);
