@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `afdd084903`. Vsebina nazadnje spremenjena: 2027-01-02 09:34 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `0397eae757`. Vsebina nazadnje spremenjena: 2027-01-02 09:48 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 1 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 31.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 30.
 
 ## Združeno, a še ne objavljeno
 
+- Lekciji: linearna vezja, izmenični tok (UL FMF), slovensko in angleško (#1763)
 - Lekciji: kvantni plini, kristalne strukture (UL FMF), slovensko in angleško (#1758)
 - AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja (#1728)
 - Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453) (#1757)

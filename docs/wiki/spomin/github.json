@@ -1,14 +1,6 @@
 {
  "pri": [
   {
-   "number": 1763,
-   "title": "Dve lekciji fizike (UL FMF): linearna vezja, izmenični tok",
-   "draft": false,
-   "head": {
-    "ref": "claude/fizika-7-objava"
-   }
-  },
-  {
    "number": 1762,
    "title": "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463)",
    "draft": false,
@@ -285,18 +277,18 @@
   "1746": "združen 1. 1. 2027",
   "1749": "združen 1. 1. 2027",
   "1757": "združen 2. 1. 2027",
-  "1758": "združen 2. 1. 2027"
+  "1758": "združen 2. 1. 2027",
+  "1763": "združen 2. 1. 2027"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1756": "za main, CI teče",
-  "1759": "za main, CI teče",
-  "1762": "**spor z main**, CI teče",
-  "1763": "CI teče"
+  "1756": "CI zelen",
+  "1759": "CI zelen",
+  "1762": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
@@ -304,6 +296,7 @@
   "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) (#1754)",
   "Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453) (#1757)",
   "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja (#1728)",
-  "Lekciji: kvantni plini, kristalne strukture (UL FMF), slovensko in angleško (#1758)"
+  "Lekciji: kvantni plini, kristalne strukture (UL FMF), slovensko in angleško (#1758)",
+  "Lekciji: linearna vezja, izmenični tok (UL FMF), slovensko in angleško (#1763)"
  ]
 }
