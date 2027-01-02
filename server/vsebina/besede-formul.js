@@ -21,7 +21,7 @@ const INDEKSI = par(`ne=no; tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp
   po=after; tal=fus; kor=useful; vl=in; vr=string; kis=acid; suho=dry; lok=loc; izr=calc; izm=meas; mer=meas; tek=run; kal=cal; odp=res; odp.=res;
   dod=add; izs=sec; povp=avg; eksp=exp; krit=crit; nas=sat; ravn=eq; ravn.=eq; potr=req; zg=up; vrt=rot; nad=gauge; pod=sur; hidr=hyd; izol=iso;
   kons=cons; izh=out; vh=in; op=obs; sr=avg; oks=ox; bakt=bact; evk=euk; cit=cyt; vod=aq; rob=edge; mezo=meso; mir=rest; vez=bound; sk=tot; skup=tot; cel=tot;
-  cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc; vezi=bond; sol=salt; ob=obj;
+  cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; vzb=exc; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc; vezi=bond; sol=salt; ob=obj;
   dop=allow; kr=cr; kol=col; ms=cm; mr=latt; tv=f; sis=sys; iz=ins; kat=cat; hl=fridge; ok=surr; oh=carb; zun=ext; OS=OM; PK=FC; TV=WP`);
 // Isti indeks ob drugi oznaki pomeni drugo: F_vz je vzgon, A_vz vzorec; \\rho_tek tekočina, t_tek tek; V_izp izpodrinjena prostornina, H_izp izparilna;
 // Q_pl je delo plina, S_pl plašč; W_pr prožnostna, j_pr prosti tok, σ_pr primerjalna napetost; K_sp ostane topnostni produkt, V_sp je spodnja stran.
