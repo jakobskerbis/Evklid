@@ -1,0 +1,11 @@
+{
+"Vezje: vir 10&nbsp;V, stikalo, upor 20&nbsp;MΩ, nato vzporedno film 30&nbsp;MΩ in kabel dolžine 2,5&nbsp;m do idealnega voltmetra.":"Circuit: a source of 10 V, a switch, a 20 MΩ resistor, then in parallel a film of 30 MΩ and a cable 2.5 m long leading to an ideal voltmeter.",
+"kabel 2,5&nbsp;m":"cable 2.5 m",
+"čas po sklenitvi stikala (ms)":"time after the switch is closed (ms)",
+"vir 20&nbsp;V":"source 20 V",
+"kabel 5&nbsp;m":"cable 5 m",
+"tri spremembe, vsaka zase":"three changes, each on its own",
+"film":"film",
+"film 80&nbsp;MΩ":"film 80&nbsp;MΩ",
+"Graf napetosti v odvisnosti od časa, končne napetosti in časi. Izhodišče: 6,0&nbsp;V, 63&nbsp;% po 3,0&nbsp;ms. Vir 20&nbsp;V: 12,0&nbsp;V, 63&nbsp;% po 3,0&nbsp;ms. Film 80&nbsp;MΩ: 8,0&nbsp;V, 63&nbsp;% po 4,0&nbsp;ms. Kabel 5&nbsp;m: 6,0&nbsp;V, 63&nbsp;% po 6,0&nbsp;ms.":"Graph of voltage against time, final voltages and times. Starting point: 6.0&nbsp;V, 63% after 3.0&nbsp;ms. Source 20&nbsp;V: 12.0&nbsp;V, 63% after 3.0&nbsp;ms. Film 80&nbsp;MΩ: 8.0&nbsp;V, 63% after 4.0&nbsp;ms. Cable 5&nbsp;m: 6.0&nbsp;V, 63% after 6.0&nbsp;ms."
+}

@@ -1,0 +1,23 @@
+{
+"Skica: Dva filtra zapored":"Sketch: Two filters in a row",
+"<b class=\"ime\">Dva filtra zapored</b>":"<b class=\"ime\">Two filters in a row</b>",
+"Vsak filter sam prepusti 0,71 amplitude (ω<i>RC</i> = 1). Drugega priključimo po dveh periodah.":"Each filter on its own lets through 0.71 of the amplitude (ω<i>RC</i> = 1). We connect the second one after two periods.",
+"<b>Napovej:</b>":"<b>Predict:</b>",
+"Med filtroma":"Between the filters",
+"Impedanca 2. stopnje:":"Impedance of stage 2:",
+"Poženi":"Run",
+"Ustavi":"Stop",
+"Nova napoved":"New prediction",
+"Sivo: vhod,":"Grey: input,",
+"zeleno: med filtroma, modro: izhod":"green: between the filters, blue: output",
+". Vse v enotah vhodne amplitude.":". All in units of the input amplitude.",
+"Nova napoved pri izbrani nalogi":"New prediction for the chosen task",
+"Poskusi po vrsti:":"Try these in order:",
+"Enaka filtra":"Identical filters",
+"Večja impedanca":"Larger impedance",
+"Vmesni ojačevalnik":"Amplifier in between",
+"<b>Opazi:</b>":"<b>Notice:</b>",
+"Ko sta filtra enaka, druga stopnja prvo obremeni: amplituda med njima pade z 0,71 na 0,47. Druga stopnja nato prepusti svojih 0,71, a od manjše napetosti: 0,47 · 0,71 = 0,33.":"When the filters are identical, the second stage loads the first: the amplitude between them falls from 0.71 to 0.47. The second stage then lets through its 0.71, but of a smaller voltage: 0.47 · 0.71 = 0.33.",
+"Drugi stopnji <i>k</i>-krat povečamo <i>R</i> in <i>k</i>-krat zmanjšamo <i>C</i>. Njena mejna frekvenca ostane ista, prvi filter pa obremeni manj. Izhod je <i>k</i>/(2<i>k</i> + 1): pri <i>k</i> = 10 je 0,48, pri <i>k</i> = 50 se zaokroži na 0,50. Polovice natanko ne doseže, se ji pa poljubno približa.":"In the second stage we increase <i>R</i> by a factor of <i>k</i> and reduce <i>C</i> by a factor of <i>k</i>. Its cut-off frequency stays the same, but it loads the first filter less. The output is <i>k</i>/(2<i>k</i> + 1): for <i>k</i> = 10 it is 0.48, for <i>k</i> = 50 it rounds to 0.50. It never reaches exactly a half, but it gets as close to it as we like.",
+"Vmesni ojačevalnik z ojačenjem 1 prvemu filtru ne jemlje toka in drugega napaja z enako napetostjo. Med filtroma je spet 0,71 in množenje velja: 0,71 · 0,71 = 0,50. Pri tem je ojačevalnik idealen.":"An amplifier with a gain of 1 in between draws no current from the first filter and supplies the second with the same voltage. Between the filters we have 0.71 again, and the multiplication holds: 0.71 · 0.71 = 0.50. Here the amplifier is ideal."
+}
