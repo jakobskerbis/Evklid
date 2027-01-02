@@ -2,10 +2,10 @@
 nit: Popravi najpomembnejše težave v Evklidu
 stanje: DEJAVNA
 profil: A
-veja: main
-commit: "0397eae757ee"
+veja: claude/popravki-obhoda-2027-01-02
+commit: "8f9ec8885e09"
 zacetek: 2027-01-02
-posodobljeno: 2027-01-02T09:51Z
+posodobljeno: 2027-01-02T10:06Z
 ---
 # Popravi najpomembnejše težave v Evklidu
 
@@ -15,12 +15,12 @@ j (2. 1. 2027, kartica »Da, najpomembnejše«): popravi najdbe ročnega obhoda 
 
 ## Zdaj
 
-Berem kodo, najdbe v /mnt project files rocni-obhod-najdbe.md
+Veja claude/popravki-obhoda-2027-01-02 (lokalno): računi, zaklep laboratorija, geslo-dialog, fokus, glava/zavihki/lekcija/3D pri 200 %
 
 ## Naslednji korak
 
-Popravki po prioriteti, PR za pregled
+Igre (filtri, razlaga), nastavitve videza, AUDIT-464 na ločeni veji, testi, PR
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
