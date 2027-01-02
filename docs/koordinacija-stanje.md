@@ -14,7 +14,11 @@ Vse drugo ima svoj vir (od 30. 12. 2026, [#1705](https://github.com/jakobskerbis
 Commit neposredno na to vejo z `[skip ci]`. Najava, starejša od 14 dni, ne velja več. Prejšnja vsebina (do 30. 12. 2026) je v
 [`docs/koordinacija-arhiv-2026-12.md`](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/koordinacija-arhiv-2026-12.md); ne velja kot stanje.
 
-## Zapore in vrstni red združitev (30. 12. 2026, 21.00 UTC)
+## Zapore in vrstni red združitev (2. 1. 2027, 09.35 UTC)
+
+**Vrsta 2. 1. 2027 (potrdil koordinator):** #1752 (vsebuje tudi #1753), #1755, #1759, #1761, #1762, angleški prevod (AUDIT-456 do 458), #1756, #1760, #1763. Do združitve #1752 ne združujte ničesar drugega: testi trajajo okoli 30 minut, vsaka združitev vmes jih vsem ponovi. Kdor združi, javi naslednjemu. Samo `[nujno]` gre mimo vrste.
+
+Starejše (30. 12. 2026):
 
 #1705, #1708–#1713, #1715, #1716 in #1718–#1721 so združeni. Združeni so tudi #1717, #1732, #1734, #1735 in #1736. Zapor ni.
 
