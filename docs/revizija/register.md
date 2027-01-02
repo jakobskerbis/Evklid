@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Pregledani `main`:** pri vsaki najdbi v stolpcu »Pregledani commit«.
-**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-465). Pred vpisom preveri z
+**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-466). Pred vpisom preveri z
 `git show origin/review/chatgpt-audit:docs/revizija/register.md | grep -oE '^\| AUDIT-[0-9]+' | sort -t- -k2 -n | tail -1`.
 
 **Kdaj je najdba ZAKLJUČENO** (za vse prednosti): popravek je v `main`, na `main` je test z ID najdbe in popravek je
@@ -478,6 +478,7 @@ zavrne, se najdba znova odpre.
 | AUDIT-462 | P3 | Kalkulator, numerična limita v 0 | Ostanek AUDIT-435: (1 − cos x)/x⁴ da 0 (prav ∞), x/(1 − cos x) pri x → 0⁺ NaN (prav ∞), (eˣ − e⁻ˣ − 2x)/x³ NaN (prav 1/3), √x pri x → 0⁺ pa 7,6·10⁻⁶ (prav 0). | V IZVEDBI | `5ba1eaea` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `5ba1eaea` z `limit`. Lastnik: seja kalkulatorja. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. | — |
 | AUDIT-463 | P3 | Kalkulator, D z enim decimalnim številom | `gcd(-12,5)` z decimalno vejico vrne 12,5 namesto napake, ker D velja le za cela števila. | V IZVEDBI | `5ba1eaea` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `5ba1eaea` z `analyze`. Lastnik: seja kalkulatorja. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. | — |
 | AUDIT-464 | P2 | Vadnica, diagnoza »2-krat premajhen« pri celih številih | Pri celoštevilskem odgovoru `near()` dopušča ±0,51, zato `diagnose()` za lih pravilni odgovor napačno sodi »natanko 2-krat premajhen« (in podobno »2-krat prevelik«). Primer iz vadnice: √275 = a√b, iščemo b = 11; vpis 5 ali 6 da »Rezultat je natanko 2-krat premajhen«, kar ne drži (5 · 2 = 10). Ponovitev: `diagnose({value:11},{value:5,decimals:0})` in `{value:6}` vrneta `chk.factor2Small`. Predlog: pri faktorju 2 (in ostalih vzorcih) zahtevaj, da je `v` natanko `e/2` oz. `2e` na dano natančnost, ne le znotraj polovice koraka. | V PREVERJANJU | `5ba1eaea` | nit »Razširi digitalni razred na ves Evklid« (ročni obhod kot slepa uporabnica Ana), Claude 2. 1. 2027 ponovil v kodi (`server/practice/check.js` 589–627). Lastnik: seja kalkulatorja. | — |
+| AUDIT-465 | P3 | Fakultetni programi, ime | 17 od 71 imen študijskih programov ima oznako dvakrat, na primer »UM FNM – Matematika (UN) (UN)« (manjše je boljše, cilj 0), v slovenščini in angleščini. Vzrok: ime v podatkih že vsebuje »(UN)«, sestavljanje v `server/vsebina/university-data.js` jo doda še enkrat. | V IZVEDBI | `5de0c894` | nit za angleški prevod; Claude 2. 1. 2027 ponovil na `5de0c894` s `PROGRAMS`. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. Lastnik: nit revizije. | — |
 
 ## Zgodovina statusov
 
@@ -818,3 +819,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 2. 1. 2027: AUDIT-420 (#1757 5ba1eaea), AUDIT-423 (#1757 5ba1eaea), AUDIT-424 (#1757 5ba1eaea), AUDIT-429 (#1757 5ba1eaea), AUDIT-435 (#1757 5ba1eaea), AUDIT-442 (#1757 5ba1eaea), AUDIT-444 (#1757 5ba1eaea), AUDIT-453 (#1757 5ba1eaea) → PRIPRAVLJENO ZA PONOVNI PREGLED.
 - 2. 1. 2027: AUDIT-454–463 V IZVEDBI po stalnem pravilu j »Razširjeni seznam (1–6)« (2. 1., 08.32 UTC); predane lastnikom.
 - 2. 1. 2027: nova AUDIT-464 (P2, napačna diagnoza faktorja 2 pri celih številih; našla nit digitalnega razreda), ni naročena.
+- 2. 1. 2027: nova AUDIT-465 (našla nit za angleški prevod), V IZVEDBI.
