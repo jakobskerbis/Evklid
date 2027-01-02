@@ -1,13 +1,13 @@
 ---
 nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
-stanje: DEJAVNA
+stanje: KONČANA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
 veja: claude/project-thread-nlvj2s-n34
 commit: cc91d17c7fd1
 pr: ["1683", "1699", "1703", "1709", "1711", "1712", "1721", "1757"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T08:08Z
+posodobljeno: 2027-01-02T08:26Z
 prebral: 2027-01-02T08:26Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,11 +18,11 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-PR #1757: AUDIT-420, 423, 424, 429, 435, 442, 444, 453 (j »Popravi vseh 34«, 2. 1. 2027); pregled 1 FAIL popravljen, potrditvi PASS; testi 1280/0 in 659/0, Vadnica A/B 0 razlik
+PR #1757 ZDRUŽEN 2. 1. 2027 ~08:27 UTC (5ba1eaea): AUDIT-420, 423, 424, 429, 435, 442, 444, 453
 
 ## Naslednji korak
 
-zelen CI, zacni, združitev brez kartice (pravilo 30. 12.), PR in SHA niti revizije in koordinatorju, ostanki v register
+čakam na nova naročila; ostanki so v registru prek niti revizije
 
 ## Neizvedeno in znane napake
 
@@ -38,6 +38,7 @@ zelen CI, zacni, združitev brez kartice (pravilo 30. 12.), PR in SHA niti reviz
 
 ## Opravljeno
 
+- 2027-01-02 08:26Z: #1757 združen 5ba1eaea
 - 2027-01-01 15:07Z: 1. 1. 2027 15.08 UTC: #1748 (AUDIT-409, 410, 413, 414, 419; j »Popravi vseh 16« 1. 1. 14.26 UTC) združen 98ae83e1; pregled FAIL (3) popravljen, potrditev našla frac≈1 (popravljeno)
 - 2026-12-31 16:36Z: 31. 12. 16.37 UTC: #1742 (AUDIT-273 ostanek, 301 ostanek, 322, 324, 325, 329; j »Popravi vseh deset« in »Popravi vseh pet« 24. 12.) združen 5c9531a6; pregled FAIL (3) popravljen, potrditev PASS
 - 2026-12-31 09:50Z: 31. 12. 09.51 UTC: #1736 (AUDIT-391, 393, 395, 397, 399; j »Popravi vseh deset«) združen 6a663888
