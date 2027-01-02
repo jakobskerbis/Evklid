@@ -135,6 +135,7 @@ function limitNaMrezi(f, c, side) {
   // vrednosti, ki so že majhne, spet povečajo za 10-krat, so naslednje točke šum: uporabimo le točke do najmanjše
   // razlike (AUDIT-435)
   let konec = pts.length;
+  let dvomljivo = false;
   if (Number.isFinite(c)) {
     const d = pts.slice(1).map((v, i) => Math.abs(v - pts[i]));
     let m = 0;
@@ -145,7 +146,11 @@ function limitNaMrezi(f, c, side) {
         // pravo razhajanje pozno (x² + 10⁻¹²/x): naprej ena smer in enakomerna rast razlik (šum je neenakomeren)
         const dd = pts.slice(m + 2).map((v, j) => v - pts[m + 1 + j]);
         const r = dd.slice(1).map((v, j) => v / dd[j]);
-        const realno = r.length >= 2 && r.every((x) => x >= 5) && Math.max(...r) <= 2 * Math.min(...r);
+        const realno = r.length >= 2 && r.every((x) => x >= 2) && Math.max(...r) <= 2 * Math.min(...r);
+        // neenakomeren šum, pred njim pa se vrednosti že ustaljujejo ((atan x − x + x³/3)/x⁵ gre proti 0,2, nato
+        // atan x = x in ostane 1/(3x²)): razhajanje za tem se z mrežo ne loči od L + c/x², zato ni določeno, ne ∞ (AUDIT-467)
+        const ustaljeno = m >= 1 ? d[m] <= 0.2 * d[m - 1] : d[0] <= 0.1 * Math.abs(pts[1]);
+        if (!realno && ustaljeno) dvomljivo = true;
         if (!realno && d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 1 && (m >= 2 || d[m] > 0)) konec = m + 2; // tri enake točke (x·⌊1/x⌋ = 1) niso šum
         break;
       }
@@ -203,7 +208,8 @@ function limitNaMrezi(f, c, side) {
     }
     return undefined;
   };
-  let izid = konec < pts.length ? rezultatIz(konec) : undefined;
+  const sum = konec < pts.length; // točke za odrezom so šum odštevanja
+  let izid = sum ? rezultatIz(konec) : undefined;
   if (izid) return izid;
   konec = pts.length;
   izid = rezultatIz(konec);
@@ -211,6 +217,9 @@ function limitNaMrezi(f, c, side) {
   const tail = pts.slice(-5);
   const last = tail[tail.length - 1];
   const rezultat = (L) => [L, (Number.isFinite(c) ? 0 : 2) + konec];
+  // Razhajanje šele za odrezom, v šumu ((cos x − 1 + x²/2)/x⁴: pri 10⁻⁸ je cos x = 1 in ostane x²/2/x⁴), ni limita:
+  // ni določeno, ne napačna ∞ (AUDIT-467)
+  if (sum || dvomljivo) return rezultat(NaN);
   // razhajanje: monotono in razlike se ne manjšajo (1/x, ln x)
   const d = tail.slice(1).map((v, i) => v - tail[i]);
   const up = d.every((x) => x > 0);
