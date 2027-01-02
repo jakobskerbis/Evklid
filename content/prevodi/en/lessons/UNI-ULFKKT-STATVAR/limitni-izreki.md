@@ -1,5 +1,5 @@
 ---
-izvirnik: 243320f3e80b
+izvirnik: 21acfcc3f033
 stanje: preverjeno
 avtor: AI
 ---
@@ -104,7 +104,7 @@ $$S_n \approx N(n\mu,\ \sigma\sqrt{n})$$
 
 $$\bar X_n \approx N\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)$$
 
-**When is $n$ large enough?** There is no general limit. A common guideline is $n \ge 30$; for symmetric distributions less is enough, for strongly asymmetric ones we need more. For the binomial distribution (the de Moivre–Laplace theorem) we usually require $np \ge 10$ and $n(1-p) \ge 10$.
+**When is $n$ large enough?** There is no general limit. A common guideline is $n \ge 30$; for symmetric distributions that do not produce rare large deviations, less is often enough, while for strongly asymmetric ones we usually need more. For the binomial distribution (the de Moivre–Laplace theorem) we usually require $np \ge 10$ and $n(1-p) \ge 10$.
 
 A strongly asymmetric example is the time a server takes to process one request: exponential, with an expected value and standard deviation of 2 ms. In the diagram, increase $n$ and compare the graphs. The first shows where the mean is heading, the second what shape its fluctuation has.
 
@@ -116,7 +116,7 @@ opis: Interactive diagram with two graphs of the density of the mean of n expone
 
 $$P(X \ge k) \approx 1 - \Phi\left(\frac{k - 0.5 - np}{\sqrt{np(1-p)}}\right)$$
 
-**Back to the stopwatch.** With the CLT we require $1.96 \cdot \frac{0.2}{\sqrt{n}} \le 0.1$, because $\Phi(1.96) = 0.975$ and 0.025 is left outside on each side. We obtain $\sqrt{n} \ge 3.92$ and $n \ge 15.4$, so 16 measurements instead of 80. Since 16 is a small number, the distribution of the errors must be at least approximately symmetric. Chebyshev needs no such assumption, so his requirement is stricter.
+**Back to the stopwatch.** With the CLT we require $1.96 \cdot \frac{0.2}{\sqrt{n}} \le 0.1$, because $\Phi(1.96) = 0.975$ and 0.025 is left outside on each side. We obtain $\sqrt{n} \ge 3.92$ and $n \ge 15.4$, so 16 measurements instead of 80. Since 16 is a small number, this is only an estimate: it holds if the distribution of the mean is already close enough to normal. Symmetry of the errors alone does not guarantee this. Chebyshev needs no such assumption, so 80 is a proven bound, whereas 16 is not.
 
 ## Rešeni primeri
 
@@ -187,7 +187,7 @@ $n \ge \frac{1.96^2\,p(1-p)}{\varepsilon^2}$ and $p(1-p) \le \frac{1}{4}$
 4. The required probability is
    $$\begin{aligned}P(X \ge 90) &\approx 1 - 0.8830 \\ &= 0.117\end{aligned}$$
    (the exact binomial value is 0.118).
-5. b) The function $p(1-p)$ has its maximum $\frac{1}{4}$ at $p = \frac{1}{2}$. Anyone who takes this worst case is safe for every $p$.
+5. b) The function $p(1-p)$ has its maximum $\frac{1}{4}$ at $p = \frac{1}{2}$. Anyone who takes this worst case has, by the normal approximation, a large enough sample for every $p$.
 6. CLT: for $p = \frac{1}{2}$ the standard deviation of the proportion is $\frac{1}{2\sqrt{n}}$. We require
    $$1.96 \cdot \frac{1}{2\sqrt{n}} \le 0.02$$
    so $\sqrt{n} \ge \frac{1.96}{0.04} = 49$ and $n \ge 49^2 = 2401$.

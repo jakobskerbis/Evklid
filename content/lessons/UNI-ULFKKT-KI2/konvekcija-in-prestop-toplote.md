@@ -118,7 +118,7 @@ Na eni strani tanke stene kondenzira para ($\alpha_1 = 10\,000$), na drugi teče
 Zdaj je $U \approx 39{,}8$. Dvojna $\alpha_1$ da $U \approx 39{,}9$, torej skoraj nič. Dvojna $\alpha_2$ da $U \approx 79{,}4$, skoraj dvakrat več. Izboljšati se splača le stran z večjim uporom; zato ima avtomobilski hladilnik rebra na strani zraka, ne na strani vode.
 :::
 
-Isto preskusi na reaktorju iz uvoda. Privzemimo, da je $\alpha$ sorazmerna z $v^{0{,}8}$, kot pri turbulentnem toku v cevi (zakaj, izveš pri korelacijah). Upora obeh filmov sta tam podobna, zato štirikrat hitrejše mešalo dvigne $U$ z $261$ na $369\,\mathrm{W/(m^2\,K)}$, ne na štirikratno vrednost. Nato vodo v plašču zamenjaj z zrakom: isti ukrep zdaj spremeni $U$ le s $37{,}1$ na $38{,}7\,\mathrm{W/(m^2\,K)}$, štirikrat hitrejši zrak pa bi jo sam dvignil na $97{,}8\,\mathrm{W/(m^2\,K)}$. Opazuj, na kateri strani pade večina temperature.
+Isto preskusi na reaktorju iz uvoda. Privzemimo, da je $\alpha$ sorazmerna z $v^{0{,}8}$, kot pri turbulentnem toku v cevi (zakaj, izveš pri korelacijah). Upora obeh filmov sta tam podobna, zato štirikrat hitrejše mešalo dvigne $U$ z $261$ na $369\,\mathrm{W/(m^2\,K)}$, ne na štirikratno vrednost. Nato vodo v plašču zamenjaj z zrakom, ki naj ima prestopnost $40\,\mathrm{W/(m^2\,K)}$: isti ukrep zdaj spremeni $U$ le s $37{,}1$ na $38{,}7\,\mathrm{W/(m^2\,K)}$, štirikrat hitrejši zrak pa bi jo sam dvignil na $97{,}8\,\mathrm{W/(m^2\,K)}$. Opazuj, na kateri strani pade večina temperature.
 
 :::skica prestop-toplote/hitrosti
 opis: Interaktivna skica. Temperatura od zmesi pri 80 °C skozi 5 mm jekla do vode pri 20 °C; površini stene imata 53,9 °C in 49,0 °C, prehodnost je 261 W/(m² K). Učenec spreminja hitrost zmesi in hladila ter vodo zamenja z zrakom. Hitrejši tok stanjša svoj film, prehodnost pa se opazno poveča le, če pospeši stran z velikim uporom.
@@ -246,14 +246,14 @@ $\mathrm{Re} = \dfrac{vL}{\nu}$, $\mathrm{Nu} = 0{,}664\,\mathrm{Re}^{1/2}\,\mat
 
 **Rešitev:**
 
-1. $\mathrm{Re} = 3{,}0 \cdot 0{,}20/(1{,}8 \cdot 10^{-5}) \approx 33\,300$. To je pod $5 \cdot 10^5$, zato je mejna plast ob plošči laminarna.
-2. $\mathrm{Nu} = 0{,}664 \cdot 33\,300^{1/2} \cdot 0{,}71^{1/3} \approx 108$.
+1. $\mathrm{Re} = 3{,}0 \cdot 0{,}20/(1{,}8 \cdot 10^{-5}) \approx 33\,333$. To je pod $5 \cdot 10^5$, zato je mejna plast ob plošči laminarna.
+2. $\mathrm{Nu} = 0{,}664 \cdot 33\,333^{1/2} \cdot 0{,}71^{1/3} \approx 108{,}15$.
 3. Zdaj ti: izračunaj $\alpha$, gostoto toplotnega toka in hitrost izhlapevanja.
 
 :::premisli
 Kolikšne so $\alpha$, $q$ in $j$? Ali bi dvakratna hitrost zraka sušenje podvojila?
 ---
-$\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)}$, $q = 15{,}1 \cdot 25 \approx 378\,\mathrm{W/m^2}$, $j = 378 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$ na kvadratni meter in uro. Dvakratna hitrost ga ne podvoji: pri laminarnem toku je $\alpha \propto v^{1/2}$, zato se poveča le za faktor $1{,}41$. Ko se površina osuši, hitrost zraka izgubi pomen, saj sušenje omejuje pot vode skozi les.
+$\alpha = 108{,}15 \cdot 0{,}028/0{,}20 \approx 15{,}14\,\mathrm{W/(m^2\,K)}$, $q = 15{,}14 \cdot 25 = 378{,}5\,\mathrm{W/m^2}$, $j = 378{,}5 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$ na kvadratni meter in uro. Dvakratna hitrost ga ne podvoji: pri laminarnem toku je $\alpha \propto v^{1/2}$, zato se poveča le za faktor $1{,}41$. Ko se površina osuši, hitrost zraka izgubi pomen, saj sušenje omejuje pot vode skozi les.
 :::
 
 ## Pogoste napake
@@ -346,8 +346,8 @@ c) Izpelji, da pri $\mathrm{Ra} > 10^9$ prestopnost ni odvisna od višine stene.
 1. a) Ker zrak miruje, gre za naravno konvekcijo. Temperatura filma je $45\,^\circ\mathrm{C}$, $\beta = 1/318\,\mathrm{K^{-1}}$ in $\Delta T = 50\,\mathrm{K}$.
 2. $\mathrm{Gr} = 9{,}81 \cdot 50 \cdot 0{,}50^3/(318 \cdot (1{,}75 \cdot 10^{-5})^2) \approx 6{,}30 \cdot 10^8$.
 3. $\mathrm{Ra} = 6{,}30 \cdot 10^8 \cdot 0{,}705 \approx 4{,}44 \cdot 10^8$. To je pod $10^9$, zato vzamemo potenco $1/4$.
-4. $\mathrm{Nu} = 0{,}59 \cdot (4{,}44 \cdot 10^8)^{1/4} \approx 85{,}6$ in $\alpha = 85{,}6 \cdot 0{,}0276/0{,}50 \approx 4{,}73\,\mathrm{W/(m^2\,K)}$.
-5. $\Phi = 4{,}73 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}6\,\mathrm{W}$.
+4. $\mathrm{Nu} = 0{,}59 \cdot (4{,}44 \cdot 10^8)^{1/4} \approx 85{,}64$ in $\alpha = 85{,}64 \cdot 0{,}0276/0{,}50 \approx 4{,}727\,\mathrm{W/(m^2\,K)}$.
+5. $\Phi = 4{,}727 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}5\,\mathrm{W}$.
 6. b) Višina je trikrat večja, zato je $\mathrm{Ra}$ večji za $3^3 = 27$: $\mathrm{Ra} \approx 1{,}20 \cdot 10^{10}$. Tok je turbulenten, velja potenca $1/3$.
 7. $\mathrm{Nu} = 0{,}10 \cdot (1{,}20 \cdot 10^{10})^{1/3} \approx 229$ in $\alpha = 229 \cdot 0{,}0276/1{,}50 \approx 4{,}21\,\mathrm{W/(m^2\,K)}$.
 8. c) $\alpha = \dfrac{\lambda}{L} \cdot 0{,}10\left(\dfrac{g\beta\Delta T\,L^3\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$. Tretji koren iz $L^3$ je $L$ in se krajša z imenovalcem, zato ostane $\alpha = 0{,}10\,\lambda\left(\dfrac{g\beta\Delta T\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$, neodvisno od $L$.
@@ -494,12 +494,15 @@ vrednost: 40/(1/(3790*2^0.8*pi*0.04)+ln(1.2)/(2*pi*45)+1/(15*pi*0.048)) | 90.1
 vrednost: 40/(1/(3790*pi*0.04)+ln(1.2)/(2*pi*45)+1/(30*pi*0.048)) | 178.7
 vrednost: ln(0.108/0.048)/(2*pi*0.04) | 3.227
 vrednost: 40/3.524 | 11.4
-vrednost: 0.664*33300^0.5*0.71^(1/3) | 108.1
+vrednost: 0.664*33333^0.5*0.71^(1/3) | 108.15
+vrednost: 15.14*25 | 378.5
 vrednost: 15.14*25*3600/2420000 | 0.56
 vrednost: (1/1672-1/3003)/(0.5^(-0.8)-3^(-0.8)) | 0.000200
 vrednost: 0.023*30380^0.8*4.32^0.4 | 159.2
 vrednost: 1/1600-1/2222 | 0.000175
-vrednost: 0.59*(9.81*50*0.5^3*0.705/(318*0.0000175^2))^0.25 | 85.6
+vrednost: 0.59*(9.81*50*0.5^3*0.705/(318*0.0000175^2))^0.25 | 85.64
+vrednost: 85.64*0.0276/0.5 | 4.727
+vrednost: 4.727*0.5*0.8*50 | 94.5
 vrednost: 0.1*(9.81*50*1.5^3*0.705/(318*0.0000175^2))^(1/3) | 228.8
 vrednost: 0.023*15625^0.8*0.71^0.4 | 45.4
 vrednost: 870*1.2*0.025/0.05 | 522

@@ -1,5 +1,5 @@
 ---
-izvirnik: 80cfb149d054
+izvirnik: 16d6ae784abc
 stanje: preverjeno
 avtor: AI
 ---
@@ -293,7 +293,7 @@ $$\Delta_\mathrm{r}G = 1.7 + 2.579 \cdot (-1.78) = -2.9\,\mathrm{kJ/mol}.$$
 Because $Q < K'$, the reaction goes to the right, towards F6P. The positive standard value tells us only that there is more G6P at equilibrium. The next step of glycolysis uses up F6P as it forms and keeps $Q$ small.
 :::
 
-Check the result in the sketch in Section 6: choose $\mathrm{G6P \rightleftharpoons F6P}$ and set $\xi = 14/(83 + 14) \approx 0.145$.
+Check the result in the sketch in Section 6: choose $\mathrm{G6P \rightleftharpoons F6P}$ and set the slider to $\xi = 0.145$; this is the position closest to the measured fraction $14/(83 + 14) \approx 0.144$.
 
 ## Pogoste napake
 

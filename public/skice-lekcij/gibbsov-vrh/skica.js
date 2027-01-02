@@ -10,6 +10,45 @@ const st = (v, d) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maxim
 const r1 = (v) => +v.toFixed(1);
 const T = (x, y, s, k = "") => `<text x="${r1(x)}" y="${r1(y)}" class="${k}">${s}</text>`;
 
+/** Vsota 12 V in vklopljenih harmonikov (k = 0 je 500 Hz) ob času t v ms. */
+export const vsotaPri = (vklop, t) => {
+  let s = 12;
+  for (const k of vklop) s += amp(k) * sin((2 * k + 1) * PI * t);
+  return s;
+};
+const KORAK = 0.0005; // ms
+// Čas, ko je vsota okoli točke (t, u) nad 24 V.
+const nad24 = (vklop, t, u) => {
+  if (u <= 24) return { t, u, od: t, do: t };
+  let a = t;
+  let b = t;
+  while (vsotaPri(vklop, a) > 24) a -= KORAK;
+  while (vsotaPri(vklop, b) > 24) b += KORAK;
+  return { t, u, od: a, do: b };
+};
+/** Najvišja točka cele periode. Vsak lihi harmonik je zrcalen okoli 0,5 in 1,5 ms, zato zadošča prva polovica obeh polperiod. */
+export const najdiVrh = (vklop) => {
+  let t = 0;
+  let u = vsotaPri(vklop, 0);
+  for (const zac of [0, 1])
+    for (let x = zac + KORAK; x <= zac + 0.5 + KORAK / 2; x += KORAK) {
+      const y = vsotaPri(vklop, x);
+      if (y > u + 1e-9) [t, u] = [x, y];
+    }
+  return nad24(vklop, t, u);
+};
+/** Najvišji vrh nad 24 V, ki je viden na povečavi (prvih 0,3 ms), ali null; dvig čez desni rob ni vrh. */
+export const vrhPovecave = (vklop) => {
+  let vrh = null;
+  let [prej, zdaj] = [vsotaPri(vklop, 0), vsotaPri(vklop, KORAK)];
+  for (let i = 1; i * KORAK <= 0.3 + KORAK / 2; i++) {
+    const nasl = vsotaPri(vklop, (i + 1) * KORAK);
+    if (zdaj > 24 && zdaj > prej && zdaj >= nasl && !(vrh?.u >= zdaj)) vrh = { t: i * KORAK, u: zdaj };
+    [prej, zdaj] = [zdaj, nasl];
+  }
+  return vrh && nad24(vklop, vrh.t, vrh.u);
+};
+
 export const SKICE = {};
 
 SKICE.harmoniki = (root) => {
@@ -22,30 +61,9 @@ SKICE.harmoniki = (root) => {
   let zadnji = 2; // harmonik, ki je na levem grafu narisan še posebej
   const sledi = new Map(); // N → vrh vsote prvih N harmonikov
 
-  const vsota = (t) => {
-    let s = 12;
-    for (const k of vklop) s += amp(k) * sin((2 * k + 1) * PI * t);
-    return s;
-  };
+  const vsota = (t) => vsotaPri(vklop, t);
   // Prvih N brez lukenj? Vrne N, sicer 0.
   const prvih = () => (vklop.size && max(...vklop) === vklop.size - 1 ? vklop.size : 0);
-
-  // Najvišja točka prve polperiode in čas, ko je vsota okoli nje nad 24 V.
-  const najdiVrh = () => {
-    const d = 0.0005;
-    let t = 0;
-    let u = vsota(0);
-    for (let x = d; x <= 0.5 + d / 2; x += d) {
-      const y = vsota(x);
-      if (y > u + 1e-9) [t, u] = [x, y];
-    }
-    if (u <= 24) return { t, u, od: t, do: t };
-    let a = t;
-    let b = t;
-    while (vsota(a) > 24) a -= d;
-    while (vsota(b) > 24) b += d;
-    return { t, u, od: a, do: b };
-  };
 
   const krivulja = (f, X, Y, od, do_, n) => {
     let d = "";
@@ -141,7 +159,8 @@ SKICE.harmoniki = (root) => {
 
   const slika = () => {
     const n = prvih();
-    const v = najdiVrh();
+    const v = najdiVrh(vklop);
+    const blizu = vrhPovecave(vklop);
     if (n) sledi.set(n, v);
     const cez = v.u > 24;
     m("n", n ? (n === 1 ? "samo prvi" : `prvih ${n}`) : vklop.size ? `po izbiri (${vklop.size})` : "nobeden");
@@ -154,7 +173,7 @@ SKICE.harmoniki = (root) => {
     el.querySelector(".stanje").textContent = besedilo(n, v);
     if (!svgs[0].clientWidth) return;
     cela(`Ena perioda napetosti stikala in vsota: vklopljenih harmonikov je ${vklop.size}, najvišja vrednost ${st(v.u, 1)} V.`);
-    povecava(v, cez && v.t <= 0.3 ? `Vrh vsote je ${st(v.t, 3)} ms po preklopu, visok ${st(v.u, 1)} V; meja višine je 26,1 V.` : "V prvih 0,3 ms vrha nad 24 V ni.");
+    povecava(blizu || v, blizu ? `Vrh vsote je ${st(blizu.t, 3)} ms po preklopu, visok ${st(blizu.u, 1)} V; meja višine je 26,1 V.` : "V prvih 0,3 ms vrha nad 24 V ni.");
   };
 
   drs.addEventListener("input", () => {
