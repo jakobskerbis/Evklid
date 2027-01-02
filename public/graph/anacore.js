@@ -149,11 +149,12 @@ function limitNaMrezi(f, c, side) {
     const last = tail[tail.length - 1];
     const odrezano = konec < pts.length;
     // po odrezanem šumu je L natančen le na ~10⁻⁷: ulomek z majhnim imenovalcem (1/2, 9/2, −1/6), da gumb ne prenese 0,5000000013
-    // napaka: ocena iz zadnjih dveh vrednosti, a največ 10⁻⁵ (sicer bi e ali ln 2 po naključju postala ulomek)
-    const zaokrozi = (L, napaka = 0) => {
-      const tol = odrezano ? Math.min(1e-5, Math.max(1e-6, 3 * napaka)) : 1e-6;
+    // Po dodatnem Richardsonovem koraku je L natančen le na ~10⁻⁵: toleranca iz ocene napake, absolutno največ
+    // 3·10⁻⁶, in le imenovalci do 6 (sicer bi 9,958295 postalo 239/24, 3,904771 pa 82/21; pregled)
+    const zaokrozi = (L, napaka = null) => {
+      const tol = napaka === null ? 1e-6 : Math.min(3e-6, Math.max(1e-6, 3 * napaka));
       if (Math.abs(L - Math.round(L)) < tol) return Math.round(L);
-      for (let q = 2; odrezano && q <= 24; q++) if (Math.abs(L - Math.round(L * q) / q) < tol * Math.max(1, Math.abs(L))) return Math.round(L * q) / q;
+      for (let q = 2; odrezano && q <= (napaka === null ? 24 : 6); q++) if (Math.abs(L - Math.round(L * q) / q) < tol) return Math.round(L * q) / q;
       return L;
     };
     const razpon = (v) => Math.max(...v) - Math.min(...v);

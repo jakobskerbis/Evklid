@@ -41,9 +41,8 @@ test("AUDIT-423: pogoj korena iz več faktorjev", () => {
   // dva korena v vnosu: oba morata biti definirana (kot prej)
   assert.equal(cas("poenostavi(sqrt(x)*sqrt(x-1))"), "\\sqrt{x\\left(x - 1\\right)} | x \\ge 0,\\; x \\ge 1");
   // imenovalec pod korenom ostane strogo > 0: x = 1 ni dovoljen (pregled)
-  assert.doesNotMatch(cas("poenostavi(sqrt(x/(x-1))^2)"), /\\left\[1/);
-  assert.match(cas("poenostavi(sqrt(x/(x-1))^2)"), /x > 1/);
-  assert.match(cas("poenostavi(sqrt(1/(x^2-1))^2)"), /x > 1/);
+  assert.equal(cas("poenostavi(sqrt(x/(x-1))^2)"), "\\frac{x}{x - 1} | x \\in \\left(-\\infty;\\,0\\right] \\cup \\left(1;\\,\\infty\\right)");
+  assert.match(cas("poenostavi(sqrt(1/(x^2-1))^2)"), /\\left\(-\\infty;\\,-1\\right\) \\cup \\left\(1;/);
 });
 
 test("AUDIT-424: inverz brez lažnega pogoja", () => {
@@ -77,6 +76,9 @@ test("AUDIT-435: limita ob odštevanju skoraj enakih števil", () => {
   assert.equal(limit(fn("x*sin(6.39/x)"), 0) + 0, 0);
   assert.equal(limit(fn("x*sin(6.39/x)"), 0, -1) + 0, 0);
   assert.equal(limit(fn("x^2+1e-12/x"), 0), Infinity);
+  // po dodatnem Richardsonovem koraku ni ulomka z velikim imenovalcem: 9,958295 ni 239/24
+  assert.ok(Math.abs(limit(fn("(exp(x)-1-x)/x^2*19.91658961"), 0) - 9.958294805) < 1e-4);
+  assert.notEqual(limit(fn("(exp(x)-1-x)/x^2*7.809541251"), 0), 82 / 21);
   assert.equal(limit(fn("sin(x)/x+1e-16/x^2"), 0), Infinity);
 });
 

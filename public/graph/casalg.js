@@ -301,8 +301,8 @@ function rootR(ctx, r, n, forced = false, strict = false) {
   }
   // √((x + 1)(x − 1)) ni √(x + 1)·√(x − 1): pogoj je (x + 1)(x − 1) ≥ 0 (x ≤ −1 ali x ≥ 1), ne x ≥ −1 in x ≥ 1.
   // Faktorje brez znanega predznaka pod istim kvadratnim korenom zato pustimo skupaj (AUDIT-423).
-  // Le faktorji v števcu: faktor imenovalca ostane sam s pogojem > 0 (√(x/(x − 1)) ne sme dovoliti x = 1; pregled).
-  const skupaj = n === 2 && !forced ? fs.filter((f) => f.e > 0 && !f.abs && f.rem && !f.p.isConst() && !isNonneg(ctx, f.p)) : [];
+  // √(x/(x − 1)) = √(x(x − 1))/|x − 1|: pogoj x(x − 1) ≥ 0 in x − 1 ≠ 0 (faktor imenovalca ne sme biti 0; pregled)
+  const skupaj = n === 2 && !forced ? fs.filter((f) => !f.abs && f.rem && !f.p.isConst() && !isNonneg(ctx, f.p)) : [];
   const zdruzi = skupaj.length >= 2;
   let produkt = ONE();
   if (zdruzi) for (const f of skupaj) produkt = produkt.mul(f.p);
@@ -311,7 +311,10 @@ function rootR(ctx, r, n, forced = false, strict = false) {
     if (f.rem && (n % 2 === 0 || forced)) needNonneg(ctx, f.p, f.e < 0 || strict ? ">" : "≥");
     if (forced && f.q && !f.p.isConst()) needNonneg(ctx, f.p, f.e < 0 || strict ? ">" : "≥");
   }
-  if (zdruzi) needNonneg(ctx, produkt, strict ? ">" : "≥");
+  if (zdruzi) {
+    needNonneg(ctx, produkt, strict ? ">" : "≥");
+    for (const f of skupaj) if (f.e < 0) ctx.dens.push(f.p);
+  }
   let out = R(P.num(s));
   if (zdruzi) out = ops.mul(ctx, out, R(rootPow(ctx, produkt, 2, 1)));
   for (const f of fs) {
@@ -836,7 +839,7 @@ function combineLogs(ctx, r, Bt) {
 // ---------------------------------------------------------------------------
 // Pogoji
 
-function geTex(p, op, dec) {
+function geTex(p, op, dec, imen = []) {
   const sym = { ">": [">", "<"], "≥": ["\\ge", "\\le"] }[op];
   const vs = p.vars();
   if (vs.length === 1 && !isAtom(vs[0]) && p.degree(vs[0]) === 1) {
@@ -848,14 +851,16 @@ function geTex(p, op, dec) {
   if (vs.length === 1 && !isAtom(vs[0]) && p.degree(vs[0]) === 2) {
     const lin = KIT.factorP(p).fs.flatMap((f) => Array(f.e).fill(f.p));
     if (lin.length === 2 && lin.every((f) => f.degree(vs[0]) === 1)) {
-      const [r1, r2] = lin
-        .map((f) => KIT.coefIn(f, vs[0], 0).scale(KIT.coefIn(f, vs[0], 1).constValue().inv().neg()))
-        .sort((u, w) => u.constValue().num() - w.constValue().num());
+      // ničla faktorja imenovalca (√(x/(x − 1))) je odprto krajišče
+      const imenF = imen.flatMap((d) => KIT.factorP(d).fs.map((f) => f.p));
+      const [[r1, o1], [r2, o2]] = lin
+        .map((f) => [KIT.coefIn(f, vs[0], 0).scale(KIT.coefIn(f, vs[0], 1).constValue().inv().neg()), imenF.some((g) => g.eq(f) || g.eq(f.scale(-1)))])
+        .sort(([u], [w]) => u.constValue().num() - w.constValue().num());
       const [t1, t2] = [r1, r2].map((r) => KIT.polyTex(r, dec));
       const x = KIT.varTex(vs[0]);
       const zunaj = KIT.coefIn(p, vs[0], 2).constValue().sign > 0;
       const [l, d] = op === ">" ? ["(", ")"] : ["[", "]"];
-      if (zunaj) return `${x} \\in \\left(-\\infty;\\,${t1}\\right${d} \\cup \\left${l}${t2};\\,\\infty\\right)`;
+      if (zunaj) return `${x} \\in \\left(-\\infty;\\,${t1}\\right${o1 ? ")" : d} \\cup \\left${o2 ? "(" : l}${t2};\\,\\infty\\right)`;
       if (t1 !== t2) return `${t1} ${sym[1]} ${x} ${sym[1]} ${t2}`;
     }
   }
@@ -935,7 +940,7 @@ export function condList(ctx, shown, dec, text = "", extraDens = []) {
   for (const { p, op, log } of domain.values()) {
     // √x v rezultatu že pove x ≥ 0
     if (!log && op === "≥" && evenRootShown(text, p)) continue;
-    ge.push(geTex(p, op, dec));
+    ge.push(geTex(p, op, dec, dens));
     dom.push({ p, op });
   }
   // a > 0, b > 0 → a, b > 0
