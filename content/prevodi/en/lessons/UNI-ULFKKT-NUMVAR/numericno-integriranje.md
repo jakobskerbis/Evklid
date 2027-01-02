@@ -1,5 +1,5 @@
 ---
-izvirnik: a4aef8bfb5c4
+izvirnik: ce6dd692bc1e
 stanje: preverjeno
 avtor: AI
 ---
@@ -291,7 +291,7 @@ The rate of heat release of a burning crate is described by the function $f(t) =
    $$0.135336 + 1.005839 = 1.141175$$
    So $T_4 = 0.5 \cdot 1.141175 \approx 0.57059$.
 3. The odd-index values with weight $4$ give $2.551840$. The middle value gives $2 \cdot 0.367879 = 0.735758$ and the ends $0.270671$. Together this is $3.558269$, so
-   $$S_4 = \frac{0.5}{3} \cdot 3.558269 \approx 0.59305$$
+   $$S_4 = \frac{0.5}{3} \cdot 3.558269 \approx 0.593045$$
 4. (b) We differentiate: $f'(t) = (1 - t)e^{-t}$, $f''(t) = (t - 2)e^{-t}$, $f'''(t) = (3 - t)e^{-t}$, $f^{(4)}(t) = (t - 4)e^{-t}$.
 5. On $[0,\ 2]$, $|f''(t)| = (2 - t)e^{-t}$ is a product of two non-negative decreasing functions, so it is greatest at $t = 0$: $M_2 = 2$. In the same way, $|f^{(4)}(t)| = (4 - t)e^{-t}$ and $M_4 = 4$.
 6. Estimates: trapezium $\frac{2 \cdot 2}{12} \cdot 0.5^2 \approx 0.0833$, Simpson $\frac{2 \cdot 4}{180} \cdot 0.5^4 \approx 0.00278$.
@@ -474,7 +474,8 @@ vrednost: 52+(52-48)/3 | 53.33
 integral: x*exp(-x) | x | 0 | 2 | 1-3*exp(-2)
 odvod: (1-x)*exp(-x) | x | (x-2)*exp(-x)
 odvod: (3-x)*exp(-x) | x | (x-4)*exp(-x)
-vrednost: (4*0.5*exp(-0.5)+2*exp(-1)+4*1.5*exp(-1.5)+2*exp(-2))/6 | 0.59305
+vrednost: (4*0.5*exp(-0.5)+2*exp(-1)+4*1.5*exp(-1.5)+2*exp(-2))/6 | 0.593045
+vrednost: 0.5/3*3.558269 | 0.593045
 vrednost: (0.5*exp(-0.5)+exp(-1)+1.5*exp(-1.5)+exp(-2))/2 | 0.57059
 integral: sqrt(x) | x | 0 | 1 | 2/3
 vrednost: (1/2+sqrt(1/4)+sqrt(1/2)+sqrt(3/4))/4 | 0.64328

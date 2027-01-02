@@ -16,6 +16,6 @@
 "Eulerjevi":"Euler",
 "Heunovi":"Heun",
 "korak ⟨1⟩":"step ⟨1⟩",
-"Koncentracija v 30 urah pri koraku ⟨1⟩. Prava rešitev pojema od 8 proti 0. ⟨2⟩.":"Concentration over 30 hours with a step of ⟨1⟩. The true solution decays from 8 towards 0. ⟨2⟩.",
-"⟨1⟩⟨2⟩":"⟨1⟩⟨2⟩"
+"⟨1⟩⟨2⟩":"⟨1⟩⟨2⟩",
+"Koncentracija v 30 urah pri koraku ⟨1⟩ ure. Prava rešitev pojema od 8 proti 0.⟨2⟩":"Concentration over 30 hours with a step of ⟨1⟩ hours. The true solution decays from 8 towards 0.⟨2⟩"
 }
