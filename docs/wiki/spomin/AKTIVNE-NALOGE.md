@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `db3bdf61ff`. Vsebina nazadnje spremenjena: 2027-01-02 11:48 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `db3bdf61ff`. Vsebina nazadnje spremenjena: 2027-01-02 11:51 UTC.
+
+## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
+- **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
+- **Naslednji korak:** AUDIT-467: veja claude/project-thread-nlvj2s-n467 (d0b81779a, brez PR): Taylor napačni ±∞ 29 → 7 od 120. Pregled FAIL s should-fix: 100+x^(-0.2) v 0+ zdaj NaN (prava ∞); predlog realno r>=1.2 in Number.isFinite(d[m-1]), test 100+x^(-0.2). Nadaljuj šele, ko j konča paket Pro.
+- **Veja:** `claude/project-thread-nlvj2s-n455` na `67cb132d5990`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711](https://github.com/jakobskerbis/Evklid/pull/1711) (združen 30. 12. 2026), [#1712](https://github.com/jakobskerbis/Evklid/pull/1712) (združen 30. 12. 2026), [#1721](https://github.com/jakobskerbis/Evklid/pull/1721) (združen 30. 12. 2026), [#1757](https://github.com/jakobskerbis/Evklid/pull/1757) (združen 2. 1. 2027), [#1762](https://github.com/jakobskerbis/Evklid/pull/1762) (združen 2. 1. 2027), [#1766](https://github.com/jakobskerbis/Evklid/pull/1766) (odprt, CI teče)
+- **Neizvedeno in znane napake:** 2027-01-01 15:07Z: register (obstoječe): poenostavi(sqrt(x^2-1)) pogoj x ≥ −1, x ≥ 1; (√(1−x²)+x)/(…) napačno območje; inverz([[1/(sqrt(x)+1);0];[0;1]]) še x ≠ 1 2026-12-31 16:36Z: register: sqrt(x−1)=−1e-8 da x≈1 (meja plavajoče vejice); t(1).inv(1e-300) napačen (betaI podkoračitev) 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v …
 
 ## Prevedi cel Evklid v angleščino
 
@@ -53,14 +61,6 @@
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 - **Naslednji korak:** združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej
 - **Veja:** `claude/fakultetne-lekcije-4` na `44aea5e09270`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (združen 2. 1. 2027), [#1758](https://github.com/jakobskerbis/Evklid/pull/1758) (združen 2. 1. 2027), [#1763](https://github.com/jakobskerbis/Evklid/pull/1763) (združen 2. 1. 2027)
-
-## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
-- **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
-- **Naslednji korak:** zelen CI, zacni, združitev, SHA niti revizije; nato AUDIT-455 (cal 4,184/4,1868) po PR niti Zvezek za AUDIT-454 (dogovor: smem spremeniti le presodiKorak v evklid-racun.js in test)
-- **Veja:** `claude/project-thread-nlvj2s-n461` na `9dc6b4dcd60b`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711](https://github.com/jakobskerbis/Evklid/pull/1711) (združen 30. 12. 2026), [#1712](https://github.com/jakobskerbis/Evklid/pull/1712) (združen 30. 12. 2026), [#1721](https://github.com/jakobskerbis/Evklid/pull/1721) (združen 30. 12. 2026), [#1757](https://github.com/jakobskerbis/Evklid/pull/1757) (združen 2. 1. 2027), [#1762](https://github.com/jakobskerbis/Evklid/pull/1762) (združen 2. 1. 2027)
-- **Neizvedeno in znane napake:** 2027-01-01 15:07Z: register (obstoječe): poenostavi(sqrt(x^2-1)) pogoj x ≥ −1, x ≥ 1; (√(1−x²)+x)/(…) napačno območje; inverz([[1/(sqrt(x)+1);0];[0;1]]) še x ≠ 1 2026-12-31 16:36Z: register: sqrt(x−1)=−1e-8 da x≈1 (meja plavajoče vejice); t(1).inv(1e-300) napačen (betaI podkoračitev) 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v …
 
 ## Popravi nezanesljive teste v CI
 
