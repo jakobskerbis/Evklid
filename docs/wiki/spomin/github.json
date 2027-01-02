@@ -65,14 +65,6 @@
    }
   },
   {
-   "number": 1728,
-   "title": "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja",
-   "draft": false,
-   "head": {
-    "ref": "claude/lekcije-popravki-371"
-   }
-  },
-  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
@@ -262,6 +254,7 @@
   "1723": "združen 31. 12. 2026",
   "1725": "združen 31. 12. 2026",
   "1726": "združen 31. 12. 2026",
+  "1728": "združen 2. 1. 2027",
   "1734": "združen 31. 12. 2026",
   "1738": "združen 31. 12. 2026",
   "1740": "združen 31. 12. 2026",
@@ -270,14 +263,13 @@
   "1749": "združen 1. 1. 2027"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1728": "CI teče",
-  "1756": "**spor z main**, CI zelen",
-  "1758": "CI teče",
+  "1756": "CI teče",
+  "1758": "**spor z main**, CI teče",
   "1759": "CI teče"
  },
  "objavljeno": "83bff1ddcd0b",
