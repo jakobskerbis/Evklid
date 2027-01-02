@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1758,
+   "title": "Dve lekciji fizike (UL FMF): kvantni plini, kristalne strukture",
+   "draft": false,
+   "head": {
+    "ref": "claude/fizika-6-objava"
+   }
+  },
+  {
    "number": 1756,
    "title": "Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv",
    "draft": false,
@@ -259,8 +267,9 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1728": "**spor z main**, CI zelen",
-  "1756": "**spor z main**, CI teče"
+  "1728": "CI teče",
+  "1756": "**spor z main**, CI zelen",
+  "1758": "CI teče"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
