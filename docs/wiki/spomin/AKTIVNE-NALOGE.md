@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:34 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:36 UTC.
+
+## Vzpostavi revizijski PR za ChatGPT
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
+- **Naročilo:** Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
+- **Naslednji korak:** Popravki po pregledu, združitev ob zelenih testih brez kartice, po nočni objavi preverjanje na evklid.app in ZAKLJUČENO v registru.
+- **Veja:** `claude/project-thread-onj59l-n539-razno` na `3256a492a823`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026), [#1745](https://github.com/jakobskerbis/Evklid/pull/1745) (združen 1. 1. 2027), [#1746](https://github.com/jakobskerbis/Evklid/pull/1746) (združen 1. 1. 2027), [#1749](https://github.com/jakobskerbis/Evklid/pull/1749) (združen 1. 1. 2027)
+- **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Popravi nezanesljive teste v CI
 
@@ -24,14 +32,6 @@
 - **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 - **Naslednji korak:** #1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11
 - **Veja:** `claude/fakultetne-lekcije-4` na `3003911e42e8`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (odprt, **spor z main**, CI zelen)
-
-## Vzpostavi revizijski PR za ChatGPT
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
-- **Naročilo:** Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
-- **Naslednji korak:** Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalkulator 420, 423, 424, 429, 435, 442, 444, 453; Zvezek 421, 438, 440, 451; testi 431; ostalo ta nit). #539 prebran do 8299702933, #934 do 8261748733.
-- **Veja:** `(ločen HEAD)` na `83bff1ddcd0b`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026), [#1715](https://github.com/jakobskerbis/Evklid/pull/1715) (združen 30. 12. 2026), [#1718](https://github.com/jakobskerbis/Evklid/pull/1718) (združen 30. 12. 2026), [#1745](https://github.com/jakobskerbis/Evklid/pull/1745) (združen 1. 1. 2027), [#1746](https://github.com/jakobskerbis/Evklid/pull/1746) (združen 1. 1. 2027), [#1749](https://github.com/jakobskerbis/Evklid/pull/1749) (združen 1. 1. 2027)
-- **Neizvedeno in znane napake:** 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -111,6 +111,8 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1753](https://github.com/jakobskerbis/Evklid/pull/1753) Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450) · veja `claude/project-thread-onj59l-n539-razno`
+- [#1752](https://github.com/jakobskerbis/Evklid/pull/1752) Deset popravkov nalog v Vadnici (AUDIT-426, 427, 430, 432, 443, 446–449, 452) · veja `claude/project-thread-onj59l-n539-vadnica`
 - [#1751](https://github.com/jakobskerbis/Evklid/pull/1751) Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) · veja `claude/project-thread-vz5jiw`
 - [#1733](https://github.com/jakobskerbis/Evklid/pull/1733) Bump the npm-minor-patch group across 1 directory with 6 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a`
 - [#1731](https://github.com/jakobskerbis/Evklid/pull/1731) Bump js-yaml from 4.3.2 to 4.3.3 in /mobile · veja `dependabot/npm_and_yarn/mobile/js-yaml-4.3.3`

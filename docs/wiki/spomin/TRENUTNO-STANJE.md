@@ -1,20 +1,20 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:34 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:36 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 27.
 
 ## Niti
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | j 2. 1.: »Popravi vseh 34« (AUDIT-420–453). Moja PR #1752 (Vadnica) in #1753 (ustno, angleške strani, kartice, polna shramba) v neodvisnem pregledu; ostale najdbe popravljajo … | Popravki po pregledu, združitev ob zelenih testih brez kartice, po nočni objavi preverjanje na evklid.app in ZAKLJUČENO v registru. | 2027-01-02 07:36Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | DEJAVNA | AUDIT-431 (j 2. 1. 2027 »Popravi vseh 34«, združitev brez nove kartice po pregledu in zelenih testih): PR #1751 je pregledan (»združi«, tri P3 popravljene), teče CI. Izpad … | Ob zelenem CI squash #1751, številko PR in SHA pošlji niti revizijskega PR. 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov (cilj pod 10 %, manjše je boljše; izhodišče 54 %). | 2027-01-02 07:34Z |
 | [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Berem sim/ in popisujem funkcije aplikacije. | Nov način sim: AI uporabniki v brskalniku (Playwright) po katalogu funkcij, samodejna preverjanja dostopnosti, poročilo s predlogi. | 2027-01-02 07:19Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1728 (AUDIT-371, zaokroževanja): drugi neodvisni pregled; kvantni-plini in kristalne-strukture: neodvisni pregled; linearna-vezja in izmenicni-tok: skici narejeni | #1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11 | 2027-01-02 07:15Z |
-| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Novih 29 najdb ChatGPT (AUDIT-425–453) je ponovljenih in vpisanih; skupaj s 420–424 čakajo na kartico j (2. 1. 2027). | Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalkulator 420, 423, 424, 429, 435, 442, 444, 453; Zvezek 421, 438, 440, 451; testi 431; ostalo ta … | 2027-01-02 05:40Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | nič ne teče | čakam nove odobrene najdbe iz niti revizije | 2027-01-01 15:07Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-405 ZDRUŽEN: PR #1747 squash 0d338f57 (21/21, pregled OK); SHA poslan niti revizije. AUDIT-420/421 (vpisala nit revizije) nista naročeni, ne popravljam. | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-01 14:54Z |
 | [UI/UX](niti/ui-ux.md) | DEJAVNA | Meritev Sonneta 5.6 stoji: zagon 53108696731 (1. 1. 2027) padel, dobroimetje API porabljeno (block.creditOut), ocenjenih 0/20, dejanski strošek 0 $, knjiga je zaračunala mejo 1,5 … | j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $ | 2027-01-01 07:47Z |

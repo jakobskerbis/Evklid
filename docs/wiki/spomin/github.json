@@ -1,6 +1,22 @@
 {
  "pri": [
   {
+   "number": 1753,
+   "title": "Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-razno"
+   }
+  },
+  {
+   "number": 1752,
+   "title": "Deset popravkov nalog v Vadnici (AUDIT-426, 427, 430, 432, 443, 446–449, 452)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-vadnica"
+   }
+  },
+  {
    "number": 1751,
    "title": "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431)",
    "draft": false,
