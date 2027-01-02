@@ -1,0 +1,271 @@
+{
+ "pri": [
+  {
+   "number": 1760,
+   "title": "docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221)",
+   "draft": false,
+   "head": {
+    "ref": "claude/ux-najdbe-obhod"
+   }
+  },
+  {
+   "number": 1756,
+   "title": "Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv",
+   "draft": false,
+   "head": {
+    "ref": "claude/obhod-digitalni-razred"
+   }
+  },
+  {
+   "number": 1733,
+   "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/npm-minor-patch-1d5c1d9f8a"
+   }
+  },
+  {
+   "number": 1731,
+   "title": "Bump js-yaml from 4.3.2 to 4.3.3 in /mobile",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/mobile/js-yaml-4.3.3"
+   }
+  },
+  {
+   "number": 1707,
+   "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42"
+   }
+  },
+  {
+   "number": 1687,
+   "title": "Bump node-forge from 1.4.5 to 1.5.0 in /mobile",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/mobile/node-forge-1.5.0"
+   }
+  },
+  {
+   "number": 1579,
+   "title": "Zvezek: PDF neskončne table upošteva spremenljivke iz nenaloženih kosov",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/zvezek-pdf-kontekst-539"
+   }
+  },
+  {
+   "number": 1495,
+   "title": "NE ZDRUŽI: Folio – celostni oblikovni poskus",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/folio-test"
+   }
+  },
+  {
+   "number": 1494,
+   "title": "Bump the actions-minor-patch group across 1 directory with 2 updates",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/github_actions/actions-minor-patch-691d920fc0"
+   }
+  },
+  {
+   "number": 1491,
+   "title": "AUDIT-191: prazen krožec pri odstranljivi prekinitvi na grafu",
+   "draft": false,
+   "head": {
+    "ref": "codex/graf-odstranljiva-prekinitev"
+   }
+  },
+  {
+   "number": 1484,
+   "title": "Improve English landing page and core interface copy",
+   "draft": false,
+   "head": {
+    "ref": "chatgpt/en-interface-copy-review-2026-12-11"
+   }
+  },
+  {
+   "number": 1471,
+   "title": "public/app.js v 10 modulov, strežnik jih pošlje kot en modul (prvo nalaganje enako)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-appjs"
+   }
+  },
+  {
+   "number": 1427,
+   "title": "docs/ po mapah: vsebina, instruktor, varnost, objava, posel",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-docs"
+   }
+  },
+  {
+   "number": 1426,
+   "title": "public/ po mapah: 87 modulov v 14 področnih map",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-javno"
+   }
+  },
+  {
+   "number": 1423,
+   "title": "Skripte: preveri-aplikacijo in meritev-zmogljivosti razdeljeni v module",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-skripte-razdeli"
+   }
+  },
+  {
+   "number": 1422,
+   "title": "Strežnik: server/app.js razdeljen v module (2.770 → 497 vrstic)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-app-razdeli"
+   }
+  },
+  {
+   "number": 1391,
+   "title": "Lean coverage: ordinary exact periodic solution notation (offline only)",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/lean-pokritost-trig"
+   }
+  },
+  {
+   "number": 1390,
+   "title": "Offline mathematical integration: address REV-01–07",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/lean-jedro-integracija-rev"
+   }
+  },
+  {
+   "number": 1367,
+   "title": "Dnevnik v zvezku: inštruktor sprejme vprašanje iz zvezka (za stikalom, 1. del)",
+   "draft": true,
+   "head": {
+    "ref": "claude/project-thread-drh1id"
+   }
+  },
+  {
+   "number": 1198,
+   "title": "Lean L2: dokazi lekcij 6. razreda (MAT-OS-6)",
+   "draft": true,
+   "head": {
+    "ref": "claude/lean-l2-os6"
+   }
+  },
+  {
+   "number": 1195,
+   "title": "Lean L3: dokazi izpitnih pol (NPZ 6, NPZ 9, poklicna matura 2024)",
+   "draft": true,
+   "head": {
+    "ref": "claude/lean-l3-pole"
+   }
+  },
+  {
+   "number": 1172,
+   "title": "Lean L5: delavec na prenosniku (vrsta dokazov, varnostni filter)",
+   "draft": true,
+   "head": {
+    "ref": "claude/lean-l5-delavec"
+   }
+  },
+  {
+   "number": 1148,
+   "title": "Načrt dviga kakovosti do 9,5 za profil B (NE ZDRUŽI brez j)",
+   "draft": true,
+   "head": {
+    "ref": "claude/project-thread-o62c5n-nacrt"
+   }
+  },
+  {
+   "number": 934,
+   "title": "Neodvisni audit Evklida – predlogi izboljšav (NE ZDRUŽI)",
+   "draft": true,
+   "head": {
+    "ref": "review/chatgpt-audit"
+   }
+  },
+  {
+   "number": 587,
+   "title": "Atlas v2: postopek na stegnenici (NE ZDRUŽI)",
+   "draft": true,
+   "head": {
+    "ref": "claude/atlas-v2-stegnenica"
+   }
+  }
+ ],
+ "zdruzeni": {
+  "994": "združen 22. 12. 2026",
+  "1452": "združen 10. 12. 2026",
+  "1669": "združen 30. 12. 2026",
+  "1677": "združen 30. 12. 2026",
+  "1683": "zaprt brez združitve",
+  "1685": "združen 25. 12. 2026",
+  "1688": "združen 29. 12. 2026",
+  "1692": "združen 29. 12. 2026",
+  "1696": "združen 30. 12. 2026",
+  "1697": "združen 30. 12. 2026",
+  "1699": "zaprt brez združitve",
+  "1700": "združen 30. 12. 2026",
+  "1701": "združen 30. 12. 2026",
+  "1702": "združen 30. 12. 2026",
+  "1703": "zaprt brez združitve",
+  "1705": "združen 30. 12. 2026",
+  "1708": "združen 30. 12. 2026",
+  "1709": "združen 30. 12. 2026",
+  "1711": "združen 30. 12. 2026",
+  "1712": "združen 30. 12. 2026",
+  "1715": "združen 30. 12. 2026",
+  "1718": "združen 30. 12. 2026",
+  "1719": "združen 30. 12. 2026",
+  "1721": "združen 30. 12. 2026",
+  "1723": "združen 31. 12. 2026",
+  "1725": "združen 31. 12. 2026",
+  "1726": "združen 31. 12. 2026",
+  "1728": "združen 2. 1. 2027",
+  "1734": "združen 31. 12. 2026",
+  "1738": "združen 31. 12. 2026",
+  "1740": "združen 31. 12. 2026",
+  "1745": "združen 1. 1. 2027",
+  "1746": "združen 1. 1. 2027",
+  "1749": "združen 1. 1. 2027",
+  "1757": "združen 2. 1. 2027",
+  "1758": "združen 2. 1. 2027",
+  "1759": "združen 2. 1. 2027",
+  "1762": "združen 2. 1. 2027",
+  "1763": "združen 2. 1. 2027",
+  "1766": "združen 2. 1. 2027"
+ },
+ "stanjePr": {
+  "1422": "**spor z main**, CI rdeč (1)",
+  "1423": "**spor z main**, CI rdeč (2)",
+  "1426": "CI zelen",
+  "1427": "CI zelen",
+  "1471": "CI zelen",
+  "1756": "**spor z main**, CI zelen"
+ },
+ "objavljeno": "83bff1ddcd0b",
+ "neobjavljeno": [
+  "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) (#1751)",
+  "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) (#1754)",
+  "Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453) (#1757)",
+  "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja (#1728)",
+  "Lekciji: kvantni plini, kristalne strukture (UL FMF), slovensko in angleško (#1758)",
+  "Lekciji: linearna vezja, izmenični tok (UL FMF), slovensko in angleško (#1763)",
+  "15 popravkov iz revizije: naloge v Vadnici, ustno, angleške strani, kartice, polna shramba (AUDIT-422, 426, 427, 430, 432, 439, 441, 443, 445–450, 452) (#1752)",
+  "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)",
+  "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)",
+  "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)",
+  "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)",
+  "Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) (#1765)",
+  "Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465) (#1764)",
+  "Zvezek: 1 cal je 4,184 J ali 4,1868 J, korak 1 cal → 4,19 J ni narobe (AUDIT-455) (#1766)"
+ ]
+}
