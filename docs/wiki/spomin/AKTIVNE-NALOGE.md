@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 08:54 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 08:59 UTC.
+
+## Prevedi cel Evklid v angleščino
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
+- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
+- **Naslednji korak:** Po združitvi #1752: veja claude/project-thread-kz8mvz na svež main, popravek gor, PR, CI, združi, PR in SHA sporoči niti »Vzpostavi revizijski PR za ChatGPT«.
+- **Veja:** `delo` na `7a31e5ec000d`
 
 ## Razširi digitalni razred na ves Evklid
 
@@ -54,13 +61,6 @@
 - **Naročilo:** j 30. 12. 2026 (kartica): Izmeri januarja, ADR-000149. Sonnet 5.6 proti 5.5 kot MODEL_MID, 3+3 zagoni, trda meja 36 $
 - **Naslednji korak:** j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $
 - **Veja:** `(ločen HEAD)` na `9b6f123ded50`
-
-## Prevedi cel Evklid v angleščino
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
-- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Nič. Nova ali spremenjena lekcija dobi prevod v istem PR (docs/prevodi.md).
-- **Veja:** `claude/project-thread-kz8mvz` na `ee3209c7537d`
 
 ## Prevzemi delo profila B
 
