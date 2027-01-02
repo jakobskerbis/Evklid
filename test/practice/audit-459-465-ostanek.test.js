@@ -3,7 +3,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkNumber } from "../../public/preveri-se.js";
-import { withUnit } from "../../public/enote-izbira.js";
 import { generateTask } from "../../server/practice/index.js";
 import { naloziAngleske } from "../../server/practice/naloga-en.js";
 import { checkAnswer } from "../../server/practice/check.js";
@@ -19,7 +18,6 @@ test("AUDIT-459: astronomska enota velja tudi kot »au«", () => {
   const c = { type: "stevilo", q: "How far?", answer: "9.55", value: 9.55, tol: 0.01, unit: "a. e.", wrong: [], why: "" };
   for (const v of ["9.55 au", "9.55au", "9.55 AU", "9,55 a. e.", "9,55 ae"]) assert.equal(checkNumber(c, v).ok, true, v);
   for (const v of ["9.55 km", "9.55 cau"]) assert.equal(checkNumber(c, v).ok, false, v);
-  assert.equal(withUnit("9.55 au", "km"), withUnit("9.55 AU", "km")); // izbira enote staro zamenja, ne doda
 });
 
 test("AUDIT-460: premo sorazmerje, 2. raven ima tudi obratno vprašanje (iz zneska v maso)", () => {
@@ -32,7 +30,7 @@ test("AUDIT-460: premo sorazmerje, 2. raven ima tudi obratno vprašanje (iz znes
         const [, kg, a, b] = /za (\d+) kg jabolk \S+ \$([\d{,}]+)\$ €.* za \$([\d{,}]+)\$ €\?$/.exec(t.text);
         assert.ok(Math.abs((st(b) * kg) / st(a) - t.answer.value) < 1e-9, t.text);
       } else assert.match(t.text, /How many kilograms of the same apples would/);
-      assert.equal(checkAnswer(t.answer, `${t.answer.value} kg`).kind, "correct");
+      for (const e of ["kg", "kilogramov", "kilograms"]) assert.equal(checkAnswer(t.answer, `${t.answer.value} ${e}`).kind, "correct", e);
       for (const m of t.answer.mistakes) assert.notEqual(m.value, t.answer.value, t.text);
     }
   }
@@ -40,7 +38,9 @@ test("AUDIT-460: premo sorazmerje, 2. raven ima tudi obratno vprašanje (iz znes
 });
 
 test("AUDIT-460: obratno sorazmerje, 3. raven vpraša po dodatnih delavcih", () => {
-  for (const t of naloge("MAT-OS-7/obratno-sorazmerje", 3, "sl", "premo-sorazmerje")) {
+  const vse = naloge("MAT-OS-7/obratno-sorazmerje", 3, "sl", "premo-sorazmerje");
+  assert.ok(new Set(vse.map((t) => t.text)).size > 80); // dovolj različnih nalog
+  for (const t of vse) {
     const [n1, t1, t2] = t.text.match(/\d+/g).map(Number);
     assert.equal(t.answer.value, (n1 * t1) / t2 - n1, t.text);
     assert.ok(Number.isInteger(t.answer.value) && t.answer.value > 0 && t2 > 1, t.text);

@@ -108,7 +108,7 @@ function neznanaMasa(name, kg, price, kg2) {
   const total2 = cent(kg2 * price);
   return {
     text: `${name} je za ${kg} kg jabolk ${g(name, "plačal", "plačala")} $${tx(total, 2)}$ €. Koliko kilogramov enakih jabolk bi ${g(name, "dobil", "dobila")} za $${tx(total2, 2)}$ €?`,
-    answer: withMistakes({ type: "number", value: kg2, unit: "kg" }, [
+    answer: withMistakes({ type: "number", value: kg2, unit: "kg", unitAlternatives: ["kilogram", "kilograma", "kilogrami", "kilograme", "kilogramov", "kilograms"] }, [
       [price, "To je cena za 1 kg; zanima nas, koliko kilogramov lahko kupi."],
       [cent(total2 * price), "Znesek deli s ceno za 1 kg, ne množi."],
       [cent(kg + total2 - total), "Masa se ne poveča za razliko zneskov; enak ostane količnik med ceno in maso."],
@@ -116,14 +116,15 @@ function neznanaMasa(name, kg, price, kg2) {
     hint: "Najprej izračunaj ceno za 1 kg, nato poglej, kolikokrat gre v novi znesek.",
     data: { given: [dat("m_1", `${kg}`, "kg"), dat("c_1", tx(total, 2), EUR), dat("c_2", tx(total2, 2), EUR)], find: ["m_2"] },
     formula: ["\\dfrac{c_1}{m_1} = \\dfrac{c_2}{m_2}", "m_2 = c_2 : \\dfrac{c_1}{m_1}"],
-    solution: `Cena za $1\\ \\mathrm{kg}$: $${qty(tx(total, 2), EUR)} : ${kg} = ${qty(tx(price, 2), EUR)}$\n$m_2 = ${tx(total2, 2)} : ${tx(price, 2)} = ${qty(kg2, "kg")}$`,
+    solution: `Cena za $1\\ \\mathrm{kg}$: $${qty(tx(total, 2), EUR)} : ${kg} = ${qty(tx(price, 2), EUR)}$\n$${qty(tx(total2, 2), EUR)} : ${qty(tx(price, 2), EUR)} = ${kg2}$, zato $m_2 = ${qty(kg2, "kg")}$`,
   };
 }
 // Obratno sorazmerje, raven 3: koliko delavcev je treba dodati (AUDIT-460).
 function dodatniDelavci(r) {
-  const [n1, n2] = r.pick([[2, 3], [2, 5], [3, 4], [3, 5], [3, 6], [4, 6], [4, 5], [4, 7], [5, 8], [6, 8], [6, 9], [6, 10]]);
+  const n1 = r.int(2, 6);
+  const n2 = r.int(n1 + 1, 10);
   const d = gcd(n1, n2);
-  const k = r.pick([2, 3, 4].filter((x) => x !== d)); // pri k = d bi bila razlika dni enaka pravilnemu odgovoru
+  const k = r.pick([2, 3, 4, 5, 6].filter((x) => x !== d && (n2 / d) * x <= 30)); // pri k = d bi bila razlika dni enaka pravilnemu odgovoru
   const [t1, t2] = [(n2 / d) * k, (n1 / d) * k];
   const v = n2 - n1;
   const DNI = "\\text{dni}";

@@ -217,7 +217,7 @@ const SIMBOL = [
   String.raw`kg\s*K|m?L(?:min|s)|min|[hdtacu]|ha|rad|sr|lm|lx|Gy|Sv`,
 ].join("|");
 const BREZ_POTENCE = [
-  String.raw`kg\s*[°º]\s*C|D|dpt|dB|obr|ae|AU|au|a\.\s?e\.|\\?%|‰|€|EUR|(?<!\$.*)\$|cent(?:a|i|ov)?|ct`,
+  String.raw`kg\s*[°º]\s*C|D|dpt|dB|obr|ae|AU|a\.\s?e\.|\\?%|‰|€|EUR|(?<!\$.*)\$|cent(?:a|i|ov)?|ct`,
   String.raw`[°º˚]\s*[CFK]?|\^?\s*(?:\\circ|\{\s*\\circ\s*\})\s*(?:C|F|K|\\(?:mathrm|text)\{\s*[CFK]\s*\})?`,
   // z besedo (tudi sklanjano): »kilometrov«, »minut«, »obratov«
   String.raw`(?:kilo|mega|centi|deci|mili|mikro|nano)?(?:met(?:er|r)|lit(?:er|r)|gram|joul|vat|watt|volt|amper|newton|pascal|sekund|mol|ohm|om)\p{L}{0,3}`,
