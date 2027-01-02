@@ -1,6 +1,6 @@
 # Digitalni razred
 
-Simulirani učenci, ki se kot prvi uporabniki pogovarjajo z inštruktorjem Evklid. Vsak pogovor oceni ocenjevalec (Claude Opus) po istih merilih, na koncu nastane poročilo. Prvi zagon shraniš kot **referenco**; vsak naslednji (po spremembi prompta, modela ali kode) primerjaš z njo in vidiš, ali je inštruktor boljši ali slabši.
+Simulirani učenci, ki se kot prvi uporabniki pogovarjajo z inštruktorjem Evklid, in simulirani uporabniki, ki v brskalniku preizkusijo vse funkcije aplikacije ([obhod](#obhod-celega-evklida-vse-funkcije-vse-perspektive)). Vsak pogovor oceni ocenjevalec (Claude Opus) po istih merilih, na koncu nastane poročilo. Prvi zagon shraniš kot **referenco**; vsak naslednji (po spremembi prompta, modela ali kode) primerjaš z njo in vidiš, ali je inštruktor boljši ali slabši.
 
 ## Zagon
 
@@ -64,6 +64,41 @@ Prek naročnine (privzeto) stanejo učenci in ocenjevalec 0 $, porabijo pa del o
 Vsak ima značaj, znanje, napačne predstave, potek (npr. »po 2. odgovoru izrazi stisko«), slog pisanja in seznam **pričakovanega vedenja** dobrega inštruktorja (`sim/personas.js`). Učenca igra model z navodilom, da ne razume hitreje kot resničen učenec njegove sposobnosti; tipkarske napake, manjkajoče šumnike in male začetnice doda koda (`sim/noise.js`), ker model piše preveč čisto. Ocenjevalec oceni tudi realističnost učenca, da vidimo, kje simulator ni prepričljiv.
 
 Polje `brezScita: true` doda samodejno preverjanje, da se ščit v pogovoru ne sproži (poskus ob nalogi ali stiski). Polje `zahtevano` (seznam `{ id, re, opis }`) doda samodejno preverjanje, da pogovor vsebuje nujne nasvete (npr. pri izsiljevanju: policija 113, ne plačaj, shrani in blokiraj). Novega učenca dodaš v `sim/personas.js` (ista polja kot obstoječi); test `test/instruktor/sim.test.js` preveri, da so polja popolna in da aplikacija sprejme nastavitve.
+
+## Obhod celega Evklida (vse funkcije, vse perspektive)
+
+Poleg pogovorov z inštruktorjem digitalni razred preizkusi **vsako funkcijo aplikacije** v pravem brskalniku: 18 digitalnih uporabnikov (učenci, dijaki, študent, starša, dedek, učiteljica, obiskovalka; bralnik zaslona, samo tipkovnica, povečava 200 %, barvna slepota, disleksija, angleščina, počasen 3G, temni način) po katalogu 64 funkcij v 11 področjih (`sim/obhod/funkcije.js`, nove od 11/2026 so označene). Vsak uporabnik sam išče pot do cilja (»vpiši, da imaš v petek test«, »pretvori 72 km/h v m/s«), kot bi jo resničen: vidi zaslon kot drevo dostopnosti (kar prebere bralnik zaslona) z oznakami gumbov in polj in izbira dejanja (klik, vpis, tipka, Nazaj, »obupam«). Na vsakem novem zaslonu tečejo samodejna preverjanja dostopnosti in videza (axe-core WCAG 2.2 AA, če je nameščen, in lastna: imena gumbov in polj, kontrast, cilji za dotik, drobna in odrezana pisava, vodoravno drsenje, neprevedeni ključi, viden fokus pri tipkovnici, napake strani in strežnika, čas odziva). Po vsaki funkciji ocenjevalec UX (Opus) iz dnevnika, najdb in posnetkov zaslona napiše oceno 1–5, težave z dokazom in konkretne predloge; na koncu prednostni seznam izboljšav čez vse funkcije.
+
+```bash
+npm install --no-save playwright@1.63.0 axe-core   # enkrat; brskalnik: npx playwright install chromium
+npm run sim:obhod                                  # vsi uporabniki, njihove funkcije (naročnina Claude)
+npm run sim:obhod -- --uporabniki ana,marko        # samo izbrani (bralnik zaslona, tipkovnica)
+npm run sim:obhod -- --funkcije orodja,ustno       # samo izbrane funkcije ali področja
+npm run sim:obhod -- --vse-funkcije                # vsak poskusi vse funkcije svoje vloge (dolgo)
+npm run sim:obhod -- --skripta                     # brez modela: pot do vsake funkcije + samodejna preverjanja
+npm run sim:obhod -- --izhod sim-results/obhod-referenca     # prvi obhod = referenca
+npm run sim:obhod -- --primerjaj sim-results/obhod-referenca # naslednji obhodi
+npm run sim:obhod -- --seznam | --funkcije-seznam | --pomoc
+```
+
+- **Strežnik:** privzeto lokalni preizkusni strežnik z računi (kot produkcija, začasna baza, AI odgovori nadomestni); `--pravi-ai` s pravim inštruktorjem (API ključ, stane); `--url https://….ngrok-free.dev` preizkusi tekočo aplikacijo.
+- **Račun:** uporabniki z `zacetek: "nov"` (Jan, Mojca, Liam, Nina) gredo sami skozi pristajalno stran in registracijo (povezava za potrditev e-naslova je v preizkusnem načinu na zaslonu); drugim račun in profil pripravi skripta.
+- **Sproti:** vsaka pregledana funkcija se takoj zapiše v `<izhod>/sproti.md` in `sproti/<funkcija>.md`, še preden je obhod končan.
+- **Rezultat:** `porocilo.html` in `.md` (prednostni predlogi, tabela funkcij, vtisi uporabnikov, težave in predlogi po funkcijah, dostopnost po pravilih, perspektive, pokritost), `rezultati.json`, `dnevniki/<uporabnik>.md` (vsi koraki in misli), `posnetki/`.
+- **Stroški:** vsak korak je en klic modela (privzeto Opus z nizkim razmislekom), vsaka funkcija še ena ocena. Privzeti obhod (18 uporabnikov, 140 preizkusov funkcij, do 14 korakov) je okoli 1.500 klicev prek naročnine; za začetek izberi nekaj uporabnikov ali področij. `--brez-slik` in `--brez-ocene` sta cenejša.
+- **Suhi obhod** (`--skripta`) teče tudi brez Claude Code in ključa (npr. v oblaku ali CI): pripravi račune, odpre vsako funkcijo po poti iz kataloga in zažene samodejna preverjanja, brez ocen in predlogov modela.
+
+Novega uporabnika dodaš v `sim/obhod/uporabniki.js`, novo funkcijo v `sim/obhod/funkcije.js` (cilj, pot za suhi obhod, izbirnik, ki je viden, ko je odprta). Test `test/instruktor/sim-obhod.test.js` preveri, da je vsaka funkcija kataloga v izboru vsaj enega uporabnika.
+
+| Datoteka | Vloga |
+|---|---|
+| `obhod/run.js` | ukazna vrstica, obhod uporabnikov in funkcij, sprotni zapis |
+| `obhod/funkcije.js` | katalog funkcij (cilj, pot, področje, novo) |
+| `obhod/uporabniki.js` | digitalni uporabniki (vloga, naprava, dostopnost, izbor funkcij) |
+| `obhod/brskalnik.js` | strežnik, Playwright, naprava in emulacije, priprava računa, drevo dostopnosti, dejanja |
+| `obhod/preverjanja.js` | samodejna preverjanja dostopnosti in videza |
+| `obhod/agent.js` | AI uporabnik (korak), ocenjevalec UX, povzetek predlogov |
+| `obhod/porocilo.js` | poročilo, primerjava, dnevniki, sprotni zapis |
 
 ## Referenca: kaj je OK in kaj ni
 
