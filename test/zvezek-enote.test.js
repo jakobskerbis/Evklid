@@ -115,6 +115,12 @@ test("enote: preveri korak primerja količine z enoto, ne samo števil (AUDIT-43
   assert.equal(await k("1 m → cm", "100"), null, "enota le na eni strani: brez sodbe");
   assert.equal(await k("300 K → °C", "26,85 °C"), null, "°C ni sorazmerna z osnovno enoto: brez sodbe");
   assert.equal(await k("2x = 4", "x = 2"), "prav", "koraki brez enot kot prej");
+  // pregled PR: zaokrožena vrednost z enoto ^2, zaokroženo na celo, enota brez presledka
+  assert.equal(await k("100 N / (3 kg)", "33,33 m/s^2"), "prav");
+  assert.equal(await k("10 m² / 3", "3,33 m^2"), "prav");
+  assert.equal(await k("1 km / 3", "333 m"), null, "zaokroženo na celo: brez sodbe");
+  assert.equal(await k("1 km / 3", "340 m"), "narobe");
+  assert.equal(await k("2 m + 3 m", "5m"), "prav", "enota le na eni strani: kot prej");
 });
 
 test("enote: produkt enot in eksponent v oklepaju (AUDIT-421)", async () => {
@@ -123,6 +129,8 @@ test("enote: produkt enot in eksponent v oklepaju (AUDIT-421)", async () => {
   assert.equal(v("2 kg*m/s^2 → N"), "2⟦kg·m/s²⟧→⟦N⟧");
   assert.equal(v("1,66·10^(-27) kg → g"), "1,66·10^(-27)⟦kg⟧→⟦g⟧");
   assert.equal(v("5 m · x"), null, "spremenljivka za piko ni enota");
+  assert.equal(v("2 m·g·h"), null, "produkt malih enočrkovnih kosov je zapis s spremenljivkami");
+  assert.equal(v("2 s·t"), null);
   const r = async (s) => (await izracunaj(s, { comma: true })).rez;
   assert.equal(await r("6,626e-34 J·s"), "= 6{,}626\\cdot 10^{-34}\\,\\mathrm{J\\cdot s}");
   assert.equal(await r("1,66·10^(-27) kg → g"), "= 1{,}66\\cdot 10^{-24}\\,\\mathrm{g}");

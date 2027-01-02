@@ -104,6 +104,8 @@ export function vEnote(besedilo, znana, spremenljivke = []) {
     const c = cistaEnota(e);
     // enočrkovna enota (m, s, t, h, g …) le s presledkom za številom: 2t + 3t ostane račun s spremenljivko
     if (!dovoljena(c) || (/^[A-Za-zμΩ][²³]?$/u.test(c) && !presledek)) return m;
+    // produkt samih malih enočrkovnih kosov (m·g·h, s·t) je zapis s spremenljivkami, ne enota (N·m, J·s, kW·h so)
+    if (c.includes("·") && c.split(/[·/]/).every((k) => /^[a-zμ][²³]?$/u.test(k))) return m;
     n++;
     return `${st.includes("/") ? `(${st})` : st}⟦${c}⟧`;
   });
@@ -330,7 +332,7 @@ function zaokrozeno(tocno, zapisano, d) {
 }
 // Decimalke količine (3,75 m), le brez pretvorbe (→) in brez drugih števil.
 function decimalkeKolicine(besedilo) {
-  const m = /^\s*[-−]?\d+[.,](\d+)\s*[^\d\s→>][^\d→>]*$/.exec(besedilo);
+  const m = /^\s*[-−]?\d+[.,](\d+)\s*[^\d\s→>][^\d→>]*$/.exec(besedilo.replace(/\s*\^\s*[23]/g, "²"));
   return m ? m[1].length : 0;
 }
 // Zapis → množica rešitev ali izraz v obliki za primerjavo; null, ko zanesljive oblike ni. racun: zapis z enotami kot
@@ -384,15 +386,22 @@ export async function presodiKorak(prej, potem, { comma = true, rad = false } = 
   if (!a || !b) return null;
   const [S, , E] = await naloziRacunalo();
   const env = { comma, deg: !rad, grad: false, vars: {}, funcs: {} };
-  const A = oblikaKoraka(S, vEnote(a, E.knownUnit) ?? a, env, a);
-  const B = oblikaKoraka(S, vEnote(b, E.knownUnit) ?? b, env, b);
+  let A = oblikaKoraka(S, vEnote(a, E.knownUnit) ?? a, env, a);
+  let B = oblikaKoraka(S, vEnote(b, E.knownUnit) ?? b, env, b);
+  // enota le na eni strani (2 m + 3 m, nato 5m): sodba kot prej, iz zapisa brez prevoda enot
+  if (A && B && (A.tip === "kolicina") !== (B.tip === "kolicina")) {
+    A = oblikaKoraka(S, a, env);
+    B = oblikaKoraka(S, b, env);
+  }
   if (!A || !B) return null;
-  // količine: enota le na eni strani (1 m → cm, nato 100) nima zanesljive sodbe; druga razsežnost (m in s) je narobe
+  // količine: druga razsežnost (m in s) je narobe; enota le na eni strani (1 m → cm, nato 100) nima zanesljive sodbe
   if (A.tip === "kolicina" || B.tip === "kolicina") {
     if (A.tip !== B.tip) return null;
     if (A.dim !== B.dim) return "narobe";
     const tocno = (A.vrednost * A.f) / B.f;
     if (enako(tocno, B.vrednost)) return "prav";
+    // zaokroženo na celo (1 km / 3 → 333 m): ali je dovoljeno, ve le naloga, zato brez sodbe
+    if (!B.d && Number.isInteger(B.vrednost) && Math.abs(tocno - B.vrednost) <= 0.5) return null;
     const z = zaokrozeno(tocno, B.vrednost, B.d);
     return z === 2 ? "prav" : z === 1 ? null : "narobe";
   }
