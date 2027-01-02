@@ -953,7 +953,12 @@ function check(problemText, ai) {
         const sing = !fin(exact) || !fin(val) || polNaIntervalu((t) => f(env(t)), a, b);
         return { verified: false, reason: sing ? "unknown" : "wrong" };
       }
-      return { verified: compareFns((t) => f(env(t)), (t) => odvodV((u) => g(env(u)), t)), reason: "wrong" };
+      const [ff, G] = [(t) => f(env(t)), (t) => g(env(t))];
+      // AUDIT-436: odvod s končnimi diferencami ima absolutno toleranco (pri integrandu 10⁻⁹·x potrdi 0 + C) in ga pri veliki
+      // prišteti konstanti (10⁷) pokvari zaokrožitev. Tedaj odloči primerjava F(b) − F(a) s številskim integralom na kratkih
+      // odsekih, z relativno toleranco.
+      const majhen = [0.37, 1.3, 2.1, -0.8].every((t) => !fin(ff(t)) || Math.abs(ff(t)) < 1e-6);
+      return { verified: (!majhen && compareFns(ff, (t) => odvodV(G, t))) || primitivnaNaOdsekih(ff, G), reason: "wrong" };
     }
   } catch {
     return { verified: false, reason: "error" };
@@ -1179,6 +1184,18 @@ function odvodV(f, x) {
   const d = (h) => (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
   // Richardsonova ekstrapolacija (napaka ~h⁶): cos(x⁶) pri x = 5,3 niha prehitro tudi za pet točk s h = 10⁻⁵.
   return (16 * d(5e-6) - d(1e-5)) / 15;
+}
+
+function primitivnaNaOdsekih(f, G) {
+  let tested = 0;
+  for (const x of [0.37, 1.3, 2.1, -0.8, 3.7, -2.2, 0.9, 5.3]) {
+    const d = 0.01 * Math.max(1, Math.abs(x));
+    const [I, A, G0, G1] = [integrate(f, x, x + d), integrate((t) => Math.abs(f(t)), x, x + d), G(x), G(x + d)];
+    if (![I, A, G0, G1].every(fin)) continue;
+    tested++;
+    if (Math.abs(G1 - G0 - I) > 1e-6 * A + 1e-12 * Math.max(Math.abs(G0), Math.abs(G1))) return false;
+  }
+  return tested >= 2;
 }
 
 function compareFns(f, g) {

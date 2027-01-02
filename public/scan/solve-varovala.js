@@ -79,17 +79,19 @@ export function zaokrozitev(ast, vrednost) {
     for (const c of Object.values(n)) if (c && typeof c === "object") isci(c);
   };
   isci(ast);
-  return { mera: mera(ast), izgubljen };
+  // število z več kot 4 decimalkami (AUDIT-437: frac(0.99999999999) ni »= 1«): razlika do 4 decimalk ni ostanek zaokroževanja
+  const dolga = JSON.stringify(ast).match(/"raw":"[^"]*[.,]\d{5,}/) !== null;
+  return { mera: mera(ast), izgubljen, dolga };
 }
 
 // Številski izid na 4 decimalke: ["=", tex] ali ["\\approx", tex], null brez vrednosti.
 // zaokrozitev(): mera in izgubljen; »= 0« le, ko je |v| v okviru zaokrožitvene napake (sin 150° + cos 120°, cos 90°), ne pri 1/20!.
-export function numValue(v, { mera = Infinity, izgubljen = false } = {}) {
+export function numValue(v, { mera = Infinity, izgubljen = false, dolga = false } = {}) {
   if (!Number.isFinite(v) || Math.abs(v) > 1e12) return null; // npr. tan 90°, log(−1)
   // izgubljen seštevanec v majhnem izidu (ln(1 + 10^(−200)) da 0): vrednosti ne poznamo dovolj natančno
   if (izgubljen && Math.abs(v) < 1e-3) return null;
   const w = Math.round(v * 1e4) / 1e4;
-  if (!izgubljen && Math.abs(v - w) <= 1e-10 * Math.max(1, Math.abs(v)) && (w !== 0 || Math.abs(v) <= 1e-12 * mera)) return ["=", approxTex(w, 4)];
+  if (!izgubljen && Math.abs(v - w) <= (dolga ? 1e-15 : 1e-10) * Math.max(1, Math.abs(v)) && (w !== 0 || Math.abs(v) <= 1e-12 * mera)) return ["=", approxTex(w, 4)];
   if (Math.abs(v) >= 1e-3) return ["\\approx", approxTex(v, 4)];
   const [m, e] = v.toExponential(3).split("e");
   return ["\\approx", `${m.replace(".", "{,}")} \\cdot 10^{${Number(e)}}`];

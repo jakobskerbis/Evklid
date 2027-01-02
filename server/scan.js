@@ -147,11 +147,17 @@ function edinaNeznanka(text, sol, kind) {
   if (!po || po.size !== 1 || !po.has(p.crka)) return null;
   return { text: t, sol: { ...sol, variable: p.crka, ...(typeof sol.value === "string" ? { value } : {}), ...(Array.isArray(sol.solutions) ? { solutions: nove } : {}) } };
 }
+// Mešano število v odgovoru modela (»2 1/2«, »2\frac{1}{2}«) je vsota kot v nalogi (AUDIT-105), ne zmnožek (AUDIT-425).
+const mesanOdgovor = (sol) => ({
+  ...sol,
+  ...(typeof sol?.value === "string" ? { value: mesanaStevila(sol.value) } : {}),
+  ...(Array.isArray(sol?.solutions) ? { solutions: sol.solutions.map((x) => (typeof x === "string" ? mesanaStevila(x) : x)) } : {}),
+});
 // I-09: jedro kot druga, neodvisna sodba (server/scan-jedro.js; stikalo EVKLID_JEDRO_SKENER, privzeto izklopljeno)
 export async function verifyAiFull(text, sol0, opts = {}) {
   // Periodična decimalna števila (AUDIT-326): »0.(6)«, »0.\overline{6}« → točen ulomek. Zapis z oklepajem je lahko tudi
   // zmnožek s piko (»2.(3)« v nalogi, »1.5(2)« v odgovoru): koda sodi le, kadar vsa branja dajo isto.
-  const odg = periodicnoVOdgovoru(sol0);
+  const odg = periodicnoVOdgovoru(mesanOdgovor(sol0));
   const per = prepisi(text);
   if (!odg || !per.ok) return neSodi();
   if (!per.najdeno && !odg.zmnozek) return verifyAiFullBesedilo(text, odg.sol, opts);

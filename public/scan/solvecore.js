@@ -1946,7 +1946,7 @@ export function mesanaStevila(s) {
 // TeX razcepa → besedilo za preverjanje
 export function texToText(s) {
   let out = String(s)
-    .replace(/\\left|\\right/g, "")
+    .replace(/\\left|\\right/g, "").replace(/\\operatorname\{([a-z]+)\}/g, "\\$1") // \operatorname{arccot} (AUDIT-434)
     .replace(/\\big|\\Big/g, "")
     .replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "÷") // AUDIT-187: sicer ju spodnji \\[a-zA-Z]+ izbriše
     .replace(/\\pi/g, "π")
@@ -1964,8 +1964,8 @@ export function texToText(s) {
     if (out === before) break;
   }
   return out
-    .replace(/\\(sin|cos|tan|cot|ln|log|exp)\^\(([^()]*)\)\(([^()]*)\)/g, "$1($3)^($2)")
-    .replace(/\\(sin|cos|tan|cot|ln|log|exp)/g, "$1")
+    .replace(/\\(arcsin|arccos|arctan|arccot|sin|cos|tan|cot|ln|log|exp)\^\(([^()]*)\)\(([^()]*)\)/g, "$1($3)^($2)")
+    .replace(/\\(arcsin|arccos|arctan|arccot|sin|cos|tan|cot|ln|log|exp)/g, "$1") // krožne funkcije ohranijo ime (AUDIT-434)
     .replace(/[{}]/g, "")
     .replace(/\\[a-zA-Z]+/g, "");
 }
@@ -2177,14 +2177,16 @@ function solveDerivative(ast, v = "x") {
     problemTex: `f(${v}) = ${tex(ast)}`,
     answer: { tex: `f'(${v}) = ${ansTex}` },
     methods: [{ id: "rules", steps }],
-    graph: { exprs: [`f(x)=${toPlainExpr(ast, v)}`, `y=${texToText(ansTex).replaceAll(v, "x")}`] },
+    graph: { exprs: [`f(x)=${toPlainExpr(ast, v)}`, `y=${vX(texToText(ansTex), v)}`] },
     verified: ok,
     evidence: { holds: ok, how, complete: "na" },
   });
 }
 
+// spremenljivka → x za graf, a ne znotraj imen funkcij (AUDIT-433: »sqrt(t)« je bil »sqrx(x)«, »sin(s)« pa »xin(x)«)
+const vX = (s, v) => s.replace(/(arc(?:sin|cos|tan|cot)|sqrt|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|abs|pi)|[A-Za-z]/g, (m, fn) => (fn || m !== v ? m : "x"));
 function toPlainExpr(n, v) {
-  return texToText(tex(n)).replaceAll(v, "x");
+  return vX(texToText(tex(n)), v);
 }
 
 // ---------------------------------------------------------------------------
