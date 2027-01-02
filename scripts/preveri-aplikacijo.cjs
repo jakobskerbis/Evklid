@@ -26,6 +26,7 @@ const { pathToFileURL } = require("node:url");
 const playwright = require("playwright");
 const { tinyPdf, SAMPLE } = require("../test/fixtures/tiny-pdf.cjs");
 const { poslano, obvestiloIzgine } = require("./preverjanje/prijava-poslana.cjs");
+const { profilAliNeizvedeno, opisNapake } = require("./preverjanje/predpogoj.cjs");
 
 const ROOT = path.join(__dirname, "..");
 const args = process.argv.slice(2);
@@ -501,7 +502,7 @@ async function step(p, name, fn) {
     const at = await p
       .evaluate(() => `${[...document.querySelectorAll("main.view")].find((v) => !v.hidden)?.id || "brez pogleda"} ${document.body.className}`.trim())
       .catch(() => "?");
-    problem(`${p.label} ${name}`, `korak ni uspel: ${String(e.message).split("\n")[0].slice(0, 200)} [${at}]`);
+    problem(`${p.label} ${name}`, `korak ni uspel: ${opisNapake(e)} [${at}]`);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `NAPAKA-${p.label}-${name}.png`.replace(/[^\w.\-]+/g, "_")) }).catch(() => {});
     if (SHOTS) fs.writeFileSync(path.join(SHOTS, `NAPAKA-${p.label}-${name}.html`.replace(/[^\w.\-]+/g, "_")), await p.content().catch(() => ""));
   } finally {
@@ -1780,15 +1781,19 @@ async function feedback(p, label) {
 
 // Računalnik: »racunalnik« = vse (lokalno, matrika naprav, posnetki); CI teče hkrati »racunalnik-1« (profil Ana, OŠ)
 // in »racunalnik-2« (Ana samo z uvodom, nato profila SŠ in fakulteta, meni profila, izpiti), vsak s svojim strežnikom.
+// Del 3 je samo uvod: prvi profil za telefon, kadar ta teče sam (--samo telefon).
 async function desktop(browser, app, del = 0) {
   const p = await newPage(browser, false, "pc", app.base);
   p.db = app.db;
   await p.goto(app.base + "/");
   await step(p, "uvod-OS", () => onboard(p, "Ana", ["OSNOVNA_SOLA", "8. razred"]));
-  if (del !== 2) await desktopOS(p, app);
-  if (del !== 1) await desktopProfili(p);
+  if (del !== 3 && imaProfil(app, "računalnik")) {
+    if (del !== 2) await desktopOS(p, app);
+    if (del !== 1) await desktopProfili(p);
+  }
   await p.context().close();
 }
+const imaProfil = (app, del) => profilAliNeizvedeno(sqlite, app.db, del, problems);
 
 async function desktopOS(p, app) {
   await step(p, "naloga", () => practiceTopic(p, app.db));
@@ -2553,7 +2558,9 @@ async function tujJezik(browser, app, phone) {
     }
     await jezikZaslon(p, "uvod");
     await click(p, '#onboard-form button[type="submit"]', { wait: 300 });
+    await expectVisible(p, "#view-path #xp-card .hero", "učna pot po uvodu", 10000);
   });
+  if (!imaProfil(app, p.label)) return p.context().close();
   await step(p, "jezik-pot", async () => {
     await expectVisible(p, "#view-path #xp-card .hero", "učna pot", 10000);
     const st = await p.evaluate(async () => {
@@ -2609,15 +2616,8 @@ async function tujJezik(browser, app, phone) {
     if (JEZIK === "sl" && (!ONLY || ONLY === "racunalnik")) await desktop(browser, app);
     if (JEZIK === "sl" && ONLY === "racunalnik-1") await desktop(browser, app, 1);
     if (JEZIK === "sl" && ONLY === "racunalnik-2") await desktop(browser, app, 2);
-    if (JEZIK === "sl" && ONLY === "telefon") {
-      // Samo telefon (CI ga zažene hkrati z računalnikom): prvi profil, ki ga sicer ustvari del »računalnik«.
-      const p = await newPage(browser, false, "pc", app.base);
-      p.db = app.db;
-      await p.goto(app.base + "/");
-      await step(p, "uvod-OS", () => onboard(p, "Ana", ["OSNOVNA_SOLA", "8. razred"]));
-      await p.context().close();
-    }
-    if (JEZIK === "sl" && (!ONLY || ONLY === "telefon")) await phone(browser, app);
+    if (JEZIK === "sl" && ONLY === "telefon") await desktop(browser, app, 3);
+    if (JEZIK === "sl" && (!ONLY || ONLY === "telefon") && imaProfil(app, "telefon")) await phone(browser, app);
     if (JEZIK === "sl" && ACCOUNTS && (!ONLY || ONLY === "racuni")) {
       const acc = await startServer({ EVKLID_ACCOUNTS: "1" });
       await accounts(browser, acc);
