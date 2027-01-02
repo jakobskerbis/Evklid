@@ -2558,7 +2558,9 @@ async function tujJezik(browser, app, phone) {
     }
     await jezikZaslon(p, "uvod");
     await click(p, '#onboard-form button[type="submit"]', { wait: 300 });
+    await expectVisible(p, "#view-path #xp-card .hero", "učna pot po uvodu", 10000);
   });
+  if (!imaProfil(app, p.label)) return p.context().close();
   await step(p, "jezik-pot", async () => {
     await expectVisible(p, "#view-path #xp-card .hero", "učna pot", 10000);
     const st = await p.evaluate(async () => {

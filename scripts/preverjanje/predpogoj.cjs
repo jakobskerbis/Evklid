@@ -23,12 +23,12 @@ function profilAliNeizvedeno(sqlite, dbPath, del, problems) {
 
 // Napaka Playwrighta v eni vrstici. Prva vrstica sporočila pove samo »Timeout 5000ms exceeded«; kateri element je
 // korak čakal in kaj ga je zadrževalo, piše šele v njegovem dnevniku klicev (Call log).
-const ODVEC = /^(waiting for (locator|getBy)|waiting \d|retrying|attempting|scrolling|done scrolling|locator resolved|element is visible, enabled and stable|\d+ ×)/;
+const ODVEC = /^(waiting |retrying|attempting|scrolling|done scrolling|locator resolved to (?!hidden )|element is visible, enabled and stable)/;
 function opisNapake(e, najvec = 400) {
   const [prva, ...vrstice] = String(e?.message ?? e)
     .replace(/\u001b\[[\d;]*m/g, "")
     .split("\n")
-    .map((v) => v.trim().replace(/^- /, ""));
+    .map((v) => v.trim().replace(/^- /, "").replace(/^\d+ × /, ""));
   const cakal = vrstice.find((v) => /^waiting for (locator|getBy)/.test(v));
   if (!cakal) return prva.slice(0, 200);
   const ovira = vrstice.filter((v) => v && v !== "Call log:" && !ODVEC.test(v)).at(-1);

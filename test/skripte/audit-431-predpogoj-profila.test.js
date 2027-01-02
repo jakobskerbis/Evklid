@@ -21,11 +21,13 @@ try {
 
 const zazeni = (...zastavice) =>
   new Promise((resolve) => {
-    const c = spawn(process.execPath, ["--require", path.join(ROOT, "test/fixtures/uvod-brez-izbire.cjs"), "scripts/preveri-aplikacijo.cjs", ...zastavice], { cwd: ROOT });
+    const c = spawn(process.execPath, ["--require", path.join(ROOT, "test/fixtures/uvod-brez-izbire.cjs"), "scripts/preveri-aplikacijo.cjs", ...zastavice], { cwd: ROOT, detached: true });
     let izpis = "";
+    // Če bi se skripta kljub izpadu lotila celega obhoda, jo s strežnikom vred ustavimo (skupina procesov), test pa pokaže izpis.
+    const ura = setTimeout(() => process.kill(-c.pid, "SIGKILL"), 90000);
     c.stdout.on("data", (d) => (izpis += d));
     c.stderr.on("data", (d) => (izpis += d));
-    c.on("close", (koda) => resolve({ koda, izpis }));
+    c.on("close", (koda) => (clearTimeout(ura), resolve({ koda, izpis })));
   });
 
 for (const [del, ime] of [["telefon", "telefon"], ["racunalnik-1", "računalnik"]])
@@ -37,6 +39,15 @@ for (const [del, ime] of [["telefon", "telefon"], ["racunalnik-1", "računalnik"
     assert.match(napake[0], /^NAPAKA pc uvod-OS: .*#onboard-form \.lp-opt\[data-val="OSNOVNA_SOLA"\]/);
     assert.match(izpis, new RegExp(`^NEIZVEDENO ${ime}: `, "m"));
   });
+
+test("AUDIT-431: tudi v tujem jeziku je neuspel uvod ena napaka", { skip: !brskalnik && "ni Chromiuma", timeout: 120000 }, async () => {
+  const { koda, izpis } = await zazeni("--jezik", "en", "--samo", "telefon");
+  assert.equal(koda, 1, izpis);
+  const napake = izpis.split("\n").filter((v) => v.startsWith("NAPAKA "));
+  assert.equal(napake.length, 1, izpis);
+  assert.match(napake[0], /^NAPAKA tel-en jezik-uvod: /);
+  assert.match(izpis, /^NEIZVEDENO tel-en: /m);
+});
 
 test("AUDIT-431: o nadaljevanju odloča profil v bazi, ne izid koraka uvoda", (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "evklid-431-"));
@@ -65,6 +76,8 @@ test("AUDIT-431: opis napake pove izbirnik in oviro, kratke napake pusti take, k
     "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#a .b').first()\u001b[22m\n\u001b[2m    - locator resolved to <button>…</button>\u001b[22m\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div id=\"toast\">…</div> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n",
   );
   assert.equal(opisNapake(e), "locator.click: Timeout 5000ms exceeded; waiting for locator('#a .b').first(); <div id=\"toast\">…</div> intercepts pointer events");
+  const skrit = "a: Timeout.\n  - waiting for locator('#a') to be visible\n    16 × locator resolved to hidden <p id=\"a\"></p>\n";
+  assert.equal(opisNapake(new Error(skrit)), "a: Timeout; waiting for locator('#a') to be visible; locator resolved to hidden <p id=\"a\"></p>");
   assert.equal(opisNapake(new Error("ni vidno: učna pot")), "ni vidno: učna pot");
   assert.equal(opisNapake(new Error("x".repeat(500))).length, 200);
   assert.ok(opisNapake(new Error(`a\n  - waiting for locator('${"y".repeat(900)}')`)).length <= 400);
