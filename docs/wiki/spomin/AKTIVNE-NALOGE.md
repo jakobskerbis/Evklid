@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `46ba6f2bd8`. Vsebina nazadnje spremenjena: 2027-01-02 08:08 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `46ba6f2bd8`. Vsebina nazadnje spremenjena: 2027-01-02 08:09 UTC.
+
+## Razširi digitalni razred na ves Evklid
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
+- **Naročilo:** j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu novega in obstoječega, iz čim več perspektiv; naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost in UI/UX.
+- **Naslednji korak:** Sproti pošiljati najdbe po funkcijah iz sproti.md; na koncu poročilo v projektne datoteke.
+- **Veja:** `claude/obhod-digitalni-razred` na `1669de5326ed`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, za main, CI teče)
+- **Neizvedeno in znane napake:** 2027-01-02 08:01Z: Pravi obhod z AI uporabniki (naročnina) na j-jevem PC še ni tekel; pregledi po docs/pregled.md
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -17,14 +25,6 @@
 - **Naročilo:** Zvezek bere rokopis in riše natančno
 - **Naslednji korak:** Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
 - **Veja:** `a438` na `10628fffc20c`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
-
-## Razširi digitalni razred na ves Evklid
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
-- **Naročilo:** j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu novega in obstoječega, iz čim več perspektiv; naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost in UI/UX.
-- **Naslednji korak:** Prvi pravi obhod na j-jevem PC (Remote Control) z nekaj uporabniki; najdbe pošiljati sproti po funkcijah.
-- **Veja:** `claude/obhod-digitalni-razred` na `1b254da2b740`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, za main, CI teče)
-- **Neizvedeno in znane napake:** 2027-01-02 08:01Z: Pravi obhod z AI uporabniki (naročnina) na j-jevem PC še ni tekel; pregledi po docs/pregled.md
 
 ## Popravi nezanesljive teste v CI
 
