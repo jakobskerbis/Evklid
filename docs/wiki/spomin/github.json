@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1751,
+   "title": "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-vz5jiw"
+   }
+  },
+  {
    "number": 1733,
    "title": "Bump the npm-minor-patch group across 1 directory with 6 updates",
    "draft": false,

@@ -1,16 +1,17 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:15 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:19 UTC.
 
-- **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
+- **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 24.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 25.
 
 ## Niti
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Berem sim/ in popisujem funkcije aplikacije. | Nov način sim: AI uporabniki v brskalniku (Playwright) po katalogu funkcij, samodejna preverjanja dostopnosti, poročilo s predlogi. | 2027-01-02 07:19Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1728 (AUDIT-371, zaokroževanja): drugi neodvisni pregled; kvantni-plini in kristalne-strukture: neodvisni pregled; linearna-vezja in izmenicni-tok: skici narejeni | #1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11 | 2027-01-02 07:15Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Novih 29 najdb ChatGPT (AUDIT-425–453) je ponovljenih in vpisanih; skupaj s 420–424 čakajo na kartico j (2. 1. 2027). | Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalkulator 420, 423, 424, 429, 435, 442, 444, 453; Zvezek 421, 438, 440, 451; testi 431; ostalo ta … | 2027-01-02 05:40Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | nič ne teče | čakam nove odobrene najdbe iz niti revizije | 2027-01-01 15:07Z |
