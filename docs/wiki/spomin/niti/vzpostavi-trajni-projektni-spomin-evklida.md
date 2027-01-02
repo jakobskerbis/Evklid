@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: d2753be56f1d
+commit: "8d74d2f29731"
 pr: ["1705", "1738", "1759"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T08:39Z
+posodobljeno: 2027-01-02T09:34Z
 prebral: 2027-01-02T08:32Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,11 +26,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-PR #1759: ADR-000168 in uskladitev vseh pravil; čaka CI
+PR #1759 pregledan in je bil zelen; po vrsti koordinatorja čaka, da skener sporoči združitev #1755
 
 ## Naslednji korak
 
-Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027
+Ko je #1755 v main: uskladi, zelen CI, združi #1759, sporoči niti »Naredi zvezek, ki bere in riše natančno« (#1761), objavi spletni wiki
 
 ## Navodila j v tej niti
 
