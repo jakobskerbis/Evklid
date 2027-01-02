@@ -176,7 +176,7 @@
 "Število, ki ima desno od mesta zaokroževanja števko 5, se zaokroži navzgor – tudi to šteje.":"A number with the digit 5 to the right of the rounding place is rounded up, so this counts too.",
 "Na to število se zaokrožijo števila od polovice mesta nižje do polovice mesta višje.":"The numbers that round to this number go from half a place value below it to half a place value above it.",
 "To število se zaokroži že navzgor, na naslednjo vrednost.":"This number already rounds up, to the next value.",
-"Na $⟨1⟩$ se zaokrožijo števila od pol enote pod njim do pol enote nad njim (pol od $⟨2⟩$ je $⟨3⟩$). Spodnja meja še šteje, zgornja pa ne več.":"Numbers from half a unit below $⟨1⟩$ up to half a unit above it round to $⟨1⟩$ (half of $⟨2⟩$ is $⟨3⟩$). The lower limit still counts, but the upper one does not.",
+"Na $⟨1⟩$ se zaokrožijo števila od pol enote pod njim do pol enote nad njim (pol od $⟨2⟩$ je $⟨3⟩$). Spodnja meja še šteje, zgornja pa ne več.":"Numbers from half a unit below $⟨1⟩$ up to half a unit above it are rounded to this value (half of $⟨2⟩$ is $⟨3⟩$). The lower limit still counts, but the upper one does not.",
 "\\text{zaokroženo: } ⟨1⟩":"\\text{rounded: } ⟨1⟩",
 "\\text{mesto: ⟨1⟩}":"\\text{rounded to the nearest: ⟨1⟩}",
 "\\text{⟨1⟩ število}":"\\text{⟨1⟩ number}",
