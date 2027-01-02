@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1754,
+   "title": "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-oq9k7t-a438"
+   }
+  },
+  {
    "number": 1753,
    "title": "Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450)",
    "draft": false,

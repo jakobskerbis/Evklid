@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:36 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:40 UTC.
+
+## Naredi zvezek, ki bere in riše natančno
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
+- **Naročilo:** Zvezek bere rokopis in riše natančno
+- **Naslednji korak:** Ko CI 21/21, behind 0, clean: squash merge (ločen klic); SHA niti revizije
+- **Veja:** `a438` na `4b8ee2a14296`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -40,13 +47,6 @@
 - **Naslednji korak:** čakam nove odobrene najdbe iz niti revizije
 - **Veja:** `claude/project-thread-nlvj2s-n16` na `f6bd13279cbc`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (zaprt brez združitve), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (zaprt brez združitve), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (zaprt brez združitve), [#1709](https://github.com/jakobskerbis/Evklid/pull/1709) (združen 30. 12. 2026), [#1711 združen e9b8ef06](https://github.com/jakobskerbis/Evklid/pull/1711 združen e9b8ef06), [#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče](https://github.com/jakobskerbis/Evklid/pull/1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče), [#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče](https://github.com/jakobskerbis/Evklid/pull/1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče)
 - **Neizvedeno in znane napake:** 2027-01-01 15:07Z: register (obstoječe): poenostavi(sqrt(x^2-1)) pogoj x ≥ −1, x ≥ 1; (√(1−x²)+x)/(…) napačno območje; inverz([[1/(sqrt(x)+1);0];[0;1]]) še x ≠ 1 2026-12-31 16:36Z: register: sqrt(x−1)=−1e-8 da x≈1 (meja plavajoče vejice); t(1).inv(1e-300) napačen (betaI podkoračitev) 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v …
-
-## Naredi zvezek, ki bere in riše natančno
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
-- **Naročilo:** Zvezek bere rokopis in riše natančno
-- **Naslednji korak:** Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
-- **Veja:** `a405` na `344d1a58afd9`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## UI/UX
 
@@ -111,6 +111,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1754](https://github.com/jakobskerbis/Evklid/pull/1754) Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) · veja `claude/project-thread-oq9k7t-a438`
 - [#1753](https://github.com/jakobskerbis/Evklid/pull/1753) Ustno, angleške strani, kartice, polna shramba, angleški učbenik (AUDIT-422, 439, 441, 445, 450) · veja `claude/project-thread-onj59l-n539-razno`
 - [#1752](https://github.com/jakobskerbis/Evklid/pull/1752) Deset popravkov nalog v Vadnici (AUDIT-426, 427, 430, 432, 443, 446–449, 452) · veja `claude/project-thread-onj59l-n539-vadnica`
 - [#1751](https://github.com/jakobskerbis/Evklid/pull/1751) Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) · veja `claude/project-thread-vz5jiw`
