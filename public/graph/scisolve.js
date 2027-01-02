@@ -51,8 +51,11 @@ const decTex = (v, comma, mode = "auto", dec = 6, cisti = clean) => {
 };
 /** Število v TeX: točna oblika (ulomek, koren, π) ≈ decimalno, sicer decimalni zapis. */
 export function numberTex(v, comma = true, mode = "auto", dec = 6) {
-  const ex = exactTex(dec > 6 ? v : clean(v));
-  return ex ? `${ex} \\approx ${decTex(v, comma, mode, dec)}` : decTex(v, comma, mode, dec);
+  // 10⁻¹⁰ ali 10⁻²¹ ni šum okoli 0 (clean bi dal 0, Zvezek »= 0«); vrednost je že počiščena v analyze (AUDIT-420)
+  const majhno = v !== 0 && Math.abs(v) < 1e-9;
+  const ex = exactTex(dec > 6 || majhno ? v : clean(v));
+  const d = decTex(v, comma, mode, dec, majhno ? (x) => x : clean);
+  return ex ? `${ex} \\approx ${d}` : d;
 }
 // Toliko decimalk (vsaj 6, največ 15), da se različne rešitve v zapisu razlikujejo (0,1 in 0,1000001)
 function decimalsFor(xs) {
