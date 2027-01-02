@@ -48,7 +48,7 @@ podnapis: Odebeljeno: dodatna pot spodnjega žarka
 
 $$2d\sin\theta = n\lambda, \qquad n = 1, 2, 3, \dots$$
 
-**Izpeljava.** Spodnji žarek opravi daljšo pot. Pravokotnici z zgornjega atoma na spodnji žarek odrežeta dva odseka z dolžino $d\sin\theta$. Skupna razlika poti je $2d\sin\theta$. Za ojačitev je večkratnik valovne dolžine. $\blacksquare$
+**Izpeljava.** Spodnji žarek opravi daljšo pot. Pravokotnici z zgornjega atoma na spodnji žarek odrežeta dva odseka z dolžino $d\sin\theta$. Skupna razlika poti je $2d\sin\theta$. Valova sta v fazi natanko tedaj, ko je ta razlika večkratnik valovne dolžine. $\blacksquare$
 
 Ker je $\sin\theta \le 1$, vrha ni, če je $\lambda > 2d$. Detektor meri kot med podaljškom vpadnega in odbitim žarkom, to je $2\theta$.
 
@@ -106,11 +106,11 @@ $$\Delta\vec k = \vec G$$
 
 Pri elastičnem sipanju in $\vec G \ne 0$ je to enakovredno Braggovemu zakonu za ravnine, pravokotne na $\vec G$.
 
-**Dokaz.** Prvi del je definicija recipročne mreže. Za drugi del narišemo enakokraki trikotnik iz $\vec k$, $\vec k'$ in $\vec G$. Kot med $\vec k$ in $\vec k'$ je $2\theta$, zato je $\lvert\vec G\rvert = 2\cdot\frac{2\pi}{\lambda}\sin\theta$. Dolžina $\vec G$ je $n$-kratnik najkrajšega recipročnega vektorja v tej smeri, $\frac{2\pi n}{d}$. Izenačimo in dobimo $2d\sin\theta = n\lambda$. Simetrala trikotnika je vzporedna z ravninami, zato je »odbojni« kot enak vpadnemu. Vsi koraki veljajo tudi v obratni smeri. $\blacksquare$
+**Dokaz.** Prvi del je definicija recipročne mreže. Za drugi del narišemo enakokraki trikotnik iz $\vec k$, $\vec k'$ in $\vec G$. Kot med $\vec k$ in $\vec k'$ je $2\theta$, zato je $\lvert\vec G\rvert = 2\cdot\frac{2\pi}{\lambda}\sin\theta$. Dolžina $\vec G$ je $n$-kratnik najkrajšega recipročnega vektorja v tej smeri, $\frac{2\pi n}{d}$. Izenačimo in dobimo $2d\sin\theta = n\lambda$. Simetrala kota med $\vec k$ in $\vec k'$ je vzporedna z ravninami, zato je »odbojni« kot enak vpadnemu. Vsi koraki veljajo tudi v obratni smeri. $\blacksquare$
 
 Red $n$ navadno skrijemo v indekse: drugi red na $(111)$ zapišemo kot odboj $222$. Tedaj je vedno $2d_{hkl}\sin\theta = \lambda$.
 
-**Ewaldova krogla** je Lauejev pogoj na sliki. Vektor $\vec k$ narišemo tako, da se konča v izhodišču recipročne mreže, in okrog njegovega začetka krožnico s polmerom $\lvert\vec k\rvert$. Ojačanje dobimo za vsako točko mreže, ki leži na njej.
+**Ewaldova krogla** je Lauejev pogoj na sliki. Vektor $\vec k$ narišemo tako, da se konča v izhodišču recipročne mreže, in okrog njegovega začetka kroglo s polmerom $\lvert\vec k\rvert$ (v ravninskem prerezu krožnico). Ojačanje dobimo za vsako točko mreže, ki leži na njej.
 
 :::risba skica
 opis: Kvadratna recipročna mreža. Krožnica s središčem S gre skozi izhodišče mreže 0 in še skozi eno mrežno točko G, dve mesti levo in eno navzgor. Vektor k kaže od S do izhodišča, vektor k' od S do točke G, vektor G od izhodišča do točke G. Druge točke niso na krožnici.
@@ -153,7 +153,7 @@ Pri naključno izbranem $\vec k$ na krogli navadno ni nobene točke razen izhodi
 
 Pri Lauejevi metodi kristal miruje, svetloba pa vsebuje zvezen pas valovnih dolžin.
 
-Pri prahu so med zrni zastopane vse smeri. Točka $\vec G$ se razleze v kroglo, uklonjeni žarki tvorijo stožce, katerih plašč oklepa z vpadnim žarkom kot $2\theta$.
+Pri prahu so med zrni zastopane vse smeri. Točka $\vec G$ se zato razleze po površini krogle s polmerom $\lvert\vec G\rvert$. Uklonjeni žarki tvorijo stožce; plašč vsakega oklepa s podaljškom vpadnega žarka kot $2\theta$.
 
 ### Strukturni faktor: kateri vrhovi res so
 
@@ -210,9 +210,9 @@ podnapis: Črtkano dovoli Braggov zakon, polno preživi strukturni faktor; viši
 :::
 
 :::premisli
-Kristal $\mathrm{KCl}$ ima enako strukturo kot $\mathrm{NaCl}$, iona $\mathrm{K^+}$ in $\mathrm{Cl^-}$ imata oba po $18$ elektronov. Prah posnamemo dvakrat z enako valovno dolžino: z rentgensko svetlobo in s curkom nevtronov. Nevtroni se v tem kristalu sipljejo na *jedrih*; amplituda sipanja je pri kloru približno $2{,}6$-krat tolikšna kot pri kaliju, predznak je enak. Ali se legi vrhov $111$ in $200$ med posnetkoma razlikujeta? V katerem posnetku je $111$ bolj opazen?
+Kristal $\mathrm{KCl}$ ima enako strukturo kot $\mathrm{NaCl}$, iona $\mathrm{K^+}$ in $\mathrm{Cl^-}$ imata oba po $18$ elektronov. Prah posnamemo dvakrat z enako valovno dolžino: z rentgensko svetlobo in s curkom nevtronov. Tudi nevtroni se vedejo kot valovanje, v tem kristalu pa se sipljejo na *jedrih*. Formula za $F_{hkl}$ ostane enaka, le $f_j$ je zdaj amplituda sipanja na jedru in ni povezan s številom elektronov. Pri kloru je približno $2{,}6$-krat tolikšna kot pri kaliju, predznak je enak. Ali se legi vrhov $111$ in $200$ med posnetkoma razlikujeta? V katerem posnetku je $111$ bolj opazen?
 ---
-Legi sta enaki: določata ju mreža in valovna dolžina, ne to, kaj valove siplje. Jakosti nista. Pri lihih indeksih se prispevka obeh vrst atomov odštejeta, pri sodih seštejeta. Za rentgensko svetlobo sta skoraj enaka, zato $111$ skoraj izgine. Za nevtrone ostane $\lvert F_{111}\rvert^2 : \lvert F_{200}\rvert^2 \approx \left(\frac{2{,}6 - 1}{2{,}6 + 1}\right)^2 \approx 0{,}2$, zato je $111$ v nevtronskem posnetku dobro viden.
+Legi sta enaki: določata ju mreža in valovna dolžina, ne to, kaj valove siplje. Jakosti nista enaki. Pri lihih indeksih se prispevka obeh vrst atomov odštejeta, pri sodih seštejeta. Za rentgensko svetlobo sta skoraj enaka, zato $111$ skoraj izgine. Za nevtrone ostane $\lvert F_{111}\rvert^2 : \lvert F_{200}\rvert^2 \approx \left(\frac{2{,}6 - 1}{2{,}6 + 1}\right)^2 \approx 0{,}2$, zato je $111$ v nevtronskem posnetku dobro viden.
 :::
 
 ## Rešeni primeri
@@ -388,7 +388,7 @@ a) Izpelji, kako široka je interferenčna črta zrna z $N$ vzporednimi ravninam
 2. Vrh je pri $\varphi = 2\pi n$, prva ničla pa pri $\varphi = 2\pi n + \frac{2\pi}{N}$. Iz $\Delta\varphi = \frac{4\pi d\cos\theta}{\lambda}\,\Delta\theta$ sledi $\Delta\theta = \frac{\lambda}{2Nd\cos\theta}$.
 3. Širina vrha, merjena z $2\theta$, je približno $\beta = 2\Delta\theta$. Z debelino zrna $L = Nd$ je
    $$\beta \approx \frac{\lambda}{L\cos\theta}$$
-   To je razdalja od vrha do prve ničle. Širina na polovici višine je pri veliki vsoti $0{,}89$-krat tolikšna; z oblikami zrn se ta faktor nekoliko spreminja. Za oceno vzamemo $1$.
+   To je razdalja od vrha do prve ničle. Širina na polovici višine je pri velikem $N$ $0{,}89$-krat tolikšna; z oblikami zrn se ta faktor nekoliko spreminja. Za oceno vzamemo $1$.
 4. b) $\beta = 0{,}50^\circ \approx 0{,}00873\,\mathrm{rad}$, $\cos14{,}22^\circ \approx 0{,}9694$. Zato $L \approx \dfrac{0{,}15406}{0{,}00873 \cdot 0{,}9694} \approx 18{,}2$ (v $\mathrm{nm}$), to je $58$ ravnin $(111)$.
 5. c) Ne drži. Širina je obratno sorazmerna z $N$: več ravnin da ožji in višji vrh. Vrednost $18\,\mathrm{nm}$ je ocena: s faktorjem $0{,}89$ bi dobili $16\,\mathrm{nm}$, vrh pa širijo tudi neenakomerne napetosti v zrnih.
 
