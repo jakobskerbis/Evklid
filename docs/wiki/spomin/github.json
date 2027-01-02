@@ -292,6 +292,7 @@
   "Lekciji: linearna vezja, izmenični tok (UL FMF), slovensko in angleško (#1763)",
   "15 popravkov iz revizije: naloge v Vadnici, ustno, angleške strani, kartice, polna shramba (AUDIT-422, 426, 427, 430, 432, 439, 441, 443, 445–450, 452) (#1752)",
   "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)",
-  "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)"
+  "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)",
+  "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)"
  ]
 }

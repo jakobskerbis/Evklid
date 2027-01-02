@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c50105106b`. Vsebina nazadnje spremenjena: 2027-01-02 10:59 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c50105106b`. Vsebina nazadnje spremenjena: 2027-01-02 11:09 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 2 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
@@ -9,6 +9,7 @@
 
 ## Združeno, a še ne objavljeno
 
+- Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)
 - Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)
 - Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)
 - 15 popravkov iz revizije: naloge v Vadnici, ustno, angleške strani, kartice, polna shramba (AUDIT-422, 426, 427, 430, 432, 439, 441, 443, 445–450, 452) (#1752)
@@ -23,6 +24,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 34 popravkov AUDIT-420–453 je v main (#1751, #1752, #1754, #1755, #1757). #1764 (AUDIT-459, 460, 465) je pregledan in zelen, čaka na konec vrste združitev. | 3. 1. ob 6.37 preverjanje na evklid.app in ZAKLJUČENO v registru; združitev #1764 za #1760; register za 454–458 in 461–464, ko lastniki združijo. | 2027-01-02 11:09Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1759 združen (c50105106), vrsta predana Zvezku (#1761), spletni wiki osvežen | Četrtek 7. 1. 2027: pregled; v varčnem načinu (ADR-000169) samo najnujnejše, prevzemi ADR-000169; brez drugega novega dela | 2027-01-02 10:59Z |
 | [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md) | DEJAVNA | Veja claude/popravki-obhoda-2027-01-02 (lokalno): računi, zaklep laboratorija, geslo-dialog, fokus, glava/zavihki/lekcija/3D pri 200 % | Igre (filtri, razlaga), nastavitve videza, AUDIT-464 na ločeni veji, testi, PR | 2027-01-02 10:06Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | PR #1765 odprt (AUDIT-456, 457, 458), na main po #1752; neodvisen pregled opravljen, ciljni testi zeleni, CI teče. Združitev brez kartice: ADR-000168. | Počakaj, da je #1762 v main, uskladi, zelen CI, združi; PR in SHA koordinatorju in niti revizije. | 2027-01-02 10:05Z |
@@ -31,7 +33,6 @@
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1763 (linearna vezja, izmenični tok) čaka CI; rentgenska-difrakcija in fononi: neodvisni pregled; pasovna-struktura in diode: pisanje | združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej | 2027-01-02 09:26Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | PR #1762: AUDIT-461, 462, 463 (nit revizije 2. 1. 08:33 UTC; pravilo j »Razširjeni seznam (1–6)« po koordinatorju, NEPREVERJENO v odločitvah); pregled FAIL popravljen, potrditev … | zelen CI, zacni, združitev, SHA niti revizije; nato AUDIT-455 (cal 4,184/4,1868) po PR niti Zvezek za AUDIT-454 (dogovor: smem spremeniti le presodiKorak v evklid-racun.js in test) | 2027-01-02 09:07Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | AUDIT-431: #1751 je združen 2. 1. 2027 (main 56ba838f4), pregled opravljen, tri P3 popravljene, 21 preizkusov zelenih. Isti izpad: prej 26 napak v 124 s, zdaj 1 v okoli 14 s … | 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši … | 2027-01-02 07:47Z |
-| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | j 2. 1.: »Popravi vseh 34« (AUDIT-420–453). Moja PR #1752 (Vadnica) in #1753 (ustno, angleške strani, kartice, polna shramba) v neodvisnem pregledu; ostale najdbe popravljajo … | Popravki po pregledu, združitev ob zelenih testih brez kartice, po nočni objavi preverjanje na evklid.app in ZAKLJUČENO v registru. | 2027-01-02 07:36Z |
 | [UI/UX](niti/ui-ux.md) | DEJAVNA | Meritev Sonneta 5.6 stoji: zagon 53108696731 (1. 1. 2027) padel, dobroimetje API porabljeno (block.creditOut), ocenjenih 0/20, dejanski strošek 0 $, knjiga je zaračunala mejo 1,5 … | j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $ | 2027-01-01 07:47Z |
 | [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md) | DEJAVNA ⚠️ zastarel zapis | #1698 (manj kartic) je združen; odprtega dela ni | Ob novem trajnem navodilu j ga zapiši z ukazom odlocitev (velja takoj za oba profila); 6. 1. ob 9.00 naslednji tedenski krog 3D kosti (#587, NE ZDRUŽI) | 2026-12-31 09:55Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA ⚠️ zastarel zapis | AUDIT-389 popravljen, PR #1732 združen 31. 12.; objava v noči na 1. 1. | 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji | 2026-12-31 09:11Z |
