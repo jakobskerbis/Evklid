@@ -1935,7 +1935,7 @@ function factorRest(p, steps) {
 // Samo celo število tik pred številskim pravim ulomkom; ne za eksponent ali indeks (x^2\frac{1}{2}), decimalno število,
 // črko, zaklepaj ali »1 000/…« (tisočice). Učenčeva vrstica ostane nejasna (sodba-koraka.js value, pregled #976).
 const MESANO_TEX = /(?<![\w.,^_}\])\\])(\d+)\s*\\[dt]?frac\s*\{\s*([1-9]\d*)\s*\}\s*\{\s*(\d+)\s*\}/g;
-const MESANO = /(?<![\w.,^_)\]}*/])(\d+) +([1-9]\d{0,1})\s*\/\s*(\d+)(?![\d.,/^!(])/g;
+const MESANO = /(?<![\w.,^_)\]}*/])(\d+) +([1-9]\d{0,1})\s*\/\s*(\d+)(?![\d./^!(]|,\d)/g; // »(1 1/2, ∞)« (AUDIT-425)
 export function mesanaStevila(s) {
   const prav = (b, c) => Number(b) < Number(c);
   return String(s ?? "")

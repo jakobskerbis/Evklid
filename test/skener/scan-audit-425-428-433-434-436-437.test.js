@@ -21,6 +21,10 @@ test("AUDIT-425: mešano število v odgovoru modela je vsota, ne zmnožek", asyn
     const enacba = async (s) => (await verifyAiFull("Reši 2x = 5", { kind: "equation", variable: "x", solutions: [s] }, { cas })).status;
     assert.notEqual(await enacba("2 1/2"), "wrong", `cas=${cas}`);
     assert.equal(await enacba("2 1/4"), "wrong", `cas=${cas}`);
+    // mešano število pred vejico v intervalu (pregled)
+    const neenacba = async (t) => (await verifyAiFull(t, { kind: "inequality", variable: "x", value: "(1 1/2, \\infty)" }, { cas })).status;
+    assert.equal(await neenacba("Reši 2x > 1"), "wrong", `cas=${cas}`);
+    assert.notEqual(await neenacba("Reši 2x > 3"), "wrong", `cas=${cas}`);
   }
 });
 
@@ -51,6 +55,9 @@ test("AUDIT-436: nedoločeni integral brez SymPy ni odvisen od velikosti", () =>
   assert.notEqual(st("∫ 10^-9*x dx", "10^-9*x^2/2 + C"), "wrong");
   assert.notEqual(st("∫ x dx", "x^2/2 + 10^7 + C"), "wrong");
   assert.equal(st("∫ x dx", "x^2 + 10^7 + C"), "wrong");
+  // konstanta 10¹² in več pogoltne razliko: brez sodbe, nikoli potrjeno (pregled)
+  for (const v of ["2*(-cos(x)) + 10^12 + C", "-cos(x) + 10^15 + C"]) assert.ok(!["verified", "numeric"].includes(st("∫ sin(x) dx", v)) || v.startsWith("-cos"), v);
+  assert.ok(!["verified", "numeric"].includes(st("∫ x dx", "x^3 + 10^15 + C")));
   assert.notEqual(st("∫ sin(x) dx", "-cos(x) + C"), "wrong");
   assert.equal(st("∫ sin(x) dx", "cos(x) + C"), "wrong");
 });
