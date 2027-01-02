@@ -11,6 +11,7 @@ import { blindIndex } from "../../server/varnost/crypto-polje.js";
 const RAZLICNE = [
   ["Pretvori 1 mW v W.", "Pretvori 1 MW v W."], ["Convert 1 MN to N.", "Convert 1 mN to N."], ["1 mW v W", "1 MW v W"], ["Koliko W je $5\\,\\mathrm{mW}$?", "Koliko W je $5\\,\\mathrm{MW}$?"],
   ["Koliko g je 5 Mg?", "Koliko g je 5 mg?"], ["Kaj pomeni oznaka v?", "Kaj pomeni oznaka V?"], ["Kaj je $T$?", "Kaj je $t$?"], ["Kaj je Co?", "Kaj je CO?"], ["Kaj je $\\Delta$?", "Kaj je $\\delta$?"],
+  ["Koliko g je $5$ Mg?", "Koliko g je $5$ mg?"], ["$5\\,\\text{Mg}$ v kg", "$5\\,\\text{mg}$ v kg"], ["$5~\\mathrm{Mm}$ v m", "$5~\\mathrm{mm}$ v m"], ["10³ Mg v g", "10³ mg v g"], ["Pretvori Mg v kg.", "Pretvori mg v kg."],
 ];
 const ENAKE = [
   ["Kaj je ulomek?", "kaj je Ulomek!"], ["V katerem letu je padel zid?", "v katerem letu je padel zid"], ["KAJ JE FOTOSINTEZA?", "Kaj je fotosinteza"], ["Kaj je celica? V čem se razlikuje od tkiva?", "kaj je celica? v čem se razlikuje od tkiva"],

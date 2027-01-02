@@ -714,7 +714,7 @@
   "off.pending": "Offline megoldott válaszok várnak elküldésre ({n}).",
   "off.synced": "Elküldött offline válaszok: {n}.",
   "off.skipped": "Már nem ellenőrizhető, ezért nem számító offline válaszok: {n}.",
-  "off.storageFull": "Nincs több hely az eszközön, ezért a válaszod nem lett elmentve, és nem számít. Próbáld újra, amikor ismét online vagy.",
+  "off.storageFull": "Nincs több hely az eszközön, ezért a válaszod nem lett elmentve, és nem számít. Amikor ismét online vagy, nyiss meg egy új feladatot.",
   "off.xpLater": "XP kapcsolódáskor",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Aktív tanulók: {active} · átlagosan {avg} € tanulónként · {msg} € válaszonként · becslés az egész hónapra: {proj} €",

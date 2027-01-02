@@ -23,18 +23,19 @@ const clean = (s, max) =>
 // samo črko oziroma ukazom TeX; sicer ločilo.
 const FAKULTETA = /([\p{N})\]}$|]|\\[A-Za-z]+|(?<!\p{L})\p{L}) ?(!+)$/u;
 // Velikost črk loči enote, oznake in formule (»1 mW« in »1 MW«, »v« in »V«, »Co« in »CO«), zato tam ostane (AUDIT-445):
-// velika črka sredi besede, ena sama črka, ki ne začne povedi, kratka enota za številom (»5 Mg«) in ukaz TeX (»\Delta«).
+// velika črka sredi besede, ena sama črka, ki ne začne povedi, kratka enota za številom (»5 Mg«), enote Mg, Mm, Ms, Pg, Pm, Ps in ukaz TeX (»\Delta«).
 // Začetnica navadne besede in vprašanje, napisano samo z velikimi črkami, ne štejeta.
 const BESEDA = /(\\)?(?<!\p{L})\p{L}+/gu;
 function maleCrke(s) {
   if (!/\p{Ll}/u.test(s) && /\p{Lu}{4}/u.test(s)) return s.toLowerCase();
   return s.replace(BESEDA, (b, tex, i) => {
-    const pred = s.slice(Math.max(0, i - 12), i);
+    const pred = s.slice(Math.max(0, i - 16), i);
     const ostane =
       tex ||
       /\p{Lu}/u.test(b.slice(1)) ||
       (b.length === 1 && !(/(?:^|[.?!]\s*)$/.test(pred) && /^\s+\p{L}/u.test(s.slice(i + 1)))) ||
-      (b.length <= 3 && /\d[\s\\,]*(?:\\mathrm\{)?$/.test(pred));
+      /^(?:Mg|Mm|Ms|Pg|Pm|Ps)$/.test(b) ||
+      (b.length <= 3 && /[\d⁰¹²³⁴-⁹][\s\\,;~$}]*(?:\\(?:mathrm|text|rm)\s?\{?)?$/.test(pred));
     return ostane ? b : b.toLowerCase();
   });
 }
@@ -51,8 +52,8 @@ export const normCard = (front) => {
 };
 
 // Enkratni preračun ključev kartic, shranjenih pred AUDIT-445 (»1 MW« je imela ključ »1 mw«) ali pred AUDIT-383 (»4!« je
-// imela ključ »4«): teče ob odprtju baze, pred prvim novim vpisom. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo. Če ima učenec isto kartico že dvakrat (menjava
-// ključa šifriranja), druga dobi ključ s svojo številko, kot v encryptionSteps (server/varnost/zasebnost.js). Neberljive
+// imela ključ »4«): teče ob odprtju baze, pred prvim novim vpisom. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo.
+// Če ima učenec isto kartico že dvakrat (menjava ključa šifriranja), druga dobi ključ s svojo številko, kot v encryptionSteps (server/varnost/zasebnost.js). Neberljive
 // kartice (ključ šifriranja manjka) pusti in poskusi ob naslednjem zagonu. Po vrnitvi na starejšo različico kode pred novo
 // objavo izbriši vrstico kv »kartice_norm_crke«, da se preračunajo tudi vmes dodane kartice.
 export function preracunajKljuceKartic(db) {

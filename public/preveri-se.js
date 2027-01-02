@@ -215,11 +215,11 @@ const normUnit = (u) =>
  * token obe branji, AUDIT-422); »10.000« je v angleščini deset in ne deset tisoč, zato pika postane decimalna vejica
  * (AUDIT-407); »0,4« in »0.4« ostaneta. Oznaka pred enačajem (»x = 10.000«) ne moti. Isti niz gre tudi strežniku, da sodi enako.
  */
+const EN_STEVILO = String.raw`(?:[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?|[1-9]\d{0,2}\.\d{3})(?![\d.,])`;
+const EN_VNOS = new RegExp(String.raw`^((?:[^\d+\-.,=]{0,12}=)?\s*[+−-]?\s*(?:\d{1,15}\s*/\s*)?)(${EN_STEVILO})(\s*/\s*)?(${EN_STEVILO})?`);
+const izAngleskega = (x) => x.replace(/,/g, "").replace(".", ",");
 export const vnosAngleski = (s) =>
-  String(s ?? "").replace(
-    /^((?:[^\d+\-.,=]{0,12}=)?\s*[+−-]?\s*)(?:([1-9]\d{0,2}(?:,\d{3})+)(\.\d+)?|([1-9]\d{0,2})\.(\d{3}))(?![\d.,])/,
-    (_, pred, tisocice, dec = "", celi, tri) => pred + (tisocice ? tisocice.replace(/,/g, "") + dec.replace(".", ",") : `${celi},${tri}`),
-  );
+  String(s ?? "").replace(EN_VNOS, (_, pred, a, crta = "", b = "") => pred + izAngleskega(a) + crta + izAngleskega(b));
 const fmt = (x) => String(Number(x.toPrecision(10))).replace(".", ",").replace("-", "−");
 const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ? { remark } : {}) });
 

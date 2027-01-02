@@ -39,3 +39,7 @@ test("AUDIT-422: vejica za tisočice v angleščini ima eno samo branje", () => 
   assert.equal(checkNumber(c, "2,400 W").ok, true);
   assert.equal(checkNumber(c, "2.4").ok, false);
 });
+
+test("AUDIT-422: tisočice tudi v imenovalcu ulomka", () => {
+  for (const [v, x] of [["1,000/3,000", "1000/3000"], ["1,500 / 2,000", "1500 / 2000"], ["1/2,500", "1/2500"], ["10.000/3", "10,000/3"], ["2,400 m/s", "2400 m/s"], ["3/4", "3/4"]]) assert.equal(vnosAngleski(v), x, v);
+});

@@ -1049,7 +1049,7 @@ export default {
   "off.pending": "Odgovori, oddani brez povezave, čakajo na pošiljanje ({n}).",
   "off.synced": "Poslani odgovori, oddani brez povezave: {n}.",
   "off.skipped": "Odgovori brez povezave, ki jih ne moremo več preveriti in ne štejejo: {n}.",
-  "off.storageFull": "Na napravi ni več prostora, zato odgovor ni shranjen in ne šteje. Poskusi znova, ko boš spet na spletu.",
+  "off.storageFull": "Na napravi ni več prostora, zato odgovor ni shranjen in ne šteje. Ko boš spet na spletu, odpri novo nalogo.",
   "off.xpLater": "XP ob povezavi",
   // grafični kalkulator (public/graph/)
   "nav.graph": "Kalkulator",
