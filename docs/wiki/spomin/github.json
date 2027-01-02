@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1762,
+   "title": "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-n461"
+   }
+  },
+  {
    "number": 1761,
    "title": "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454)",
    "draft": false,
@@ -254,19 +262,26 @@
   "1452": "združen 10. 12. 2026",
   "1669": "združen 30. 12. 2026",
   "1677": "združen 30. 12. 2026",
+  "1683": "zaprt brez združitve",
   "1685": "združen 25. 12. 2026",
   "1688": "združen 29. 12. 2026",
   "1692": "združen 29. 12. 2026",
   "1696": "združen 30. 12. 2026",
   "1697": "združen 30. 12. 2026",
+  "1699": "zaprt brez združitve",
   "1700": "združen 30. 12. 2026",
   "1701": "združen 30. 12. 2026",
   "1702": "združen 30. 12. 2026",
+  "1703": "zaprt brez združitve",
   "1705": "združen 30. 12. 2026",
   "1708": "združen 30. 12. 2026",
+  "1709": "združen 30. 12. 2026",
+  "1711": "združen 30. 12. 2026",
+  "1712": "združen 30. 12. 2026",
   "1715": "združen 30. 12. 2026",
   "1718": "združen 30. 12. 2026",
   "1719": "združen 30. 12. 2026",
+  "1721": "združen 30. 12. 2026",
   "1723": "združen 31. 12. 2026",
   "1725": "združen 31. 12. 2026",
   "1726": "združen 31. 12. 2026",
@@ -276,7 +291,8 @@
   "1740": "združen 31. 12. 2026",
   "1745": "združen 1. 1. 2027",
   "1746": "združen 1. 1. 2027",
-  "1749": "združen 1. 1. 2027"
+  "1749": "združen 1. 1. 2027",
+  "1757": "združen 2. 1. 2027"
  },
  "stanjePr": {
   "1422": "**spor z main**, CI rdeč (1)",
@@ -286,7 +302,8 @@
   "1471": "CI zelen",
   "1756": "**spor z main**, CI teče",
   "1758": "CI teče",
-  "1759": "za main, CI teče"
+  "1759": "za main, CI teče",
+  "1762": "CI teče"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [

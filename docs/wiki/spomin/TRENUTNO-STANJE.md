@@ -1,11 +1,11 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 09:04 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 09:07 UTC.
 
-- **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
+- **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 31.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 32.
 
 ## Združeno, a še ne objavljeno
 
@@ -18,6 +18,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | PR #1762: AUDIT-461, 462, 463 (nit revizije 2. 1. 08:33 UTC; pravilo j »Razširjeni seznam (1–6)« po koordinatorju, NEPREVERJENO v odločitvah); pregled FAIL popravljen, potrditev … | zelen CI, zacni, združitev, SHA niti revizije; nato AUDIT-455 (cal 4,184/4,1868) po PR niti Zvezek za AUDIT-454 (dogovor: smem spremeniti le presodiKorak v evklid-racun.js in test) | 2027-01-02 09:07Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-454 (dodelila nit revizije; j kartica »Razširjeni seznam (1–6)« 2. 1. 08:32 UTC po njenih besedah, v spominu še NEPREVERJENO): PR #1761, veja … | Združi šele, ko zacni izpiše pravilo (1–6) in je CI 21/21; nato SHA niti revizije in kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH) | 2027-01-02 09:04Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | AUDIT-456, 457, 458 (angleščina) popravljeni in pregledani (neodvisen pregled, najdbe popravljene), ciljni testi zeleni; čaka združitev #1752, ker sem delal na njegovi glavi. … | Po združitvi #1752: veja claude/project-thread-kz8mvz na svež main, popravek gor, PR, CI, združi, PR in SHA sporoči niti »Vzpostavi revizijski PR za ChatGPT«. | 2027-01-02 08:59Z |
 | [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | UX-200–221 v docs PR #1760 (UX-201 geslo v prompt čaka odločitev j). PR #1756 usklajen z main (a8107cefc). Popravkov ne začenjam: koordinator vpraša j. | Počakati odgovor j o popravkih; PR #1756 in #1760 čakata pregled/j; AI obhod na j-jevem PC (AI inštruktor, ustno, skener) ostaja odprt. | 2027-01-02 08:54Z |
