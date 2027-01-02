@@ -25,8 +25,8 @@ Exact files and owners: `docs/koordinacija.md` §3. Never change another active 
 
 ## Review and approval (full rules: `docs/koordinacija.md` §4)
 - Three reviews before merge, `docs/pregled.md`; small fixes need pass 1 plus one reviewer (§1 says what counts as small).
-- Without a card: a verified code fix (independent review, findings fixed, fully green CI, regression test; j, 2026-12-30) and a pure speed or efficiency change with a before/after measurement (j, 2026-12-01); a UL FMF physics lesson after all three reviews (j, 2026-12-30).
-- j's card: looks/UI, content, prices, payments, anything going to people or the public; by the coordinator's reading also new features, the tutor prompt, personal data, accounts and security. When unsure, a card.
+- Without a card (j, 2027-01-02, B1c, ADR-000168), once reviewed, findings fixed and CI fully green: (1) code bugs (with a regression test), tests, speed (measured before/after), docs, maths proofs; (2) audit findings of these kinds; (3) obvious errors in existing lessons, tasks, translations; (4) small visual bugs, same style; (5) new tasks and translations in the existing style for existing topics; (6) security fixes that only close a hole and change nothing for the student. Also UL FMF physics lessons (j, 2026-12-30).
+- Always j's card: new look, new features, new lessons, tutor instructions, prices, payments and anything that costs, personal data and deleting data, anything going to people or the public. When unsure, a card.
 - PRs marked NE ZDRUŽI (incl. #934 and the closed #646) never merge without j's explicit decision.
 - CI state: `node scripts/ci-stanje.mjs <PR|SHA>`.
 

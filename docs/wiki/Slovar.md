@@ -24,7 +24,7 @@ Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: 
 | **PR** | pull request: predlagana sprememba kode, ki jo pregledamo, preden gre v `main` |
 | **`main`** | glavna veja; kar je tu, gre ponoči na evklid.app |
 | **veja** | ločena kopija kode za eno spremembo (`claude/…`) |
-| **združitev** | PR gre v `main` (preverjen popravek kode brez kartice, drugo na kartici j: [Koordinacija](../koordinacija.md) §4) |
+| **združitev** | PR gre v `main` (popravki s stalnega dovoljenja brez kartice, drugo na kartici j: [Koordinacija](../koordinacija.md) §4) |
 | **objava** | nova različica `main` začne teči na Renderju (evklid.app) |
 | **predaja** | zapis za novo nit, ko je stara predolga ([Token rules](../token-rules.md) §4) |
 | **ADR** | zapis ene odločitve s stalno številko: kaj, zakaj, kdo jo je potrdil ([Odločitve](Odlocitve.md)) |

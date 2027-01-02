@@ -3,13 +3,14 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:57 UTC, odtis virov `4e69adbd03`.
+> Vir: 168 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2027-01-02 08:38 UTC, odtis virov `b6c5a45300`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
-## Odločanje in združevanje (25)
+## Odločanje in združevanje (26)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000168](../odlocitve/ADR-000168.md) Stalno dovoljenje: šest vrst sprememb gre brez kartice | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000155](../odlocitve/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice | VELJAVNO | PRAVILO DELA | [#1700](https://github.com/jakobskerbis/Evklid/pull/1700) |  |
 | [ADR-000148](../odlocitve/ADR-000148.md) Predlog ali razlaga nista odobritev | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000147](../odlocitve/ADR-000147.md) Za rutinsko dokumentiranje ni kartic | VELJAVNO | PRAVILO DELA |  |  |
