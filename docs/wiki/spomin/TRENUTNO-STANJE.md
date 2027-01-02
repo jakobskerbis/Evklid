@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 08:54 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 08:55 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
@@ -9,6 +9,7 @@
 
 ## Združeno, a še ne objavljeno
 
+- AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja (#1728)
 - Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453) (#1757)
 - Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) (#1754)
 - Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) (#1751)

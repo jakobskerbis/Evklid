@@ -284,6 +284,7 @@
  "neobjavljeno": [
   "Pregled aplikacije: neuspela priprava profila je ena napaka z izbirnikom, ne 26 (AUDIT-431) (#1751)",
   "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451) (#1754)",
-  "Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453) (#1757)"
+  "Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453) (#1757)",
+  "AUDIT-371: drobne napake v fakultetnih lekcijah in skicah, zaokroževanja (#1728)"
  ]
 }
