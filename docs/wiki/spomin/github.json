@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1757,
+   "title": "Kalkulator: 8 najdb revizije (AUDIT-420, 423, 424, 429, 435, 442, 444, 453)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-n34"
+   }
+  },
+  {
    "number": 1756,
    "title": "Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv",
    "draft": false,
@@ -244,9 +252,12 @@
   "1705": "združen 30. 12. 2026",
   "1708": "združen 30. 12. 2026",
   "1709": "združen 30. 12. 2026",
+  "1711": "združen 30. 12. 2026",
+  "1712": "združen 30. 12. 2026",
   "1715": "združen 30. 12. 2026",
   "1718": "združen 30. 12. 2026",
   "1719": "združen 30. 12. 2026",
+  "1721": "združen 30. 12. 2026",
   "1723": "združen 31. 12. 2026",
   "1725": "združen 31. 12. 2026",
   "1726": "združen 31. 12. 2026",
@@ -258,13 +269,14 @@
   "1749": "združen 1. 1. 2027"
  },
  "stanjePr": {
-  "1422": "CI rdeč (1)",
+  "1422": "**spor z main**, CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1728": "CI teče",
-  "1756": "CI ni tekel"
+  "1728": "za main, CI teče",
+  "1756": "za main, CI teče",
+  "1757": "CI teče"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
