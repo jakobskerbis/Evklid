@@ -87,6 +87,10 @@ test("AUDIT-443: premo in obratno sorazmerje dobita samo naloge svoje vrste", ()
   const PREMO = /^\S+ je za \$?([\d{},]+)\$? kg jabolk \S+ \$([\d{},]+)\$ €\. Koliko bi \S+ za \$?([\d{},]+)\$? kg\?$/;
   for (const raven of [1, 2, 3]) {
     for (const [seed, t] of naloge("MAT-OS-7/obratno-sorazmerje", raven, ID, 400)) {
+      if (raven === 3) { // od AUDIT-460 vpraša po dodatnih delavcih (audit-459-465-ostanek.test.js)
+        assert.match(t.text, /šolo .*Koliko delavcev je treba dodati/, `${raven}/${seed}: ${t.text}`);
+        continue;
+      }
       const m = OBRATNO.exec(t.text);
       assert.ok(m, `${raven}/${seed}: ${t.text}`);
       const [n1, t1, n2] = m.slice(1).map(Number);
@@ -94,6 +98,7 @@ test("AUDIT-443: premo in obratno sorazmerje dobita samo naloge svoje vrste", ()
       if (raven === 1) assert.ok(Number.isInteger(t.answer.value), `${raven}/${seed}: ${t.answer.value}`);
     }
     for (const [seed, t] of naloge("MAT-OS-7/premo-sorazmerje", raven, ID, 400)) {
+      if (raven === 2 && /Koliko kilogramov enakih jabolk/.test(t.text)) continue; // AUDIT-460
       const m = PREMO.exec(t.text);
       assert.ok(m, `${raven}/${seed}: ${t.text}`);
       const [m1, c1, m2] = m.slice(1).map(st);

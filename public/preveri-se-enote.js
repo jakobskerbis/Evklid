@@ -92,7 +92,7 @@ function clean(s) {
     .replace(/°\s*([CF])\b/g, "°$1")
     .replace(/\bsv(?:\.|etlobn[a-zčšž]*)\s*let[a-zčšž]*\b/gi, "ly")
     .replace(/\blight[- ]years?\b/gi, "ly")
-    .replace(/\ba\.\s?e\./g, "AU")
+    .replace(/\ba\.\s?e\.|\bau\b|\bae\b/g, "AU") // tudi »au« v angleških lekcijah (AUDIT-459)
     .replace(/\s+/g, " ")
     .trim();
 }

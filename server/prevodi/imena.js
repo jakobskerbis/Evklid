@@ -31,7 +31,11 @@ export function imeEn(sl) {
   let r = /^(.+) (\((?:UL|UM|UP|UNG)\b[^()]*\))$/.exec(sl);
   if (r && m.has(r[1])) return `${m.get(r[1])} ${r[2]}`;
   r = /^((?:UL|UM|UP|UNG) [A-ZČŠŽ]{2,8}) – (.+?)( \((?:UN|EMŠ)\))?$/.exec(sl);
-  if (r && (m.has(r[2]) || m.has(r[2] + (r[3] || "")))) return `${r[1]} – ${m.get(r[2]) ?? m.get(r[2] + r[3]).replace(/ \(UN\)$/, "")}${(r[3] || "").replace("EMŠ", "integrated master's")}`;
+  if (r) {
+    const st = r[3] || ""; // v podatkih je stopnja lahko že v imenu: »Energetika (UN)«, »Strojništvo (UN) – smer …« (AUDIT-465)
+    const ime = (st && (m.get(r[2] + st) ?? m.get(r[2].replace(" – ", `${st} – `)))) || m.get(r[2]);
+    if (ime) return `${r[1]} – ${ime.replace(st, "")}${st.replace("EMŠ", "integrated master's")}`;
+  }
   r = /^(.+) \((\d)\. (?:letnik|razred)\)$/.exec(sl); // ista tema v dveh letnikih (izpiti)
   if (r && m.has(r[1])) return `${m.get(r[1])} (Year ${r[2]})`;
   r = /^(\d{1,2})\. (?:letnik|razred)$/.exec(sl);

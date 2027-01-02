@@ -2874,7 +2874,7 @@ const GENS = [
           hint: "Vzporedna tangenta ima enak smerni koeficient. Reši $f'(x_0) = k$, da dobiš dotikališče.",
           data: { given: [`f(x) = ${poly(cs)}`, `y = ${poly([k, m])}`], find: ["n"] },
           formula: ["f'(x_0) = k", "y - y_0 = k(x - x_0)"],
-          solution: `$f'(x) = ${poly(der(cs))} = ${k}$ $\\Rightarrow$ $x_0 = ${x0}$\n$y_0 = f(${x0}) = ${y0}$\n$y = ${k === 1 ? "" : k === -1 ? "-" : k}(x ${sg(-x0)}) ${sg(y0)}$ $\\Rightarrow$ $n = ${n}$`,
+          solution: `$f'(x) = ${poly(der(cs))} = ${k}$ $\\Rightarrow$ $x_0 = ${x0}$\n$y_0 = f(${x0}) = ${y0}$\n$y = ${k === 0 ? y0 : `${k === 1 ? "" : k === -1 ? "-" : k}(x ${sg(-x0)})${y0 ? ` ${sg(y0)}` : ""}`}$ $\\Rightarrow$ $n = ${n}$`,
         };
       }
       const x0 = r.nonZero(-3, 3);
