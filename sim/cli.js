@@ -47,10 +47,13 @@ const toEffort = (e) => (["low", "medium", "high"].includes(e) ? e : e === "xhig
  * En klic brez orodij in brez shranjene seje.
  * @returns {Promise<{text: string, data: object|null, usage: object, cost: number, model: string}>}
  */
-export function runClaude({ system, prompt, schema = null, model, effort = "medium", timeoutMs = 600_000 }) {
+export function runClaude({ system, prompt, schema = null, model, effort = "medium", timeoutMs = 600_000, slike = [] }) {
   const c = findClaude();
   if (!c) throw new Error("Claude Code (ukaz `claude`) ni nameščen ali ni v PATH. Namesti: npm install -g @anthropic-ai/claude-code, nato `claude` in prijava.");
-  const args = [...c.pre, "-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--output-format", "json", "--model", model, "--effort", toEffort(effort)];
+  // Posnetki zaslona (obhod): Claude Code jih odpre z orodjem Read; brez slik nima nobenega orodja.
+  const tools = slike.length ? ["--tools", "Read", "--allowedTools", "Read", ...[...new Set(slike.map((f) => path.dirname(f)))].flatMap((d) => ["--add-dir", d])] : ["--tools", ""];
+  if (slike.length) prompt += `\n\nPosnetki zaslona (odpri vsakega z orodjem Read, preden odgovoriš):\n${slike.map((f) => `- ${f}`).join("\n")}`;
+  const args = [...c.pre, "-p", ...tools, "--strict-mcp-config", "--no-session-persistence", "--output-format", "json", "--model", model, "--effort", toEffort(effort)];
   // V prazni mapi, da Claude Code ne naloži CLAUDE.md in nastavitev projekta; sistemski prompt
   // prek datoteke, ker je kot argument na Windows predolg (ENAMETOOLONG).
   const cwd = path.join(os.tmpdir(), "evklid-sim-cli");

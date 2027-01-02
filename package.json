@@ -12,6 +12,7 @@
     "dev": "EVKLID_MOCK=1 node --disable-warning=ExperimentalWarning --watch server/index.js",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.js\"",
     "sim": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning sim/run.js",
+    "sim:obhod": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning sim/obhod/run.js",
     "postinstall": "node scripts/namesti-sympy.cjs"
   },
   "dependencies": {

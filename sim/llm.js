@@ -1,4 +1,5 @@
 // Skupni klic Claude API za digitalne učence in ocenjevalca (strukturiran odgovor JSON).
+import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { runClaude, flattenMessages, hasClaude } from "./cli.js";
 
@@ -33,12 +34,19 @@ export function costUsd(model, u = {}) {
  * Pokliče model in vrne razčlenjen JSON po shemi.
  * @returns {Promise<{data: object, usage: object, model: string, cost: number}>}
  */
-export async function callJson({ model, effort = "medium", system, messages, schema, maxTokens = 16000 }) {
+export async function callJson({ model, effort = "medium", system, messages, schema, maxTokens = 16000, slike = [] }) {
   if (engine === "cli") {
     // Claude Code dobi zgodovino kot besedilo; zadnji vnos je navodilo za odgovor.
     const prompt = messages.length === 1 && typeof messages[0].content === "string" ? messages[0].content : flattenMessages(messages);
-    const r = await runClaude({ system, prompt, schema, model, effort });
+    const r = await runClaude({ system, prompt, schema, model, effort, slike });
     return { data: r.data, usage: r.usage, model: r.model, cost: r.cost };
+  }
+  // Posnetki zaslona (obhod) gredo kot slike k zadnjemu sporočilu uporabnika.
+  if (slike.length) {
+    const last = messages.at(-1);
+    const text = typeof last.content === "string" ? [{ type: "text", text: last.content }] : last.content;
+    const img = slike.map((f) => ({ type: "image", source: { type: "base64", media_type: "image/png", data: fs.readFileSync(f).toString("base64") } }));
+    messages = [...messages.slice(0, -1), { ...last, content: [...img, ...text] }];
   }
   const params = {
     model,
