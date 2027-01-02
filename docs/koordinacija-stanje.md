@@ -21,8 +21,8 @@ se pozneje. Največ en pomočnik, za obvezni pregled. Celotno besedilo: navodila
 
 ## Zapore in vrstni red združitev (koordinator, 2. 1. 2027, 9.34 UTC)
 
-#1752 (revizija) → #1755 (skener) → #1759 (projektni spomin) → #1761 (Zvezek) → #1762 (kalkulator) → angleški prevod → #1756,
-#1760, #1763. Vsaka vmesna združitev vsem drugim ponovi teste, zato počakaj, da ti prejšnja nit sporoči združitev, šele nato
+Združeni: #1752, #1755, #1759, #1763. Na vrsti: **#1761 (Zvezek)** → #1762 (kalkulator) → angleški prevod → #1756 → #1760 →
+#1764 (revizija, drobne najdbe). Vsaka vmesna združitev vsem drugim ponovi teste, zato počakaj, da ti prejšnja nit sporoči združitev, šele nato
 uskladi z `main`, združi in obvesti naslednjo.
 
 ## Najave skupnih datotek
