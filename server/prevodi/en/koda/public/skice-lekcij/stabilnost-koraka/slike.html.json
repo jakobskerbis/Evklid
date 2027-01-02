@@ -10,7 +10,7 @@
 "Heun":"Heun",
 "Metoda":"Method",
 "Faktor na korak":"Factor per step",
-"Približki":"Approximations",
+"Približki":"Approxi&shy;mations",
 "Točno":"Exact",
 "pojema":"decays",
 "<b>Opazi:</b> pri <i>λ</i> = 0,5 na uro Euler in Heun odpovesta pri istem koraku":"<b>Notice:</b> for <i>λ</i> = 0.5 per hour, Euler and Heun fail at the same step",

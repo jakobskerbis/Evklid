@@ -33,6 +33,30 @@ const tlak = (lp) => {
   const p = 10 ** lp;
   return `${st(p, p >= 99.5 ? 0 : p >= 9.95 ? 1 : p >= 0.0995 ? 2 : p >= 0.00995 ? 3 : 4)} kPa`;
 };
+// Trojna točka ni na lestvici koraka: najbližji legi pomenita natanko njen tlak.
+const naLestvico = (l) => {
+  l = max(-3, min(3, round(l * 50) / 50));
+  return abs(l - L3) < 0.0199 ? L3 : l;
+};
+/**
+ * Tlak po premiku drsnika. S tipko gre iz trojne točke v desno na prvo višjo lego, sicer bi se vedno znova pripel nanjo.
+ * Med vlečenjem velja lega prsta: s preskakovanjem bi tlak na istem mestu nihal med 0,61 in 0,66 kPa.
+ */
+export const poDrsniku = (l, prej, vlece = false) => (!vlece && prej === L3 && l > L3 && naLestvico(l) === L3 ? naLestvico(l + 0.02) : naLestvico(l));
+/**
+ * Ravnotežje pri log₁₀ p in celi temperaturi t (°C). Meja le redko pade na celo stopinjo, zato najbližja lega pomeni
+ * natanko temperaturo prehoda; `tt` je temperatura, ki res velja in jo skica nariše in izpiše.
+ */
+export const ravnotezje = (lp, t) => {
+  const tb = prehod(lp) - 273.15; // vrelišče ali temperatura sublimacije
+  const troj = abs(lp - L3) < 1e-9;
+  const tekoca = !troj && lp > L3;
+  const naB = round(tb) === t;
+  const naT = tekoca && t === 0;
+  const faze = troj && t === 0 ? ["led", "voda", "para"] : [...(naT ? ["led", "voda"] : []), ...(naB ? (naT ? ["para"] : [tekoca ? "voda" : "led", "para"]) : [])];
+  if (!faze.length) faze.push(tekoca ? (t < 0 ? "led" : t < tb ? "voda" : "para") : t < tb ? "led" : "para");
+  return { tb, troj, tekoca, naB, tt: naB ? tb : t, faze };
+};
 const IME = { led: "led", voda: "voda", para: "para" };
 
 export const SKICE = {};
@@ -54,9 +78,7 @@ SKICE.voda = (root) => {
     const L = 46;
     const D = W - 14;
     const X = (c) => L + ((c - T0) / (T1 - T0)) * (D - L);
-    const tb = prehod(lp) - 273.15; // vrelišče ali temperatura sublimacije
-    const troj = abs(lp - L3) < 1e-9;
-    const tekoca = !troj && lp > L3;
+    const { tb, troj, tekoca, naB, tt, faze } = ravnotezje(lp, t);
     const osT = (y, crta) => {
       let s = "";
       for (const c of [-40, 0, 40, 100]) s += C(X(c), crta, X(c), y, "mreza");
@@ -98,14 +120,14 @@ SKICE.voda = (root) => {
     if (tekoca) krizi.push([0.01, muV(T3)]);
     if (tb > T0 && tb < T1) krizi.push([tb, vrste.para(tb)]);
     for (const [c, v] of krizi) if (v > M0) a += C(X(c), Y1(v), X(c), H1, "zveza");
-    a += C(X(t), Y1(M1), X(t), H1, "tt");
+    a += C(X(tt), Y1(M1), X(tt), H1, "tt");
     for (const k of ["led", "voda", "para"]) a += crta(vrste[k], T0, T1, k);
     for (const [k, od, ido] of odseki) if (ido - od > 0.05) a += crta(vrste[k], od, ido, `${k} naj`);
     for (const [c, v] of krizi) if (v > M0) a += `<circle class="kri" cx="${r2(X(c))}" cy="${r2(Y1(v))}" r="5"/>`;
     // Presečišča navpičnice z vsemi tremi črtami; najnižje je polno.
-    const v3 = ["led", "voda", "para"].map((k) => [k, vrste[k](t)]);
+    const v3 = ["led", "voda", "para"].map((k) => [k, vrste[k](tt)]);
     const najn = min(...v3.map((q) => q[1]));
-    for (const [, v] of v3) if (v <= M1 && v >= M0) a += `<circle class="${v === najn ? "mt" : "kri"}" cx="${r2(X(t))}" cy="${r2(Y1(v))}" r="${v === najn ? 5 : 3.5}"/>`;
+    for (const [, v] of v3) if (v <= M1 && v >= M0) a += `<circle class="${v - najn < 1e-6 ? "mt" : "kri"}" cx="${r2(X(tt))}" cy="${r2(Y1(v))}" r="${v - najn < 1e-6 ? 5 : 3.5}"/>`;
     // Imeni ledu in vode stojita levo; pri nizkem tlaku je tam črta pare, zato sta desno.
     const levo = tekoca || troj;
     a += levo ? T(X(-57), Y1(vrste.led(-57)) + 21, "led", "k ob t-led") : T(D - 2, Y1(vrste.led(132)) - 10, "led", "de k ob t-led");
@@ -149,22 +171,18 @@ SKICE.voda = (root) => {
     b += `<path class="meja" d="M${niz(sub)}L${niz(izp)}M${r2(xt)} ${r2(Y2(L3))}V${r2(Y2(3))}"/>`;
     b += T(X(-32), Y2(1.4), "LED", "sr k t-led ob") + T(X(48), Y2(2.45), "VODA", "sr k t-voda ob") + T(X(85), Y2(-1.6), "PARA", "sr k t-para ob");
     for (const [c] of krizi) b += C(X(c), 0, X(c), Y2(lp), "zveza");
-    b += C(X(t), 0, X(t), Y2(-3), "tt") + C(L, Y2(lp), D, Y2(lp), "izo");
+    b += C(X(tt), 0, X(tt), Y2(-3), "tt") + C(L, Y2(lp), D, Y2(lp), "izo");
     for (const [c] of krizi) b += `<circle class="kri" cx="${r2(X(c))}" cy="${r2(Y2(lp))}" r="5"/>`;
     if (!troj) b += `<circle class="kri" cx="${r2(xt)}" cy="${r2(Y2(L3))}" r="3"/>`;
     b += T(xt + 10, Y2(L3) + 19, "trojna točka", "ob");
     pt.setAttribute("viewBox", `0 0 ${W} ${H2}`);
     pt.setAttribute("height", H2);
     risba.innerHTML = b + oznT(Y2(-3));
-    roc.setAttribute("transform", `translate(${r2(X(t))} ${r2(Y2(lp))})`);
+    roc.setAttribute("transform", `translate(${r2(X(tt))} ${r2(Y2(lp))})`);
 
-    // Stanje: na meji smo, ko je prikazana temperatura enaka prikazani temperaturi prehoda.
-    const naB = round(tb) === t;
-    const naT = tekoca && t === 0;
-    const faze = troj && t === 0 ? ["led", "voda", "para"] : [...(naT ? ["led", "voda"] : []), ...(naB ? (naT ? ["para"] : [tekoca ? "voda" : "led", "para"]) : [])];
-    if (!faze.length) faze.push(tekoca ? (t < 0 ? "led" : t < tb ? "voda" : "para") : t < tb ? "led" : "para");
-    const ts = `${troj && t === 0 ? "0,01" : st(t)}\u00a0°C`;
-    const tbs = `${st(round(tb) + 0)}\u00a0°C`;
+    // Na meji je izpisana temperatura prehoda na desetinko, da se obe številki ujemata.
+    const tbs = `${naB ? tb.toLocaleString("sl-SI", { maximumFractionDigits: 1 }).replace("-", "−") : st(round(tb) + 0)}\u00a0°C`;
+    const ts = troj && t === 0 ? "0,01\u00a0°C" : naB ? tbs : `${st(t)}\u00a0°C`;
     const ps = tlak(lp);
     const prehodi = troj ? "vse pri 0,01\u00a0°C" : tekoca ? `tali 0\u00a0°C, vre ${tbs}` : `sublimira ${tbs}`;
     m("p", ps);
@@ -187,14 +205,13 @@ SKICE.voda = (root) => {
         : `Črta vode ni nikjer najnižja, zato tekočine ni. Led pri ${tbs}${tb < T0 ? " (levo od slike)" : ""} preide naravnost v paro.`;
   };
 
-  // Trojna točka ni na lestvici koraka: najbližji legi pomenita natanko njen tlak.
-  const nastaviP = (l) => {
-    l = max(-3, min(3, round(l * 50) / 50));
-    lp = abs(l - L3) < 0.0199 ? L3 : l;
-  };
+  const nastaviP = (l) => (lp = naLestvico(l));
   const nastaviT = (c) => (t = max(T0, min(T1, round(c))) + 0);
+  let vlece = false; // drsnik tlaka vleče prst ali miška
+  vnos.p.addEventListener("pointerdown", () => (vlece = true));
+  for (const k of ["pointerup", "pointercancel", "keydown", "change"]) vnos.p.addEventListener(k, () => (vlece = false));
   vnos.p.addEventListener("input", () => {
-    nastaviP(+vnos.p.value);
+    lp = poDrsniku(+vnos.p.value, lp, vlece);
     slika();
   });
   vnos.t.addEventListener("input", () => {

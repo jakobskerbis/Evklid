@@ -1,5 +1,5 @@
 ---
-izvirnik: cf61044c04de
+izvirnik: e61053703c02
 stanje: preverjeno
 avtor: AI
 ---
@@ -142,7 +142,7 @@ Why does the curve fall at short wavelengths? For $\lambda \ll hc/(kT)$ a single
 In the sketch, Planck's curve and the classical curve are drawn at the same temperature, while the grey one stays at $500\,\mathrm{K}$ for comparison. Change the temperature, then move the observed wavelength and pay attention to two things: how many $kT$ a photon costs and by what factor the classical prediction is too large.
 
 :::skica planckov-spekter/spekter
-opis: Interactive sketch. The student changes the temperature of the black body from 500 to 1000 K and the observed wavelength. Alongside Planck's curve is the classical one, which grows beyond all limits towards short wavelengths. It starts at 800 K with a peak at 3.6 micrometres; from 500 to 1000 K the peak moves from 5.8 to 2.9 micrometres, while the area increases 16-fold. At the peak the classical prediction is always approximately 29 times too large.
+opis: Interactive sketch. The student changes the temperature of the black body from 500 to 1000 K and the observed wavelength. Alongside Planck's curve is the classical one, which grows beyond all limits towards short wavelengths. It starts at 800 K with a peak at 3.6 micrometres; from 500 to 1000 K the peak moves from 5.8 to 2.9 micrometres, while the area under the whole curve increases 16-fold (the shaded part up to 20 micrometres approximately 17-fold). At the peak the classical prediction is always approximately 29 times too large.
 :::
 
 **Derivation of the Stefan-Boltzmann law.** The area under the curve is $j = \int_0^\infty j_\lambda\,\mathrm{d}\lambda$. We introduce the dimensionless variable $x = \dfrac{hc}{\lambda kT}$. Then $\lambda = \dfrac{hc}{xkT}$ and $|\mathrm{d}\lambda| = \dfrac{hc}{kT}\dfrac{\mathrm{d}x}{x^2}$, so

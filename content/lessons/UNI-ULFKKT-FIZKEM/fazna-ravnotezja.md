@@ -182,7 +182,7 @@ $$\frac{1}{373{,}15} - \frac{1}{394{,}15} = 1{,}428 \cdot 10^{-4}\,\mathrm{K^{-1
 
 $$\ln\frac{p_2}{p_1} = \frac{40\,700}{8{,}314} \cdot 1{,}428 \cdot 10^{-4} = 0{,}699$$
 
-3. $p_2 = 101{,}3 \cdot e^{0{,}699} = 204\,\mathrm{kPa}$, nadtlak je $204 - 101 = 103\,\mathrm{kPa}$.
+3. $p_2 = 101{,}3 \cdot e^{0{,}699} = 203{,}8\,\mathrm{kPa}$, nadtlak je $203{,}8 - 101{,}3 = 102{,}5\,\mathrm{kPa}$.
 4. Odgovor: potreben je tlak $204\,\mathrm{kPa}$, manometer pokaže približno $1\,\mathrm{bar}$. V tabelah najdemo $205\,\mathrm{kPa}$, približek je torej zelo dober.
 
 ### Primer 2: topilo iz rastlinskega izvlečka
@@ -502,7 +502,8 @@ enako: 2+P*(C-1)-C*(P-1) | C-P+2
 vrednost: 6010/(273.15*(-1.63e-6)) | -1.35e7
 vrednost: 8.314*ln(7.38/2.34)/(1/293.15-1/313.15)/1000 | 43.8
 vrednost: 8.314*ln(101.3/47.4)/(1/353.15-1/373.15)/1000 | 41.6
-vrednost: 101.3*exp(40700/8.314*(1/373.15-1/394.15)) | 204
+vrednost: 101.3*exp(40700/8.314*(1/373.15-1/394.15)) | 203.8
+vrednost: 203.8-101.3 | 102.5
 vrednost: 1/(1/351.45+8.314/38600*ln(101.3/10.0)) | 299
 resi: 24.86-15120/x=23.59-14240/x | x | 692.9
 vrednost: exp(24.86-15120/692.9) | 20.9

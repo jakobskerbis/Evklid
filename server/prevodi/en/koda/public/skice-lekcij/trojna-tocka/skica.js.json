@@ -17,5 +17,8 @@
 "Črta vode ni nikjer najnižja, zato tekočine ni. Led pri ⟨1⟩⟨2⟩ preide naravnost v paro.":"The water line is nowhere the lowest, so there is no liquid. At ⟨1⟩⟨2⟩ ice turns directly into vapour.",
 " (levo od slike)":" (to the left of the picture)",
 "0,01":"0.01",
-"0,01 °C":"0.01 °C"
+"0,01 °C":"0.01 °C",
+"LED":"ICE",
+"VODA":"WATER",
+"PARA":"VAPOUR"
 }

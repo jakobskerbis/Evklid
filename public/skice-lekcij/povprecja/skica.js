@@ -21,7 +21,7 @@ const erlang = (n, x) => {
   return exp(l);
 };
 /** P(vsota > x) za isto vsoto. */
-const rep = (n, x) => {
+export const rep = (n, x) => {
   if (x <= 0) return 1;
   let clen = exp(-x);
   let s = clen;

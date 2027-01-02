@@ -9,7 +9,7 @@ const T0 = 500;
 const LMAX = 20;
 const JMAX = 14;
 const foton = (l, t) => C2 / (l * t); // hc/λ v enotah kT
-const planck = (l, t) => C1 / (l ** 5 * expm1(foton(l, t)));
+export const planck = (l, t) => C1 / (l ** 5 * expm1(foton(l, t)));
 const klasicno = (l, t) => (C1 * t) / (C2 * l ** 4);
 
 const st = (v, d = 0) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -17,6 +17,12 @@ const st = (v, d = 0) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, m
 const velik = (r) => (r < 9.95 ? st(r, 1) : r < 1000 ? st(r) : r < 1e6 ? `${st(+(r / 1e3).toPrecision(2), r < 9950 ? 1 : 0)} tisoč` : r < 1e9 ? `${st(+(r / 1e6).toPrecision(2), r < 9.95e6 ? 1 : 0)} mio.` : `${st(+(r / 1e9).toPrecision(2), r < 9.95e9 ? 1 : 0)} mrd.`);
 const n = (v) => +v.toFixed(1);
 const T = (x, y, s, k = "") => `<text x="${n(x)}" y="${n(y)}" class="${k}">${s}</text>`;
+
+/** Primerjava ploščine pod vso krivuljo (σT⁴) s 500 K; na sliki je osenčen le pas do 20 μm. */
+export const primerjavaPloscin = (t) => {
+  const k = (t / T0) ** 4;
+  return t === T0 ? "Izhodišče je 500 K." : `Ploščina pod vso krivuljo je ${st(k, k < 9.95 ? 1 : 0)}-krat tolikšna kot pri 500 K.`;
+};
 
 export const SKICE = {};
 
@@ -83,8 +89,6 @@ SKICE.spekter = (root) => {
     m("x", `${st(x, x < 9.95 ? 2 : 1)} kT`);
     m("r", velik(r));
     el.querySelector('[data-g="vrh"]').setAttribute("aria-pressed", sledi);
-    const k = (t / T0) ** 4;
-    const prvi = t === T0 ? "Izhodišče je 500 K." : `Ploščina je ${st(k, k < 9.95 ? 1 : 0)}-krat tolikšna kot pri 500 K.`;
     const drugi =
       x < 1
         ? "Foton pri λ stane manj kot kT: krivulji sta blizu."
@@ -93,7 +97,7 @@ SKICE.spekter = (root) => {
           : x < 3
             ? "Foton pri λ stane nekaj kT: klasična napoved je že občutno prevelika."
             : "Foton pri λ je predrag, zato nastane redko. Klasična napoved tega ne ve.";
-    el.querySelector(".stanje").textContent = `${prvi} ${drugi}`;
+    el.querySelector(".stanje").textContent = `${primerjavaPloscin(t)} ${drugi}`;
   };
 
   dT.addEventListener("input", slika);
