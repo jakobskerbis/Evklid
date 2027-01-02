@@ -1,11 +1,11 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 08:59 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 09:04 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 30.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 31.
 
 ## Združeno, a še ne objavljeno
 
@@ -18,11 +18,11 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-454 (dodelila nit revizije; j kartica »Razširjeni seznam (1–6)« 2. 1. 08:32 UTC po njenih besedah, v spominu še NEPREVERJENO): PR #1761, veja … | Združi šele, ko zacni izpiše pravilo (1–6) in je CI 21/21; nato SHA niti revizije in kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH) | 2027-01-02 09:04Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | AUDIT-456, 457, 458 (angleščina) popravljeni in pregledani (neodvisen pregled, najdbe popravljene), ciljni testi zeleni; čaka združitev #1752, ker sem delal na njegovi glavi. … | Po združitvi #1752: veja claude/project-thread-kz8mvz na svež main, popravek gor, PR, CI, združi, PR in SHA sporoči niti »Vzpostavi revizijski PR za ChatGPT«. | 2027-01-02 08:59Z |
 | [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | UX-200–221 v docs PR #1760 (UX-201 geslo v prompt čaka odločitev j). PR #1756 usklajen z main (a8107cefc). Popravkov ne začenjam: koordinator vpraša j. | Počakati odgovor j o popravkih; PR #1756 in #1760 čakata pregled/j; AI obhod na j-jevem PC (AI inštruktor, ustno, skener) ostaja odprt. | 2027-01-02 08:54Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1728 in #1758 čakata CI; linearna-vezja in izmenicni-tok: študentsko branje; rentgenska-difrakcija in fononi: pisanje | združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej | 2027-01-02 08:52Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1759: ADR-000168 in uskladitev vseh pravil; čaka CI | Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027 | 2027-01-02 08:39Z |
-| [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-438/421/440/451 ZDRUŽENE: PR #1754 squash 46ba6f2b (21/21, pregled + ponovni pregled OK); SHA poslan niti revizije. Predlagani v register: cal=4,184 J (kalkulator), … | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-02 08:03Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | AUDIT-431: #1751 je združen 2. 1. 2027 (main 56ba838f4), pregled opravljen, tri P3 popravljene, 21 preizkusov zelenih. Isti izpad: prej 26 napak v 124 s, zdaj 1 v okoli 14 s … | 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši … | 2027-01-02 07:47Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | j 2. 1.: »Popravi vseh 34« (AUDIT-420–453). Moja PR #1752 (Vadnica) in #1753 (ustno, angleške strani, kartice, polna shramba) v neodvisnem pregledu; ostale najdbe popravljajo … | Popravki po pregledu, združitev ob zelenih testih brez kartice, po nočni objavi preverjanje na evklid.app in ZAKLJUČENO v registru. | 2027-01-02 07:36Z |
 | [UI/UX](niti/ui-ux.md) | DEJAVNA | Meritev Sonneta 5.6 stoji: zagon 53108696731 (1. 1. 2027) padel, dobroimetje API porabljeno (block.creditOut), ocenjenih 0/20, dejanski strošek 0 $, knjiga je zaračunala mejo 1,5 … | j napolni dobroimetje API in napiše »napolnjeno«; nato vseh 24 delov od začetka (sha 9b6f123d ali novejši main, isti za vse), meja skupaj 36 $ | 2027-01-01 07:47Z |

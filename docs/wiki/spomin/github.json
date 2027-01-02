@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1761,
+   "title": "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-oq9k7t-a454"
+   }
+  },
+  {
    "number": 1760,
    "title": "docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221)",
    "draft": false,

@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 08:59 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5de0c894c7`. Vsebina nazadnje spremenjena: 2027-01-02 09:04 UTC.
+
+## Naredi zvezek, ki bere in riše natančno
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
+- **Naročilo:** Zvezek bere rokopis in riše natančno
+- **Naslednji korak:** Združi šele, ko zacni izpiše pravilo (1–6) in je CI 21/21; nato SHA niti revizije in kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH)
+- **Veja:** `a454` na `ec205e0511f2`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## Prevedi cel Evklid v angleščino
 
@@ -31,13 +38,6 @@
 - **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
 - **Naslednji korak:** Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027
 - **Veja:** `claude/project-thread-movcnb` na `d2753be56f1d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, za main, CI teče)
-
-## Naredi zvezek, ki bere in riše natančno
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
-- **Naročilo:** Zvezek bere rokopis in riše natančno
-- **Naslednji korak:** Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
-- **Veja:** `a438` na `10628fffc20c`; **PR:** [#1719](https://github.com/jakobskerbis/Evklid/pull/1719) (združen 30. 12. 2026), [#1734](https://github.com/jakobskerbis/Evklid/pull/1734) (združen 31. 12. 2026)
 
 ## Popravi nezanesljive teste v CI
 
@@ -104,6 +104,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1761](https://github.com/jakobskerbis/Evklid/pull/1761) Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) · veja `claude/project-thread-oq9k7t-a454`
 - [#1760](https://github.com/jakobskerbis/Evklid/pull/1760) docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221) · veja `claude/ux-najdbe-obhod`
 - [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) · veja `claude/project-thread-movcnb`
 - [#1758](https://github.com/jakobskerbis/Evklid/pull/1758) Dve lekciji fizike (UL FMF): kvantni plini, kristalne strukture · veja `claude/fizika-6-objava`
