@@ -6,7 +6,7 @@ veja: delo
 commit: "7a31e5ec000d"
 zacetek: 2026-12-30
 posodobljeno: 2027-01-02T08:59Z
-prebral: 2027-01-02T08:45Z
+prebral: 2027-01-02T10:04Z
 ---
 # Prevedi cel Evklid v angleščino
 
