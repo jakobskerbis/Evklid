@@ -9,7 +9,7 @@ pr: ["1705", "1738", "1759"]
 adr: [ADR-000169]
 zacetek: 2026-12-30
 posodobljeno: 2027-01-02T10:48Z
-prebral: 2027-01-02T10:47Z
+prebral: 2027-01-02T10:58Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
 
