@@ -3,11 +3,11 @@ nit: Naredi zvezek, ki bere in riše natančno
 stanje: PREMOR
 profil: A
 podrocje: Zvezek
-veja: a438
-commit: "10628fffc20c"
+veja: a454
+commit: ec205e0511f2
 pr: ["1719", "1734"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T08:03Z
+posodobljeno: 2027-01-02T09:04Z
 prebral: 2027-01-02T09:03Z
 ---
 # Naredi zvezek, ki bere in riše natančno
@@ -18,11 +18,11 @@ Zvezek bere rokopis in riše natančno
 
 ## Zdaj
 
-AUDIT-438/421/440/451 ZDRUŽENE: PR #1754 squash 46ba6f2b (21/21, pregled + ponovni pregled OK); SHA poslan niti revizije. Predlagani v register: cal=4,184 J (kalkulator), zaokroževanje v presodiKorak brez enot.
+AUDIT-454 (dodelila nit revizije; j kartica »Razširjeni seznam (1–6)« 2. 1. 08:32 UTC po njenih besedah, v spominu še NEPREVERJENO): PR #1761, veja claude/project-thread-oq9k7t-a454, glava ec205e05; 3 krogi pregleda, zadnji brez ovir. Kalkulator nit bo po mojem PR spremenila presodiKorak za AUDIT-455 (dogovor).
 
 ## Naslednji korak
 
-Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
+Združi šele, ko zacni izpiše pravilo (1–6) in je CI 21/21; nato SHA niti revizije in kalkulatorju (session_01SUDXUGNBmdtiBMJ8atqEpH)
 
 ## Opravljeno
 
