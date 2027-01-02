@@ -603,7 +603,7 @@
 "dneh":"days",
 "Število bakterij v kulturi se vsak⟨1⟩ ⟨2⟩. Na začetku jih je $⟨3⟩$. Koliko bakterij je po $⟨4⟩$ ⟨5⟩?":"The number of bacteria in a culture ⟨2⟩ every ⟨1⟩. At the start there are $⟨3⟩$. How many bacteria are there after $⟨4⟩$ ⟨5⟩?",
 "o uro":"hour",
-" dan":" day",
+" dan":"day",
 "podvoji":"doubles",
 "potroji":"triples",
 "Začetno stanje je pred prvo rastjo; po $h$ obdobjih množiš s $q$ natanko $h$-krat.":"The initial state is before the first growth; after $h$ periods you multiply by $q$ exactly $h$ times.",
@@ -1183,5 +1183,7 @@
 "Preveri logaritmiranje: $\\frac{t}{T} = \\frac{\\log(N_0/N)}{\\log 2}$ – ne pozabi deliti z $\\log 2$.":"Check how you took logarithms: $\\frac{t}{T} = \\frac{\\log(N_0/N)}{\\log 2}$; do not forget to divide by $\\log 2$.",
 "Uporabi zakon razpada $N = N_0 \\left(\\frac{1}{2}\\right)^{t/T}$ in logaritmiraj.":"Use the decay law $N = N_0 \\left(\\frac{1}{2}\\right)^{t/T}$ and take logarithms.",
 "dneva":"days",
-"ure":"hours"
+"ure":"hours",
+"⟨1⟩Z $t = \\⟨2⟩ x$: $t_1 = ⟨3⟩$, $t_2 = ⟨4⟩$.\n$\\⟨5⟩ x = ⟨6⟩$: ⟨7⟩\n$\\⟨8⟩ x = ⟨9⟩$: ⟨10⟩\n⟨11⟩":"⟨1⟩With $t = \\⟨2⟩ x$: $t_1 = ⟨3⟩$, $t_2 = ⟨4⟩$.\n$\\⟨5⟩ x = ⟨6⟩$: ⟨7⟩\n$\\⟨8⟩ x = ⟨9⟩$: ⟨10⟩\n⟨11⟩",
+"x_{\\mathrm{pol}}":"x_{\\mathrm{pole}}"
 }

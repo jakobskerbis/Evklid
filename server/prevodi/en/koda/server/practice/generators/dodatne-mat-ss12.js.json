@@ -1207,5 +1207,6 @@
 "To je vodoravna dolžina; klančina je poševna (hipotenuza).":"This is the horizontal length; the ramp is sloping (the hypotenuse).",
 "Naklon ⟨1⟩ % ni kot ⟨2⟩°; kot izračunaj iz tan α = ⟨3⟩/100.":"A gradient of ⟨1⟩ % is not an angle of ⟨2⟩°; calculate the angle from tan α = ⟨3⟩/100.",
 "Naklon v odstotkih je $\\tan \\alpha = \\dfrac{p}{100}$. Iz tega izračunaj kot, nato dolžino klančine s sinusom.":"The gradient as a percentage is $\\tan \\alpha = \\dfrac{p}{100}$. Use this to calculate the angle, then the length of the ramp with the sine.",
-"dvo":"two"
+"dvo":"two",
+"strip":"a comic"
 }

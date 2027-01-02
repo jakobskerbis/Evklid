@@ -4256,5 +4256,7 @@
 "$⟨1⟩$: $⟨2⟩$ → ⟨3⟩ ⟨4⟩ 3d":"$⟨1⟩$: $⟨2⟩$ → number of 3d electrons: ⟨3⟩",
 "L-⟨1⟩":"L-⟨1⟩",
 "D-⟨1⟩":"D-⟨1⟩",
-"et":"eth"
+"et":"eth",
+"N-konec":"N-terminus",
+"C-konec":"C-terminus"
 }
