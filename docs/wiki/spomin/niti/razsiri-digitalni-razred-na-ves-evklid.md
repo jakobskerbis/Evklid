@@ -3,10 +3,10 @@ nit: Razširi digitalni razred na ves Evklid
 stanje: DEJAVNA
 profil: A
 veja: claude/obhod-digitalni-razred
-commit: b47f9647c2d7
+commit: a8107cefceaf
 pr: ["1756"]
 zacetek: 2027-01-02
-posodobljeno: 2027-01-02T08:49Z
+posodobljeno: 2027-01-02T08:54Z
 ---
 # Razširi digitalni razred na ves Evklid
 
@@ -16,11 +16,11 @@ j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu nove
 
 ## Zdaj
 
-Krog 2 končan: vseh 18 uporabnikov pregledanih ročno; najdbe v rocni-obhod-najdbe.md (mapa projekta). Nova najdba: geslo v window.prompt pri izvozu/izbrisu (racun.js 1202/1221).
+UX-200–221 v docs PR #1760 (UX-201 geslo v prompt čaka odločitev j). PR #1756 usklajen z main (a8107cefc). Popravkov ne začenjam: koordinator vpraša j.
 
 ## Naslednji korak
 
-Poslati j najdbe kroga 2; UX najdbe predati prek koordinatorja (NACRT-UX-UI §3, lastnik UX ni aktiven); PR #1756 čaka j; AI obhod na j-jevem PC.
+Počakati odgovor j o popravkih; PR #1756 in #1760 čakata pregled/j; AI obhod na j-jevem PC (AI inštruktor, ustno, skener) ostaja odprt.
 
 ## Neizvedeno in znane napake
 
