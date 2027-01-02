@@ -428,7 +428,7 @@ točka: 3; 0,5 | (3,0; 0,50) | desno
 točka: 4; 0,12 | (4,0; 0,12) | desno nad
 črta: 4; 0 -> 4; 0,12 | siva črtkano
 :::
-= 0,50 eV | 0,03
+= 0,50 eV | 0,02
 ~ 1 | To je razdalja točke od µ. Iz 0,12 sledi, da je ta razdalja 2kT.
 ~ 0,47 | Uporabil si Boltzmannov faktor. Pri zasedenosti 0,12 enica v imenovalcu že nekaj spremeni.
 ~ 3 | To je kemijski potencial, kjer je zasedenost ½.

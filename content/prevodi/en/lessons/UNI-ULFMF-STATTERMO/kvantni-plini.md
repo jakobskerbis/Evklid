@@ -1,5 +1,5 @@
 ---
-izvirnik: 19046cbefe52
+izvirnik: b43768da491e
 stanje: osnutek
 avtor: AI
 ---
@@ -16,11 +16,11 @@ The effect is not small. Because of it a white dwarf, a star with the mass of th
 
 ### Counting that changes everything
 
-In the lesson on spin we met two kinds of identical particles. **Fermions** (half-integer spin: electrons, protons, neutrons, $\mathrm{^3He}$ atoms) can occupy a given single-particle state at most one at a time. **Bosons** (integer spin: photons, $\mathrm{^4He}$ and $\mathrm{^{87}Rb}$ atoms) can be in the same state in any number. Here a single-particle state includes the spin.
+In the lesson on spin we met two kinds of identical particles. For **fermions** (half-integer spin: electrons, protons, neutrons, $\mathrm{^3He}$ atoms) at most one can occupy a given single-particle state. **Bosons** (integer spin: photons, $\mathrm{^4He}$ and $\mathrm{^{87}Rb}$ atoms) can be in the same state in any number. Here a single-particle state includes the spin.
 
 Identical particles cannot be numbered. A microstate is therefore completely specified by the *list of occupation numbers*: how many particles are in each state. For two particles and three states:
 
-| particles | microstates | together |
+| particles | microstates | both together |
 |---|---|---|
 | distinguishable | $9$ | $3/9$ |
 | bosons | $6$ | $3/6$ |
@@ -30,7 +30,7 @@ Identical particles cannot be numbered. A microstate is therefore completely spe
 
 ### When the counting becomes noticeable
 
-If there are far more states than particles, two particles almost never meet and the difference disappears. The number of accessible states is approximately $V/\lambda^3$, where $\lambda = h/\sqrt{2\pi mk_BT}$ is the thermal wavelength from the previous lesson. What decides is therefore the number $n\lambda^3$ with the number density $n = N/V$:
+If there are far more states than particles, two particles almost never meet and the difference disappears. The number of accessible states is approximately $V/\lambda^3$, where $\lambda = h/\sqrt{2\pi mk_BT}$ is the thermal wavelength from the previous lesson. The deciding quantity is therefore $n\lambda^3$, where $n = N/V$ is the number density:
 
 | gas | $n\lambda^3$ |
 |---|---|
@@ -50,7 +50,7 @@ When the reservoir gives up $N$ particles and energy $E$, the number of its micr
 
 $$\bar n = \frac{1}{\mathrm e^{(\varepsilon - \mu)/(k_BT)} \pm 1}$$
 
-The sign $+$ applies to fermions (the **Fermi-Dirac distribution**), $-$ to bosons (the **Bose-Einstein distribution**). For bosons $\mu$ must be lower than the lowest energy of a state.
+The sign $+$ applies to fermions (the **Fermi-Dirac distribution**), $-$ to bosons (the **Bose-Einstein distribution**). For bosons $\mu$ must lie below the energy of the lowest state.
 
 **Derivation.** Let $q = \mathrm e^{-\beta(\varepsilon - \mu)}$. Fermions have $N = 0$ or $1$:
 
@@ -62,7 +62,7 @@ $$Z_{\mathrm v} = \frac{1}{1 - q}, \qquad \bar n = q\,\frac{\mathrm d\ln Z_{\mat
 
 We divide the numerator and the denominator by $q$. $\blacksquare$
 
-When $\mathrm e^{(\varepsilon - \mu)/(k_BT)} \gg 1$, the one is unimportant and both distributions go over into the Boltzmann form $\bar n \approx \mathrm e^{-(\varepsilon - \mu)/(k_BT)}$.
+When $\mathrm e^{(\varepsilon - \mu)/(k_BT)} \gg 1$, the one in the denominator is negligible and both distributions go over into the Boltzmann form $\bar n \approx \mathrm e^{-(\varepsilon - \mu)/(k_BT)}$.
 
 :::risba graf
 opis: The average occupation of a state as a function of energy, measured from the chemical potential in units of kT. The Fermi-Dirac curve falls from 1 towards 0 and has the value 0.5 at the chemical potential. The Bose-Einstein curve is defined only to the right of the chemical potential and grows without limit as it is approached. The Boltzmann curve, dashed, lies between them. At 3 kT all three almost merge.
@@ -203,7 +203,7 @@ $\bar n = \dfrac{1}{\mathrm e^{(\varepsilon - \mu)/(k_BT)} + 1}$
 3. From $\bar n = 0.1$ it follows that $\mathrm e^{(\varepsilon - \mu)/(k_BT)} = 9$, and from $\bar n = 0.9$ we get $\frac{1}{9}$. The width is $2k_BT\ln 9 = 2 \cdot 0.025852 \cdot 2.1972 \approx 0.1136$ (in $\mathrm{eV}$).
 4. Answer: the occupation is $2\,\%$ and the transition is $0.11\,\mathrm{eV}$ wide, which is $1.6\,\%$ of the Fermi energy. Almost all the electrons are unaffected by heating.
 
-### Example 2: is liquid helium a condensate
+### Example 2: is liquid helium a condensate?
 
 At the transition to the superfluid state at $2.177\,\mathrm K$, liquid $\mathrm{^4He}$ has a density of $146.0\,\mathrm{kg/m^3}$. Calculate $T_c$ for an ideal Bose gas with the same density and the condensate fraction in it at $2.00\,\mathrm K$.
 
@@ -241,7 +241,7 @@ $n = \dfrac{\varrho}{2\,\mathrm u}$, $\quad p_F = \hbar(3\pi^2n)^{1/3}$, $\quad 
 3. $p_F = 1.054572 \cdot 10^{-34} \cdot (3\pi^2 \cdot 5.51 \cdot 10^{35})^{1/3} \approx 2.675 \cdot 10^{-22}$ (in $\mathrm{kg\,m/s}$).
 4. $\varepsilon_F = \dfrac{(2.675 \cdot 10^{-22})^2}{2 \cdot 9.10938 \cdot 10^{-31}} \approx 3.93 \cdot 10^{-14}$ (in $\mathrm J$), so approximately $245\,\mathrm{keV}$.
 5. (b) $k_BT \approx 0.86\,\mathrm{keV}$, almost three hundred times less. The gas is strongly degenerate: at ten million kelvins it is “cold”.
-6. (c) Electrons: $p = \frac{2}{5} \cdot 5.51 \cdot 10^{35} \cdot 3.93 \cdot 10^{-14} \approx 8.7 \cdot 10^{21}$ (in $\mathrm{Pa}$). There are half as many $\mathrm{^4He}$ nuclei as electrons, and their classical pressure is $\dfrac{n}{2}k_BT \approx 3.8 \cdot 10^{19}\,\mathrm{Pa}$, less than one hundredth.
+6. (c) Electrons: $p = \frac{2}{5} \cdot 5.51 \cdot 10^{35} \cdot 3.93 \cdot 10^{-14} \approx 8.7 \cdot 10^{21}$ (in $\mathrm{Pa}$). There are half as many $\mathrm{^4He}$ nuclei as electrons, and their classical pressure is $\dfrac{n}{2}k_BT \approx 3.8 \cdot 10^{19}\,\mathrm{Pa}$, less than one hundredth of that.
 7. (d) $m_ec \approx 2.731 \cdot 10^{-22}\,\mathrm{kg\,m/s}$, so $\dfrac{p_F}{m_ec} = \dfrac{2.675}{2.731} \approx 0.98$. The electrons are already relativistic. The correct kinetic energy at the edge is $\sqrt{p_F^2c^2 + m_e^2c^4} - m_ec^2 \approx 204\,\mathrm{keV}$; our value is too large by one fifth. We have also overestimated the pressure, by almost a third. The nuclei are much heavier and remain non-relativistic.
 8. Answer: the star is held up by the pressure of the electrons, which is determined by the density and not by the temperature. A white dwarf can therefore cool without collapsing. The non-relativistic calculation gives the right order of magnitude but is not good enough for an accurate model.
 
@@ -323,7 +323,7 @@ Potassium has a density of $862\,\mathrm{kg/m^3}$, a molar mass of $39.098\,\mat
 
 ### Task 2
 
-Particles of mass $m$ move freely in a plane of area $A$. (a) Show that the density of states for spin $\frac{1}{2}$ is constant. (b) Derive the exact $\mu(T)$ for fermions with a number of particles per unit area $n_2$. (c) Calculate $\varepsilon_F$ and $\mu$ at $300\,\mathrm K$ for $m = 0.070\,m_e$ and $n_2 = 3.0 \cdot 10^{15}\,\mathrm{m^{-2}}$ (made-up data for a layer in a transistor). (d) Show that bosons with spin $0$ do not condense in such a plane at $T > 0$.
+Particles of mass $m$ move freely in a plane of area $A$. (a) Show that the density of states for spin $\frac{1}{2}$ is constant. (b) Derive the exact $\mu(T)$ for fermions with $n_2$ particles per unit area. (c) Calculate $\varepsilon_F$ and $\mu$ at $300\,\mathrm K$ for $m = 0.070\,m_e$ and $n_2 = 3.0 \cdot 10^{15}\,\mathrm{m^{-2}}$ (made-up data for a layer in a transistor). (d) Show that bosons with spin $0$ do not condense in such a plane at $T > 0$.
 
 **Rešitev:**
 
@@ -403,16 +403,16 @@ With $\phi = g$ and constant $N$ we obtain $\mu \approx \varepsilon_F\left[1 - \
 
 **Astrophysics.** The relation between mass and radius from the previous section is a test of the model. In binary stars we determine the mass from the motion, and the radius from the luminosity and the temperature. According to this model, non-rotating white dwarfs with a mass above approximately $1.4$ solar masses cannot exist.
 
-**Low-temperature physics.** Below a few kelvins the vibration of the crystal dies out faster than the linear contribution of the electrons. The ratio $C/T$, extrapolated to $T = 0$, gives $\gamma$ and hence an estimate of the density of states at the Fermi energy.
+**Low-temperature physics.** Below a few kelvins the contribution of the crystal vibrations dies out faster than the linear contribution of the electrons. The ratio $C/T$, extrapolated to $T = 0$, gives $\gamma$ and hence an estimate of the density of states at the Fermi energy.
 
 **Cold atoms.** In 1995 a condensate was observed for the first time, in dilute vapours of $\mathrm{^{87}Rb}$ and $\mathrm{^{23}Na}$. In a dilute gas the atoms are far apart and the forces between them are less important, so the simple theory agrees with the measurements much better than for liquid helium. In a trap, however, the exponent is not $\frac{3}{2}$. In a harmonic trap in three dimensions $\varepsilon$ is the sum of three vibrational energies, so the number of states with energy up to $\varepsilon$ is proportional to $\varepsilon^3$, and $g \propto \varepsilon^2$. The integral for $N_{\mathrm{exc}}$ then grows as $T^3$ and the condensate fraction is $1 - (T/T_c)^3$.
 
 ## Preveri se
 
 ? Which statement about the chemical potential is correct?
-- For fermions it must lie below the lowest energy of a state, otherwise the sum diverges.
+- For fermions it must lie below the energy of the lowest state, otherwise the sum diverges.
 ~ This is the condition for bosons. The sum for fermions has only two terms and cannot diverge.
-+ For an ideal gas of atoms with a fixed number, it is fixed by the requirement that the sum of the occupation numbers equals $N$.
++ For an ideal gas of atoms with a fixed number, it is determined by the requirement that the sum of the occupation numbers equals $N$.
 - For all bosons it is exactly zero.
 ~ This holds for photons in a cavity, whose number is not fixed. For atoms µ is negative.
 - For fermions it is the energy above which there are no particles.
@@ -429,13 +429,13 @@ točka: 3; 0,5 | (3,0; 0,50) | desno
 točka: 4; 0,12 | (4,0; 0,12) | desno nad
 črta: 4; 0 -> 4; 0,12 | siva črtkano
 :::
-= 0.50 eV | 0.03
+= 0.50 eV | 0.02
 ~ 1 | This is the distance of the point from µ. From 0.12 it follows that this distance is 2kT.
 ~ 0.47 | You used the Boltzmann factor. At an occupation of 0.12 the one in the denominator already makes a difference.
 ~ 3 | This is the chemical potential, where the occupation is ½.
 > $\mu = 3.0\,\mathrm{eV}$. From $\frac{1}{0.12} - 1 \approx 7.33$ it follows that $\frac{1.0\,\mathrm{eV}}{k_BT} = \ln 7.33 \approx 1.99$, so $k_BT \approx 0.50\,\mathrm{eV}$.
 
-? A student solves: “We compress a cold non-relativistic electron gas to one eighth of its volume. (1) The density increases by a factor of $8$. (2) $\varepsilon_F$ increases by a factor of $4$. (3) The pressure $\frac{2}{5}n\varepsilon_F$ increases by a factor of $4$.” Where is the mistake?
+? A student writes: “We compress a cold non-relativistic electron gas to one eighth of its volume. (1) The density increases by a factor of $8$. (2) $\varepsilon_F$ increases by a factor of $4$. (3) The pressure $\frac{2}{5}n\varepsilon_F$ increases by a factor of $4$.” Where is the mistake?
 - In step 1: the number of electrons decreases on compression.
 ~ The electrons stay in the container and N is constant, so n really does increase by a factor of 8.
 - In step 2: the energy is proportional to the density, so it increases by a factor of $8$.
@@ -468,7 +468,7 @@ q | weight of the state with one particle | q = \mathrm e^{-\beta(\varepsilon - 
 \varepsilon_F | Fermi energy | \varepsilon_F = \frac{\hbar^2}{2m}(3\pi^2n)^{2/3} | J
 T_F | Fermi temperature | T_F = \frac{\varepsilon_F}{k_B} | K
 p_F | momentum at the Fermi edge | p_F = \hbar(3\pi^2n)^{1/3} | kg\,m/s
-k_F | wave vector at the Fermi edge (magnitude) | k_F = (3\pi^2n)^{1/3} | m^{-1}
+k_F | wavenumber at the Fermi edge | k_F = (3\pi^2n)^{1/3} | m^{-1}
 g | density of states | g = \frac{\mathrm dN}{\mathrm d\varepsilon} | J^{-1} | number of states per unit energy
 s | spin of a particle | | –
 N | number of particles | | –
@@ -483,13 +483,13 @@ j | index of a term in the series | | –
 T_c | condensation temperature | T_c = \frac{2\pi\hbar^2}{mk_B}\left(\frac{n}{2.612}\right)^{2/3} | K
 T | temperature | | K
 \beta | inverse temperature | \beta = \frac{1}{k_BT} | J^{-1}
-U, U_0 | internal energy, at absolute zero | | J
+U, U_0 | internal energy, its value at absolute zero | | J
 C_V, C | heat capacity | C_V = \frac{\partial U}{\partial T} | J/K
 \gamma | coefficient of the electronic heat capacity | \gamma = \frac{\pi^2R}{2T_F} | J/(mol\,K^2)
 p | pressure; in integrals and in the density of states, momentum | p = \frac{2}{5}n\varepsilon_F | Pa
 V | volume | | m^3
 A | area of the plane | | m^2
-m, m_e | mass of a particle, of the electron | | kg
+m, m_e | mass of a particle, mass of the electron | | kg
 u | atomic mass unit | | kg
 M | mass of the star | | kg
 r | radius of the star | | m

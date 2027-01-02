@@ -100,7 +100,7 @@ A special primitive cell that *keeps* the symmetry is the **Wigner-Seitz cell**:
 
 ### Seven systems and the forbidden five
 
-By symmetry we classify lattices into **seven crystal systems**, and with additional points at the centre or on the faces into **fourteen Bravais lattices**:
+Lattices are classified by their symmetry into **seven crystal systems** and, with additional points at the centre or on the faces, into **fourteen Bravais lattices**:
 
 | system | edges | angles |
 |---|---|---|
@@ -225,7 +225,7 @@ opis: Interactive sketch. Cross-section of a silicon wafer with an opening in th
 :::
 
 :::premisli
-The atoms in the $(111)$ plane of an fcc lattice are more densely spaced than in the $(100)$ plane. What can you say about the spacings between the layers without any calculation, and why?
+The atoms in the $(111)$ plane of an fcc lattice are more densely packed than in the $(100)$ plane. What can you say about the spacings between the layers without any calculation, and why?
 ---
 There is only one volume density of atoms. It equals the planar density divided by the spacing between the layers, whichever family we choose. More densely occupied layers must therefore be further apart. In fcc the spacing between the $(111)$ layers is $\frac{a}{\sqrt3} \approx 0.58a$, and between the $(100)$ layers $0.50a$.
 :::
@@ -305,7 +305,7 @@ $n_a = \dfrac{8}{a^3}$, $\quad \varrho = \dfrac{n_aM}{N_A}$, $\quad d = \dfrac{a
 
 ### Example 2: the secret of the angle $54.7^\circ$
 
-A $\mathrm{KOH}$ solution etches silicon at $\{100\}$ planes up to $400$ times faster than at $\{111\}$ planes. (a) What is the slope of the walls of a pit on a wafer with a $(100)$ surface? (b) How deep is the pit when the walls under a square window with side $100\,\mathrm{\mu m}$ (made-up value) meet? The sides of the window are parallel to the $\langle110\rangle$ directions, in which the $\{111\}$ planes intersect the surface. (c) Why are vertical walls possible on a $(110)$ wafer?
+A $\mathrm{KOH}$ solution etches silicon at $\{100\}$ planes up to $400$ times faster than at $\{111\}$ planes. (a) What is the slope of the walls of a pit on a wafer with a $(100)$ surface? (b) How deep is the pit when the walls under a square window with side $100\,\mathrm{\mu m}$ (made-up value) meet? The sides of the window are parallel to the $\langle110\rangle$ directions, along which the $\{111\}$ planes intersect the surface. (c) Why are vertical walls possible on a $(110)$ wafer?
 
 **Podatki:** surface $(100)$ or $(110)$, walls $\{111\}$, $w = 100\,\mathrm{\mu m}$
 **Iščemo:** the angle $\alpha$, the depth $t$
@@ -414,7 +414,7 @@ Copper has an fcc lattice with $a = 361.5\,\mathrm{pm}$ and one atom in the basi
 
 **Rešitev:**
 
-1. (a) $\vec a_1 = \frac{a}{2}(0, 1, 1)$, $\vec a_2 = \frac{a}{2}(1, 0, 1)$, $\vec a_3 = \frac{a}{2}(1, 1, 0)$. The length is $\dfrac{361.5}{\sqrt2} \approx 255.6$ (in $\mathrm{pm}$), the cosine of the angle $\frac{a^2/4}{a^2/2} = \frac{1}{2}$, the angle $60^\circ$. $V_0 = \dfrac{0.3615^3}{4} \approx 0.011810$ (in $\mathrm{nm^3}$).
+1. (a) $\vec a_1 = \frac{a}{2}(0, 1, 1)$, $\vec a_2 = \frac{a}{2}(1, 0, 1)$, $\vec a_3 = \frac{a}{2}(1, 1, 0)$. The length is $\dfrac{361.5}{\sqrt2} \approx 255.6$ (in $\mathrm{pm}$), the cosine of the angle is $\frac{a^2/4}{a^2/2} = \frac{1}{2}$, so the angle is $60^\circ$. $V_0 = \dfrac{0.3615^3}{4} \approx 0.011810$ (in $\mathrm{nm^3}$).
 2. (b) $(100)$: the square $a^2$ contains $4 \cdot \frac{1}{4} + 1 = 2$ atoms, $\sigma = \dfrac{2}{0.3615^2} \approx 15.30$ (in $\mathrm{nm^{-2}}$).
 3. $(110)$: the rectangle $a \times a\sqrt2$ contains $4 \cdot \frac{1}{4} + 2 \cdot \frac{1}{2} = 2$ atoms, $\sigma = \dfrac{2}{\sqrt2 \cdot 0.3615^2} \approx 10.82$ (in $\mathrm{nm^{-2}}$).
 4. $(111)$: the equilateral triangle with side $a\sqrt2$ and area $\frac{\sqrt3}{2}a^2$ contains $3 \cdot \frac{1}{6} + 3 \cdot \frac{1}{2} = 2$ atoms, $\sigma = \dfrac{4}{\sqrt3 \cdot 0.3615^2} \approx 17.67$ (in $\mathrm{nm^{-2}}$).
@@ -545,7 +545,7 @@ napis: -0,25; 2,1 | y | sredina
 
 :::simboli
 \vec R | lattice vector | \vec R = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3 | m
-\vec a_1, \vec a_2, \vec a_3 | basis vectors of the lattice | | m
+\vec a_1, \vec a_2, \vec a_3 | primitive vectors of the lattice | | m
 n_1, n_2, n_3 | integers | | –
 V_0 | volume of the primitive cell | V_0 = \lvert\vec a_1\cdot(\vec a_2\times\vec a_3)\rvert | m^3
 a, b, c | edges of the conventional cell (lattice parameters) | | m

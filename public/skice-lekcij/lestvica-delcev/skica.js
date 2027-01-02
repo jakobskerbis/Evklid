@@ -181,12 +181,14 @@ SKICE.lestvica = (root) => {
     g("lestvica").innerHTML = faza === "napoved" ? `<g class="pred navod">${lestvica(W, t, V)}</g><g class="odg">${lestvica(W, ...cilj)}</g>` : lestvica(W, t, V);
     const kdo = bozoni ? "bozonov" : "fermionov";
     let opis = `Lestvica stanj s 57 delci, začetno stanje. Prečke z energijami 0, 1, 2, 3, 4, 5, 6, 8, 9, 10 imajo 1, 6, 12, 8, 6, 24, 24, 12, 30 in 24 stanj.`;
+    const opisKonca = (tt, VV) => {
+      const c = celi(zasedenost(tt / f(VV), bozoni));
+      return `Lestvica s 57 delci. Število ${kdo} na prečkah od najnižje navzgor: ${c.slice(0, 7).join("; ")}; višje ${c.slice(7).reduce((s, v) => s + v, 0)}.`;
+    };
     if (faza === "tece") opis = "Lestvica stanj, delci se prerazporejajo.";
-    if (faza === "konec") {
-      const c = celi(zasedenost(t / f(), bozoni));
-      opis = `Lestvica s 57 delci. Število ${kdo} na prečkah od najnižje navzgor: ${c.slice(0, 7).join("; ")}; višje ${c.slice(7).reduce((s, v) => s + v, 0)}.`;
-    }
+    if (faza === "konec") opis = opisKonca(t, V);
     svgL.setAttribute("aria-label", opis);
+    svgL.dataset.opisTisk = opisKonca(...cilj); // skice-tisk.cjs ga v tisku zapiše namesto aria-label
   };
 
   const narisiGraf = () => {
@@ -232,8 +234,10 @@ SKICE.lestvica = (root) => {
     svgG.setAttribute("viewBox", `0 0 ${W} 200`);
     g("graf").innerHTML = s;
     let opis = bozoni ? "Osi: delež bozonov v najnižjem stanju proti T/Tc." : "Osi: energija na delec proti T/TF.";
-    if (faza === "konec") opis = bozoni ? `Delež v najnižjem stanju pri T/Tc = ${st(zdaj, 2)}: 57 delcev ${st(prava(zdaj), 2)}, zelo velik plin ${st(velik(zdaj), 2)}.` : `Energija na delec pri T/TF = ${st(zdaj, 2)} je ${st(prava(zdaj), 2)} Fermijeve energije, po klasični enačbi ${st(1.5 * zdaj, 2)}.`;
+    const opisKonca = (v) => (bozoni ? `Delež v najnižjem stanju pri T/Tc = ${st(v, 2)}: 57 delcev ${st(prava(v), 2)}, zelo velik plin ${st(velik(v), 2)}.` : `Energija na delec pri T/TF = ${st(v, 2)} je ${st(prava(v), 2)} Fermijeve energije, po klasični enačbi ${st(1.5 * v, 2)}.`);
+    if (faza === "konec") opis = opisKonca(zdaj);
     svgG.setAttribute("aria-label", opis);
+    svgG.dataset.opisTisk = opisKonca(cilj);
   };
 
   const slika = () => {
