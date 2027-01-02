@@ -4,11 +4,11 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: "2d17c007201c"
+commit: c50105106b35
 pr: ["1705", "1738", "1759"]
 adr: [ADR-000169]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T10:48Z
+posodobljeno: 2027-01-02T10:59Z
 prebral: 2027-01-02T10:58Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -27,11 +27,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-#1759 usklajen z main po #1755, CI teče; ADR-000169 čaka v živem delu na naslednji PR
+#1759 združen (c50105106), vrsta predana Zvezku (#1761), spletni wiki osvežen
 
 ## Naslednji korak
 
-Ob zelenem CI združi #1759, predaj vrsto #1761 (Zvezek), objavi spletni wiki; drugega dela ne začenjaj. ADR-000169 prevzemi ob tedenskem pregledu 7. 1.
+Četrtek 7. 1. 2027: pregled; v varčnem načinu (ADR-000169) samo najnujnejše, prevzemi ADR-000169; brez drugega novega dela
 
 ## Navodila j v tej niti
 
@@ -45,6 +45,7 @@ Ob zelenem CI združi #1759, predaj vrsto #1761 (Zvezek), objavi spletni wiki; d
 
 ## Opravljeno
 
+- 2027-01-02 10:59Z: #1759 združen in wiki objavljen iz c50105106
 - 2027-01-02 08:39Z: ADR-000168 v registru, plošča in README revizije usklajena; neodvisen pregled, 4 najdbe P2 popravljene
 - 2026-12-31 11:13Z: #1738 združen, wiki objavljen iz b84e8305e
 - 2026-12-31 09:58Z: tedenski pregled 31. 12.: dodano manjkajoče navodilo j (ADR-167), 4 zastareli zapisi niti popravljeni
