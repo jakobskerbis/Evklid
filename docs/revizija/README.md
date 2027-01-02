@@ -10,17 +10,18 @@ Postavljeno 23. 11. 2026 po j-jevi odobritvi.
 | Kdo | Kaj |
 |---|---|
 | **ChatGPT** | neodvisni revizor: bere kodo, dokumentacijo, commite, PR-je in teste; objavlja ugotovitve in preverja popravke |
-| **Claude** | razvijalec: neodvisno preveri vsako ugotovitev, pripravi načrt, popravek izvede in testira; preverjen popravek kode združi sam (§2, pravilo 2) |
-| **j** | odloča o videzu, vsebini, cenah, plačilih in o vsem, kar gre k ljudem ali v javnost |
+| **Claude** | razvijalec: neodvisno preveri vsako ugotovitev, pripravi načrt, popravek izvede in testira; popravke s seznama stalnega dovoljenja združi sam (§2, pravilo 2) |
+| **j** | odloča o novem videzu, novih funkcijah in lekcijah, navodilih inštruktorju, cenah, plačilih, osebnih podatkih in o vsem, kar gre k ljudem ali v javnost |
 
 ## 2. Absolutna pravila
 
 1. ChatGPT nikoli ne spreminja kode, datotek, konfiguracije ali produkcije.
-2. Od 30. 12. 2026 (j, kartica »Limit in manj kartic«) Claude preverjen popravek kode združi brez kartice: neodvisni
-   pregledi, vse najdbe popravljene, CI popolnoma zelen, test z ID. Kartica j ostane za videz, vsebino, cene, plačila in
-   vse, kar gre k ljudem; po razlagi koordinatorja tudi za nove funkcije, poziv inštruktorja, osebne podatke, račune in
-   varnost. Najdb, ki jih je j izrecno pustil za pozneje, Claude ne popravlja brez nove odločitve. Ob dvomu kartica.
-   Celotno pravilo: `docs/koordinacija.md` §4 na `main`. (Do 30. 12.: vsaka sprememba po j-jevi odobritvi.)
+2. Od 2. 1. 2027 (j, kartica »Razširjeni seznam (1–6)«, ADR-000168) Claude najdbe teh vrst popravi in združi brez kartice:
+   napake v kodi, očitne napake v obstoječih lekcijah, nalogah in prevodih, majhne napake videza brez spremembe sloga in
+   varnostne luknje, ki za učenca ničesar ne spremenijo. Kartice »Popravim N napak?« ni več. Pogoji: neodvisni pregledi, vse
+   najdbe popravljene, CI popolnoma zelen, test z ID. Kartica j ostane za nov videz, nove funkcije in lekcije, navodila
+   inštruktorju, cene, plačila, osebne podatke in vse, kar gre k ljudem ali v javnost. Najdb, ki jih je j izrecno pustil za pozneje, Claude ne popravlja brez nove odločitve. Ob dvomu kartica.
+   Celotno pravilo: `docs/koordinacija.md` §4 na `main`. (Od 30. 12. do 2. 1. je to veljalo samo za preverjen popravek kode, prej za nič.)
 3. Popravek, ki ne izpolni pogojev iz pravila 2, se ne združi brez j. Objava na evklid.app teče ponoči med 3. in 5. uro
    (`[nujno]` takoj).
 4. Ta PR nikoli ne vsebuje popravkov. Vsak odobren popravek dobi svojo vejo (`claude/…`) in svoj PR, ki v
@@ -100,7 +101,7 @@ Prioritete:
 | POTRJENO | Claude | dokaz drži; Claude pripravi načrt popravka |
 | ZAVRNJENO Z DOKAZI | Claude | ne drži ali je že odpravljeno; razlog in dokaz (test, koda, PR) v odgovoru |
 | ČAKA NA MOJO ODOBRITEV | Claude | načrt je j-ju predstavljen kot odločitvena kartica |
-| ODOBRENO | j | j je odobril izvedbo (kjer je kartica potrebna, §2) |
+| ODOBRENO | j | j je odobril izvedbo: s kartico, kjer je potrebna, sicer s stalnim dovoljenjem (§2, pravilo 2; vir »j, B1c«) |
 | V IZVEDBI | Claude | popravek nastaja v ločeni veji in PR |
 | PRIPRAVLJENO ZA PONOVNI PREGLED | Claude | PR popravka je pripravljen, testi so tekli; čaka na preverjanje na evklid.app (ChatGPT ga lahko pregleda) |
 | ZAKLJUČENO | Claude (nit revizije) ali j | izpolnjeni so pogoji iz glave registra ali je j zadevo zaprl |

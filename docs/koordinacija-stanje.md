@@ -24,6 +24,13 @@ Commit neposredno na to vejo z `[skip ci]`. Najava, starejša od 14 dni, ne velj
 |---|---|---|---|
 | 30. 12. 2026 | Vzpostavi trajni projektni spomin Evklida | `CLAUDE.md`, `docs/koordinacija.md`, `docs/wiki/**`, `scripts/spomin*`, `scripts/wiki*.mjs`: ta nit je stalni vzdrževalec; druge niti dodajajo odločitve in zapise samo z orodjem | stalno |
 
+## Novo stalno pravilo za vse profile (j, 2. 1. 2027; zapora kartic za znane vrste sprememb)
+
+Brez kartice, po pregledih in ob zelenem CI: (1) napake v kodi, testi, hitrost, dokumentacija, matematični dokazi; (2) najdbe
+revizij iz teh skupin; (3) očitne napake v obstoječih lekcijah, nalogah in prevodih; (4) majhne napake videza, isti slog; (5) nove
+naloge in prevodi v obstoječem slogu za obstoječe teme; (6) varnostni popravki, ki za učenca ničesar ne spremenijo. Kartica vedno:
+nov videz, nove funkcije in lekcije, navodila inštruktorju, denar, osebni podatki, vse, kar gre k ljudem ali v javnost. Vir: ADR-000168.
+
 ## Nikoli ne združi
 
 #934, #646 in PR z oznako NE ZDRUŽI (zdaj #1495, #1148, #587) brez izrecne odločitve j.
