@@ -1,13 +1,13 @@
 ---
 nit: Popravi nezanesljive teste v CI
-stanje: PREMOR
+stanje: DEJAVNA
 profil: A
 podrocje: CI, testi
 veja: claude/project-thread-vz5jiw
-commit: "3bd1c842f3a4"
+commit: "86304e965a06"
 pr: ["1702", "1723", "1740"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-31T12:19Z
+posodobljeno: 2027-01-02T07:34Z
 prebral: 2027-01-02T07:14Z
 ---
 # Popravi nezanesljive teste v CI
@@ -18,11 +18,11 @@ Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
 
 ## Zdaj
 
-#1740 je združen 31. 12. 2026 (main 3bd1c842f), pred združitvijo 21 preizkusov zelenih brez ponovitve, neodvisen pregled opravljen, najdbe popravljene. AUDIT-390: zastoj nastane samo, ko je na service worker pripet razhroščevalnik (6 od 11 osvežitev), brez njega 0 od 392 (manjše je boljše); Safari NEPREVERJENO. Združeni so tudi #1702 in #1723. Odprtih PR-jev ta nit nima.
+AUDIT-431 (j 2. 1. 2027 »Popravi vseh 34«, združitev brez nove kartice po pregledu in zelenih testih): PR #1751 je pregledan (»združi«, tri P3 popravljene), teče CI. Izpad ponovljen: prej 26 napak v 124 s, zdaj 1 z izbirnikom v okoli 14 s (manjše je boljše). Vzrok prvotnega klika v WebKitu (#1744) NEPREVERJENO.
 
 ## Naslednji korak
 
-6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), izid zapiši v docs/wiki/Preizkusi.md.
+Ob zelenem CI squash #1751, številko PR in SHA pošlji niti revizijskega PR. 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov (cilj pod 10 %, manjše je boljše; izhodišče 54 %).
 
 ## Neizvedeno in znane napake
 
