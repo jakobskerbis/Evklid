@@ -1,22 +1,22 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:39 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:42 UTC.
+
+## Razširi digitalni razred na ves Evklid
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
+- **Naročilo:** j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu novega in obstoječega, iz čim več perspektiv; naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost in UI/UX.
+- **Naslednji korak:** UX najdbe predati lastniku UX prek koordinatorja (NACRT-UX-UI §3); nadaljevati z nepregledanimi funkcijami in Franc/Eva/Žiga/Tjaša/Petra/Gal/Nik/Marko; PR #1756 čaka j; AI obhod na j-jevem PC.
+- **Veja:** `claude/obhod-digitalni-razred` na `b47f9647c2d7`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, **spor z main**, CI zelen)
+- **Neizvedeno in znane napake:** 2027-01-02 08:01Z: Pravi obhod z AI uporabniki (naročnina) na j-jevem PC še ni tekel; pregledi po docs/pregled.md
 
 ## Vzpostavi trajni projektni spomin Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
 - **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
 - **Naslednji korak:** Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027
-- **Veja:** `claude/project-thread-movcnb` na `d2753be56f1d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, CI ni tekel)
-
-## Razširi digitalni razred na ves Evklid
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md)
-- **Naročilo:** j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu novega in obstoječega, iz čim več perspektiv; naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost in UI/UX.
-- **Naslednji korak:** Poslati najdbe Jana in Vesne; vpisati check.js diagnozo '2-krat premajhen' v AUDIT register (review/chatgpt-audit) in UX najdbe v NACRT-UX-UI §3 prek koordinatorja; PR #1756 čaka j. Obhod z AI na j-jevem PC.
-- **Veja:** `claude/obhod-digitalni-razred` na `b47f9647c2d7`; **PR:** [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) (odprt, **spor z main**, CI zelen)
-- **Neizvedeno in znane napake:** 2027-01-02 08:01Z: Pravi obhod z AI uporabniki (naročnina) na j-jevem PC še ni tekel; pregledi po docs/pregled.md
+- **Veja:** `claude/project-thread-movcnb` na `d2753be56f1d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, CI teče)
 
 ## Koordinator profila B
 

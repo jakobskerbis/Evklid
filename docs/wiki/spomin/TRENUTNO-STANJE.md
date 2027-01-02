@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:39 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:42 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
@@ -17,8 +17,8 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Ročni obhod: 10 uporabnikov pregledanih (Ana, Mojca, Jan, Vesna, Maja, Tadeja, Nina, Liam, Rok, Luka); najdbe poslane j in v … | UX najdbe predati lastniku UX prek koordinatorja (NACRT-UX-UI §3); nadaljevati z nepregledanimi funkcijami in Franc/Eva/Žiga/Tjaša/Petra/Gal/Nik/Marko; PR #1756 čaka j; AI obhod … | 2027-01-02 08:42Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1759: ADR-000168 in uskladitev vseh pravil; čaka CI | Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027 | 2027-01-02 08:39Z |
-| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Ročni obhod v oblaku: Ana, Mojca, Jan (registracija, NPZ/matura, poskusni izpit, graf), Vesna (učna pot, tema, lekcija pri 200 %) pregledani; najdbe Ane in Mojce poslane j. | Poslati najdbe Jana in Vesne; vpisati check.js diagnozo '2-krat premajhen' v AUDIT register (review/chatgpt-audit) in UX najdbe v NACRT-UX-UI §3 prek koordinatorja; PR #1756 čaka … | 2027-01-02 08:36Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1728 in #1758 čakata CI; linearna-vezja in izmenicni-tok: študentsko branje; rentgenska-difrakcija in fononi: pisanje | združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej | 2027-01-02 08:32Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-438/421/440/451 ZDRUŽENE: PR #1754 squash 46ba6f2b (21/21, pregled + ponovni pregled OK); SHA poslan niti revizije. Predlagani v register: cal=4,184 J (kalkulator), … | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-02 08:03Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | AUDIT-431: #1751 je združen 2. 1. 2027 (main 56ba838f4), pregled opravljen, tri P3 popravljene, 21 preizkusov zelenih. Isti izpad: prej 26 napak v 124 s, zdaj 1 v okoli 14 s … | 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši … | 2027-01-02 07:47Z |
