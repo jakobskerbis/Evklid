@@ -861,7 +861,7 @@ function geTex(p, op, dec, imen = []) {
       const zunaj = KIT.coefIn(p, vs[0], 2).constValue().sign > 0;
       const [l, d] = op === ">" ? ["(", ")"] : ["[", "]"];
       if (zunaj) return `${x} \\in \\left(-\\infty;\\,${t1}\\right${o1 ? ")" : d} \\cup \\left${o2 ? "(" : l}${t2};\\,\\infty\\right)`;
-      if (t1 !== t2) return `${t1} ${sym[1]} ${x} ${sym[1]} ${t2}`;
+      if (t1 !== t2) return `${t1} ${o1 ? "<" : sym[1]} ${x} ${o2 ? "<" : sym[1]} ${t2}`;
     }
   }
   return `${KIT.polyTex(p, dec)} ${sym[0]} 0`;

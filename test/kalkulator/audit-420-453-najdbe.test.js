@@ -42,6 +42,8 @@ test("AUDIT-423: pogoj korena iz več faktorjev", () => {
   assert.equal(cas("poenostavi(sqrt(x)*sqrt(x-1))"), "\\sqrt{x\\left(x - 1\\right)} | x \\ge 0,\\; x \\ge 1");
   // imenovalec pod korenom ostane strogo > 0: x = 1 ni dovoljen (pregled)
   assert.equal(cas("poenostavi(sqrt(x/(x-1))^2)"), "\\frac{x}{x - 1} | x \\in \\left(-\\infty;\\,0\\right] \\cup \\left(1;\\,\\infty\\right)");
+  assert.equal(cas("poenostavi(sqrt((x+1)/(1-x))^2)").split(" | ")[1], "-1 \\le x < 1");
+  assert.equal(cas("poenostavi(sqrt((1-x)/(1+x))^2)").split(" | ")[1], "-1 < x \\le 1");
   assert.match(cas("poenostavi(sqrt(1/(x^2-1))^2)"), /\\left\(-\\infty;\\,-1\\right\) \\cup \\left\(1;/);
 });
 
