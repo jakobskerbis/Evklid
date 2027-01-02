@@ -897,7 +897,7 @@
 "Preveri, ali to število res reši neenačbo (krajišče, strog znak).":"Check whether this number really satisfies the inequality (endpoint, strict sign).",
 "Krajišče ni nujno rešitev: preveri smer in strogost neenačbe.":"The endpoint is not necessarily a solution: check the direction of the inequality and whether it is strict.",
 "Reši neenačbo, nato poišči ustrezno celo število ob krajišču. Pazi, ali je krajišče rešitev.":"Solve the inequality, then find the right integer next to the endpoint. Watch whether the endpoint is a solution.",
-"$⟨1⟩x ⟨2⟩ ⟨3⟩ ⟨4⟩$\n$⟨5⟩ ⟨6⟩ ⟨7⟩$\n⟨8⟩\n$x ⟨9⟩ ⟨10⟩$⟨11⟩\n⟨12⟩ celo število v $⟨13⟩$ je $⟨14⟩$.":"$⟨1⟩x ⟨2⟩ ⟨3⟩ ⟨4⟩$\n$⟨5⟩ ⟨6⟩ ⟨7⟩$\n⟨8⟩\n$x ⟨9⟩ ⟨10⟩$⟨11⟩\n⟨12⟩ integer in $⟨13⟩$: $⟨14⟩$.",
+"$⟨1⟩x ⟨2⟩ ⟨3⟩ ⟨4⟩$\n$⟨5⟩ ⟨6⟩ ⟨7⟩$\n⟨8⟩\n$x ⟨9⟩ ⟨10⟩⟨11⟩$\n⟨12⟩ celo število v $⟨13⟩$ je $⟨14⟩$.":"$⟨1⟩x ⟨2⟩ ⟨3⟩ ⟨4⟩$\n$⟨5⟩ ⟨6⟩ ⟨7⟩$\n⟨8⟩\n$x ⟨9⟩ ⟨10⟩⟨11⟩$\n⟨12⟩ integer in $⟨13⟩$: $⟨14⟩$.",
 "Pobarvani del kaže smer: levo so manjša števila, desno večja.":"The coloured part shows the direction: smaller numbers are on the left, larger ones on the right.",
 "Poln krožec pomeni, da krajišče spada zraven: oglati oklepaj.":"A filled circle means that the endpoint is included: a square bracket.",
 "Prazen krožec pomeni, da krajišče ne spada zraven: okrogel oklepaj.":"An open circle means that the endpoint is not included: a round bracket.",

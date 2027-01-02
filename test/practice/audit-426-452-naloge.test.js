@@ -194,6 +194,7 @@ test("pregled 2. 1. 2027: zapis v rešitvah in zgledi v razlagah", () => {
       // zunaj $…$ ni ukazov TeX (»$x < \\frac{10}{3}$ \\approx 3,33«)
       assert.doesNotMatch(t.solution.replace(/\$[^$]*\$/g, ""), /\\[a-z]/, `seme ${seed}: ${t.solution}`);
       n += /approx/.test(t.solution);
+      if (jezik !== "sl") assert.doesNotMatch(`${t.text} ${t.hint} ${t.solution}`, /[čšž]|število|neenačb/, `seme ${seed}: prevod manjka`);
     }
     let kartic = 0;
     for (const [seed, t] of naloge("MAT-TEK-OS/prestevanje-moznosti", 3, "tek-mladi-moznosti", 300, jezik, 3)) {
