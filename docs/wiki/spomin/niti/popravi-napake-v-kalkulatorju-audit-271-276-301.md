@@ -1,13 +1,13 @@
 ---
 nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
-stanje: KONČANA
+stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
-veja: claude/project-thread-nlvj2s-n34
-commit: cc91d17c7fd1
-pr: ["1683", "1699", "1703", "1709", "1711", "1712", "1721", "1757"]
+veja: claude/project-thread-nlvj2s-n461
+commit: "9dc6b4dcd60b"
+pr: ["1683", "1699", "1703", "1709", "1711", "1712", "1721", "1757", "1762"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T08:26Z
+posodobljeno: 2027-01-02T09:07Z
 prebral: 2027-01-02T08:33Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,11 +18,11 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-PR #1757 ZDRUŽEN 2. 1. 2027 ~08:27 UTC (5ba1eaea): AUDIT-420, 423, 424, 429, 435, 442, 444, 453
+PR #1762: AUDIT-461, 462, 463 (nit revizije 2. 1. 08:33 UTC; pravilo j »Razširjeni seznam (1–6)« po koordinatorju, NEPREVERJENO v odločitvah); pregled FAIL popravljen, potrditev PASS
 
 ## Naslednji korak
 
-čakam na nova naročila; ostanki so v registru prek niti revizije
+zelen CI, zacni, združitev, SHA niti revizije; nato AUDIT-455 (cal 4,184/4,1868) po PR niti Zvezek za AUDIT-454 (dogovor: smem spremeniti le presodiKorak v evklid-racun.js in test)
 
 ## Neizvedeno in znane napake
 
