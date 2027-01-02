@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 05:40 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:15 UTC.
+
+## Koordinator profila B
+
+- **Stanje:** DEJAVNA; **profil:** B; **področje:** fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B; [Koordinator profila B](niti/koordinator-profila-b.md)
+- **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
+- **Naslednji korak:** #1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11
+- **Veja:** `claude/fakultetne-lekcije-4` na `3003911e42e8`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026), [#1728](https://github.com/jakobskerbis/Evklid/pull/1728) (odprt, **spor z main**, CI zelen)
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -70,13 +77,6 @@
 - **Naslednji korak:** 7. korak načrta (črevo, želodec, uho), ko koordinator potrdi prostor v dnevni meji
 - **Veja:** `lab-389` na `859bc78829d0`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (združen 30. 12. 2026), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
-
-## Koordinator profila B
-
-- **Stanje:** DEJAVNA; **profil:** B; **področje:** fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B; [Koordinator profila B](niti/koordinator-profila-b.md)
-- **Naročilo:** Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
-- **Naslednji korak:** AUDIT-371 in zaokroževanja: popravek, pregled, kartica; štiri lekcije v preverjanju: skici, pregled, branje, objava; para 10 in 11
-- **Veja:** `claude/fakultetne-lekcije-4` na `457908737045`; **PR:** [#1725](https://github.com/jakobskerbis/Evklid/pull/1725) (združen 31. 12. 2026), [#1726](https://github.com/jakobskerbis/Evklid/pull/1726) (združen 31. 12. 2026)
 
 ## Naredi wiki za razvoj Evklida
 
