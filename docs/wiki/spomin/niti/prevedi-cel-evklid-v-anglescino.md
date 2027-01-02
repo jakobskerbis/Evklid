@@ -2,10 +2,10 @@
 nit: Prevedi cel Evklid v angleščino
 stanje: DEJAVNA
 profil: A
-veja: claude/project-thread-kz8mvz
-commit: ee3209c7537d
+veja: delo
+commit: "7a31e5ec000d"
 zacetek: 2026-12-30
-posodobljeno: 2027-01-01T04:30Z
+posodobljeno: 2027-01-02T08:59Z
 prebral: 2027-01-02T08:45Z
 ---
 # Prevedi cel Evklid v angleščino
@@ -16,11 +16,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-KONČANO. Nočna objava 1. 1. uspela: evklid.app teče na 9b6f123ded (#1741, #1743). Vsi poteki PR #1743 zeleni; na main je rdeča samo Straža od 1. 1. 00:22 UTC (inštruktor AI: dobroimetje), kar ni posledica prevodov.
+AUDIT-456, 457, 458 (angleščina) popravljeni in pregledani (neodvisen pregled, najdbe popravljene), ciljni testi zeleni; čaka združitev #1752, ker sem delal na njegovi glavi. Popravek je v skupni mapi projekta anglescina/audit-456-458.patch. Združitev brez kartice: ADR-000168.
 
 ## Naslednji korak
 
-Nič. Nova ali spremenjena lekcija dobi prevod v istem PR (docs/prevodi.md).
+Po združitvi #1752: veja claude/project-thread-kz8mvz na svež main, popravek gor, PR, CI, združi, PR in SHA sporoči niti »Vzpostavi revizijski PR za ChatGPT«.
 
 ## Navodila j v tej niti
 
@@ -28,4 +28,4 @@ Nič. Nova ali spremenjena lekcija dobi prevod v istem PR (docs/prevodi.md).
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+24 datotek ni v commitu in jih izguba vsebnika izbriše: `docs/prevodi.md`, `docs/wiki/samodejno/deli-kode.md`, `docs/wiki/samodejno/testi.md`, `server/app.js`, `server/practice/naloga-en.js`, `server/prevodi/en/besede.json`, `server/prevodi/en/koda/server/practice/generators/dodatne-fiz-ss.js.json`, `server/prevodi/en/koda/server/practice/generators/dodatne-kem-ss.js.json`, `server/prevodi/en/koda/server/practice/generators/dodatne-mat-ss12.js.json`, `server/prevodi/en/koda/server/practice/generators/dodatne-mat-ss34.js.json`, `server/prevodi/en/koda/server/practice/generators/dodatne-vrzeli-fiz-kem.js.json`, `server/prevodi/en/koda/server/practice/generators/gimnazija-fiz-ss1.js.json`, `server/prevodi/en/koda/server/practice/generators/matura-mat-ss1.js.json`, `server/prevodi/en/koda/server/practice/generators/matura-mat-ss4.js.json`, `server/prevodi/en/koda/server/practice/generators/oblike-mat-os.js.json` … Veja nima oddaljene veje: commiti so samo lokalni.
