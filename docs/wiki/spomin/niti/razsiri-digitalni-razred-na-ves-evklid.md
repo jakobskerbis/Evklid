@@ -6,7 +6,7 @@ veja: claude/obhod-digitalni-razred
 commit: b47f9647c2d7
 pr: ["1756"]
 zacetek: 2027-01-02
-posodobljeno: 2027-01-02T08:36Z
+posodobljeno: 2027-01-02T08:42Z
 ---
 # Razširi digitalni razred na ves Evklid
 
@@ -16,11 +16,11 @@ j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu nove
 
 ## Zdaj
 
-Ročni obhod v oblaku: Ana, Mojca, Jan (registracija, NPZ/matura, poskusni izpit, graf), Vesna (učna pot, tema, lekcija pri 200 %) pregledani; najdbe Ane in Mojce poslane j.
+Ročni obhod: 10 uporabnikov pregledanih (Ana, Mojca, Jan, Vesna, Maja, Tadeja, Nina, Liam, Rok, Luka); najdbe poslane j in v /mnt/project-files/digitalni-razred/obhod-2027-01-02/rocni-obhod-najdbe.md; AUDIT-464 vpisan (afaa5e300).
 
 ## Naslednji korak
 
-Poslati najdbe Jana in Vesne; vpisati check.js diagnozo '2-krat premajhen' v AUDIT register (review/chatgpt-audit) in UX najdbe v NACRT-UX-UI §3 prek koordinatorja; PR #1756 čaka j. Obhod z AI na j-jevem PC.
+UX najdbe predati lastniku UX prek koordinatorja (NACRT-UX-UI §3); nadaljevati z nepregledanimi funkcijami in Franc/Eva/Žiga/Tjaša/Petra/Gal/Nik/Marko; PR #1756 čaka j; AI obhod na j-jevem PC.
 
 ## Neizvedeno in znane napake
 
