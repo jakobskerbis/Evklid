@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `db3bdf61ff`. Vsebina nazadnje spremenjena: 2027-01-02 11:51 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b59564912a`. Vsebina nazadnje spremenjena: 2027-01-02 11:59 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 2 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 27.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 26.
 
 ## Združeno, a še ne objavljeno
 
+- Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465) (#1764)
 - Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) (#1765)
 - Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)
 - Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)
@@ -26,10 +27,10 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 34 popravkov AUDIT-420–453 in tudi 454, 456–463, 465 je v main (#1764 = b5956491). Paket Pro: novega dela do preklica ne začenjam, nove najdbe samo v register. | 3. 1. ob 6.37 preverjanje na evklid.app, ZAKLJUČENO v registru, novi komentarji ChatGPT v register. Čakajo: 455 (PR kalkulatorja), 464, 466–468. | 2027-01-02 11:59Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | PREMOR | Paket Pro, novo delo ustavljeno. Čakam, da revizijska nit združi #1764; nato uskladim #1766 (AUDIT-455, pregled PASS) z main, zelen CI, združim. AUDIT-466–468 po navodilu … | AUDIT-467: veja claude/project-thread-nlvj2s-n467 (d0b81779a, brez PR): Taylor napačni ±∞ 29 → 7 od 120. Pregled FAIL s should-fix: 100+x^(-0.2) v 0+ zdaj NaN (prava ∞); predlog … | 2027-01-02 11:51Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | KONČANO. PR #1765 (AUDIT-456, 457, 458) združen v main 2. 1. 2027 ob popolnoma zelenem CI po neodvisnem pregledu (ADR-000168). Na evklid.app pride z nočno objavo. | Nič. Nova ali spremenjena naloga, lekcija ali vir dobi prevod v istem PR (docs/prevodi.md). | 2027-01-02 11:48Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-454 ZDRUŽEN: PR #1761 squash 192db757 (21/21, 3 krogi pregleda, ADR-000168 skupina 2); SHA poslan niti revizije in kalkulatorju (ta je na vrsti s #1762, sme spremeniti … | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-02 11:09Z |
-| [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 34 popravkov AUDIT-420–453 je v main (#1751, #1752, #1754, #1755, #1757). #1764 (AUDIT-459, 460, 465) je pregledan in zelen, čaka na konec vrste združitev. | 3. 1. ob 6.37 preverjanje na evklid.app in ZAKLJUČENO v registru; združitev #1764 za #1760; register za 454–458 in 461–464, ko lastniki združijo. | 2027-01-02 11:09Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1759 združen (c50105106), vrsta predana Zvezku (#1761), spletni wiki osvežen | Četrtek 7. 1. 2027: pregled; v varčnem načinu (ADR-000169) samo najnujnejše, prevzemi ADR-000169; brez drugega novega dela | 2027-01-02 10:59Z |
 | [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md) | DEJAVNA | Veja claude/popravki-obhoda-2027-01-02 (lokalno): računi, zaklep laboratorija, geslo-dialog, fokus, glava/zavihki/lekcija/3D pri 200 % | Igre (filtri, razlaga), nastavitve videza, AUDIT-464 na ločeni veji, testi, PR | 2027-01-02 10:06Z |
 | [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | j izbral popravke visokih in srednjih najdb; izvaja jih nit »Popravi najpomembnejše težave v Evklidu«, ne ta nit. PR #1756 in #1760 zelena. | Skrbeti za PR #1756 in #1760 (CI, konflikti, pregledi); AI obhod na j-jevem PC, ko bo dostopen. | 2027-01-02 09:50Z |

@@ -9,14 +9,6 @@
    }
   },
   {
-   "number": 1764,
-   "title": "Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-onj59l-n539-ostanek"
-   }
-  },
-  {
    "number": 1760,
    "title": "docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221)",
    "draft": false,
@@ -259,13 +251,13 @@
   "1763": "združen 2. 1. 2027"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1756": "**spor z main**, CI zelen",
-  "1766": "CI teče"
+  "1756": "CI zelen",
+  "1766": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
@@ -280,6 +272,7 @@
   "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)",
   "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)",
   "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)",
-  "Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) (#1765)"
+  "Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) (#1765)",
+  "Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465) (#1764)"
  ]
 }
