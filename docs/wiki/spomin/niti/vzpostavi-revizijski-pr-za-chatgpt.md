@@ -3,11 +3,11 @@ nit: Vzpostavi revizijski PR za ChatGPT
 stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
-veja: (ločen HEAD)
-commit: "83bff1ddcd0b"
+veja: claude/project-thread-onj59l-n539-razno
+commit: "3256a492a823"
 pr: ["1697", "1696", "1701", "1708", "1715", "1718", "1745", "1746", "1749"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T05:40Z
+posodobljeno: 2027-01-02T07:36Z
 prebral: 2027-01-02T07:14Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,11 +18,11 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-Novih 29 najdb ChatGPT (AUDIT-425–453) je ponovljenih in vpisanih; skupaj s 420–424 čakajo na kartico j (2. 1. 2027).
+j 2. 1.: »Popravi vseh 34« (AUDIT-420–453). Moja PR #1752 (Vadnica) in #1753 (ustno, angleške strani, kartice, polna shramba) v neodvisnem pregledu; ostale najdbe popravljajo lastniki.
 
 ## Naslednji korak
 
-Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalkulator 420, 423, 424, 429, 435, 442, 444, 453; Zvezek 421, 438, 440, 451; testi 431; ostalo ta nit). #539 prebran do 8299702933, #934 do 8261748733.
+Popravki po pregledu, združitev ob zelenih testih brez kartice, po nočni objavi preverjanje na evklid.app in ZAKLJUČENO v registru.
 
 ## Čaka j
 
@@ -54,4 +54,4 @@ Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalk
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
+Delovna mapa je čista.
