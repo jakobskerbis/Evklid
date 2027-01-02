@@ -8,8 +8,8 @@ import { naloziAngleske } from "../../server/practice/naloga-en.js";
 before(() => naloziAngleske());
 
 const st = (s) => Number(String(s).replace(/\\,|\s/g, "").replace(/\{,\}|,/g, "."));
-function* naloge(tema, raven, id, n = 1500, jezik = "sl") {
-  for (let seed = 1; seed <= n; seed++) yield [seed, generateTask(tema, raven, seed, jezik, null, id)];
+function* naloge(tema, raven, id, n = 1500, jezik = "sl", letnik = null) {
+  for (let seed = 1; seed <= n; seed++) yield [seed, generateTask(tema, raven, seed, jezik, letnik, id)];
 }
 
 test("AUDIT-426: enakokraki trapez iz naloge o obsegu obstaja", () => {
@@ -25,13 +25,13 @@ test("AUDIT-426: enakokraki trapez iz naloge o obsegu obstaja", () => {
   assert.ok(n > 300, String(n));
 });
 
-test("AUDIT-427: naloga zahteva najožjo vrsto štirikotnika, širša pravilna vrsta dobi pojasnilo", () => {
+test("AUDIT-427: naloga zahteva najbolj natančno ime štirikotnika, širša pravilna vrsta dobi pojasnilo", () => {
   const SIRSE = { romb: ["deltoid", "paralelogram", "trapez"], paralelogram: ["trapez"], pravokotnik: ["paralelogram", "trapez"], trapez: [], deltoid: [] };
   let n = 0, sirsih = 0;
   for (const [seed, t] of naloge("MAT-OS-7/vrste-stirikotnikov", 1, "dod-mat-os-vrste-stirikotnikov", 600)) {
     if (t.answer.type !== "choice") continue;
     n++;
-    assert.match(t.text, /\? Izberi najožjo od ponujenih vrst\.$/);
+    assert.match(t.text, /\? Izberi najbolj natančno ime\.$/);
     const { options, index, why } = t.answer;
     options.forEach((o, i) => {
       if (i === index) return;
@@ -40,7 +40,7 @@ test("AUDIT-427: naloga zahteva najožjo vrsto štirikotnika, širša pravilna v
       assert.equal(/^To sicer drži/.test(why[i]), sirsa, `seme ${seed}: ${options[index]} / ${o}: ${why[i]}`);
       assert.doesNotMatch(why[i], /natanko en par/);
     });
-    assert.match(generateTask("MAT-OS-7/vrste-stirikotnikov", 1, seed, "en-GB", null, "dod-mat-os-vrste-stirikotnikov").text, /\? Choose the most specific of the types offered\.$/);
+    assert.match(generateTask("MAT-OS-7/vrste-stirikotnikov", 1, seed, "en-GB", null, "dod-mat-os-vrste-stirikotnikov").text, /\? Choose the most precise name\.$/);
   }
   assert.ok(n > 200 && sirsih > 150, `${n}, ${sirsih}`);
 });
@@ -185,4 +185,34 @@ test("AUDIT-452: zgled v razlagi kombinatorike ima samo dovoljene števke", () =
     }
   }
   assert.ok(n > 300, String(n));
+});
+
+test("pregled 2. 1. 2027: zapis v rešitvah in zgledi v razlagah", () => {
+  let n = 0;
+  for (const jezik of ["sl", "en-GB"]) {
+    for (const [seed, t] of naloge("MAT-SS-1/linearne-neenacbe", 1, undefined, 1500, jezik)) {
+      // zunaj $…$ ni ukazov TeX (»$x < \\frac{10}{3}$ \\approx 3,33«)
+      assert.doesNotMatch(t.solution.replace(/\$[^$]*\$/g, ""), /\\[a-z]/, `seme ${seed}: ${t.solution}`);
+      n += /approx/.test(t.solution);
+    }
+    let kartic = 0;
+    for (const [seed, t] of naloge("MAT-TEK-OS/prestevanje-moznosti", 3, "tek-mladi-moznosti", 300, jezik, 3)) {
+      const m = /(?:kartice s števkami|cards with the digits) ((?:\d, )+\d (?:in|and) \d)/.exec(t.text);
+      const zgled = /(?:npr\.|e\.g\.) (\d)(\d) /.exec(t.answer.mistakes?.[0]?.why || "");
+      if (!m || !zgled) continue;
+      kartic++;
+      assert.equal(zgled[1], zgled[2]);
+      assert.ok(m[1].includes(zgled[1]), `seme ${seed}: ${m[1]} / ${zgled[0]}`);
+    }
+    assert.ok(kartic > 50, `${jezik}: ${kartic}`);
+    for (const [seed, t] of naloge("MAT-OS-7/obratno-sorazmerje", 1, "premo-sorazmerje", 300, jezik)) {
+      assert.doesNotMatch(t.text, /Zaokroži|Round/, `seme ${seed}`);
+      assert.doesNotMatch(t.solution, /[,.]0/, `seme ${seed}: ${t.solution}`);
+    }
+  }
+  assert.ok(n > 100, String(n));
+  for (const [seed, t] of naloge("MAT-OS-9/podobni-trikotniki", 3, "podobnost-druge", 300)) {
+    const m = /^\$k = \\dfrac\{(\d+)\}\{(\d+)\} = ([\d{},]+)\$/.exec(t.solution);
+    if (m) assert.equal(Math.round(st(m[3]) * 1e4) * m[2], m[1] * 1e4, `seme ${seed}: ${t.solution}`);
+  }
 });

@@ -2686,7 +2686,7 @@ const LINEARNE = [
             hint: "Reši neenačbo, nato poišči ustrezno celo število ob krajišču. Pazi, ali je krajišče rešitev.",
             data: { given: GIV(`${p}(x ${sg(q)})`, RHS), find: [up ? "x_{\\min}" : "x_{\\max}"] },
             formula: FN,
-            solution: `$${p}x ${sg(p * q)} ${REL[rel]} ${RHS}$\n$${lin([A], ["x"])} ${REL[rel]} ${R}$\n${divLine(A)}\n$x ${REL[relR]} ${qT(R, A)}$${ed === 1 ? "" : ` \\approx ${tx(roundHalfUp(e, 2))}`}\n${up ? "Najmanjše" : "Največje"} celo število v $${ivT(relR, R, A)}$ je $${ans}$.`,
+            solution: `$${p}x ${sg(p * q)} ${REL[rel]} ${RHS}$\n$${lin([A], ["x"])} ${REL[rel]} ${R}$\n${divLine(A)}\n$x ${REL[relR]} ${qT(R, A)}${ed === 1 ? "" : ` ${100 % ed ? "\\approx" : "="} ${tx(roundHalfUp(e, 2))}`}$\n${up ? "Najmanjše" : "Največje"} celo število v $${ivT(relR, R, A)}$ je $${ans}$.`,
           };
         }
         if (t === 2) {

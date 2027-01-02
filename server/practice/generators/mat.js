@@ -832,7 +832,7 @@ export const MAT_GENERATORS = [
         const v = (workers * days) / workers2;
         const DNI = "\\text{dni}";
         return {
-          text: `${nOf(workers, "delavec", "delavca", "delavci", "delavcev")} šolo ${verbOf(workers, "prepleska", "prepleskata", "prepleskajo")} v ${days} dneh. V koliko dneh bi jo ${verbOf(workers2, "prepleskal", "prepleskala", "prepleskali", "prepleskalo")} ${nOf(workers2, "delavec", "delavca", "delavci", "delavcev")}, če delajo enako hitro? Zaokroži na eno decimalko.`,
+          text: `${nOf(workers, "delavec", "delavca", "delavci", "delavcev")} šolo ${verbOf(workers, "prepleska", "prepleskata", "prepleskajo")} v ${days} dneh. V koliko dneh bi jo ${verbOf(workers2, "prepleskal", "prepleskala", "prepleskali", "prepleskalo")} ${nOf(workers2, "delavec", "delavca", "delavci", "delavcev")}, če delajo enako hitro?${level === 1 ? "" : " Zaokroži na eno decimalko."}`,
           answer: withMistakes({ type: "number", value: v, decimals: 1, unit: "dni", unitAlternatives: ["dan", "dneh", "dnevi", "d"] }, [
             [(workers2 * days) / workers, "Si računal kot premo sorazmerje? Več delavcev pomeni manj dni."],
             [workers * days, "To je delo v »delavec-dnevih«; deli ga še s številom delavcev."],
@@ -841,7 +841,7 @@ export const MAT_GENERATORS = [
           hint: "Več delavcev, manj dni: to je obratno sorazmerje. Produkt delavci · dnevi ostane enak.",
           data: { given: [`n_1 = ${workers}`, dat("t_1", `${days}`, DNI), `n_2 = ${workers2}`], find: ["t_2"] },
           formula: ["n_1 \\cdot t_1 = n_2 \\cdot t_2", "t_2 = \\dfrac{n_1 \\cdot t_1}{n_2}"],
-          solution: `$n_1 \\cdot t_1 = n_2 \\cdot t_2$\n$${workers} \\cdot ${qty(days, DNI)} = ${workers2} \\cdot t_2$\n$t_2 = \\dfrac{${workers} \\cdot ${qty(days, DNI)}}{${workers2}} = \\dfrac{${qty(workers * days, DNI)}}{${workers2}} ${res(v, 1, DNI)}$`,
+          solution: `$n_1 \\cdot t_1 = n_2 \\cdot t_2$\n$${workers} \\cdot ${qty(days, DNI)} = ${workers2} \\cdot t_2$\n$t_2 = \\dfrac{${workers} \\cdot ${qty(days, DNI)}}{${workers2}} = \\dfrac{${qty(workers * days, DNI)}}{${workers2}} ${level === 1 ? `= ${qty(v, DNI)}` : res(v, 1, DNI)}$`,
         };
       }
       if (level === 3) return decimalnaMasa(r, name);

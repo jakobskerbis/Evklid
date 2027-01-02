@@ -275,7 +275,7 @@ export const DODATNE_MAT_OS = [
             [lex[k - 1], "Najprej primerjaj število števk: število z več števkami je večje, ne glede na prvo števko."],
             [sorted[4 - k], `Preveri smer urejanja: od ${down ? "največjega" : "najmanjšega"} naprej.`],
           ]),
-          hint: "Najprej primerjaj, koliko števk ima vsako število. Pri enako dolgih števil primerjaj števke od leve proti desni.",
+          hint: "Najprej primerjaj, koliko števk ima vsako število. Pri enako dolgih številih primerjaj števke od leve proti desni.",
           given: nums.map((x, i) => `a_{${i + 1}} = ${big(x)}`),
           find: [`\\text{${k}. število po vrsti}`],
           formula: "\\text{več števk} \\Rightarrow \\text{večje število}",
@@ -3170,12 +3170,12 @@ export const DODATNE_MAT_OS = [
           const [ok, desc] = r.pick(D);
           const others = r.shuffle(D.map((d) => d[0]).filter((x) => x !== ok)).slice(0, 3);
           return T({
-            text: `Kateri štirikotnik ${desc}? Izberi najožjo od ponujenih vrst.`,
+            text: `Kateri štirikotnik ${desc}? Izberi najbolj natančno ime.`,
             given: [`\\text{lastnosti} = \\text{${desc}}`],
             answer: choice(
               r,
               ok,
-              others.map((o) => [o, SIRSE[ok]?.includes(o) ? "To sicer drži, vendar iščemo najožjo od ponujenih vrst." : WHY[o]]),
+              others.map((o) => [o, SIRSE[ok]?.includes(o) ? "To sicer drži, vendar iščemo bolj natančno ime." : WHY[o]]),
             ),
             hint: "Preveri vzporednost stranic, dolžine stranic in velikost kotov.",
             find: ["\\text{vrsta štirikotnika}"],
