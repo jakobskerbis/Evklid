@@ -121,7 +121,7 @@ Znak $\ne$ tu pomeni, da simetrija enakosti ne zahteva. Trigonalni sistem je opi
 
 ### Kako gosto so atomi zloženi
 
-**Gostota zloga** $f$ je delež prostornine, ki ga zasedejo enake krogle, ko se najbližje dotikajo. Izpeljave za kovine poznaš iz lekcij o kristalni zgradbi: poiščeš smer dotika in izraziš polmer $r$ z $a$.
+**Gostota zloga** $f$ je delež prostornine, ki ga zasedejo enake krogle, ko se najbližje dotikajo. Izpeljave za kovine poznaš iz lekcij o kristalni zgradbi: poiščeš smer dotika in izraziš polmer $r$ z $a$. V tabeli je sc preprosta kubična, bcc telesno in fcc ploskovno centrirana struktura; atome štejemo v kocki z robom $a$.
 
 | zlog | atomov / sosedov | $f$ |
 |---|---|---|
@@ -130,7 +130,7 @@ Znak $\ne$ tu pomeni, da simetrija enakosti ne zahteva. Trigonalni sistem je opi
 | fcc | $4$ / $12$ | $0{,}74$ |
 | diamant | $8$ / $4$ | $0{,}34$ |
 
-Atome štejemo v kocki z robom $a$; sc je preprosta kubična, bcc telesno in fcc ploskovno centrirana struktura. Točne vrednosti so po vrsti $\frac{\pi}{6}$, $\frac{\pi\sqrt3}{8}$, $\frac{\pi}{3\sqrt2}$ in $\frac{\pi\sqrt3}{16}$.
+Točne vrednosti so po vrsti $\frac{\pi}{6}$, $\frac{\pi\sqrt3}{8}$, $\frac{\pi}{3\sqrt2}$ in $\frac{\pi\sqrt3}{16}$.
 
 Nova je **diamantna struktura**, v kateri kristalizirata silicij in germanij: mreža fcc z dvema atomoma v bazi, v $(0, 0, 0)$ in v $\frac{a}{4}(1, 1, 1)$. Najbližja soseda sta narazen $\frac{a\sqrt3}{4} = 2r$. Od tod $r = \frac{a\sqrt3}{8}$ in
 
@@ -142,7 +142,7 @@ Heksagonalni gosti zlog (hcp) ima enak $f$ kot fcc, a ni Bravaisova mreža: v ba
 
 ### Smeri in ravnine
 
-**Definicija.** **Smer** $[uvw]$ je smer vektorja $u\vec a + v\vec b + w\vec c$ z najmanjšimi celimi števili. **Millerjevi indeksi** $(hkl)$ družine vzporednih ravnin so najmanjša cela števila v razmerju obratnih vrednosti odsekov, ki jih ravnina zunaj izhodišča odreže na oseh, merjenih v enotah $a$, $b$, $c$. Odseku v neskončnosti pripada $0$. Minus pišemo nad številko: $[1\bar10]$.
+**Definicija.** **Smer** $[uvw]$ je smer vektorja $u\vec a + v\vec b + w\vec c$ z najmanjšimi celimi števili. Ravnina, ki ne gre skozi izhodišče, odreže na oseh odseke; merimo jih v enotah $a$, $b$, $c$. Najmanjša cela števila v razmerju *obratnih* vrednosti odsekov so **Millerjevi indeksi** $(hkl)$ te ravnine in vseh z njo vzporednih. Odseku v neskončnosti pripada $0$. Minus pišemo nad številko: $[1\bar10]$.
 
 Vse po simetriji enakovredne smeri označimo z $\langle uvw\rangle$, ravnine z $\{hkl\}$.
 
@@ -349,7 +349,7 @@ $K = V\,\dfrac{\mathrm d^2E}{\mathrm dV^2}$, $\quad E_0 = -\alpha\,\dfrac{e_0^2}
 
 ### Primer 4 – zdaj ti: pločevina za transformator
 
-Železova pločevina ima teksturo z ravninami $(110)$ vzporedno s pločevino in smerjo $[001]$ vzdolž valjanja. Gostota anizotropijske energije je $w_a = K_1(\alpha_1^2\alpha_2^2 + \alpha_2^2\alpha_3^2 + \alpha_3^2\alpha_1^2)$ z $K_1 = 4{,}8 \cdot 10^4\,\mathrm{J/m^3}$; $\alpha_i$ so kosinusi kotov med magnetizacijo in robovi kocke. Primerjaj magnetizacijo v smereh $[001]$, $[1\bar10]$ in $[1\bar11]$.
+Železova pločevina ima teksturo z ravninami $(110)$ vzporedno s pločevino in smerjo $[001]$ vzdolž valjanja. Anizotropijska energija pove, koliko energije stane odklon magnetizacije od lahke smeri. Njena gostota je $w_a = K_1(\alpha_1^2\alpha_2^2 + \alpha_2^2\alpha_3^2 + \alpha_3^2\alpha_1^2)$ z $K_1 = 4{,}8 \cdot 10^4\,\mathrm{J/m^3}$; $\alpha_i$ so kosinusi kotov med magnetizacijo in robovi kocke. Primerjaj magnetizacijo v smereh $[001]$, $[1\bar10]$ in $[1\bar11]$.
 
 **Podatki:** smeri, $K_1 = 4{,}8 \cdot 10^4\,\mathrm{J/m^3}$
 **Iščemo:** kot proti smeri valjanja in $w_a$
@@ -481,7 +481,7 @@ Druga že $1{,}752$, tretja $1{,}747$.
 
 **Sončne celice.** Po jedkanju v vročem $\mathrm{KOH}$ polirano silicijevo rezino pokrijejo piramide z osnovnico okrog mikrometra in odboj pade približno na tretjino prejšnjega. Žarek, ki se odbije od ene stene, zadene še sosednjo.
 
-**Mikromehanika.** Ravnine $\{111\}$ delujejo kot vgrajeno merilo: naklon sten določi kristal, končno globino jamice pa širina okenca. Ko se stene srečajo, trajanje jedkanja skoraj ni več pomembno, zato so žlebovi natančni. Na rezinah $(110)$ naredijo utore z navpičnimi stenami.
+**Mikromehanika.** Ravnine $\{111\}$ delujejo kot vgrajeno merilo: ko se stene srečajo, trajanje jedkanja skoraj ni več pomembno, zato so žlebovi natančni.
 
 ## Preveri se
 

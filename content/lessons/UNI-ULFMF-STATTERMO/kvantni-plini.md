@@ -41,9 +41,9 @@ Plin, pri katerem $n\lambda^3$ ni majhen proti $1$, je **degeneriran** (beseda t
 
 ### Eno stanje kot sistem
 
-Pri enakih delcih se vsota $Z$ ne razcepi po delcih, saj si ti stanja »zapirajo«. Razcepi pa se po *stanjih*. Vzemimo eno samo enodelčno stanje z energijo $\varepsilon$ za sistem, vse drugo je rezervoar. Izmenjujeta energijo *in delce*.
+Mikrostanje je zdaj seznam zasedenosti, ne seznam delcev. Vsota $Z$ se zato ne razcepi po delcih, razcepimo pa jo lahko po *stanjih*. Vzemimo eno samo enodelčno stanje z energijo $\varepsilon$ za sistem, vse drugo je rezervoar. Izmenjujeta energijo *in delce*.
 
-Rezervoar, ki odda $N$ delcev in energijo $E$, ima po razvoju entropije mikrostanj za faktor $\mathrm e^{-(E - \mu N)/(k_BT)}$ manj. Upoštevali smo, da je $\left(\frac{\partial S}{\partial N}\right)_{E, V} = -\frac{\mu}{T}$. Utež mikrostanja je torej $\mathrm e^{-\beta(E - \mu N)}$, vsoti uteži pravimo **velekanonična vsota** $Z_{\mathrm v}$. V našem sistemu je $E = N\varepsilon$.
+Ko rezervoar odda $N$ delcev in energijo $E$, se število njegovih mikrostanj pomnoži z $\mathrm e^{-(E - \mu N)/(k_BT)}$. To da razvoj entropije, pri katerem smo upoštevali, da je $\left(\frac{\partial S}{\partial N}\right)_{E, V} = -\frac{\mu}{T}$. Utež mikrostanja je torej $\mathrm e^{-\beta(E - \mu N)}$, vsoti uteži pravimo **velekanonična vsota** $Z_{\mathrm v}$. V našem sistemu je $E = N\varepsilon$.
 
 **Izrek.** V ravnovesju pri temperaturi $T$ in kemijskem potencialu $\mu$ je povprečno število neodvisnih enakih delcev v enem stanju z energijo $\varepsilon$
 
@@ -92,7 +92,7 @@ $$g(\varepsilon) = (2s + 1)\,\frac{V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/
 
 $$N = \int_0^\infty g(\varepsilon)\,\bar n(\varepsilon)\,\mathrm d\varepsilon$$
 
-Za elektrone ($s = \frac{1}{2}$) smo jo izpeljali v lekciji o molekulah in trdni snovi.
+Gostoto stanj za elektrone ($s = \frac{1}{2}$) smo izpeljali v lekciji o molekulah in trdni snovi.
 
 ### Fermijev plin: tlak brez toplote
 
@@ -116,11 +116,11 @@ $$C_V = \frac{\pi^2}{2}\,Nk_B\,\frac{T}{T_F}$$
 
 ### Bozonski plin: ko vzbujenih stanj zmanjka
 
-Bozoni naj imajo spin $0$ in najnižjo energijo $0$, zato je $\mu < 0$. Najprej štejmo delce v vzbujenih stanjih. S $\zeta = \mathrm e^{\mu/(k_BT)} < 1$ je
+Bozoni naj imajo spin $0$ in najnižjo energijo $0$, zato je $\mu < 0$. Najprej štejmo delce v vzbujenih stanjih. S $\zeta = \mathrm e^{\mu/(k_BT)} < 1$ porazdelitev razvijemo v geometrijsko vrsto:
 
 $$\bar n = \sum_{j=1}^\infty\zeta^j\,\mathrm e^{-j\varepsilon/(k_BT)}$$
 
-Vsak člen je Boltzmannov faktor pri temperaturi $T/j$. Integral takega faktorja že poznamo, to je $V/\lambda^3$, pri temperaturi $T/j$ torej $V/(\lambda^3j^{3/2})$. Zato je
+Vsak člen je Boltzmannov faktor pri temperaturi $T/j$. Integral takega faktorja že poznamo, to je $V/\lambda^3$, pri temperaturi $T/j$ torej $V/(\lambda^3j^{3/2})$. Zato je število delcev v vzbujenih stanjih
 
 $$N_{\mathrm{vzb}} = \frac{V}{\lambda^3}\sum_{j=1}^\infty\frac{\zeta^j}{j^{3/2}} \le 2{,}612\,\frac{V}{\lambda^3}$$
 
@@ -161,7 +161,7 @@ Izrek velja za zelo velik plin. V skici je delcev le $57$, zato lahko vsakega na
 Preden vsako nalogo poženeš, napovej izid:
 
 - Bozone ohladi na polovico $T_c$. Koliko jih bo v najnižjem stanju? Primerjaj z enačbo iz izreka.
-- Fermione ohladi skoraj do absolutne ničle. Do katere prečke segajo?
+- Fermione z enakim spinom ohladi skoraj do absolutne ničle. Do katere prečke segajo?
 - Bozone pri stalni temperaturi stisni. Kaj se zgodi s $T_c$?
 
 :::skica lestvica-delcev/lestvica
@@ -331,7 +331,7 @@ Delci z maso $m$ se prosto gibljejo v ravnini s ploščino $A$. (a) Pokaži, da 
    $$\mu = k_BT\ln\left(\mathrm e^{\varepsilon_F/(k_BT)} - 1\right)$$
 3. (c) $m \approx 6{,}377 \cdot 10^{-32}\,\mathrm{kg}$ in $\pi\hbar^2 \approx 3{,}4938 \cdot 10^{-68}\,\mathrm{J^2\,s^2}$, zato je $\varepsilon_F = \dfrac{3{,}4938 \cdot 10^{-68} \cdot 3{,}0 \cdot 10^{15}}{6{,}377 \cdot 10^{-32}} \approx 1{,}644 \cdot 10^{-21}$ (v $\mathrm J$), torej $10{,}26\,\mathrm{meV}$.
 4. $k_BT = 25{,}85\,\mathrm{meV}$, razmerje je $\dfrac{10{,}26}{25{,}85} \approx 0{,}3969$ in $\mu = 25{,}85 \cdot \ln(\mathrm e^{0{,}3969} - 1) \approx -18{,}6$ (v $\mathrm{meV}$).
-5. (d) Za bozone je $g$ pol manjša. Število v vzbujenih stanjih je sorazmerno z $-\ln\left(1 - \mathrm e^{\mu/(k_BT)}\right)$. Ko gre $\mu \to 0$, raste brez meje. Pri stalni ploskovni gostoti iz tega sledi $1 - \mathrm e^{\mu/(k_BT)} = \mathrm e^{-n_2\lambda^2}$. V osnovnem stanju je zato $\mathrm e^{n_2\lambda^2} - 1$ delcev. To število ni odvisno od $A$, delež gre v veliki ravnini proti nič.
+5. (d) Za bozone je $g$ pol manjša. Število v vzbujenih stanjih je sorazmerno z $-\ln\left(1 - \mathrm e^{\mu/(k_BT)}\right)$, faktor pred logaritmom je $\frac{A}{\lambda^2}$. Ko gre $\mu \to 0$, raste brez meje. Pri stalni ploskovni gostoti iz tega sledi $1 - \mathrm e^{\mu/(k_BT)} = \mathrm e^{-n_2\lambda^2}$. V osnovnem stanju je zato $\mathrm e^{n_2\lambda^2} - 1$ delcev. To število ni odvisno od $A$, delež gre v veliki ravnini proti nič.
 6. Odgovor: $\varepsilon_F = 10{,}3\,\mathrm{meV}$, $\mu(300\,\mathrm K) = -18{,}6\,\mathrm{meV}$. Negativen $\mu$ pove, da je plin pri sobni temperaturi že blizu klasičnega; pri nekaj kelvinih je $\mu \approx \varepsilon_F$.
 
 ### Naloga 3
