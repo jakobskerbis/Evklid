@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `192db757df`. Vsebina nazadnje spremenjena: 2027-01-02 11:09 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b146475d37`. Vsebina nazadnje spremenjena: 2027-01-02 11:36 UTC.
 
 - **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 2 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 28.
+- **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 27.
 
 ## Združeno, a še ne objavljeno
 
+- Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)
 - Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)
 - Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)
 - Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)

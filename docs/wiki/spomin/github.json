@@ -17,14 +17,6 @@
    }
   },
   {
-   "number": 1762,
-   "title": "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-nlvj2s-n461"
-   }
-  },
-  {
    "number": 1760,
    "title": "docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221)",
    "draft": false,
@@ -263,6 +255,7 @@
   "1757": "združen 2. 1. 2027",
   "1758": "združen 2. 1. 2027",
   "1759": "združen 2. 1. 2027",
+  "1762": "združen 2. 1. 2027",
   "1763": "združen 2. 1. 2027"
  },
  "stanjePr": {
@@ -271,8 +264,7 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1756": "CI zelen",
-  "1762": "CI zelen"
+  "1756": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
@@ -285,6 +277,7 @@
   "15 popravkov iz revizije: naloge v Vadnici, ustno, angleške strani, kartice, polna shramba (AUDIT-422, 426, 427, 430, 432, 439, 441, 443, 445–450, 452) (#1752)",
   "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)",
   "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)",
-  "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)"
+  "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)",
+  "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)"
  ]
 }
