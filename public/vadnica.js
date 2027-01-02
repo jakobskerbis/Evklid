@@ -625,7 +625,7 @@ async function checkTask(task, ctx, value) {
     }
     // Učenec napako vidi, namesto da se ne zgodi nič; tipkovnica se umakne, ker bi jo prekrila (UX-130).
     closePad();
-    fb.replaceChildren(napakaZnova(t("task.checkFailed", { msg: escapeHtml(err.message) }), () => {}), ...ostane);
+    fb.replaceChildren(napakaZnova(err.polno ? t("off.storageFull") : t("task.checkFailed", { msg: escapeHtml(err.message) }), () => {}), ...ostane);
     pokaziNapako(fb);
     return null; // brez izida (ne false = »poskusi znova«): klicatelj obdrži osnutek (AUDIT-197)
   }

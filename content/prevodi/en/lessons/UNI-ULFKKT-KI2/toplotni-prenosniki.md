@@ -1,5 +1,5 @@
 ---
-izvirnik: 50578d1619b4
+izvirnik: 61e46269efc8
 stanje: preverjeno
 avtor: AI
 ---
@@ -297,7 +297,7 @@ c) The line operates $4000$ hours a year, and heat costs $0.08\,€$ per kilowat
 7. Check: the differences are $42.4\,\mathrm{K}$ and $27.1\,\mathrm{K}$, $\Delta T_\mathrm{lm} \approx 34.2\,\mathrm{K}$, and the product $2500 \cdot 34.2 = 85\,500\,\mathrm{W}$ agrees.
 8. b) $UA = 900 \cdot 2.0 = 1800\,\mathrm{W/K}$, $E = \mathrm{e}^{-0.3230} \approx 0.7240$ and by the same formula $\Phi \approx 71.6\,\mathrm{kW}$.
 9. Fouling factor (both sides together): $R_f = 1/900 - 1/1250 \approx 3.1 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
-10. c) The lost heat flow is $85.5 - 71.6 = 13.9\,\mathrm{kW}$, which is approximately $13.9 \cdot 4000 = 55\,600\,\mathrm{kWh}$ per year and costs about $4400\,€$.
+10. c) We calculate the lost heat flow from less heavily rounded values: $85.487 - 71.644 = 13.843\,\mathrm{kW}$. Per year this is approximately $13.843 \cdot 4000 \approx 55\,370\,\mathrm{kWh}$, which costs about $4400\,€$.
 11. Answer: the clean heat exchanger recovers $85.5\,\mathrm{kW}$, and the water leaves at $37.6\,^\circ\mathrm{C}$. Because of fouling the overall coefficient has fallen by $28\,\%$ but the heat flow by only $16\,\%$, because $\Delta T_\mathrm{lm}$ has increased at the same time. Cleaning pays off if it costs less than $4400\,€$ a year.
 
 ### Task 2: derivation
@@ -472,6 +472,10 @@ vrednost: 418/(0.02*5/ln(63/58)) | 345.7
 vrednost: 2500*(1/2090-1/3344) | 0.4486
 vrednost: 68*(1-exp(-0.4486))/(1/2090-exp(-0.4486)/3344)/1000 | 85.5
 vrednost: 68*(1-exp(-0.3230))/(1/2090-exp(-0.3230)/3344)/1000 | 71.6
+vrednost: 68*(1-exp(-2500*(1/2090-1/3344)))/(1/2090-exp(-2500*(1/2090-1/3344))/3344)/1000 | 85.487
+vrednost: 68*(1-exp(-1800*(1/2090-1/3344)))/(1/2090-exp(-1800*(1/2090-1/3344))/3344)/1000 | 71.644
+vrednost: (85.487-71.644)*4000 | 55372
+vrednost: 55370*0.08 | 4429.6
 vrednost: 1/900-1/1250 | 0.00031
 enako: 1/r-4/(r+1)^2 | (r-1)^2/(r*(r+1)^2)
 vrednost: 60/ln(7) | 30.8

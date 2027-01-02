@@ -1,6 +1,6 @@
 {
 "napetost (MPa)":"stress (MPa)",
-"polinom 4. stopnje":"polynomial of degree 4",
+"polinom največ 4. stopnje":"polynomial of degree ≤ 4",
 "premica":"line",
 "raztezek (v tisočinkah)":"strain (in thousandths)",
 "popravek meritve (MPa)":"correction of the reading (MPa)",

@@ -5683,6 +5683,18 @@
    "h": "6dde4fb4f99b",
    "o": "D"
   },
+  "UNI-ULFMF-FTS/kristalne-strukture#p0": {
+   "h": "958b5a434e1b",
+   "o": "D"
+  },
+  "UNI-ULFMF-FTS/kristalne-strukture#p1": {
+   "h": "03d501a75f69",
+   "o": "D",
+   "k": [
+    "Primerjati smemo energiji pri *njunih* ravnovesnih razdaljah",
+    "V strukturi $\\mathrm{CsCl}$ se ion odriva z osmimi sosedi namesto s šestimi, zato je ravnovesna razdalja večja"
+   ]
+  },
   "UNI-ULFMF-KLASMEH/hamiltonov-formalizem#p1": {
    "h": "c508dbecb753",
    "o": "D"
@@ -5815,6 +5827,14 @@
     "Odvod entropije po energiji ostane pozitiven"
    ]
   },
+  "UNI-ULFMF-STATTERMO/kvantni-plini#p1": {
+   "h": "8924b3b601fa",
+   "o": "D",
+   "k": [
+    "Atom $\\mathrm{^4He}$ ima sodo število delcev s spinom $\\frac{1}{2}$ (dva protona, dva nevtrona, dva elektrona) in je bozon",
+    "$\\mathrm{^3He}$ jih ima pet in je fermion: v istem stanju je lahko le en atom, zato se tak plin ne more kondenzirati"
+   ]
+  },
   "UNI-ULFMF-STATTERMO/particijska-funkcija#p0": {
    "h": "ce87675aab4f",
    "o": "D",
@@ -5842,6 +5862,23 @@
    "h": "b43815141d98",
    "o": "I",
    "r": "enačba ni podana"
+  },
+  "UNI-ULFMF-WELEKTR1/izmenicni-tok#p0": {
+   "h": "aa0c368082a6",
+   "o": "D",
+   "k": [
+    "Kazalca imata dolžini $3$ in $4$, vsota $5$, zato oklepata pravi kot",
+    "Primer sta upor in kondenzator ali upor in tuljava",
+    "Dva idealna kondenzatorja imata napetosti v fazi in amplitudi bi dali $7\\,\\mathrm V$"
+   ]
+  },
+  "UNI-ULFMF-WELEKTR1/izmenicni-tok#p1": {
+   "h": "7e49b6a2835d",
+   "o": "D"
+  },
+  "UNI-ULFMF-WELEKTR1/linearna-vezja#p1": {
+   "h": "66fc23e023b3",
+   "o": "D"
   },
   "UNI-ULFMF-XDS1/delne-urejenosti-in-mreze#p0": {
    "h": "0dd0e5d2f7e8",

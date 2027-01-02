@@ -8,9 +8,10 @@
 "⟨1⟩ kelvinov":"⟨1⟩ kelvins",
 "⟨1⟩ mikrometra":"⟨1⟩ micrometres",
 "Izhodišče je 500 K.":"The starting point is 500 K.",
-"Ploščina je ⟨1⟩-krat tolikšna kot pri 500 K.":"The area is ⟨1⟩ times as large as at 500 K.",
 "Foton pri λ stane manj kot kT: krivulji sta blizu.":"A photon at λ costs less than kT: the curves are close together.",
 "V vrhu foton stane skoraj 5 kT, klasična napoved je 29-krat prevelika.":"At the peak a photon costs almost 5 kT; the classical prediction is 29 times too large.",
 "Foton pri λ stane nekaj kT: klasična napoved je že občutno prevelika.":"A photon at λ costs a few kT: the classical prediction is already noticeably too large.",
-"Foton pri λ je predrag, zato nastane redko. Klasična napoved tega ne ve.":"A photon at λ is too expensive, so it is rarely created. The classical prediction does not know this."
+"Foton pri λ je predrag, zato nastane redko. Klasična napoved tega ne ve.":"A photon at λ is too expensive, so it is rarely created. The classical prediction does not know this.",
+"Ploščina pod vso krivuljo je ⟨1⟩-krat tolikšna kot pri 500 K.":"The area under the whole curve is ⟨1⟩ times as large as at 500 K.",
+"j<tspan dy='3' font-size='10'>λ</tspan><tspan dy='-3'> v kW/(m² μm)</tspan>":"j<tspan dy='3' font-size='10'>λ</tspan><tspan dy='-3'> in kW/(m² μm)</tspan>"
 }

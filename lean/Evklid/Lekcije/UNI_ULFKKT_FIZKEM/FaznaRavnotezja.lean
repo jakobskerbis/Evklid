@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZKEM/fazna-ravnotezja.md
-sha256: 6c1eb3ecbc777699edf10b89b390d84e24b27c736b0a34acfef0d4e55513036f
+sha256: d1f415ef86ad59feefdaba9538fc97f1ae978205233c2603ab806bab22c2082b
 Model: količine so realna števila, enote so izpuščene (tlak v kPa ali Pa, kot v lekciji); `R0` = 8,314, `K t` = t + 273,15.
 Naravni zakoni so predpostavke izrekov: dμ = −S_m dT + V_m dp (`Pot` pove, da ima μ(T, p) ta diferencial), ravnotežje faz μ^α = μ^β,
 plinska enačba V_m = RT/p, H = μ + T S. Parni tlak v primerih je pozitivno število, ki zadošča integrirani Clausius-Clapeyronovi enačbi `CC`;
@@ -561,18 +561,18 @@ example := devet_barov 1.8e-5 300 1 (Real.exp (1.8e-5 * 9e5 / (R0 * 300))) (by n
 
 /-! ## Primer 1 in 2 -/
 
-/-- Primer 1: tlak v avtoklavu 204 kPa (na 0,5), nadtlak 204 − 101 = 103 kPa iz zaokroženih vrednosti (nezaokroženo 102,5; zato
-103 le na 0,6), približno 1 bar (na 0,03); od 205 kPa iz tabel se razlikuje za največ 1,3.
+/-- Primer 1: tlak v avtoklavu 203,8 kPa (na 0,05), zaokroženo 204 kPa, nadtlak 203,8 − 101,3 = 102,5 kPa (na 0,05),
+približno 1 bar (na 0,03); od 205 kPa iz tabel se razlikuje za največ 1,3.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#avtoklav
-besedilo: »$p_2 = 101{,}3 \cdot e^{0{,}699} = 204\,\mathrm{kPa}$, nadtlak je $204 - 101 = 103\,\mathrm{kPa}$.« -/
+besedilo: »$p_2 = 101{,}3 \cdot e^{0{,}699} = 203{,}8\,\mathrm{kPa}$, nadtlak je $203{,}8 - 101{,}3 = 102{,}5\,\mathrm{kPa}$.« -/
 theorem avtoklav (p : ℝ) (h0 : 0 < p) (h : CC 40700 373.15 101.3 394.15 p) :
-    |(1 / 373.15 - 1 / 394.15 : ℝ) - 1.428e-4| ≤ 5e-8 ∧ |Real.log (p / 101.3) - 0.699| ≤ 0.0005 ∧ |p - 204| ≤ 0.5 ∧
-    (204 - 101 : ℝ) = 103 ∧ |p - 101.3 - 103| ≤ 0.6 ∧ |(p - 101.3) / 100 - 1| ≤ 0.03 ∧ |p - 205| ≤ 1.3 := by
+    |(1 / 373.15 - 1 / 394.15 : ℝ) - 1.428e-4| ≤ 5e-8 ∧ |Real.log (p / 101.3) - 0.699| ≤ 0.0005 ∧ |p - 203.8| ≤ 0.05 ∧ |p - 204| ≤ 0.5 ∧
+    (203.8 - 101.3 : ℝ) = 102.5 ∧ |p - 101.3 - 102.5| ≤ 0.05 ∧ |(p - 101.3) / 100 - 1| ≤ 0.03 ∧ |p - 205| ≤ 1.3 := by
   have e := iz_cc (by norm_num) h0 h rfl
   have x := abs_le.1 (okoli (exp_ocena (0.6988509) (0.6990995) (ha := (ln_ocena (a := 0.6987305) (b := 0.6988509) 1).2) (hb := (ln_ocena (a := 0.6990995) (b := 0.6992297) 1).1)) :
-      |Real.exp (-(40700 / 8.314) * (1 / 394.15 - 1 / 373.15)) - 2.0117| ≤ 0.0005)
+      |Real.exp (-(40700 / 8.314) * (1 / 394.15 - 1 / 373.15)) - 2.0117| ≤ 0.0003)
   rw [CC, R0] at h
-  refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [h, abs_le]; constructor <;> norm_num, ?_, by norm_num, ?_, ?_, ?_⟩ <;>
+  refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [h, abs_le]; constructor <;> norm_num, ?_, ?_, by norm_num, ?_, ?_, ?_⟩ <;>
     rw [e, abs_le] <;> constructor <;> linarith [x.1, x.2]
 
 example := avtoklav _ (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num))

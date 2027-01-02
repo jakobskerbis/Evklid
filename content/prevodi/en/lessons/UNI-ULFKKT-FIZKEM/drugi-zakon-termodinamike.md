@@ -1,5 +1,5 @@
 ---
-izvirnik: dd5d1ad76dd6
+izvirnik: 1a92d52cde1d
 stanje: preverjeno
 avtor: AI
 ---
@@ -247,11 +247,11 @@ $\Delta H(T) = \Delta H(T_\mathrm{m}) + \Delta C_p(T - T_\mathrm{m})$
 
 1. At $T_\mathrm{m}$ the transition is reversible, so
 
-$$\Delta S(T_\mathrm{m}) = \frac{509}{348} \approx 1.463\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+$$\Delta S(T_\mathrm{m}) = \frac{509}{348} \approx 1.4626\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
 
-2. Correction to $298\,\mathrm{K}$: $6.3 \cdot \ln\frac{298}{348} \approx -0.977$, so
+2. Correction to $298\,\mathrm{K}$: $6.3 \cdot \ln\frac{298}{348} \approx -0.9772$, so
 
-$$\Delta S = 1.463 - 0.977 = 0.486\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+$$\Delta S = 1.4626 - 0.9772 \approx 0.485\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
 
 3. Enthalpy:
 
@@ -262,7 +262,7 @@ $$\Delta H = 509 + 6.3 \cdot (298 - 348) = 194\,\mathrm{kJ/mol}$$
 :::premisli
 What are $\Delta S_\mathrm{surr}$ and $\Delta S_\mathrm{tot}$? Does lysozyme unfold by itself?
 ---
-$\Delta S_\mathrm{surr} = -\frac{194}{298} \approx -0.651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, in total $0.486 - 0.651 = -0.165\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. The sum is negative, so unfolding at $25\,^\circ\mathrm{C}$ is not spontaneous, even though the entropy of the protein with its water increases.
+$\Delta S_\mathrm{surr} = -\frac{194}{298} \approx -0.651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, in total $0.485 - 0.651 = -0.166\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. The sum is negative, so unfolding at $25\,^\circ\mathrm{C}$ is not spontaneous, even though the entropy of the protein with its water increases.
 :::
 
 ## Pogoste napake

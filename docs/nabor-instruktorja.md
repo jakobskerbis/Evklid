@@ -113,6 +113,10 @@ odgovora ne spremeni. Generatorji z novim besedilom:
 zaokroži navzgor, redka semena) ter podatki in odgovor pri `telesa-druge` (piramida 20, 24, 26 namesto 10, 24, 26).
 Pri `odstotki` ima vrsta »Koliko je p % od c« ob necelih centih še novo besedilo (»Rezultat zaokroži na cente.«, AUDIT-279). V javnem delu
 ni nobene take naloge, zato odtisov ni bilo treba osvežiti; skriti del pred meritvijo primerjaj kot zgoraj.
+2. 1. 2027 (AUDIT-426, 427, 430, 443, 447) so se podatki lahko spremenili pri `dod-mat-os-vrste-stirikotnikov` (samo nemogoč trapez),
+`dod-mat-os-velika-stevila` (samo dve enaki števili) in `premo-sorazmerje` (vrsta sorazmerja po temi; postavki s semenoma
+774302 in 843755 sta nalogi o premem sorazmerju, zato imata zdaj to temo), samo besedilo pa še pri `dod-mat-os-vrste-stirikotnikov`
+in `mat-ss1-matura-linearne-neenacbe`.
 
 ## Pravila za meritev inštruktorja (pred prvo meritvijo)
 

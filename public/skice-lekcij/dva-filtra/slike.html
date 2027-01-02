@@ -1,0 +1,14 @@
+<template id="filtra">
+<section class="skica" data-napoved aria-label="Skica: Dva filtra zapored">
+<div class="glava"><b class="ime">Dva filtra zapored</b><p>Vsak filter sam prepusti 0,71 amplitude (ω<i>RC</i> = 1). Drugega priključimo po dveh periodah. <span class="navod pred"><b>Napovej:</b> <span data-m="vpr"></span></span></p></div>
+<i class="zivo navod"></i>
+<div class="oder">
+<div class="les"><svg class="il" data-s="vezje" viewBox="0 0 328 104" height="104" role="img"><g data-g="vezje"></g></svg><svg class="il" data-s="graf" viewBox="0 0 328 196" height="196" role="img"><g data-g="graf"></g></svg></div>
+<div class="upr"><label class="pred" data-l="ug"><span data-m="kje">Med filtroma</span>: <b data-m="ug"></b><input type="range" min="0" max="1" step="0.01" value="0" data-d="ug"></label><label data-l="k">Impedanca 2. stopnje: <b data-m="k"></b><input type="range" min="0" max="10" step="1" value="0" data-d="k"></label><button type="button" class="glavni pred" data-a="vklopi" disabled>Poženi</button><button type="button" class="glavni odg" data-a="pavza">Ustavi</button><button type="button" class="odg" data-a="nova">Nova napoved</button></div>
+<p class="stanje" aria-live="polite"></p>
+<p class="leg">Sivo: vhod, <span class="odg">zeleno: med filtroma, modro: izhod<span class="navod">, </span></span><span class="navod" data-m="leg"></span>. Vse v enotah vhodne amplitude.</p>
+</div>
+<div class="upr"><div class="hitro" role="group" aria-label="Nova napoved pri izbrani nalogi"><span>Poskusi po vrsti:</span><button type="button" data-p="enaka">Enaka filtra</button><button type="button" data-p="velika">Večja impedanca</button><button type="button" data-p="ojac">Vmesni ojačevalnik</button></div></div>
+<p class="opazi odg"><b>Opazi:</b> <span data-o="enaka">Ko sta filtra enaka, druga stopnja prvo obremeni: amplituda med njima pade z 0,71 na 0,47. Druga stopnja nato prepusti svojih 0,71, a od manjše napetosti: 0,47 · 0,71 = 0,33.</span><span data-o="velika">Drugi stopnji <i>k</i>-krat povečamo <i>R</i> in <i>k</i>-krat zmanjšamo <i>C</i>. Njena mejna frekvenca ostane ista, prvi filter pa obremeni manj. Izhod je <i>k</i>/(2<i>k</i> + 1): pri <i>k</i> = 10 je 0,48, pri <i>k</i> = 50 se zaokroži na 0,50. Polovice natanko ne doseže, se ji pa poljubno približa.</span><span data-o="ojac">Vmesni ojačevalnik z ojačenjem 1 prvemu filtru ne jemlje toka in drugega napaja z enako napetostjo. Med filtroma je spet 0,71 in množenje velja: 0,71 · 0,71 = 0,50. Pri tem je ojačevalnik idealen.</span></p>
+</section>
+</template>

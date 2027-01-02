@@ -296,7 +296,7 @@ c) Linija deluje $4000$ ur na leto, toplota stane $0{,}08\,€$ za kilovatno uro
 7. Preverba: razliki sta $42{,}4\,\mathrm{K}$ in $27{,}1\,\mathrm{K}$, $\Delta T_\mathrm{ln} \approx 34{,}2\,\mathrm{K}$, zmnožek $2500 \cdot 34{,}2 = 85\,500\,\mathrm{W}$ se ujema.
 8. b) $UA = 900 \cdot 2{,}0 = 1800\,\mathrm{W/K}$, $E = \mathrm{e}^{-0{,}3230} \approx 0{,}7240$ in po isti formuli $\Phi \approx 71{,}6\,\mathrm{kW}$.
 9. Faktor mašenja (obeh strani skupaj): $R_f = 1/900 - 1/1250 \approx 3{,}1 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
-10. c) Izgubljeni tok je $85{,}5 - 71{,}6 = 13{,}9\,\mathrm{kW}$, na leto približno $13{,}9 \cdot 4000 = 55\,600\,\mathrm{kWh}$, kar stane okoli $4400\,€$.
+10. c) Izgubljeni tok izračunamo iz manj zaokroženih vrednosti: $85{,}487 - 71{,}644 = 13{,}843\,\mathrm{kW}$. Na leto je to približno $13{,}843 \cdot 4000 \approx 55\,370\,\mathrm{kWh}$, kar stane okoli $4400\,€$.
 11. Odgovor: čist prenosnik vrne $85{,}5\,\mathrm{kW}$, voda izstopi pri $37{,}6\,^\circ\mathrm{C}$. Prehodnost je zaradi oblog padla za $28\,\%$, tok pa le za $16\,\%$, ker se je hkrati povečala $\Delta T_\mathrm{ln}$. Čiščenje se izplača, če stane manj kot $4400\,€$ na leto.
 
 ### Naloga 2: izpeljava
@@ -471,6 +471,10 @@ vrednost: 418/(0.02*5/ln(63/58)) | 345.7
 vrednost: 2500*(1/2090-1/3344) | 0.4486
 vrednost: 68*(1-exp(-0.4486))/(1/2090-exp(-0.4486)/3344)/1000 | 85.5
 vrednost: 68*(1-exp(-0.3230))/(1/2090-exp(-0.3230)/3344)/1000 | 71.6
+vrednost: 68*(1-exp(-2500*(1/2090-1/3344)))/(1/2090-exp(-2500*(1/2090-1/3344))/3344)/1000 | 85.487
+vrednost: 68*(1-exp(-1800*(1/2090-1/3344)))/(1/2090-exp(-1800*(1/2090-1/3344))/3344)/1000 | 71.644
+vrednost: (85.487-71.644)*4000 | 55372
+vrednost: 55370*0.08 | 4429.6
 vrednost: 1/900-1/1250 | 0.00031
 enako: 1/r-4/(r+1)^2 | (r-1)^2/(r*(r+1)^2)
 vrednost: 60/ln(7) | 30.8

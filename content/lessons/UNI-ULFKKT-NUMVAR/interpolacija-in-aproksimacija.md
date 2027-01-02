@@ -372,7 +372,7 @@ Podatkovna analitičarka napoveduje porabo pomnilnika strežnika iz osmih dnevni
 1. (a) Izrek: za paroma različne $x_0, \dots, x_n$ in poljubne $y_0, \dots, y_n$ obstaja natanko en polinom stopnje največ $n$, za katerega velja $p(x_i) = y_i$ za vse $i$.
 2. Obstoj: $p(x) = \sum y_i L_i(x)$ ima stopnjo največ $n$. Ker je $L_i(x_k) = 0$ za $k \ne i$ in $L_k(x_k) = 1$, je $p(x_k) = y_k$.
 3. Enoličnost: razlika dveh takih polinomov ima stopnjo največ $n$ in vsaj $n + 1$ ničel, torej je ničelni polinom.
-4. Osem dni so različni vozli, zato je $n = 7$ in polinom sedme stopnje zadene vseh osem meritev. Vsi ostanki so $0$, *ne glede na to, kakšne so vrednosti* $y_i$.
+4. Osem dni so različni vozli, zato je $n = 7$ in polinom največ sedme stopnje zadene vseh osem meritev. Vsi ostanki so $0$, *ne glede na to, kakšne so vrednosti* $y_i$.
 5. (b) Sklep je napačen. Tudi za osem naključnih števil bi dobila $S = 0$, zato ta vrednost o kakovosti modela ne pove ničesar.
 6. Boljši preizkus: del meritev odloži, model prilagodi preostalim in primerja napovedi z odloženimi. Izbere družino z malo koeficienti, na primer premico, in pogleda, ali so ostanki naključno razpršeni.
 7. Odgovor: $S = 0$ je posledica izreka o interpolaciji in ne dokaz dobrega modela; veljavnost napovedi pokažejo le podatki, ki jih model ni videl.

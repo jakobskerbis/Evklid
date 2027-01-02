@@ -1,7 +1,7 @@
 // Interaktivna skica lekcije o korelaciji in regresiji: osmim smrekam iz uvoda dodamo deveto, ki jo učenec vleče po
 // razsevnem grafikonu. Premica osmih ostane narisana, premica devetih, r in Spearmanov koeficient se računajo sproti.
 const { abs, min, max, round, sqrt } = Math;
-const SMREKE = [[18, 16], [22, 19], [26, 20], [30, 23], [34, 25], [38, 26], [42, 28], [46, 27]];
+export const SMREKE = [[18, 16], [22, 19], [26, 20], [30, 23], [34, 25], [38, 26], [42, 28], [46, 27]];
 const OX = [10, 80]; // cm
 const OY = [8, 44]; // m
 
@@ -10,7 +10,7 @@ const r2 = (v) => +v.toFixed(2);
 const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s}</text>`;
 
 /** Pari (x, y) → povprečji, naklon in Pearsonov koeficient. */
-const premica = (t) => {
+export const premica = (t) => {
   const [mx, my] = [0, 1].map((k) => t.reduce((a, q) => a + q[k], 0) / t.length);
   const S = (i, j) => t.reduce((a, q) => a + (q[i] - [mx, my][i]) * (q[j] - [mx, my][j]), 0);
   const b = S(0, 1) / S(0, 0);
@@ -32,6 +32,9 @@ const besedilo = (z, n) => {
   if (abs(n.b) < 0.03) return `${visina}. Ena sama smreka je premico skoraj poravnala, zveza osmih se v r ne vidi več.`;
   return `${visina}. Premica se je nagnila ${kot > 0 ? "navzgor" : "navzdol"}${n.b < 0 ? " in zdaj pada" : ""}.`;
 };
+
+/** Lega smreke na mreži premikov: 1 cm in 0,5 m. */
+export const naMrezo = (x, y) => [max(OX[0], min(OX[1], round(x))), max(OY[0], min(OY[1], round(2 * y) / 2))];
 
 export const SKICE = {};
 
@@ -95,7 +98,7 @@ SKICE.vzvod = (root) => {
     narisi(n);
   };
   const premakni = (x, y) => {
-    const n = [max(OX[0], min(OX[1], round(x))), max(OY[0], min(OY[1], round(2 * y) / 2))];
+    const n = naMrezo(x, y);
     if (n[0] === z[0] && n[1] === z[1]) return;
     [z[0], z[1]] = n;
     slika();

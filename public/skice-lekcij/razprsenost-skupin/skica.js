@@ -18,6 +18,11 @@ const KRIT = (D2 / D1) * (ALFA ** (-2 / D2) - 1);
 
 const st = (v, d) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
 const r2 = (v) => +v.toFixed(2);
+/** Toliko decimalk (vsaj d), da izpis vrednosti blizu meje ni enak izpisu meje: 0,0503 in 0,0496 namesto dvakrat 0,050. */
+export const decimalk = (v, meja, d) => {
+  while (d < 8 && v !== meja && v.toFixed(d) === meja.toFixed(d)) d++;
+  return d;
+};
 const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s}</text>`;
 
 /** Razcep vsote kvadratov neposredno iz meritev. */
@@ -85,11 +90,12 @@ SKICE.trgovine = (root) => {
     g("slika").innerHTML = s;
     risiTest(a);
 
-    const pBes = a.p < 0.001 ? "< 0,001" : st(a.p, 3);
+    const dp = decimalk(a.p, ALFA, 3);
+    const pBes = a.p < 0.001 ? "< 0,001" : st(a.p, dp);
     m("c", st(c, 1));
     m("b", st(a.ssb, 2));
     m("w", st(a.ssw, 2));
-    m("f", st(a.F, 2));
+    m("f", st(a.F, decimalk(a.F, KRIT, 2)));
     m("p", pBes);
     drs.setAttribute("aria-valuetext", `${st(c, 1)}-krat`);
     const ista = mu.every((v, i) => abs(v - POVP[i]) < 1e-9);
@@ -98,7 +104,7 @@ SKICE.trgovine = (root) => {
         ? "Vsa povprečja so enaka, zato je F = 0 in p = 1. Domneve H₀ ne zavrnemo, naj bodo odkloni še tako majhni."
         : a.p <= ALFA
           ? "Domnevo H₀ zavrnemo: razlike med povprečji so velike v primerjavi z nihanjem znotraj skupin."
-          : `${ista ? "Povprečja so ista kot v tabeli, a domneve" : "Domneve"} H₀ ne zavrnemo: tudi če velja, dobimo vsaj tolikšen F v ${st(100 * a.p, 1)}\u00a0% poskusov.`;
+          : `${ista ? "Povprečja so ista kot v tabeli, a domneve" : "Domneve"} H₀ ne zavrnemo: tudi če velja, dobimo vsaj tolikšen F v ${st(100 * a.p, dp - 2)}\u00a0% poskusov.`;
   };
 
   const risiTest = (a) => {
@@ -118,6 +124,7 @@ SKICE.trgovine = (root) => {
     const X = (f) => l + (f / FM) * (d - l);
     const G = (v) => H - 28 - v * (H - 28 - 108);
     const F = min(a.F, FM);
+    const dF = decimalk(a.F, KRIT, 2);
     const kr = (od) => {
       let p = "";
       for (let i = 0; i <= 80; i++) {
@@ -128,11 +135,11 @@ SKICE.trgovine = (root) => {
     };
     s += `<path fill="url(#rs-crte)" d="${kr(F)}V${G(0)}H${r2(X(F))}Z"/><path class="gost" d="${kr(0)}"/><path class="os" d="M${l} ${G(0)}H${d}"/>`;
     for (let f = 0; f <= FM; f += 2) s += T(X(f), H - 10, f, "sr mu");
-    s += `<path class="mej" d="M${r2(X(KRIT))} ${G(0)}V${G(0.5)}"/>` + T(X(KRIT) + (a.F > KRIT ? -5 : 5), G(0.5) + 9, `meja ${st(KRIT, 2)}`, a.F > KRIT ? "ob de" : "ob");
+    s += `<path class="mej" d="M${r2(X(KRIT))} ${G(0)}V${G(0.5)}"/>` + T(X(KRIT) + (a.F > KRIT ? -5 : 5), G(0.5) + 9, `meja ${st(KRIT, dF)}`, a.F > KRIT ? "ob de" : "ob");
     s += `<path class="ef" d="M${r2(X(F))} ${G(0)}V${G(1)}"/>`;
     if (a.F > FM) s += `<path class="ef" d="M${r2(d - 18)} ${G(0.7)}H${d - 2}M${d - 8} ${G(0.7) - 6}L${d - 2} ${G(0.7)}L${d - 8} ${G(0.7) + 6}"/>`;
     const desno = X(F) > W / 2;
-    s += T(X(F) + (desno ? 4 : -4), G(1) - 7, `<tspan font-style="italic">F</tspan> = ${st(a.F, 2)}`, `k ob ${desno ? "de" : ""}`);
+    s += T(X(F) + (desno ? 4 : -4), G(1) - 7, `<tspan font-style="italic">F</tspan> = ${st(a.F, dF)}`, `k ob ${desno ? "de" : ""}`);
     test.innerHTML = s;
   };
 
