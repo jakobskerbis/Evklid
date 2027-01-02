@@ -40,5 +40,7 @@ const SPREMENJENI = new Set(["gim-sistemi-dop", "dod-mat-ss12-podatki", "dod-mat
   // 23. 12. 2026 (AUDIT-320): drug sprejeti odgovor (polovica centa navzgor); tretji generator je »telesa-druge«
   "odstotki", "mat-ss4-matura-anuitete",
   // 1. 1. 2027 (AUDIT-408): brez vzporednic, ki sovpadajo
-  "mat-ss1-matura-linearna-funkcija"]);
+  "mat-ss1-matura-linearna-funkcija",
+  // 2. 1. 2027 (AUDIT-426, 443, 447): brez nemogočega trapeza, brez dveh enakih števil, vrsta sorazmerja po temi
+  "dod-mat-os-vrste-stirikotnikov", "dod-mat-os-velika-stevila", "premo-sorazmerje"]);
 export const spremenjenGenerator = (generatorId) => /-(oblike|druge)$/.test(generatorId) || SPREMENJENI.has(generatorId);

@@ -159,10 +159,17 @@ const OPOZORILO = `<p class="jezik-opomba" style="border:1px solid currentColor;
 
 const LD = `<script type="application/ld+json">`;
 
+// Povezave na angleški strani ostanejo angleške: strani s prevodom dobijo ?l=en, prenos aplikacije lang=en (AUDIT-441).
+const povezaveEn = (html) =>
+  html.replace(/(<a\s(?:[^>]{0,400}?\s)?href=")(\/[^"?#]{0,80})(\?[^"#]{0,200})?(#[^"]{0,80})?"/gi, (m, pred, pot, q = "", sidro = "") => {
+    if (pot === "/prenesi") return `${pred}${pot}?lang=en${sidro}"`;
+    return STRANI.includes(pot) && !q ? `${pred}${pot}?l=en${sidro}"` : m;
+  });
+
 /** Angleška stran iz pripravljene slovenske (pot: naslov strani za povezave rel=alternate). */
 export function angleskaStran(html, pot) {
   const s = slovar();
-  let en = zamenjajDel(prevediStran(html, (k) => s[k]), "<html", ">", (o) => o.replace('lang="sl"', 'lang="en"'));
+  let en = zamenjajDel(povezaveEn(prevediStran(html, (k) => s[k])), "<html", ">", (o) => o.replace('lang="sl"', 'lang="en"'));
   const naslov = `https://${BRAND.domain}${pot}`;
   en = zamenjajDel(en, '<link rel="canonical"', ">", () => `<link rel="canonical" href="${naslov}?l=en">`).replace(/(<meta property="og:url" content=")[^"]*"/i, `$1${naslov}?l=en"`).replace(/(<meta property="og:locale" content=")[^"]*"/i, '$1en_GB"');
   // Strukturirani podatki vprašanj (server/jedro/vidnost.js faqData) iz angleškega besedila.

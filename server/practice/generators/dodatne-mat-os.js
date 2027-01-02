@@ -261,7 +261,8 @@ export const DODATNE_MAT_OS = [
         [sw[2], sw[3]] = [sw[3], sw[2]];
         const b = Number(sw.join(""));
         const c = Number(`9${r.shuffle(range(1, 8)).slice(0, 5).join("")}`);
-        const d = a + (r.next() < 0.5 ? 1 : -1) * r.int(1, 9) * 1000;
+        let d = a + (r.next() < 0.5 ? 1 : -1) * r.int(1, 9) * 1000;
+        if (d === b) d = 2 * a - d; // vsa štiri števila morajo biti različna (AUDIT-447)
         const nums = r.shuffle([a, b, c, d]);
         const down = r.next() < 0.5;
         const sorted = [...nums].sort((x, y) => (down ? y - x : x - y));
@@ -274,7 +275,7 @@ export const DODATNE_MAT_OS = [
             [lex[k - 1], "Najprej primerjaj število števk: število z več števkami je večje, ne glede na prvo števko."],
             [sorted[4 - k], `Preveri smer urejanja: od ${down ? "največjega" : "najmanjšega"} naprej.`],
           ]),
-          hint: "Najprej primerjaj, koliko števk ima vsako število. Pri enako dolgih števil primerjaj števke od leve proti desni.",
+          hint: "Najprej primerjaj, koliko števk ima vsako število. Pri enako dolgih številih primerjaj števke od leve proti desni.",
           given: nums.map((x, i) => `a_{${i + 1}} = ${big(x)}`),
           find: [`\\text{${k}. število po vrsti}`],
           formula: "\\text{več števk} \\Rightarrow \\text{večje število}",
@@ -314,7 +315,7 @@ export const DODATNE_MAT_OS = [
                   [X + p - 1, "Na to število se zaokrožijo števila od polovice mesta nižje do polovice mesta višje."],
                 ],
           ),
-          hint: `Na $${big(X)}$ se zaokrožijo števila, ki so od njega oddaljena manj kot polovico enote (pol od $${big(p)}$ je $${p / 2}$).`,
+          hint: `Na $${big(X)}$ se zaokrožijo števila od pol enote pod njim do pol enote nad njim (pol od $${big(p)}$ je $${p / 2}$). Spodnja meja še šteje, zgornja pa ne več.`,
           given: [`\\text{zaokroženo: } ${big(X)}`, `\\text{mesto: ${pn}}`],
           find: [`\\text{${low ? "najmanjše" : "največje"} število}`],
           formula: ROUND_RULE,
@@ -2030,7 +2031,8 @@ export const DODATNE_MAT_OS = [
           steps: [`Manjkajoča vrednost: $${N} - ${vals.filter((_, k) => k !== miss).join(" - ")} = ${vals[miss]}$`, `Kvadratkov: $${vals[miss]} : ${s} = ${hs[miss]}$`],
         });
       }
-      const DAYS = ["pon", "tor", "sre", "čet", "pet", "sob"];
+      // En niz, ker imata »pet« in »sob« posamič v slovarju prevodov drug pomen (AUDIT-446).
+      const DAYS = "pon, tor, sre, čet, pet, sob".split(", ");
       let temps;
       do temps = DAYS.map(() => r.int(4, 24));
       while (!temps.some((x, i) => i > 0 && x > temps[i - 1]));
@@ -2095,9 +2097,10 @@ export const DODATNE_MAT_OS = [
         const digs = r.shuffle(range(1, 9)).slice(0, k).sort((x, y) => x - y);
         const rep = t === 2;
         const ans = rep ? k * k : k * (k - 1);
+        const dvojno = digs.includes(3) ? 33 : 11 * digs[0]; // zgled samo iz danih števk (AUDIT-452)
         return T({
           text: `Koliko različnih dvomestnih števil lahko zapišemo s števkami $${digs.join(", ")}$, če se števke ${rep ? "lahko ponavljajo" : "ne smejo ponavljati"}?`,
-          answer: num(ans, null, null, rep ? [[k * (k - 1), "Števke se lahko ponavljajo – tudi števila, kot je 33, štejejo."], [2 * k, "Možnosti za desetice in enice zmnoži."]] : [[k * k, "Števke se ne smejo ponavljati."], [(k * (k - 1)) / 2, "Števili, kot sta 12 in 21, sta različni."]]),
+          answer: num(ans, null, null, rep ? [[k * (k - 1), `Števke se lahko ponavljajo – tudi števila, kot je ${dvojno}, štejejo.`], [2 * k, "Možnosti za desetice in enice zmnoži."]] : [[k * k, "Števke se ne smejo ponavljati."], [(k * (k - 1)) / 2, `Števili, kot sta ${digs[0]}${digs[1]} in ${digs[1]}${digs[0]}, sta različni.`]]),
           hint: "Koliko možnosti je za mesto desetic? Koliko jih nato ostane za mesto enic?",
           given: [`\\text{števke: } ${digs.join(", ")}`, rep ? "\\text{ponavljanje} = \\text{dovoljeno}" : "\\text{ponavljanje} = \\text{ni dovoljeno}"],
           find: ["\\text{število števil}"],
@@ -3156,20 +3159,23 @@ export const DODATNE_MAT_OS = [
           ];
           const WHY = {
             romb: "Romb ima vse štiri stranice enako dolge.",
-            trapez: "Trapez ima natanko en par vzporednih stranic.",
+            trapez: "Trapez ima vsaj en par vzporednih stranic.",
             deltoid: "Deltoid ima dva para enako dolgih sosednjih stranic.",
             paralelogram: "Paralelogram ima dva para vzporednih stranic, sosednji pa nista nujno enaki.",
             pravokotnik: "Pravokotnik ima štiri prave kote.",
           };
+          // Po lekciji so vrste vključene druga v drugo (romb je tudi deltoid, paralelogram in trapez), zato naloga
+          // zahteva najožjo vrsto, pri širši pa pove, da tudi drži (AUDIT-427).
+          const SIRSE = { romb: ["deltoid", "paralelogram", "trapez"], paralelogram: ["trapez"], pravokotnik: ["paralelogram", "trapez"] };
           const [ok, desc] = r.pick(D);
           const others = r.shuffle(D.map((d) => d[0]).filter((x) => x !== ok)).slice(0, 3);
           return T({
-            text: `Kateri štirikotnik ${desc}?`,
+            text: `Kateri štirikotnik ${desc}? Izberi najbolj natančno ime.`,
             given: [`\\text{lastnosti} = \\text{${desc}}`],
             answer: choice(
               r,
               ok,
-              others.map((o) => [o, WHY[o]]),
+              others.map((o) => [o, SIRSE[ok]?.includes(o) ? "To sicer drži, vendar iščemo bolj natančno ime." : WHY[o]]),
             ),
             hint: "Preveri vzporednost stranic, dolžine stranic in velikost kotov.",
             find: ["\\text{vrsta štirikotnika}"],
@@ -3194,8 +3200,10 @@ export const DODATNE_MAT_OS = [
         if (t === 0) {
           const kind = r.int(0, 3);
           const a = r.dec(2, 9, 1);
-          const b = r.dec(2, 9, 1);
+          let b = r.dec(2, 9, 1);
           const c = r.dec(1.5, Math.max(1.6, a - 0.5), 1);
+          // Kraka morata biti skupaj daljša od razlike osnovnic, sicer trapeza ni (AUDIT-426).
+          while (kind === 2 && 20 * b - 10 * Math.abs(a - c) < 0.5) b = r.dec(2, 9, 1);
           const [text, ans, mis, form, given] = [
             [`Romb ima stranico $a = ${tx(a)}\\ \\mathrm{cm}$. Koliko cm meri njegov obseg?`, 4 * a, [[2 * a, "Romb ima štiri enako dolge stranice."]], "o = 4a", [dat("a", tx(a), "cm")]],
             [`Deltoid ima stranici $a = ${tx(a)}\\ \\mathrm{cm}$ in $b = ${tx(b)}\\ \\mathrm{cm}$. Koliko cm meri njegov obseg?`, 2 * (a + b), [[a + b, "Deltoid ima po dve stranici dolžine a in b."]], "o = 2a + 2b", [dat("a", tx(a), "cm"), dat("b", tx(b), "cm")]],
@@ -3689,6 +3697,8 @@ export const DODATNE_MAT_OS = [
         const k = r.int(2, N / 4);
         const a = (360 * k) / N;
         if (!Number.isInteger(a)) return this.gen(3, r);
+        // Neskončen decimalni količnik zapišemo kot okrajšan ulomek (AUDIT-449).
+        const q = Math.abs(360 / a - roundHalfUp(360 / a, 3)) < 1e-9 ? tx(360 / a) : `\\dfrac{${360 / gcd(360, a)}}{${a / gcd(360, a)}}`;
         return T({
           text: `V tortnem prikazu (${topic}) ima izsek »${r.pick(cats)}« središčni kot $${a}^\\circ$. Število ljudi s tem odgovorom je ${k}. Koliko ljudi je skupaj sodelovalo v anketi?`,
           answer: num(N, null, null, [
@@ -3699,7 +3709,7 @@ export const DODATNE_MAT_OS = [
           given: [`\\alpha = ${a}^\\circ`, `k = ${k}`],
           find: ["N"],
           formula: "N = \\dfrac{360^\\circ}{\\alpha} \\cdot k",
-          steps: [`$360^\\circ : ${a}^\\circ = ${tx(360 / a)}$`, `$N = ${tx(360 / a)} \\cdot ${k} = ${N}$`],
+          steps: [`$360^\\circ : ${a}^\\circ = ${q}$`, `$N = ${q} \\cdot ${k} = ${N}$`],
         });
       }
       let N, m, S;

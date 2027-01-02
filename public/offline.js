@@ -299,7 +299,11 @@ export function offlineApi(sid, url, opts = {}) {
         const prej = queue[i];
         queue[i] = { ...vnos, ...(prej.hint && { hint: true }), ...((prej.more?.length || 0) >= Math.max(1, more.length) && { more: prej.more }) };
       }
-      write(QUEUE(sid), queue);
+      // Poln pomnilnik: odgovor ni shranjen, zato ne šteje kot oddan in zaslon ne sme reči »Pravilno!« (AUDIT-450).
+      if (!write(QUEUE(sid), queue)) {
+        odgovori.pop();
+        throw Object.assign(new Error("storage"), { polno: true });
+      }
     }
     if (res.kind === "correct") return { ...out, correct: true, solution: lastTask.solution, ...(krog && { krog }) };
     return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(odgovori.length >= 3 ? { solution: lastTask.solution, final: true, ...(lastTask.answer?.type === "choice" && { correctIndex: lastTask.answer.index }) } : {}) };
