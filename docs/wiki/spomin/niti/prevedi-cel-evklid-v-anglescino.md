@@ -3,9 +3,9 @@ nit: Prevedi cel Evklid v angleščino
 stanje: DEJAVNA
 profil: A
 veja: claude/project-thread-kz8mvz
-commit: a92e037cb17e
+commit: db3bdf61fff0
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T10:05Z
+posodobljeno: 2027-01-02T11:48Z
 prebral: 2027-01-02T11:47Z
 ---
 # Prevedi cel Evklid v angleščino
@@ -16,11 +16,11 @@ Prevod vsega v angleščino: naredi, preglej, objavi danes
 
 ## Zdaj
 
-PR #1765 odprt (AUDIT-456, 457, 458), na main po #1752; neodvisen pregled opravljen, ciljni testi zeleni, CI teče. Združitev brez kartice: ADR-000168.
+KONČANO. PR #1765 (AUDIT-456, 457, 458) združen v main 2. 1. 2027 ob popolnoma zelenem CI po neodvisnem pregledu (ADR-000168). Na evklid.app pride z nočno objavo.
 
 ## Naslednji korak
 
-Počakaj, da je #1762 v main, uskladi, zelen CI, združi; PR in SHA koordinatorju in niti revizije.
+Nič. Nova ali spremenjena naloga, lekcija ali vir dobi prevod v istem PR (docs/prevodi.md).
 
 ## Navodila j v tej niti
 
