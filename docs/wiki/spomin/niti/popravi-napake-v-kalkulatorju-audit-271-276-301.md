@@ -3,11 +3,11 @@ nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
-veja: claude/project-thread-nlvj2s-n16
-commit: f6bd13279cbc
-pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06", "#1712 ostanek AUDIT-323 (odvod-preverba.js), pregled FAIL → popravljeno, CI teče", "#1721 AUDIT-384–386 (j »Popravi vseh osem« 20.05 UTC), 3 pregledi, zadnji PASS, CI teče"]
+veja: claude/project-thread-nlvj2s-n34
+commit: cc91d17c7fd1
+pr: ["1683", "1699", "1703", "1709", "1711", "1712", "1721", "1757"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-01T15:07Z
+posodobljeno: 2027-01-02T08:08Z
 prebral: 2027-01-02T07:14Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,11 +18,11 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-nič ne teče
+PR #1757: AUDIT-420, 423, 424, 429, 435, 442, 444, 453 (j »Popravi vseh 34«, 2. 1. 2027); pregled 1 FAIL popravljen, potrditvi PASS; testi 1280/0 in 659/0, Vadnica A/B 0 razlik
 
 ## Naslednji korak
 
-čakam nove odobrene najdbe iz niti revizije
+zelen CI, zacni, združitev brez kartice (pravilo 30. 12.), PR in SHA niti revizije in koordinatorju, ostanki v register
 
 ## Neizvedeno in znane napake
 
@@ -33,6 +33,7 @@ nič ne teče
 
 ## Odobritve
 
+- 2027-01-02 08:08Z: j 2. 1. 2027 07:13 UTC kartica »Popravi vseh 34« (prek niti revizije)
 - 2026-12-30 05:09Z: j, 30. 12. 2026 03:26 UTC: #1683 »Združi, ko je CI zelen«; popravki kode po pravilu B1b (ADR-000144)
 
 ## Opravljeno
