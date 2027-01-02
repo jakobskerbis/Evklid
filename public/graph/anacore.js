@@ -1,5 +1,6 @@
 // Analiza, vektorji, diferencialne enačbe in merske napake. Brez DOM (preizkusi v test/tools.test.js).
 import { parse, compile, diff, simplify, toTex, freeVars, integrate, normalize } from "./math.js";
+import { dvojniProdukt, tocnaVsota } from "./tocna-vsota.js"; // skalarni produkt (10⁸; 1; 10⁸)·(10⁸; 1; −10⁸) je 1 (AUDIT-419)
 
 const real = (v) => (typeof v === "number" ? v : Array.isArray(v) ? NaN : v && typeof v.re === "number" ? (Math.abs(v.im) < 1e-12 ? v.re : NaN) : NaN);
 
@@ -93,13 +94,13 @@ export function roots(f, a, b, n = 4000) {
 
 /** Limita f v točki c (side: -1 levo, 1 desno) ali v ±∞ (c = ±Infinity). Vrne število, ±Infinity ali NaN (ne obstaja). */
 export function limit(f, c, side = 1) {
-  const L = limitNaMrezi(f, c, side);
+  const [L, kMax] = limitNaMrezi(f, c, side);
   if (Number.isNaN(L)) return NaN;
   // Mreža 10⁻ᵏ ujame nihanje, ki je s 10ᵏ v koraku: cos(2π/x) je v vseh točkah 1, sin(π/x) ≈ 0. Zato še točke
   // v iracionalnih razmikih (1/√2, (√5 − 1)/2, 1/√3, e/4 krat 10⁻ᵏ; pri ∞ ne cela števila); če se tam ne ujemajo, limita ne obstaja (AUDIT-276).
   // točka v »oddaljenosti« t·10⁻ᵏ od c (pri ±∞: t·10ᵏ⁻²)
   const at = (t, k) => (Number.isFinite(c) ? c + side * t * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * t * 10 ** (k - 2));
-  for (const k of [8, 9])
+  for (const k of [Math.min(8, kMax - 1), Math.min(9, kMax)])
     for (const r of [Math.SQRT1_2, (Math.sqrt(5) - 1) / 2, 1 / Math.sqrt(3), Math.E / 4]) {
       const v = f(at(r, k));
       if (Number.isFinite(L)) {
@@ -117,12 +118,30 @@ export function limit(f, c, side = 1) {
 
 function limitNaMrezi(f, c, side) {
   const pts = [];
-  for (let k = 3; k <= 10; k++) {
+  for (let k = Number.isFinite(c) ? 1 : 3; k <= 10; k++) {
     const x = Number.isFinite(c) ? c + side * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * 10 ** (k - 3); // do 10^7: dlje zaokrožitvena napaka prevlada
     pts.push(f(x));
   }
-  const tail = pts.slice(-5);
-  if (tail.some((v) => Number.isNaN(v))) return NaN;
+  // Odštevanje skoraj enakih števil: (1 − cos x)/x² je pri 10⁻⁸ že 0, pri 10⁻⁶ šum 10⁻⁴. Ko se razlike sosednjih
+  // vrednosti, ki so že majhne, spet povečajo za 10-krat, so naslednje točke šum: uporabimo le točke do najmanjše
+  // razlike (AUDIT-435)
+  let konec = pts.length;
+  if (Number.isFinite(c)) {
+    const d = pts.slice(1).map((v, i) => Math.abs(v - pts[i]));
+    let m = 0;
+    for (let i = 0; i < d.length; i++) {
+      if (!Number.isFinite(d[i])) m = i + 1; // točke zunaj območja na začetku (10⁻¹ od c)
+      else if (!(d[i] > d[m])) m = i;
+      else if (d[i] > 10 * d[m] + 1e-12 * Math.max(1, Math.abs(pts[m + 1]))) {
+        if (d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 2) konec = m + 2;
+        break;
+      }
+    }
+  }
+  const tail = pts.slice(0, konec).slice(-5);
+  const kMax = (Number.isFinite(c) ? 0 : 2) + konec;
+  const rezultat = (L) => [L, kMax];
+  if (tail.some((v) => Number.isNaN(v))) return rezultat(NaN);
   const last = tail[tail.length - 1];
   const near3 = tail.slice(-3);
   const spread = Math.max(...near3) - Math.min(...near3);
@@ -130,15 +149,18 @@ function limitNaMrezi(f, c, side) {
     // Richardsonova ekstrapolacija (korak se zmanjša 10-krat, napaka ~ h)
     const prev = tail[tail.length - 2];
     const L = last + (last - prev) / 9;
-    return Math.abs(L - Math.round(L)) < 1e-6 ? Math.round(L) : L;
+    if (Math.abs(L - Math.round(L)) < 1e-6) return rezultat(Math.round(L));
+    // po odrezanem šumu je L natančen le na ~10⁻⁷: ulomek z majhnim imenovalcem (1/2, 9/2, −1/6), da gumb ne prenese 0,5000000013
+    for (let q = 2; konec < pts.length && q <= 24; q++) if (Math.abs(L - Math.round(L * q) / q) < 1e-6 * Math.max(1, Math.abs(L))) return rezultat(Math.round(L * q) / q);
+    return rezultat(L);
   }
   // razhajanje: monotono in razlike se ne manjšajo (1/x, ln x)
   const d = tail.slice(1).map((v, i) => v - tail[i]);
   const up = d.every((x) => x > 0);
   const down = d.every((x) => x < 0);
   const steady = Math.abs(d[d.length - 1]) >= 0.5 * Math.abs(d[0]);
-  if ((up || down) && (steady || Math.abs(last) > 1e8)) return up ? Infinity : -Infinity;
-  return NaN; // niha ali ne konvergira
+  if ((up || down) && (steady || Math.abs(last) > 1e8)) return rezultat(up ? Infinity : -Infinity);
+  return rezultat(NaN); // niha ali ne konvergira
 }
 
 /** Taylorjev polinom stopnje n v x0: koeficienti [c0, c1, …] (c_k = f^(k)(x0)/k!). */
@@ -158,37 +180,6 @@ export function taylor(node, x0, n, v = "x", ctx = {}) {
 
 // ---------- vektorji ----------
 
-// Produkt kot vsota dveh števil brez izgube (Dekker) in vsota brez izgube med delnimi vsotami (Shewchuk): skalarni
-// produkt (10⁸; 1; 10⁸)·(10⁸; 1; −10⁸) je 1, ne 0 (AUDIT-419)
-function dvojniProdukt(a, b) {
-  const p = a * b;
-  if (!Number.isFinite(p) || Math.abs(a) > 1e150 || Math.abs(b) > 1e150) return [p];
-  const razcep = (x) => {
-    const t = 134217729 * x;
-    const h = t - (t - x);
-    return [h, x - h];
-  };
-  const [ah, al] = razcep(a);
-  const [bh, bl] = razcep(b);
-  return [p, ah * bh - p + ah * bl + al * bh + al * bl];
-}
-function tocnaVsota(xs) {
-  if (!xs.every(Number.isFinite)) return xs.reduce((s, x) => s + x, 0);
-  const delne = [];
-  for (let x of xs) {
-    let i = 0;
-    for (let y of delne) {
-      if (Math.abs(x) < Math.abs(y)) [x, y] = [y, x];
-      const hi = x + y;
-      const lo = y - (hi - x);
-      if (lo) delne[i++] = lo;
-      x = hi;
-    }
-    delne.length = i;
-    delne.push(x);
-  }
-  return delne.reduce((s, x) => s + x, 0);
-}
 const produkti = (pari) => tocnaVsota(pari.flatMap(([a, b]) => dvojniProdukt(a, b)));
 
 export const V = {

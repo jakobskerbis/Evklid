@@ -153,7 +153,7 @@ export function runMatrix(cmd, line, env) {
     const detTex = scalarTex(det, dec);
     const flip = [KIT.polyTex(det.n.scale(-1), dec), KIT.polyTex(det.n.scale(-1), dec, true), KIT.polyTex(det.n, dec)].map((x) => `${x} \\ne 0`);
     // imenovalci prikazanih elementov ((√x − 1)/(x − 1) velja le za x ≠ 1), ne le determinanta (AUDIT-413)
-    const imen = [...(det.n.isConst() ? [] : [det.n]), ...entries.flat().map((x) => x.d).filter((d) => !d.isConst())];
+    const imen = [...(det.n.isConst() ? [] : [{ p: det.n, vrednost: (e) => KIT.evalR(det, e) }]), ...entries.flat().map((x) => x.d).filter((d) => !d.isConst())];
     const cond = condList(ctx, null, dec, resTex, imen).list.map((c) => (det.d.isConst() && flip.includes(c) ? `${detTex} \\ne 0` : c));
     if (cond.length) out.cond = cond.join(",\\; ");
     return out;

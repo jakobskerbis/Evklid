@@ -484,11 +484,20 @@ export function unitFactor(from, to) {
 // »enotah«, »= ?«, »?«, ali v zahtevi »izrazi/zapiši/podaj/pretvori … v«. Številka z enoto (»5 kN«) ni zahteva.
 const escRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const CONVERT_TASK = /(?<!\p{L})(?:pretvori\p{L}*|izrazi\p{L}*|convert\p{L}*|express\p{L}*)(?!\p{L})/iu;
+// enota z besedo (»Koliko litrov …?«, »v metrih«): predpona + osnova, vsi skloni (AUDIT-442)
+const PREDPONE = { "": "", m: "mili", c: "centi", d: "deci", h: "hekto", k: "kilo" };
+const OSNOVE = { L: "lit(?:er|re|r)", l: "lit(?:er|re|r)", m: "met(?:er|re|r)", g: "gram" };
+function besedaEnote(unit) {
+  const m = /^(m|c|d|h|k)?(L|l|m|g)$/.exec(String(unit));
+  return m ? `${PREDPONE[m[1] || ""]}${OSNOVE[m[2]]}\\p{L}*` : unit === "s" ? "(?:sekund|second)\\p{L}*" : unit === "min" ? "(?:minut)\\p{L}*" : null;
+}
 export function unitRequired(text, unit) {
   if (!text || !unit) return false;
   const t = String(text).replace(/\\(?:mathrm|text|rm|mbox)\s*\{\s*([^{}]*?)\s*\}/g, "$1").replace(/\\[,;:! ]|~|\$/g, " ").replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³");
   const forms = new Set([unit, String(unit).replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³")]);
   return [...forms].some((u) => {
+    const b = besedaEnote(u);
+    if (b && new RegExp(`(?:^|[\\s(])(?:[Kk]oliko|[Hh]ow\\s+many|v|in)\\s+${b}(?![\\p{L}\\d])`, "u").test(t)) return true; // ne »na kilometer«
     const U = escRe(u.replace(/\s+/g, " ")).replace(/ /g, "\\s*");
     return new RegExp(`(?:^|[\\s(])(?:v|na|kot|in|enotah?|enoti|[Kk]oliko|[Hh]ow\\s+many)\\s+(?:enot[aio]?\\s+)?${U}(?![\\p{L}\\d])|[=?]\\s*\\??\\s*(?:\\\\square|_+|\\.\\.\\.|…)?\\s*${U}(?![\\p{L}\\d])`, "u").test(t);
   });

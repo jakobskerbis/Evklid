@@ -46,11 +46,15 @@ test("SEM-117: brez polja interval ostane vse kot prej (9,6 napačno, 9,4 pravil
 });
 
 test("razpon z enoto: velja po pretvorbi enote", () => {
-  const T = "Izmerjeni dolžini sta 0,75 m in 0,77 m. Kolikšna je skupna dolžina v metrih? Zaokroži na dve decimalki.";
+  const T = "Izmerjeni dolžini sta 0,75 m in 0,77 m. Kolikšna je skupna dolžina? Zaokroži na dve decimalki.";
   const A = { type: "number", value: 1.52, decimals: 2, unit: "m", interval: [1.5, 1.54] };
   for (const v of ["1,52 m", "1,50 m", "1,54 m", "150 cm", "153 cm"]) assert.equal(sodba("vadnica", A, T, v), "correct", v);
   for (const v of ["1,49 m", "1,55 m", "156 cm"]) assert.equal(sodba("vadnica", A, T, v), "wrong", v);
   assert.equal(sodba("vadnica", A, T, "1,52"), "unit:chk.addUnit"); // brez enote: kot prej
+  // »v metrih« zahteva metre: 150 cm je zapis v napačni enoti (AUDIT-442), v metrih pa razpon velja kot zgoraj
+  const Tm = T.replace("dolžina?", "dolžina v metrih?");
+  assert.equal(sodba("vadnica", A, Tm, "150 cm"), "unit:chk.unit");
+  assert.equal(sodba("vadnica", A, Tm, "1,50 m"), "correct");
 });
 
 test("neveljaven razpon se prezre (vse kot brez polja)", () => {

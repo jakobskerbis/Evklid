@@ -214,9 +214,10 @@ test("pregled 2: sodi koreni sodih potenc, združeni koreni, racionalizacija in 
   assert.deepEqual(both("poenostavi(root(x^2;6))"), ["\\sqrt[3]{\\left|x\\right|}", undefined]);
   assert.deepEqual(both("poenostavi(root(x^6;4))"), ["\\left|x\\right|\\sqrt{\\left|x\\right|}", undefined]);
   assert.equal(res("poenostavi(root(x^2;4)^4)"), "x^{2}");
-  // √x·√y = √(xy) le za x, y ≥ 0; √(x⁵y³) = x²y√(xy) je za x, y < 0 napačno brez pogoja
+  // √x·√y = √(xy) le za x, y ≥ 0; √(x⁵y³) = x²|y|√(xy) velja za vse xy ≥ 0 (tudi x, y < 0), kar pove že √(xy)
+  // (prej x²y√(xy) s pogojem x, y ≥ 0, ki je izpustil x, y < 0; AUDIT-423)
   assert.deepEqual(both("poenostavi(√x·√y)"), ["\\sqrt{xy}", "x, y \\ge 0"]);
-  assert.deepEqual(both("poenostavi(√(x^5·y^3))"), ["x^{2}y\\sqrt{xy}", "x, y \\ge 0"]);
+  assert.deepEqual(both("poenostavi(√(x^5·y^3))"), ["x^{2}\\left|y\\right|\\sqrt{xy}", undefined]);
   // racionalizacija doda imenovalec: 1/(√x + 1) = (√x − 1)/(x − 1) velja le za x ≠ 1
   assert.deepEqual(both("poenostavi(1/(√x+1))"), ["\\frac{\\sqrt{x} - 1}{x - 1}", "x \\ne 1"]);
   assert.equal(cas("poenostavi(1/(sin x + cos x))").cond, "\\sin x + \\cos x \\ne 0,\\; 2\\cos^{2} x - 1 \\ne 0");
