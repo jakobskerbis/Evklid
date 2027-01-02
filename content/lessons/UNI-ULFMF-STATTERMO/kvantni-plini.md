@@ -156,7 +156,7 @@ Atom $\mathrm{^4He}$ ima sodo število delcev s spinom $\frac{1}{2}$ (dva proton
 
 ### Lestvica s 57 delci
 
-Izrek velja za zelo velik plin. V skici je delcev le $57$, zato lahko vsakega narišemo. So v kocki z robom $L$, valovanje se na nasprotnih stenah ujema. Stanja imajo energije $\varepsilon_1(n_x^2 + n_y^2 + n_z^2)$ s celimi $n_x$, $n_y$, $n_z$, kjer je $\varepsilon_1 = \frac{h^2}{2mL^2}$. Na najnižji prečki je eno stanje, na naslednjih $6$, $12$, $8$, $6$ in $24$.
+Izrek velja za zelo velik plin. V skici je delcev le $57$, zato lahko vsakega narišemo. So v kocki z robom $L$, valovanje se na nasprotnih stenah ujema. Stanja imajo energije $\varepsilon_1(n_x^2 + n_y^2 + n_z^2)$ s celimi $n_x$, $n_y$, $n_z$, kjer je $\varepsilon_1 = \frac{h^2}{2mL^2}$. Na najnižji prečki je eno stanje, na naslednjih $6$, $12$, $8$, $6$ in $24$. Za $T_c$ vzamemo vrednost iz izreka, torej za zelo velik plin z enako gostoto.
 
 Preden vsako nalogo poženeš, napovej izid:
 
@@ -218,7 +218,7 @@ $T_c = \dfrac{2\pi\hbar^2}{mk_B}\left(\dfrac{n}{2{,}612}\right)^{2/3}$, $\quad \
 1. $m = 4{,}0026 \cdot 1{,}66054 \cdot 10^{-27} \approx 6{,}6465 \cdot 10^{-27}$ (v $\mathrm{kg}$), $n = \dfrac{146{,}0}{6{,}6465 \cdot 10^{-27}} \approx 2{,}1966 \cdot 10^{28}$ (v $\mathrm{m^{-3}}$).
 2. $\left(\dfrac{2{,}1966 \cdot 10^{28}}{2{,}612}\right)^{2/3} \approx 4{,}136 \cdot 10^{18}$ (v $\mathrm{m^{-2}}$).
 3. Prvi faktor: $2\pi\hbar^2 \approx 6{,}9877 \cdot 10^{-68}$ in $mk_B \approx 9{,}1765 \cdot 10^{-50}$ (v enotah SI), zato
-   $$T_c = \frac{6{,}9877 \cdot 10^{-68}}{9{,}1765 \cdot 10^{-50}} \cdot 4{,}136 \cdot 10^{18} \approx 3{,}15\,\mathrm K$$
+   $$T_c = \frac{6{,}9877 \cdot 10^{-68}}{9{,}1765 \cdot 10^{-50}} \cdot 4{,}136 \cdot 10^{18} \approx 3{,}15\,\mathrm{K}$$
 4. $\dfrac{N_0}{N} = 1 - \left(\dfrac{2{,}00}{3{,}15}\right)^{3/2} \approx 0{,}49$.
 5. Odgovor: $T_c \approx 3{,}15\,\mathrm K$, delež $49\,\%$. Izmerjeni prehod je pri $2{,}18\,\mathrm K$: red velikosti je pravi, natančnega ujemanja pa ne moremo pričakovati. Atomi v tekočini se dotikajo in močno vplivajo drug na drugega, model pa sile zanemari.
 
@@ -495,6 +495,7 @@ r | polmer zvezde | | m
 \varrho | gostota snovi | | kg/m^3
 E | energija sistema | | J
 \omega | krožna frekvenca načina | | s^{-1}
+d | znak za diferencial | |
 x | brezrazsežna energija | x = \frac{\varepsilon}{k_BT} | –
 \phi | gladka funkcija energije | |
 c | hitrost svetlobe | | m/s

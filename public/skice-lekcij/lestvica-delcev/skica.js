@@ -221,7 +221,9 @@ SKICE.lestvica = (root) => {
     if (faza === "napoved") s += `<g class="odg">${odgovor(0, cilj)}</g>`;
     else if (faza === "tece") s += odgovor(max(zdaj, 1e-3), zdaj);
     else s += odgovor(0, min(zdaj, xM));
-    if (bozoni && (faza !== "konec" || oddano)) {
+    const karo = bozoni && (faza !== "konec" || oddano);
+    oznaka("karo").hidden = !karo;
+    if (karo) {
       const px = X(cilj);
       const py = Y((oddano ? oddano.ugib : ugib) / N);
       s += `<path class="karo navod" d="M${r1(px)} ${r1(py - 7)}l7 7l-7 7l-7 -7z"/>`;
@@ -244,7 +246,7 @@ SKICE.lestvica = (root) => {
     m("imeV", bozoni ? "V najnižjem stanju, zelo velik plin" : "Klasična energija na delec, ³⁄₂ k<sub>B</sub>T");
     m("vel", bozoni ? `${st(100 * velik(razmerje), 0)} %` : `${st(1.5 * stanje_[0], 2)} ε₁`);
     m("en", `${st(energija(z) * f(stanje_[1]), 2)} ε₁`);
-    m("uvod", UVOD[naloga]);
+    m("uvod", faza === "konec" && !oddano ? `57 ${bozoni ? "bozonov" : "fermionov z enakim spinom"} pri razmerah, ki jih izbereš z drsniki.` : UVOD[naloga]);
     m("vpr", naloga === "fermioni" ? "do katere prečke bodo segali?" : "koliko jih bo v najnižjem stanju?");
     m("ug", naloga === "fermioni" ? `prečka ${zPrecke()}` : `${ugib} od 57`);
     m("T", `${st(t, 2)} ε₁`);
