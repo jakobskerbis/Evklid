@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:36 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:39 UTC.
+
+## Vzpostavi trajni projektni spomin Evklida
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
+- **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
+- **Naslednji korak:** Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027
+- **Veja:** `claude/project-thread-movcnb` na `d2753be56f1d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026), [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) (odprt, CI ni tekel)
 
 ## Razširi digitalni razred na ves Evklid
 
@@ -55,13 +62,6 @@
 - **Naslednji korak:** Nič. Nova ali spremenjena lekcija dobi prevod v istem PR (docs/prevodi.md).
 - **Veja:** `claude/project-thread-kz8mvz` na `ee3209c7537d`
 
-## Vzpostavi trajni projektni spomin Evklida
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
-- **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
-- **Naslednji korak:** Četrtek 7. 1. 2027 (10.47): tedenski in mesečni pregled s preizkusom izgube konteksta
-- **Veja:** `claude/project-thread-movcnb` na `b84e8305e675`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (združen 30. 12. 2026), [#1738](https://github.com/jakobskerbis/Evklid/pull/1738) (združen 31. 12. 2026)
-
 ## Prevzemi delo profila B
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** koordinacija med profiloma; [Prevzemi delo profila B](niti/prevzemi-delo-profila-b.md)
@@ -104,6 +104,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1759](https://github.com/jakobskerbis/Evklid/pull/1759) Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) · veja `claude/project-thread-movcnb`
 - [#1758](https://github.com/jakobskerbis/Evklid/pull/1758) Dve lekciji fizike (UL FMF): kvantni plini, kristalne strukture · veja `claude/fizika-6-objava`
 - [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv · veja `claude/obhod-digitalni-razred`
 - [#1755](https://github.com/jakobskerbis/Evklid/pull/1755) Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) · veja `claude/project-thread-0kda1p`

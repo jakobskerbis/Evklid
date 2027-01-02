@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1759,
+   "title": "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-movcnb"
+   }
+  },
+  {
    "number": 1758,
    "title": "Dve lekciji fizike (UL FMF): kvantni plini, kristalne strukture",
    "draft": false,
@@ -269,7 +277,8 @@
   "1471": "CI zelen",
   "1728": "CI teče",
   "1756": "**spor z main**, CI zelen",
-  "1758": "CI teče"
+  "1758": "CI teče",
+  "1759": "CI ni tekel"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
