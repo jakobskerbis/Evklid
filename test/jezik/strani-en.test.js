@@ -58,3 +58,22 @@ test("strežnik: jezik po ?l= in Accept-Language, brez njiju slovensko", async (
   }
   assert.match(sitemapXml(), /o-evklidu\?l=en<\/loc>/);
 });
+
+test("AUDIT-441: povezave z angleških strani vodijo na angleške strani in angleški prenos", () => {
+  const PREVEDENE = ["/o-evklidu", "/zakaj-evklid", "/starsi.html", "/sole", "/garancija.html", "/pogoji.html", "/zasebnost.html"];
+  let n = 0, prenosov = 0, sidro = 0;
+  for (const [pot, strani] of Object.entries(razlicice()))
+    for (const sl of strani) {
+      const cilji = (h) => [...h.matchAll(/<a\s[^>]*?href="([^"]*)"/g)].map((m) => m[1]);
+      const en = cilji(angleskaStran(sl, pot)).filter((h) => h !== "?l=sl");
+      const izvirni = cilji(sl);
+      assert.equal(en.length, izvirni.length, pot);
+      en.forEach((h, i) => {
+        const [, stran, , frag = ""] = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(izvirni[i]);
+        if (stran === "/prenesi") assert.equal(h, `/prenesi?lang=en${frag}`, pot), prenosov++;
+        else if (PREVEDENE.includes(stran)) assert.equal(h, `${stran}?l=en${frag}`, pot), n++, (sidro += !!frag);
+        else assert.equal(h, izvirni[i], pot);
+      });
+    }
+  assert.ok(n > 40 && prenosov > 4 && sidro > 3, `${n}, ${prenosov}, ${sidro}`);
+});

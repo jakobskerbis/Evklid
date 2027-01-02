@@ -714,6 +714,7 @@
   "off.pending": "Offline gelöste Antworten warten auf das Senden ({n}).",
   "off.synced": "Offline gelöste Antworten gesendet: {n}.",
   "off.skipped": "Offline-Antworten, die wir nicht mehr prüfen können und die nicht zählen: {n}.",
+  "off.storageFull": "Auf diesem Gerät ist kein Speicherplatz mehr frei, deshalb wurde deine Antwort nicht gespeichert und zählt nicht. Versuche es noch einmal, wenn du wieder online bist.",
   "off.xpLater": "XP, sobald online",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Aktive Schüler: {active} · im Schnitt {avg} € pro Schüler · {msg} € pro Antwort · Schätzung für den ganzen Monat: {proj} €",

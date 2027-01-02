@@ -28,3 +28,14 @@ test("AUDIT-407: slovenski vnos ostane, kot je", () => {
   assert.equal(checkNumber(sl(10), "10,000").ok, true);
   assert.equal(checkNumber(sl(10), "10.000").ok, false);
 });
+
+test("AUDIT-422: vejica za tisočice v angleščini ima eno samo branje", () => {
+  for (const [value, v] of [[2400, "2,400"], [6500, "6,500"], [1000, "1,000"], [-2400, "-2,400"], [2400, "x = 2,400"]]) assert.equal(enako(value, v), true, `${v} = ${value}`);
+  for (const [value, v] of [[6.5, "6,500"], [2.4, "2,400"], [1.25, "1,250"], [2, "2,000"]]) assert.equal(enako(value, v), false, `${v} ni ${value}`);
+  for (const [value, v] of [[6.5, "6,5"], [2.4, "2.400"], [0.125, "0,125"]]) assert.equal(enako(value, v), true, `${v} = ${value}`);
+  // Tipična napaka 2,4 ne sme ujeti pravilnega »2,400 W«.
+  const c = { ...en(2400, "W"), wrong: [{ value: 2.4, tol: 0, why: "kW" }] };
+  assert.equal(checkNumber(c, "2,400").ok, true);
+  assert.equal(checkNumber(c, "2,400 W").ok, true);
+  assert.equal(checkNumber(c, "2.4").ok, false);
+});

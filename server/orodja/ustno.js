@@ -874,7 +874,11 @@ function clenRacuna(s, m) {
   const drugi = pripona(levo[1]) !== 1 && V_IZRAZU.test(pred) ? 2 : pripona(levo[1]);
   return drugi < 2 ? racun(levo[2], drugi, levo[1]) : drugi === 2 && sam === 0 && JE_STEVILO.test(za);
 }
-function spokenNumbers(s) {
+// AUDIT-439: številka vprašanja, naloge ali koraka (»Vprašanje 2: odgovor je 8«, »Question no. 2«, »2. naloga«) ni rezultat. Le
+// edninske oblike (»Rešil je 5 nalog«, »nalog 5« ostane); števke zamenja znak iste dolžine, da se položaji ne premaknejo.
+const STEVILKA_OZNAKE = /(?<!\p{L})(?:(?:[Nn]alog[aeio]|[Vv]aj[aeio]|[Pp]rimer(?:a|u|om)?|[Vv]prašanj(?:e|a|u|em)|[Kk]orak(?:a|u|om)?|[Qq]uestion|[Tt]ask|[Pp]roblem|[Ee]xercise|[Ee]xample|[Ss]tep)\s{1,3}(?:(?:št\.|številka|number|no\.)\s{0,3})?\d{1,3}(?![\d.,]?\d)|(?:[Tt]očka|[Pp]art)\s{1,3}\d{1,3}(?=\s{0,3}:)|\d{1,3}\.\s{1,3}(?:nalog[aeio]|vaj[aeio]|primer|vprašanj[eau]|korak)(?!\p{L}))/gu;
+function spokenNumbers(besedilo) {
+  const s = besedilo.replace(STEVILKA_OZNAKE, (x) => x.replace(/\d/g, "¤"));
   const spans = [];
   const out = [];
   for (const m of s.matchAll(EXPRESSION)) {
