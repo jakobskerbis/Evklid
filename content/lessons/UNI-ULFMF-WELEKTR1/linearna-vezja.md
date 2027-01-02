@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Prvi telegrafski kabel čez Atlantik je v petdesetih letih 19. stoletja deloval približno tri tedne. Za pozdrav kraljice Viktorije ameriškemu predsedniku, dolg 98 besed, je potreboval skoraj ves dan. Oster sunek na eni strani se je na drugi pokazal kot počasno, razlezeno naraščanje. Na ameriški strani je signale z občutljivim merilnikom spremljal William Thomson, poznejši lord Kelvin. Samouk na britanski strani je bil prepričan, da je napetost premajhna, in jo je zviševal. Pri $2000\,\mathrm V$ je kabel odpovedal.
+Prvi telegrafski kabel čez Atlantik je v petdesetih letih 19. stoletja deloval približno tri tedne. Za pozdrav kraljice Viktorije ameriškemu predsedniku, dolg 98 besed, je potreboval skoraj ves dan. Oster sunek na eni strani se je na drugi pokazal kot počasno, razlezeno naraščanje. Signale je z občutljivim merilnikom spremljal William Thomson, poznejši lord Kelvin. Drug sodelavec, samouk, je bil prepričan, da je napetost premajhna, in jo je zviševal. Pri $2000\,\mathrm V$ je kabel odpovedal.
 
 Zakaj večja napetost sunka ne naredi ostrejšega? Kaj sploh določa, kako hitro se vezje odzove? Danes enako vprašanje srečaš v laboratoriju, ko vzorec z veliko upornostjo priključiš na merilnik z metrom kabla.
 
@@ -384,7 +384,7 @@ f: 10 - 8*exp(-x/3) | modra debelo
 ~ To je prav: ostane navaden delilnik.
 + Naboj priteče skozi $R_1$ in $R_2$, zato je $\tau = (R_1 + R_2)C$.
 - Napetost ima obliko $u_C(\infty)\,(1 - \mathrm e^{-t/\tau})$.
-~ Oblika je prava. Napačna je vrednost τ iz drugega koraka.
+~ Oblika je prava. Napačna je vrednost τ iz nekega drugega koraka.
 > Ob izklopljenem viru sta $R_1$ in $R_2$ za kondenzator vzporedna: $\tau = \frac{R_1R_2}{R_1 + R_2}\,C$.
 
 ? Razvrsti korake, s katerimi po preklopu določiš tok skozi upor v vezju z enim kondenzatorjem.
