@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Pregledani `main`:** pri vsaki najdbi v stolpcu »Pregledani commit«.
-**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-461). Pred vpisom preveri z
+**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-464). Pred vpisom preveri z
 `git show origin/review/chatgpt-audit:docs/revizija/register.md | grep -oE '^\| AUDIT-[0-9]+' | sort -t- -k2 -n | tail -1`.
 
 **Kdaj je najdba ZAKLJUČENO** (za vse prednosti): popravek je v `main`, na `main` je test z ID najdbe in popravek je
@@ -474,6 +474,9 @@ zavrne, se najdba znova odpre.
 | AUDIT-458 | P3 | Vadnica v angleščini, neprevedene naloge | Del nalog je v angleškem načinu še v slovenščini: `dod-mat-ss34-racionalne-funkcije` 39 od 180, `dod-fiz-ss-krozenje` 36, `dod-fiz-ss-indukcija` 27, `gim-kompleksna-dop` 17, `dod-kem-ss-3-aminokisline` 1 (manjše je boljše, cilj 0). | POTRJENO | `56ba838f` | neodvisni pregled; Claude 2. 1. 2027 ponovil na `56ba838f` z `generateTask`. Ni naročeno. Lastnik: nit za angleški prevod. | — |
 | AUDIT-459 | P3 | Učbenik v angleščini, astronomska enota | Polje kaže enoto »au«, vpis `9.55 au` pa dobi opombo o enoti; `9.55` je sprejet. Vzrok: razčlenjevalnik enot v `public/preveri-se-enote.js` pozna samo `a.e.`. | POTRJENO | `56ba838f` | neodvisni pregled; Claude 2. 1. 2027 ponovil na `56ba838f` s `checkNumber`. Ni naročeno. Lastnik: nit revizije. | — |
 | AUDIT-460 | P3 | Vadnica, sorazmerje in tangenta | Premo sorazmerje ima na ravneh 1 in 2 enako težke naloge, obratno na ravneh 2 in 3. Pri tangenti z naklonom 0 rešitev piše »y = 0(x − 3) − 4«. Odgovori so pravilni. | POTRJENO | `56ba838f` | neodvisni pregled; Claude 2. 1. 2027 potrdil v kodi (`mat.js`, `dodatne-mat-ss34.js`). Ni naročeno. Lastnik: nit revizije. | — |
+| AUDIT-461 | P3 | Kalkulator, pogoj potence in logaritma | Ostanek AUDIT-423: pri `(x²−1)^(1/2)`, `(x²−1)^(3/2)` in `ln(x²−1)` kalkulator napiše pogoj po faktorjih »x ≥ −1, x ≥ 1« (pri ln »x > −1, x > 1«), zato manjkajo x ≤ −1. Koren `√` je že popravljen. Pri `√(1/(xy))²` je pogoj le »xy ≥ 0«, brez x ≠ 0 in y ≠ 0. | POTRJENO | `5ba1eaea` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `5ba1eaea` z `runCas`. Ni naročeno. Lastnik: seja kalkulatorja. | — |
+| AUDIT-462 | P3 | Kalkulator, numerična limita v 0 | Ostanek AUDIT-435: (1 − cos x)/x⁴ da 0 (prav ∞), x/(1 − cos x) pri x → 0⁺ NaN (prav ∞), (eˣ − e⁻ˣ − 2x)/x³ NaN (prav 1/3), √x pri x → 0⁺ pa 7,6·10⁻⁶ (prav 0). | POTRJENO | `5ba1eaea` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `5ba1eaea` z `limit`. Ni naročeno. Lastnik: seja kalkulatorja. | — |
+| AUDIT-463 | P3 | Kalkulator, D z enim decimalnim številom | `gcd(-12,5)` z decimalno vejico vrne 12,5 namesto napake, ker D velja le za cela števila. | POTRJENO | `5ba1eaea` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `5ba1eaea` z `analyze`. Ni naročeno. Lastnik: seja kalkulatorja. | — |
 
 ## Zgodovina statusov
 
@@ -810,3 +813,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 2. 1. 2027: novi AUDIT-454 in 455 (našla nit Zvezek ob popravku AUDIT-438), nista naročeni.
 - 2. 1. 2027: AUDIT-431 PRIPRAVLJENO (#1751); nove AUDIT-457–460 (neodvisna pregleda PR #1752 in #1753), niso naročene.
 - 2. 1. 2027: AUDIT-421 (#1754 46ba6f2b), AUDIT-438 (#1754 46ba6f2b), AUDIT-440 (#1754 46ba6f2b), AUDIT-451 (#1754 46ba6f2b) → PRIPRAVLJENO ZA PONOVNI PREGLED.
+- 2. 1. 2027: nove AUDIT-461–463 (ostanki, našla seja kalkulatorja ob #1757), niso naročene.
