@@ -109,7 +109,7 @@ const FCC = [[0, 0, 0], [0, 0.5, 0.5], [0.5, 0.5, 0], [0.5, 0, 0.5]];
 const VPRASANI = ["111", "200", "220", "311"];
 const KORAK = 2.4; // s na odboj
 const KOTI = ["100", "110", "111", "200", "210", "211", "220", "221", "310", "311"];
-/** s je v štiriindvajsetinah roba, a v pm; ogled je odboj, ki ga po koncu pokažejo puščice. */
+/** s je v štiriindvajsetinah roba, a v pm (KCl iz gostote 1,988 g/cm³ in M = 74,551 g/mol, CRC); ogled je odboj, ki ga po koncu pokažejo puščice. */
 const NALOGE = {
   si: { s: 6, f1: 14, f2: 14, a: 543.102, ogled: "200" },
   nacl: { s: 12, f1: 10, f2: 18, a: 564, ogled: "111" },
@@ -304,7 +304,7 @@ SKICE.odboji = (root) => {
     const odvec = VPRASANI.filter((q) => oddano.has(q) && !izgine(q));
     const manjka = je.some((q) => !oddano.has(q));
     if (!manjka && !odvec.length) return "Drži.";
-    if (!manjka && odvec.every((q) => visina(q) < 0.15)) return "Ne povsem: označena črta je šibka, a ne izgine.";
+    if (!manjka && odvec.every((q) => visina(q) < 0.15)) return `Ne povsem: ${odvec.length > 1 ? "označeni črti sta šibki, a ne izgineta" : "označena črta je šibka, a ne izgine"}.`;
     return "Ne drži.";
   };
   const povej = () => {

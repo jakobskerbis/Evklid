@@ -210,9 +210,9 @@ podnapis: Črtkano dovoli Braggov zakon, polno preživi strukturni faktor; viši
 :::
 
 :::premisli
-$\mathrm{NaCl}$ in $\mathrm{KCl}$ imata enako strukturo. V posnetku $\mathrm{NaCl}$ je odboj $111$ opazen, pri $\mathrm{KCl}$ skoraj izgine. Kaj imata iona $\mathrm{K^+}$ in $\mathrm{Cl^-}$ skupnega, kar $\mathrm{Na^+}$ in $\mathrm{Cl^-}$ nimata?
+Kristal $\mathrm{KCl}$ ima enako strukturo kot $\mathrm{NaCl}$, iona $\mathrm{K^+}$ in $\mathrm{Cl^-}$ imata oba po $18$ elektronov. Prah posnamemo dvakrat z enako valovno dolžino: z rentgensko svetlobo in s curkom nevtronov. Nevtroni se v tem kristalu sipljejo na *jedrih*; amplituda sipanja je pri kloru približno $2{,}6$-krat tolikšna kot pri kaliju, predznak je enak. Ali se legi vrhov $111$ in $200$ med posnetkoma razlikujeta? V katerem posnetku je $111$ bolj opazen?
 ---
-$\mathrm{K^+}$ in $\mathrm{Cl^-}$ imata oba po $18$ elektronov, $\mathrm{Na^+}$ pa jih ima $10$. Pri lihih indeksih se vala obeh vrst ionov odštejeta, $F = 4(f_+ - f_-)$. Pri skoraj enakih sipalnih faktorjih ostane skoraj nič. Posnetek $\mathrm{KCl}$ je zato videti, kot da bi bila mreža preprosta kubična s pol manjšim robom: rentgenska svetloba šteje elektrone in ionov skoraj ne loči.
+Legi sta enaki: določata ju mreža in valovna dolžina, ne to, kaj valove siplje. Jakosti nista. Pri lihih indeksih se prispevka obeh vrst atomov odštejeta, pri sodih seštejeta. Za rentgensko svetlobo sta skoraj enaka, zato $111$ skoraj izgine. Za nevtrone ostane $\lvert F_{111}\rvert^2 : \lvert F_{200}\rvert^2 \approx \left(\frac{2{,}6 - 1}{2{,}6 + 1}\right)^2 \approx 0{,}2$, zato je $111$ v nevtronskem posnetku dobro viden.
 :::
 
 ## Rešeni primeri
@@ -535,6 +535,7 @@ vrednost: 2*asin(154.059*sqrt(3)/(2*564.0))*180/pi | 27.367
 vrednost: 2*asin(154.059*sqrt(4)/(2*564.0))*180/pi | 31.704
 vrednost: 2*asin(154.059*sqrt(8)/(2*564.0))*180/pi | 45.449
 vrednost: (8/28)^2 | 0.0816
+vrednost: ((2.6-1)/(2.6+1))^2 | 0.1975
 vrednost: asin(154.059*sqrt(43)/(2*543.102))*180/pi | 68.444
 vrednost: 2*tan(14.22*pi/180)*0.00249*180/pi | 0.0723
 vrednost: 2*tan(68.44*pi/180)*0.00249*180/pi | 0.7222

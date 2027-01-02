@@ -166,7 +166,7 @@ $$C_V \approx \frac{12\pi^4}{5}\,Nk_B\left(\frac{T}{\Theta}\right)^3$$
 
 **Dokaz.** Pri $T \gg \Theta$ je $x$ majhen v celem območju, integrand za $C_V$ je približno $x^2$, integral $\frac{1}{3}\left(\frac{\Theta}{T}\right)^3$ in $C_V \to 3Nk_B$. Pri $T \ll \Theta$ zgornjo mejo v $U$ nadomestimo z neskončno; integral je tedaj $\frac{\pi^4}{15}$. Zato je $U \approx \frac{3\pi^4}{5}Nk_B\frac{T^4}{\Theta^3}$ in odvod da izrek. $\blacksquare$
 
-Zakon $T^3$ brez integrala: vzbujena so nihanja s $\hbar\omega \lesssim k_BT$, teh je delež $\left(\frac{T}{\Theta}\right)^3$, vsako prispeva približno $k_B$. Ta ocena da pravo potenco, ne pa koeficienta: ta je večji, ker nekaj prispevajo tudi nihanja z energijo nekaj $k_BT$. Pri $T = \frac{\Theta}{10}$ zakon kapaciteto preceni za približno $3\,\%$, pri $\frac{\Theta}{20}$ je napaka že zanemarljiva. To velja *znotraj modela*. Pravi kristali zakonu dobro sledijo šele, ko so vzbujeni le dolgi valovi, za katere $\omega = vk$ res velja. Navadno je to pri še nižji temperaturi, nekaj stotink $\Theta$ ali manj.
+Zakon $T^3$ brez integrala: vzbujena so nihanja s $\hbar\omega \lesssim k_BT$, teh je delež $\left(\frac{T}{\Theta}\right)^3$, vsako prispeva približno $k_B$. Ta ocena da pravo potenco, ne pa koeficienta. Ta je skoraj $80$-krat večji, ker večino prispevajo nihanja z energijo nekaj $k_BT$: vsako da manj kot $k_B$, a jih je v krogli mnogo več. Pri $T = \frac{\Theta}{10}$ zakon kapaciteto preceni za približno $3\,\%$, pri $\frac{\Theta}{20}$ je napaka že zanemarljiva. To velja *znotraj modela*. Pravi kristali zakonu dobro sledijo šele, ko so vzbujeni le dolgi valovi, za katere $\omega = vk$ res velja. Navadno je to pri še nižji temperaturi, nekaj stotink $\Theta$ ali manj.
 
 :::risba graf
 opis: Toplotna kapaciteta, deljena s 3R, v odvisnosti od T deljeno z Debyevo temperaturo. Krivulja iz nič najprej raste počasi, pri 0,25 doseže polovico, pri 1 je 0,95, nato se bliža 1. Na njej ali blizu nje so štiri snovi pri 298 kelvinih: diamant pri 0,16 in 0,25, silicij pri 0,46 in 0,80, baker pri 0,86 in 0,98, svinec pri 2,84 in 1,08.
@@ -380,7 +380,7 @@ napis: 0; 1,2 | vsa nihanja | sredina
 podnapis: Prerez krogle pri T = 0,3 Θ
 :::
 
-Polmer male krogle je $\frac{T}{\Theta}$ polmera velike. V prostoru je v njej delež $0{,}3^3 = 0{,}027$ vseh nihanj. Če temperaturo prepolovimo, je vzbujenih nihanj osemkrat manj. Od tod $T^3$. Ko mala krogla zraste čez veliko, novih nihanj ni več: to je Dulong-Petitovo pravilo. Meja male krogle je v resnici zabrisana, saj $\bar n$ ne pade na nič v trenutku. Zato delež $0{,}027$ ni kar razmerje $\frac{C_V}{3Nk_B}$: to je pri $0{,}3\,\Theta$ že $0{,}61$.
+Polmer male krogle je $\frac{T}{\Theta}$ polmera velike. V prostoru je v njej delež $0{,}3^3 = 0{,}027$ vseh nihanj. Če temperaturo prepolovimo, jih je v njej osemkrat manj. Od tod $T^3$ pri nizki temperaturi. Ko mala krogla zraste čez veliko, novih nihanj ni več: to je Dulong-Petitovo pravilo. Meja male krogle je v resnici zabrisana, saj $\bar n$ ne pade na nič v trenutku. Zato delež $0{,}027$ ni kar razmerje $\frac{C_V}{3Nk_B}$: to je pri $0{,}3\,\Theta$ že $0{,}61$. Zakon $T^3$ velja šele, ko je tudi ves zabrisani rob znotraj velike krogle.
 
 Einsteinov model je na tej sliki ena tanka lupina: dokler je mala krogla ne doseže, se ne zgodi skoraj nič.
 
@@ -502,6 +502,7 @@ i | imaginarna enota | | – | $\mathrm i^2 = -1$
 <<RACUN
 vrednost: 3*8.31446 | 24.943
 vrednost: 12*pi^4/5*8.31446 | 1943.77
+vrednost: 12*pi^4/5/3 | 77.93
 vrednost: 1944*(4.22/347)^3 | 0.0034966
 vrednost: 1944*(4.22/105)^3 | 0.12620
 vrednost: (347/105)^3 | 36.09
