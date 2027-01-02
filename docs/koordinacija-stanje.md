@@ -14,6 +14,11 @@ Vse drugo ima svoj vir (od 30. 12. 2026, [#1705](https://github.com/jakobskerbis
 Commit neposredno na to vejo z `[skip ci]`. Najava, starejša od 14 dni, ne velja več. Prejšnja vsebina (do 30. 12. 2026) je v
 [`docs/koordinacija-arhiv-2026-12.md`](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/koordinacija-arhiv-2026-12.md); ne velja kot stanje.
 
+## Nujno za vse niti obeh profilov: začasno varčno delo (od 2. 1. 2027 do preklica j, ADR-000169)
+
+Naenkrat dela ena nit. Samo dokončanje odprtih PR in nujne napake. Nove najdbe revizij se samo zapišejo v register, popravljajo
+se pozneje. Največ en pomočnik, za obvezni pregled. Celotno besedilo: navodila projekta, razdelek »Začasno«.
+
 ## Zapore in vrstni red združitev (koordinator, 2. 1. 2027, 9.34 UTC)
 
 #1752 (revizija) → #1755 (skener) → #1759 (projektni spomin) → #1761 (Zvezek) → #1762 (kalkulator) → angleški prevod → #1756,
