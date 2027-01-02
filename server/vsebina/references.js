@@ -11,6 +11,8 @@ import "../env.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { imeEn } from "../prevodi/imena.js";
+import { virEn } from "../prevodi/viri-en.js";
 import { getPath, getProgram, getTopic, listProgramPaths, sameTopics } from "./curriculum.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -64,8 +66,12 @@ const pick = (it, theme) => ({
   theme,
 });
 
+// lang "en": opisi, področja in pripisi v angleščini (server/prevodi/viri-en.js).
+const vJeziku = (viri, lang) => (lang === "en" ? viri.map(virEn) : viri);
+const ime = (s, lang) => (lang === "en" && imeEn(s)) || s;
+
 // Viri za en predmet: najprej gradivo fakultete, nato viri tem; brez podvojenih povezav.
-export function referencesFor(courseKey) {
+export function referencesFor(courseKey, lang = "sl") {
   const d = data();
   const seen = new Set();
   const out = [];
@@ -79,12 +85,12 @@ export function referencesFor(courseKey) {
     const t = d.themes[id];
     if (t) for (const it of t.items) add(it, t.title);
   }
-  return out;
+  return vJeziku(out, lang);
 }
 
 // Viri na koncu fakultetne lekcije: najprej prav za to temo (tudi ko ima ista tema lekcijo pri drugem predmetu),
 // nato viri predmeta, brez podvojenih povezav. Zunaj fakultete null.
-export function topicReferences(topicId) {
+export function topicReferences(topicId, lang = "sl") {
   const t = getTopic(topicId);
   if (!t?.path.startsWith("UNI-")) return null;
   const d = data();
@@ -96,28 +102,29 @@ export function topicReferences(topicId) {
       seen.add(it.url);
       topic.push(pick(it, t.name));
     }
-  return { topic, course: referencesFor(t.path).filter((it) => !seen.has(it.url)) };
+  return { topic: vJeziku(topic, lang), course: referencesFor(t.path, lang).filter((it) => !seen.has(it.url)) };
 }
 
 // Teme predmeta (za oznako »Področje«).
-export function themesFor(courseKey) {
+export function themesFor(courseKey, lang = "sl") {
   const d = data();
-  return (d.courses[courseKey] || []).map((id) => d.themes[id]?.title).filter(Boolean);
+  return (d.courses[courseKey] || []).map((id) => d.themes[id]?.title).filter(Boolean).map((s) => ime(s, lang));
 }
 
 // Vsi predmeti študijskega programa z viri, po letnikih (izbirni na koncu).
-export function programReferences(programId) {
+// Skupina (»1. letnik«) je v obeh jezikih ista kot v kazalu učbenika (textbook.js programBook): po njej odjemalec izbira letnik.
+export function programReferences(programId, lang = "sl") {
   const prog = getProgram(programId);
   if (!prog) return null;
   const courses = listProgramPaths(programId).map((p) => ({
     key: p.key,
-    label: getPath(p.key).label,
-    group: p.elective ? "Izbirni predmeti" : `${p.year}. letnik`,
+    label: ime(getPath(p.key).label, lang),
+    group: ime(p.elective ? "Izbirni predmeti" : `${p.year}. letnik`, lang),
     year: p.year,
-    themes: themesFor(p.key),
-    items: referencesFor(p.key),
+    themes: themesFor(p.key, lang),
+    items: referencesFor(p.key, lang),
   }));
-  return { program: programId, label: prog.label, courses };
+  return { program: programId, label: ime(prog.label, lang), courses };
 }
 
 // Povzetek za preverjanje in README: koliko tem, virov, slovenskih virov.

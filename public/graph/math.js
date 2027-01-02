@@ -96,6 +96,7 @@ function gamma(z) {
   const t = z + g + 0.5;
   return Math.sqrt(2 * Math.PI) * t ** (z + 0.5) * Math.exp(-t) * x;
 }
+const celo = (x) => Number.isFinite(x) && Math.abs(x - Math.round(x)) <= 1e-9 * Math.max(1, Math.abs(x));
 const gcd2 = (a, b) => {
   a = Math.abs(Math.round(a));
   b = Math.abs(Math.round(b));
@@ -194,8 +195,9 @@ const MULTI = {
   min: (...a) => Math.min(...a),
   max: (...a) => Math.max(...a),
   mod: (a, b) => ((a % b) + b) % b,
-  gcd: (...a) => Math.abs(a.reduce(gcd2)), // ena vrednost: D(−12) = 12 (AUDIT-429)
-  lcm: (...a) => Math.abs(a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y))))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
+  // D in v le za cela števila: D(12,5) ni 12,5 in D(12,5; 3) ni 1 (AUDIT-463)
+  gcd: (...a) => (a.every(celo) ? Math.abs(a.reduce(gcd2)) : NaN), // ena vrednost: D(−12) = 12 (AUDIT-429)
+  lcm: (...a) => !a.every(celo) ? NaN : Math.abs(a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y))))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
   nCr: (n, k) => genBinom(n, k, true),
   nPr: (n, k) => genBinom(n, k, false),
   root: (x, n) => nthroot(x, n),

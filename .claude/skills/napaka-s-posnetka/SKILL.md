@@ -1,21 +1,21 @@
 ---
 name: napaka-s-posnetka
-description: "Od posnetka zaslona do popravka v Evklidu: j pošlje posnetek in nekaj besed o napaki, Claude jo ponovi, vpiše v register, napiše regresijski test in popravek ter odpre PR s kartico za združitev. Uporabi, ko se sporočilo začne z »Napaka:« ali ko j pošlje posnetek zaslona Evklida z opisom težave (ne dela, napaka, narobe, broken, bug). Use when j sends a screenshot of Evklid with a short problem description, or a message starting with \"Napaka:\": reproduce, file in the AUDIT register, regression test, fix, PR, merge card with before/after screenshots."
+description: "Od posnetka zaslona do popravka v Evklidu: j pošlje posnetek in nekaj besed o napaki, Claude jo ponovi, vpiše v register, napiše regresijski test in popravek ter odpre PR; združi ga sam ali s kartico, če popravek ni na seznamu stalnega dovoljenja. Uporabi, ko se sporočilo začne z »Napaka:« ali ko j pošlje posnetek zaslona Evklida z opisom težave (ne dela, napaka, narobe, broken, bug). Use when j sends a screenshot of Evklid with a short problem description, or a message starting with \"Napaka:\": reproduce, file in the AUDIT register, regression test, fix, PR, merge (card only when the fix is outside the standing permission), before/after screenshots."
 ---
 
 # Napaka s posnetka
 
 j najde napake tako, da uporablja Evklid (največkrat na telefonu), in jih sporoči s posnetkom zaslona in nekaj
 besedami. Ta spretnost to spremeni v popravek z najmanj koraki za j: **j pošlje posnetek, naslednje, kar vidi, je
-kartica »Združi?« s posnetkom pred in po.**
+sporočilo »Popravljeno« s posnetkom pred in po** (ali kartica »Združi?«, kadar je potrebna, §7).
 
 **Odobritev:** j je 21. 12. 2026 odločil, da posnetek napake pomeni naročilo popravka do odprtega PR. Zato v
 registru po ponovitvi velja ODOBRENO z virom »j, posnetek <datum>« in kartica za načrt ni potrebna. To ne velja za
-varnostne napake (§3), tuje področje (§5), poziv in vsebino (§4) ter denar, račune in osebne podatke: tam najprej
-kartica.
+varnostne napake P0 in P1 (§3), tuje področje (§5), poziv (§4) ter denar, račune in osebne podatke: tam najprej
+kartica. Očitna napaka v lekciji, nalogi ali prevodu je od 2. 1. 2027 brez kartice (B1c).
 
 Pred začetkom: `CLAUDE.md`, [Koordinacija](../../../docs/koordinacija.md) §1 in §3, `kako-odloca-j`. Ta spretnost
-ničesar ne dovoljuje mimo njih: združitev (razen preverjenega popravka kode, B1b), objava, poziv inštruktorja, denar,
+ničesar ne dovoljuje mimo njih: združitev (razen sprememb s seznama B1c), objava, poziv inštruktorja, denar,
 računi in osebni podatki še vedno potrebujejo j-jevo kartico.
 
 Ton do j: kratko in neposredno, v jeziku, v katerem je pisal j.
@@ -84,13 +84,14 @@ popravlja. Skupne datoteke: najava v živem delu po §3.
    računih, osebnih podatkih, pozivu ali vsebini) en pregledovalec, sicer dva.
 
 **P0 (škoduje zdaj):** `[nujno]` na začetek naslova PR, da gre na evklid.app takoj po zelenih testih
-([Posodobitve](../../../docs/posodobitve.md)). Kdo jo združi, pove §7 (preverjen popravek kode nit sama).
+([Posodobitve](../../../docs/posodobitve.md)). Kdo jo združi, pove §7 (popravek s seznama B1c nit sama).
 
 ## 7. Kartica za j
 
-**Od 30. 12. 2026 (`kako-odloca-j` B1b):** popravek, ki ne spremeni videza ali besedila (npr. napačen izid, sesutje,
-izgubljen vnos), po pregledih in zelenem CI združiš sam; j dobi sporočilo s številko PR in posnetkom pred in po.
-Kartica spodaj ostane, ko se spremeni videz, postavitev ali besedilo, in za vse s seznama v »Odobritev«.
+**Od 2. 1. 2027 (`kako-odloca-j` B1c):** napako v kodi, očitno napako v besedilu ali nalogi in majhno napako videza
+(prekrivanje, odrezano besedilo, neberljiv gumb; slog ostane enak) po pregledih in zelenem CI združiš sam; j dobi sporočilo s
+številko PR in posnetkom pred in po. Kartica spodaj ostane za nov videz ali postavitev, novo funkcijo in za vse s seznama v
+»Odobritev«.
 
 Ena kartica po `kako-odloca-j` §d: v vprašanju številka PR, en stavek, kaj se spremeni za uporabnika, stanje CI in
 pregledov, tveganje, obseg. Zraven **posnetka pred in po** pri širini telefona (360 px) in računalnika (1280 px), na enakem zaslonu kot
@@ -99,9 +100,7 @@ j-jev posnetek. Možnosti:
 
 ## 8. Po združitvi
 
-ZAKLJUČENO nastavi **samo j** (README registra §6; po združitvi brez kartice, B1b, ostane PRIPRAVLJENO ZA PONOVNI
-PREGLED, dokler README registra ne določi drugače): Claude ga vpiše šele, ko j na kartici združi, z virom
-»j, kartica <datum>«. P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
+ZAKLJUČENO nastavi Claude (nit revizije) ali j, ko so izpolnjeni pogoji iz glave registra (README registra §6). P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
 različico). Potrditev ChatGPT je zaželena, a ni pogoj (j, 8. 12.: »Chat gpt recenzija naj ne bo nujna«); do preizkusa ostane PRIPRAVLJENO ZA PONOVNI PREGLED.
 
 ## 9. Učenje iz napak

@@ -76,4 +76,4 @@ Opus ali Fable; plačanih klicev API ni.
 
 - posamezna besedila v kodi, ki jih našteje `koda.mjs stanje` (večinoma oznake, ne besedilo za učenca),
 - ustni izpit z AI (`ustno.js`), deljeni kvizi in naloge pilota, opisi redkejših delov v 3D atlasu (raven 3 v `public/3d/atlas-imena.json`; angleški učenec vidi ime brez opisa),
-- izpitne pole RIC, literatura, imena izdelkov v Stripu, predračun, skrbniški zasloni.
+- izpitne pole RIC, naslovi slovenskih in hrvaških del pod »Referenčni material« (opisi so angleški), imena izdelkov v Stripu, predračun, skrbniški zasloni.

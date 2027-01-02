@@ -87,6 +87,11 @@ def _acot(x, **_):
     return sp.pi / 2 - sp.atan(x)
 
 
+def _vec(dva, seznam):
+    """D in v več števil (AUDIT-428): sp.gcd(12, 18, 5) tretje število vzame za spremenljivko in vrne 6."""
+    return lambda *a, **_: dva(*a) if len(a) == 2 else seznam(list(a))
+
+
 def _logb(x, b=None, **_):
     if b is not None and getattr(b, "is_number", False) and b.is_extended_real and (b <= 0 or b == 1):
         raise Unsure("osnova logaritma mora biti pozitivna in različna od 1")  # log(5, 0) bi SymPy izračunal kot 0
@@ -101,7 +106,7 @@ FUNCS = {
     "arctan": sp.atan, "arctg": sp.atan, "arccot": _acot, "arcctg": _acot, "atan2": sp.atan2,
     "sinh": sp.sinh, "cosh": sp.cosh, "tanh": sp.tanh, "coth": sp.coth, "asinh": sp.asinh, "acosh": sp.acosh, "atanh": sp.atanh,
     "abs": sp.Abs, "Abs": sp.Abs, "sign": sp.sign, "floor": sp.floor, "ceil": sp.ceiling, "ceiling": sp.ceiling,
-    "factorial": sp.factorial, "binomial": sp.binomial, "gcd": sp.gcd, "lcm": sp.lcm,
+    "factorial": sp.factorial, "binomial": sp.binomial, "gcd": _vec(sp.gcd, sp.gcd_list), "lcm": _vec(sp.lcm, sp.lcm_list),
     "re": sp.re, "im": sp.im, "conjugate": sp.conjugate, "arg": sp.arg,
     "Matrix": M, "det": _det, "inv": _inv, "transpose": _tr, "rank": _rank,
     "summation": sp.summation, "Sum": sp.summation, "product": sp.product,

@@ -37,7 +37,7 @@ flowchart LR
 | **Odobritev načrta** | j | kartica; potrjen načrt še ni potrjena koda (B11) |
 | **Izvedba** | niti Claude | ena veja in majhen PR na korak; vsak korak ima lastnika |
 | **Preverjanje** | CI, dva pregledovalca | dokaz: testi, posnetki, meritve z n ([Pregled](../pregled.md)) |
-| **Združitev in objava** | j na kartici; preverjen popravek kode nit sama (B1b) | `main`, ponoči na evklid.app ([Pot spremembe](Pot-spremembe.md)) |
+| **Združitev in objava** | j na kartici; šest vrst sprememb s stalnega dovoljenja nit sama (B1c) | `main`, ponoči na evklid.app ([Pot spremembe](Pot-spremembe.md)) |
 | **Zaključek** | Claude | kratek zapis: kaj je doseženo, merilo prej in potem, kaj ostane |
 
 ## Kako načrtujemo
@@ -82,7 +82,7 @@ Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumo
 **Spretnosti (skills)** so navodila, ki jih Claude naloži sam, ko delo ustreza opisu. V repozitoriju je
 [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) in
 [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md)
-(posnetek zaslona z napako ali sporočilo »Napaka: …« → popravek in kartica); druge
+(posnetek zaslona z napako ali sporočilo »Napaka: …« → popravek, kartica samo po potrebi); druge
 (npr. usklajevanje vej, pot od kartice do združitve) shrani j v svoj račun s kartice v niti.
 
 ## Glej tudi

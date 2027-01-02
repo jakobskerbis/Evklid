@@ -36,7 +36,7 @@ j je izbral: vsak dan zjutraj (5.43 po ljubljanskem času). English below on pur
 6. **Fix real bugs**, at most 5 PRs per run (more → list the rest for j and let j pick). For each: fresh branch
    from main (`claude/prijava-<kind>-<id>`), smallest fix plus a test where possible, review per `docs/pregled.md`
    (small fix: pass 1 + one reviewer; lessons, exercises, tutor prompt, money, accounts or personal data: three
-   passes, content only by Opus). Open the PR with j as assignee and reviewer. **Never merge** (stricter than B1b in `docs/koordinacija.md` §4 because the run is unattended; j has not extended B1b to it). Then POST
+   passes, content only by Opus). Open the PR with j as assignee and reviewer. **Never merge** (stricter than B1c in `docs/koordinacija.md` §4 because the run is unattended; j has not extended B1c to it). Then POST
    `in_review` with the PR number for every report in the group.
    - Never copy student text (question, note, answer, context, shown) into a PR, commit, branch name, test or
      file: describe the bug in your own words (»učenec je opozoril, da je v 3. koraku napačen predznak«).

@@ -32,8 +32,9 @@ const IZOTOP = par(`vodik=hydrogen devterij=deuterium tritij=tritium helij=heliu
 const element = (b) => [b, b.replace(/[auo]$|[oe]m$/, ""), b.replace(/j[au]$|jem$/, ""), b.replace(/[aeu]$/, "o")].map((x) => IZOTOP.get(x)).find(Boolean); // cezija, fosforja, železa
 const Z_MASNIM = /(?<![\p{L}\\])(\p{L}{3,})-(\d{1,3}m?)(?![\p{L}\d-])/gu;
 
-// Del imena je preveden sam (propan → propane), končnica pa mu sledi v predlogi: »propaneal« → propanal.
-const ODVECNI_E = /((?:meth|eth|prop|but|pent|hex|hept|oct)an)e(?=(?:al|ol|one|oic|amine|amide|oate|oyl)(?!\p{L}))/gu;
+// Del imena je preveden sam (propan → propane), končnica pa mu sledi v predlogi: »propaneal« → propanal. Enako, ko je ime že
+// angleško: iz »pentan-3-one« nastane »pentane-3-one« → pentan-3-one (butane-1,4-diol ohrani e).
+const ODVECNI_E = /((?:meth|eth|prop|but|pent|hex|hept|oct)(?:an|(?:-\d+(?:,\d+)*-)?[ey]n))e(?=(?:-\d+(?:,\d+)*-)?(?:al|ol|one|oic|amine|amide|oate|oyl)(?!\p{L}))/gu;
 
 /** Angleška imena sestavljenih spojin in izotopov v besedilu naloge. */
 export function imenaSpojin(s) {
