@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `b146475d37`. Vsebina nazadnje spremenjena: 2027-01-02 11:36 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `db3bdf61ff`. Vsebina nazadnje spremenjena: 2027-01-02 11:48 UTC.
+
+## Prevedi cel Evklid v angleščino
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
+- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
+- **Naslednji korak:** Nič. Nova ali spremenjena naloga, lekcija ali vir dobi prevod v istem PR (docs/prevodi.md).
+- **Veja:** `claude/project-thread-kz8mvz` na `db3bdf61fff0`
 
 ## Naredi zvezek, ki bere in riše natančno
 
@@ -31,13 +38,6 @@
 - **Naročilo:** j (2. 1. 2027, kartica »Da, najpomembnejše«): popravi najdbe ročnega obhoda 2. 1. z visoko in srednjo prioriteto (AUDIT-464 diagnoza, obrazec otroka, zaklep laboratorija, glava pri 200 %, geslo v prompt() v racun.js, fokus po menjavi pogleda, spodnji …
 - **Naslednji korak:** Igre (filtri, razlaga), nastavitve videza, AUDIT-464 na ločeni veji, testi, PR
 - **Veja:** `claude/popravki-obhoda-2027-01-02` na `8f9ec8885e09`
-
-## Prevedi cel Evklid v angleščino
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md)
-- **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
-- **Naslednji korak:** Počakaj, da je #1762 v main, uskladi, zelen CI, združi; PR in SHA koordinatorju in niti revizije.
-- **Veja:** `claude/project-thread-kz8mvz` na `a92e037cb17e`
 
 ## Razširi digitalni razred na ves Evklid
 
@@ -119,7 +119,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1765](https://github.com/jakobskerbis/Evklid/pull/1765) Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) · veja `claude/project-thread-kz8mvz`
+- [#1766](https://github.com/jakobskerbis/Evklid/pull/1766) Zvezek: 1 cal je 4,184 J ali 4,1868 J, korak 1 cal → 4,19 J ni narobe (AUDIT-455) · veja `claude/project-thread-nlvj2s-n455`
 - [#1764](https://github.com/jakobskerbis/Evklid/pull/1764) Tri drobne najdbe revizije: enota »au«, težja raven sorazmerij, »(UN)« enkrat (AUDIT-459, 460, 465) · veja `claude/project-thread-onj59l-n539-ostanek`
 - [#1760](https://github.com/jakobskerbis/Evklid/pull/1760) docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221) · veja `claude/ux-najdbe-obhod`
 - [#1756](https://github.com/jakobskerbis/Evklid/pull/1756) Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv · veja `claude/obhod-digitalni-razred`

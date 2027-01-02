@@ -1,11 +1,11 @@
 {
  "pri": [
   {
-   "number": 1765,
-   "title": "Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458)",
+   "number": 1766,
+   "title": "Zvezek: 1 cal je 4,184 J ali 4,1868 J, korak 1 cal → 4,19 J ni narobe (AUDIT-455)",
    "draft": false,
    "head": {
-    "ref": "claude/project-thread-kz8mvz"
+    "ref": "claude/project-thread-nlvj2s-n455"
    }
   },
   {
@@ -278,6 +278,7 @@
   "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437) (#1755)",
   "Stalno dovoljenje j: šest vrst sprememb brez kartice (ADR-000168) (#1759)",
   "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454) (#1761)",
-  "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)"
+  "Kalkulator: pogoji potenc in ln, limite ob odštevanju, D le za cela števila (AUDIT-461, 462, 463) (#1762)",
+  "Angleščina: opisi virov, množina in zadnje slovenske naloge (AUDIT-456, 457, 458) (#1765)"
  ]
 }
