@@ -8,7 +8,7 @@ commit: ec205e0511f2
 pr: ["1719", "1734"]
 zacetek: 2026-12-30
 posodobljeno: 2027-01-02T09:04Z
-prebral: 2027-01-02T09:03Z
+prebral: 2027-01-02T09:31Z
 ---
 # Naredi zvezek, ki bere in riše natančno
 
