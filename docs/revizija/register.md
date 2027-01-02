@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Pregledani `main`:** pri vsaki najdbi v stolpcu »Pregledani commit«.
-**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-466). Pred vpisom preveri z
+**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-469). Pred vpisom preveri z
 `git show origin/review/chatgpt-audit:docs/revizija/register.md | grep -oE '^\| AUDIT-[0-9]+' | sort -t- -k2 -n | tail -1`.
 
 **Kdaj je najdba ZAKLJUČENO** (za vse prednosti): popravek je v `main`, na `main` je test z ID najdbe in popravek je
@@ -479,6 +479,9 @@ zavrne, se najdba znova odpre.
 | AUDIT-463 | P3 | Kalkulator, D z enim decimalnim številom | `gcd(-12,5)` z decimalno vejico vrne 12,5 namesto napake, ker D velja le za cela števila. | PRIPRAVLJENO ZA PONOVNI PREGLED | `5ba1eaea` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `5ba1eaea` z `analyze`. Lastnik: seja kalkulatorja. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. Združeno 2. 1.: #1762 (b146475d). | #1762 |
 | AUDIT-464 | P2 | Vadnica, diagnoza »2-krat premajhen« pri celih številih | Pri celoštevilskem odgovoru `near()` dopušča ±0,51, zato `diagnose()` za lih pravilni odgovor napačno sodi »natanko 2-krat premajhen« (in podobno »2-krat prevelik«). Primer iz vadnice: √275 = a√b, iščemo b = 11; vpis 5 ali 6 da »Rezultat je natanko 2-krat premajhen«, kar ne drži (5 · 2 = 10). Ponovitev: `diagnose({value:11},{value:5,decimals:0})` in `{value:6}` vrneta `chk.factor2Small`. Predlog: pri faktorju 2 (in ostalih vzorcih) zahtevaj, da je `v` natanko `e/2` oz. `2e` na dano natančnost, ne le znotraj polovice koraka. | V PREVERJANJU | `5ba1eaea` | nit »Razširi digitalni razred na ves Evklid« (ročni obhod kot slepa uporabnica Ana), Claude 2. 1. 2027 ponovil v kodi (`server/practice/check.js` 589–627). Lastnik: seja kalkulatorja. | — |
 | AUDIT-465 | P3 | Fakultetni programi, ime | 17 od 71 imen študijskih programov ima oznako dvakrat, na primer »UM FNM – Matematika (UN) (UN)« (manjše je boljše, cilj 0), v slovenščini in angleščini. Vzrok: ime v podatkih že vsebuje »(UN)«, sestavljanje v `server/vsebina/university-data.js` jo doda še enkrat. | V IZVEDBI | `5de0c894` | nit za angleški prevod; Claude 2. 1. 2027 ponovil na `5de0c894` s `PROGRAMS`. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. Lastnik: nit revizije. | — |
+| AUDIT-466 | P3 | Kalkulator, pogoj višjih korenov in ln ulomka ali potence | Ostanek AUDIT-461: `(x²−1)^(1/4)`, `^(3/4)` in `^(1/6)` dajo pogoj »x ≥ −1, x ≥ 1« (prav x ≤ −1 ali x ≥ 1), `ln((x−1)/(x+1))` »x > 1, x > −1« (manjka x < −1), `ln((x−1)²)` da 2 ln(x − 1) s pogojem x > 1 (prav 2 ln abs(x − 1), x ≠ 1), `ln(x²y)` pogoj x, y > 0 (prav x ≠ 0, y > 0). | V IZVEDBI | `b146475d` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `b146475d` z `runCas`. Lastnik: seja kalkulatorja. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. | — |
+| AUDIT-467 | P2 | Kalkulator, numerična limita | Ostanek AUDIT-462: (cos x − 1 + x²/2)/x⁴ pri x → 0 da ∞ (prav 1/24), torej napačen rezultat brez opozorila; x²(1 − cos(1/x)) v ∞ da NaN (prav 1/2); ⁴√x in x^0,4 pri x → 0⁺ dasta NaN (prav 0). | V IZVEDBI | `b146475d` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `b146475d` z `limit`. Lastnik: seja kalkulatorja. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. | — |
+| AUDIT-468 | P3 | Kalkulator, D in v s skoraj celim številom | Ostanek AUDIT-463: D(12,0000000001; 8) vrne 4, ker toleranca 10⁻⁹ število sprejme kot celo. | V IZVEDBI | `b146475d` | seja kalkulatorja; Claude 2. 1. 2027 ponovil na `b146475d` z `analyze`. Lastnik: seja kalkulatorja. Brez nove kartice: j »Razširjeni seznam (1–6)«, 2. 1. 2027 08.32 UTC. | — |
 
 ## Zgodovina statusov
 
@@ -824,3 +827,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 2. 1. 2027: AUDIT-425 (#1755 83d56f96), AUDIT-428 (#1755 83d56f96), AUDIT-433 (#1755 83d56f96), AUDIT-434 (#1755 83d56f96), AUDIT-436 (#1755 83d56f96), AUDIT-437 (#1755 83d56f96) → PRIPRAVLJENO ZA PONOVNI PREGLED.
 - 2. 1. 2027: AUDIT-454 (#1761 192db757) → PRIPRAVLJENO ZA PONOVNI PREGLED.
 - 2. 1. 2027: AUDIT-461 (#1762 b146475d), AUDIT-462 (#1762 b146475d), AUDIT-463 (#1762 b146475d) → PRIPRAVLJENO ZA PONOVNI PREGLED.
+- 2. 1. 2027: nove AUDIT-466 do 468 (seja kalkulatorja ob #1762, niso regresije), V IZVEDBI.
