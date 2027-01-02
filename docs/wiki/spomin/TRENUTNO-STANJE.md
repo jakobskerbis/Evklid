@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:42 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:50 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
@@ -17,7 +17,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Ročni obhod: 10 uporabnikov pregledanih (Ana, Mojca, Jan, Vesna, Maja, Tadeja, Nina, Liam, Rok, Luka); najdbe poslane j in v … | UX najdbe predati lastniku UX prek koordinatorja (NACRT-UX-UI §3); nadaljevati z nepregledanimi funkcijami in Franc/Eva/Žiga/Tjaša/Petra/Gal/Nik/Marko; PR #1756 čaka j; AI obhod … | 2027-01-02 08:42Z |
+| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Krog 2 končan: vseh 18 uporabnikov pregledanih ročno; najdbe v rocni-obhod-najdbe.md (mapa projekta). Nova najdba: geslo v window.prompt pri izvozu/izbrisu (racun.js 1202/1221). | Poslati j najdbe kroga 2; UX najdbe predati prek koordinatorja (NACRT-UX-UI §3, lastnik UX ni aktiven); PR #1756 čaka j; AI obhod na j-jevem PC. | 2027-01-02 08:49Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1759: ADR-000168 in uskladitev vseh pravil; čaka CI | Ob zelenem CI združi #1759 (dokumentacija, B1c skupina 1), objavi spletni wiki, obvesti koordinatorja; nato tedenski pregled 7. 1. 2027 | 2027-01-02 08:39Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1728 in #1758 čakata CI; linearna-vezja in izmenicni-tok: študentsko branje; rentgenska-difrakcija in fononi: pisanje | združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej | 2027-01-02 08:32Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-438/421/440/451 ZDRUŽENE: PR #1754 squash 46ba6f2b (21/21, pregled + ponovni pregled OK); SHA poslan niti revizije. Predlagani v register: cal=4,184 J (kalkulator), … | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-02 08:03Z |
