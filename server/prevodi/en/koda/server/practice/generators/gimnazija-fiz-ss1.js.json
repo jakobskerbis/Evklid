@@ -368,5 +368,6 @@
 "Kroglica ne pade za vso dolžino niti: h = l (1 − cos α).":"The bob does not fall through the whole length of the string: h = l (1 − cos α).",
 "Višinska razlika je l − l cos α, ne l cos α.":"The height difference is l − l cos α, not l cos α.",
 "Kot merimo od navpičnice: višinska razlika je l (1 − cos α).":"The angle is measured from the vertical: the height difference is l (1 − cos α).",
-"Najprej iz skice določi, za koliko je skrajna lega višje od najnižje: $h = l - l\\cos\\alpha$.":"First use a sketch to find how much higher the extreme position is than the lowest one: $h = l - l\\cos\\alpha$."
+"Najprej iz skice določi, za koliko je skrajna lega višje od najnižje: $h = l - l\\cos\\alpha$.":"First use a sketch to find how much higher the extreme position is than the lowest one: $h = l - l\\cos\\alpha$.",
+"$\\sqrt{\\dfrac{2 h}{g}} + \\dfrac{h}{c} = t$; z $u = \\sqrt{h}$: $\\dfrac{u^2}{⟨1⟩} + ⟨2⟩\\, u - ⟨3⟩ = 0$":"$\\sqrt{\\dfrac{2 h}{g}} + \\dfrac{h}{c} = t$; with $u = \\sqrt{h}$: $\\dfrac{u^2}{⟨1⟩} + ⟨2⟩\\, u - ⟨3⟩ = 0$"
 }

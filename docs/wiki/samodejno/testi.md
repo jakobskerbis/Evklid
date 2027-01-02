@@ -1,8 +1,8 @@
 # Testi po področjih
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-02, izhodiščni commit 9dc6b4dcd6). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-02, izhodiščni commit a92e037cb1). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Testnih datotek: **985**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
+Testnih datotek: **987**. Nov test gre k testom istega področja (CLAUDE.md), skupni pomočniki so v `test/pomocniki/`, podatki v `test/fixtures/`. Čas je izmerjen čas ene datoteke iz `test/trajanja.json` (manjše je boljše; CI teste razdeli na 8 delov, da en del traja največ nekaj minut).
 
 | Področje | Datotek | Izmerjen čas (s) | Mapa |
 |---|---:|---:|---|
@@ -22,7 +22,7 @@ Testnih datotek: **985**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | pilot | 45 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
 | placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
 | poraba | 18 | 55 | [test/poraba/](https://github.com/jakobskerbis/Evklid/tree/main/test/poraba/) |
-| practice | 64 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
+| practice | 65 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |
 | preverjanje | 55 | 113 | [test/preverjanje/](https://github.com/jakobskerbis/Evklid/tree/main/test/preverjanje/) |
 | priprava | 12 | 47 | [test/priprava/](https://github.com/jakobskerbis/Evklid/tree/main/test/priprava/) |
 | simulacije | 8 | 9 | [test/simulacije/](https://github.com/jakobskerbis/Evklid/tree/main/test/simulacije/) |
@@ -30,4 +30,4 @@ Testnih datotek: **985**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | skripte | 55 | 257 | [test/skripte/](https://github.com/jakobskerbis/Evklid/tree/main/test/skripte/) |
 | varnost | 29 | 90 | [test/varnost/](https://github.com/jakobskerbis/Evklid/tree/main/test/varnost/) |
 | vmesnik | 60 | 467 | [test/vmesnik/](https://github.com/jakobskerbis/Evklid/tree/main/test/vmesnik/) |
-| vsebina | 60 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |
+| vsebina | 61 | 371 | [test/vsebina/](https://github.com/jakobskerbis/Evklid/tree/main/test/vsebina/) |

@@ -520,7 +520,7 @@ export function lessonView(topicId, lang = "sl") {
     demo: demos[0] || null,
     links: lessonLinks(simulacije).map((l) => (lang === "en" ? { ...l, title: naslovSim(l.title, lang) } : l)),
     practice: hasGenerator(topicId),
-    references: topicReferences(topicId), // { topic, course } ali null (samo fakulteta)
+    references: topicReferences(topicId, lang), // { topic, course } ali null (samo fakulteta)
     prev: nav(order[i - 1]),
     next: nav(order[i + 1]),
   };
@@ -553,18 +553,19 @@ function programBook(programId, lang = "sl") {
   if (!prog) return null;
   const paths = listProgramPaths(programId).map((p) => ({
     key: p.key,
-    label: potPrikaza(`${p.elective ? "Izbirni predmet" : `${p.year}. letnik`}: ${p.label}`, lang),
+    label: `${potPrikaza(p.elective ? "Izbirni predmet" : `${p.year}. letnik`, lang)}: ${potPrikaza(p.label, lang)}`,
     group: potPrikaza(p.elective ? "Izbirni predmeti" : `${p.year}. letnik`, lang),
   }));
   const topics = paths.flatMap((p) => topicOrder(p.key));
+  const ime = potPrikaza(prog.label || prog.name, lang);
   return {
     key: `P-${programId}`,
     subject: "PROG",
     school: "UNI",
-    subjectName: prog.label || prog.name,
+    subjectName: ime,
     schoolName: lang === "en" ? "degree programme" : "študijski program",
     paths,
-    label: prog.label || prog.name,
+    label: ime,
     topics: topics.length,
     lessons: topics.filter((t) => loadLesson(t.id)).length,
   };
