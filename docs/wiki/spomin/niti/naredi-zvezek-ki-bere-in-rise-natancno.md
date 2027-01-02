@@ -3,11 +3,11 @@ nit: Naredi zvezek, ki bere in riše natančno
 stanje: PREMOR
 profil: A
 podrocje: Zvezek
-veja: a405
-commit: "344d1a58afd9"
+veja: a438
+commit: "4b8ee2a14296"
 pr: ["1719", "1734"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-01T14:54Z
+posodobljeno: 2027-01-02T07:40Z
 prebral: 2027-01-02T07:14Z
 ---
 # Naredi zvezek, ki bere in riše natančno
@@ -18,11 +18,11 @@ Zvezek bere rokopis in riše natančno
 
 ## Zdaj
 
-AUDIT-405 ZDRUŽEN: PR #1747 squash 0d338f57 (21/21, pregled OK); SHA poslan niti revizije. AUDIT-420/421 (vpisala nit revizije) nista naročeni, ne popravljam.
+AUDIT-438/421/440/451 (j kartica 2. 1. »Popravi vseh 34«, združitev brez nove kartice): PR #1754, veja claude/project-thread-oq9k7t-a438, glava 4b8ee2a1; testi z ID na main padejo; pregled + ponovni pregled brez ovir; CI teče
 
 ## Naslednji korak
 
-Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka.
+Ko CI 21/21, behind 0, clean: squash merge (ločen klic); SHA niti revizije
 
 ## Opravljeno
 
