@@ -1,0 +1,16 @@
+{
+"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-valuemin=\"⟨1⟩\" aria-valuemax=\"⟨2⟩\" aria-label=\"Popravek meritve pri raztezku ⟨3⟩ v MPa\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/></g>":"<g class=\"prijem\" tabindex=\"0\" role=\"slider\" aria-orientation=\"vertical\" aria-valuemin=\"⟨1⟩\" aria-valuemax=\"⟨2⟩\" aria-label=\"Correction of the reading at strain ⟨3⟩ in MPa\"><circle r=\"22\" fill=\"transparent\"/><circle class=\"krog\" r=\"12\"/><path class=\"pus\" d=\"M-3.5 -2.5L0 -6L3.5 -2.5M-3.5 2.5L0 6L3.5 2.5\"/></g>",
+"napetost (MPa)":"stress (MPa)",
+"polinom 4. stopnje":"polynomial of degree 4",
+"premica":"line",
+"raztezek (v tisočinkah)":"strain (in thousandths)",
+"popravek meritve (MPa)":"correction of the reading (MPa)",
+"⟨1⟩ MPa, meritev je ⟨2⟩ MPa":"⟨1⟩ MPa, the reading is ⟨2⟩ MPa",
+"premik ⟨1⟩":"shift ⟨1⟩",
+"Meritev pri ⟨1⟩ je za ⟨2⟩ MPa ⟨3⟩.":"The reading at ⟨1⟩ is ⟨2⟩ MPa ⟨3⟩.",
+"višja":"higher",
+"nižja":"lower",
+"Popravljene so meritve pri ⟨1⟩ in ⟨2⟩.":"The readings at ⟨1⟩ and ⟨2⟩ have been corrected.",
+"⟨1⟩ Napoved pri 6 se po polinomu premakne za ⟨2⟩ MPa, po premici za ⟨3⟩ MPa.":"⟨1⟩ The prediction at 6 shifts by ⟨2⟩ MPa with the polynomial and by ⟨3⟩ MPa with the straight line.",
+"Meritve so take kot v tabeli. Polinom pri 6 napove 482 MPa, premica 421,1 MPa.":"The readings are as in the table. At 6 the polynomial predicts 482 MPa, the straight line 421.1 MPa."
+}

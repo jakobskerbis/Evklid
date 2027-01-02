@@ -1,0 +1,12 @@
+{
+"Krivulja, pod njo 4 trapezov in parabole nad pari pasov.":"The curve, with 4 trapezia below it and parabolas above pairs of strips.",
+"moč (MW)":"power (MW)",
+"čas (min)":"time (min)",
+"trapezi":"trapezia",
+"parabole":"parabolas",
+"Napaki v logaritemskem merilu za n = 2, 4.":"The errors on a logarithmic scale for n = 2, 4.",
+"napaka":"error",
+"število pasov n":"number of strips n",
+"<b>Opazi:</b> napaka trapezov se zmanjša približno 4-krat, napaka parabol približno 16-krat. Na drugem grafu imata zato črti različna naklona: to je red metode.":"<b>Notice:</b> the error of the trapezia becomes about 4 times smaller, the error of the parabolas about 16 times smaller. That is why the lines on the second graph have different gradients: this is the order of the method.",
+"Temneje osenčeno na prvem grafu: del ploščine, ki ga trapezi zgrešijo. Drugi graf ima obe osi v logaritemskem merilu: vsaka črta navzdol pomeni desetkrat manjšo napako. Vrednosti in napaki so v MW·min.":"Shaded darker on the first graph: the part of the area that the trapezia miss. The second graph has both axes on a logarithmic scale: each line further down means a ten times smaller error. The values and errors are in MW·min."
+}

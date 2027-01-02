@@ -1,0 +1,36 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-MAT4/posebne-funkcije": [
+      {
+        "title": "Legendreovi in drugi ortogonalni polinomi (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 276)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=276",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: Legendreovi polinomi, njihova ortogonalnost in generirajoča funkcija ter drugi ortogonalni polinomi; razdelek ima naloge.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Besselova enačba (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 300)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=300",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: rešitve Besselove enačbe, lastnosti Besselovih funkcij in v naslednjem razdelku nihanje krožne membrane.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Electric Field Boundary Value Problems (Electromagnetic Field Theory, 4. poglavje)",
+        "url": "https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/MITRES_6_002S08_chapter4.pdf",
+        "source": "MIT OpenCourseWare",
+        "author": "Markus Zahn",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Laplaceova enačba v valjnih in krogelnih koordinatah: kako separacija spremenljivk vodi do Besselovih funkcij in Legendreovih polinomov; na koncu so naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -15,7 +15,7 @@ Vprašanji sta z različnih področij, manjka pa jima isti podatek. O vsaki koli
 
 ### Enaka robova, različna sredina
 
-Naj bo $X = 1$, če stoji prvi strežnik, in $X = 0$, če dela. Enako pomeni $Y$ za drugega. V postavitvi A ima vsak strežnik svoje napajanje:
+Naj bo $X = 1$, če prvi strežnik stoji (je nedosegljiv), in $X = 0$, če dela. Enako pomeni $Y$ za drugega. V postavitvi A ima vsak strežnik svoje napajanje:
 
 | A | $Y=0$ | $Y=1$ | vsota |
 |---|---|---|---|
@@ -125,11 +125,11 @@ Beseda »vse« je pomembna. Formula $\frac{1}{\pi}$ na rezini se zdi kot produkt
 
 ### Kovariančna matrika
 
-Spomnimo se: $K(X, Y) = E(XY) - E(X)E(Y)$ in $K(X, X) = D(X)$. Pri vektorju potrebujemo še pričakovano vrednost funkcije obeh komponent, če integral oziroma vrsta absolutno konvergira:
+Spomnimo se: kovarianca je $K(X, Y) = E(XY) - E(X)E(Y)$, disperzija pa $D(X) = K(X, X)$. Pri vektorju potrebujemo še pričakovano vrednost funkcije obeh komponent. Če integral absolutno konvergira, je
 
 $$E(g(X, Y)) = \iint g(x, y)\,f(x, y)\,dx\,dy$$
 
-V diskretnem primeru je to $\sum_{i,j} g(x_i, y_j)\,p_{ij}$.
+V diskretnem primeru integral nadomesti vsota $\sum_{i,j} g(x_i, y_j)\,p_{ij}$, z istim pogojem.
 
 **Definicija.** Naj imajo komponente stolpca $\mathbf X = (X_1, \dots, X_n)^{\mathsf T}$ disperzijo. **Kovariančna matrika** $\mathbf\Sigma$ ima elemente $\Sigma_{ij} = K(X_i, X_j)$. Na diagonali so disperzije, matrika je simetrična.
 
@@ -139,7 +139,7 @@ $$\mathbf\Sigma_Y = \mathbf A\,\mathbf\Sigma\,\mathbf A^{\mathsf T}$$
 
 **Dokaz.** Prvi del je linearnost po vrsticah. Naj bo $\mathbf U = \mathbf X - E(\mathbf X)$ stolpec odmikov; tedaj je $\mathbf\Sigma = E(\mathbf U\mathbf U^{\mathsf T})$. Odmik vektorja $\mathbf Y$ je $\mathbf A\mathbf U$, zato je njegova kovariančna matrika $E(\mathbf A\mathbf U\mathbf U^{\mathsf T}\mathbf A^{\mathsf T}) = \mathbf A\,\mathbf\Sigma\,\mathbf A^{\mathsf T}$. ∎
 
-Če je $\mathbf A$ ena sama vrstica $\mathbf a^{\mathsf T}$, dobimo $D(\mathbf a^{\mathsf T}\mathbf X) = \mathbf a^{\mathsf T}\mathbf\Sigma\,\mathbf a \ge 0$. Kovariančna matrika je zato pozitivno semidefinitna. Zato ni vsaka simetrična tabela števil kovariančna matrika.
+Če je $\mathbf A$ ena sama vrstica $\mathbf a^{\mathsf T}$, dobimo $D(\mathbf a^{\mathsf T}\mathbf X) = \mathbf a^{\mathsf T}\mathbf\Sigma\,\mathbf a \ge 0$. To velja za vsak stolpec števil $\mathbf a$; pravimo, da je kovariančna matrika **pozitivno semidefinitna**. Simetrična tabela števil brez te lastnosti zato ne more biti kovariančna matrika.
 
 ### Kaj meri korelacijski koeficient
 
@@ -159,7 +159,7 @@ kjer je $K = K(X, Y)$. Najmanjši je, ko je oklepaj $0$. Ostane $D(Y) - K^2/D(X)
 
 Napaka ni negativna, zato takoj sledi $|\rho| \le 1$. Pri $|\rho| = 1$ je napaka $0$: tedaj je $Y = aX + b$ z verjetnostjo $1$. Pri $\rho = 0$ premica ne pomaga nič; najboljša linearna napoved je kar $E(Y)$. Morda pa pomaga krivulja: če je $X$ standardno normalna in $Y = X^2$, je $\rho = 0$, krivulja $y = x^2$ pa $Y$ napove brez napake. Na rezini je zaradi simetrije $K(X, Y) = 0$ in tudi krivulja ne pomaga, saj je sredina vsake tetive pri $y = 0$. Koordinati sta vseeno odvisni: $x$ določa, kako dolga je tetiva.
 
-Meja $|\rho| \le 1$ velja za vsak par z disperzijama, ne pove pa, ali jo dani robni porazdelitvi sploh lahko dosežeta. V skici sta spet strežnika iz uvoda. Izpad drugega premikaš tako, da vsak še vedno stoji $10\,\%$ časa; spreminja se le, koliko se izpada prekrivata. Najprej napovej: ali $\rho$ doseže $-1$, ko izpada povsem razmakneš? Kaj se med premikanjem zgodi s povprečnim številom izpadlih strežnikov in kaj z disperzijo tega števila? Nato preizkusi obe skrajni legi in opazuj tabelo.
+Meja $|\rho| \le 1$ velja za vsak par z disperzijama, ne pove pa, ali jo dani robni porazdelitvi sploh lahko dosežeta. V skici sta spet strežnika iz uvoda. Izpad drugega premikaš tako, da vsak še vedno stoji $10\,\%$ časa; spreminja se le, koliko se izpada prekrivata. Najprej napovej: ali $\rho$ doseže $-1$, ko izpada povsem razmakneš? Povprečno število izpadlih strežnikov se med premikanjem ne spremeni. V kateri skrajni legi pa je disperzija tega števila večja in zakaj? Nato preizkusi obe skrajni legi in opazuj tabelo.
 
 :::skica dva-izpada/prekrivanje
 opis: Interaktivna skica. Prvi strežnik stoji 10 % časa, drugi 10 % ali 30 %; učenec spreminja, koliko časa stojita oba hkrati, robni verjetnosti pa ostaneta enaki. Na začetku sta strežnika neodvisna: oba stojita 1 % časa, ρ je 0, disperzija števila izpadlih je 0,18. Pri prekrivanju 8 % je ρ približno 0,78 in disperzija 0,32. Pri robovih 10 % in 10 % gre ρ od −0,11 do 1, pri 10 % in 30 % od −0,22 do 0,51. Povprečno število izpadlih je ves čas isto.
@@ -250,7 +250,7 @@ $U = \dfrac{X - Y}{\sqrt 2}$, $V = \dfrac{X + Y}{\sqrt 2}$, $\mathbf\Sigma_{UV} 
    $$\frac{1}{2}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 4 & 3 \\ 3 & 4 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 7 \end{pmatrix}$$
 3. Torej je $D(U) = 0{,}01\,\mathrm{mm^2}$ in $\sigma_U = 0{,}1\,\mathrm{mm}$. Vzdolž reže je odklon $\sqrt{0{,}07} \approx 0{,}265\,\mathrm{mm}$.
 4. Robot A: $\mathbf\Sigma$ je $0{,}04$-kratnik enotske matrike, zato je po zasuku enaka in $\sigma_U = 0{,}2\,\mathrm{mm}$.
-5. $U$ je normalna. Pri B je meja $2\sigma_U$, zato je verjetnost $2\Phi(2) - 1 \approx 0{,}954$. Pri A je meja $1\sigma_U$, verjetnost je $2\Phi(1) - 1 \approx 0{,}683$.
+5. $U$ je normalna, ker obrnljiva linearna preslikava normalni vektor preslika v normalnega. Pri B je meja $2\sigma_U$, zato je verjetnost $2\Phi(2) - 1 \approx 0{,}954$. Pri A je meja $1\sigma_U$, verjetnost je $2\Phi(1) - 1 \approx 0{,}683$.
 6. Odgovor: robot B zadene v $95{,}4\,\%$ primerov, robot A v $68{,}3\,\%$, čeprav imata po oseh enako natančnost. Pri reži, zasukani za $90^\circ$, bi bil B slabši od A, ker bi bil pravokotno nanjo odklon $0{,}265\,\mathrm{mm}$.
 
 ### Primer 3 (izpitna raven): prva in druga zahteva
@@ -370,7 +370,7 @@ Opravili na procesorju porabita deleža časa $X$ in $Y$, preostanek je prost. S
 4. (b) $E(X) = \int_0^1 12x^2(1-x)^2\,dx = \frac{2}{5}$ in $E(X^2) = \int_0^1 12x^3(1-x)^2\,dx = \frac{1}{5}$. Zato je $D(X) = \frac{1}{5} - \frac{4}{25} = \frac{1}{25}$, enako za $Y$.
 5. $E(XY) = \iint 24x^2y^2\,dx\,dy = \int_0^1 8x^2(1-x)^3\,dx = \frac{2}{15}$.
 6. $K(X, Y) = \frac{2}{15} - \frac{4}{25} = -\frac{2}{75}$ in $\rho = -\frac{2}{75} \cdot 25 = -\frac{2}{3}$. Negativna je pričakovano: če eno opravilo vzame več, ostane drugemu manj.
-7. (c) Za $0 < s < 1$ je
+7. (c) Naj bo $0 < s < 1$. Pri danem $x$ gre $y$ od $0$ do $s - x$, integral po $y$ je $12x(s - x)^2$. Zato je
    $$P(S \le s) = \int_0^s 12x(s - x)^2\,dx = s^4$$
    Gostota je $f_S(s) = 4s^3$ na $(0, 1)$. $P(S > 0{,}9) = 1 - 0{,}9^4 \approx 0{,}344$.
 8. (d) $E(S) = \int_0^1 4s^4\,ds = \frac{4}{5}$, $E(S^2) = \int_0^1 4s^5\,ds = \frac{2}{3}$, torej $D(S) = \frac{2}{3} - \frac{16}{25} = \frac{2}{75}$. Po izreku o disperziji vsote je $D(S) = \frac{2}{25} - \frac{4}{75} = \frac{2}{75}$. Ujema se.
@@ -413,13 +413,13 @@ c) Za vektor z matriko $\mathbf\Sigma_1$ poišči število $a$, pri katerem je $
 
 **Pogojna porazdelitev** je rezina predmeta. Pri neodvisnih spremenljivkah imajo vse rezine po deljenju z njihovo velikostjo enako obliko. Pri odvisnih se oblika od rezine do rezine spreminja.
 
-Kje analogija odpove: senca pove le, ali je na žarku kaj snovi. Robna porazdelitev pa vso verjetnost vzdolž žarka sešteje, bolj kot rentgenska slika.
+Kje analogija odpove: senca pove le, ali je na žarku kaj snovi. Robna porazdelitev pa vso verjetnost vzdolž žarka sešteje, podobno kot rentgenska slika.
 
 ## Drugače: Uporaba v stroki
 
 **Elektrotehnika.** Motnji na dveh sosednjih vodnikih istega kabla sta pogosto močno korelirani. Diferencialni ojačevalnik meri razliko napetosti: iz $D(X - Y) = D(X) + D(Y) - 2K(X, Y)$ vidimo, da od motnje ostane malo, če sta disperziji skoraj enaki in je $\rho$ blizu $1$.
 
-**Avtomatika in robotika.** Pri združevanju meritev s Kalmanovim filtrom ima negotovost lege obliko kovariančne matrike. V linearnem modelu se ob vsakem premiku preračuna z $\mathbf A\mathbf\Sigma\mathbf A^{\mathsf T}$ in prištejejo ji negotovost premika.
+**Avtomatika in robotika.** Pri združevanju meritev s Kalmanovim filtrom ima negotovost lege obliko kovariančne matrike. V linearnem modelu se ob vsakem premiku preračuna z $\mathbf A\mathbf\Sigma\mathbf A^{\mathsf T}$ in prišteje se ji negotovost premika.
 
 **Računalništvo.** Analiza glavnih komponent poišče lastne vektorje kovariančne matrike. V teh smereh so koordinate nekorelirane, kot sta bili $U$ in $V$ v Primeru 2. Naivni Bayesov klasifikator predpostavi neodvisnost značilk pri danem razredu; račun je zato hiter, predpostavka pa pogosto le približek.
 

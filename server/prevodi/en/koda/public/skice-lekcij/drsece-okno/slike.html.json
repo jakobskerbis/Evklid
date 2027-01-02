@@ -1,0 +1,15 @@
+{
+"Skica: Kdaj okno odstrani brum":"Sketch: When a window removes the hum",
+"<b class=\"ime\">Kdaj okno odstrani brum</b>":"<b class=\"ime\">When a window removes the hum</b>",
+"Brum omrežja ima 50 Hz, torej periodo 20 ms. <b>Napovej:</b> pri katerih dolžinah okna izgine in kaj ostane med njimi?":"Mains hum has a frequency of 50 Hz, so a period of 20 ms. <b>Predict:</b> at which window lengths does it disappear, and what is left in between?",
+"Povleci rob okna ali premakni drsnik.":"Drag the edge of the window or move the slider.",
+"<b>Signal v času:</b> brum in njegovo povprečje":"<b>Signal in time:</b> the hum and its average",
+"<b>Frekvenčni odziv okna:</b> faktor pri vsaki frekvenci":"<b>Frequency response of the window:</b> the factor at each frequency",
+"Dolžina okna <i>T</i> =":"Window length <i>T</i> =",
+"Period bruma v oknu":"Periods of hum in the window",
+"Faktor pri 50 Hz":"Factor at 50 Hz",
+"Ostane bruma":"Hum left",
+"Prva ničla odziva":"First zero of the response",
+"<b>Opazi:</b> daljše okno stisne odziv proti nizkim frekvencam. Pri 50 Hz zato mimo črtkane črte potujejo ničle in vmes loki z izmenjujočim se predznakom: v ničli brum izgine, v negativnem loku se obrne.":"<b>Notice:</b> a longer window squeezes the response towards low frequencies. At 50 Hz, zeros therefore travel past the dashed line, with arcs of alternating sign in between: at a zero the hum disappears, in a negative arc it is inverted.",
+"Povprečje pri času 0 je razlika oranžnih ploščin (vrhovi) in črtastih ploščin (doline), deljena z dolžino okna.":"The average at time 0 is the difference between the orange areas (peaks) and the striped areas (troughs), divided by the length of the window."
+}

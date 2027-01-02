@@ -1,0 +1,13 @@
+{
+"Pri tlaku 5 bar je izteklo 0,50 kg pare. Sila 5 kN na poti 18,7 m opravi 94 kJ dela.":"At a pressure of 5 bar, 0.50 kg of steam has flowed out. A force of 5 kN over a distance of 18.7 m does 94 kJ of work.",
+"generator":"generator",
+"voda":"water",
+"toplota":"heat",
+"meja sistema":"system boundary",
+"para pred njo":"steam ahead of it",
+"ves kilogram":"the whole kilogram",
+"pot (m)":"distance (m)",
+"sila":"force",
+"Toplota za izteklo paro: <tspan class=\"k\">1332 kJ</tspan>":"Heat for the steam that has left: <tspan class=\"k\">1332 kJ</tspan>",
+"Samo notranja energija: <tspan class=\"k\">1238 kJ</tspan>":"Internal energy only: <tspan class=\"k\">1238 kJ</tspan>"
+}

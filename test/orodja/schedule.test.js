@@ -342,3 +342,59 @@ test("uvoz .ics: zelo dolg naslov ure se skrajša", () => {
     assert.ok((process.cpuUsage().user - zacetek) / 1e6 < 1.5);
   }
 });
+
+const prijaviUcenca = async (req) => (await req("POST", "/api/students", { name: "Eva", settings: { curriculum_level: "8. razred" } })).body;
+
+test("AUDIT-357: priprava na test ostane, ko je pred testom osem ali več drugih dogodkov", async () => {
+  await withApp({}, async ({ req }) => {
+    const s = await prijaviUcenca(req);
+    const naloge = Array.from({ length: 9 }, (_, i) => ({ date: inDays(1), kind: "naloga", name: `Domača naloga ${i + 1}` }));
+    const put = await req("PUT", `/api/students/${s.id}/schedule`, { events: [...naloge, { date: inDays(5), kind: "test", name: "Test – Matematika", subject_name: "Matematika" }] });
+    const v = put.body.schedule;
+    assert.equal(v.testPlan?.date, inDays(5));
+    assert.equal(v.testPlan.eventId, v.events.find((e) => e.kind === "test").id);
+    // Že nastavljena priprava zaradi osmih dogodkov pred testom ne odpade niti pri naslednjem branju.
+    assert.equal((await req("GET", `/api/students/${s.id}/schedule`)).body.schedule.testPlan?.date, inDays(5));
+  });
+});
+
+test("AUDIT-360: ko učenec odkljuka vse sklope testa, se priprava vrne na privzete, prej in pozneje pa se ne spreminja sama", async () => {
+  await withApp({}, async ({ req }) => {
+    const s = await prijaviUcenca(req);
+    const pot = `/api/students/${s.id}/schedule`;
+    const dogodek = (id, units) => ({ ...(id ? { id } : {}), date: inDays(5), kind: "test", name: "Test – Matematika", subject_name: "Matematika", units });
+    const brez = (await req("PUT", pot, { events: [dogodek(null, [])] })).body.schedule;
+    const privzeti = brez.testPlan.units;
+    const id = brez.events[0].id;
+    const izbran = [0, 1, 2, 3].find((i) => !privzeti.includes(i));
+    assert.deepEqual((await req("PUT", pot, { events: [dogodek(id, [izbran])] })).body.schedule.testPlan.units, [izbran]);
+    const po = (await req("PUT", pot, { events: [dogodek(id, [])] })).body.schedule;
+    assert.deepEqual(po.events[0].units, []);
+    assert.deepEqual(po.testPlan.units, privzeti, "ne prejšnja ročna izbira");
+    assert.deepEqual((await req("GET", pot)).body.schedule.testPlan.units, privzeti, "branje je ne spremeni");
+    // Odkljukani sklopi, ki so enaki privzetim: načrt je isti, zato začeta seja priprave ostane odprta.
+    await req("PUT", pot, { events: [dogodek(id, privzeti)] });
+    const seja = (await req("POST", `/api/students/${s.id}/test-prep`)).body;
+    assert.ok(seja.sessionId);
+    await req("PUT", pot, { events: [dogodek(id, [])] });
+    assert.equal((await req("POST", `/api/students/${s.id}/test-prep`)).body.sessionId, seja.sessionId);
+    assert.deepEqual((await req("PUT", pot, { events: [dogodek(id, [izbran])] })).body.schedule.testPlan.units, [izbran], "nova izbira velja");
+  });
+});
+
+test("AUDIT-359: sklopi, ki jih pot novega predmeta nima, ne obdržijo priprave starega predmeta", async () => {
+  await withApp({}, async ({ req }) => {
+    const s = await prijaviUcenca(req);
+    const put = await req("PUT", `/api/students/${s.id}/schedule`, { events: [{ date: inDays(5), kind: "test", name: "Test – Matematika", subject_name: "Matematika", units: [1] }] });
+    const ev = put.body.schedule.events[0];
+    const mat = put.body.schedule.testPlan;
+    assert.deepEqual(mat.units, [1]);
+    const fizika = (units) => req("PUT", `/api/students/${s.id}/schedule`, { events: [{ id: ev.id, date: ev.date, kind: "test", name: "Test – Fizika", subject_name: "Fizika", units }] });
+    const a = (await fizika([59])).body.schedule.testPlan;
+    assert.notEqual(a.path, mat.path);
+    assert.equal(a.subject, "FIZ");
+    assert.ok(a.units.length >= 1 && !a.units.includes(59));
+    // Delno veljavni sklopi: ostanejo veljavni.
+    assert.deepEqual((await fizika([0, 59])).body.schedule.testPlan.units, [0]);
+  });
+});

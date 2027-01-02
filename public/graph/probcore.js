@@ -147,7 +147,8 @@ export function normal(mu = 0, sigma = 1) {
 export function studentT(nu) {
   const lc = lnGamma((nu + 1) / 2) - lnGamma(nu / 2) - 0.5 * Math.log(nu * Math.PI);
   const cdf = (t) => {
-    const x = nu / (nu + t * t);
+    // pri |t| > 10¹⁵⁰ bi t² preseglo obseg (t(1) pri p = 10⁻³⁰⁰ je −3·10²⁹⁹)
+    const x = Math.abs(t) > 1e150 ? (Math.sqrt(nu) / t) ** 2 : nu / (nu + t * t);
     const tail = 0.5 * betaI(x, nu / 2, 0.5);
     return t >= 0 ? 1 - tail : tail;
   };
@@ -156,7 +157,7 @@ export function studentT(nu) {
     pdf: (t) => Math.exp(lc - ((nu + 1) / 2) * Math.log(1 + (t * t) / nu)),
     cdf,
     sf: (t) => cdf(-t),
-    inv: (p) => invert(cdf, p, -1e7, 1e7), // df = 1, 99,9 %: |t| ≈ 636
+    inv: (p) => (p === 0.5 ? 0 : kvantil(cdf, (t) => cdf(-t), p, -1e7, 1e7)), // df = 1, 99,9 %: |t| ≈ 636; mediana točno 0
     mean: nu > 1 ? 0 : NaN,
     sd: nu > 2 ? Math.sqrt(nu / (nu - 2)) : NaN,
     range: [-5, 5],
@@ -170,7 +171,7 @@ export function chi2(k) {
     pdf: (x) => (x <= 0 ? 0 : Math.exp((k / 2 - 1) * Math.log(x) - x / 2 - (k / 2) * Math.LN2 - lnGamma(k / 2))),
     cdf,
     sf: (x) => (x <= 0 ? 1 : gammaQ(k / 2, x / 2)),
-    inv: (p) => invert(cdf, p, 0, Math.max(100, k * 10)),
+    inv: (p) => kvantil(cdf, (x) => (x <= 0 ? 1 : gammaQ(k / 2, x / 2)), p, 0, Math.max(100, k * 10)),
     mean: k,
     sd: Math.sqrt(2 * k),
     range: [0, Math.max(k + 5 * Math.sqrt(2 * k), 8)],
@@ -189,9 +190,10 @@ export function fisherF(d1, d2) {
     pdf: (x) => (x <= 0 ? 0 : Math.exp(lc + (d1 / 2 - 1) * Math.log(x) - ((d1 + d2) / 2) * Math.log(d1 * x + d2))),
     cdf,
     sf: (x) => (x <= 0 ? 1 : betaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2)), // zgornji rep neposredno (F-test, AUDIT-301)
+    // zgornja meja raste, dokler ne zajame kvantila: F(1, 1) pri 99,95 % je 1,6·10⁶ (prej meja 204 800, AUDIT-301)
     inv: (p) => {
-      // zgornja meja raste, dokler cdf ne preseže p: F(1, 1) pri 99,95 % je 1,6·10⁶ (prej meja 204 800, AUDIT-301)
-      let top = Math.max(1e4, hi * 10);
+      if (p < 1) return kvantil(cdf, (x) => (x <= 0 ? 1 : betaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2)), p, 0, Math.max(1e4, hi * 10));
+      let top = Math.max(1e4, hi * 10); // p = 1 kot prej: prvo število, kjer cdf zaokroži na 1
       while (cdf(top) < p && top < 1e300) top *= 2;
       return invert(cdf, p, 0, top);
     },
@@ -298,6 +300,30 @@ export function hypergeometric(N, K, n) {
     sd: N > 1 ? Math.sqrt(n * q * (1 - q) * ((N - n) / (N - 1))) : 0,
     range: [lo, hi],
   };
+}
+
+// Kvantil zvezne porazdelitve: x s cdf(x) = p. Zgornji rep (p > 1/2) na sf z 1 − p, ker cdf ≈ 1 izgubi mesta; meja se
+// širi, dokler ne zajame kvantila; bisekcija v logaritemski skali do sosednjih števil v plavajoči vejici. χ²(2) pri
+// p = 10⁻¹⁵ je 2·10⁻¹⁵ (prej 3,6·10⁻¹³), t(1) pri 10⁻¹⁰ je −3,2·10⁹ (prej meja ±10⁷), F(1; 1) pri 0,999999999 je
+// 4,05·10¹⁷ (prej 9·10¹⁵; AUDIT-301).
+function kvantil(cdf, sf, p, lo, hi) {
+  if (!(p > 0 && p < 1)) return invert(cdf, p, lo, hi);
+  const zgoraj = p > 0.5 && !!sf;
+  const pod = zgoraj ? (x) => sf(x) > 1 - p : (x) => cdf(x) < p; // x je levo od kvantila
+  while (pod(hi) && hi < 1e300) hi = hi <= 0 ? 1 : hi * 16;
+  while (!pod(lo) && lo > -1e300 && lo < 0) lo *= 16;
+  const sredina = (a, b) => {
+    if (a < 0 && b > 0) return 0;
+    if (a >= 0) return a === 0 ? b / 16 : b / a > 4 ? Math.sqrt(a) * Math.sqrt(b) : a + (b - a) / 2; // ne √(a·b): pod 10⁻³⁰⁸ je 0 (AUDIT-410)
+    return b === 0 ? a / 16 : a / b > 4 ? -Math.sqrt(-a) * Math.sqrt(-b) : a + (b - a) / 2;
+  };
+  for (let i = 0; i < 4000; i++) {
+    const m = sredina(lo, hi);
+    if (!(m > lo && m < hi)) break;
+    if (pod(m)) lo = m;
+    else hi = m;
+  }
+  return lo + (hi - lo) / 2;
 }
 
 function invert(cdf, p, lo, hi) {

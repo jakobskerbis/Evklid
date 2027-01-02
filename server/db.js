@@ -6,7 +6,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
 import { privzetiCilj, samodejniDatum, datumCilja } from "../public/goal-data.js";
-import { Flashcards } from "./instruktor/flashcards.js";
+import { Flashcards, preracunajKljuceKartic } from "./instruktor/flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
 import { transakcija } from "./jedro/transakcija.js";
@@ -170,6 +170,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       year INTEGER,
       generator TEXT,
       odtis TEXT,
+      lang TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (student_id, topic_id, seed)
     );
@@ -340,6 +341,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Generator in odtis izdane naloge (AUDIT-263, server/practice/odtis.js); NULL = paket, izdan pred tem.
   if (!issuedCols.includes("generator")) db.exec("ALTER TABLE offline_issued ADD COLUMN generator TEXT");
   if (!issuedCols.includes("odtis")) db.exec("ALTER TABLE offline_issued ADD COLUMN odtis TEXT");
+  // Jezik izdane naloge (AUDIT-406): vejica in pika v odgovoru pomenita, kar sta ob izdaji; NULL = paket, izdan pred tem.
+  if (!issuedCols.includes("lang")) db.exec("ALTER TABLE offline_issued ADD COLUMN lang TEXT");
   if (!convCols.includes("path_topic")) db.exec("ALTER TABLE conversations ADD COLUMN path_topic TEXT");
   if (!convCols.includes("deep")) db.exec("ALTER TABLE conversations ADD COLUMN deep INTEGER NOT NULL DEFAULT 0");
   // Način (A/B), s katerim je inštruktor nazadnje odgovoril v tem pogovoru: ob zamenjavi v glavi dobi opombo (server/instruktor/nacin.js).
@@ -358,6 +361,7 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Kartice iz zapiskov (server/orodja/zapiski.js): zapisek (izbris zapiska izbriše tudi kartice) in oznaka preverjeno (1) / nepreverjeno (0).
   if (!cardCols.includes("zapisek_id")) db.exec("ALTER TABLE flashcards ADD COLUMN zapisek_id INTEGER REFERENCES zapiski(id) ON DELETE CASCADE");
   if (!cardCols.includes("checked")) db.exec("ALTER TABLE flashcards ADD COLUMN checked INTEGER");
+  transakcija(db, () => preracunajKljuceKartic(db));
   // Starejše baze: events.conversation_id je bil NOT NULL, vaje (brez pogovora) pa zapisujejo NULL.
   const convIdCol = db.prepare("PRAGMA table_info(events)").all().find((c) => c.name === "conversation_id");
   if (convIdCol?.notnull) {

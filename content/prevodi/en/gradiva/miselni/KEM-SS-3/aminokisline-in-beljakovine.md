@@ -1,0 +1,33 @@
+---
+izvirnik: 2b5c709fc354
+avtor: AI
+stanje: osnutek
+---
+- Side chain R
+  - α-carbon: $\mathrm{{-}NH_2}$, $\mathrm{{-}COOH}$, H and R
+  - neutral, acidic (another COOH), basic (another N)
+  - aliphatic, aromatic, heterocyclic
+- D and L
+  - Fischer projection: COOH at the top, R at the bottom
+  - $\mathrm{{-}NH_2}$ on the left L, on the right D
+  - proteins are built from L; glycine is not chiral
+- Isoelectric point
+  - pI: total charge zero, dipolar ion
+  - pH below pI a cation, above pI an anion
+  - neutral about $6$, acidic $3$, basic above $7$
+- Peptide bond
+  - COOH + $\mathrm{NH_2}$, water splits off
+  - we read from the N-terminus to the C-terminus
+  - careful: Gly-Ala is not Ala-Gly
+- Structure of proteins
+  - the sequence determines the folding
+  - conjugated: a non-protein part, haem in haemoglobin
+- Tests
+  - ninhydrin: free amino acids, violet
+  - biuret: at least two peptide bonds
+- Paper chromatography
+  - $R_\mathrm{f} = l_\mathrm{a} / l_\mathrm{t}$, between 0 and 1
+  - we measure from the start line, not from the edge
+- Essential amino acids
+  - nine (with histidine), the body does not make them
+  - cereals are low in lysine, legumes low in methionine

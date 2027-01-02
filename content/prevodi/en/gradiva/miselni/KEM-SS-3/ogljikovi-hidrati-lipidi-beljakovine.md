@@ -1,0 +1,32 @@
+---
+izvirnik: 038bced7f705
+avtor: AI
+stanje: osnutek
+---
+- Monosaccharides
+  - glucose and fructose $\mathrm{C_6H_{12}O_6}$, isomers
+  - $\mathrm{{-}OH}$ groups: soluble, sweet
+  - glucose reduces Fehling's reagent
+- Glycosidic bond
+  - condensation, water splits off
+  - sucrose $180 + 180 - 18 = 342\,\mathrm{g/mol}$
+  - starch, glycogen, cellulose
+  - hydrolysis is the reverse reaction
+- Triglycerides
+  - esters of glycerol and three fatty acids
+  - saturated solid, unsaturated liquid
+  - not polymers; with $\mathrm{NaOH}$ soap
+- Peptide bond
+  - $\mathrm{{-}CO{-}NH{-}}$ between amino acids
+  - proteins also contain N (and S)
+  - mistake: forgetting to subtract water
+- Levels of structure
+  - primary: sequence of amino acids
+  - secondary, tertiary, quaternary: shape
+- Denaturation
+  - heat, acid, heavy metals
+  - the peptide bonds remain
+- Energy in food
+  - carbohydrates, proteins $17\,\mathrm{kJ/g}$
+  - fats $37\,\mathrm{kJ/g}$: little oxygen
+  - $m = \dfrac{E}{e}$

@@ -1,0 +1,32 @@
+---
+izvirnik: 6ba637b4385a
+avtor: AI
+stanje: osnutek
+---
+- Thermal radiation
+  - every body above $0\,\mathrm{K}$ radiates, even through a vacuum
+  - flux density $j = P/S$, unit $\mathrm{W/m^2}$
+- Black body
+  - absorbs everything: $a = 1$
+  - example: a small opening in a cavity
+  - the spectrum is determined only by the temperature
+- Emissivity
+  - Kirchhoff: $\varepsilon_\lambda = a_\lambda$
+  - skin about $0.98$, polished aluminium about $0.05$
+  - careful: visible colour does not tell you $\varepsilon$ in the infrared
+- Stefan–Boltzmann law
+  - $P = \varepsilon\sigma S T^4$, always in kelvins
+  - net: $P = \varepsilon\sigma S(T^4 - T_o^4)$
+  - twice the $T$: 16 times the flux
+- Wien's law
+  - $\lambda_\mathrm{m}T = 2898\,\mu\mathrm{m\,K}$
+  - skin $9.5\,\mu\mathrm{m}$, the Sun $0.50\,\mu\mathrm{m}$
+  - the peak is not the same as the colour
+- Planck's law
+  - portions of energy $h\nu$, short-wave photons are rare
+  - the area gives the Stefan–Boltzmann law, the peak Wien's law
+  - long waves: the classical prediction holds
+- Radiation in practice
+  - solar panel: large $a$, small $\varepsilon$
+  - $N$ black shields: flux $1/(N+1)$
+  - pyrometer: set the correct emissivity

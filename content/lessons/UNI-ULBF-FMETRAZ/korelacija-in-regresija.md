@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -168,14 +168,14 @@ $$\mathrm{SE}(b_1) = \frac{s}{\sqrt{S_{xx}}}$$
 
 **Izpeljava prvega dela.** Ker je $\sum u_i = 0$, je $b_1 = \sum u_iY_i/S_{xx}$. V to vstavimo model: konstanta $\beta_0$ odpade, $\sum u_ix_i = S_{xx}$, zato je $b_1 = \beta_1 + \sum u_i\varepsilon_i/S_{xx}$. Pričakovana vrednost drugega člena je $0$. Odmiki so neodvisni, zato se disperzije seštejejo: $\sigma^2\sum u_i^2/S_{xx}^2 = \sigma^2/S_{xx}$. Drugi del izreka navedemo brez dokaza. ∎
 
-Interval zaupanja za naklon je $b_1 \pm t_{n-2}\,\mathrm{SE}(b_1)$; tu $t_{n-2}$ pomeni kvantil za izbrano zaupanje, pri $95\,\%$ torej $t_{n-2;\,0{,}975}$. Domnevo $H_0\colon \beta_1 = 0$ (»linearnega trenda ni«) preizkusimo s $t = b_1/\mathrm{SE}(b_1)$.
+Interval zaupanja za naklon je $b_1 \pm t_{n-2}\,\mathrm{SE}(b_1)$; tu $t_{n-2}$ pomeni kvantil za izbrano zaupanje, pri $95\,\%$ torej $t_{n-2;\,0{,}975}$. Domnevo $H_0\colon \beta_1 = 0$ (»linearnega trenda ni«) preizkusimo s $t = b_1/\mathrm{SE}(b_1)$. Zavrnemo jo, če je $|t|$ večji od kvantila $t_{n-2}$; pri $\alpha = 0{,}05$ je to $t_{n-2;\,0{,}975}$.
 
 Pri smrekah je $\mathrm{SSE} = 128 - 284^2/672 \approx 7{,}98$, $s = \sqrt{7{,}98/6} \approx 1{,}15\,\mathrm{m}$ in $\mathrm{SE}(b_1) = 1{,}153/\sqrt{672} \approx 0{,}0445$. Kvantil je $t_{6;\,0{,}975} = 2{,}447$, zato je $95$-odstotni interval za naklon $0{,}423 \pm 0{,}109$, torej od $0{,}31$ do $0{,}53\,\mathrm{m/cm}$.
 
 :::premisli
 Dve skupini v istem sestoju izmerita po 20 smrek. Prva izbere premere od 28 do 36 cm, druga od 15 do 55 cm. Raztros višin okoli iste premice je pri obeh enak. Katera skupina bo naklon določila natančneje in kateri bo praviloma večji korelacijski koeficient?
 ---
-Obakrat druga. Njen $S_{xx}$ je večji, zato je standardna napaka $s/\sqrt{S_{xx}}$ manjša. Večji je tudi del razlik v višini, ki ga pojasni premica, zato je $r$ praviloma večji. Koeficient $r$ torej ni lastnost drevesne vrste, odvisen je tudi od razpona, ki smo ga izbrali. Pogoj je, da zveza po vsem širšem razponu ostane linearna.
+Obakrat druga. Njeni premeri so bolj razpršeni, zato je vsota kvadratov njihovih odmikov od povprečja, $S_{xx}$, večja in standardna napaka $s/\sqrt{S_{xx}}$ manjša. Večji je tudi del razlik v višini, ki ga pojasni premica, zato je $r$ praviloma večji. Koeficient $r$ torej ni lastnost drevesne vrste, odvisen je tudi od razpona, ki smo ga izbrali. Pogoj je, da zveza po vsem širšem razponu ostane linearna.
 :::
 
 ### Dva različna pasova
@@ -234,7 +234,7 @@ Konca sta spodaj, sredina zgoraj: to je lahko sled ukrivljenosti. Osem dreves je
 
 ### Pasti terenskih podatkov
 
-**Združene skupine.** Na dveh rastiščih smo na treh ploskvah izmerili gostoto dreves in njihov povprečni premer.
+**Združene skupine.** Na vsakem od dveh rastišč smo izbrali tri ploskve ter na vsaki izmerili gostoto dreves in njihov povprečni premer.
 
 :::risba graf
 opis: Šest ploskev. Revno rastišče: gostote 4, 5, 6 sto dreves na hektar in premeri 20, 18, 16 cm. Rodovitno rastišče: gostote 8, 9, 10 in premeri 30, 28, 26 cm. V vsaki skupini premer z gostoto pada, skupna črtkana premica pa raste.

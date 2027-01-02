@@ -1,0 +1,32 @@
+---
+izvirnik: 46a4923146c3
+avtor: AI
+stanje: osnutek
+---
+- Position of the kidneys
+  - retroperitoneal, T12 to L3
+  - the right one lower because of the liver
+- Structure of the kidney
+  - cortex, pyramids, papillae
+  - calyces, renal pelvis, hilum
+- Nephron
+  - glomerulus and Bowman's capsule
+  - the proximal tubule returns glucose
+  - loop of Henle, distal tubule, collecting duct
+- Two arterioles
+  - afferent, glomerulus, efferent
+  - high pressure drives filtration
+- Clearance
+  - $C = \frac{U\,Q_\mathrm{u}}{P}$
+  - inulin: $C = G \approx 125\,\mathrm{mL/min}$
+  - glucose in urine above $T_\mathrm{m}$
+- Urinary tract
+  - ureter with three constrictions
+  - bladder with the detrusor muscle
+  - urethra: female $4\,\mathrm{cm}$, male $20\,\mathrm{cm}$
+- Male reproductive organs
+  - testes, epididymis, vas deferens
+  - seminal vesicle, prostate
+- Female reproductive organs
+  - ovary, fallopian tube (fertilisation in the ampulla)
+  - uterus: endometrium, myometrium, perimetrium

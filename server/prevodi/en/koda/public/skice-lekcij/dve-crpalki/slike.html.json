@@ -1,0 +1,22 @@
+{
+"Skica: Kdo si izmenjuje energijo":"Sketch: Who exchanges energy",
+"<b class=\"ime\">Kdo si izmenjuje energijo</b>":"<b class=\"ime\">Who exchanges energy</b>",
+"Vsako gibanje črpalk je vsota dveh načinov. <b>Napovej:</b> A odmakneš za 10&nbsp;mm, B v isto smer za 5&nbsp;mm. Ali bo A med nihanjem spet skoraj obstala? Kateri način dobi več energije?":"Every motion of the pumps is a sum of two modes. <b>Predict:</b> you displace A by 10&nbsp;mm and B in the same direction by 5&nbsp;mm. Will A almost stop again during the oscillation? Which mode gets more energy?",
+"Povleci črpalki v začetno lego, nato ju spusti.":"Drag the pumps to their starting positions, then release them.",
+"Začetni odmik črpalke A":"Initial displacement of pump A",
+"Začetni odmik črpalke B":"Initial displacement of pump B",
+"<b>Po črpalkah:</b> odmik in energija":"<b>By pump:</b> displacement and energy",
+"<b>Isto gibanje po načinih</b>":"<b>The same motion by mode</b>",
+"Čas:":"Time:",
+"Togost cevi:":"Stiffness of the pipe:",
+"Spusti":"Release",
+"Samo A":"Only A",
+"Obe enako":"Both the same",
+"Nasprotno":"Opposite",
+"Frekvenca 1. načina":"Frequency of mode 1",
+"Frekvenca 2. načina":"Frequency of mode 2",
+"Čas prve selitve":"Time of the first transfer",
+"Vsa energija":"Total energy",
+"<b>Opazi:</b> meja med energijama načinov se s časom ne premakne. Določijo jo že začetna odmika in togost cevi. Med črpalkama se energija seli, kadar ju cev povezuje in sta vzbujena oba načina.":"<b>Notice:</b> the boundary between the energies of the modes does not move with time. It is set by the initial displacements and the stiffness of the pipe. Energy moves between the pumps whenever the pipe connects them and both modes are excited.",
+"Prvi način: črpalki se premikata skupaj. Drugi način: premikata se nasprotno. Odmik A je vsota odmikov obeh načinov, odmik B njuna razlika. Energija črpalke je kinetična energija skupaj z energijo njenih podstavkov. Črtkano: amplituda. Predvajanje je 10-krat upočasnjeno, premiki črpalk so močno povečani.":"First mode: the pumps move together. Second mode: they move in opposite directions. The displacement of A is the sum of the displacements of both modes, the displacement of B is their difference. The energy of a pump is its kinetic energy together with the energy of its mounts. Dashed: amplitude. Playback is slowed down 10 times, and the displacements of the pumps are greatly exaggerated."
+}

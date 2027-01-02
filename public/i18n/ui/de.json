@@ -1259,6 +1259,7 @@
   "sc.eq.ratio": "Verhältnis",
   "sc.eq.ratioHint": "Gib drei Zahlen ein und lass das Feld der Unbekannten leer (oder schreib x).",
   "sc.eq.ratioZero": "Dieses Verhältnis hat keine Lösung, weil durch 0 geteilt würde.",
+  "sc.eq.ratioAll": "Die Verhältnisgleichung gilt für jeden Wert der Unbekannten außer 0.",
   "sc.copy": "Kopieren",
   "sc.copied": "Kopiert",
   "sc.try": "Probier mal:",
@@ -1686,6 +1687,8 @@
   "sc.ode.hint": "Z. B. y' = y, y' = x − y, y'' = −y. Die Lösung ist numerisch.",
   "sc.ode.bad": "Die Anfangsbedingungen sind unvollständig.",
   "sc.ode.blowup": "Die Lösung geht bei x = {x} gegen unendlich.",
+  "sc.ode.pol": "Die Lösung existiert bei x ≈ {x} nicht: Sie geht gegen unendlich, oder die rechte Seite ist dort nicht definiert.",
+  "sc.ode.inexact": "Eine genauere Rechnung ergibt y({x}) ≈ {v}. Erhöhe die Anzahl der Schritte.",
   "sc.ode.chart": "Graph der Lösung",
   "sc.err.rep": "Wiederholte Messungen",
   "sc.err.prop": "Fehlerfortpflanzung",
@@ -2387,6 +2390,15 @@
   "tbk.pendingPractice": "Löse inzwischen ein paar Aufgaben oder frag den Tutor, der dir das Thema Schritt für Schritt erklärt.",
   "tbk.pendingAsk": "Inzwischen kann dir der Tutor das Thema Schritt für Schritt erklären.",
   "tbk.askTopic": "Frag den Tutor zu diesem Thema",
+  "tbk.tryIt": "Probiere es selbst: {title}",
+  "tbk.lockedDemo": "Experiment: {title}",
+  "tbk.hideFormula": "Formel ausblenden",
+  "tbk.nowWhat": "Wie geht es weiter?",
+  "tbk.unclear": "Noch nicht klar? Frag den Tutor",
+  "tbk.selHint": "Ist dir ein Teil nicht klar? Markiere ihn und tippe auf „Erklären“.",
+  "tbk.goals": "Ziele:",
+  "tbk.readAsk": "Ich habe die Lektion „{name}“ gelesen, aber es ist mir noch nicht ganz klar. Kannst du es mir auf andere Weise erklären?",
+  "tbk.tryAgain": "Versuch es noch einmal.",
   "tb.steps.next": "Weiter",
   "tb.steps.prev": "Zurück",
   "tb.steps.count": "Schritt {n} von {m}",
@@ -2528,6 +2540,10 @@
   "logout.zvezekUnsaved": {
     "one": "{n} Heftseite ist noch nicht in Evklid gespeichert. Beim Abmelden wird sie von diesem Gerät gelöscht. Trotzdem abmelden?",
     "other": "{n} Heftseiten sind noch nicht in Evklid gespeichert. Beim Abmelden werden sie von diesem Gerät gelöscht. Trotzdem abmelden?"
+  },
+  "logout.answersUnsaved": {
+    "one": "{n} Antwort ist noch nicht in Evklid gespeichert. Beim Abmelden wird sie von diesem Gerät gelöscht. Trotzdem abmelden?",
+    "other": "{n} Antworten sind noch nicht in Evklid gespeichert. Beim Abmelden werden sie von diesem Gerät gelöscht. Trotzdem abmelden?"
   },
   "guest.off": "Die Nutzung ohne Konto ist nicht mehr möglich. Erstelle ein Konto, um deinen Fortschritt zu behalten.",
   "games.e.diner": "Imbiss",

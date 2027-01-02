@@ -1,0 +1,33 @@
+---
+izvirnik: 2f3bf007d81e
+avtor: AI
+stanje: osnutek
+---
+- Lattice and cell
+  - lattice parameter $a$, $0.25$ to $0.5\,\mathrm{nm}$
+  - corner $\tfrac18$, face $\tfrac12$, centre $1$
+- BCC
+  - $2$ atoms, CN $8$, $a\sqrt3 = 4R$
+  - packing fraction $\frac{\pi\sqrt3}{8} \approx 0.68$
+  - α-Fe, Cr, W
+- FCC and HCP
+  - FCC: $4$ atoms, CN $12$, $a\sqrt2 = 4R$
+  - packing fraction $\frac{\pi}{3\sqrt2} \approx 0.74$
+  - ABCABC is FCC, ABAB is HCP
+- Allotropy of iron
+  - at $912\,^\circ\mathrm{C}$ from BCC to FCC
+  - austenite is not ferromagnetic
+- Density from structure
+  - $\rho = \frac{nM}{a^3 N_\mathrm{A}}$
+  - mistake: $a$ in nm instead of in cm
+  - in reverse: from $\rho$ you determine $n$ and the lattice
+- Point defects
+  - vacancies: $\frac{N_\mathrm{v}}{N} = e^{-Q_\mathrm{v}/(kT)}$, $T$ in kelvins
+  - substitutional and interstitial atoms
+- Dislocations
+  - edge: $\vec b$ perpendicular to the line
+  - screw: $\vec b$ parallel to the line
+  - slip makes plastic deformation possible
+- Grains and boundaries
+  - grain boundaries stop dislocations
+  - a fine grain means greater strength

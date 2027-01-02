@@ -5,6 +5,7 @@
 // generatorji nalog predmeta pa se naložijo šele z loadSubjects (lahek zagon, j 17. 11. 2026).
 import { PACK_FILES, importPack } from "./subjects/index.js";
 import { META } from "./subjects/meta.js";
+import { kljuc, razlicne } from "./enake.js";
 
 let DEC = ",";
 let LANG = "sl";
@@ -63,7 +64,8 @@ export function statement(q, v) {
 // število: decimalna vejica po jeziku, pravi minus, brez plavajočih ostankov
 export function fmt(x) {
   if (!Number.isFinite(x)) return String(x);
-  let s = String(Math.round(x * 1e6) / 1e6);
+  // toPrecision: brez ostankov pri velikih številih (8199999999999,999 namesto 8200000000000)
+  let s = String(Number((Math.round(x * 1e6) / 1e6).toPrecision(14)));
   if (s.includes("e")) s = x.toFixed(6).replace(/0+$/, "");
   return s.replace("-", M).replace(".", DEC);
 }
@@ -108,15 +110,19 @@ const deg = (x) => `${fmt(x)}°`;
 const pt = (x, y) => `(${fmt(x)}, ${fmt(y)})`;
 const vec = (...xs) => `(${xs.map(fmt).join(", ")})`;
 
+// Kako so zapisana števila v možnostih (decimalna vejica, tisočice) za primerjavo po vrednosti (enake.js).
+const zapis = () => ({ comma: LANG === "sl", groups: DEC === "." });
+
 // Sestavi nalogo: napačni odgovori brez podvajanja in brez pravilnega; manjkajoče doda fill().
 function mk(q, a, ws, fill) {
   const out = [];
-  const seen = new Set([a]);
+  const seen = new Set([kljuc(a, zapis())]);
   const add = (w) => {
     if (w == null) return;
     const s = String(w);
-    if (!seen.has(s) && s !== "NaN" && s !== "Infinity") {
-      seen.add(s);
+    const k = kljuc(s, zapis());
+    if (!seen.has(k) && s !== "NaN" && s !== "Infinity") {
+      seen.add(k);
       out.push(s);
     }
   };
@@ -160,7 +166,8 @@ const WORDS = {
   slope: ["naklon", "slope"],
   sol: ["rešitev", "solution"],
   scale: ["merilo", "scale factor"],
-  sides: ["kotnik", "-gon"],
+  sides: ["kotnik", "gon"],
+  regular: ["pravilni", "regular"],
   inner: ["notranji kot", "interior angle"],
   outer: ["zunanji kot", "exterior angle"],
   diag: ["diagonale", "diagonals"],
@@ -174,7 +181,11 @@ const w = (k, vars = {}) => WORDS[k][LANG === "sl" ? 0 : 1].replace(/\{(\w+)\}/g
 // ---------- pojmi ----------
 // [id, področje, leto šolanja, ime sl, ime en, gen]
 const C = [];
-const def = (id, area, year, sl, en, gen) => C.push({ id, area, year, name: { sl, en }, gen });
+const def = (id, area, year, sl, en, gen) => C.push({ id, area, year, name: { sl, en }, gen: (tier) => razlicne(() => gen(tier), zapis) });
+
+// Pojem z več temami učne poti: naloga pove, katero uči (indeks v LESSONS[pojem], lessons.js), da se napaka zapiše pri
+// pravi temi (AUDIT-364, AUDIT-375).
+const zaTemo = (i, q) => ({ ...q, tema: i });
 
 // ===== ARITMETIKA =====
 def("add", "ar", 1, "Seštevanje", "Addition", (t) => {
@@ -273,20 +284,20 @@ def("prime", "nt", 6, "Praštevila", "Prime numbers", (t) => {
   };
   return mk(w("prime"), fmt(p), [fake(), fake(), fake()], fake);
 });
-def("gcd", "nt", 6, "Največji skupni delitelj", "Greatest common divisor", (t) => {
+def("gcd", "nt", 6, "Največji skupni delitelj", "Highest common factor", (t) => {
   const g = R(2, t === 1 ? 6 : 15), a = g * R(2, t === 3 ? 12 : 6);
   let b;
   do b = g * R(2, t === 3 ? 12 : 6); while (b === a);
   const G = gcd(a, b);
-  const lbl = LANG === "sl" ? "D" : "gcd";
+  const lbl = LANG === "sl" ? "D" : LANG === "en" ? "HCF" : "gcd";
   return num(`${lbl}(${a}, ${b})`, G, [lcm(a, b), G * 2, G / 2 === Math.round(G / 2) ? G / 2 : G + 1, Math.min(a, b)]);
 });
-def("lcm", "nt", 6, "Najmanjši skupni večkratnik", "Least common multiple", (t) => {
+def("lcm", "nt", 6, "Najmanjši skupni večkratnik", "Lowest common multiple", (t) => {
   const a = R(2, t === 1 ? 8 : t === 2 ? 15 : 30);
   let b;
   do b = R(2, t === 1 ? 8 : t === 2 ? 15 : 30); while (b === a);
   const L = lcm(a, b);
-  const lbl = LANG === "sl" ? "v" : "lcm";
+  const lbl = LANG === "sl" ? "v" : LANG === "en" ? "LCM" : "lcm";
   return num(`${lbl}(${a}, ${b})`, L, [a * b === L ? L * 2 : a * b, gcd(a, b), L + a]);
 });
 def("divrule", "nt", 6, "Pravila deljivosti", "Divisibility rules", (t) => {
@@ -438,9 +449,10 @@ def("prop", "fr", 7, "Premo in obratno sorazmerje", "Direct and inverse proporti
   const x1 = R(2, 9), k = R(2, 9);
   let x2;
   do x2 = R(2, 12); while (x2 === x1);
-  if (t === 1 || (t === 3 && Math.random() < 0.5)) return num(`y = k·x: ${pt(x1, k * x1)}, (${x2}, ?)`, k * x2, [(k * x1 * x1) / x2, k * x1 + x2 - x1, k + x2]);
+  // tema 0 premo, 1 obratno (AUDIT-364)
+  if (t === 1 || (t === 3 && Math.random() < 0.5)) return zaTemo(0, num(`y = k·x: ${pt(x1, k * x1)}, (${x2}, ?)`, k * x2, [(k * x1 * x1) / x2, k * x1 + x2 - x1, k + x2]));
   const prod = x1 * k * x2;
-  return num(`x·y = k: ${pt(x1, k * x2)}, (${x2}, ?)`, k * x1, [k * x2 * x2 / x1, k * x2 + x2 - x1, prod]);
+  return zaTemo(1, num(`x·y = k: ${pt(x1, k * x2)}, (${x2}, ?)`, k * x1, [k * x2 * x2 / x1, k * x2 + x2 - x1, prod]));
 });
 
 // ===== POTENCE IN KORENI =====
@@ -666,18 +678,18 @@ def("slope", "fn", 9, "Naklon premice", "Slope of a line", (t) => {
 def("intercept", "fn", 9, "Ničla in začetna vrednost", "Zero and intercept", (t) => {
   const a = R0(-6, 6), x0 = R(-8, 8);
   const b = -a * x0;
-  if (t === 1) return num(`f(x) = ${lin(a, b)}; f(0)`, b, [x0, -b, a]);
-  if (t === 2) return xeq(`f(x) = ${lin(a, b)}; ${w("zero")}`, x0, [-x0, b, b / -a === x0 ? a : b]);
+  if (t === 1) return zaTemo(0, num(`f(x) = ${lin(a, b)}; f(0)`, b, [x0, -b, a]));
+  if (t === 2) return zaTemo(1, xeq(`f(x) = ${lin(a, b)}; ${w("zero")}`, x0, [-x0, b, b / -a === x0 ? a : b]));
   let d = R(2, 4), n = R0(-9, 9);
   if (n % d === 0) n += 1;
-  return mk(`f(x) = ${lin(d, n)}; ${w("zero")}`, `x = ${fr(-n, d)}`, [`x = ${fr(n, d)}`, `x = ${fr(-d, n)}`, `x = ${fmt(-n)}`], () => `x = ${fr(R0(-9, 9), d)}`);
+  return zaTemo(1, mk(`f(x) = ${lin(d, n)}; ${w("zero")}`, `x = ${fr(-n, d)}`, [`x = ${fr(n, d)}`, `x = ${fr(-d, n)}`, `x = ${fmt(-n)}`], () => `x = ${fr(R0(-9, 9), d)}`));
 });
 def("line_eq", "fn", 9, "Enačba premice", "Equation of a line", (t) => {
   const k = R0(-5, 5), n = R(-9, 9), x1 = R(-4, 4), x2 = x1 + R(1, 4);
   const ln = (a, b) => `y = ${lin(a, b)}`;
-  if (t === 1) return mk(`k = ${fmt(k)}, n = ${fmt(n)}`.replace("k =", LANG === "sl" ? "k =" : "m =").replace("n =", LANG === "sl" ? "n =" : "c ="), ln(k, n), [ln(n, k), ln(k, -n), ln(-k, n)], () => ln(R0(-5, 5), R(-9, 9)));
-  if (t === 2) return mk(`k = ${fmt(k)}, ${pt(x1, k * x1 + n)}`.replace("k =", LANG === "sl" ? "k =" : "m ="), ln(k, n), [ln(k, k * x1 + n), ln(k, -n), ln(-k, n + 2 * k * x1)], () => ln(k, R(-12, 12)));
-  return mk(`${pt(x1, k * x1 + n)}, ${pt(x2, k * x2 + n)}`, ln(k, n), [ln(-k, n), ln(k, -n), ln(n, k)], () => ln(R0(-5, 5), R(-9, 9)));
+  if (t === 1) return zaTemo(0, mk(`k = ${fmt(k)}, n = ${fmt(n)}`.replace("k =", LANG === "sl" ? "k =" : "m =").replace("n =", LANG === "sl" ? "n =" : "c ="), ln(k, n), [ln(n, k), ln(k, -n), ln(-k, n)], () => ln(R0(-5, 5), R(-9, 9))));
+  if (t === 2) return zaTemo(1, mk(`k = ${fmt(k)}, ${pt(x1, k * x1 + n)}`.replace("k =", LANG === "sl" ? "k =" : "m ="), ln(k, n), [ln(k, k * x1 + n), ln(k, -n), ln(-k, n + 2 * k * x1)], () => ln(k, R(-12, 12))));
+  return zaTemo(1, mk(`${pt(x1, k * x1 + n)}, ${pt(x2, k * x2 + n)}`, ln(k, n), [ln(-k, n), ln(k, -n), ln(n, k)], () => ln(R0(-5, 5), R(-9, 9))));
 });
 def("quad_vertex", "fn", 10, "Teme parabole", "Vertex of a parabola", (t) => {
   const p = R(-6, 6), q = R(-9, 9), a = t === 1 ? 1 : R0(-3, 3);
@@ -727,9 +739,9 @@ def("domain", "fn", 10, "Definicijsko območje", "Domain of a function", (t) => 
   const a = R0(-9, 9);
   const as = a < 0 ? `+ ${-a}` : `${M} ${a}`;
   const iv = (l, x, r) => `${l}${x}${r}`;
-  if (t === 1) return mk(`f(x) = √(x ${as})`, iv("[", `${fmt(a)}, ∞`, ")"), [iv("(", `${fmt(a)}, ∞`, ")"), iv("[", `${fmt(-a)}, ∞`, ")"), iv("(−∞, ", fmt(a), "]"), iv("(", `${fmt(a)}, ∞`, ")") === iv("[", `${fmt(-a)}, ∞`, ")") ? "ℝ" : "ℝ"], () => null);
-  if (t === 2) return mk(`f(x) = ln(x ${as})`, iv("(", `${fmt(a)}, ∞`, ")"), [iv("[", `${fmt(a)}, ∞`, ")"), iv("(", `${fmt(-a)}, ∞`, ")"), "ℝ", iv("(−∞, ", fmt(a), ")")], () => null);
-  return mk(`f(x) = 1 / (x ${as})`, `ℝ \\ {${fmt(a)}}`, [`ℝ \\ {${fmt(-a)}}`, `(${fmt(a)}, ∞)`, "ℝ", `ℝ \\ {0}`], () => null);
+  if (t === 1) return zaTemo(0, mk(`f(x) = √(x ${as})`, iv("[", `${fmt(a)}, ∞`, ")"), [iv("(", `${fmt(a)}, ∞`, ")"), iv("[", `${fmt(-a)}, ∞`, ")"), iv("(−∞, ", fmt(a), "]"), iv("(", `${fmt(a)}, ∞`, ")") === iv("[", `${fmt(-a)}, ∞`, ")") ? "ℝ" : "ℝ"], () => null));
+  if (t === 2) return zaTemo(1, mk(`f(x) = ln(x ${as})`, iv("(", `${fmt(a)}, ∞`, ")"), [iv("[", `${fmt(a)}, ∞`, ")"), iv("(", `${fmt(-a)}, ∞`, ")"), "ℝ", iv("(−∞, ", fmt(a), ")")], () => null));
+  return zaTemo(2, mk(`f(x) = 1 / (x ${as})`, `ℝ \\ {${fmt(a)}}`, [`ℝ \\ {${fmt(-a)}}`, `(${fmt(a)}, ∞)`, "ℝ", `ℝ \\ {0}`], () => null));
 });
 
 // ===== GEOMETRIJA =====
@@ -754,8 +766,8 @@ def("angles_lines", "ge", 6, "Sokoti, sovršni in sosednji koti", "Angles on lin
 def("polygon_angle", "ge", 8, "Koti v mnogokotniku", "Angles in polygons", (t) => {
   const n = pick([3, 4, 5, 6, 8, 9, 10, 12]);
   if (t === 1) return num(`n = ${n}: Σ = ?°`, (n - 2) * 180, [n * 180, (n - 1) * 180, 360]);
-  if (t === 2) return num(`${n}-${w("sides")}: ${w("inner")} = ?°`, ((n - 2) * 180) / n, [360 / n, (n * 180) / n, 180 - 360 / n + 10]);
-  return Math.random() < 0.5 ? num(`${n}-${w("sides")}: ${w("outer")} = ?°`, 360 / n, [((n - 2) * 180) / n, 180 / n, 360 / (n - 1)]) : num(`${n}-${w("sides")}: ${w("diag")}`, (n * (n - 3)) / 2, [n * (n - 3), n - 3, (n * (n - 1)) / 2]);
+  if (t === 2) return num(`${w("regular")} ${n}-${w("sides")}: ${w("inner")} = ?°`, ((n - 2) * 180) / n, [360 / n, (n * 180) / n, 180 - 360 / n + 10]);
+  return Math.random() < 0.5 ? num(`${w("regular")} ${n}-${w("sides")}: ${w("outer")} = ?°`, 360 / n, [((n - 2) * 180) / n, 180 / n, 360 / (n - 1)]) : num(`${n}-${w("sides")}: ${w("diag")}`, (n * (n - 3)) / 2, [n * (n - 3), n - 3, (n * (n - 1)) / 2]);
 });
 def("perimeter", "ge", 5, "Obseg likov", "Perimeter", (t) => {
   const a = R(2, 20), b = R(2, 20), c = R(2, 20);
@@ -767,16 +779,16 @@ def("perimeter", "ge", 5, "Obseg likov", "Perimeter", (t) => {
 def("area", "ge", 6, "Ploščina likov", "Area of shapes", (t) => {
   const a = R(2, 15), b = R(2, 15), h = R(2, 12);
   const H = LANG === "sl" ? "v" : "h";
-  if (t === 1) return num(`${w("area")}: ▭ ${a} × ${b}`, a * b, [2 * (a + b), a + b, a * b * 2]);
+  if (t === 1) return zaTemo(0, num(`${w("area")}: ▭ ${a} × ${b}`, a * b, [2 * (a + b), a + b, a * b * 2]));
   if (t === 2) {
     const aa = 2 * a;
     return pick([
-      () => num(`${w("area")}: △ a = ${aa}, ${H} = ${h}`, (aa * h) / 2, [aa * h, aa + h, aa * h / 4]),
-      () => num(`${w("area")}: ▱ a = ${a}, ${H} = ${h}`, a * h, [(a * h) / 2, 2 * (a + h), a + h]),
+      () => zaTemo(1, num(`${w("area")}: △ a = ${aa}, ${H} = ${h}`, (aa * h) / 2, [aa * h, aa + h, aa * h / 4])),
+      () => zaTemo(2, num(`${w("area")}: ▱ a = ${a}, ${H} = ${h}`, a * h, [(a * h) / 2, 2 * (a + h), a + h])),
     ])();
   }
   const c = a + 2 * R(1, 4);
-  return num(`${w("area")}: ⏢ a = ${c}, c = ${a}, ${H} = ${h}`, ((a + c) * h) / 2, [(a + c) * h, c * h, a * c * h / 2]);
+  return zaTemo(2, num(`${w("area")}: ⏢ a = ${c}, c = ${a}, ${H} = ${h}`, ((a + c) * h) / 2, [(a + c) * h, c * h, a * c * h / 2]));
 });
 def("circle", "ge", 8, "Krog: obseg in ploščina", "Circles", (t) => {
   const r = R(1, 12);
@@ -799,19 +811,19 @@ def("pyth", "ge", 8, "Pitagorov izrek", "Pythagoras' theorem", (t) => {
 });
 def("volume", "ge", 8, "Prostornina teles", "Volume", (t) => {
   const a = R(2, 10), b = R(2, 10), c = R(2, 10), r = R(1, 6), h = R(2, 12);
-  if (t === 1) return num(`${w("volume")}: ⬛ a = ${a}`, a ** 3, [6 * a * a, 3 * a, a * a]);
-  if (t === 2) return num(`${w("volume")}: ${a} × ${b} × ${c}`, a * b * c, [2 * (a * b + b * c + a * c), a + b + c, a * b]);
+  if (t === 1) return zaTemo(0, num(`${w("volume")}: ⬛ a = ${a}`, a ** 3, [6 * a * a, 3 * a, a * a]));
+  if (t === 2) return zaTemo(0, num(`${w("volume")}: ${a} × ${b} × ${c}`, a * b * c, [2 * (a * b + b * c + a * c), a + b + c, a * b]));
   const pi = (k) => (k === 1 ? "π" : `${fmt(k)}π`);
   return Math.random() < 0.5
-    ? mk(`${w("volume")}: ⌭ r = ${r}, ${LANG === "sl" ? "v" : "h"} = ${h}`, pi(r * r * h), [pi(2 * r * h), pi(r * h), pi((r * r * h) / 3) === pi(r * r * h) ? pi(r * r) : pi(Math.round((r * r * h) / 3))], () => pi(R(1, 400)))
-    : mk(`${w("volume")}: ◬ r = ${r}, ${LANG === "sl" ? "v" : "h"} = ${3 * h}`, pi(r * r * h), [pi(3 * r * r * h), pi(r * 3 * h), pi(2 * r * 3 * h)], () => pi(R(1, 400)));
+    ? zaTemo(1, mk(`${w("volume")}: ⌭ r = ${r}, ${LANG === "sl" ? "v" : "h"} = ${h}`, pi(r * r * h), [pi(2 * r * h), pi(r * h), pi((r * r * h) / 3) === pi(r * r * h) ? pi(r * r) : pi(Math.round((r * r * h) / 3))], () => pi(R(1, 400))))
+    : zaTemo(2, mk(`${w("volume")}: ◬ r = ${r}, ${LANG === "sl" ? "v" : "h"} = ${3 * h}`, pi(r * r * h), [pi(3 * r * r * h), pi(r * 3 * h), pi(2 * r * 3 * h)], () => pi(R(1, 400))));
 });
 def("surface", "ge", 9, "Površina teles", "Surface area", (t) => {
   const a = R(2, 10), b = R(2, 10), c = R(2, 10);
-  if (t === 1) return num(`${w("surface")}: ⬛ a = ${a}`, 6 * a * a, [a ** 3, 4 * a * a, 12 * a]);
-  if (t === 2) return num(`${w("surface")}: ${a} × ${b} × ${c}`, 2 * (a * b + b * c + a * c), [a * b * c, a * b + b * c + a * c, 4 * (a + b + c)]);
+  if (t === 1) return zaTemo(0, num(`${w("surface")}: ⬛ a = ${a}`, 6 * a * a, [a ** 3, 4 * a * a, 12 * a]));
+  if (t === 2) return zaTemo(0, num(`${w("surface")}: ${a} × ${b} × ${c}`, 2 * (a * b + b * c + a * c), [a * b * c, a * b + b * c + a * c, 4 * (a + b + c)]));
   const r = R(1, 6);
-  return mk(`${w("surface")}: ● r = ${r}`, `${fmt(4 * r * r)}π`, [`${fr(4 * r ** 3, 3).replace(/^(.+\/.+)$/, "($1)")}π`, `${fmt(2 * r * r)}π`, `${fmt(4 * r)}π`], () => `${R(2, 150)}π`);
+  return zaTemo(1, mk(`${w("surface")}: ● r = ${r}`, `${fmt(4 * r * r)}π`, [`${fr(4 * r ** 3, 3).replace(/^(.+\/.+)$/, "($1)")}π`, `${fmt(2 * r * r)}π`, `${fmt(4 * r)}π`], () => `${R(2, 150)}π`));
 });
 def("similar", "ge", 9, "Podobnost likov", "Similar shapes", (t) => {
   const k = R(2, 5), a = R(2, 9), b = R(2, 9);
@@ -846,8 +858,8 @@ def("units", "ge", 5, "Pretvarjanje enot", "Unit conversion", (t) => {
   const v = t === 1 ? R(1, 9) : R(11, 99) / 10;
   const r = (v * (f1 / f2) ** p);
   const u = (s) => (p === 1 ? s : s + sup(p));
-  if (Math.random() < 0.5) return num(`${fmt(v)} ${u(u1)} = ? ${u(u2)}`, r, [v * (f1 / f2) * (p > 1 ? 10 : 10), v * (f1 / f2) ** p / 10, v * (f1 / f2) ** p * 10].map((x) => Math.round(x * 1e6) / 1e6));
-  return num(`${fmt(r)} ${u(u2)} = ? ${u(u1)}`, v, [v * 10, v / 10, r * 10]);
+  if (Math.random() < 0.5) return zaTemo(p - 1, num(`${fmt(v)} ${u(u1)} = ? ${u(u2)}`, r, [v * (f1 / f2) * (p > 1 ? 10 : 10), v * (f1 / f2) ** p / 10, v * (f1 / f2) ** p * 10].map((x) => Math.round(x * 1e6) / 1e6)));
+  return zaTemo(p - 1, num(`${fmt(r)} ${u(u2)} = ? ${u(u1)}`, v, [v * 10, v / 10, r * 10]));
 });
 
 // ===== TRIGONOMETRIJA =====
@@ -1083,7 +1095,8 @@ def("der_power", "an", 12, "Odvod potence", "Power rule", (t) => {
   const n = R(2, 9), c = t === 1 ? 1 : R0(-9, 9);
   if (t === 3 && Math.random() < 0.5) {
     const p = pick([[1, 2], [3, 2], [-1, 1], [-2, 1]]);
-    if (p[1] === 1) return mk(`(x${sup(p[0])})′`, `${fmt(p[0])}x${sup(p[0] - 1)}`, [`${fmt(p[0])}x${sup(p[0] + 1)}`, `x${sup(p[0] - 1)}`, `${fmt(-p[0])}x${sup(p[0] - 1)}`], () => null);
+    // pri x⁻¹ bi bila »x⁻²« in »1x⁻²« ista možnost (AUDIT-355), zato nepopravljen eksponent
+    if (p[1] === 1) return mk(`(x${sup(p[0])})′`, `${fmt(p[0])}x${sup(p[0] - 1)}`, [`${fmt(p[0])}x${sup(p[0] + 1)}`, p[0] === -1 ? `${fmt(p[0])}x${sup(p[0])}` : `x${sup(p[0] - 1)}`, `${fmt(-p[0])}x${sup(p[0] - 1)}`], () => null);
     return mk(p[0] === 1 ? `(√x)′` : `(x√x)′`, p[0] === 1 ? "1 / (2√x)" : "3√x / 2", p[0] === 1 ? ["2√x", "1 / √x", "√x / 2"] : ["2√x / 3", "√x", "3x / 2"], () => null);
   }
   return mk(`(${poly([c, 0].concat(Array(n - 1).fill(0)))})′`, poly([c * n].concat(Array(n - 1).fill(0))), [poly([c * n].concat(Array(n).fill(0))), poly([c].concat(Array(n - 1).fill(0))), poly([c * (n - 1)].concat(Array(n - 1).fill(0)))], () => poly([c * n + R0(-3, 3)].concat(Array(n - 1).fill(0))));
@@ -1142,9 +1155,9 @@ def("der_prod", "an", 12, "Odvod produkta in kvocienta", "Product and quotient r
 });
 def("der_value", "an", 12, "Odvod v točki in tangenta", "Derivative at a point", (t) => {
   const a = R0(-3, 3), b = R(-6, 6), c = R(-9, 9), x = R(-3, 3);
-  if (t < 3) return num(`f(x) = ${poly([a, b, c])}; f′(${fmt(x)})`, 2 * a * x + b, [a * x * x + b * x + c, a * x + b, 2 * a * x]);
+  if (t < 3) return zaTemo(0, num(`f(x) = ${poly([a, b, c])}; f′(${fmt(x)})`, 2 * a * x + b, [a * x * x + b * x + c, a * x + b, 2 * a * x]));
   const d = R0(-2, 2);
-  return num(`${w("tangent")}: y = ${poly([d, a, b, c])}, x = ${fmt(x)}`, 3 * d * x * x + 2 * a * x + b, [d * x ** 3 + a * x * x + b * x + c, 3 * d * x + 2 * a + b, 3 * d * x * x + 2 * a * x]);
+  return zaTemo(1, num(`${w("tangent")}: y = ${poly([d, a, b, c])}, x = ${fmt(x)}`, 3 * d * x * x + 2 * a * x + b, [d * x ** 3 + a * x * x + b * x + c, 3 * d * x + 2 * a + b, 3 * d * x * x + 2 * a * x]));
 });
 def("extrema", "an", 12, "Ekstremi funkcij", "Extrema", (t) => {
   const p = R(-6, 6), q = R(-9, 9), a = t === 1 ? 1 : pick([1, -1, 2, -2]);
@@ -1285,7 +1298,7 @@ for (const key of Object.keys(PACK_FILES)) {
       gen: (tier) => {
         const c = GENS.get(id);
         if (!c) throw new Error(`games: pack for ${id} not loaded`);
-        return c.gen(tier, CTX);
+        return razlicne(() => c.gen(tier, CTX), zapis);
       },
     });
 }

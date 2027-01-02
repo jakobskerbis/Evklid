@@ -1,0 +1,32 @@
+---
+izvirnik: 2f07e066640a
+avtor: AI
+stanje: osnutek
+---
+- Stability of benzene
+  - hydrogenation $208$ instead of $360\,\text{kJ/mol}$
+  - resonance stabilisation $152\,\text{kJ/mol}$
+  - all C–C bonds $139\,\text{pm}$
+- Hückel's rule
+  - cyclic, planar, a closed system of $p$ orbitals
+  - $4n + 2$ $\pi$ electrons: aromatic
+  - $4n$ electrons: antiaromatic
+- Justification with MOs
+  - $E_k = \alpha + 2\beta\cos\dfrac{2\pi k}{N}$
+  - benzene: delocalisation energy $2\beta$
+- Counting π electrons
+  - pyrrole: the N pair counts, $4 + 2$
+  - pyridine: the N pair does not count
+  - $\text{C}^+$ contributes $0$, $\text{C}^-$ $2$
+- Electrophilic aromatic substitution
+  - slowly the arenium ion, then $-\text{H}^+$
+  - substitution restores aromaticity
+  - mistake: “benzene adds like an alkene”
+- Five reactions
+  - $\text{Br}_2/\text{FeBr}_3$, $\text{HNO}_3/\text{H}_2\text{SO}_4$, $\text{SO}_3$
+  - F.–C. alkylation: rearrangements, polyalkylation
+  - acylation, then reduction: a straight chain
+- Directing effects
+  - $-\text{OH}$, $-\text{NH}_2$, alkyl: ortho/para, faster
+  - $-\text{NO}_2$, $-\text{COR}$: meta, slower
+  - halogens: ortho/para, but slower

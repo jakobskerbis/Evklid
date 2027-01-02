@@ -108,7 +108,7 @@ $A' = Q_1 - Q_2$, $\eta = \dfrac{A'}{Q_1}$, $\eta_C = 1 - \dfrac{T_2}{T_1}$, $\D
 2. Izkoristek je delež prejete toplote, ki postane delo: $\eta = 0{,}60/2{,}0 = 0{,}30 = 30\,\%$.
 3. $\eta_C = 1 - 300/600 = 0{,}50 = 50\,\%$. Stroj torej ne krši drugega zakona, je pa nepovraten.
 4. Topli rezervoar izgubi entropijo $2000\,\mathrm{J}/600\,\mathrm{K} \approx 3{,}33\,\mathrm{J/K}$, hladni jo pridobi $1400\,\mathrm{J}/300\,\mathrm{K} \approx 4{,}67\,\mathrm{J/K}$. Delovna snov je po ciklu v začetnem stanju ($\Delta S = 0$).
-5. $\Delta S = -3{,}33\,\mathrm{J/K} + 4{,}67\,\mathrm{J/K} \approx +1{,}33\,\mathrm{J/K}$.
+5. $\Delta S = -3{,}33\,\mathrm{J/K} + 4{,}67\,\mathrm{J/K} \approx +1{,}33\,\mathrm{J/K}$ (računano z nezaokroženima vrednostma).
 6. Odgovor: stroj v enem ciklu opravi $0{,}60\,\mathrm{kJ}$ dela z izkoristkom $30\,\%$, kar je manj od Carnotovega izkoristka $50\,\%$; entropija rezervoarjev se v vsakem ciklu poveča za približno $1{,}33\,\mathrm{J/K}$.
 
 ### Primer 2

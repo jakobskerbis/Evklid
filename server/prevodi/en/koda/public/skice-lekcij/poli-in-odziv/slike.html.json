@@ -1,0 +1,20 @@
+{
+"Skica: Premakni pol, poglej odziv":"Sketch: Move a pole, watch the response",
+"<b class=\"ime\">Premakni pol, poglej odziv</b>":"<b class=\"ime\">Move a pole, watch the response</b>",
+"Na mizo merilnega stroja v hipu pritisne sila, ki jo na koncu odmakne za 5 mm. <b>Napovej:</b> kam moraš premakniti pola, da se bo miza umirila dvakrat hitreje, prenihaj pa bo ostal enak?":"A force suddenly presses on the table of a measuring machine and in the end displaces it by 5 mm. <b>Predict:</b> where do you have to move the poles so that the table settles twice as fast while the overshoot stays the same?",
+"Povleci zgornji križec, spodnji mu sledi.":"Drag the upper cross; the lower one follows it.",
+"Zgornji pol: puščici levo in desno spreminjata realni del, gor in dol imaginarni del":"Upper pole: the left and right arrow keys change the real part, up and down the imaginary part",
+"3. primer":"Example 3",
+"Dvakrat dlje":"Twice as far",
+"Na osi":"On the axis",
+"Realni del:":"Real part:",
+"Imaginarni del:":"Imaginary part:",
+"Pola v s⁻¹":"Poles in s⁻¹",
+"Razmernik dušenja ζ":"Damping ratio ζ",
+"Prvi vrh ob času":"First peak at time",
+"Prenihaj":"Overshoot",
+"Umiritveni čas z grafa (±2 %)":"Settling time from the graph (±2 %)",
+"Ocena 4/σ":"Estimate 4/σ",
+"<b>Opazi:</b> na črtkanem poltraku iz izhodišča je prenihaj ves čas enak. Navpični premik spreminja, kako hitro miza niha, vodoravni, kako hitro nihanje zamre. Na imaginarni osi ne zamre več, desno od nje raste.":"<b>Notice:</b> on the dashed ray from the origin the overshoot is the same all the time. A vertical shift changes how fast the table oscillates, a horizontal one how fast the oscillation dies away. On the imaginary axis it no longer dies away; to the right of it, it grows.",
+"Pikčasto pri odzivu: ovojnica s členom <i>e</i><sup>−σ<i>t</i></sup>, zeleni pas: ±2 % okoli končne vrednosti. Sila je vsakič izbrana tako, da je ravnovesna lega 5 mm. V desno polovico pride miza le, če jo poganja napačno nastavljen regulator. Blizu realne osi je umiritveni čas daljši od ocene 4/σ.":"Dotted in the response: the envelope with the term <i>e</i><sup>−σ<i>t</i></sup>; green band: ±2 % around the final value. The force is always chosen so that the equilibrium position is 5 mm. The table can only reach the right half if it is driven by a badly tuned controller. Near the real axis the settling time is longer than the estimate 4/σ."
+}

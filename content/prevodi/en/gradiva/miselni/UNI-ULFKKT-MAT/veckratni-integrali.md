@@ -1,0 +1,33 @@
+---
+izvirnik: 6ea0d9a49b58
+avtor: AI
+stanje: osnutek
+---
+- Double integral
+  - limit of the Riemann sums $\sum f(x_i^*, y_j^*)\, \Delta A_{ij}$
+  - $f \ge 0$: volume under the graph
+  - a density in $\mathrm{kg/m^2}$ gives mass
+- Fubini's theorem
+  - $\iint_P f\, dA = \int_a^b \int_c^d f\, dy\, dx$
+  - in the inner integral the other variable is a constant
+- General regions
+  - type I: $\varphi_1(x) \le y \le \varphi_2(x)$
+  - the limits of the outer integral are constants
+  - changing the order: first draw the region
+- Applications
+  - area $S(D) = \iint_D 1\, dA$
+  - mass $m = \iint_D \sigma\, dA$, centroid $x_T = \frac{1}{m}\iint_D x\,\sigma\, dA$
+- Triple integral
+  - $V = \iiint_T 1\, dV$, $m = \iiint_T \rho\, dV$
+  - amount of substance $n = \iiint_T c\, dV$
+- Jacobian determinant
+  - $dx\, dy = |J|\, du\, dv$
+  - mistake: forgetting the factor $|J|$
+- Polar and cylindrical coordinates
+  - $dA = r\, dr\, d\varphi$
+  - $dV = r\, dr\, d\varphi\, dz$
+  - paraboloid $z = 4 - r^2$: $V = 8\pi$
+- Spherical coordinates
+  - $dV = r^2 \sin\vartheta\, dr\, d\vartheta\, d\varphi$
+  - sphere: $V = \frac{4}{3}\pi R^3$
+  - only $r$: $dV = 4\pi r^2\, dr$

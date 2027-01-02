@@ -1,0 +1,14 @@
+{
+"ni toka":"no current",
+"⟨1⟩ ovojev (ena narisana zanka = 25 ovojev)":"⟨1⟩ turns (one drawn loop = 25 turns)",
+"sponke":"paper clips",
+"Kompas: premikaj ga s puščicami":"Compass: move it with the arrow keys",
+"⟨1⟩<p>Tuljava s tokom je <b>elektromagnet</b>: zunaj ima polje kot paličasti magnet, v notranjosti je polje skoraj homogeno in teče od S k N. Pravilo desne roke: prsti kažejo smer toka po ovojih (oranžne puščice), palec kaže proti N. Ko obrneš tok, se pola zamenjata. ⟨2⟩</p><p class=\"muted\">Več ovojev in večji tok pomenita močnejši magnet (več silnic, pritegne več sponk). Železno jedro polje še močno poveča. Formula velja za dolgo tuljavo.</p>":"⟨1⟩<p>A coil carrying a current is an <b>electromagnet</b>: outside it the field is like that of a bar magnet, inside it the field is almost uniform and runs from S to N. Right-hand rule: your fingers show the direction of the current in the turns (orange arrows), your thumb points to N. When you reverse the current, the poles swap. ⟨2⟩</p><p class=\"muted\">More turns and a larger current mean a stronger magnet (more field lines, more paper clips attracted). An iron core makes the field much stronger still. The formula holds for a long coil.</p>",
+"Zdaj ni toka: tuljava ni magnet, kompas kaže proti severu.":"There is no current now: the coil is not a magnet and the compass points north.",
+"<p>Magnetne silnice zunaj magneta tečejo od severnega pola (N) k južnemu (S), v magnetu pa nazaj od S k N: so <b>sklenjene</b>. Severni (rdeči) konec kompasove igle kaže v smeri polja.</p><p class=\"muted\">Kjer so silnice gostejše, je polje močnejše: ob polih. Povleci kompas okoli magneta. Tudi Zemlja je velik magnet: kompas kaže proti geografskemu severu, kjer je južni magnetni pol.</p>":"<p>Outside the magnet, the field lines run from the north pole (N) to the south pole (S), and inside the magnet back from S to N: they are <b>closed loops</b>. The north (red) end of the compass needle points in the direction of the field.</p><p class=\"muted\">Where the field lines are closer together, the field is stronger: near the poles. Drag the compass around the magnet. The Earth is a large magnet too: a compass points towards the geographic north, where the magnetic south pole is.</p>",
+"pokaži mrežo kompasov":"show a grid of compasses",
+"tok I":"current I",
+"število ovojev":"number of turns",
+"Obrni smer toka. Kaj se zgodi s kompasom?":"Reverse the current. What happens to the compass?",
+"Kam kaže kompas tik ob sredini magneta?":"Which way does the compass point right next to the middle of the magnet?"
+}

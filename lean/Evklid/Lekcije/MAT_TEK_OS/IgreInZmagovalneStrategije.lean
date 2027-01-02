@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-TEK-OS/igre-in-zmagovalne-strategije.md
-sha256: 46244cb5bce780eb692b7c642b5e2326bb480c0789e71b0289dc7584d4a075b7
+sha256: fbee95d00c76e813da9151cb5db03f00a7e1b750c24b0db04882e0c875cee6b1
 Model: igra je relacija `r a b` (iz položaja a gre ena poteza v b); `zadnjiIzgubi` pove, ali tisti, ki naredi zadnjo potezo,
 izgubi (`True`) ali zmaga (`False`). `Dobi r z a` (položaj Z) pomeni, da igralec na potezi zmago izsili v končno mnogo
 potezah ne glede na odgovore: ali je igre konec in je zadnjo (izgubljeno) potezo naredil nasprotnik ali pa ima potezo, po

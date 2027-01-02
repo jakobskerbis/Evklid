@@ -1259,6 +1259,7 @@
   "sc.eq.ratio": "Arány",
   "sc.eq.ratioHint": "Írj be három számot, az ismeretlen mezőjét hagyd üresen (vagy írj x-et).",
   "sc.eq.ratioZero": "Ennek az aránynak nincs megoldása, mert 0-val kellene osztani.",
+  "sc.eq.ratioAll": "Az aránypár az ismeretlen minden 0-tól különböző értékére teljesül.",
   "sc.copy": "Másolás",
   "sc.copied": "Másolva",
   "sc.try": "Próbáld ki:",
@@ -1686,6 +1687,8 @@
   "sc.ode.hint": "Pl. y' = y, y' = x − y, y'' = −y. A megoldás numerikus.",
   "sc.ode.bad": "A kezdeti feltételek hiányosak.",
   "sc.ode.blowup": "A megoldás x = {x}-nél végtelenbe tart.",
+  "sc.ode.pol": "A megoldás x ≈ {x}-nél nem létezik: végtelenbe tart, vagy a jobb oldal ott nincs értelmezve.",
+  "sc.ode.inexact": "Pontosabb számítás szerint y({x}) ≈ {v}. Növeld a lépések számát.",
   "sc.ode.chart": "A megoldás grafikonja",
   "sc.err.rep": "Ismételt mérések",
   "sc.err.prop": "Hibaterjedés",
@@ -2387,6 +2390,15 @@
   "tbk.pendingPractice": "Addig oldj meg néhány feladatot, vagy kérdezd meg az oktatót, aki lépésről lépésre elmagyarázza a témát.",
   "tbk.pendingAsk": "Addig az oktató lépésről lépésre elmagyarázhatja neked a témát.",
   "tbk.askTopic": "Kérdezd az oktatót erről a témáról",
+  "tbk.tryIt": "Próbáld ki: {title}",
+  "tbk.lockedDemo": "Kísérlet: {title}",
+  "tbk.hideFormula": "Képlet elrejtése",
+  "tbk.nowWhat": "Hogyan tovább?",
+  "tbk.unclear": "Még nem világos? Kérdezd az oktatót",
+  "tbk.selHint": "Valamelyik rész nem világos? Jelöld ki, és nyomd meg a „Magyarázd el” gombot.",
+  "tbk.goals": "Célok:",
+  "tbk.readAsk": "Elolvastam a(z) „{name}” leckét, de még nem teljesen világos. Elmagyaráznád másképp?",
+  "tbk.tryAgain": "Próbáld újra.",
   "tb.steps.next": "Tovább",
   "tb.steps.prev": "Vissza",
   "tb.steps.count": "{n}. lépés / {m}",
@@ -2528,6 +2540,10 @@
   "logout.zvezekUnsaved": {
     "one": "{n} füzetoldal még nincs mentve az Evklidbe. A kijelentkezés törli erről az eszközről. Mégis kijelentkezel?",
     "other": "{n} füzetoldal még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
+  },
+  "logout.answersUnsaved": {
+    "one": "{n} válasz még nincs mentve az Evklidbe. A kijelentkezés törli erről az eszközről. Mégis kijelentkezel?",
+    "other": "{n} válasz még nincs mentve az Evklidbe. A kijelentkezés törli őket erről az eszközről. Mégis kijelentkezel?"
   },
   "guest.off": "Fiók nélkül már nem lehet használni az Evklid alkalmazást. Hozz létre fiókot, hogy megtartsd a haladásodat.",
   "games.e.diner": "Büfé",

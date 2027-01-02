@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-LAVA/gradient-divergenca-in-rotor.md
-sha256: 148ddae14d52267eff57fc94338c9e3ff6a6de38a7794a5b09a9b8fe04495223
+sha256: dcf576e4c4c5365994ad99680fac8e7cd242b1278975e93914fc0e9ca78c0273
 Model: točke in vektorji so trojice V = ℝ × ℝ × ℝ s skalarnim produktom `dot`, vektorskim `kri` in dolžino `dol` = √(x² + y² + z²); skalarno polje je
 f : V → ℝ, vektorsko F : V → V. Parcialni odvod `dx f (x, y, z)` je odvod funkcije t ↦ f (t, y, z) v x (podobno `dy`, `dz`), iz njih so
 sestavljeni `grad`, `div`, `rot`, `lap` natanko po definicijah iz lekcije. Smerni odvod je odvod t ↦ f(r₀ + t e) v 0. Ravninska polja (plošča,

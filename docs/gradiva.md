@@ -86,5 +86,5 @@ rule. A caption never names a value the simulation does not show at that moment.
 ## Content rules
 
 All new content (maps, experiments, projects, video scripts) is written and reviewed by Opus or Fable,
-three passes as lessons (`docs/token-rules.md` §3, §3b), at the pace the optimizer thread sets (§4).
+three passes as lessons (`docs/token-rules.md` §3, §3b).
 Nothing here needs new content to work: every type above has a version built from reviewed material.

@@ -1,0 +1,31 @@
+---
+izvirnik: 9210d1115b59
+avtor: AI
+stanje: osnutek
+---
+- Question and prediction
+  - a question that a measurement can answer
+  - write the prediction down before measuring
+- Variables
+  - independent: you change it yourself
+  - dependent: you measure it
+  - controlled ones stay the same; change only one
+- Repeated measurements
+  - mean $\bar{x} = \dfrac{x_1 + \dots + x_n}{n}$
+  - deviation: the largest difference from the mean
+  - written as $(1.52 \pm 0.09)\,\mathrm{s}$
+- Table
+  - symbol and unit in the column heading
+  - independent variable in the first column
+- Graph
+  - independent variable on the horizontal axis
+  - line of best fit, not a zigzag line
+  - straighten a curved graph, e.g. $T^2$ instead of $T$
+- Gradient
+  - $k = \dfrac{y_B - y_A}{x_B - x_A}$
+  - two distant points on the line
+  - with a unit, e.g. $1.2\,\mathrm{cm}$ of rain
+- Conclusion
+  - answer the question with numbers
+  - a difference smaller than the deviation is not proof
+  - do not predict far outside the measured range

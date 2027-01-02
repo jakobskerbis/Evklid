@@ -1,0 +1,11 @@
+{
+"Črte kemijskega potenciala ledu, vode in pare pri 101 kPa. Najnižja je do 0&nbsp;°C črta ledu, do 100&nbsp;°C črta vode, nato črta pare.":"Lines of the chemical potential of ice, water and vapour at 101 kPa. The lowest line is that of ice up to 0&nbsp;°C, of water up to 100&nbsp;°C, and then of vapour.",
+"led":"ice",
+"voda":"water",
+"para":"vapour",
+"LED":"ICE",
+"VODA":"WATER",
+"PARA":"VAPOUR",
+"trojna točka":"triple point",
+"tali 0&nbsp;°C, vre 100&nbsp;°C":"melts at 0 °C, boils at 100 °C"
+}

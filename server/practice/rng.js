@@ -40,7 +40,10 @@ export const g = (name, m, f) => (FEMALE.has(name) ? f : m);
 
 // Slovenska sklanjatev ob številu: n + ustrezna oblika (1 delavec, 2 delavca, 3 delavci, 5 delavcev).
 // Odločata zadnji dve števki: 101 delavec, 102 delavca, 103 delavci, a 21 delavcev (ne »21 delavec«).
+// V angleški različici (?l=en, server/prevodi) sta samo ednina in množina: 1 apple, 101 apples.
+const ANGLESKO = import.meta.url.endsWith("?l=en");
 const oblika = (n) => {
+  if (ANGLESKO) return Math.abs(n) === 1 ? 0 : 3;
   const h = Math.abs(n) % 100;
   return h === 1 ? 0 : h === 2 ? 1 : h === 3 || h === 4 ? 2 : 3;
 };

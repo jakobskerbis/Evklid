@@ -336,7 +336,7 @@ Preizkus: na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/
 
 ## Povzetek
 
-- **Krivuljni integral** (delo): polje vstavimo v parametrizacijo in skalarno množimo z odvodom,
+- **Krivuljni integral** (delo): parametrizacijo vstavimo v polje in skalarno množimo z njenim odvodom,
 $$\int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt.$$
 - **Potencialno polje:** delo je $\varphi(B) - \varphi(A)$, po sklenjeni krivulji nič.
 - **Pretok** skozi ploskev računamo z normalo $\vec r_u \times \vec r_v$, pri grafu $(-g_x, -g_y, 1)$.
@@ -485,7 +485,7 @@ C | orientirana krivulja | |
 t | parameter krivulje | |
 a, b | začetna in končna vrednost parametra | | | pri pravokotniku meji za $x$
 c, d | meji pravokotnika za $y$ | |
-s | dolžina krivulje | ds = |\dot{\vec r}|\,dt | m
+s | dolžina krivulje | ds = \lvert\dot{\vec r}\rvert\,dt | m
 \varphi | potencial polja | \nabla\varphi = \vec F |
 A, B | začetna in končna točka poti | |
 x, y, z | koordinate | | m

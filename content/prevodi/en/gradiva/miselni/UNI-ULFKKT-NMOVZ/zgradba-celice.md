@@ -1,0 +1,33 @@
+---
+izvirnik: 87f57f94fd5a
+avtor: AI
+stanje: osnutek
+---
+- Common to all cells
+  - membrane, cytoplasm, DNA, ribosomes
+  - cell theory: three statements
+- Prokaryotes
+  - $0.5$–$5\,\mu\mathrm{m}$, no nucleus
+  - circular DNA in the nucleoid, plasmids
+  - 70S ribosomes, peptidoglycan wall
+- Eukaryotes
+  - $10$–$100\,\mu\mathrm{m}$, nucleus and organelles
+  - 80S ribosomes in the cytoplasm
+- Surface area and volume
+  - sphere $\dfrac{S}{V} = \dfrac{3}{r}$, cube $\dfrac{6}{a}$
+  - $k$ times as large: $S/V$ $k$ times smaller
+  - mistake: diameter instead of radius
+- Organelles
+  - double membrane: nucleus, mitochondrion, chloroplast
+  - single: ER, Golgi, lysosomes
+  - no membrane: ribosomes, cytoskeleton
+- Endomembrane system
+  - rough ER → Golgi → membrane
+  - transport in vesicles
+- Endosymbiosis
+  - mitochondrion and chloroplast from bacteria
+  - their own circular DNA, bacterial ribosomes
+- Membrane
+  - phospholipid bilayer about $5\,\mathrm{nm}$
+  - fluid mosaic model
+  - selective permeability: $\mathrm{O_2}$ yes, ions no

@@ -1,0 +1,110 @@
+{
+  "topicItems": {
+    "UNI-ULFS-NMERITVE/merjenje-temperature": [
+      {
+        "title": "Temperatura (Uvod v meritve, od str. 27)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=27",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: uporovni termometer, termistor, termočlen in pirometer z merilnimi območji in natančnostjo.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Elektronski elementi kot senzorji",
+        "url": "https://users.fmf.uni-lj.si/ponikvar/Praktikum%20FMT/19%20Delilnik%20napetosti%20kot%20senzor.pdf",
+        "source": "UL FMF",
+        "author": "Dušan Ponikvar",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovensko navodilo za vajo: temperaturni koeficient upornika, delilnik napetosti in merjenje majhnih sprememb upornosti.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Thermometers and Temperature Scales (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-2-thermometers-and-temperature-scales",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vrste termometrov, temperaturne lestvice in plinski termometer; uvodna raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Measuring the Temperature Coefficient of Resistors (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/resistr_alf_lb/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Laboratorijska vaja: termistor meri temperaturo, Wheatstonov mostič pa majhno spremembo upornosti; študent določi temperaturni koeficient upornika.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFS-NMERITVE/merilni-sistem": [
+      {
+        "title": "Experimental Measurement: Methods and Methodology (16.621)",
+        "url": "https://ocw.mit.edu/courses/16-621-experimental-projects-i-spring-2003/resources/09_measurement03/",
+        "source": "MIT OpenCourseWare",
+        "author": "Edward Greitzer, John Deyst, Earll Murman, Jennifer L. Craig",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o zgradbi merilnega sistema od tipala do prikaza, merilni negotovosti in izbiri merilne metode.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Heated Tank (10.450, razdelek 5.12 o tipalu temperature)",
+        "url": "https://ocw.mit.edu/courses/10-450-process-dynamics-operations-and-control-spring-2006/resources/5_heated_tank/",
+        "source": "MIT OpenCourseWare",
+        "author": "Barry S. Johnston",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Razdelek 5.12 obravnava umeritev tipala (ojačenje in odmik) ter njegov dinamični odziv prvega reda s časovno konstanto; drugo je o vodenju procesov.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFS-NMERITVE/zajem-in-vzorcenje-signalov": [
+      {
+        "title": "Analogno-digitalni pretvornik",
+        "url": "https://users.fmf.uni-lj.si/ponikvar/Praktikum%20UNI/AnalognoDigitalniPretvornik.pdf",
+        "source": "UL FMF",
+        "author": "Dušan Ponikvar",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovensko navodilo za vajo: pretvornik DA z lestvico R2R ter pretvornik AD s števnikom in z bisekcijo; koraki vaje so naloge.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Signals and Systems (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/02_signals/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zapiski o signalih v času in frekvenci, vzorčenju, Nyquistovi frekvenci, prekrivanju spektra in pretvorbi signalov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Sampling and Quantization (6.003, 22. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec22/",
+        "source": "MIT OpenCourseWare",
+        "author": "Dennis Freeman",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o izreku o vzorčenju, filtru proti prekrivanju spektra in kvantizaciji z različnim številom bitov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 13 (6.003)",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/homework-13/",
+        "source": "MIT OpenCourseWare",
+        "author": "Dennis Freeman",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o vzorčenju in obnovi signala, tudi o množenju z nosilnim signalom; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

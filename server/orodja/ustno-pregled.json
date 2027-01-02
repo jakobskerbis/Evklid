@@ -3986,7 +3986,7 @@
    "r": "sklic na meritve iz lekcije"
   },
   "MAT-TEK-OS/igre-in-zmagovalne-strategije#p1": {
-   "h": "06c01f0b882b",
+   "h": "65900599ebab",
    "o": "D"
   },
   "MAT-TEK-OS/logicne-naloge-in-sklepanje#p0": {
@@ -4771,6 +4771,22 @@
    "h": "d733159c4bfc",
    "o": "D"
   },
+  "UNI-ULBF-FMETRAZ/korelacija-in-regresija#p0": {
+   "h": "3cac37219327",
+   "o": "D"
+  },
+  "UNI-ULBF-FMETRAZ/korelacija-in-regresija#p1": {
+   "h": "e09d2edca0eb",
+   "o": "D"
+  },
+  "UNI-ULFE-ANSIS/frekvencni-odziv#p0": {
+   "h": "65329d0abbf6",
+   "o": "D"
+  },
+  "UNI-ULFE-ANSIS/frekvencni-odziv#p1": {
+   "h": "023ea9a4bf96",
+   "o": "D"
+  },
   "UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#p0": {
    "h": "815ad1c57b07",
    "o": "I",
@@ -5123,6 +5139,46 @@
   },
   "UNI-ULFKKT-KI2/prevod-toplote#p1": {
    "h": "ff687cfbc454",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/harmonski-oscilator#p0": {
+   "h": "6dab993e4347",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/harmonski-oscilator#p1": {
+   "h": "9fb3d0e7e1a3",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/perturbacijska-teorija#p0": {
+   "h": "8af05cdba868",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/perturbacijska-teorija#p1": {
+   "h": "a9520f0f100a",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/spin#p1": {
+   "h": "28bd0eb1f61f",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/uvod-v-kvantno-mehaniko#p0": {
+   "h": "0186ca06c9d0",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/uvod-v-kvantno-mehaniko#p1": {
+   "h": "851b63c19b24",
+   "o": "D",
+   "k": [
+    "Elektron. Prepustnost debele pregrade z debelino $d$ pada kot $\\mathrm e^{-2\\kappa d}$, kjer je $\\kappa = \\sqrt{2m(V_0 - E)}/\\hbar$",
+    "Eksponent $2\\kappa d$ je torej sorazmeren s korenom iz mase, proton pa ima približno $1836$-krat večjo maso, zato je njegov eksponent približno $43$-krat večji"
+   ]
+  },
+  "UNI-ULFKKT-KVANT/vrtilna-kolicina-in-vodikov-atom#p0": {
+   "h": "84cc700c664c",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/vrtilna-kolicina-in-vodikov-atom#p1": {
+   "h": "e68aafed5f62",
    "o": "D"
   },
   "UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#p0": {
@@ -5619,6 +5675,18 @@
    "h": "8d289ee792c5",
    "o": "D"
   },
+  "UNI-ULFMF-EMPOLJE/magnetostatika#p0": {
+   "h": "46b854fca86d",
+   "o": "D"
+  },
+  "UNI-ULFMF-EMPOLJE/maxwellove-enacbe#p1": {
+   "h": "6dde4fb4f99b",
+   "o": "D"
+  },
+  "UNI-ULFMF-KLASMEH/hamiltonov-formalizem#p1": {
+   "h": "c508dbecb753",
+   "o": "D"
+  },
   "UNI-ULFMF-LOGIKA/mnozice-in-operacije#p0": {
    "h": "d8bcb2fa47a1",
    "o": "D"
@@ -5648,8 +5716,41 @@
    "h": "85f2e3f81ae9",
    "o": "D"
   },
+  "UNI-ULFMF-MEHANIKA1/centralne-sile-in-keplerjev-problem#p0": {
+   "h": "ce4ec1447d2e",
+   "o": "D"
+  },
+  "UNI-ULFMF-MEHANIKA1/centralne-sile-in-keplerjev-problem#p1": {
+   "h": "634a962965a5",
+   "o": "D"
+  },
+  "UNI-ULFMF-MEHANIKA1/lagrangeov-formalizem#p0": {
+   "h": "c04a658ddffe",
+   "o": "D"
+  },
+  "UNI-ULFMF-MEHANIKA1/lagrangeov-formalizem#p1": {
+   "h": "a43a0875faf9",
+   "o": "D"
+  },
   "UNI-ULFMF-MODERNA1/posebna-teorija-relativnosti#p1": {
    "h": "36da06aea47a",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA1/spin-in-vecelektronski-atomi#p1": {
+   "h": "be49a584fc97",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA1/vodikov-atom-in-kvantna-stevila#p1": {
+   "h": "e66030a6981c",
+   "o": "D"
+  },
+  "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov#p0": {
+   "h": "2978116b4da2",
+   "o": "I",
+   "r": "sklic na krivulji s slike v lekciji"
+  },
+  "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov#p1": {
+   "h": "fbdb1be23592",
    "o": "D"
   },
   "UNI-ULFMF-NMIKROEK/ponudba-in-povprasevanje#p1": {
@@ -5702,6 +5803,36 @@
    "o": "I",
    "r": "dolg seznam podatkov, brez skice omrežja ga na glas ni mogoče slediti"
   },
+  "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev#p0": {
+   "h": "8e553156db30",
+   "o": "D"
+  },
+  "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev#p1": {
+   "h": "7d2b5e1314c5",
+   "o": "D",
+   "k": [
+    "Ne. Kinetična energija nima zgornje meje, zato je z več energije dostopnih več stanj in $\\Omega$ z energijo vedno raste",
+    "Odvod entropije po energiji ostane pozitiven"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/particijska-funkcija#p0": {
+   "h": "ce87675aab4f",
+   "o": "D",
+   "k": [
+    "Odloča prosta energija oblike",
+    "Vsota po $g$ stanjih z energijo $\\varepsilon$ je $g\\,\\mathrm e^{-\\varepsilon/(k_BT)}$, zato je $F = \\varepsilon - k_BT\\ln g$",
+    "Pri nizki $T$ je pomembna energija, pri visoki število stanj, ker se člen $k_BT\\ln g$ povečuje s temperaturo"
+   ]
+  },
+  "UNI-ULFMF-STATTERMO/particijska-funkcija#p1": {
+   "h": "68eeb33b0b82",
+   "o": "D",
+   "k": [
+    "Rotacijski razmiki so navadno mnogo manjši od $k_BT$, zato vrtenje prispeva polni $k_B$ poleg $\\frac{3}{2}k_B$ gibanja",
+    "Nihajni kvant lahkih dvoatomnih molekul je pri sobni temperaturi mnogo večji od $k_BT$",
+    "Skoraj vse molekule so v najnižjem nihajnem stanju in toplota ga skoraj ne spremeni"
+   ]
+  },
   "UNI-ULFMF-WDM2/rodovne-funkcije#p0": {
    "h": "a8e77ae48805",
    "o": "I",
@@ -5745,6 +5876,14 @@
    "h": "1eff4b800e0d",
    "o": "I",
    "r": "ne poda sistema enačb"
+  },
+  "UNI-ULFS-DINAMIKA/majhna-nihanja#p0": {
+   "h": "ad9d5b9a4bf0",
+   "o": "D"
+  },
+  "UNI-ULFS-DINAMIKA/majhna-nihanja#p1": {
+   "h": "c3200d600eaf",
+   "o": "D"
   },
   "UNI-ULFS-INTFOUR/fourierova-transformacija#p0": {
    "h": "b20511a57d69",
@@ -5817,6 +5956,14 @@
    "o": "I",
    "r": "model (pice, pite) ni podan"
   },
+  "UNI-ULFS-PDEKOMPL/parcialne-diferencialne-enacbe#p0": {
+   "h": "c0048dbd5728",
+   "o": "D"
+  },
+  "UNI-ULFS-PDEKOMPL/parcialne-diferencialne-enacbe#p1": {
+   "h": "348a4a38e0bb",
+   "o": "D"
+  },
   "UNI-ULFS-STATKIN/kinematika-togega-telesa#p0": {
    "h": "edf1b37a274d",
    "o": "D"
@@ -5834,9 +5981,9 @@
    "o": "D"
   },
   "UNI-ULFS-TERMO/krozni-procesi#p1": {
-   "h": "db68c2a0aeb3",
+   "h": "b2280d76bd1f",
    "o": "D",
-   "r": "kot prej; le zapis Joulov"
+   "r": "kot prej; tlak kondenzatorja namesto splošnega razpona"
   },
   "UNI-ULNTF-MMEHMAT/utrujanje-in-lezenje#p1": {
    "h": "fce596e131de",
@@ -5910,7 +6057,7 @@
    ]
   },
   "UNI-UMFERI-MATER1/keramika-in-kompoziti#p1": {
-   "h": "87f3c8802de0",
+   "h": "23e9cdaf116a",
    "o": "D"
   },
   "UNI-UMFERI-MATER1/polimeri#p0": {
@@ -5961,6 +6108,10 @@
   },
   "UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#p1": {
    "h": "421b8bce64c5",
+   "o": "D"
+  },
+  "UNI-UMFNM-NVER/slucajni-vektorji#p1": {
+   "h": "7e81aa58d2cd",
    "o": "D"
   },
   "UNI-UMFS-LA/kvadratne-forme#p0": {

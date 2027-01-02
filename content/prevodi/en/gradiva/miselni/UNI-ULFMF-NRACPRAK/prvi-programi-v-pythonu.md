@@ -1,0 +1,32 @@
+---
+izvirnik: 45371801ea98
+avtor: AI
+stanje: osnutek
+---
+- Variable and assignment
+  - `x = expression`: first the right side, then store
+  - `b = a` stores the current value, not a link
+  - `a = a + 1` is not an equation
+- Types of values
+  - `int` $80$, `float` `3.5` with a point, `str` in quotes
+  - `"5" + "3"` is `"53"`, not $8$
+  - `input()` returns text; convert it with `int(...)`
+- The for loop and range
+  - `range(a, b)`: from $a$ to $b - 1$
+  - number of repetitions $b - a$; `range(n)` starts at $0$
+  - careful: `range(5)` does not contain $5$
+- Accumulator
+  - `total = 0` before the loop
+  - in the body `total = total + mb`
+  - example: weekly data transfer $1480\,\mathrm{MB}$
+- Indentation
+  - body: $4$ spaces below the colon
+  - an indented `print` prints every step
+- The while loop
+  - repeats as long as the condition holds
+  - `==` compares, `=` assigns
+  - `hours(100, 15)` returns $6$
+- Function
+  - `def name(parameters):` and `return`
+  - `print` shows, `return` returns
+  - without `return` the call returns `None`

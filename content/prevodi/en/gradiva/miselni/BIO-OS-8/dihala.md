@@ -1,0 +1,34 @@
+---
+izvirnik: bb41580db833
+avtor: AI
+stanje: osnutek
+---
+- Two kinds of respiration
+  - in the lungs (breathing): air into the lungs and gas exchange
+  - cellular: in the mitochondria of cells
+  - glucose + oxygen → carbon dioxide + water + energy
+- Path of air
+  - nasal cavity, pharynx, larynx, trachea
+  - bronchi, bronchioles, alveoli
+  - cilia and mucus clean the air
+- Breathing in and out
+  - in: the diaphragm contracts, the chest expands
+  - out: the muscles relax
+  - careful: the lungs have no muscles
+- Gas exchange
+  - diffusion in the alveoli
+  - oxygen $21\,\%$ in inhaled air, $16\,\%$ in exhaled air
+  - carbon dioxide forms in the cells, not in the lungs
+- Amount of air
+  - $V = n \cdot V_1$
+  - at rest $15 \cdot 0.5\,\mathrm{L} = 7.5\,\mathrm{L}$ per minute
+- Respiratory diseases
+  - colds, flu, pneumonia and tuberculosis are infectious
+  - asthma is not infectious
+- Smoking
+  - tar paralyses the cilia
+  - carbon monoxide occupies haemoglobin
+  - nicotine is addictive, in e-cigarettes too
+- First aid
+  - choking: $5$ blows between the shoulder blades, $5$ abdominal thrusts
+  - not breathing: $112$, chest compressions, AED

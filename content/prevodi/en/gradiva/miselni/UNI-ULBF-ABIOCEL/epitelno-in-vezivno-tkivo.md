@@ -1,0 +1,34 @@
+---
+izvirnik: 28fa1b3faf66
+avtor: AI
+stanje: osnutek
+---
+- Tissue
+  - cells and extracellular matrix
+  - mistake: “tissue is just a heap of cells”
+- Epithelium
+  - polar cells on the basal lamina
+  - no blood vessels, nutrition by diffusion
+  - tight junctions, desmosomes, hemidesmosomes
+- Naming epithelia
+  - number of layers and shape of the top cells
+  - pseudostratified: all cells on the basal lamina
+  - skin: stratified squamous keratinised
+- Glands
+  - exocrine through a duct, endocrine into the blood
+  - merocrine, apocrine, holocrine
+- Extracellular matrix
+  - collagen I, II, III, IV; elastin
+  - glycosaminoglycans bind water
+  - glycine–X–Y, vitamin C for hydroxyproline
+- Cartilage
+  - collagen II and aggrecan, no blood vessels
+  - chondrocytes in lacunae, isogenous groups
+  - hyaline, elastic, fibrous
+- Bone
+  - collagen I and hydroxyapatite
+  - osteoblasts, osteocytes, osteoclasts
+  - osteon: wall $\frac{200 - 50}{2} = 75\,\mathrm{\mu m}$
+- Ossification and remodelling
+  - intramembranous, endochondral
+  - remodelling about $10\,\%$ of the skeleton per year

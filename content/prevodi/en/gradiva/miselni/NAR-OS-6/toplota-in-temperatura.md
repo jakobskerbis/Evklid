@@ -1,0 +1,33 @@
+---
+izvirnik: c662883bfb38
+avtor: AI
+stanje: osnutek
+---
+- Temperature
+  - how hot or cold a body is
+  - symbol $T$, unit $^\circ\mathrm{C}$
+  - the hand is a poor measuring instrument
+  - is not heat: a bathtub needs more heat than a cup
+- Measuring with a thermometer
+  - the bulb in the substance, not against the wall
+  - wait until the column stops
+  - mistake: you take the reading outside the substance
+- Movement of particles
+  - higher temperature, faster particles
+- Heat
+  - energy that passes between two bodies
+  - from the warmer to the colder body
+  - mistake: “cold passes into the tea”
+- Heating and cooling
+  - takes in heat: warms up
+  - gives out heat: cools down
+  - tea quickly at first, then slowly
+- Thermal equilibrium
+  - equal temperatures, heat does not pass
+  - tea stops at the temperature of the air
+- Change in temperature
+  - $\Delta T = T_\mathrm{v} - T_\mathrm{n}$
+  - count across zero in parts: $75 + 15 = 90$
+- Mixing water
+  - equal amounts: $T_\mathrm{mixture} = \dfrac{T_1 + T_2}{2}$
+  - mistake: $20 + 60 = 80$

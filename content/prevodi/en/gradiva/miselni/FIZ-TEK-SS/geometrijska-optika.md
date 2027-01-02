@@ -1,0 +1,31 @@
+---
+izvirnik: 0291481531f8
+avtor: AI
+stanje: osnutek
+---
+- Refraction of light
+  - measure angles from the normal
+  - $n_1\sin\alpha = n_2\sin\beta$
+  - larger $n$: ray towards the normal
+- Total internal reflection
+  - only from a larger $n$ into a smaller one
+  - $\sin\alpha_m = \frac{n_2}{n_1}$, glass $41.8^\circ$
+  - optical cable for sound
+- Constructing the image
+  - a parallel ray through the focus
+  - a ray through the centre straight on
+  - the intersection is the top of the image
+- Types of image
+  - $a > 2f$: reduced real
+  - $f < a < 2f$: magnified real
+  - $a < f$: virtual upright
+- Lens equation
+  - $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$
+  - magnification $\frac{S}{P} = \frac{b}{a}$
+  - mistake: the image is always at the focus
+- Mirrors
+  - concave: $f = \frac{r}{2}$
+  - convex: always a reduced virtual image
+- Optical instruments
+  - camera, projector, magnifying glass
+  - telescope: $M = \frac{f_\mathrm{obj}}{f_\mathrm{eye}}$

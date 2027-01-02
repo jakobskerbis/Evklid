@@ -1,0 +1,19 @@
+{
+"ξ (delež ⟨1⟩)":"ξ (fraction of ⟨1⟩)",
+"brez":"none",
+"dno":"bottom",
+"čisti ⟨1⟩":"pure ⟨1⟩",
+"od 20 delcev: ⟨1⟩ × ⟨2⟩, ⟨3⟩ × ⟨4⟩":"of 20 particles: ⟨1⟩ × ⟨2⟩, ⟨3⟩ × ⟨4⟩",
+"Zmes: ⟨1⟩ delcev ⟨2⟩, ⟨3⟩ delcev ⟨4⟩. Q ⟨5⟩, K ⟨6⟩.":"Mixture: ⟨1⟩ particles of ⟨2⟩, ⟨3⟩ particles of ⟨4⟩. Q ⟨5⟩, K ⟨6⟩.",
+"ξ ⟨1⟩, naklon ⟨2⟩":"ξ ⟨1⟩, gradient ⟨2⟩",
+"⟨1⟩, naklon ⟨2⟩":"⟨1⟩, gradient ⟨2⟩",
+", čeprav je ⟨1⟩ pozitivna":", although ⟨1⟩ is positive",
+", čeprav je ⟨1⟩ negativna":", although ⟨1⟩ is negative",
+"Dno doline: naklon je 0 in Q = K = ⟨1⟩. ⟨2⟩ je ⟨3⟩.":"The bottom of the valley: the gradient is 0 and Q = K = ⟨1⟩. ⟨2⟩ is ⟨3⟩.",
+"tu nič le zato, ker je K = 1":"zero here only because K = 1",
+"še vedno ⟨1⟩":"still ⟨1⟩",
+"V zmesi je samo ⟨1⟩: Q = 0 in dolina se začne navpično navzdol. Nekaj ⟨2⟩ nastane vedno.":"The mixture contains only ⟨1⟩: Q = 0 and the valley starts vertically downwards. Some ⟨2⟩ always forms.",
+"V zmesi je samo ⟨1⟩: naklon je neskončen, zato se nekaj ⟨2⟩ vedno pretvori nazaj v ⟨3⟩.":"The mixture contains only ⟨1⟩: the gradient is infinite, so some ⟨2⟩ always turns back into ⟨3⟩.",
+"Naklon je negativen, Q < K: nastaja ⟨1⟩⟨2⟩.":"The gradient is negative, Q < K: ⟨1⟩ is forming⟨2⟩.",
+"Naklon je pozitiven, Q > K: ⟨1⟩ se pretvarja nazaj v ⟨2⟩⟨3⟩.":"The gradient is positive, Q > K: ⟨1⟩ is turning back into ⟨2⟩⟨3⟩."
+}

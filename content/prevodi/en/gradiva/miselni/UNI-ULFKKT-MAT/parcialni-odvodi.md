@@ -1,0 +1,31 @@
+---
+izvirnik: bfa022cc04c3
+avtor: AI
+stanje: osnutek
+---
+- Partial derivative
+  - $f_x = \frac{\partial f}{\partial x}$: the other variables are constants
+  - example: $f = x^2\sin y$, $f_x = 2x\sin y$
+  - Schwarz: continuous mixed derivatives, $f_{xy} = f_{yx}$
+- Differentiability
+  - $f(a+h,b+k) = f + f_xh + f_yk + o(\sqrt{h^2+k^2})$
+  - sufficient: $f_x$, $f_y$ continuous
+  - careful: the existence of $f_x$, $f_y$ is not sufficient
+- Tangent plane
+  - $z = f(a,b) + f_x(x-a) + f_y(y-b)$
+- Total differential
+  - $\mathrm{d}f = f_x\,\mathrm{d}x + f_y\,\mathrm{d}y$
+  - maximum error $\Delta f \le |f_x|\Delta x + |f_y|\Delta y$
+  - $f = Cx^my^n$: the relative errors add up, multiplied by $|m|$, $|n|$
+- Gradient
+  - $\nabla f = (f_x, f_y)$, a vector
+  - direction of the fastest increase, rate $|\nabla f|$
+  - perpendicular to the level curve
+- Directional derivative
+  - $\frac{\partial f}{\partial\vec u} = \nabla f\cdot\vec u$, $|\vec u| = 1$
+  - mistake: the direction is not normalised
+- Chain rule
+  - $\frac{\mathrm{d}z}{\mathrm{d}t} = f_x\dot x + f_y\dot y$
+  - gas: $\dot p = \frac{\partial p}{\partial T}\dot T + \frac{\partial p}{\partial V}\dot V$, unit $\mathrm{Pa/s}$
+- Implicit differentiation
+  - $y' = -\frac{F_x}{F_y}$, condition $F_y \neq 0$

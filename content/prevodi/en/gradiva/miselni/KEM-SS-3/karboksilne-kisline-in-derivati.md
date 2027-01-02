@@ -1,0 +1,33 @@
+---
+izvirnik: 26434f66b43b
+avtor: AI
+stanje: osnutek
+---
+- An ester is not a salt
+  - an alcohol does not give away $\mathrm{OH^-}$, it is not a base
+  - a salt forms only with a base, e.g. $\mathrm{NaOH}$
+- Carboxyl group
+  - $\mathrm{{-}COOH}$, name -oic acid
+  - derivatives: another group replaces $\mathrm{{-}OH}$ (ester, amide)
+  - weak acid: $\mathrm{CH_3COOH + NaOH \to CH_3COONa + H_2O}$
+- Esterification
+  - $\mathrm{R{-}COOH + R'{-}OH \rightleftharpoons R{-}COO{-}R' + H_2O}$
+  - the acid gives $\mathrm{{-}OH}$, the alcohol hydrogen
+  - catalyst conc. $\mathrm{H_2SO_4}$, equilibrium
+- Name of an ester
+  - alkyl from the alcohol + acid with -oate
+  - ethyl butanoate smells of pineapple
+  - mistake: reading the name in the order of the formula
+- Properties of esters
+  - no hydrogen bonds, lower boiling point than acids
+  - fruity smell, poorly soluble in water
+- Hydrolysis
+  - the reverse of esterification
+  - with $\mathrm{NaOH}$ to completion: salt + alcohol (saponification)
+- Amides
+  - $\mathrm{R{-}CONH_2}$, ending -amide (ethanamide)
+  - formed from an ammonium salt by heating
+  - not basic; with $\mathrm{NaOH}$ they give ammonia
+- Yield
+  - $m = \eta \cdot m_{\mathrm{theor}}$
+  - reverse question: divide by $\eta$

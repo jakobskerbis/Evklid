@@ -1,0 +1,10 @@
+{
+"Stolpec zaprtega stanja ima višino 1, stolpci odprtih stanj so posamič skoraj nič. Od dvajsetih verig je na sliki odprtih deset: to iščemo.":"The bar of the closed state has height 1, and the bars of the open states are each almost zero. Of the twenty strands in the picture ten are open: this is what we are looking for.",
+"stolpcev,":"bars,",
+"vsak 10⁻¹⁹":"each 10⁻¹⁹",
+"zaprto":"closed",
+"odprta":"open",
+"vsi skupaj":"all together",
+"Graf toplotne kapacitete":"Graph of the heat capacity",
+"temperatura (K)":"temperature (K)"
+}

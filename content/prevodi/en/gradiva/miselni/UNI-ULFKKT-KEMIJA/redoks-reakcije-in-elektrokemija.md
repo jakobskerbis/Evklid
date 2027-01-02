@@ -1,0 +1,33 @@
+---
+izvirnik: ce7f9a361d60
+avtor: AI
+stanje: osnutek
+---
+- Oxidation and reduction
+  - oxidation gives up $\mathrm{e^-}$, reduction accepts them
+  - the oxidising agent is reduced, the reducing agent is oxidised
+- Oxidation number
+  - the sum equals the charge of the particle
+  - $\mathrm{SO_4^{2-}}$: $x(\mathrm{S}) = +6$
+  - exceptions: peroxides $-1$, hydrides $-1$
+- Half-reaction method
+  - O with $\mathrm{H_2O}$, H with $\mathrm{H^+}$, charge with $\mathrm{e^-}$
+  - in alkaline solution add $\mathrm{OH^-}$ to both sides
+  - mistake: forgetting to check the charge
+- Galvanic cell
+  - anode: oxidation, $-$ pole; cathode: reduction, $+$ pole
+  - the salt bridge keeps the solutions neutral
+  - $\mathrm{Zn\,|\,Zn^{2+}\,||\,Cu^{2+}\,|\,Cu}$
+- Standard potential
+  - half-reaction as a reduction, hydrogen electrode $0\,\mathrm{V}$
+  - greater $E^\circ$: stronger oxidising agent
+  - $E^\circ_\text{cell} = E^\circ_\text{cathode} - E^\circ_\text{anode}$
+- Spontaneity
+  - $\Delta_\mathrm{r}G^\circ = -zFE^\circ$, spontaneous when $E > 0$
+  - $E^\circ$ is not multiplied by coefficients
+- The Nernst equation
+  - $E = E^\circ - \frac{0.0592\,\mathrm{V}}{z}\log Q$
+  - equilibrium: $\log K = zE^\circ/0.0592\,\mathrm{V}$
+- Electrolysis
+  - $m = ItM/(zF)$, $F = 96\,485\,\mathrm{C/mol}$
+  - mistake: time in minutes instead of seconds

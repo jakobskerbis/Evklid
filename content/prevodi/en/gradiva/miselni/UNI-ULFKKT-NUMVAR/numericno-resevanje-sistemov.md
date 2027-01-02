@@ -1,0 +1,31 @@
+---
+izvirnik: e5f0b98ce0da
+avtor: AI
+stanje: osnutek
+---
+- Matrix form
+  - $Ax = b$: coefficients, unknowns, right-hand side
+  - example: solvent balances in three halls
+- LU decomposition
+  - $A = LU$, the multipliers go into $L$
+  - $Ly = b$, then $Ux = y$
+  - decomposition $\frac{2}{3}n^3$, right-hand side $2n^2$ operations
+- Existence of the decomposition
+  - invertible $A$: all $D_k \ne 0$
+  - pivot $u_{kk} = \frac{D_k}{D_{k-1}}$
+- Partial pivoting
+  - the largest element of the column goes to the top
+  - $PA = LU$, then $Ly = Pb$
+  - mistake: the right-hand side is not permuted
+- Sensitivity of the system
+  - $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$
+  - the relative error is amplified at most $\kappa(A)$ times
+  - a small residual does not yet mean a small error
+- Iterative methods
+  - Jacobi inserts the old values
+  - Gauss–Seidel inserts the new ones as it goes
+  - suitable for large sparse matrices
+- Convergence
+  - strict diagonal dominance is sufficient
+  - $e_{k+1} \le q\,e_k$, $q < 1$
+  - estimate $e_{k+1} \le \frac{q}{1-q}\,d$

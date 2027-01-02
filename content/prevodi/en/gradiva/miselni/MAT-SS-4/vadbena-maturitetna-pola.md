@@ -1,0 +1,31 @@
+---
+izvirnik: 578ab82f0e21
+avtor: AI
+stanje: osnutek
+---
+- Structure of a paper
+  - $90$ minutes, $60$ marks, formula sheet
+  - Paper 1 without a calculator, Paper 2 with a basic calculator
+  - Ordinary Level: $8$ short ($20$) and $6$ shorter structured ($40$)
+  - Higher Level: $6$ shorter structured and $2$ structured of $9$–$11$ each
+- A minute and a half
+  - $m = 1.5 \cdot k$ minutes for $k$ marks
+  - with $15$ minutes in reserve: $1.25$ minutes per mark
+- Order
+  - skim the paper first: ✓, ?, ✗
+  - skipping rule: move on after twice the time
+- Marks for steps
+  - set-up, intermediate result, result
+  - mistake: only the result without the working
+- Answering the question
+  - a sentence with a unit: “at 12 o'clock”, not $t = 6$
+  - Paper 2: round as the question requires
+- From words to a tool
+  - perpendicular: $\vec a \cdot \vec b = 0$
+  - divisible by $x - a$: $p(a) = 0$
+- Checking
+  - substitute back, check the conditions
+  - mistake: extraneous solution (denominator $0$, logarithm)
+- When you get stuck
+  - write down the data and the set-up
+  - try part b) even without a)

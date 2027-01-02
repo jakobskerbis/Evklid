@@ -60,14 +60,33 @@ const naloziRacunalo = () =>
 // »m« lahko tudi spremenljivka, se zapis prevede le, ko je račun brez enačaja in brez drugih črk (2x + 3 m ostane
 // kot je), črka ni spremenljivka s strani (m = 3) in ni a ali d (pogosti spremenljivki, ar in dan sta redka).
 const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
-// število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)); ne sredi števila
-const STEVILO = "(?<![\\d.,])\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
+// število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)) in potenca pred ulomkom (3^2/2 m → (3^2/2)·m, ne
+// 3^(2/2)·m; AUDIT-339); ne sredi števila in ne v eksponentu
+const STEVILO = "(?<![\\d.,])(?<!\\^[-+−]?)\\d+(?:[.,]\\d+)?(?:\\^[-+−]?\\d+(?:[.,]\\d+)?)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
 const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
 // kos enote: l → L (ml, dl, cl, hl, kl), u → μ (um, ug)
 const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");
 const cistaEnota = (s) => s.replace(/\s+/g, "").replace(/\^2/g, "²").replace(/\^3/g, "³").split("/").map(kosEnote).join("/");
+// 2,5 in -3 → »0,0025«: decimalna vejica premaknjena v nizu (brez zaokroževanja), ločilo kot v zapisu (brez ločila pika,
+// ki jo kalkulator sprejme v obeh načinih); varovalka dolžine: pri |eksponent| > 100 null (zapis ostane, kot je); fizikalne
+// konstante (1,66e-27 kg, 6,626e-34 J) so znotraj meje (AUDIT-405)
+function izEZapisa(st, e) {
+  if (!Number.isInteger(e) || Math.abs(e) > 100) return null;
+  const sep = st.match(/[.,]/)?.[0] || ".";
+  const [cel, dec = ""] = st.split(/[.,]/);
+  const stevke = cel + dec, k = cel.length + e;
+  const out = k <= 0 ? `0${sep}${"0".repeat(-k)}${stevke}` : k >= stevke.length ? stevke + "0".repeat(k - stevke.length) : `${stevke.slice(0, k)}${sep}${stevke.slice(k)}`;
+  return out.replace(/^0+(?=\d)/, "");
+}
 export function vEnote(besedilo, znana, spremenljivke = []) {
-  const s = String(besedilo ?? "").replace(/\s*\^\s*/g, "^");
+  // e-zapis števila (2,5e-3, 3E2, .5e3) kot navadno število (AUDIT-381): sicer črka e ni del števila in enota ni
+  // prepoznana; enota sme biti tik za eksponentom (3e2km, AUDIT-394). Znak mikro (U+00B5) in ohm (U+2126) s tipkovnice
+  // sta ista enota kot grška μ in Ω (AUDIT-405).
+  const s = String(besedilo ?? "")
+    .replace(/\u00B5/g, "μ")
+    .replace(/\u2126/g, "Ω")
+    .replace(/\s*\^\s*/g, "^")
+    .replace(/(?<![\w.,^])(\d*[.,]\d+|\d+(?:[.,]\d+)?)[eE]([-+−]?\d+)(?![\d.,])/gu, (m, st, e) => izEZapisa(st, Number(e.replace("−", "-"))) ?? m);
   if (/[=<>≤≥⟦⟧;]/.test(s.replace(/->|=>/g, ""))) return null;
   const deli = s.split(/\s*(?:→|->|=>|\s+v\s+)\s*/);
   if (deli.length > 2) return null;

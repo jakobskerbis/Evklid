@@ -4,6 +4,8 @@
 import { labExperiments, SIM_TOPICS, simsForTopic } from "../../public/sim/katalog.js";
 import { hasEngine } from "../../public/sim/index.js";
 import { getTopic, getPath, pathKeyFor } from "../vsebina/curriculum.js";
+import { naslovSim, potPrikaza, simulacijaPrikaza } from "../vsebina/prevod-prikaza.js";
+import { jezikTeka } from "../prevodi/sporocila.js";
 
 const SUBJECT_ORDER = ["FIZ", "KEM", "NAR", "BIO"];
 const parts = (key) => /^([A-Z]+)-([A-Z]+)-(\d+)$/.exec(key || "") || [];
@@ -26,12 +28,14 @@ export function labList(myPath = "") {
         .map((tp) => {
           const t = getTopic(tp.id);
           if (!t) return null;
-          const label = getPath(t.path)?.label || t.path;
+          const label = potPrikaza(getPath(t.path)?.label, jezikTeka()) || t.path; // »8. razred«, v angleščini »Year 8 (primary school)«
           return { id: t.id, name: t.name, path: t.path, subject: t.path.split("-")[0], level: label.split(",").slice(1).join(",").trim() || label, rank: rank(t.path) };
         })
         .filter(Boolean)
         .sort((a, b) => a.rank - b.rank);
-      return { key: x.key, id: x.id, opts: x.opts, subject: x.subject, title: x.title, desc: x.desc, topics, rank: Math.min(9, ...topics.map((t) => t.rank)) };
+      // Naslov, opis in napisi poskusa so v angleščini iz istega slovarja kot simulacije v lekciji.
+      const d = simulacijaPrikaza(x, jezikTeka());
+      return { key: x.key, id: x.id, opts: d.opts, subject: x.subject, title: d.title, desc: naslovSim(x.desc, jezikTeka()), topics, rank: Math.min(9, ...topics.map((t) => t.rank)) };
     })
     .filter((x) => x.topics.length);
   const mine = (s) => (s === mySubj ? 0 : 1);
@@ -57,7 +61,7 @@ export function teme3d(modelId, myPath = "") {
     .map((id) => {
       const t = getTopic(id);
       if (!t) return null;
-      const label = getPath(t.path)?.label || t.path;
+      const label = potPrikaza(getPath(t.path)?.label, jezikTeka()) || t.path;
       return { id: t.id, name: t.name, level: label.split(",").slice(1).join(",").trim() || label, rank: rank(t.path) };
     })
     .filter(Boolean)

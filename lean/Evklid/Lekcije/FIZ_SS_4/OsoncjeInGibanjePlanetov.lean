@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/osoncje-in-gibanje-planetov.md
-sha256: aa4f4611bd5dd66f7ef08576cc6820a29b41fcbbb7ebda7e7f19c0d4197dbf25
+sha256: cb10605ad9594f981f1585973b0cd24caad9c9245416af8a8d0c43844eedc673
 Model: količine so realna števila v osnovnih enotah SI (km = 1000 m, ura = 3600 s), razdalje planetov tudi v a.e. in časi v letih
 (tam sta to enoti razdalje in obhodnega časa Zemlje). `Krozenje G M m r v T`: telo z maso m kroži po krožnici s polmerom r okoli
 mase M; gravitacijska sila (Newtonov zakon) je centripetalna sila, obseg krožnice prevozi v času T. Iz tega je izpeljan tretji

@@ -1,0 +1,35 @@
+---
+izvirnik: 52964dbee4b9
+avtor: AI
+stanje: osnutek
+---
+- Three groups
+  - alcohol OH on an $sp^3$ carbon, phenol on a ring
+  - ether two carbons on the oxygen
+  - amine: primary, secondary, tertiary
+- Hydrogen bond
+  - an alcohol donates and accepts it, an ether only accepts
+  - ethanol boils at $78\,^\circ\mathrm{C}$, dimethyl ether at $-24\,^\circ\mathrm{C}$
+  - mistake: “OH and OR are almost the same”
+- Acidity and reactions of alcohols
+  - alcohol $\text{p}K_\text{a} \approx 16$, phenol $\approx 10$
+  - phenoxide is stabilised by resonance in the ring
+  - a tertiary alcohol does not oxidise: there is no hydrogen
+- Ethers
+  - Williamson is $\mathrm{S_N2}$: halide methyl or primary
+  - inert, cleaved only by $\mathrm{HI}$ or $\mathrm{HBr}$
+  - peroxides in air; an epoxide is the exception
+- Basicity of amines
+  - methylamine $10.6$, ammonia $9.2$, aniline $4.6$
+  - a delocalised lone pair lowers the basicity
+  - the salt of a drug is acidic, not basic
+- Fraction of the free base
+  - $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$
+  - at $\text{pH} = \text{p}K_\text{a}$ it is $f = 0.5$
+  - inflamed tissue pH $6.5$: only $3.83\,\%$
+- Extraction with pH
+  - $D = P \cdot f$, what stays in the water is $\left(\dfrac{1}{D+1}\right)^{n}$
+  - acid wash, then basic extraction
+- Preparation of amines
+  - reductive amination, reduction of a nitro group
+  - alkylation of ammonia gives a mixture of products

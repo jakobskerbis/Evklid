@@ -128,7 +128,7 @@ export function trialsTool(el, ctx) {
     const bad = sets.findIndex((s) => s?.error);
     if (!ok.length) return (out.innerHTML = bad >= 0 ? err(t("sc.tr.lineBad")) : "");
     const sameVar = ok.every(({ s }) => s.v === ok[0].s.v) && ok.every(({ s }) => !s.period);
-    const both = ok.length > 1 && sameVar ? ok.slice(1).reduce((acc, { s }) => intersect(acc, s.intervals), ok[0].s.intervals) : null;
+    const both = ok.length > 1 && sameVar && bad < 0 ? ok.slice(1).reduce((acc, { s }) => intersect(acc, s.intervals), ok[0].s.intervals) : null;
     const tracks = [...ok.map(({ s, i }) => ({ I: s.intervals, cls: `c${i}`, label: String(i + 1) })), ...(both ? [{ I: both, cls: "all", label: "∩" }] : [])];
     const lines = ok
       .map(({ s, i }) => `<div class="tl-row"><span class="tl-tn-dot c${i}" aria-hidden="true">${i + 1}</span><span class="tl-v">${texHtml(intervalsTex({ v: s.v, intervals: s.intervals }, comma()))}${s.period ? ` <span class="muted">${esc(t("sc.tr.onePeriod"))}</span>` : ""}</span></div>`)

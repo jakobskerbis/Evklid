@@ -22,7 +22,7 @@ Kisik ima $Z = 8$, torej $8$ elektronov. Dva gresta v $1s$, dva v $2s$, preostal
 
 ### Splošno: od delcev do pravil
 
-**1. Delci v atomu.** Atom ima pozitivno **jedro** iz protonov in nevtronov (skupaj nukleoni) ter negativni elektronski oblak. **Vrstno število** $Z$ je število protonov, **masno število** $A$ število nukleonov. Atome z enakim $Z$ in različnim $A$ imenujemo **izotopi**, npr. $^{12}\mathrm{C}$ in $^{14}\mathrm{C}$. Jedro ima premer okoli $10^{-15}\,\mathrm{m}$, atom okoli $10^{-10}\,\mathrm{m}$: skoraj vsa masa je v jedru, skoraj vsa prostornina pa pripada elektronom.
+**1. Delci v atomu.** Atom ima pozitivno **jedro** iz protonov in nevtronov (skupaj nukleoni) ter negativni elektronski oblak. **Vrstno število** $Z$ je število protonov, **masno število** $A$ število nukleonov. Atome z enakim $Z$ in različnim $A$ imenujemo **izotopi**, npr. $^{12}\mathrm{C}$ in $^{14}\mathrm{C}$. Jedro ima premer od okoli $10^{-15}\,\mathrm{m}$ (vodik) do okoli $10^{-14}\,\mathrm{m}$ (težki atomi), atom okoli $10^{-10}\,\mathrm{m}$: skoraj vsa masa je v jedru, skoraj vsa prostornina pa pripada elektronom.
 
 **2. Kvantizacija energije.** Atomi sevajo in absorbirajo svetlobo le pri določenih valovnih dolžinah (črtasti spekter). Energija elektrona v atomu je torej **kvantizirana**. Za vodikov atom velja
 

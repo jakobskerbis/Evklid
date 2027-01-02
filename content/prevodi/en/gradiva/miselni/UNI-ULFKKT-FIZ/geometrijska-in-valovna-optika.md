@@ -1,0 +1,32 @@
+---
+izvirnik: 58b0a66841d5
+avtor: AI
+stanje: osnutek
+---
+- Refractive index
+  - $n = c_0/c \ge 1$; water $1.33$, glass about $1.5$
+  - $\lambda = \lambda_0/n$, the frequency does not change
+- Law of refraction
+  - $n_1\sin\alpha = n_2\sin\beta$, angles from the normal
+  - into a denser substance: bends towards the normal
+  - air–water: $40^\circ$ gives $28.9^\circ$
+- Total internal reflection
+  - $\sin\alpha_m = n_2/n_1$, only from a denser into a less dense substance
+  - optical fibres, refractometer
+- Thin lenses
+  - $1/a + 1/b = 1/f$, $M = -b/a$
+  - $b < 0$ virtual image, $f < 0$ diverging lens
+  - power $1/f$ in dioptres, $1\,\mathrm{dpt} = 1\,\mathrm{m^{-1}}$
+- Interference
+  - constructive $\Delta = m\lambda$, destructive $\Delta = (m + \tfrac{1}{2})\lambda$
+  - condition: coherent waves
+- Slits and grating
+  - $d\sin\theta = m\lambda$, highest order $m \le d/\lambda$
+  - two slits: $\Delta y = \lambda L/d$
+- Thin films
+  - path difference $2nh$ at normal incidence
+  - reflection off a denser substance: phase jump $\pi$
+- Diffraction and resolution
+  - slit: dark fringes $D\sin\theta = m\lambda$
+  - circular aperture: $\sin\theta \approx 1.22\lambda/D$
+  - blue light resolves finer detail than red

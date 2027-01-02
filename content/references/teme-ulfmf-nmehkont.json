@@ -1,0 +1,236 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NMEHKONT/tenzor-napetosti": [
+      {
+        "title": "Stress (Essential Graduate Physics: Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/07%3A_Deformations_and_Elasticity/7.02%3A_Stress",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Definicija tenzorja napetosti, njegova simetrija in enačba gibanja elementa snovi; zahtevnejša raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Equilibrium Equations (3.11)",
+        "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_eq/",
+        "source": "MIT OpenCourseWare",
+        "author": "David Roylance",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Cauchyjeva zveza med napetostjo in silo na poljubno ploskev ter ravnovesne enačbe za tenzor napetosti.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Transformation of Stresses and Strains (3.11)",
+        "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_trans/",
+        "source": "MIT OpenCourseWare",
+        "author": "David Roylance",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Transformacija napetosti pri zasuku osi, Mohrov krog, glavne napetosti in invariante; na koncu so naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NMEHKONT/tenzor-deformacij": [
+      {
+        "title": "Strain (Essential Graduate Physics: Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/07%3A_Deformations_and_Elasticity/7.01%3A_Strain",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Ločitev deformacije od premika in zasuka, simetrični tenzor deformacij in pomen njegove sledi; zahtevnejša raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Kinematic Equations (3.11)",
+        "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_kin/",
+        "source": "MIT OpenCourseWare",
+        "author": "David Roylance",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zveza med premiki in deformacijami, majhne in velike deformacije; naloge tudi o relativni spremembi prostornine.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Linear Elastic Solids (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/16%3A_Analytical_Formulations_for_Continuous_Systems/16.05%3A_Linear_Elastic_Solids",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Tenzorja napetosti in deformacij, njuna zveza v linearno elastični snovi ter enačbe gibanja.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NMEHKONT/hookov-zakon-za-izotropno-snov": [
+      {
+        "title": "Elastične deformacije (Mehanika, od str. 50)",
+        "url": "https://users.fmf.uni-lj.si/seliger/mehanika.pdf#page=50",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: Hookov zakon, prožnostni modul, Poissonovo število ter stisljivost in strižna deformacija; uvodna raven.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Hooke’s Law (Essential Graduate Physics: Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/07%3A_Deformations_and_Elasticity/7.03%3A_Hookes_Law",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Hookov zakon za izotropno snov v tenzorski obliki ter zveze med strižnim, stisljivostnim in prožnostnim modulom in Poissonovim razmerjem.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Constitutive Equations (3.11)",
+        "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_const/",
+        "source": "MIT OpenCourseWare",
+        "author": "David Roylance",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zveza med napetostmi in deformacijami v izotropni snovi, hidrostatični in deviatorični del ter anizotropne snovi; na koncu so naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Exercise Problems (Essential Graduate Physics: Classical Mechanics, 7. poglavje)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/07%3A_Deformations_and_Elasticity/7.09%3A_Exercise_Problems",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Zahtevnejše naloge o stiskanju in raztezanju plošč, upogibu in zvijanju palic ter valovih v tankih palicah; brez rešitev na strani.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NMEHKONT/elasticni-valovi": [
+      {
+        "title": "Širjenje motenj v elastičnih sredstvih, valovna enačba (Valovanje 1, od str. 1)",
+        "url": "https://users.fmf.uni-lj.si/seliger/valovanje1.pdf#page=1",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: longitudinalno in transverzalno valovanje, hitrost motnje v palici in valovna enačba; uvodna raven.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "3D Acoustic Waves (Essential Graduate Physics: Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/07%3A_Deformations_and_Elasticity/7.07%3A_3D_Acoustic_Waves",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Longitudinalni in transverzalni valovi v neomejeni elastični snovi, njuni hitrosti ter odboj na meji; zahtevnejša raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Lecture Notes, 27. in 29. februar 2008 (12.510, lec3)",
+        "url": "https://ocw.mit.edu/courses/12-510-introduction-to-seismology-spring-2010/resources/lec3/",
+        "source": "MIT OpenCourseWare",
+        "author": "Robert van der Hilst, Scott Burdick",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Od Hookovega zakona z Laméjevima konstantama do ločenih valovnih enačb za valove P in S.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 1 (12.510)",
+        "url": "https://ocw.mit.edu/courses/12-510-introduction-to-seismology-spring-2010/resources/problem_set_1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Robert van der Hilst, Scott Burdick",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Vaje iz vektorske analize in izpeljava valovnih enačb za širjenje spremembe prostornine in zasuka; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NMEHKONT/navier-stokesova-enacba": [
+      {
+        "title": "Viskoznost (Mehanika, od str. 81)",
+        "url": "https://users.fmf.uni-lj.si/seliger/mehanika.pdf#page=81",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: viskozna sila, Stokesov zakon, Reynoldsovo število ter izpeljava paraboličnega profila in pretoka v okrogli cevi.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Dynamics: Viscous Fluids (Essential Graduate Physics: Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/08%3A_Fluid_Mechanics/8.05%3A_Dynamics-_Viscous_Fluids",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Izpeljava Navier-Stokesove enačbe, robni pogoji, Poiseuillov tok in Stokesov upor krogle; zahtevnejša raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Equation of Motion for Viscous Flow (2.25)",
+        "url": "https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/resources/mit2_25f13_equat_of_motio/",
+        "source": "MIT OpenCourseWare",
+        "author": "Ain A. Sonin",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Podrobna izpeljava od tenzorja napetosti do Navier-Stokesove enačbe z robnimi pogoji.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Equations of Viscous Flow (2.25)",
+        "url": "https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/pages/equations-of-viscous-flow/",
+        "source": "MIT OpenCourseWare",
+        "author": "Gareth McKinley",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Stran sklopa z nalogami o viskoznem toku in njihovimi rešitvami ter zapiski o Couettovem in Poiseuillovem toku.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NMEHKONT/vrtincnost-in-potencialni-tok": [
+      {
+        "title": "Dinamika neviskozne tekočine (Mehanika, od str. 76)",
+        "url": "https://users.fmf.uni-lj.si/seliger/mehanika.pdf#page=76",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: tokovnice, kontinuitetna enačba in Bernoullijeva enačba z zgledi; uvodna raven.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Dynamics: Ideal Fluids (Essential Graduate Physics: Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Essential_Graduate_Physics_-_Classical_Mechanics_(Likharev)/08%3A_Fluid_Mechanics/8.04%3A_Dynamics-_Ideal_Fluids",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Eulerjeva enačba, Bernoullijeva enačba, vrtinčnost in potencialni tok, tudi ob valju; zahtevnejša raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Vorticity and Circulation (2.25)",
+        "url": "https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/pages/vorticity-and-circulation/",
+        "source": "MIT OpenCourseWare",
+        "author": "Gareth McKinley",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Stran sklopa z nalogami o vrtinčnosti in cirkulaciji in njihovimi rešitvami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Potential Flow Theory (2.25)",
+        "url": "https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/pages/potential-flow-theory/",
+        "source": "MIT OpenCourseWare",
+        "author": "Gareth McKinley",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Stran sklopa z nalogami o potencialnem toku in Magnusovem pojavu, rešitvami in zbirko enačb.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

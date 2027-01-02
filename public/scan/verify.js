@@ -248,9 +248,9 @@ function locena(g, a, b) {
 }
 
 function scanRoots(eqText, v, meja = 50, okoli = []) {
-  let ast;
+  let ast = typeof eqText === "string" ? null : eqText; // drevo »L = D« (neenačbe, AUDIT-404)
   try {
-    ast = parse(prep(eqText));
+    ast ||= parse(prep(eqText));
   } catch {
     return [];
   }
@@ -303,8 +303,17 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
       const h = 1e-6 * Math.max(1, Math.abs(s));
       return Math.abs(r - s) <= 1e-6 * Math.max(1, Math.abs(s)) && !fin(g(s)) && [s - h, s + h].every((t) => fin(g(t)) && Math.abs(g(t)) <= 1e-3);
     });
+  // Podkoračitev (AUDIT-418): 5^(x + 1) in 25^(x + 2) sta pri x < −464 v plavajoči vejici oba 0, zato je bila vsaka točka repa
+  // »ničla«. Ničla ni, kadar sta obe strani 0 tudi v okolici, bližje izhodišču pa ne (x² = x³ pri 0 ostane ničla, x − x = 0 kot prej).
+  const podTlemi = (t) => [L({ [v]: t }), R({ [v]: t })].every((y) => fin(y) && Math.abs(y) < 1e-300);
+  const podkoracitev = (r) => {
+    const h = 1e-3 * Math.max(1, Math.abs(r));
+    if (!(podTlemi(r) && podTlemi(r - h) && podTlemi(r + h))) return false;
+    for (let t = r / 2; Math.abs(t) >= 1; t /= 2) if (!podTlemi(t)) return true;
+    return false;
+  };
   const add = (r, rob = false) => {
-    if (hole(r)) return;
+    if (hole(r) || podkoracitev(r)) return;
     // podizraz tam ni definiran (exp(ln(x)) = 0 pri 0: exp(−∞) = 0 v plavajoči vejici) ali je prekoračil obseg: ni rešitev
     if (nedefiniranVmes(fs, v, r)) return;
     // ničli na nasprotnih straneh pola (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰) sta dve, čeprav sta zelo blizu (MAT-04)
@@ -368,7 +377,13 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
         if (Math.abs(g(c)) < Math.abs(g(d))) b = d;
         else a = c;
       }
-      add((a + b) / 2);
+      // Dotik je globok minimum (|L − D| v njem ≪ v sosednjih točkah). Pri majhnih straneh (5^(3x − 2) = 25^(2x + 1) pri
+      // x ≈ −4,2: obe ~10⁻¹¹) je plitev minimum pod absolutno toleranco 10⁻⁹, a ni ničla (pregled AUDIT-418).
+      // Primerjava tudi na razdalji 10⁻³: točke okolice navedene rešitve (√2 ± 10⁻¹⁵) so tik ob dotiku (drugi pregled).
+      const r = (a + b) / 2;
+      const h = 1e-3 * Math.max(1, Math.abs(r));
+      const okolica = Math.max(Math.abs(py), Math.abs(ys[i + 1]), ...[g(r - h), g(r + h)].filter(fin).map(Math.abs));
+      if (Math.abs(g(r)) <= 1e-3 * okolica) add(r);
     }
   }
   return roots.sort((a, b) => Math.abs(a) - Math.abs(b));
@@ -896,7 +911,7 @@ function check(problemText, ai) {
       return { verified: equalNumerically(a, b), reason: "wrong" };
     }
     if (kind === "derivative") {
-      const izraz = String(problemText).replace(/^\s*(d\/d[a-z]|f\(x\)\s*=)\s*/, "");
+      const izraz = String(problemText).replace(/^\s*(d\/d[a-z]|\\[dt]?frac\s*\{\s*d\s*\}\s*\{\s*d\s*[a-z]\s*\}|f\(x\)\s*=)\s*/, "");
       const f = fnOf(izraz);
       const g = fnOf(ai.value);
       if (!f || !g) return { verified: false, reason: "parse" };
@@ -1038,10 +1053,19 @@ function checkInequality(problemText, ai, v) {
   const inSet = (x) =>
     ivs.some((iv) => (iv.point ? x === iv.point.x : (iv.lo == null || x > iv.lo.x || (iv.loClosed && x === iv.lo.x)) && (iv.hi == null || x < iv.hi.x || (iv.hiClosed && x === iv.hi.x))));
   const fs = ast.terms.map((t) => compile(t));
+  // podizrazi v krajišču (AUDIT-328): exp(ln(0)) = 0 in (1/0)^(−1) = 0 sta v plavajoči vejici končna, a zapis v točki ni
+  // definiran. Le v krajiščih in le za osamljeno točko: e^x pri x > 709 je prekoračitev, ne točka zunaj območja (pregled).
+  const pod = podizrazi(ast);
+  const zunajVKrajiscu = (x) => {
+    const h = 1e-9 * Math.max(1, Math.abs(x));
+    // vsak podizraz posebej: prekoračitev (nekončno tudi v x ± h) ne pomeni točke zunaj območja (pregled 3)
+    return pod.some((f) => nedefiniranVmes([f], v, x) && !(nedefiniranVmes([f], v, x - h) && nedefiniranVmes([f], v, x + h)));
+  };
   // resničnost v x: true / false / null (skoraj enako, a ne v krajišču: ne odločamo); undefined = zunaj območja
   const truthAt = (x, atEnd) => {
     const vals = fs.map((f) => f({ [v]: x }));
     if (vals.some((y) => !Number.isFinite(y))) return undefined;
+    if (atEnd && zunajVKrajiscu(x)) return undefined;
     let truth = true;
     for (let i = 0; i < ast.ops.length; i++) {
       const [a, b] = [vals[i], vals[i + 1]];
@@ -1110,6 +1134,33 @@ function checkInequality(problemText, ai, v) {
   // Pol ali ln 0 znotraj navedene množice, ki ga mreža ne zadene (1/(x − 1)² > 0 z »R«; ponovni pregled 24. 12.): točka
   // ni v območju, vzorčenje tega ne vidi. Brez sodbe; krajišče (»R\{1}«) je že preverjeno zgoraj.
   if (kriticneTocke(ast, v, xs.slice().sort((a, b) => a - b)).some((z) => inSet(z) && !ends.some((e) => Math.abs(z - e.x) <= 1e-6 * Math.max(1, Math.abs(e.x))))) return { verified: false, reason: "unknown" };
+  // Dotikalna ničla (AUDIT-404): (x − 5)²/(x − 2) ≤ 0 ima tudi osamljeno rešitev 5, pri < je 5 izločena. Mreža je ne zadene;
+  // scanRoots jo najde. Ničla, ki ni krajišče, je v množici natanko tedaj, ko znak ni strog. Pri točni vrednosti (5) odloči
+  // truthAt, sicer ne sodimo.
+  const blizuKrajisca = (z) => ends.some((e) => Math.abs(z - e.x) <= 1e-6 * Math.max(1, Math.abs(e.x)));
+  for (let i = 0; i < ast.ops.length; i++) {
+    // Prava ničla: |L − D| z razdaljo od z raste vsaj linearno (dvojna ničla kvadratno …). Plato zaradi zaokrožitve
+    // (1/(1 + eˣ) = 1 pri x < −37) ali šum na repu tega ne kaže: ni osamljena točka, zanjo ne sodimo (pregled).
+    const razlika = (x) => {
+      const [a, b] = [fs[i]({ [v]: x }), fs[i + 1]({ [v]: x })];
+      return fin(a) && fin(b) ? Math.abs(a - b) : NaN;
+    };
+    const prava = (z) => {
+      const h = 1e-3 * Math.max(1, Math.abs(z));
+      return [-1, 1].every((d) => {
+        const [blizu, dlje] = [razlika(z + d * h), razlika(z + d * 10 * h)];
+        return dlje > 0 && dlje >= 10 * blizu;
+      });
+    };
+    const nicle = scanRoots({ k: "cmp", ops: ["="], terms: [ast.terms[i], ast.terms[i + 1]] }, v).filter((z) => !blizuKrajisca(z) && prava(z));
+    for (const z of nicle) {
+      const s = [1, 2, 4, 8].map((k) => Math.round(z * k) / k).find((q) => Math.abs(q - z) <= 1e-7 * Math.max(1, Math.abs(q)));
+      const t = s !== undefined && !blizuKrajisca(s) ? truthAt(s, true) : null;
+      if (t === true || t === false) {
+        if (t !== inSet(s)) return { verified: false, reason: "wrong" };
+      } else if (ast.ops.some((op) => op === "<=" || op === ">=") !== inSet(z) || ast.ops.length > 1) return { verified: false, reason: "unknown" };
+    }
+  }
   return tested ? { verified: true, evidence: { holds: true, how: "numeric", complete: "numeric" } } : { verified: false, reason: "parse" };
 }
 // »≠« (AUDIT-288): prej je padel v privzeto s === 0 in sodil ravno obratno

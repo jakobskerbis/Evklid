@@ -253,7 +253,7 @@ Za realen parameter $a$ je dana forma $q_a(x, y, z) = x^2 + y^2 + z^2 + 2a(xy + 
 2. Vsota vsake vrstice je $1 + 2a$, zato je $A(1, 1, 1) = (1 + 2a)(1, 1, 1)$: lastna vrednost $\lambda_1 = 1 + 2a$.
 3. $A(1, -1, 0) = (1 - a,\ a - 1,\ 0) = (1 - a)(1, -1, 0)$: lastna vrednost $\lambda_2 = 1 - a$.
 4. $A(1, 1, -2) = (1 + a - 2a,\ a + 1 - 2a,\ 2a - 2) = (1 - a)(1, 1, -2)$: spet $1 - a$, torej je ta lastna vrednost dvojna. Preizkus s sledjo: $(1 + 2a) + 2(1 - a) = 3$.
-5. Vektorji $(1, 1, 1)$, $(1, -1, 0)$, $(1, 1, -2)$ so paroma pravokotni: $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$, $1 - 1 + 0 = 0$. Po normiranju (dolžine $\sqrt3$, $\sqrt2$, $\sqrt6$) so stolpci ortogonalne $Q$. Pri $a = 0$ je $A = I$ in je vsak vektor lasten.
+5. Vektorji $(1, 1, 1)$, $(1, -1, 0)$, $(1, 1, -2)$ so paroma pravokotni: $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$, $1 - 1 + 0 = 0$. Po normiranju (dolžine $\sqrt3$, $\sqrt2$, $\sqrt6$) so stolpci ortogonalne $Q$. Pri $a = 0$ je $A = I$ in je vsak neničelni vektor lasten.
 6. (b) V glavnih oseh: $q_a = (1 + 2a)u_1^2 + (1 - a)(u_2^2 + u_3^2)$. Forma je pozitivno definitna natanko tedaj, ko je $1 + 2a > 0$ in $1 - a > 0$, torej za $-\tfrac12 < a < 1$.
 7. (c) Pri $a = -\tfrac12$ je $\lambda_1 = 0$ in $\lambda_2 = \lambda_3 = \tfrac32$, zato $q_a = \tfrac32(u_2^2 + u_3^2)$. To je nič natanko pri $u_2 = u_3 = 0$, torej za vektorje v smeri prve glavne osi.
 8. Odgovor: lastne vrednosti so $1 + 2a$ (lastni vektor $(1, 1, 1)$) in dvojna $1 - a$ (lastna vektorja $(1, -1, 0)$ in $(1, 1, -2)$); forma je pozitivno definitna za $-\tfrac12 < a < 1$; pri $a = -\tfrac12$ je $q_a = 0$ natanko za vektorje $t(1, 1, 1)$, $t \in \mathbb{R}$.

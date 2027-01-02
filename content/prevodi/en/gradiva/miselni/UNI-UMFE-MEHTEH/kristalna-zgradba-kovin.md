@@ -1,0 +1,31 @@
+---
+izvirnik: eb1207dee64b
+avtor: AI
+stanje: osnutek
+---
+- Crystal lattice
+  - atoms in a repeating pattern
+  - the opposite: amorphous glass
+- Unit cell
+  - edge $a$ about $0.3\,\mathrm{nm}$
+  - corner $\frac{1}{8}$, face $\frac{1}{2}$ of an atom
+  - mistake: counting every atom as whole
+- BCC and FCC lattices
+  - BCC: 2 atoms, 8 neighbours, $f = 0.68$
+  - FCC: 4 atoms, 12 neighbours, $f = 0.74$
+  - $a = \frac{4r}{\sqrt{3}}$ and $a = 2\sqrt{2}\,r$ respectively
+- Density from the lattice
+  - $\rho = \frac{n M}{N_\mathrm{A} a^3}$
+  - α-Fe: about $7.88\,\mathrm{g/cm^3}$
+- Allotropy of iron
+  - up to $912\,^\circ\mathrm{C}$ ferrite (BCC)
+  - from $912$ to $1394\,^\circ\mathrm{C}$ austenite (FCC)
+- Point defects
+  - vacancy, interstitial atom, substitutional atom
+  - carbon in iron is interstitial
+- Dislocations and boundaries
+  - slip by one row of atoms at a time
+  - grain boundaries separate the grains
+- Strengthening of metals
+  - obstacles to the movement of dislocations
+  - foreign atoms, fine grains, cold working

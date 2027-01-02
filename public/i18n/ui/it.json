@@ -1259,6 +1259,7 @@
   "sc.eq.ratio": "Proporzione",
   "sc.eq.ratioHint": "Inserisci tre numeri e lascia vuoto il campo dell'incognita (o scrivi x).",
   "sc.eq.ratioZero": "Questa proporzione non ha soluzione perché si dividerebbe per 0.",
+  "sc.eq.ratioAll": "La proporzione vale per ogni valore dell'incognita tranne 0.",
   "sc.copy": "Copia",
   "sc.copied": "Copiato",
   "sc.try": "Prova:",
@@ -1686,6 +1687,8 @@
   "sc.ode.hint": "Es. y' = y, y' = x − y, y'' = −y. La soluzione è numerica.",
   "sc.ode.bad": "Le condizioni iniziali sono incomplete.",
   "sc.ode.blowup": "La soluzione diverge a x = {x}.",
+  "sc.ode.pol": "La soluzione non esiste in x ≈ {x}: diverge oppure il membro destro lì non è definito.",
+  "sc.ode.inexact": "Un calcolo più preciso dà y({x}) ≈ {v}. Aumenta il numero di passi.",
   "sc.ode.chart": "Grafico della soluzione",
   "sc.err.rep": "Misure ripetute",
   "sc.err.prop": "Propagazione degli errori",
@@ -2387,6 +2390,15 @@
   "tbk.pendingPractice": "Nel frattempo risolvi qualche esercizio o chiedi al tutor, che ti spiegherà l’argomento passo dopo passo.",
   "tbk.pendingAsk": "Nel frattempo il tutor può spiegarti l’argomento passo dopo passo.",
   "tbk.askTopic": "Chiedi al tutor di questo argomento",
+  "tbk.tryIt": "Prova tu: {title}",
+  "tbk.lockedDemo": "Esperimento: {title}",
+  "tbk.hideFormula": "Nascondi la formula",
+  "tbk.nowWhat": "E adesso?",
+  "tbk.unclear": "Non è ancora chiaro? Chiedi al tutor",
+  "tbk.selHint": "Una parte non è chiara? Selezionala e premi «Spiega».",
+  "tbk.goals": "Obiettivi:",
+  "tbk.readAsk": "Ho letto la lezione «{name}», ma non mi è ancora del tutto chiara. Me la spieghi in un altro modo?",
+  "tbk.tryAgain": "Riprova.",
   "tb.steps.next": "Avanti",
   "tb.steps.prev": "Indietro",
   "tb.steps.count": "Passo {n} di {m}",
@@ -2528,6 +2540,10 @@
   "logout.zvezekUnsaved": {
     "one": "{n} pagina del quaderno non è ancora salvata su Evklid. Uscendo verrà eliminata da questo dispositivo. Vuoi uscire comunque?",
     "other": "{n} pagine del quaderno non sono ancora salvate su Evklid. Uscendo verranno eliminate da questo dispositivo. Vuoi uscire comunque?"
+  },
+  "logout.answersUnsaved": {
+    "one": "{n} risposta non è ancora salvata su Evklid. Uscendo verrà eliminata da questo dispositivo. Vuoi uscire comunque?",
+    "other": "{n} risposte non sono ancora salvate su Evklid. Uscendo verranno eliminate da questo dispositivo. Vuoi uscire comunque?"
   },
   "guest.off": "Non è più possibile usare Evklid senza account. Crea un account per conservare i tuoi progressi.",
   "games.e.diner": "Tavola calda",

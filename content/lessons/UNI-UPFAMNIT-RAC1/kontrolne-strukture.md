@@ -242,7 +242,7 @@ Koliko je `s` in koliko `preneseno`, ko se zanka konča? Zakaj `preneseno` ni na
 ## Pogoste napake
 
 - **Za ena preveč ali premalo.** »Od 8.00 do 10.00 vsakih 15 minut je $120 : 15 = 8$ obvestil.« Pozabiš prvo vrednost ali zamešaš `<` in `<=`. Popravek: izpiši prve in zadnje vrednosti števca in preveri pogoj na meji.
-- **Zanka, ki se ne konča.** `while (b > 0) { ure++; }` se vrti v nedogled, ker se `b` v telesu ne spremeni. Pogoj se ne preverja »sam od sebe«: nekaj v telesu ga mora premakniti proti `false`. Popravek: pri vsaki zanki poišči vrstico, ki spremeni spremenljivko iz pogoja.
+- **Zanka, ki se ne konča.** `while (b > 0) { ure++; }` se vrti v nedogled, ker se `b` v telesu ne spremeni. Pogoj ne postane neresničen »sam od sebe«: nekaj v telesu ga mora premakniti proti `false`. Popravek: pri vsaki zanki poišči vrstico, ki spremeni spremenljivko iz pogoja.
 - **Napačen vrstni red v verigi.** Če zapišeš najprej `if (b <= 20)` in šele nato `else if (b <= 5)`, pri $3$ odstotkih dobiš »varčevanje«, ker se izvede le prva resnična veja. Popravek: v verigi postavi ožje pogoje pred širše.
 - **Prirejanje namesto primerjave.** `if (b = 20)` ne vpraša, ali je `b` enak $20$, ampak mu prireja $20$; v Javi to ni pogoj (rezultat ni tipa `boolean`), zato prevajalnik javi napako. Popravek: primerjava je `==`.
 

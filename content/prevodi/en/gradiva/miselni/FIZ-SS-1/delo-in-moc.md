@@ -1,0 +1,32 @@
+---
+izvirnik: bcf9f0c43bf5
+avtor: AI
+stanje: osnutek
+---
+- Work
+  - $A = F\,s$, force in the direction of the displacement
+  - unit $1\,\mathrm{J} = 1\,\mathrm{N\,m}$
+  - area under the graph $F(s)$
+- Force at an angle
+  - $A = F\,s\cos\alpha$
+  - $\alpha$ is the angle between the force and the displacement
+  - calculator in degrees
+- Sign of work
+  - $\alpha = 90^\circ$: zero work
+  - friction: negative work
+  - no displacement, no work
+- Several forces
+  - total work is the sum of the works with their signs
+  - $200\,\mathrm{J} - 120\,\mathrm{J} = 80\,\mathrm{J}$
+- Lifting
+  - uniform: $F = m\,g$
+  - mistake: mass instead of weight
+- Power
+  - $P = \dfrac{A}{t}$, unit $\mathrm{W} = \mathrm{J/s}$
+  - the same work, a shorter time: more power
+  - $1\,\mathrm{hp} \approx 736\,\mathrm{W}$
+- Constant velocity
+  - $P = F\,v$
+- Work from power
+  - $A = P\,t$
+  - $1\,\mathrm{kWh} = 3.6 \cdot 10^6\,\mathrm{J}$

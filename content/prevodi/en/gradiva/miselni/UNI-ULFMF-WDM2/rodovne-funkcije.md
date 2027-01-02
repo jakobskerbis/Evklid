@@ -1,0 +1,31 @@
+---
+izvirnik: 5d577f7496ab
+avtor: AI
+stanje: osnutek
+---
+- Ordinary generating function
+  - $A(x) = \sum a_n x^n$, a formal series
+  - product: $\sum a_k b_{n-k}$
+  - unlabelled objects, all ones $\frac{1}{1-x}$
+- Labelled objects
+  - the positions in a code are distinguishable
+  - the ordinary product lacks the factor $\binom{n}{k}$
+- Exponential generating function
+  - $\hat A(x) = \sum a_n \frac{x^n}{n!}$
+  - product: $\sum \binom{n}{k} a_k b_{n-k}$
+  - $a_n = n! \cdot [x^n]$, do not forget $n!$
+- Building blocks
+  - any number $e^x$, at least one $e^x - 1$
+  - even $\cosh x$, odd $\sinh x$
+  - codes from A, B, C with an even number of A: $\frac{3^n + 1}{2}$
+- Dyck paths
+  - $n$ rises, $n$ falls, never below the ground
+  - decomposition at the first return: U $P_1$ D $P_2$
+- Catalan recurrence
+  - $C_n = \sum_{k=0}^{n-1} C_k C_{n-1-k}$, $C_0 = 1$
+  - $C(x) = 1 + x\,C(x)^2$
+  - minus in front of the root: $\frac{1-\sqrt{1-4x}}{2x}$
+- Closed form
+  - $C_n = \frac{1}{n+1}\binom{2n}{n}$
+  - $1, 1, 2, 5, 14, 42, 132$
+  - brackets, triangulations, non-crossing handshakes

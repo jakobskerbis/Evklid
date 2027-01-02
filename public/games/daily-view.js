@@ -4,6 +4,7 @@
 import { icon } from "../icons.js";
 import { dateText } from "../datum.js";
 import { avatarSvg, DEFAULT_AVATAR } from "../avatar.js";
+import { vzdevekZaPrikaz } from "../vzdevek.js";
 import { keyBtn, esc } from "./produce.js";
 import { LEVELS, MAX_HINTS, HINT_MS, WRONG_MS, puzzleFor, checkAnswer, timeText, suggestedLevel } from "./daily.js";
 
@@ -153,7 +154,7 @@ export function openDaily(root, ctx) {
     if (!b?.top?.length) return `<p class="muted">${esc(t("dz.boardEmpty"))}</p>`;
     const me = b.top.some((r) => r.me);
     return `<ol class="gm-dz-board">${b.top
-      .map((r) => `<li class="${r.me ? "me" : ""}"><span class="gm-dz-rank">${r.rank}</span>${avatarSvg(r.avatar || DEFAULT_AVATAR, { size: 32 })}<span class="gm-dz-nick">${esc(r.nickname)}${r.me ? ` <em>${esc(t("dz.you"))}</em>` : ""}</span><b dir="ltr">${esc(timeText(r.total))}</b></li>`)
+      .map((r) => `<li class="${r.me ? "me" : ""}"><span class="gm-dz-rank">${r.rank}</span>${avatarSvg(r.avatar || DEFAULT_AVATAR, { size: 32 })}<span class="gm-dz-nick">${esc(vzdevekZaPrikaz(r.nickname, ctx.lang))}${r.me ? ` <em>${esc(t("dz.you"))}</em>` : ""}</span><b dir="ltr">${esc(timeText(r.total))}</b></li>`)
       .join("")}${!me && b.rank ? `<li class="me gm-dz-mine"><span class="gm-dz-rank">${b.rank}</span><span class="gm-dz-nick"><em>${esc(t("dz.you"))}</em></span><b dir="ltr">${esc(timeText(b.total))}</b></li>` : ""}</ol>`;
   }
 
@@ -190,7 +191,8 @@ export function openDaily(root, ctx) {
     } else {
       const used = st.hints;
       const pen = used * HINT_MS + st.wrong * WRONG_MS;
-      const box = p.show && p.show.type !== "seq";
+      // okvirček za vnos je v prikazu uganke (piramida, enačba z □); sicer (npr. ostanek potence) vnos pod njo (AUDIT-358)
+      const box = p.show?.type === "pyr" || !!p.show?.text?.includes("□");
       body = `<div class="card gm-dz-play">
           <div class="gm-dz-meta"><span class="gm-dz-clock">${icon("timer")}<b dir="ltr">${esc(timeText(elapsed()))}</b></span>${pen ? `<span class="gm-dz-pen" dir="ltr">+${sec(pen)} s</span>` : ""}</div>
           <p class="gm-dz-q">${tx(p.q)}</p>
@@ -295,6 +297,8 @@ export function openDaily(root, ctx) {
     if (a === "start")
       return act(async () => {
         const r = await post("start", {});
+        // po polnoči (UTC) je strežnik začel uganko novega dne: naloži tisto (AUDIT-358)
+        if (r.day !== info.day) return load();
         st = r;
         info.status[level] = r;
         if (r.done) return load();

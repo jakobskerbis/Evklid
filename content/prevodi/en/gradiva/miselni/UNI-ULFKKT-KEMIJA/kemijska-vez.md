@@ -1,0 +1,31 @@
+---
+izvirnik: 5a8e1357a8cc
+avtor: AI
+stanje: osnutek
+---
+- Electronegativity and type of bond
+  - $\Delta\chi < 0.4$ non-polar, above $1.7$ ionic
+  - in between polar covalent: $\delta^+$, $\delta^-$
+- Ionic bond
+  - lattice enthalpy: larger charges, smaller ions
+  - Born–Haber cycle by Hess's law
+- Lewis structures
+  - $\mathrm{FC}$ = valence − non-bonding − $\tfrac{1}{2}$ bonding
+  - resonance: delocalised $\pi$, average bond order
+- VSEPR model
+  - $2$, $3$, $4$ groups: $180^\circ$; $120^\circ$; $109.5^\circ$
+  - lone pairs squeeze the angles: $\mathrm{NH_3}$, $\mathrm{H_2O}$
+  - a multiple bond counts as one group
+- Hybridisation
+  - $sp$, $sp^2$, $sp^3$ for $2$, $3$, $4$ groups
+  - double bond $\sigma + \pi$, triple $\sigma + 2\pi$
+- Polarity of a molecule
+  - vector sum of the dipoles, $\mu = q d$
+  - $\mathrm{CO_2}$, $\mathrm{CCl_4}$: polar bonds, non-polar molecule
+- Molecular orbitals
+  - bond order $\tfrac{1}{2}(n_{\text{bonding}} - n_{\text{antibonding}})$
+  - $\mathrm{O_2}$: two unpaired electrons, paramagnetic
+- Intermolecular forces
+  - dispersion, dipole–dipole, hydrogen bond
+  - hydrogen bond: H on $\mathrm{F}$, $\mathrm{O}$, $\mathrm{N}$
+  - they determine boiling point and solubility

@@ -31,7 +31,9 @@ export const varcno = () => {
   return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) || (typeof document !== "undefined" && document.documentElement.classList.contains("lite"));
 };
 export const fotoIzbran = () => beri() !== "0";
-export const fotoVklopljen = () => fotoIzbran() && !varcno();
+// Klik na gumb v varčnem načinu je izrecna želja: slike se naložijo, a le do ponovnega odprtja strani (AUDIT-389).
+let kljubVarcevanju = false;
+export const fotoVklopljen = () => fotoIzbran() && (kljubVarcevanju || !varcno());
 
 // ---------------------------------------------------------------- nalaganje (leno: šele ko je prikaz vklopljen)
 const OSNOVA = new URL("./foto/", import.meta.url);
@@ -65,6 +67,12 @@ function nalozi(poskus) {
   p.catch(() => paketi.delete(poskus)); // brez povezave: ostane risba, ob naslednjem vklopu poskusi znova
   paketi.set(poskus, p);
   return p;
+}
+
+// Sloje, ki jih bo stanje kmalu potrebovalo, naloži vnaprej (vsakega enkrat); napaka ni pomembna, sloj se ob izrisu naloži znova.
+export function prednalozi(paket, imena) {
+  paket.vnaprej ||= new Set();
+  for (const ime of imena) if (!paket.vnaprej.has(ime)) (paket.vnaprej.add(ime), paket.pred(ime).catch(() => {}));
 }
 
 // ---------------------------------------------------------------- gradniki
@@ -168,7 +176,7 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
   // pokvarjen: sloj manjka (npr. brez povezave) → risba do naslednjega vklopa; znova: po neuspelem nalaganju šele čez 10 s (motorji rišejo do 10-krat na sekundo)
   // neuspel: osnovne slike se niso naložile; gumb kaže izklopljeno, da en klik poskusi znova (uspešen samodejni poskus ga vklopi)
   let oder = null, cakam = false, pokvarjen = false, neuspel = false, znova = 0, kazi = () => {};
-  const vklop = () => fotoIzbran() && !pokvarjen && !neuspel; // kar kaže gumb
+  const vklop = () => fotoVklopljen() && !pokvarjen && !neuspel; // kar kaže gumb
   const zacni = () => {
     if (oder || cakam || pokvarjen || Date.now() < znova || !fotoVklopljen()) return;
     cakam = true;
@@ -186,7 +194,7 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       cakam = neuspel = false;
       kazi();
       ponovno();
-    }, () => { cakam = false; neuspel = true; znova = Date.now() + 10000; kazi(); });
+    }, () => { cakam = false; neuspel = true; znova = Date.now() + 10000; kazi(); ponovno(); });
   };
   if (el) {
     queueMicrotask(() => {
@@ -196,15 +204,27 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       const napis = h("span", {}, t("sim.lab.foto"));
       const btn = h("button", { type: "button", class: "lab-foto-gumb", "aria-pressed": String(vklop()), html: icon("camera") }, napis);
       prevodi.then(() => (napis.textContent = t("sim.lab.foto"))); // gumb lahko nastane, preden je i18n.js naložen
-      kazi = () => btn.setAttribute("aria-pressed", String(vklop()));
-      btn.addEventListener("click", () => { pisi(vklop() ? "0" : "1"); pokvarjen = neuspel = false; znova = 0; kazi(); zacni(); ponovno(); });
+      kazi = () => { if (btn.getAttribute("aria-pressed") !== String(vklop())) btn.setAttribute("aria-pressed", String(vklop())); };
+      // preklopi, kar gumb kaže: pri hitrosti reakcije je lahko na sliki fotografija drugega paketa, ko se ta ni naložil (AUDIT-388)
+      btn.addEventListener("click", () => {
+        const vklopi = btn.getAttribute("aria-pressed") !== "true";
+        pisi(vklopi ? "1" : "0");
+        kljubVarcevanju = vklopi && varcno();
+        pokvarjen = neuspel = false;
+        znova = 0;
+        kazi();
+        zacni();
+        ponovno();
+      });
       ctl.prepend(btn);
     });
   }
   zacni();
   return {
     get pripravljen() { return !!oder && fotoVklopljen(); },
+    get odpovedal() { return pokvarjen || neuspel; },
     risi(narisi) {
+      kazi(); // varčni način se lahko vklopi ali izklopi med poskusom
       if (!fotoVklopljen()) return oder?.g.remove(), svg.classList.remove("lab-foto-on"), false;
       if (!oder) return svg.classList.remove("lab-foto-on"), zacni(), false;
       oder.zacni();

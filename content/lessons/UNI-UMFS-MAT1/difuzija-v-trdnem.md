@@ -62,7 +62,7 @@ Iz rešitve sledi pravilo za oceno: dano koncentracijo dosežemo vedno pri istem
 
 $$D = D_0\, e^{-Q/(RT)}$$
 
-$D_0$ je predeksponentni faktor ($\mathrm{m^2/s}$), $R = 8{,}314\,\mathrm{J/(mol\,K)}$ splošna plinska konstanta, $T$ temperatura **v kelvinih**. Večji $Q$ pomeni počasnejšo difuzijo in močnejšo odvisnost od temperature. Intersticijski ogljik v železu ($Q \approx 87\,\mathrm{kJ/mol}$ v α-Fe) ima precej manjšo aktivacijsko energijo kot železo samo ($Q \approx 251\,\mathrm{kJ/mol}$).
+$D_0$ je predeksponentni faktor ($\mathrm{m^2/s}$), $R = 8{,}314\,\mathrm{J/(mol\,K)}$ splošna plinska konstanta, $T$ temperatura **v kelvinih**. Večji $Q$ pomeni (pri enakem $D_0$) počasnejšo difuzijo in močnejšo odvisnost od temperature. Intersticijski ogljik v železu ($Q \approx 87\,\mathrm{kJ/mol}$ v α-Fe) ima precej manjšo aktivacijsko energijo kot železo samo ($Q \approx 251\,\mathrm{kJ/mol}$).
 
 Za primerjavo z znanim svetom:
 
@@ -116,8 +116,8 @@ $D = D_0\, e^{-Q/(RT)}$
 1. Temperatura v kelvinih: $T = 1000 + 273{,}15 = 1273{,}15\,\mathrm{K}$.
 2. Enote uskladimo: $Q = 148\,000\,\mathrm{J/mol}$, ker je $R$ v joulih.
 3. $RT = 8{,}314 \cdot 1273{,}15 = 10\,585\,\mathrm{J/mol}$, zato je $Q/(RT) = 148\,000 / 10\,585 = 13{,}98$.
-4. $e^{-13{,}98} = 8{,}47 \cdot 10^{-7}$.
-5. $D = 2{,}3 \cdot 10^{-5} \cdot 8{,}47 \cdot 10^{-7} \approx 1{,}95 \cdot 10^{-11}\,\mathrm{m^2/s}$.
+4. $e^{-13{,}98} \approx 8{,}48 \cdot 10^{-7}$.
+5. $D = 2{,}3 \cdot 10^{-5} \cdot 8{,}48 \cdot 10^{-7} \approx 1{,}95 \cdot 10^{-11}\,\mathrm{m^2/s}$.
 6. Odgovor: pri $1000\,^\circ\mathrm{C}$ je $D \approx 1{,}95 \cdot 10^{-11}\,\mathrm{m^2/s}$, približno petdesetkrat manj kot pri barvilu v vodi.
 
 ### Primer 3: staranje jeklene pločevine poleti in pozimi

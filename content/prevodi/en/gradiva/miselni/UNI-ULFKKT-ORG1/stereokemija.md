@@ -1,0 +1,32 @@
+---
+izvirnik: 285778d3fc8b
+avtor: AI
+stanje: osnutek
+---
+- Types of isomers
+  - constitutional: atoms connected differently
+  - stereoisomers: enantiomers or diastereomers
+- Chirality
+  - does not superimpose on its mirror image
+  - criterion: no $S_n$ axis
+- Stereocentre
+  - an $sp^3$ carbon with four different groups
+  - butan-2-ol yes, propan-2-ol no
+- Enantiomers
+  - the same scalar properties in an achiral environment
+  - opposite rotation; a $1 : 1$ racemate does not rotate
+- Specific rotation
+  - $[\alpha] = \alpha/(l \cdot c)$, $l$ in dm, $c$ in g/mL
+  - $\mathrm{ee} = [\alpha]/[\alpha]_{\text{pure}}$, $x_S = (1 + \mathrm{ee})/2$
+  - careful: the sign $(+)/(-)$ is not R/S
+- R and S configuration
+  - CIP: atomic number, then the first difference of the triples
+  - group 4 away from you: clockwise is R
+  - swapping two groups reverses the configuration
+- Diastereomers
+  - at most $2^n$ stereoisomers
+  - all centres inverted: enantiomer; some: diastereomer
+  - different physical properties, also *cis* and *trans*
+- Meso compounds
+  - internal mirror plane, optically inactive
+  - tartaric acid: $3$ stereoisomers, not $4$

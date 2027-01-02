@@ -1,0 +1,19 @@
+{
+"Skica: Gumica in žeblji":"Sketch: Rubber band and nails",
+"<b class=\"ime\">Gumica in žeblji</b>":"<b class=\"ime\">Rubber band and nails</b>",
+"Gumica je pot integracije, žeblja sta pola 1 in 2. Rdeče število nad žebljem je residuum. <b>Napovej:</b> kaj se zgodi z integralom, če gumico raztegneš navzgor? In kaj, če jo na desni potegneš čez pol 2?":"The rubber band is the integration path, the nails are the poles 1 and 2. The red number above a nail is the residue. <b>Predict:</b> what happens to the integral if you stretch the band upwards? And what if you pull it past pole 2 on the right?",
+"Povleci ročaje na gumici. S sredinskim premakneš celo gumico.":"Drag the handles on the band. The middle one moves the whole band.",
+"Cela gumica: puščice jo premikajo levo, desno, gor in dol":"Whole band: the arrow keys move it left, right, up and down",
+"Desni ročaj gumice: puščici levo in desno":"Right handle of the band: left and right arrow keys",
+"Zgornji ročaj gumice: puščici gor in dol":"Top handle of the band: up and down arrow keys",
+"Levi ročaj gumice: puščici levo in desno":"Left handle of the band: left and right arrow keys",
+"Spodnji ročaj gumice: puščici gor in dol":"Bottom handle of the band: up and down arrow keys",
+"<b>Kako se integral nabira</b> od desnega ročaja po gumici naokrog (realni del)":"<b>How the integral builds up</b> from the right handle around the band (real part)",
+"Samo okoli 2":"Only around 2",
+"Objeti poli":"Enclosed poles",
+"Vsota residuumov":"Sum of the residues",
+"Integral = 2π<i>i</i> · vsota":"Integral = 2π<i>i</i> · sum",
+"Dolžina gumice":"Length of the band",
+"<b>Opazi:</b> z obliko gumice se spreminjata njena dolžina in potek krivulje na grafu, konec krivulje pa ostane na isti višini. Skoči šele, ko gumica prečka pol, in to za 2π<i>i</i> krat residuum tega pola.":"<b>Notice:</b> as the shape of the band changes, so do its length and the course of the curve on the graph, but the end of the curve stays at the same height. It jumps only when the band crosses a pole, and then by 2π<i>i</i> times the residue of that pole.",
+"Funkcija je <i>w</i>(<i>z</i>) iz 1. primera, integral je v m²/s, dolžina v m. Imaginarni del integrala po celi gumici je 0. Puščica kaže pozitivno smer.":"The function is <i>w</i>(<i>z</i>) from Example 1, the integral is in m²/s, the length in m. The imaginary part of the integral around the whole band is 0. The arrow shows the positive direction."
+}

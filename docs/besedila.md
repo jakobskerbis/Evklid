@@ -48,6 +48,6 @@ same. Any such change is listed in the PR for j to see (keys `pay.*`, `payp.*`, 
 
 ## 6. Other languages
 
-A key keeps its meaning in all 32 `public/i18n/ui/*.json`. When a Slovenian string changes meaning or drops
-something (e.g. model talk), update every locale. A pure Slovenian style fix does not need new translations,
+A key keeps its meaning in all live languages (`LIVE_UI_LANGUAGES`); the other `public/i18n/ui/*.json` are frozen. When a Slovenian string changes meaning or drops
+something (e.g. model talk), update every live locale. A pure Slovenian style fix does not need new translations,
 unless the translation has the same flaw.

@@ -1,0 +1,31 @@
+---
+izvirnik: 0d88cd63068a
+avtor: AI
+stanje: osnutek
+---
+- Events
+  - an event is a subset of the outcomes
+  - $P(A) = \dfrac{m}{n}$, always between $0$ and $1$
+  - complementary: $P(\overline{A}) = 1 - P(A)$
+- Sum of events
+  - $A + B$: $A$ or $B$ happens
+  - $P(A + B) = P(A) + P(B) - P(A \cdot B)$
+  - mistake: a result above $1$, forgotten intersection
+- Mutually exclusive events
+  - $P(A \cdot B) = 0$
+  - $P(A + B) = P(A) + P(B)$
+  - they are not independent
+- Conditional probability
+  - $P(A/B) = \dfrac{P(A \cdot B)}{P(B)}$
+  - the condition narrows the world to $B$
+  - mistake: swapping $P(A/B)$ and $P(B/A)$
+- Product of events
+  - $P(A \cdot B) = P(B) \cdot P(A/B)$
+  - two whole eggs: $\frac{10}{12} \cdot \frac{9}{11}$
+- Independent events
+  - $P(A/B) = P(A)$
+  - $P(A \cdot B) = P(A) \cdot P(B)$
+  - mistake: simply multiplying when drawing without replacement
+- Probability tree
+  - multiply along a path
+  - add different paths to the same outcome

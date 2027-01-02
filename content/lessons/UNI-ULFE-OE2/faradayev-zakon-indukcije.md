@@ -136,14 +136,14 @@ Kolikšna je bila gostota polja v reži? Normala tuljavice je bila vzporedna s p
 **Iščemo:** gostoto $B_1$ v reži
 
 :::formula
-$\Delta\Psi = \int u_i\,\mathrm{d}t \approx h\left(\tfrac{u_0}{2} + u_1 + \dots + u_{n-1} + \tfrac{u_n}{2}\right)$ (trapezno pravilo), $B_1 = \dfrac{\Delta\Psi}{N A}$
+$\Psi_1 - \Psi_2 = \int u_i\,\mathrm{d}t \approx h\left(\tfrac{u_0}{2} + u_1 + \dots + u_{n-1} + \tfrac{u_n}{2}\right)$ (trapezno pravilo), $B_1 = \dfrac{\Psi_1 - \Psi_2}{N A}$
 :::
 
 **Rešitev:**
 
-1. Napetost je odvod pretoka, zato je sprememba pretoka ploščina pod krivuljo napetosti. Ne potrebujemo hitrosti, s katero smo tuljavico vlekli.
+1. Napetost je po velikosti odvod sklopljenega pretoka, zato je zmanjšanje pretoka z $\Psi_1$ na $\Psi_2 = 0$ ploščina pod krivuljo napetosti. Ne potrebujemo hitrosti, s katero smo tuljavico vlekli.
 2. Krajna vzorca sta nič, zato ostane vsota notranjih: $0{,}6 + 1{,}0 + 0{,}8 + 0{,}4 = 2{,}8\,\mathrm{V}$.
-3. Integral: $\Delta\Psi \approx 0{,}002 \cdot 2{,}8 = 0{,}0056\,\mathrm{Wb}$.
+3. Integral: $\Psi_1 - \Psi_2 \approx 0{,}002 \cdot 2{,}8 = 0{,}0056\,\mathrm{Wb}$.
 4. Gostota: $B_1 = \dfrac{0{,}0056}{200 \cdot 1{,}0 \cdot 10^{-4}} = 0{,}28\,\mathrm{T}$.
 5. Odgovor: v reži je bilo približno $0{,}28\,\mathrm{T}$. Na tem temelji fluksmeter: integrator napetosti merilne tuljave.
 
@@ -197,7 +197,7 @@ $\hat u = 100 \cdot 0{,}25 \cdot 0{,}020 \cdot 157{,}1 \approx 78{,}5\,\mathrm{V
 - **Lenzovo pravilo kot »nasprotuje polju«.** Inducirani tok ne nasprotuje polju, ampak spremembi pretoka. Pri padajočem pretoku inducirani tok polje celo krepi.
 - **Pozabljeno število ovojev ali kot.** Pretok skozi en ovoj je $BA\cos\alpha$, sklopljeni pretok $N$-krat večji. Če pozabiš $N$, je rezultat napačen za faktor $N$.
 - **Gostota polja ob vodniku kot stalna.** Pri zanki ob kablu ne smeš vzeti $B$ v sredini zanke in pomnožiti s ploščino. Polje pada z $1/r$, zato pride logaritem.
-- **Napetost iz meritve brez integrala.** Pri Primeru 2 ne zadošča največja vrednost napetosti krat čas. Pretok je ploščina pod krivuljo $u(t)$.
+- **Pretok iz meritve brez integrala.** Pri Primeru 2 ne zadošča največja vrednost napetosti krat čas. Sprememba sklopljenega pretoka je ploščina pod krivuljo $u(t)$.
 
 ## Povzetek
 

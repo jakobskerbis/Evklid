@@ -13,6 +13,8 @@ import { getTopic, getPath } from "../vsebina/curriculum.js";
 import { topicForName } from "../instruktor/lekcija-za-vprasanje.js";
 import { stopnja } from "../../public/stopnja.js";
 import { loadLesson, legacyChecks, legacyClient } from "../vsebina/textbook.js";
+import { contentLanguage } from "../../public/i18n/languages.js";
+import { GLAVA_JEZIKA } from "../prevodi/sporocila.js";
 import { checkNumber, orderOk } from "../../public/preveri-se.js";
 import { loadOurPaper, ourPaperTopicTags } from "../izpiti/our-papers.js";
 import { partKey } from "../../public/our-paper-key.js";
@@ -270,6 +272,12 @@ export function recordUstno(db, studentId, sejaId, rezultati = []) {
 }
 
 // ---------- Zapis iz brskalnika: »Preveri se« v učbeniku in »Imam prav« na naši poli ----------
+// Dan odgovora, ki ga pošlje aplikacija (odgovor lahko čaka na povezavo do 7 dni, AUDIT-330); brez njega ali zunaj roka danes.
+export function danOdgovora(dan, zdaj = Date.now()) {
+  const d = (n) => new Date(zdaj + n * 86400000).toISOString().slice(0, 10);
+  for (let n = -8; n <= 1; n++) if (dan === d(n)) return dan; // samo pravi datumi (ne »2026-13-01«)
+  return d(0);
+}
 export function mountSkillChecks(app, store, { loadStudent }) {
   const db = store.db;
   // Prvi odgovor na vprašanje »Preveri se« (en na dan za vprašanje); pravilnost preveri strežnik iz lekcije.
@@ -281,7 +289,9 @@ export function mountSkillChecks(app, store, { loadStudent }) {
     if (!s) return;
     const topicId = String(req.body?.topic || "");
     const q = Number(req.body?.q);
-    const all = getTopic(topicId) && Number.isInteger(q) && q >= 0 ? loadLesson(topicId)?.checks : null;
+    // Stara aplikacija dobi izbiro, premešano po besedilu vprašanja, zato štejemo po lekciji v jeziku, ki ga je dobila.
+    const jezik = legacyClient(req) ? contentLanguage(req.get(GLAVA_JEZIKA) || s.settings?.language || "sl") : "sl";
+    const all = getTopic(topicId) && Number.isInteger(q) && q >= 0 ? loadLesson(topicId, jezik)?.checks : null;
     let check = null;
     let src = q;
     if (all && legacyClient(req)) {
@@ -290,7 +300,7 @@ export function mountSkillChecks(app, store, { loadStudent }) {
     } else check = all?.[q] || null;
     const ok = check ? answerOk(check, req.body) : null;
     if (ok === null) return res.status(400).json({ error: "Neznano vprašanje." });
-    const counted = firstTime(db, s.id, `L|${topicId}|${src}|${new Date().toISOString().slice(0, 10)}`);
+    const counted = firstTime(db, s.id, `L|${topicId}|${src}|${danOdgovora(req.body?.dan)}`);
     if (counted) recordSkill(db, s.id, { source: "lesson", topicId, n: 1, wrong: ok ? 0 : 1 });
     res.json({ counted });
   });

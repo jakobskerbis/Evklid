@@ -1,0 +1,172 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-WFIZATM/sile-v-atmosferi": [
+      {
+        "title": "Geostrophic Balance (12.307)",
+        "url": "https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/resources/gostrophic_blnce/",
+        "source": "MIT OpenCourseWare",
+        "author": "John Marshall, Alan Plumb, Lodovica Illari",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Izpeljava geostrofskega vetra iz ravnovesja Coriolisove sile in sile gradienta tlaka ter Rossbyjevo število.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Weather systems (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/12%3A_Non-inertial_Reference_Frames/12.12%3A_Weather_systems",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Gradient tlaka, Coriolisova in centrifugalna sila pri kroženju zraka okrog območij nizkega in visokega tlaka.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Coriolis Force (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/12%3A_Non-inertial_Reference_Frames/12.08%3A_Coriolis_Force",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Coriolisova sila v vrtečem se sistemu z zgledi iz mehanike.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 6: Geostrophic Balance (12.003)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework6/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o geostrofskem vetru z vremenske karte, Coriolisovem odklonu in termalnem vetru; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WFIZATM/suhoadiabatni-in-vlaznoadiabatni-gradient": [
+      {
+        "title": "Convection in Air (a Compressible Fluid) (12.307)",
+        "url": "https://ocw.mit.edu/courses/12-307-weather-and-climate-laboratory-spring-2009/resources/convection_n_air/",
+        "source": "MIT OpenCourseWare",
+        "author": "John Marshall, Lodovica Illari, Alan Plumb",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Izpeljava suhoadiabatnega gradienta, potencialna temperatura in pogoj za stabilnost ozračja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Adiabatic Lapse Rate (Heat and Thermodynamics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Heat_and_Thermodynamics_(Tatum)/08%3A_Heat_Capacity_and_the_Expansion_of_Gases/8.08%3A_Adiabatic_Lapse_Rate",
+        "source": "LibreTexts",
+        "author": "Jeremy Tatum",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Kratka izpeljava adiabatnega gradienta iz hidrostatike in adiabatne enačbe ter pogoj za stabilnost ozračja.",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "title": "Radiative-Convective Equilibrium II (12.340, 9. predavanje)",
+        "url": "https://ocw.mit.edu/courses/12-340-global-warming-science-spring-2012/resources/mit12_340s12_lec9/",
+        "source": "MIT OpenCourseWare",
+        "author": "Kerry Emanuel",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o vlažni konvekciji: nasičenje, sproščanje toplote pri kondenzaciji in stabilnost vlažnega zraka.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 4: Convection and Moist Processes (12.003)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework4/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o adiabatnem dvigu zraka, potencialni temperaturi in nasičeni specifični vlažnosti; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WFIZATM/vlaga-in-oblaki": [
+      {
+        "title": "Vlažnost zraka in rosišče (Toplota, od str. 10)",
+        "url": "https://users.fmf.uni-lj.si/seliger/toplota.pdf#page=10",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Kratek slovenski uvod: nasičeni parni tlak v odvisnosti od temperature, absolutna in relativna vlažnost ter rosišče.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Humidity, Evaporation, and Boiling (College Physics 2e)",
+        "url": "https://openstax.org/books/college-physics-2e/pages/13-6-humidity-evaporation-and-boiling",
+        "source": "OpenStax",
+        "author": "Paul Peter Urone, Roger Hinrichs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Relativna vlažnost, nasičeni parni tlak in rosišče z računskimi zgledi; uvodna raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Aerosol and Clouds II (12.335)",
+        "url": "https://ocw.mit.edu/courses/12-335-experimental-atmospheric-chemistry-fall-2014/resources/mit12_335f14_lecture3_2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Karin Ardon-Dryer, Sarvesh Garimella",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o nastanku oblačnih kapljic: prenasičenje, kondenzacijska jedra in Köhlerjeva krivulja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 5: Convection and Moist Processes (12.003)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework5/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o konvekciji suhega in nasičenega zraka ter o tem, zakaj oblačna kapljica samo s kondenzacijo ne zraste v dežno; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WFIZATM/sevanje-v-atmosferi": [
+      {
+        "title": "Radiative-Convective Equilibrium I (12.340, 8. predavanje)",
+        "url": "https://ocw.mit.edu/courses/12-340-global-warming-science-spring-2012/resources/mit12_340s12_lec8/",
+        "source": "MIT OpenCourseWare",
+        "author": "Kerry Emanuel",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o sevalnem ravnovesju: večplastni model ozračja, emisivnost ter temperatura tal in stratosfere.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Mechanisms of Heat Transfer (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Razdelek o prenosu toplote; zadnji del obravnava Stefanov zakon, emisivnost in učinek tople grede na uvodni ravni.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2: Emission Temperatures and Greenhouse Models (12.003)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o ravnovesni temperaturi planetov in enoplastnem modelu tople grede z različno količino ogljikovega dioksida; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2: Radiative Transfer and the Greenhouse Effect (12.340)",
+        "url": "https://ocw.mit.edu/courses/12-340-global-warming-science-spring-2012/resources/mit12_340s12_ps2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Kerry Emanuel, Daniel Cziczo, David McGee, Sara Seager",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o Planckovem, Wienovem in Stefanovem zakonu, spektru Zemljinega sevanja in modelih tople grede za tri planete; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

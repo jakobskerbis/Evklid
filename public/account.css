@@ -9,7 +9,7 @@ html[data-pristajalna] .tabs, html[data-pristajalna] .xp-badge, html[data-prista
   .auth-wrap > .auth-box { max-width: none; width: 100%; margin: 0; }
   .auth-brand {
     display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; align-self: stretch; padding: 48px;
-    border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    border-radius: var(--radius); color: #fff; background: var(--hero-preliv, linear-gradient(135deg, var(--hero-a), var(--hero-b)));
   }
   .auth-brand .logo { width: 72px; height: 72px; border-radius: 22px; background: rgb(255 255 255 / 0.18); box-shadow: none; }
   .auth-brand .logo svg.i { width: 40px; height: 40px; }
@@ -182,7 +182,7 @@ details .card { margin-top: 8px; }
 .land .card p { margin: 0; color: var(--muted); line-height: 1.5; }
 .land-hero {
   display: grid; gap: 28px; align-items: center; padding: clamp(24px, 4vw, 56px);
-  border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+  border-radius: var(--radius); color: #fff; background: var(--hero-preliv, linear-gradient(135deg, var(--hero-a), var(--hero-b)));
 }
 .land-hero h1 { color: #fff; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.1; font-weight: 900; margin: 10px 0 16px; overflow-wrap: anywhere; text-wrap: balance; }
 .land-eyebrow { margin: 0; font-weight: 700; opacity: 0.92; }

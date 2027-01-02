@@ -444,7 +444,7 @@ Z | faktor $2{,}303\,RT/F$ | Z = \frac{2{,}303\,RT}{F} | mV | pri 37 °C okoli 6
 R | splošna plinska konstanta | | J/(mol\,K) | 8,314
 F | Faradayeva konstanta | | C/mol
 T | temperatura | | K
-E_\mathrm{H} | energija, ki jo sprosti en proton | E_\mathrm{H} = e_0|\Delta p| | J
+E_\mathrm{H} | energija, ki jo sprosti en proton | E_\mathrm{H} = e_0\lvert\Delta p\rvert | J
 e_0 | osnovni naboj | | C | 1,602·10⁻¹⁹ C
 \mathrm{Re} | Reynoldsovo število | \mathrm{Re} = \frac{\rho v l}{\eta} | – | razmerje vztrajnostnih in viskoznih sil
 \rho | gostota | | kg/m^3
@@ -457,7 +457,7 @@ m | masa celice | m = \rho\,\tfrac{4}{3}\pi r^3 | kg
 \tau | časovna konstanta ustavljanja | \tau = \frac{m}{6\pi\eta r} | s
 s | pot po ustavitvi motorja | s = v\tau | m
 P_\mathrm{u} | moč za premagovanje upora | P_\mathrm{u} = F_\mathrm{u}v | W
-P_\mathrm{H} | moč protonskega toka skozi motor | P_\mathrm{H} = N f e_0|\Delta p| | W
+P_\mathrm{H} | moč protonskega toka skozi motor | P_\mathrm{H} = N f e_0\lvert\Delta p\rvert | W
 N | število protonov na obrat | | –
 f | frekvenca vrtenja bička | | Hz
 \sigma | natezna napetost v steni | \sigma = \frac{p r}{2d} | Pa | krogla; valj: ΔΠ·r/d

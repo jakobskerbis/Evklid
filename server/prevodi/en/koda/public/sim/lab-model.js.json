@@ -1,0 +1,22 @@
+{
+"upornik 47 Ω":"47 Ω resistor",
+"upornik 100 Ω":"100 Ω resistor",
+"upornik 220 Ω":"220 Ω resistor",
+"upornik 470 Ω":"470 Ω resistor",
+"žarnica 6 V / 0,1 A":"bulb 6 V / 0.1 A",
+"zaporedno":"series",
+"vzporedno":"parallel",
+"limonin sok":"lemon juice",
+"kis (5 % ocetna kislina)":"vinegar (5 % acetic acid)",
+"klorovodikova kislina, 1 mol/L":"hydrochloric acid, 1 mol/L",
+"voda":"water",
+"brez":"none",
+"apnica":"limewater",
+"Žice imajo zanemarljiv upor; napajalnik ima notranji upor 0,05 Ω in omejitev toka 1 A.":"The wires have negligible resistance; the power supply has an internal resistance of 0.05 Ω and a current limit of 1 A.",
+"Žarnica takoj doseže končno temperaturo (prava nitka se segreje v desetinkah sekunde).":"The bulb reaches its final temperature immediately (a real filament heats up in tenths of a second).",
+"Merilnika imata stalno napako in nihanje zadnjega mesta v mejah natančnosti iz navodil šolskega multimetra.":"The meters have a constant error and a fluctuation of the last digit within the accuracy limits given in the manual of a school multimeter.",
+"Hitrost reakcije in penjenje sta ocenjena po trajanju penjenja v šolskem poskusu, ne izračunana iz kemijske kinetike.":"The rate of the reaction and the fizzing are estimated from how long the fizzing lasts in a school experiment, not calculated from chemical kinetics.",
+"Temperatura je ves čas 20 °C (reakcija sode s kislino raztopino v resnici malo ohladi).":"The temperature is 20 °C all the time (the reaction of baking soda with acid actually cools the solution a little).",
+"Izhlapevanje vode ni upoštevano (v nekaj minutah je manjše od 0,01 g). Upoštevano je, da je CO₂ v bučki težji od zraka, ki ga je izpodrinil.":"Evaporation of water is not taken into account (in a few minutes it is less than 0.01 g). It is taken into account that the CO₂ in the flask is denser than the air it has displaced.",
+"Zrak v bučki je dobro premešan; v resnici se težji CO₂ nabira pri dnu.":"The air in the flask is well mixed; in reality the denser CO₂ collects near the bottom."
+}

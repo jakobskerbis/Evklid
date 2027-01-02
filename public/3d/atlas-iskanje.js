@@ -3,12 +3,14 @@
 // (koža, mišice). Vsakdanje besede, ki jih imena nimajo (koleno, kolk, želodec → želodčni …), so v SOPOMENKE.
 import { poisci, vBesede } from "./iskanje.js";
 import { imeSkupine, imeStrukture } from "./atlas-imena.js";
+import { naslovPodatkov } from "../i18n-podatki.js";
 import { t, currentLang } from "/i18n.js";
 
 // Anatomsko (angleško) osnovno ime strukture ali skupine → besede, po katerih naj se tudi najde.
 export const SOPOMENKE = {
   Heart: "srčna mišica kardio",
   Eyeball: "oko očesno",
+  Mesentery: "oporek mezenterij tanko črevo",
   Brain: "glava velikih možganov encefalon",
   Ear: "sluh ušesa",
   "Knee joint": "koleno kolena",
@@ -42,6 +44,7 @@ export const SOPOMENKE = {
   Lungs: "pljučni dihanje",
   Pancreas: "pankreas",
   "Vermiform appendix": "apendiks",
+  "Ascending colon": "slepo črevo cekum cecum caecum",
   Oesophagus: "ezofagus",
   "Palatine tonsil": "tonzila tonzile mandlji",
   "Urinary bladder": "mehur",
@@ -131,12 +134,12 @@ export function isciAtlas(kazalo, q, { sredina = true } = {}) {
 
 // Kazalo za zbirko /3d (stran.js), brez atlasa: isti podatki, ki jih atlas potem dobi iz predpomnilnika.
 export async function naloziKazalo() {
-  const beri = async (f) => {
-    const r = await fetch(new URL(f, import.meta.url));
+  const beri = async (f, pot = (g, m) => new URL(g, m)) => {
+    const r = await fetch(pot(f, import.meta.url));
     if (!r.ok) throw new Error(String(r.status));
     return r.json();
   };
-  const [strukture, imena, zenski] = await Promise.all([beri("./atlas-strukture.json"), beri("./atlas-imena.json"), beri("./atlas-zenski.json").catch(() => null)]);
+  const [strukture, imena, zenski] = await Promise.all([beri("./atlas-strukture.json"), beri("./atlas-imena.json", naslovPodatkov), beri("./atlas-zenski.json").catch(() => null)]);
   for (const r of zenski?.strukture || []) strukture.push({ ...r, zenski: true });
   return kazaloAtlasa(strukture, imena, { jezik: currentLang(), sloji: ["koza", "misice", "okostje", "sklepi", "organi", "zile", "zivcevje", "limfni"], imeSloja: (id) => t(`a3.l.${id}`) });
 }

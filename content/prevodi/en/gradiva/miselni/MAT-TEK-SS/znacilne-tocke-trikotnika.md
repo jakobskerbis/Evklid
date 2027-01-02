@@ -1,0 +1,31 @@
+---
+izvirnik: 7b2acc6a4565
+avtor: AI
+stanje: osnutek
+---
+- An example in coordinates
+  - $A(0, 0)$, $B(8, 0)$, $C(2, 6)$
+  - $O$, $T$, $V$ all have $y = 2$
+- Perpendicular bisectors of the sides
+  - centre of the circumscribed circle $O$
+  - equally far from the vertices, radius $R$
+  - two equalities imply the third: three lines through one point
+  - right-angled: $O$ at the midpoint of the hypotenuse
+- Angle bisectors
+  - centre of the inscribed circle $S$
+  - $P = r \cdot s$, $s$ is the semi-perimeter
+  - mistake: the whole perimeter instead of the semi-perimeter
+- Medians
+  - the centroid divides them in the ratio $2 : 1$
+  - coordinates: the mean of the vertices
+- Altitudes
+  - orthocentre $V$
+  - obtuse-angled: $V$ outside, beyond the obtuse angle
+  - the altitudes are the perpendicular bisectors of a larger triangle
+- Euler line
+  - $V$, $T$, $O$ on one line
+  - $|VT| = 2\,|TO|$
+  - $S$ on it only for an isosceles triangle
+- A useful distance
+  - $|AV| = 2\,|OM_a|$
+  - $R = 5$, $a = 8$ give $|AV| = 6$

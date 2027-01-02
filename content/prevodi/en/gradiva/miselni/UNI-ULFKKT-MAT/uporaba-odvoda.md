@@ -1,0 +1,32 @@
+---
+izvirnik: dc0dacdd488c
+avtor: AI
+stanje: osnutek
+---
+- Mean value theorems
+  - Rolle: $f(a) = f(b)$, so $f'(\xi) = 0$
+  - Lagrange: $f'(\xi) = \frac{f(b) - f(a)}{b - a}$
+  - condition: continuous on $[a, b]$, differentiable on $(a, b)$
+- Monotonicity
+  - $f' > 0$: strictly increasing; $f' < 0$: strictly decreasing
+  - the converse does not hold: $x^3$ has $f'(0) = 0$
+- Local extrema
+  - Fermat: at an interior extremum $f'(x_0) = 0$
+  - $f''(x_0) < 0$ maximum, $f''(x_0) > 0$ minimum
+  - careful: a stationary point is not always an extremum
+- Global extrema
+  - stationary points, points without a derivative, endpoints
+  - mistake: forgetting the endpoints $a$ and $b$
+- Convexity and points of inflection
+  - $f'' > 0$ convex, $f'' < 0$ concave
+  - point of inflection: $f''$ changes sign
+- Curve sketching
+  - domain, zeros, asymptotes, $f'$, $f''$, sketch
+- L'Hôpital's rule
+  - $\lim \frac{f}{g} = \lim \frac{f'}{g'}$ for $\frac{0}{0}$ or $\frac{\infty}{\infty}$
+  - differentiate the numerator and the denominator separately
+  - $\lim_{x \to 0^+} x \ln x = 0$
+- Taylor polynomial
+  - $T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k$
+  - remainder $R_n = \frac{f^{(n+1)}(\xi)}{(n + 1)!}(x - a)^{n+1}$
+  - $e^x \approx 1 + x + \frac{x^2}{2}$

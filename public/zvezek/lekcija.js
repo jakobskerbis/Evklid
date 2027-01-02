@@ -4,6 +4,7 @@
 // Lekcija se izbere z iskanjem (GET /api/textbook/search); zadnja izbrana ostane na tej napravi. Lekcija, ki je na
 // novo odprta v Učbeniku, je ponujena prva.
 import { withFormulaSubject } from "../formula-data.js";
+import { izrisZObsegom } from "../obseg-oznak.js";
 import { jsonAliNic } from "../odgovor.js";
 
 export const LEKCIJA_KEY = "evklid.zvezek.lekcija";
@@ -37,8 +38,8 @@ export const predmetLekcije = (v) => v.subject || (/^UNI-/.test(v.id || "") ? nu
 // HTML lekcije (čisto, za preizkuse): naslov, pot in razdelki (md gre skozi rich, ki počisti HTML); tema brez lekcije
 // pokaže razlago kot Učbenik. Simboli v formulah po predmetu in oznakah lekcije (T v fiziki ni vedno perioda).
 export function htmlLekcije(v, { rich, esc, t }) {
-  const R = (md) => withFormulaSubject(predmetLekcije(v), () => rich(md || ""), v.lesson?.symbols, [v.name, v.unit].filter(Boolean).join(" · "));
-  const razdelki = (v.lesson?.sections || []).map((s) => `<section class="zv-lk-del">${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<div class="explanation">${R(s.md)}</div></section>`).join("");
+  const R = (md, symbols = v.lesson?.symbols) => withFormulaSubject(predmetLekcije(v), () => rich(md || ""), symbols, [v.name, v.unit].filter(Boolean).join(" · "));
+  const razdelki = (v.lesson?.sections || []).map((s) => `<section class="zv-lk-del">${s.title ? `<h3>${esc(s.title)}</h3>` : ""}<div class="explanation">${izrisZObsegom(s.md, s.oznake, v.lesson?.symbols, R)}</div></section>`).join("");
   const razlaga = !razdelki && v.explanation ? `<section class="zv-lk-del"><div class="explanation">${R(v.explanation)}</div></section>` : "";
   return `<h2 class="zv-lk-naslov">${esc(v.name || v.id)}</h2>
     <p class="zv-lk-pot">${esc(v.pathLabel || "")}</p>

@@ -7,6 +7,7 @@ import { THREE, ustvariSceno, kakovostNaprave, poveziGumbVrtenja } from "./scena
 import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "/vendor/three/examples/jsm/libs/meshopt_decoder.module.js";
 import { tkivo, ustvariMaterial } from "./tkiva.js";
+import { osveziOci, urediKozo } from "./koza-videz.js";
 import { seznamDatotek, mapaTelesaNaprave } from "./modeli.js";
 import { napakaBesedilo } from "./napake.js";
 import { normalizirajViri } from "./pogodba.js";
@@ -19,6 +20,7 @@ import { ravenProfila, razlaga } from "./raven.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarvaTkiva } from "./barve.js";
 import { preparatAtlasa } from "/mikroskop/mapa.js";
 import { LOCILO, zdruzi } from "../datum.js";
+import { angleski, naslovPodatkov } from "../i18n-podatki.js";
 import { imeStrukture, imeSkupine as imeSkupineV } from "./atlas-imena.js";
 import { kazaloAtlasa, isciAtlas, sestaviSkupino, PRED_SKUPINO, PRED_PLASTJO } from "./atlas-iskanje.js";
 import { ustvariGloboko } from "./atlas-globoko.js";
@@ -198,7 +200,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   // ---------- podatki ----------
   const [strukture, imena, seznam] = await Promise.all([
     fetch(new URL("./atlas-strukture.json", import.meta.url)).then((r) => r.json()),
-    fetch(new URL("./atlas-imena.json", import.meta.url))
+    fetch(naslovPodatkov("./atlas-imena.json", import.meta.url))
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({})),
     seznamDatotek(),
@@ -552,19 +554,14 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       let idx;
       while (n && (idx = assoc.get(n)?.nodes) === undefined) n = n.parent;
       const node = idx !== undefined ? json.nodes[idx] : null;
-      const id = o.userData?.zid || node?.extras?.zid || node?.name || o.name;
-      const row = vrstice.get(id);
+      const row = vrstice.get(o.userData?.zid || node?.extras?.zid || node?.name || o.name);
       if (!row) return;
       const g = o.geometry;
       for (const a of Object.keys(g.attributes)) if (a !== "position" && a !== "normal" && a !== "color") g.deleteAttribute(a);
       if (!g.attributes.normal) g.computeVertexNormals();
-      // Zapečena okluzija (COLOR_0, siva RGBA8): vse geometrije v istem BatchedMesh morajo imeti iste lastnosti, zato
-      // dobi del brez nje (npr. zenski.glb) belo (brez zatemnitve) v enaki obliki.
+      // COLOR_0 (okluzija in tkivo, tkiva.js) mora imeti vsak del v BatchedMesh; kjer je ni (zenski.glb), je bela.
       if (!g.attributes.color) g.setAttribute("color", new THREE.BufferAttribute(new Uint8Array(g.attributes.position.count * 4).fill(255), 4, true));
-      if (!g.index) {
-        const n2 = g.attributes.position.count;
-        g.setIndex([...Array(n2).keys()]);
-      }
+      if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
       // Zrcalni par (».l« in ».r«) ima v izvozu lahko skupen seznam indeksov ali normal; obračanje enega bi obrnilo tudi
       // drugega (desna polovica mišic je bila zato temna), zato vsak del dobi svojo kopijo.
       if (videno.has(g.index.array)) g.setIndex(new THREE.BufferAttribute(g.index.array.slice(), 1));
@@ -609,7 +606,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       }
       if (!enako) continue;
       const C = k.g.attributes.color, D = par.g.attributes.color;
-      for (let i = 0; i < C.count; i++) C.setXYZW(i, D.getX(i), D.getY(i), D.getZ(i), D.getW(i));
+      for (let i = 0; i < C.count; i++) C.setX(i, D.getX(i)); // samo okluzija (R); GBA je tkivo
       C.needsUpdate = true;
     }
     for (const k of kandidati) {
@@ -635,15 +632,16 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
         bm.setMatrixAt(inst, k.m0);
         const barvaU = new THREE.Color(ucnaBarvaTkiva(k.razred, k.row));
         const del = { row: k.row, batch: bm, inst, geo: pogledDela(bm, gid), m0: k.m0, m: k.m0.clone(), razred: k.razred, barva: ucne ? barvaU : k.barva, barvaN: k.barva, barvaU, sloj: sloj.id };
-        bm.setColorAt(inst, del.barva);
+        bm.setColorAt(inst, new THREE.Vector4(del.barva.r, del.barva.g, del.barva.b, k.row.vl || 16)); // A = snopi mišice (tkiva.js)
         bm.userData[inst] = del;
         deli.set(k.row.id, del);
         sloj.deli.push(del);
       }
       sloj.skupine.push(bm);
       telo.add(bm);
+      urediKozo(bm, sloj.id === "koza" || sloj.id === "misice" ? vrstice : null, material);
     }
-    // Geometrije iz GLB (in z njimi ves prebrani GLB) niso več potrebne: vse je v BatchedMesh.
+    // Vse je zdaj v BatchedMesh: geometrije iz GLB (in ves prebrani GLB) niso več potrebne.
     for (const k of kandidati) k.g = null;
     kandidati.length = 0;
   }
@@ -723,7 +721,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     jeSkupina: () => !!skupina,
     pred: () => (rentgen ? [] : [...deli.values()].filter(viden)),
     tockaVidna: (p) => !prerez.on || ravnina.distanceToPoint(p) >= 0,
-    obSpremembi: (id) => pokaziVBatch(deli.get(id)),
+    obSpremembi: (id) => (pokaziVBatch(deli.get(id)), osveziOci(deli, viden, globoko)),
   });
   let ovojnice = false; // fascije pokažemo, ko jih uporabnik izbere v iskanju ali Brskaj
   let stVidnih = 0;
@@ -734,6 +732,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       if (viden(d)) n++;
       pokaziVBatch(d);
     }
+    osveziOci(deli, viden, globoko);
     stVidnih = n;
     stevec.textContent = t("a3.visible", { n });
     stevec.classList.toggle("on", !!(samo || skrit.size || skriteSkupine.size));
@@ -764,6 +763,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       d.m.copy(d.m0).premultiply(_m.makeTranslation(_o.x, _o.y, _o.z));
       d.batch.setMatrixAt(d.inst, d.m);
     }
+    osveziOci(deli, viden, globoko);
     if (izbran && deli.has(izbran)) sij.matrix.copy(deli.get(izbran).m);
     sij.matrixWorldNeedsUpdate = true;
     globoko.premakni();
@@ -792,11 +792,11 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       const strani = jeSij || prerez.on || m.userData.dvostransko ? THREE.DoubleSide : THREE.FrontSide;
       if (m.transparent !== prosojen || m.side !== strani || (m.clippingPlanes?.length || 0) !== (ravnine?.length || 0)) {
         m.transparent = prosojen;
-        m.depthWrite = !prosojen;
         m.side = strani;
         m.clippingPlanes = ravnine;
         m.needsUpdate = true;
       }
+      m.depthWrite = !prosojen || !!(m.userData.globina && !rentgen); // rentgen kože spremeni le to, ne prosojnosti
       if (!jeSij) m.opacity = osnova;
     }
     globoko.prerez(ravnine);
@@ -853,6 +853,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     for (const o of obrisi) o.geometry = d.geo;
     if (lebdiId === izbran) oznaciLebdenje(null);
     sij.material = materialSij(d.razred);
+    sij.material.userData.uSnopi.value = d.row.vl || 16;
     sij.material.color.copy(d.barva);
     sij.material.emissive.copy(d.barva).multiplyScalar(0.06);
     sij.matrix.copy(d.m);
@@ -914,8 +915,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     vrhK.append(naslov, x);
     kartica.append(pot, vrhK);
     // Razlaga po ravni (raven.js): OŠ preprosto, latinsko ime in globlje pod »Več o tem«; SŠ z latinskim; študij vse.
-    // Opisi atlasa so samo slovenski (atlas-imena.json), latinsko ime velja v vseh jezikih.
-    const sl = jezik === "sl";
+    const sl = jezik === "sl" || angleski(import.meta.url); // opisi so slovenski in angleški, latinsko ime velja povsod
     const rz = razlaga({ opis: sl ? r.im?.opis : "", opisOs: sl ? r.im?.opisOs : "", opisStudij: sl ? r.im?.opisStudij : "", la: r.la }, raven);
     if (rz.la) kartica.append(mk("p", "a3-latinsko", rz.la));
     if (rz.opis) kartica.append(mk("p", "a3-opis", rz.opis));
@@ -968,13 +968,13 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   const idZadetka = (h) => (h.object === sij ? izbran : h.object.userData.zid || h.object.userData[h.batchId]?.row.id || null);
   function zadetek(ndc) {
     const hits = kit.zadetki(ndc, vidniObjekti(), (h) => !prerez.on || ravnina.distanceToPoint(h.point) >= 0);
-    const { zadetek: h, spredaj } = skoziLupino(hits, (x) => x.object.material.userData.steklo || (x.object !== sij && !x.object.userData.zid && x.object.material.userData.razred === "koza"));
-    return { id: h ? idZadetka(h) : null, spredaj: spredaj.map(idZadetka).filter(Boolean) };
+    const lupina = (x) => x.object.material.userData.steklo || (x.object !== sij && !x.object.userData.zid && x.object.material.userData.razred === "koza"), { zadetek: h, spredaj } = skoziLupino(hits, lupina);
+    const mrena = (x) => vrstice.get(idZadetka(x))?.material === "Peritoneum", za = h && mrena(h) ? skoziLupino(hits, (x) => lupina(x) || mrena(x)).zadetek : null; // kar se vidi skozi prosojno pečico (kviz)
+    return { id: h ? idZadetka(h) : null, spredaj: spredaj.map(idZadetka).filter(Boolean), za: za && idZadetka(za) };
   }
   kit.naTap((ndc) => {
-    const { id, spredaj } = zadetek(ndc);
-    zapriPlavajoce();
-    if (kvizStanje?.nacin === "najdi" && !kvizStanje.odgovorjeno) return odgovorNajdi(id, spredaj);
+    const { id, spredaj, za } = zadetek(ndc); zapriPlavajoce();
+    if (kvizStanje?.nacin === "najdi" && !kvizStanje.odgovorjeno) return odgovorNajdi(id, za ? [...spredaj, za] : spredaj);
     if (kvizStanje) return;
     // Drugi tap na izbrani del pod kožo ali steklom izbere, kar je pred njim (tretji izbiro počisti).
     if (id && id === izbran && spredaj.length && deli.get(izbran)?.row.sistem !== "koza") return izberi(spredaj[0]);
@@ -1459,7 +1459,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
   // Viri in licence: public/3d/viri.json in viri.json vsakega področja, ki ga ima (seznam.json → viri).
   async function viri() {
     const box = mk("div", "a3-viri");
-    const beri = (u) => fetch(new URL(u, import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const beri = (u) => fetch(naslovPodatkov(u, import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const vsebine = await Promise.all([
       beri("./viri.json").then((d) => normalizirajViri(d)),
       ...(seznam.viri || []).map((p) => beri(`./modeli/${p}/viri.json`).then((d) => normalizirajViri(d, p))),
@@ -1624,7 +1624,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     const d = k.vprasanja[k.i];
     if (!id) return;
     k.odgovorjeno = true;
-    const ok = id === d.row.id || spredaj.includes(d.row.id); // tudi koža, skozi katero je učenec tapnil
+    const ok = id === d.row.id || spredaj.includes(d.row.id); // tudi koža, skozi katero je učenec tapnil, ali del, ki se vidi skozi pečico
     const istoIme = !ok && vrstice.get(id)?.ime === d.row.ime;
     if (ok) k.prav++;
     else k.narobe++;
@@ -1820,7 +1820,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     get stekleni() {
       return globoko.stekleni; // za preizkuse
     },
-    preklopiSloj, // za preizkuse: plast vklopi/izklopi kot stikalo v Brskaj
+    zadetek, preklopiSloj, // za preizkuse: del pod točko zaslona; plast vklopi/izklopi kot stikalo v Brskaj
     // Za preizkuse (test/3d/3d-atlas-pomnilnik.test.js): koliko delov ima še svojo kopijo oglišč poleg BatchedMesh.
     get kopijeOglisc() {
       let n = 0;

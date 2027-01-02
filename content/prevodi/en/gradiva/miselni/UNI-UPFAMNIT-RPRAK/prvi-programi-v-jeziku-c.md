@@ -1,0 +1,31 @@
+---
+izvirnik: 303d837a51a5
+avtor: AI
+stanje: osnutek
+---
+- Compilation
+  - preprocessor, compiler, linker
+  - `gcc -Wall -o game game.c`, then `./game`
+  - mistake: a change without recompiling
+- Program structure
+  - `#include <stdio.h>`, start in `main`
+  - `return 0` reports success to the shell
+  - an error stops compilation, a warning does not
+- Types of variables
+  - `int` `%d`, `double` `%f`, `char` `%c`
+  - declaration before use
+  - a local variable without an initial value: random
+- Integer division
+  - `7 / 2` is `3`, `7 % 2` is `1`
+  - fix: `(double) a / b`
+- Loops
+  - `for (start; condition; step)`
+  - `i <= 5` gives $5$ iterations, `i < 5` only $4$
+  - `while (condition)` repeats as long as it holds
+- Functions
+  - return type, parameters, `return`
+  - `void`: returns nothing
+  - prototype above `main`
+- Passing by value
+  - the function gets a copy of the argument
+  - fix: `a = twice(a);`

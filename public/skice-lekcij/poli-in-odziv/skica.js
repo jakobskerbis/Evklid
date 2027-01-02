@@ -12,7 +12,10 @@ const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s
 const C = (x1, y1, x2, y2, k) => `<path class="${k}" d="M${r2(x1)} ${r2(y1)}L${r2(x2)} ${r2(y2)}"/>`;
 
 // Delež končne vrednosti ob času t; pri im = 0 je pol dvojni.
-const delez = (re, im, t) => 1 - exp(re * t) * (im ? cos(im * t) - (re / im) * sin(im * t) : 1 - re * t);
+export const delez = (re, im, t) => 1 - exp(re * t) * (im ? cos(im * t) - (re / im) * sin(im * t) : 1 - re * t);
+
+// Odmik ovojnice od končne vrednosti (delež): cos ωt + (σ/ω) sin ωt ima amplitudo √(1 + (σ/ω)²).
+export const ovojnica = (re, im, t) => (hypot(re, im) / im) * exp(re * t);
 
 // Zadnji čas, ko je krivulja še zunaj pasu ±2 %.
 const umiritev = (re, im) => {
@@ -108,7 +111,7 @@ SKICE.miza = (root) => {
       for (const v of [0, 5, 10]) o += C(l, Yv(v), d, Yv(v), "mreza") + T(l - 6, Yv(v) + 4.5, v, "de mu");
       for (const t of [0.1, 0.2, 0.3, 0.4]) o += C(Xt(t), g, Xt(t), b, "mreza") + T(Xt(t), b + 16, st(t, 1), "sr mu");
       o += `<rect class="pas" x="${l}" y="${r2(Yv(KONEC * 1.02))}" width="${d - l}" height="${r2(Yv(KONEC * 0.98) - Yv(KONEC * 1.02))}"/>`;
-      if (im) for (const z of [1, -1]) o += `<path class="navp" d="${pot((t) => KONEC * (1 + z * exp(re * t)))}"/>`;
+      if (im) for (const z of [1, -1]) o += `<path class="navp" d="${pot((t) => KONEC * (1 + z * ovojnica(re, im, t)))}"/>`;
       o += `<path class="os" d="M${l} ${g}V${b}M${l} ${r2(Yv(0))}H${d}"/><path class="odz" d="${pot((t) => KONEC * delez(re, im, t))}"/>`;
       if (ts && ts < TM) {
         o += C(Xt(ts), Yv(KONEC) - 14, Xt(ts), Yv(0) + 8, "umi");

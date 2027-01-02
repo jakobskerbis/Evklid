@@ -2,10 +2,14 @@
 // plamenska reakcija (lab-plamenska). Modeli: lab-model-reakcije.js (brez DOM). CSS: predpona lab-rk-.
 // Risbe so v stalnem merilu (merilna črta); steklo, mehurčki, stojalo in prijemalo so iz lab-elektrokemija.js.
 // Mehurčki in plamen so v ločeni plasti (plastMehurckov), da animacija teče gladko, čeprav se risba obnovi 10-krat na sekundo.
+import { kotNaZaslonu } from "./kot-na-zaslonu.js";
 import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label, stage as stageBox, controls as controlsBox, texBlock } from "./kit.js";
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez } from "./lab.js";
-import { fotoPoskus } from "./foto.js";
+import { fotoPoskus, fotoVklopljen } from "./foto.js";
 import { risiPlamensko, OKNA_PLAMENSKA } from "./foto-plamenska.js";
+import { risiEnergijo, posodobiEnergijo, OKNA_ENERGIJA } from "./foto-energija.js";
+import { risiKovine, OKNA_KOVINE } from "./foto-kovine.js";
+import { risiMarmor, risiTiosulfat, risiPeroksid, posodobiHitrost, oznaciStanje, OKNA_HITROST, BARVA_KI } from "./foto-hitrost.js";
 import { gradienti, plastMehurckov, steklo, tekocina, mehurcki, stojalo, ura } from "./lab-elektrokemija.js";
 import {
   MarmorBench, MagnezijBench, TiosulfatBench, PeroksidBench, MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KONC_HCL, MG_TRAK, TIO, TIO_VOLUMNI, KATALIZATORJI, PEROKSID_V,
@@ -522,7 +526,6 @@ export function labHitrost(el, opts = {}) {
     const tece = !!b.ura && b.uraStop == null;
     swL.set(b.ura ? ura(b.cas()) : "", "", b.ura ? (tece ? "teče" : "ustavljena") : "ne teče");
     thL.set(num(b.T, 1), "°C", b.Tkop > b.lab.T + 0.5 ? `v raztopini; kopel ${num(b.Tkop, 0)}${nb}°C` : "v raztopini");
-    if (mode === "marmor") maL.set(b.c != null ? b.beriMaso().text : "", "g");
     if (mode === "mg" || mode === "h2o2") {
       const o = b.brizga.beri();
       const on = mode === "mg" ? !!b.K.kos : !!b.kat;
@@ -544,14 +547,69 @@ export function labHitrost(el, opts = {}) {
     draw();
   });
 
-  function draw() {
+  // Stanje za fotografski prikaz (foto-hitrost.js, foto-kovine.js): vse iz modela in izbir uporabnika.
+  function stanjeFoto(b, masa) {
+    const st = { nacin: mode, kopel: b.Tkop > b.lab.T + 0.5 ? Math.round(b.Tkop) : null, ocala: b.ocala, hitrost: speed, cas: b.ura ? b.cas() : null };
+    if (mode === "marmor") return { ...st, V: b.c != null ? MARMOR.Vkis : 0, pena: b.pena, prelito: b.prelito, vata: b.vata, kos: b.kos && { ...b.kos }, mehurcki: b.mehurcki(), masa: masa.replace(".", ",") };
+    if (mode === "tio") return { ...st, V: b.zmes ? 50 + TIO.Vkis : b.pripravljeno ? 50 : 0, zmes: b.zmes, vidnost: b.zmes ? b.vidnost() : 1 };
+    const mg = mode === "mg", nalito = mg ? b.c != null : b.V != null, zamasek = nalito && !!(mg ? b.K.kos : b.kat);
+    const brizga = { zamasek, brizga: zamasek, polozaj: zamasek ? b.brizga.x : 0, batIzpadel: b.brizga.izpadel, prevleka: 0, prevlekaBarva: null };
+    if (mg) return { ...st, ...brizga, posoda: nalito ? "bucka" : "prazna", V: nalito ? 50 : 0, barva: null, pena: b.K.pena, prelito: b.K.prelito, kos: b.K.kos, mehurcki: b.K.kos ? b.mehurcki() : 0 };
+    // KI je dobro topen: kristalčki izginejo po ~15 s (ocena), raztopina ostane rumenkasta
+    return { ...st, ...brizga, posoda: nalito ? "bucka" : "prazna", V: nalito ? 25 : 0, barva: b.kat === "ki" ? BARVA_KI : null, kat: b.kat, raztopljen: b.kat === "ki" && b.t > 15, pena: penaPeroksida(b), prelito: false, kos: null, mehurcki: b.kat ? b.mehurcki() : 0 };
+  }
+  // Surova jetra se burno penijo (ocena).
+  const penaPeroksida = (b) => (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0);
+  let fotoK = null, fotoKBila = false, fotoKOd = 0; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
+  // Če sloj stojala odpove ali se v 8 s ne naloži (npr. brez povezave), gumb »Fotografija« kaže izklopljeno in en klik poskusi znova.
+  const odpovedK = () => (mode === "mg" ? fotoVklopljen() : mode === "h2o2" && foto.pripravljen) && fotoK && !fotoK.pripravljen && (fotoKBila || Date.now() - fotoKOd > 8000);
+  const kaziGumb = (v) => { const g = el.querySelector(".lab-foto-gumb"); if (g && g.getAttribute("aria-pressed") !== v) g.setAttribute("aria-pressed", v); };
+  // Klik za vklop naloži tudi stojalo znova, če še ni na sliki (preklop sam opravi foto.js). Po »Ponastavi« poslušalec starega poskusa ne dela nič.
+  el.addEventListener("click", (e) => {
+    const g = e.target.closest?.(".lab-foto-gumb");
+    if (!g || !svg.isConnected || g.getAttribute("aria-pressed") === "true" || fotoK?.pripravljen) return;
+    fotoK = null;
+    fotoKBila = false;
+  }, true);
+  function narisiFoto(st) {
+    const brizga = mode === "mg" || mode === "h2o2";
+    if (brizga && !fotoK) {
+      fotoKOd = Date.now();
+      fotoK = fotoPoskus("kovine", svg, null, () => draw(), OKNA_KOVINE);
+    }
+    const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
+    if (brizga && fotoK.pripravljen) fotoKBila = true;
+    if (pripravljeno) kaziGumb("true");
+    else if (!fotoVklopljen() || odpovedK() || (mode !== "mg" && foto.odpovedal)) kaziGumb("false");
+    if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();
+    for (const g of svg.querySelectorAll("g.lab-foto")) g.remove(); // sloji prejšnjega načina
+    if (!pripravljeno) {
+      for (const f of potrebni) if (!f.pripravljen) f.risi(() => {}); // sproži nalaganje; do takrat risba
+      return false;
+    }
+    if (!brizga) foto.risi((o, meta) => (mode === "marmor" ? risiMarmor(o, meta, st, P) : risiTiosulfat(o, meta, st)));
+    else fotoK.risi((o, K) => {
+      // peroksid: osnova (stojalo, brizga, lupa) brez opozoril bučke, bučka s peroksidom pride čeznjo
+      risiKovine(o, K, mode === "mg" ? st : { ...st, V: 50, pena: 0, barva: null }, P);
+      if (st.kopel) label(o.g, 6, 294, `vodna kopel ${st.kopel}${nb}°C (ni na sliki)`, "lab-ek-miza", "start");
+      if (mode === "mg") oznaciStanje(o, st);
+      else if (st.V) foto.risi((oP, meta) => risiPeroksid(oP, meta, st, K, P));
+      else oznaciStanje(o, st);
+    });
+    P.commit();
+    return true;
+  }
+  function draw() {
     const b = B();
+    const masa = mode === "marmor" && b.c != null ? b.beriMaso().text : ""; // isti odčitek na sliki in pod njo
+    if (mode === "marmor") maL.set(masa, "g");
+    if (narisiFoto(stanjeFoto(b, masa))) return;
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const tece = !!b.ura && b.uraStop == null;
     stoparica(gD, svg, 8, 10, b.ura ? ura(b.cas()) : "0:00,0", tece);
-    if (mode === "marmor") drawMarmor(b);
+    if (mode === "marmor") drawMarmor(b, masa);
     else if (mode === "tio") drawTio(b);
     else drawBrizga(b);
     if (!b.ocala) label(gD, 170, 14, "brez zaščitnih očal", "lab-warn");
@@ -559,8 +617,8 @@ export function labHitrost(el, opts = {}) {
     merilo(gD, 330, H - 6, S);
     P.commit();
   }
-  function drawMarmor(b) {
-    const fx = 92, yPan = tehtnica(gD, svg, fx, yB, S, b.c != null ? b.beriMaso().text : "0.00");
+  function drawMarmor(b, masa) {
+    const fx = 92, yPan = tehtnica(gD, svg, fx, yB, S, masa || "0.00");
     const liq = b.c != null ? MARMOR.Vkis : 0;
     const E = erlen(gD, svg, fx, yPan, S, { V: liq, fill: "rgb(214 230 238 / 0.62)", pena: b.pena, prelito: b.prelito });
     const m = b.mehurcki();
@@ -658,7 +716,7 @@ export function labHitrost(el, opts = {}) {
     let liqCol = "rgb(214 230 238 / 0.62)";
     if (!mg && b.kat === "ki") liqCol = `rgb(232 205 120 / 0.65)`; // malo joda obarva raztopino rumeno
     if (bath) kopel(gD, svg, fx - 40, yB, 80, 70, b.Tkop);
-    const E = erlen(gD, svg, fx, yB - 2, S, { V, fill: liqCol, pena: mg ? b.K.pena : (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0), prelito: mg && b.K.prelito });
+    const E = erlen(gD, svg, fx, yB - 2, S, { V, fill: liqCol, pena: mg ? b.K.pena : penaPeroksida(b), prelito: mg && b.K.prelito });
     const m = b.mehurcki(), yb = yB - 5;
     if (mg && b.K.kos && b.K.kos.m > 1e-6) {
       const L = 5 * S * Math.max(0.15, (b.K.kos.m / b.K.kos.m0) ** 0.5), yS = m >= 3 ? E.liqTop + 8 : yb;
@@ -687,6 +745,7 @@ export function labHitrost(el, opts = {}) {
     } else if (V) label(gD, 190, 110, "brizga čaka na zamašek", "tick small");
     label(gD, 8, yB + 12, "erlenmajerica 100 mL", "lab-ek-miza small", "start");
   }
+  const foto = fotoPoskus("hitrost", svg, el, () => draw(), OKNA_HITROST);
   sync();
 }
 
@@ -803,6 +862,7 @@ export function labEnergija(el, opts = {}) {
       r = B.dodajMg(o, +g);
     } else {
       const d = B.druga;
+      if (!d) return log.push("Najprej nalij prvo raztopino ali vodo.", "warn"); // reakcija zamenjana po prvem koraku
       log.push(`Temperatura raztopine NaOH v merilnem valju: ${num(d.T, 1)}${nb}°C.`, "info");
       r = B.zlij();
     }
@@ -861,8 +921,8 @@ export function labEnergija(el, opts = {}) {
         const e = ekstrapolacija(po.map((x) => [x.t, x.T]), tMix, { endo });
         const ext = po.reduce((a, x) => ((endo ? x.T < a.T : x.T > a.T) ? x : a));
         if (e && !OS) series.push({ id: "ex", pts: [[tMix, e.T]], cls: "c", shape: "^", label: "ekstrapolacija", line: (x) => e.T + e.k * (x - tMix) });
-        const dTe = e ? e.T - (proc === "nevtr" || proc === "ocetna" ? (T0 + B.druga.T) / 2 : T0) : null;
-        const T0m = proc === "nevtr" || proc === "ocetna" ? (T0 + B.druga.T) / 2 : T0;
+        const T0m = (proc === "nevtr" || proc === "ocetna") && B.druga ? (T0 + B.druga.T) / 2 : T0; // brez druge raztopine: reakcija je zamenjana, tabela še ni prazna
+        const dTe = e ? e.T - T0m : null;
         const dTm = ext.T - T0m;
         if (OS) out.push(`<p>Začetna temperatura ${num(T0m, 1)}${nb}°C, ${endo ? "najnižja" : "najvišja"} ${num(ext.T, 1)}${nb}°C: temperatura se je ${dTm > 0 ? "zvišala" : "znižala"} za ${num(Math.abs(dTm), 1)}${nb}°C → ${dTm > 0 ? "<b>eksotermna</b> sprememba (sprošča toploto v okolico)" : "<b>endotermna</b> sprememba (prejema toploto iz okolice)"}.</p>`);
         else {
@@ -912,9 +972,24 @@ export function labEnergija(el, opts = {}) {
     if (B.w && B.T > 45) once("vroce", `Raztopina je vroča (${num(B.T, 0)}${nb}°C). Lončka ne drži v roki.`, "warn");
     draw();
   });
+  // Stanje za fotografski prikaz (foto-energija.js): vse iz modela in izbir uporabnika.
+  function stanjeFoto() {
+    const R = B.reak, trdna = TRDNE[proc], [oblika, g] = mgSel.get().split(":");
+    const snov = trdna ? { vrsta: proc, masa: +gSel.get(), ime: trdna.formula } : proc === "mg" ? { vrsta: oblika === "trak" ? "mgtrak" : "mg", masa: +g, ime: "Mg" } : null;
+    // snov, ki je še v kalorimetru (tudi če je izbrana že druga reakcija)
+    const vDnu = R?.tip === "trdna" ? { vrsta: R.snov, m: R.n * TRDNE[R.snov].M } : R?.tip === "mg" ? { vrsta: R.oblika === "trak" ? "mgtrak" : "mg", m: R.m } : null;
+    const mg = R?.tip === "mg" && R.m > 1e-5 && R.nH > 1e-6;
+    return {
+      posoda: B.posoda, pokrov: B.pokrov, termometer: B.termometer, odcitek: zadnji.text.replace(".", ","), Tstolpec: B.w ? (B.Tp2 ?? B.T) + B.stKal : 20, V: B.w ? B.w.m * 1000 : 0,
+      proc, dodano: faza === "druga", snov, vDnu, c: proc === "mg" ? 1 : +cSel.get(), mesaj: B.mesaj, mehurcki: mg ? (R.m > 0.1 ? 3 : R.m > 0.02 ? 2 : 1) : 0, ocala: B.ocala, hitrost: speed,
+    };
+  }
   function draw() {
+    const st = stanjeFoto();
+    if (foto.pripravljen && posodobiEnergijo(svg, st)) return;
     gD.replaceChildren();
     P.begin();
+    if (foto.risi((o, meta) => risiEnergijo(o, meta, st))) return P.commit();
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const cx = 110, w = B.w, sty = B.posoda === "stiropor";
     // lonček iz stiropora Ø 7,5 cm (zgoraj 8,5 cm), višina 9,5 cm, v čaši 400 mL; ali čaša 400 mL (Ø 7,6 × 11 cm)
@@ -1026,6 +1101,7 @@ export function labEnergija(el, opts = {}) {
     s("line", { x1: xs + 3, y1: yZ(T), x2: lx, y2: ym, class: "lab-tit-sight" }, gD);
     label(gD, lx + lw / 2, ly + lh + 10, "povečano: °C", "tick small");
   }
+  const foto = fotoPoskus("energija", svg, el, () => draw(), OKNA_ENERGIJA);
   syncP();
 }
 
@@ -1103,8 +1179,8 @@ export function labPlamenska(el, opts = {}) {
     rows.push({ v: V.name, b, i, prav });
     table.add({ v: V.name, b, l, i: i === "Na+K" ? "Na⁺, K⁺" : IONI[i].ion, ok: V.neznan ? (prav ? "✓" : "✗") : prav ? "✓" : "✗" });
     if (!prav) log.push(V.neznan ? "Ne čisto: v tem vzorcu je drug ion. Očisti zanko in preizkusi znova; primerjaj z znanimi solmi." : "Ta sol ne vsebuje izbranega iona.", "warn");
-    const nX = rows.filter((r) => r.prav && r.v.startsWith("neznani")).length;
-    calc.innerHTML = `<p>Pravilno določenih neznanih vzorcev: ${new Set(rows.filter((r) => r.prav && r.v.startsWith("neznani")).map((r) => r.v)).size} od 4.</p>` + (!OS && zadnjeCrte[0] ? `<p class="lab-rk-eq">Najsvetlejša ${zadnjeCrte[0].crta ? "črta" : "črta (pas)"} ${zadnjeCrte[0].odcitek}${nb}nm: ${tex(String.raw`E = \frac{hc}{\lambda} = ${num(energijaFotona(zadnjeCrte[0].l) * 1e19, 2)} \cdot 10^{-19}${en("J")} = ${num(energijaFotona(zadnjeCrte[0].l) / E_NAB, 2)}${en("eV")}`)}.</p>` : "");
+    const nX = rows.filter((r) => r.prav && r.v.startsWith(kotNaZaslonu("neznani"))).length;
+    calc.innerHTML = `<p>Pravilno določenih neznanih vzorcev: ${new Set(rows.filter((r) => r.prav && r.v.startsWith(kotNaZaslonu("neznani"))).map((r) => r.v)).size} od 4.</p>` + (!OS && zadnjeCrte[0] ? `<p class="lab-rk-eq">Najsvetlejša ${zadnjeCrte[0].crta ? "črta" : "črta (pas)"} ${zadnjeCrte[0].odcitek}${nb}nm: ${tex(String.raw`E = \frac{hc}{\lambda} = ${num(energijaFotona(zadnjeCrte[0].l) * 1e19, 2)} \cdot 10^{-19}${en("J")} = ${num(energijaFotona(zadnjeCrte[0].l) / E_NAB, 2)}${en("eV")}`)}.</p>` : "");
     if (!asked && rows.length >= 4 && nX >= 1) {
       asked = true;
       qBox.append(conclusion(OS ? {
@@ -1143,7 +1219,7 @@ export function labPlamenska(el, opts = {}) {
     svg.setAttribute("aria-label", `Plinski gorilnik ${B.prizgan ? (B.zrak < 0.3 ? "s svetlim plamenom" : "z nesvetlim plamenom") : "ne gori"}${B.vPlamenu ? ", zanka je v plamenu" : ""}; barva plamena ${rgbIme()}.`);
     // Fotografski prikaz (foto-plamenska.js, privzeto vklopljen): plamen, barve in spekter iz modela nad izrisanimi sloji.
     const V0 = B.vzorci[vz];
-    if (foto.risi((o, meta) => risiPlamensko(o, meta, { zrak: B.zrak, prizgan: B.prizgan, vPlamenu: B.vPlamenu, steklo: B.steklo, zanka: B.zanka, vid: B.vidnostSoli(), sestava: V0.sestava, imeVzorca: V0.neznan ? V0.name.replace("neznani vzorec", "vzorec X") : V0.name, ocala: B.ocala }, P.g, spek && ((g, x, y) => spektroskop(B.prizgan && B.vPlamenu, g, x, y))))) return P.commit();
+    if (foto.risi((o, meta) => risiPlamensko(o, meta, { zrak: B.zrak, prizgan: B.prizgan, vPlamenu: B.vPlamenu, steklo: B.steklo, zanka: B.zanka, vid: B.vidnostSoli(), sestava: V0.sestava, imeVzorca: V0.neznan ? V0.name.replace(kotNaZaslonu("neznani vzorec"), kotNaZaslonu("vzorec X")) : V0.name, ocala: B.ocala }, P.g, spek && ((g, x, y) => spektroskop(B.prizgan && B.vPlamenu, g, x, y))))) return P.commit();
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const bx = 90; // os gorilnika
     // podnožje Ø 9 cm, cev Ø 1,1 cm × 12 cm, zračna odprtina 3 cm nad podnožjem
@@ -1173,7 +1249,7 @@ export function labPlamenska(el, opts = {}) {
     const V = B.vzorci[vz], cu = Object.keys(V.sestava).includes("Cu") && !V.neznan;
     s("ellipse", { cx: 330, cy: yB - 3, rx: 24, ry: 4, fill: u(svg, "steklo"), class: "lab-ek-glass" }, gD);
     s("path", { d: `M${318},${yB - 4} Q${330},${yB - 11} ${342},${yB - 4} Z`, fill: cu || V.sestava.Cu ? "#5fb3a0" : "#f8f8f4", stroke: "#b5b5aa", "stroke-width": 0.5 }, gD);
-    label(gD, 330, yB + 9, V.neznan ? V.name.replace("neznani vzorec", "vzorec X") : V.name, "lab-ek-miza small");
+    label(gD, 330, yB + 9, V.neznan ? V.name.replace(kotNaZaslonu("neznani vzorec"), kotNaZaslonu("vzorec X")) : V.name, "lab-ek-miza small");
     tekocina(gD, svg, 252, yB - 22, 26, 20, "rgb(236 240 214 / 0.7)");
     steklo(gD, svg, 250, yB - 34, 30, 33, { rx: 2 });
     label(gD, 265, yB + 9, "HCl (konc.)", "lab-ek-miza small");

@@ -1,0 +1,22 @@
+{
+"Skica: Ena dolina ali dve":"Sketch: One valley or two",
+"<b class=\"ime\">Ena dolina ali dve</b>":"<b class=\"ime\">One valley or two</b>",
+"Motor vrti obroč s polmerom 10 cm okoli navpičnega premera. Kroglica je na dnu, malenkost odmaknjena v desno. <b>Napovej:</b> pri katerem kotu se umiri?":"A motor turns a hoop with a radius of 10 cm about its vertical diameter. The bead is at the bottom, displaced very slightly to the right. <b>Predict:</b> at which angle does it settle?",
+"Izberi vrtljaje, povleci črtkani krog na obroču in zavrti.":"Choose the revolutions, drag the dashed circle on the hoop and spin it.",
+"<b>Obroč:</b> gledamo, kot bi se vrteli z njim":"<b>Hoop:</b> we look as if we were turning with it",
+"<b>Efektivna potencialna energija,</b> deljena z <i>mgR</i>":"<b>Effective potential energy,</b> divided by <i>mgR</i>",
+"Ustavi":"Stop",
+"Nova napoved":"New prediction",
+"Vrtljaji na minuto:":"Revolutions per minute:",
+"Tvoja napoved kota:":"Your prediction of the angle:",
+"Zavrti obroč":"Spin the hoop",
+"Vrtljaji iz lekcije":"Revolutions from the lesson",
+"Spusti z druge strani":"Release from the other side",
+"Kotna hitrost ω":"Angular velocity ω",
+"Razmerje ω²<i>R</i>/<i>g</i>":"Ratio ω²<i>R</i>/<i>g</i>",
+"Doline krivulje":"Valleys of the curve",
+"Kot umiritve":"Settling angle",
+"<b>Opazi:</b> do 94,6 vrtljaja na minuto ima krivulja eno dolino, na dnu obroča. Nad to mejo se dno dvigne v grbino, dolina se razcepi na dve in kroglica se umiri v eni od njiju. Hitrejše vrtenje dolini razmakne in poglobi.":"<b>Notice:</b> up to 94.6 revolutions per minute the curve has one valley, at the bottom of the hoop. Above this limit the bottom rises into a hump, the valley splits in two and the bead settles in one of them. Faster spinning moves the valleys apart and makes them deeper.",
+"Prazna modra kroga kažeta stabilni legi, sivi krog grbino: natanko na njej bi kroglica obstala, že majhen odmik pa se veča.":"The empty blue circles show the stable positions, the grey circle the hump: the bead would stay exactly on it, but even a small displacement grows.",
+"Gibanje je šibko dušeno in dvakrat upočasnjeno. Tik ob meji je krivulja na dnu skoraj ravna, zato se kroglica umirja zelo dolgo; konec takega gibanja je prikazan 10-krat hitreje.":"The motion is lightly damped and slowed down two times. Very close to the limit the curve is almost flat at the bottom, so the bead takes very long to settle; the end of such a motion is shown 10 times faster."
+}

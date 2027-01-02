@@ -1,0 +1,14 @@
+{
+"Skica: Ena celica od 0,5 do 2 V":"Sketch: One cell from 0.5 to 2 V",
+"<b class=\"ime\">Ena celica od 0,5 do 2&nbsp;V</b>":"<b class=\"ime\">One cell from 0.5 to 2&nbsp;V</b>",
+"<b>Napovej:</b> celica najprej deluje kot gorivna in oddaja toploto. Kolikokrat se smer toplote obrne, ko napetost dvigneš do 2&nbsp;V?":"<b>Predict:</b> the cell first works as a fuel cell and gives out heat. How many times does the direction of heat reverse when you raise the voltage to 2&nbsp;V?",
+"Premikaj drsnik ali izberi napetost.":"Move the slider or choose a voltage.",
+"Napetost na celici <i>U</i> =":"Voltage across the cell <i>U</i> =",
+"Izbrane napetosti":"Chosen voltages",
+"Celica deluje kot":"The cell works as",
+"Elektrika na mol vodika":"Electricity per mole of hydrogen",
+"Toplota na mol vodika":"Heat per mole of hydrogen",
+"Izkoristek glede na entalpijo":"Efficiency relative to the enthalpy",
+"<b>Opazi:</b> toplota je vedno razlika med elektriko in 286&nbsp;kJ, kolikor znaša entalpija reakcije. Pri 1,23&nbsp;V se obrne reakcija in z njo toplota, pri 1,48&nbsp;V se obrne samo toplota.":"<b>Notice:</b> the heat is always the difference between the electricity and 286&nbsp;kJ, the enthalpy of the reaction. At 1.23&nbsp;V the reaction reverses and the heat with it; at 1.48&nbsp;V only the heat reverses.",
+"Tekoča voda, 25&nbsp;°C, 1&nbsp;bar, tokovni izkoristek 100&nbsp;%. Skica kaže smeri in energijo na mol vodika, ne pa, kako hitro reakcija teče. Med 1,23 in 1,48&nbsp;V je pri 25&nbsp;°C tok prave celice zelo majhen.":"Liquid water, 25&nbsp;°C, 1&nbsp;bar, current efficiency 100&nbsp;%. The sketch shows the directions and the energy per mole of hydrogen, but not how fast the reaction runs. Between 1.23 and 1.48&nbsp;V at 25&nbsp;°C the current of a real cell is very small."
+}

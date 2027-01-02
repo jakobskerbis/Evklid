@@ -1,0 +1,32 @@
+---
+izvirnik: 6cb7337c634d
+avtor: AI
+stanje: osnutek
+---
+- Chromosomes and meiosis
+  - body cell $46$, sex cell $23$
+  - fertilisation: $23 + 23 = 46$
+  - mistake: “a child has $92$ chromosomes”
+- Male reproductive organs
+  - testes in the scrotum: sperm, testosterone
+  - epididymis, sperm duct, prostate, penis
+- Female reproductive organs
+  - ovaries: egg cells, oestrogen, progesterone
+  - fallopian tube, uterus, vagina
+- Menstrual cycle
+  - about $28$ days, day 1 is the start of menstruation
+  - ovulation $d_o = L - 14$
+  - fertile days: from $5$ days before to one day after
+- Fertilisation
+  - in the fallopian tube, one sperm gets in
+  - the sperm decides the sex: XX or XY
+- Pregnancy
+  - implantation after about a week
+  - the placenta and umbilical cord feed the fetus
+  - about $40$ weeks from the last menstruation
+- Puberty
+  - hypothalamus, pituitary gland, sex glands
+  - secondary sexual characteristics
+- Sexually transmitted infections
+  - chlamydia, HPV, HIV, often without symptoms
+  - protection: condom, vaccination, testing

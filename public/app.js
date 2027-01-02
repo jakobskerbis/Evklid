@@ -1,5 +1,5 @@
 // Evklid – odjemalec (brez ogrodja).
-import { vnaprejGotovo } from "./zasloni-vnaprej.js"; // prvi: začne prenos zaslonov, ko so moduli preneseni (pred izvajanjem ostalih)
+import { ikoneBrezPovezave, vnaprejGotovo } from "./zasloni-vnaprej.js"; // prvi: začne prenos zaslonov, ko so moduli preneseni (pred izvajanjem ostalih)
 import { fetchThroughRestart as fetchRetry } from "./restart-retry.js";
 import { jsonAliNic } from "./odgovor.js";
 import { icon, hydrateIcons } from "./icons.js";
@@ -411,7 +411,7 @@ const zasloniPozneje = () => {
       .reduce((p, x) => p.then(poPosiljanju).then(() => prednost).then(() => x.load().catch(() => null)), Promise.resolve())
       // Za delo brez povezave: service worker shrani tudi te module (ob prvem obisku je seznam »precache« že poslan).
       .then(() => navigator.serviceWorker?.ready)
-      .then((reg) => reg?.active && predpomni(reg.active, performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\.js(\?|$)/.test(u))))
+      .then((reg) => reg?.active && predpomni(reg.active, performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\.js(\?|$)/.test(u))).then(() => ikoneBrezPovezave((u) => predpomni(reg.active, u))))
       .catch(() => null),
   ));
 };
@@ -2449,7 +2449,7 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
     const izrisBlokov = createIzrisBlokov(chatRich);
     const narisi = (shown, koncno) => {
       shownText = shown || "";
-      const html = koncno ? chatRich(shown) : izrisBlokov(streamSafe(shown));
+      const html = !shown ? "" : koncno ? chatRich(shown) : izrisBlokov(streamSafe(shown)); // prazno: brez nadomestka .rich-caka (rich.js še prihaja), ki bi skril napis
       // Napis med čakanjem: dokler odgovora ni, in med preverjanjem računa pod že izpisanim besedilom.
       // Zadnji odstavek nosi piko »piše« (style.css).
       bubble.innerHTML = (html ? html + (bubble.classList.contains("checking") ? noteHtml() : "") : noteHtml()) || "<p></p>";
@@ -3234,7 +3234,7 @@ function syncOfflineBanner() {
 }
 async function sendOffline() {
   if (!state.student || !navigator.onLine) return;
-  const out = await syncOffline(api, state.student.id).catch(() => null);
+  const out = await syncOffline(api, state.student.id, () => state.student?.id).catch(() => null);
   const msg = [out?.synced && t("off.synced", { n: out.synced }), out?.skipped && t("off.skipped", { n: out.skipped })].filter(Boolean).join(" ");
   if (msg) toast(msg, out.synced ? "cloud-upload" : "info");
   if (out?.synced) refreshXp().catch(() => null);
@@ -3244,6 +3244,7 @@ window.addEventListener("online", () => {
   sendOffline();
   syncOfflineBanner();
 });
+window.addEventListener("evklid:poslji-odgovore", sendOffline); // preklicana odjava (public/account.js)
 window.addEventListener("offline", syncOfflineBanner);
 
 // ---------- nastavitve ----------
@@ -3556,7 +3557,7 @@ async function showLevelCard() {
   state.levelChecked = sid;
   const r = await api(`/api/students/${sid}/level-up`).catch(() => null);
   if (!r?.suggestion || state.student?.id !== sid) return;
-  renderSuggestion(box, { studentId: sid, suggestion: r.suggestion, onApply: (s) => applyLevel(s.settings), onChoose: chooseUniversity });
+  renderSuggestion(box, { levelLabel, studentId: sid, suggestion: r.suggestion, onApply: (s) => applyLevel(s.settings), onChoose: chooseUniversity });
 }
 
 // En klik: nov razred ali letnik.
@@ -3742,7 +3743,7 @@ async function loadProgress() {
     ? p.topics
         .map(
           (t) => `<tr><td>${t.subject ?? "–"}</td><td>${escapeHtml(t.topic)}<small class="tp-subj">${t.subject ?? ""}</small></td><td>${t.turns}</td>
-            <td class="${(t.weak ?? (t.rate >= 0.4 && t.turns >= 3)) ? "bad" : ""}">${t.errors} (${Math.round(t.rate * 100)} %)<span class="tp-bar" aria-hidden="true"><i style="width:${Math.round((1 - t.rate) * 100)}%"></i></span></td></tr>`,
+            <td class="${(t.weak ?? (t.rate >= 0.4 && t.turns >= 3)) ? "bad" : ""}">${t.errors} (${Math.round((100 * t.errors) / (t.turns || 1))} %)<span class="tp-bar" aria-hidden="true"><i style="width:${100 - Math.round((100 * t.errors) / (t.turns || 1))}%"></i></span></td></tr>`,
         )
         .join("")
     : `<tr><td colspan="4" class="muted">${t("common.noData")}</td></tr>`;

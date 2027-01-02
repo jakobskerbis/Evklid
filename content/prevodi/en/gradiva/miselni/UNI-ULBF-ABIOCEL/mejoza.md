@@ -1,0 +1,31 @@
+---
+izvirnik: 3c935821c708
+avtor: AI
+stanje: osnutek
+---
+- Homologous chromosomes
+  - the same genes, one from the mother, one from the father
+  - diploid $2n$, haploid $n$; human $2n = 46$
+- Prophase I
+  - synapsis: the homologues form a bivalent (tetrad)
+  - crossing over between non-sister chromatids, chiasmata
+- Meiosis I
+  - the homologues separate: $2n \to n$, reductional
+  - the sister chromatids stay together
+  - mistake: “meiosis is just mitosis twice”
+- Meiosis II
+  - no S phase, the chromatids separate
+  - equational: $n \to n$, four haploid cells
+- Amount of DNA
+  - $2C \to 4C \to 2C \to 1C$
+  - count chromosomes by their centromeres
+- Recombination
+  - independent assortment: $2^n$ combinations
+  - human: $2^{23} \approx 8.4 \cdot 10^6$
+  - crossing over shuffles alleles within a chromosome
+- Non-disjunction
+  - gametes $n + 1$ and $n - 1$
+  - aneuploidy, e.g. trisomy 21
+- Significance
+  - constant chromosome number through the generations
+  - genetic diversity of the offspring

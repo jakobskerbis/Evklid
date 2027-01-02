@@ -3,6 +3,9 @@
 //   števec obiskov (pilot.js, rast.js) šteje isto stran kot prej. /sole ima svojo pot (server/accounts/sole.js).
 // - Neznana pot: stran v slogu aplikacije namesto Expressovega »Cannot GET«; /api dobi JSON, drugo kratko besedilo.
 import { BRAND } from "../brand.js";
+import { jezikStrani } from "../prevodi/sporocila.js";
+import { prevediHtml } from "../prevodi/posta.js";
+import { angleskeStrani } from "./strani-en.js";
 
 // - /sole.html → /sole (pregled javnih strani 21. 11. 2026, P8): ista stran na dveh naslovih je razpolovila uvrstitev pri
 //   iskalnikih. Preusmeritev je pred števcem obiskov, zato se obisk šteje enkrat (na /sole).
@@ -14,6 +17,7 @@ export const KRATKE_POTI = { "/pogoji": "/pogoji.html", "/zasebnost": "/zasebnos
 export const KRATKA_SIDRA = { "/prijava": "/#prijava", "/registracija": "/#registracija", "/cenik": "/o-evklidu#cene", "/cene": "/o-evklidu#cene" };
 
 export function mountShortLinks(app) {
+  app.use(angleskeStrani); // javne strani v angleščini: res.send prevede pripravljeno slovensko stran (server/jedro/strani-en.js)
   app.get([...Object.keys(KRATKE_POTI), ...Object.keys(KRATKA_SIDRA)], (req, res, next) => {
     // Usmerjevalnik ne loči velikih črk in sprejme poševnico na koncu: preusmerimo samo točno pot.
     const q = req.originalUrl.indexOf("?");
@@ -39,7 +43,7 @@ export function simplePage({ title, docTitle = title, body, lang = "sl" }) {
 <meta name="robots" content="noindex">
 <title>${esc(docTitle)} · ${name}</title><link rel="icon" type="image/svg+xml" href="/icons/favicon.svg?v=kristal">
 <style>
-:root{--bg:#F6F7F9;--surface:#fff;--text:#0f172a;--muted:#5b6474;--accent:#2353D1;--accent-text:#fff;--border:#e3e7ee}
+:root{--bg:#E9EEF8;--surface:#fff;--text:#0f172a;--muted:#5b6474;--accent:#2353D1;--accent-text:#fff;--border:#e3e7ee}
 @media (prefers-color-scheme:dark){:root{--bg:#0D1117;--surface:#161b22;--text:#e6edf3;--muted:#9aa4b2;--accent:#6E9BFF;--accent-text:#0D1117;--border:#30363d}}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:520px;margin:0 auto;padding:48px 16px}
@@ -71,7 +75,7 @@ export function notFoundPage() {
 export function notFound(req, res) {
   if (/^\/api(\/|$)/i.test(req.path)) return res.status(404).json({ error: "Pot ne obstaja." });
   if ((req.method === "GET" || req.method === "HEAD") && req.accepts(["html", "json", "text"]) === "html") {
-    return res.status(404).set("Cache-Control", "no-cache").type("html").send(notFoundPage());
+    return res.status(404).set("Cache-Control", "no-cache").type("html").send(jezikStrani(req) === "en" ? prevediHtml(notFoundPage().replace(/<p class="muted" lang="en">[^<]*<\/p>\n/, "")) : notFoundPage());
   }
   res.status(404).type("text").send("Ta stran ne obstaja.");
 }

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-3/stojece-valovanje.md
-sha256: 3aecbd7e3313f57746aae5d2431f8dbe5bbde697e79561ebeeb91b0baf57ac71
+sha256: e92a7eb12c09fd5e0c77290a6cac75d0a778bcdeeccd7bb65f505ad5d44e60ff
 Model: količine so realna števila v osnovnih enotah SI (m, s, Hz, N, kg, kg/m); cm in g sta faktorja `cm`, `gram`,
 stopinje `st x` = x·π/180. Potujoča vala z valovno dolžino λ in frekvenco ν sta A sin 2π(x/λ ∓ νt), njuna vsota je
 stoječe valovanje `stoj A lam nu x t` = 2A sin(2πx/λ) cos(2πνt) (izrek `stojece_je_vsota`). Vozel je lega x, ki ves čas
@@ -10,7 +10,7 @@ premakneta za isto razdaljo d (d sin α = c₁t, d sin β = c₂t). Račka: y = 
 Pri zaokroženih vrednostih so dokazane meje, ki ustrezajo zapisanim mestom.
 Ni v Leanu: odboj posameznega hriba (vpeto: dolina, prosto: hrib) in jezerski breg kot poskus; da energija ostane ujeta
 med vozli; resonanca in dušenje, izničenje odbojev pri drugih frekvencah; lom zvoka v hladnem zraku; običajne hitrosti
-na strunah in hitrost hoje (podatki); analogija z gugalnicami kot opis; zgodba o ograji, risbe in simulacija.
+na strunah in hitrost teka (podatki); analogija z gugalnicami kot opis; zgodba o ograji, risbe in simulacija.
 -/
 module
 

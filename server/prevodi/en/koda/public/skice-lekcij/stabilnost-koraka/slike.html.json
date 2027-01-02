@@ -1,0 +1,22 @@
+{
+"Skica: Kdaj račun pobegne":"Sketch: When the calculation runs away",
+"<b class=\"ime\">Kdaj račun pobegne</b>":"<b class=\"ime\">When the calculation runs away</b>",
+"Hlapi v hali se redčijo po enačbi":"Vapours in a hall are diluted according to the equation",
+", na začetku jih je 8 mg/m³. <b>Napovej:</b> pri kolikšnem koraku metoda ne pojema več in ali najnatančnejša RK4 zdrži pri vsakem?":"; at the start there are 8 mg/m³. <b>Predict:</b> at what step does a method no longer decay, and does the most accurate one, RK4, hold at every step?",
+"Podaljšaj korak.":"Lengthen the step.",
+"Korak <i>h</i> =":"Step <i>h</i> =",
+"Prikazane metode":"Methods shown",
+"Euler":"Euler",
+"Heun":"Heun",
+"Metoda":"Method",
+"Faktor na korak":"Factor per step",
+"Približki":"Approximations",
+"Točno":"Exact",
+"pojema":"decays",
+"<b>Opazi:</b> pri <i>λ</i> = 0,5 na uro Euler in Heun odpovesta pri istem koraku":"<b>Notice:</b> for <i>λ</i> = 0.5 per hour, Euler and Heun fail at the same step",
+"2/<i>λ</i> = 4 ure":"2/<i>λ</i> = 4 hours",
+", RK4 pa pri približno":", and RK4 at about",
+"2,785/<i>λ</i> ≈ 5,57 ure":"2.785/<i>λ</i> ≈ 5.57 hours",
+". Višji red pomeni manjšo napako pri kratkem koraku, ne pa stabilnosti pri vsakem.":". A higher order means a smaller error at a short step, but not stability at every step.",
+"Siva črta: prava rešitev. Približki pojemajo, dokler je faktor po absolutni vrednosti manjši od 1. Točke zunaj slike so odrezane.":"Grey line: the true solution. The approximations decay as long as the absolute value of the factor is less than 1. Points outside the picture are cut off."
+}

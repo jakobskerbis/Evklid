@@ -250,7 +250,7 @@ Predstavljaj si pokrajino in reko.
 - **Prevajanje toplote.** Fourierov zakon $\vec q = -\lambda\nabla T$ in ohranitev energije dasta enačbo $\rho c\,T_t = \lambda\Delta T$. Inženir iz gradienta presodi, kje bo v zvaru ali turbinski lopatici največji toplotni tok.
 - **Deformacije.** Pri majhnih pomikih $\vec u$ je $\operatorname{div}\vec u$ prostorninska deformacija, $\frac12\operatorname{rot}\vec u$ zasuk brez spremembe oblike. Programi za metodo končnih elementov ločijo prav ta dela.
 - **Ravnotežje napetosti.** V notranjosti nosilca velja $\operatorname{div}\boldsymbol\sigma + \vec f = \vec 0$ (divergenca tenzorja napetosti po vrsticah): sile se v vsakem koščku izravnajo.
-- **Konzervativne sile.** Sila teže in sila vzmeti sta gradienta potencialne energije; zato je delo neodvisno od poti, kar izrabljajo energijske metode statike.
+- **Konzervativne sile.** Sila teže in sila vzmeti sta negativna gradienta potencialne energije ($\vec F = -\nabla W_p$); zato je delo neodvisno od poti, kar izrabljajo energijske metode statike.
 
 ## Drugače: Bolj natančno
 

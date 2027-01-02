@@ -1,0 +1,32 @@
+---
+izvirnik: 9234eba8a786
+avtor: AI
+stanje: osnutek
+---
+- Bodies in the Solar System
+  - the Sun has $99.86\,\%$ of the mass
+  - four rocky planets, four giants
+  - dwarf planets, moons, asteroids, comets
+- Astronomical unit
+  - $1\,\mathrm{au} = 1.50\cdot10^{11}\,\mathrm{m}$
+  - average Earth–Sun distance
+- Elliptical orbit
+  - Kepler's 1st law
+  - the Sun at a focus, not at the centre
+  - semi-major axis $a$
+- Equal areas
+  - Kepler's 2nd law
+  - faster at perihelion, slower at aphelion
+  - mistake: seasons because of distance
+- Distance sets the year
+  - $T^2 = a^3$ in years and au
+  - Mars: $1.52\,\mathrm{au}$; $1.87$ years
+  - mistake: twice as far, twice as long a year
+- Gravity as the centripetal force
+  - $F_\mathrm{g} = \dfrac{G m M}{r^2}$
+  - $v = \sqrt{\dfrac{G M}{r}}$
+  - the mass of the satellite cancels
+- Satellites around the Earth
+  - $\dfrac{T^2}{r^3} = \dfrac{4\pi^2}{G M_\mathrm{Z}}$
+  - television: $24\,\mathrm{h}$, about $36\,000\,\mathrm{km}$ up
+  - GPS: $12\,\mathrm{h}$, $20\,200\,\mathrm{km}$ up

@@ -1,0 +1,34 @@
+---
+izvirnik: cc3710296926
+avtor: AI
+stanje: osnutek
+---
+- Solubility
+  - the greatest mass of a substance in $100\,\mathrm{g}$ of water
+  - depends on temperature
+  - saturated: $w = \dfrac{S}{S + 100\,\mathrm{g}}$
+  - careful: $S = 36\,\mathrm{g}$ is not $w = 36\,\%$
+- Saturated solution
+  - an unsaturated one can still dissolve more
+  - supersaturated: a small crystal triggers crystallisation
+  - heat pack with sodium acetate
+- Solubility diagram
+  - a point on the curve: saturated
+  - $\mathrm{KNO_3}$ steep curve, $\mathrm{NaCl}$ almost flat
+  - cooling: crystals separate out
+- Hydration
+  - water surrounds the ions: $\mathrm{Na^+(aq)}$
+  - oxygen towards a cation, hydrogen towards an anion
+  - lattice energy versus hydration energy: $\mathrm{NaOH}$ heats, $\mathrm{NH_4NO_3}$ cools
+- Conversions with density
+  - $\gamma = w \cdot \rho$ in $\mathrm{g/L}$
+  - $c = \dfrac{\gamma}{M}$
+  - use the density in $\mathrm{g/L}$
+- Concentrating and mixing
+  - the mass of the solute is conserved
+  - $w = \dfrac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$
+  - you do not average the percentages
+- Solubility of gases
+  - warmer water: less oxygen
+  - higher gas pressure: more dissolved
+  - fizzy drink, a pond in summer

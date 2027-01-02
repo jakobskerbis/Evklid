@@ -100,7 +100,7 @@ Ključne točke:
 
 **Definicija.** *Evtektoidna reakcija* je izotermna pretvorba ene **trdne** faze v dve drugi trdni fazi. Od evtektične se loči le po tem, da je izhodna faza trdna.
 
-Meja med jeklom in litim železom je $2{,}11\,\%$ C. Jeklo z manj kot $0{,}77\,\%$ C je **podevtektoidno**, z več **nadevtektoidno**. Skica področja jekel (meje so poenostavljene v ravne črte):
+Meja med jeklom in litim železom je $2{,}11\,\%$ C (v nekaterih virih, predvsem nemških, $2{,}06\,\%$). Jeklo z manj kot $0{,}77\,\%$ C je **podevtektoidno**, z več **nadevtektoidno**. Skica področja jekel (meje so poenostavljene v ravne črte):
 
 :::risba graf
 opis: Področje jekel v diagramu železo-cementit. Vodoravna os je masni delež ogljika od 0 do 2,4 odstotka, navpična temperatura od 600 do 1200 stopinj Celzija. Črta A₃ pada od 912 stopinj pri 0 odstotkih do točke S pri 0,77 odstotka in 727 stopinjah. Vodoravnica A₁ poteka pri 727 stopinjah. Črta A cm se od točke S dviga do 2,11 odstotka pri 1147 stopinjah. Nad A₃ in A cm je avstenit γ, med A₃ in A₁ področje α + γ, desno od A cm področje γ + Fe₃C. Pod A₁ je levo od 0,77 odstotka α + P, desno P + Fe₃C.
@@ -354,7 +354,7 @@ Ravnotežni diagram predpostavlja, da ima difuzija dovolj časa. Pri hitrem strj
 - Primarni kristali silicija.
 ~ Primarni silicij ima nadevtektična zlitina z več kot $12{,}6\,\%$ Si.
 + Primarni kristali trdne raztopine na osnovi aluminija, nato pri $577\,^\circ\mathrm{C}$ evtektik.
-> Zlitina je podevtektična ($7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.
+> Zlitina je podevtektična in nad največjo topnostjo silicija v aluminiju ($1{,}65 < 7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.
 
 :::simboli
 F | število prostostnih stopenj | F = K - P + 1 | – | pri stalnem tlaku

@@ -1,0 +1,11 @@
+{
+"trdno":"solid",
+"prevodnost":"conductivity",
+"led":"ice",
+"baterija 4,5 V":"4.5 V battery",
+"ampermeter":"ammeter",
+"ni v krogu":"not in circuit",
+"pregorela varovalka":"blown fuse",
+"LED in upor 150 Ω":"LED and 150 Ω resistor",
+"žarnica 3,8 V":"3.8 V bulb"
+}

@@ -10,6 +10,7 @@
 // Klic iz paketa pred tem ju počaka (offlineApi vrne obljubo). Brez razčlenjevalnika preverjanje dela kot prej.
 let checkAnswer = null;
 let offlineTask = null; // enote pri nalogi iz paketa (public/enote-izbira.js), skupaj s check.js
+let preveriOdgovor = null;
 let MATH = null;
 let preverjanje = null;
 export const pripraviPreverjanje = () =>
@@ -18,6 +19,7 @@ export const pripraviPreverjanje = () =>
       checkAnswer = c.checkAnswer;
       MATH = m;
       offlineTask = e.offlineTask;
+      preveriOdgovor = e.preveriOdgovor;
     },
     (err) => {
       preverjanje = null; // brez povezave in brez kopije: naslednji klic poskusi znova
@@ -88,7 +90,10 @@ function zapomni(sid, kaj, nove) {
 }
 
 export const getPack = (sid) => read(PACK(sid), null);
-export const pendingCount = (sid) => read(QUEUE(sid), []).length;
+export const pendingCount = (sid) => {
+  const vrsta = read(QUEUE(sid), []);
+  return Array.isArray(vrsta) ? vrsta.length : 0; // pokvarjen zapis ne sme izklopiti vprašanja ob odjavi
+};
 export const packTaskCount = (sid) => Object.values(getPack(sid)?.tasks || {}).reduce((n, list) => n + list.length, 0);
 
 // Napaka omrežja (fetch ni uspel ali service worker javi, da ni povezave).
@@ -135,7 +140,11 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
 }
 
 // Pošlje odgovore iz vrste. Vrne { synced, correct, xp } ali null, če ni česa poslati.
-export async function syncOffline(api, sid) {
+export function syncOffline(api, sid, kdo) {
+  posljiPrve(api, sid, kdo); // na prve odgovore v učbeniku vaje ne čakajo
+  return posljiVaje(api, sid);
+}
+async function posljiVaje(api, sid) {
   const queue = read(QUEUE(sid), []);
   if (!queue.length || !navigator.onLine) return null;
   const out = await api(`/api/students/${sid}/offline-sync`, { method: "POST", body: { results: queue } });
@@ -146,22 +155,85 @@ export async function syncOffline(api, sid) {
   return out;
 }
 
-// Pred odjavo (public/account.js) pošlje čakajoče odgovore vseh profilov na tej napravi, ker jih clearPrivate izbriše. Napaka
-// odjave ne ustavi; največ 6 s, da ob počasni povezavi ne obvisi. preskoceni(n): koliko odgovorov strežnik ni mogel preveriti.
+// Prvi odgovori »Preveri se« v učbeniku (AUDIT-330): čakajo na napravi, dokler jih strežnik ne potrdi. Pozneje popravljen
+// odgovor prvega ne zamenja; strežnik šteje vsako vprašanje enkrat na dan odgovora (dan), zato ponovitev po izgubljenem
+// odzivu ne šteje dvakrat. Vrsta: [{ topic, q, dan, ...odgovor }].
+const PRVI = (sid) => `evklid.offline.prvi.${sid}`;
+const PRVI_DNI = 7;
+const PRVI_ZNOVA = [5e3, 30e3, 120e3, 600e3]; // ponovitve ob kratkem izpadu strežnika, ko dogodka »online« ni
+const prviTece = new Map(); // profil → pošiljanje v teku
+const prviZnova = new Map(); // profil → časovnik ponovitve
+const danes = (zamik = 0) => new Date(Date.now() - zamik * DAY).toISOString().slice(0, 10);
+const prvi = (sid) => {
+  const list = read(PRVI(sid), []);
+  return Array.isArray(list) ? list.filter((x) => typeof x?.topic === "string" && typeof x.dan === "string") : [];
+};
+const istiPrvi = (a, b) => a.topic === b.topic && a.q === b.q && a.dan === b.dan;
+const prviKlic = (api, sid, x) => api(`/api/students/${sid}/lesson-check`, { method: "POST", body: x, ozadje: true });
+// kdo: () → id odprtega profila; za drug profil se v ozadju ne pošilja (strežnik bi ga odprl na tej napravi).
+export function prviOdgovor(api, sid, topic, q, odgovor, kdo) {
+  const x = { ...odgovor, topic, q, dan: danes() };
+  const list = prvi(sid);
+  // Brez prostora na napravi: pošlji enkrat, kot prej.
+  if (!list.some((y) => istiPrvi(x, y)) && !write(PRVI(sid), [...list, x])) return prviKlic(api, sid, x).catch(() => {});
+  return posljiPrve(api, sid, kdo);
+}
+export function posljiPrve(api, sid, kdo, n = 0) {
+  const id = String(sid);
+  if (!prvi(id).length) return Promise.resolve();
+  if (!prviTece.has(id)) {
+    clearTimeout(prviZnova.get(id));
+    prviTece.set(id, poskusiPrve(api, id, () => !kdo || String(kdo()) === id, kdo, n).finally(() => prviTece.delete(id)));
+  }
+  return prviTece.get(id);
+}
+async function poskusiPrve(api, id, odprt, kdo, n) {
+  const poslani = [];
+  let znova = true;
+  for (let x; odprt() && (x = prvi(id).find((y) => !poslani.some((z) => istiPrvi(y, z)))); ) {
+    poslani.push(x);
+    if (x.dan >= danes(PRVI_DNI)) {
+      try {
+        await prviKlic(api, id, x);
+      } catch (e) {
+        // Iz vrste gre samo dokončna zavrnitev: vprašanja ali profila ni (400, 404). Profil, odprt drugje (409) ali zaklenjen
+        // (423), in prijava (401, 403) počakajo na naslednje odprtje, brez samodejnih ponovitev.
+        const s = e?.status;
+        if (s >= 500) continue;
+        if (![400, 404].includes(s)) {
+          znova = !s || s === 408 || s === 429;
+          break;
+        }
+      }
+    }
+    const ostali = prvi(id).filter((y) => !istiPrvi(x, y));
+    if (ostali.length) write(PRVI(id), ostali);
+    else localStorage.removeItem(PRVI(id));
+  }
+  // Pozneje ob vrnitvi povezave, odprtju profila ali lekcije in ob naslednjem odgovoru.
+  if (znova && n < PRVI_ZNOVA.length && prvi(id).length) prviZnova.set(id, setTimeout(() => odprt() && posljiPrve(api, id, kdo, n + 1), PRVI_ZNOVA[n]));
+}
+
+// Pred odjavo (public/account.js) pošlje čakajoče odgovore vseh profilov na tej napravi, ker jih clearPrivate izbriše. Traja
+// največ 6 s, da ob počasni povezavi ne obvisi. preskoceni(n): koliko odgovorov strežnik ni mogel preveriti. Vrne, koliko
+// odgovorov (prvi iz učbenika in vaje brez povezave) še čaka: te odjava izbriše le s potrditvijo (AUDIT-330, AUDIT-380).
 export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
-  const ids = [];
+  const vsi = new Set();
   try {
     for (let i = 0; i < localStorage.length; i++) {
-      const m = /^evklid\.offline\.queue\.(\d+)$/.exec(localStorage.key(i));
-      if (m) ids.push(Number(m[1]));
+      const m = /^evklid\.offline\.(?:queue|prvi)\.(\d+)$/.exec(localStorage.key(i));
+      if (m) vsi.add(Number(m[1]));
     }
   } catch {}
+  const ids = [...vsi];
   let n = 0;
   const send = (async () => {
-    for (const id of ids) n += (await syncOffline(api, id).catch(() => null))?.skipped || 0;
+    for (const id of ids) n += (await posljiVaje(api, id).catch(() => null))?.skipped || 0;
+    for (const id of ids) await posljiPrve(api, id, undefined, PRVI_ZNOVA.length); // brez poznejših ponovitev (tudi za neodprte profile)
   })();
   if (ids.length) await Promise.race([send, new Promise((r) => setTimeout(r, rok))]);
   if (n) preskoceni(n);
+  return ids.reduce((v, id) => v + pendingCount(id) + prvi(id).filter((x) => x.dan >= danes(PRVI_DNI)).length, 0);
 }
 
 // Odgovor API iz paketa za klice, ki jih vadnica potrebuje. Vrne undefined, če klica ne zna.
@@ -209,7 +281,7 @@ export function offlineApi(sid, url, opts = {}) {
       return { steps: steps.slice(0, Math.max(1, Number(body.step) || 1)), total: steps.length, offline: true };
     }
     if (m[2] !== "answer") throw new OfflineError();
-    const res = checkAnswer(lastTask.answer, body.answer, { convert: true, text: lastTask.task?.text, find: lastTask.task?.data?.find, math: MATH });
+    const res = preveriOdgovor(checkAnswer, lastTask.answer, body.answer, { convert: true, ...((sl) => ({ text: sl?.text, find: sl?.find ?? sl?.data?.find }))(lastTask.izvirnik || lastTask.task), math: MATH });
     const out = { kind: res.kind, message: res.message || null, ...(res.code ? { code: res.code, params: res.params || {} } : {}), offline: true };
     if (["format", "unit", "simplify"].includes(res.kind)) return { ...out, retry: true };
     const { topic_id, level, seed, namig, krog, odgovori } = lastTask;
@@ -287,13 +359,13 @@ export function offlineBootApi(url, opts = {}) {
 // zgodovina skenerja, neposlani odgovori, kalkulatorja, zapisi postopka pri nalogah, meritve v laboratoriju in začete pole.
 export function deviceData(ids = []) {
   const own = new Set(ids.map(String));
-  const out = { scanner_history: {}, offline_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {}, exam_sims: {} };
+  const out = { scanner_history: {}, offline_answers: {}, lesson_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {}, exam_sims: {} };
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      const m = /^evklid\.(scan|offline\.queue|graph|sci)\.(.+)$/.exec(k);
+      const m = /^evklid\.(scan|offline\.queue|offline\.prvi|graph|sci)\.(.+)$/.exec(k);
       if (m && own.has(m[2])) {
-        const box = { scan: "scanner_history", "offline.queue": "offline_answers" }[m[1]];
+        const box = { scan: "scanner_history", "offline.queue": "offline_answers", "offline.prvi": "lesson_answers" }[m[1]];
         if (box) out[box][m[2]] = read(k, []);
         else (out.calculator[m[2]] ||= {})[m[1]] = read(k, null);
       }
@@ -361,7 +433,7 @@ export function clearProfile(sid) {
   packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
   packWipe.set(id, packN);
   packSaved.delete(id);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|sim|lab\\.meritve)\\.${id}\\.`);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.prvi|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|sim|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));

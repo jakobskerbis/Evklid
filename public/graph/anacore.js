@@ -158,6 +158,39 @@ export function taylor(node, x0, n, v = "x", ctx = {}) {
 
 // ---------- vektorji ----------
 
+// Produkt kot vsota dveh števil brez izgube (Dekker) in vsota brez izgube med delnimi vsotami (Shewchuk): skalarni
+// produkt (10⁸; 1; 10⁸)·(10⁸; 1; −10⁸) je 1, ne 0 (AUDIT-419)
+function dvojniProdukt(a, b) {
+  const p = a * b;
+  if (!Number.isFinite(p) || Math.abs(a) > 1e150 || Math.abs(b) > 1e150) return [p];
+  const razcep = (x) => {
+    const t = 134217729 * x;
+    const h = t - (t - x);
+    return [h, x - h];
+  };
+  const [ah, al] = razcep(a);
+  const [bh, bl] = razcep(b);
+  return [p, ah * bh - p + ah * bl + al * bh + al * bl];
+}
+function tocnaVsota(xs) {
+  if (!xs.every(Number.isFinite)) return xs.reduce((s, x) => s + x, 0);
+  const delne = [];
+  for (let x of xs) {
+    let i = 0;
+    for (let y of delne) {
+      if (Math.abs(x) < Math.abs(y)) [x, y] = [y, x];
+      const hi = x + y;
+      const lo = y - (hi - x);
+      if (lo) delne[i++] = lo;
+      x = hi;
+    }
+    delne.length = i;
+    delne.push(x);
+  }
+  return delne.reduce((s, x) => s + x, 0);
+}
+const produkti = (pari) => tocnaVsota(pari.flatMap(([a, b]) => dvojniProdukt(a, b)));
+
 export const V = {
   read(text) {
     const s = String(text ?? "").replace(/[()[\]⟨⟩]/g, " ").trim();
@@ -171,12 +204,12 @@ export const V = {
   add: (a, b) => a.map((x, i) => x + b[i]),
   sub: (a, b) => a.map((x, i) => x - b[i]),
   scale: (a, k) => a.map((x) => x * k),
-  dot: (a, b) => a.reduce((s, x, i) => s + x * b[i], 0),
+  dot: (a, b) => produkti(a.map((x, i) => [x, b[i]])),
   norm: (a) => Math.hypot(...a),
   cross(a, b) {
     const [a1, a2, a3] = V.pad3(a);
     const [b1, b2, b3] = V.pad3(b);
-    return [a2 * b3 - a3 * b2, a3 * b1 - a1 * b3, a1 * b2 - a2 * b1];
+    return [produkti([[a2, b3], [-a3, b2]]), produkti([[a3, b1], [-a1, b3]]), produkti([[a1, b2], [-a2, b1]])];
   },
   angle(a, b) {
     const c = V.dot(a, b) / (V.norm(a) * V.norm(b));
@@ -186,7 +219,16 @@ export const V = {
     const k = V.dot(a, b) / V.dot(b, b);
     return V.scale(b, k);
   },
-  triple: (a, b, c) => V.dot(V.pad3(a), V.cross(b, c)),
+  // determinanta iz šestih trojnih produktov brez izgube (a·(b × c) bi zaokrožil že b × c)
+  triple(a, b, c) {
+    const [A, B, C] = [a, b, c].map(V.pad3);
+    // zunaj [10⁻¹⁰⁰; 10¹⁰⁰] bi A·B pred C prekoračil obseg: kot prej, a·(b × c)
+    if (![...A, ...B, ...C].every((x) => x === 0 || (Math.abs(x) >= 1e-100 && Math.abs(x) <= 1e100))) return V.dot(A, V.cross(B, C));
+    const cleni = [];
+    for (const [i, j, k, z] of [[0, 1, 2, 1], [1, 2, 0, 1], [2, 0, 1, 1], [0, 2, 1, -1], [1, 0, 2, -1], [2, 1, 0, -1]])
+      for (const p of dvojniProdukt(z * A[i], B[j])) cleni.push(...dvojniProdukt(p, C[k]));
+    return tocnaVsota(cleni);
+  },
 };
 
 // ---------- diferencialne enačbe ----------
@@ -216,7 +258,50 @@ export function odeSolve(f, { order = 1, x0, y0, yd0 = 0, x1, N = 100, method = 
     if (!s.every(Number.isFinite)) break;
     out.push({ x: x0 + (i + 1) * h, y: s[0], yd: s[1] });
   }
+  // AUDIT-349: mreža s fiksnim korakom lahko pol preskoči (y' = 1/(x − 1)², y' = tan x) in izpiše neobstoječo
+  // rešitev; prilagodljiv račun pri polu ne more naprej, ker se korak zmanjšuje brez konca, sicer da primerjavo
+  out.ref = odeRef(F, order === 1 ? [y0] : [y0, yd0], x0, x1);
   return out;
+}
+
+/**
+ * Prilagodljiv RK4 (dvojni korak, ocena napake): { pol: x, s }, kjer se korak zmanjša pod 1e-9 intervala (pol, rešitev
+ * uide v neskončnost ali desna stran tam ni definirana), { s } stanje na koncu ali null (preseženi čas ali koraki).
+ */
+export function odeRef(F, s0, x0, x1, { ms = 60, maxSteps = 200000 } = {}) {
+  const add = (a, b, k) => a.map((v, i) => v + k * b[i]);
+  const rk4 = (x, s, h) => {
+    const k1 = F(x, s);
+    const k2 = F(x + h / 2, add(s, k1, h / 2));
+    const k3 = F(x + h / 2, add(s, k2, h / 2));
+    const k4 = F(x + h, add(s, k3, h));
+    return s.map((v, j) => v + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
+  };
+  const L = x1 - x0;
+  const hmin = 1e-9 * Math.abs(L);
+  const hmax = Math.abs(L) / 1000; // ozek vrh (1/(x² + 10⁻⁶)) z velikim korakom ne bi videl ne en ne drug račun
+  let h = L / 1000;
+  let x = x0;
+  let s = s0.slice();
+  const t0 = Date.now();
+  for (let n = 0; n < maxSteps && (x1 - x) * Math.sign(L) > 0; n++) {
+    if ((n & 255) === 255 && Date.now() - t0 > ms) return null;
+    if ((x + h - x1) * Math.sign(L) > 0) h = x1 - x;
+    const a = rk4(x, s, h);
+    const b = rk4(x + h / 2, rk4(x, s, h / 2), h / 2);
+    let err = Infinity;
+    if (a.every(Number.isFinite) && b.every(Number.isFinite)) err = Math.max(...a.map((v, j) => Math.abs(v - b[j]) / 15 / (1e-7 * (1 + Math.abs(b[j])))));
+    if (err <= 1) {
+      x += h;
+      s = b.map((v, j) => v + (b[j] - a[j]) / 15);
+      h = Math.sign(L) * Math.min(hmax, Math.abs(h) * Math.min(4, 0.9 * Math.max(err, 1e-12) ** -0.2));
+    } else {
+      if (Math.abs(h) <= hmin) return { pol: x, s, velika: s.some((v) => Math.abs(v) > 1e290) }; // velika: le prekoračitev obsega
+      h *= Math.max(0.1, 0.9 * (Number.isFinite(err) ? err : 1e10) ** -0.2);
+      if (Math.abs(h) < hmin) h = hmin * Math.sign(L);
+    }
+  }
+  return (x1 - x) * Math.sign(L) > 0 ? null : { s };
 }
 
 // ---------- merske napake ----------

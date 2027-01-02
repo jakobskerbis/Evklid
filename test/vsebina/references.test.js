@@ -6,7 +6,7 @@ import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { PROGRAMS, UNI_PATHS } from "../../server/vsebina/university-data.js";
-import { getTopic, topicOrder } from "../../server/vsebina/curriculum.js";
+import { getTopic, sameTopics, topicOrder } from "../../server/vsebina/curriculum.js";
 import { lessonView } from "../../server/vsebina/textbook.js";
 import { loadReferences, reloadReferences, topicReferences, referencesFor, programReferences, referenceStats, REF_TYPES, REFERENCES_DIR } from "../../server/vsebina/references.js";
 
@@ -144,6 +144,24 @@ test("topicReferences: topic sources first, then the course, no duplicates; noth
   }
   assert.equal(topicReferences("MAT-OS-8/potence"), null);
   assert.equal(lessonView(id).references.course.length > 0, true);
+});
+
+test("topicReferences: the same topic in another course gets the same topic sources, each link once", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ref-ista-"));
+  const vir = (n) => ({ title: `Vir ${n}`, url: `https://example.org/${n}`, source: "X", lang: "en", type: "ucbenik", desc: "Opis.", license: "CC BY 4.0" });
+  const [a, b] = programCourses.flatMap((k) => topicOrder(k)).map((x) => sameTopics(x.id)).find((ids) => ids.length > 1);
+  const urls = (id) => topicReferences(id).topic.map((i) => i.url.split("/").pop());
+  try {
+    fs.writeFileSync(path.join(dir, "a.json"), JSON.stringify({ topicItems: { [a]: [vir(1), vir(2)] } }));
+    reloadReferences(dir);
+    assert.deepEqual(urls(b), ["1", "2"], `${b} nima virov teme ${a}`);
+    fs.writeFileSync(path.join(dir, "b.json"), JSON.stringify({ topicItems: { [b]: [vir(3), vir(1)] } }));
+    reloadReferences(dir);
+    assert.deepEqual(urls(b), ["3", "1", "2"], "lastni viri so prvi");
+  } finally {
+    reloadReferences();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("every university topic of every study programme has reference material in the lesson", () => {

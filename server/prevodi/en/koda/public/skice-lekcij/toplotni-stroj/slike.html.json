@@ -1,0 +1,20 @@
+{
+"Skica: Koliko dela dovoli entropija":"Sketch: How much work entropy allows",
+"<b class=\"ime\">Koliko dela dovoli entropija</b>":"<b class=\"ime\">How much work entropy allows</b>",
+"<b>Napovej:</b> stroj iz vroče vode prejme 1 kWh toplote. Kaj se zgodi z entropijo, če zahtevaš več dela?":"<b>Predict:</b> an engine receives 1 kWh of heat from hot water. What happens to the entropy if you demand more work?",
+"Premikaj drsnike in poišči mejo.":"Move the sliders and find the limit.",
+"<b>Obračun entropije</b> (kJ/K)":"<b>Entropy balance</b> (kJ/K)",
+"Oddano delo":"Work given out",
+"Vroči rezervoar":"Hot reservoir",
+"Hladni rezervoar":"Cold reservoir",
+"Ponudba A":"Offer A",
+"Ponudba B":"Offer B",
+"Izkoristek stroja":"Efficiency of the engine",
+"Carnotova meja":"Carnot limit",
+"Skupna sprememba entropije":"Total entropy change",
+"Δ<i>S</i><sub>skup</sub>":"Δ<i>S</i><sub>tot</sub>",
+"Izgubljeno delo":"Lost work",
+"<i>T</i><sub>C</sub> · Δ<i>S</i><sub>skup</sub>":"<i>T</i><sub>C</sub> · Δ<i>S</i><sub>tot</sub>",
+"<b>Opazi:</b> z delom entropija ne odteče. Več ko vzameš dela, manj toplote in z njo entropije dobi hladni rezervoar. Na meji dobi natanko toliko entropije, kolikor je vroči izgubi.":"<b>Notice:</b> entropy does not flow away with work. The more work you take, the less heat, and with it entropy, the cold reservoir gets. At the limit it gets exactly as much entropy as the hot one loses.",
+"Širina toka pomeni energijo. Črtasto rdeče: toplota, ki bi lahko bila delo, in entropija, ki je nastala. Izziv: pusti delo pri 0,30 kWh in poišči vročo temperaturo, pri kateri ponudba A postane mogoča.":"The width of a flow means energy. Striped red: heat that could have been work, and the entropy that was created. Challenge: leave the work at 0.30 kWh and find the hot temperature at which offer A becomes possible."
+}

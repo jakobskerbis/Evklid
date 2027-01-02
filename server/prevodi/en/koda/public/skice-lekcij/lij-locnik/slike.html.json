@@ -1,0 +1,14 @@
+{
+"Skica: pH prestavlja amin med vodo in etrom":"Sketch: pH moves an amine between water and ether",
+"<b class=\"ime\">pH kot stikalo v liju ločniku</b>":"<b class=\"ime\">pH as a switch in a separating funnel</b>",
+"<b>Napovej:</b> pri katerem pH bo polovica amina v etru: pri pKₐ = 9,7 ali drugje?":"<b>Predict:</b> at which pH will half of the amine be in the ether: at pKₐ = 9.7 or somewhere else?",
+"Premikaj pH in preveri. Nato izberi fenol in poišči njegov preklop.":"Change the pH and check. Then choose phenol and find its switching point.",
+"pH vodne plasti":"pH of the aqueous layer",
+"Snov v liju":"Substance in the funnel",
+"Amin":"Amine",
+"Fenol":"Phenol",
+"Nenabiti delež v vodi, f":"Uncharged fraction in the water, f",
+"Nečistoča v etru":"Impurity in the ether",
+"<b>Opazi:</b> preklop ni pri pKₐ. Eter pobira nenabito obliko, ravnotežje v vodi pa jo sproti dopolnjuje, zato se amin preseli v eter že skoraj dve enoti pod pKₐ, fenol pa šele približno 1,6 enote nad njim. Za varno ločbo izberi pH daleč od preklopa.":"<b>Notice:</b> the switch is not at pKₐ. Ether takes up the uncharged form, and the equilibrium in the water keeps replacing it, so the amine moves into the ether almost two units below pKₐ, and phenol only about 1.6 units above it. For a safe separation choose a pH far from the switching point.",
+"Ena ekstrakcija z enako prostornino etra, ko je ravnotežje vzpostavljeno. Podatki so iz Primera 3: amin s pKₐ(BH⁺) = 9,7 in P = 80, nečistoča s P = 300. Za fenol (pKₐ = 10,0) je vzet P = 40, zaokroženo po izmerjeni vrednosti za podoben eter (diizopropileter, 36,5). Vsak krogec je 5 % snovi.":"One extraction with an equal volume of ether, once equilibrium has been reached. The data are from Example 3: an amine with pKₐ(BH⁺) = 9.7 and P = 80, an impurity with P = 300. For phenol (pKₐ = 10.0) we take P = 40, rounded from the value measured for a similar ether (diisopropyl ether, 36.5). Each small circle is 5 % of the substance."
+}

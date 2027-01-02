@@ -1,0 +1,56 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZPRAK2/specificna-toplota-in-kalorimetrija": [
+      {
+        "title": "Toplota, 1. zakon termodinamike, fazni prehodi (Toplota, od str. 5)",
+        "url": "https://users.fmf.uni-lj.si/seliger/toplota.pdf#page=5",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: specifična toplota, talilna, izparilna in sublimacijska toplota s tabelami vrednosti.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Kalorimetrija (Praktikum iz fizike za kemijsko inženirstvo, od str. 43)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/praktifizki/Praktikum-2019-02-17-Final.pdf#page=43",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič, Tomaž Podobnik",
+        "lang": "sl",
+        "type": "naloge",
+        "desc": "Slovensko navodilo za vajo s kalorimetrom: uvod, pripravljalna vprašanja, potek meritve in vprašanja za premislek.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Heat Transfer, Specific Heat, and Calorimetry (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Specifična toplota in račun končne temperature v kalorimetru z rešenimi zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Phase Changes (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Fazni diagram, latentna toplota in račun končne temperature mešanice, v kateri se tali led.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 1 Problems (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za poglavje o temperaturi in toploti, tudi sklopa o kalorimetriji in faznih prehodih.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

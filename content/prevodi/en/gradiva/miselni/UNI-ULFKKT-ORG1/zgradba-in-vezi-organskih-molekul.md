@@ -1,0 +1,35 @@
+---
+izvirnik: 1ab4e43e53be
+avtor: AI
+stanje: osnutek
+---
+- Formal charge
+  - carbon forms four bonds
+  - $\mathrm{FC} = V - N - \tfrac{1}{2}B$
+  - the sum equals the charge of the particle
+- Hybridisation
+  - steric number: neighbours and lone pairs
+  - $4, 3, 2$ groups: $sp^3$ ($109.5^\circ$), $sp^2$ ($120^\circ$), $sp$ ($180^\circ$)
+  - $\cos\theta = -1/\lambda$, the $s$ fraction is $1/(1 + \lambda)$
+- $\sigma$ and $\pi$ bonds
+  - double $\sigma + \pi$, triple $\sigma + 2\pi$
+  - $\mathrm{C{-}C}$ $154\,\mathrm{pm}$, $\mathrm{C{=}C}$ $134\,\mathrm{pm}$, $\mathrm{C{\equiv}C}$ $120\,\mathrm{pm}$
+  - there is no rotation about a double bond
+- Bond polarity
+  - $\mathrm{C^{\delta+}{-}O^{\delta-}}$, the $\mathrm{C{-}H}$ bond is almost non-polar
+  - $\mathrm{O{-}H}$, $\mathrm{N{-}H}$: hydrogen bonds, higher boiling point
+- Resonance
+  - we move only $\pi$ electrons and lone pairs
+  - a hybrid, not an equilibrium: $\leftrightarrow$ is not $\rightleftharpoons$
+  - benzene: all bonds $139\,\mathrm{pm}$; the amide nitrogen $sp^2$
+- Hückel's rule
+  - cyclic, planar, fully conjugated system
+  - $4k + 2$ aromatic, $4k$ antiaromatic
+- Functional groups
+  - they determine the class and the characteristic reactions
+  - we tell carbonyl ones apart by the neighbours of the $\mathrm{C{=}O}$ group
+  - careful: a phenol is not an alcohol
+- Degree of unsaturation
+  - $\mathrm{SN} = \frac{2c + 2 + n - h - x}{2}$
+  - rings and $\pi$ bonds; oxygen has no effect
+  - paracetamol $\mathrm{C_8H_9NO_2}$: $\mathrm{SN} = 5$

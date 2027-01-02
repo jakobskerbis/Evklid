@@ -1,0 +1,35 @@
+---
+izvirnik: 39119436279d
+avtor: AI
+stanje: osnutek
+---
+- Structure of the table
+  - period = $n$ of the outer shell
+  - group = the same outer configuration
+  - blocks $s$, $p$, $d$, $f$
+- Effective nuclear charge
+  - $Z_\mathrm{eff} = Z - S$
+  - Slater: $0.35$; $0.85$; $1.00$
+  - across a period $+0.65$ per element
+- Atomic radius
+  - decreases across a period
+  - increases downwards: a new shell
+  - mistake: “more electrons, a larger atom”
+- Ionic radius
+  - cation < atom < anion
+  - isoelectronic series: larger $Z$, smaller particle
+  - $r(\mathrm{O^{2-}}) > r(\mathrm{F^-}) > r(\mathrm{Na^+})$
+- Ionisation energy
+  - $\mathrm{X(g) \to X^+(g) + e^-}$, unit $\mathrm{kJ/mol}$
+  - exceptions Be/B and N/O
+  - large jump: the number of valence electrons
+- Electron affinity
+  - energy released in $\mathrm{X(g) + e^- \to X^-(g)}$
+  - greatest for the halogens, Cl about $349\,\mathrm{kJ/mol}$
+- Electronegativity
+  - Pauling: $(\chi_\mathrm{A} - \chi_\mathrm{B})^2 = \Delta/\mathrm{eV}$
+  - greatest for F, $\chi = 3.98$
+  - $\Delta\chi \gtrsim 1.7$: mainly ionic bond
+- Metallic character
+  - increases towards the bottom left corner
+  - metals: basic oxides, non-metals: acidic

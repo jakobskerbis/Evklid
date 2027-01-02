@@ -2,7 +2,7 @@
 // Naloži se samo pri lekciji s takim vprašanjem (public/textbook.js), zato prvo odprtje aplikacije ne raste.
 // Odziv je enak kot pri izbiri (»Pravilno!«, »Ni čisto tako.« z razlago »~«); prvi odgovor gre med šibke točke.
 import { t } from "./i18n.js";
-import { checkNumber, orderOk, orderHits, moveItem, placeItem } from "./preveri-se.js";
+import { vnosAngleski, checkNumber, orderOk, orderHits, moveItem, placeItem } from "./preveri-se.js";
 
 // Gumbi vsaj 44 px, deluje pri širini 360 px; slogi tu, ker jih drugje ni treba nalagati.
 const CSS = `
@@ -89,7 +89,7 @@ function naRazlago(body) {
   why.tabIndex = -1;
   why.focus({ preventScroll: true });
 }
-const tryAgain = (whyHtml) => (whyHtml ? `Ni čisto tako. ${whyHtml} Poskusi še enkrat.` : "Ni čisto tako. Premisli še enkrat ali preberi razlago zgoraj.");
+const tryAgain = (whyHtml) => `${t("mob.notQuite")} ${whyHtml ? `${whyHtml} ${t("tbk.tryAgain")}` : t("mob.thinkAgain")}`;
 // Opomba brez sodbe: prava vrednost v nedovoljenem zapisu, neznana ali nedovoljena enota ali vnos, ki ni število.
 function remarkHtml(r, c, esc, inline) {
   if (r.remark === "unit" || r.remark === "convert") return esc(t(`tb.num.${r.remark}`, { unit: "\u0000" })).replace("\u0000", inline(c.unit || "%"));
@@ -112,11 +112,11 @@ function numberItem(el, body, c, qi, h, unitOf, inline) {
     const r = checkNumber(c, input.value);
     // Brez sodbe (ni števila, zapis ali enota, ki je naloga ne dovoli; AUDIT-214, AUDIT-227): nič ne gre med šibke točke.
     if (r.empty) return feedback(body, h, false, remarkHtml(r, c, esc, inline));
-    h.send(qi, { v: input.value });
+    h.send(qi, { v: c.vir ? vnosAngleski(input.value) : input.value });
     input.classList.toggle("ok", r.ok);
     input.classList.toggle("bad", !r.ok);
     const why = r.note === "pct" ? esc(t("tb.num.pct", { typed: r.typed, is: r.is })) : c.wrong[r.wrong]?.why && R(c.wrong[r.wrong].why);
-    feedback(body, h, r.ok, r.ok ? `Pravilno! ${c.why ? R(c.why) : ""}` : tryAgain(why));
+    feedback(body, h, r.ok, r.ok ? `${t("task.correctBang")} ${c.why ? R(c.why) : ""}` : tryAgain(why));
     if (!r.ok) return;
     const bil = form.contains(document.activeElement); // pred zaklepom, ker onemogočen element fokus izgubi
     form.querySelectorAll("input, button").forEach((x) => (x.disabled = true));
@@ -190,7 +190,7 @@ function orderItem(el, body, c, qi, h) {
       resetBtn.disabled = true;
     }
     draw();
-    feedback(body, h, ok, ok ? `Pravilno! ${c.why ? R(c.why) : ""}` : `${esc(t("mob.notQuite"))} ${esc(t("tb.order.wrong", { ok: orderHits(order), all: n }))}`);
+    feedback(body, h, ok, ok ? `${t("task.correctBang")} ${c.why ? R(c.why) : ""}` : `${esc(t("mob.notQuite"))} ${esc(t("tb.order.wrong", { ok: orderHits(order), all: n }))}`);
     if (ok && bil) naRazlago(body);
   });
   draw();

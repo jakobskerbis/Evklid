@@ -8,6 +8,7 @@ import "../env.js";
 import crypto from "node:crypto";
 import { prenesiJavno, privateIp, readLimited } from "../jedro/prenos-uporabnik.js";
 import { cleanText, normalizeSettings } from "../accounts/settings.js";
+import { localParts, nowParts, weekdayOf } from "./slovenski-cas.js";
 import { PROGRAMS, UNI_PATHS } from "../vsebina/university-data.js";
 import { ALL_SUBJECTS } from "../vsebina/subjects.js";
 import { getPath, pathKeyFor } from "../vsebina/curriculum.js";
@@ -169,7 +170,7 @@ export function normalizeEvent(e, settings) {
   const name = cleanText(String(e.name ?? ""), 80) || subjectName || kind;
   const auto = subject || course ? {} : matchSubject(subjectName || stripKindWords(name), settings);
   const units = Array.isArray(e.units) ? [...new Set(e.units.map(Number))].filter((i) => Number.isInteger(i) && i >= 0 && i < 60).slice(0, 30) : [];
-  return {
+  const out = {
     id: /^[a-z0-9]{4,16}$/.test(String(e.id || "")) ? String(e.id) : newId(),
     date,
     time: cleanTime(e.time) || "",
@@ -181,6 +182,9 @@ export function normalizeEvent(e, settings) {
     note: cleanText(String(e.note ?? ""), 200),
     source: ["manual", "photo", "ics", "chat"].includes(e.source) ? e.source : "manual",
   };
+  // Sklopi so številke iz poti units_path (obrazec testa); če ima dogodek zdaj drugo pot, ne veljajo (AUDIT-359).
+  if (e.units_path !== undefined && pathFor(out, settings) !== e.units_path) out.units = [];
+  return out;
 }
 
 const KIND_WORDS = [
@@ -228,8 +232,6 @@ function unescapeIcs(s) {
 }
 
 const WEEKDAY = { MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6, SU: 7 };
-const ZONE = "Europe/Ljubljana";
-const localParts = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 // Vrednost DTSTART/DTEND → { date: 'YYYY-MM-DD', time: 'HH:MM' | '' } v slovenskem času.
 function icsTime(value) {
@@ -244,7 +246,6 @@ function icsTime(value) {
   }
   return { date: `${m[1]}-${m[2]}-${m[3]}`, time: `${m[4]}:${m[5]}` };
 }
-const weekdayOf = (date) => ((new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7) + 1;
 
 // Ime ure v slogu FMF: »Analiza 1 (MAT-1, PM-1), Predavanja (P), [2]« → ime, vrsta, skupina.
 export function splitSummary(summary) {
@@ -515,12 +516,7 @@ export class Schedules {
   }
 }
 
-// Lokalni čas strežnika (aplikacija teče v Sloveniji); za teste se da podati.
-export function nowParts(now = new Date()) {
-  const p = Object.fromEntries(localParts.formatToParts(now).map((x) => [x.type, x.value]));
-  const date = `${p.year}-${p.month}-${p.day}`;
-  return { date, time: `${p.hour}:${p.minute}`, day: weekdayOf(date) };
-}
+export { nowParts };
 const daysBetween = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
 
 export function scheduleView(data, settings, now = new Date()) {
@@ -564,12 +560,14 @@ function defaultUnits(view) {
   return open ? [open.i] : [];
 }
 
-// Priprava na test sledi najbližjemu testu iz urnika, dokler je učenec ne nastavi sam.
-export function syncTestPlan(progress, studentId, view) {
+// Priprava na test sledi najbližjemu testu iz urnika, dokler je učenec ne nastavi sam. odkljukani: id-ji dogodkov, pri
+// katerih je učenec pravkar umaknil vse izbrane sklope; zanje spet veljajo privzeti sklopi, ne prejšnja izbira (AUDIT-360).
+export function syncTestPlan(progress, studentId, view, { odkljukani = null } = {}) {
   const plan = progress.testPlan(studentId);
   const auto = !plan || plan.daysLeft < 0 || plan.eventId;
   if (!auto) return plan;
-  const next = view.upcoming.find((e) => TEST_KINDS.includes(e.kind) && e.path && e.daysLeft <= 30);
+  // Po vseh dogodkih: view.upcoming je odrezan na osem in test za domačimi nalogami bi izpadel (AUDIT-357).
+  const next = view.events.find((e) => TEST_KINDS.includes(e.kind) && e.path && e.daysLeft >= 0 && e.daysLeft <= 30);
   if (!next) {
     // Test iz urnika je izbrisan ali mimo: tudi priprava nanj odpade.
     if (plan?.eventId) {
@@ -578,8 +576,12 @@ export function syncTestPlan(progress, studentId, view) {
     }
     return plan;
   }
-  if (plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path && (!next.units.length || plan.units.join() === next.units.join())) return plan;
-  const units = next.units.length ? next.units : defaultUnits(progress.pathView(studentId, next.path));
+  // Sklopi, ki jih pot nima (ostali so od prejšnjega predmeta testa), ne veljajo (AUDIT-359).
+  const own = next.units.filter((i) => getPath(next.path)?.units[i]);
+  const istiTest = plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path;
+  if (istiTest && !own.length && !odkljukani?.has(next.id)) return plan;
+  const units = own.length ? own : defaultUnits(progress.pathView(studentId, next.path));
+  if (istiTest && plan.units.join() === units.join()) return plan; // enak načrt: odprta seja priprave ostane odprta
   return progress.setTestPlan(studentId, next.path, units, next.date, next.id, next.name) || plan;
 }
 
