@@ -40,6 +40,10 @@ test("AUDIT-423: pogoj korena iz več faktorjev", () => {
   assert.equal(cas("poenostavi((sqrt(x^2-1)+1)/(sqrt(x^2-1)+1))"), "1 | x \\in \\left(-\\infty;\\,-1\\right] \\cup \\left[1;\\,\\infty\\right)");
   // dva korena v vnosu: oba morata biti definirana (kot prej)
   assert.equal(cas("poenostavi(sqrt(x)*sqrt(x-1))"), "\\sqrt{x\\left(x - 1\\right)} | x \\ge 0,\\; x \\ge 1");
+  // imenovalec pod korenom ostane strogo > 0: x = 1 ni dovoljen (pregled)
+  assert.doesNotMatch(cas("poenostavi(sqrt(x/(x-1))^2)"), /\\left\[1/);
+  assert.match(cas("poenostavi(sqrt(x/(x-1))^2)"), /x > 1/);
+  assert.match(cas("poenostavi(sqrt(1/(x^2-1))^2)"), /x > 1/);
 });
 
 test("AUDIT-424: inverz brez lažnega pogoja", () => {
@@ -67,6 +71,13 @@ test("AUDIT-435: limita ob odštevanju skoraj enakih števil", () => {
   assert.equal(limit(fn("ln(x)"), 0), -Infinity);
   assert.ok(Number.isNaN(limit(fn("sin(1/x)"), 0)));
   assert.equal(limit(fn("(x^2-1)/(x-1)"), 1), 2);
+  // pregled: napaka ~ h po odrezu, nihanje brez šuma, pozno razhajanje
+  assert.equal(limit(fn("(exp(x)-1-x)/x^2"), 0), 0.5);
+  assert.equal(limit(fn("(ln(1+x)-x)/x^2"), 0), -0.5);
+  assert.equal(limit(fn("x*sin(6.39/x)"), 0) + 0, 0);
+  assert.equal(limit(fn("x*sin(6.39/x)"), 0, -1) + 0, 0);
+  assert.equal(limit(fn("x^2+1e-12/x"), 0), Infinity);
+  assert.equal(limit(fn("sin(x)/x+1e-16/x^2"), 0), Infinity);
 });
 
 test("AUDIT-442: »Koliko litrov« zahteva litre", () => {
@@ -74,6 +85,12 @@ test("AUDIT-442: »Koliko litrov« zahteva litre", () => {
   assert.equal(unitRequired("Koliko kilometrov je prevozil?", "km"), true);
   assert.equal(unitRequired("Izrazi v gramih.", "g"), true);
   assert.equal(unitRequired("Cena je 1,20 € na kilometer. Koliko je plačal?", "km"), false);
+  // »v litru« je »na liter«, ne enota odgovora (pregled)
+  assert.equal(unitRequired("Raztopina ima 5 g sladkorja v litru. Koliko raztopine potrebujemo za 12 g sladkorja?", "L"), false);
+  assert.equal(unitRequired("Koliko stane v metru ograje?", "cm"), false);
+  assert.equal(unitRequired("Rezultat zapiši v metrskih enotah.", "m"), false);
+  assert.equal(unitRequired("V metrih izrazi višino.", "m"), true);
+  assert.equal(unitRequired("How many grams are left?", "g"), true);
   const a = { type: "number", value: 100, unit: "L", tolerance: 0.001 };
   const r = checkAnswer(a, "100000 cm³", { convert: true, text: "Koliko litrov vode drži akvarij?", math });
   assert.equal(r.kind, "unit");
@@ -83,6 +100,8 @@ test("AUDIT-442: »Koliko litrov« zahteva litre", () => {
 test("AUDIT-444: vsota neodvisna od vrstnega reda", () => {
   for (const xs of [[9007199254740991, 6, -9007199254740991], [6, 9007199254740991, -9007199254740991]]) assert.equal(stats(xs).sum, 6);
   assert.equal(stats([1, 2, 3]).sum, 6);
+  assert.equal(stats([1e308, 1e308, -1e308]).sum, 1e308); // preliv vmesne vsote (pregled)
+  assert.equal(stats([1e308, 1e308]).sum, Infinity);
 });
 
 test("AUDIT-453: normalna porazdelitev pri 10³⁰⁸", () => {

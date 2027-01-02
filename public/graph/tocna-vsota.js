@@ -20,6 +20,7 @@ export function tocnaVsota(xs) {
     for (let y of delne) {
       if (Math.abs(x) < Math.abs(y)) [x, y] = [y, x];
       const hi = x + y;
+      if (!Number.isFinite(hi)) return tocnaVsota(xs.map((v) => v / 1024)) * 1024; // preliv vmesne vsote: [10³⁰⁸, 10³⁰⁸, −10³⁰⁸] je 10³⁰⁸
       const lo = y - (hi - x);
       if (lo) delne[i++] = lo;
       x = hi;

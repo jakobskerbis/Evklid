@@ -301,7 +301,8 @@ function rootR(ctx, r, n, forced = false, strict = false) {
   }
   // √((x + 1)(x − 1)) ni √(x + 1)·√(x − 1): pogoj je (x + 1)(x − 1) ≥ 0 (x ≤ −1 ali x ≥ 1), ne x ≥ −1 in x ≥ 1.
   // Faktorje brez znanega predznaka pod istim kvadratnim korenom zato pustimo skupaj (AUDIT-423).
-  const skupaj = n === 2 && !forced ? fs.filter((f) => !f.abs && f.rem && !f.p.isConst() && !isNonneg(ctx, f.p)) : [];
+  // Le faktorji v števcu: faktor imenovalca ostane sam s pogojem > 0 (√(x/(x − 1)) ne sme dovoliti x = 1; pregled).
+  const skupaj = n === 2 && !forced ? fs.filter((f) => f.e > 0 && !f.abs && f.rem && !f.p.isConst() && !isNonneg(ctx, f.p)) : [];
   const zdruzi = skupaj.length >= 2;
   let produkt = ONE();
   if (zdruzi) for (const f of skupaj) produkt = produkt.mul(f.p);

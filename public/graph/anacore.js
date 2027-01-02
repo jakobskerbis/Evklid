@@ -133,27 +133,52 @@ function limitNaMrezi(f, c, side) {
       if (!Number.isFinite(d[i])) m = i + 1; // točke zunaj območja na začetku (10⁻¹ od c)
       else if (!(d[i] > d[m])) m = i;
       else if (d[i] > 10 * d[m] + 1e-12 * Math.max(1, Math.abs(pts[m + 1]))) {
-        if (d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 2) konec = m + 2;
+        // pravo razhajanje pozno (x² + 10⁻¹²/x): naprej ena smer in enakomerna rast razlik (šum je neenakomeren)
+        const dd = pts.slice(m + 2).map((v, j) => v - pts[m + 1 + j]);
+        const r = dd.slice(1).map((v, j) => v / dd[j]);
+        const realno = r.length >= 2 && r.every((x) => x >= 5) && Math.max(...r) <= 2 * Math.min(...r);
+        if (!realno && d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 2) konec = m + 2;
         break;
       }
     }
   }
-  const tail = pts.slice(0, konec).slice(-5);
-  const kMax = (Number.isFinite(c) ? 0 : 2) + konec;
-  const rezultat = (L) => [L, kMax];
-  if (tail.some((v) => Number.isNaN(v))) return rezultat(NaN);
-  const last = tail[tail.length - 1];
-  const near3 = tail.slice(-3);
-  const spread = Math.max(...near3) - Math.min(...near3);
-  if (Number.isFinite(spread) && spread <= 1e-4 * Math.max(1, Math.abs(last))) {
-    // Richardsonova ekstrapolacija (korak se zmanjša 10-krat, napaka ~ h)
-    const prev = tail[tail.length - 2];
-    const L = last + (last - prev) / 9;
-    if (Math.abs(L - Math.round(L)) < 1e-6) return rezultat(Math.round(L));
+  const rezultatIz = (konec) => {
+    const tail = pts.slice(0, konec).slice(-5);
+    const rezultat = (L) => [L, (Number.isFinite(c) ? 0 : 2) + konec];
+    if (tail.some((v) => Number.isNaN(v))) return rezultat(NaN);
+    const last = tail[tail.length - 1];
+    const odrezano = konec < pts.length;
     // po odrezanem šumu je L natančen le na ~10⁻⁷: ulomek z majhnim imenovalcem (1/2, 9/2, −1/6), da gumb ne prenese 0,5000000013
-    for (let q = 2; konec < pts.length && q <= 24; q++) if (Math.abs(L - Math.round(L * q) / q) < 1e-6 * Math.max(1, Math.abs(L))) return rezultat(Math.round(L * q) / q);
-    return rezultat(L);
-  }
+    // napaka: ocena iz zadnjih dveh vrednosti, a največ 10⁻⁵ (sicer bi e ali ln 2 po naključju postala ulomek)
+    const zaokrozi = (L, napaka = 0) => {
+      const tol = odrezano ? Math.min(1e-5, Math.max(1e-6, 3 * napaka)) : 1e-6;
+      if (Math.abs(L - Math.round(L)) < tol) return Math.round(L);
+      for (let q = 2; odrezano && q <= 24; q++) if (Math.abs(L - Math.round(L * q) / q) < tol * Math.max(1, Math.abs(L))) return Math.round(L * q) / q;
+      return L;
+    };
+    const razpon = (v) => Math.max(...v) - Math.min(...v);
+    const spread = razpon(tail.slice(-3));
+    // Richardsonova ekstrapolacija (korak se zmanjša 10-krat, napaka ~ h)
+    // odrezan rep mora konvergirati relativno: x·sin(a/x) ima pri 10⁻⁴ le majhne vrednosti, ne šuma; limita 0 ostane celemu repu
+    const mera = (v) => (odrezano ? Math.abs(v) : Math.max(1, Math.abs(v)));
+    if (Number.isFinite(spread) && spread <= 1e-4 * mera(last)) return rezultat(zaokrozi(last + (last - tail[tail.length - 2]) / 9));
+    if (odrezano) {
+      // napaka ~ h je pri odrezanih točkah še prevelika ((eˣ − 1 − x)/x²): Richardsonove vrednosti se zbližajo hitreje
+      const R = tail.slice(1).map((v, i) => v + (v - tail[i]) / 9);
+      const RL = R[R.length - 1];
+      if (R.length >= 3 && razpon(R.slice(-3)) <= 1e-4 * mera(RL)) return rezultat(zaokrozi(RL, Math.abs(RL - R[R.length - 2]) / Math.max(1, Math.abs(RL))));
+      return null; // odrezani rep ne konvergira: kot brez odreza (x·sin(a/x))
+    }
+    return undefined;
+  };
+  let izid = konec < pts.length ? rezultatIz(konec) : undefined;
+  if (izid) return izid;
+  konec = pts.length;
+  izid = rezultatIz(konec);
+  if (izid) return izid;
+  const tail = pts.slice(-5);
+  const last = tail[tail.length - 1];
+  const rezultat = (L) => [L, (Number.isFinite(c) ? 0 : 2) + konec];
   // razhajanje: monotono in razlike se ne manjšajo (1/x, ln x)
   const d = tail.slice(1).map((v, i) => v - tail[i]);
   const up = d.every((x) => x > 0);
