@@ -8,6 +8,7 @@ commit: "457908737045"
 pr: ["#1725", "#1726"]
 zacetek: 2026-12-31
 posodobljeno: 2026-12-31T05:18Z
+prebral: 2027-01-02T07:14Z
 ---
 # Koordinator profila B
 
