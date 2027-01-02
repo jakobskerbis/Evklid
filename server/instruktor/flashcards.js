@@ -23,19 +23,22 @@ const clean = (s, max) =>
 // samo črko oziroma ukazom TeX; sicer ločilo.
 const FAKULTETA = /([\p{N})\]}$|]|\\[A-Za-z]+|(?<!\p{L})\p{L}) ?(!+)$/u;
 // Velikost črk loči enote, oznake in formule (»1 mW« in »1 MW«, »v« in »V«, »Co« in »CO«), zato tam ostane (AUDIT-445):
-// velika črka sredi besede, ena sama črka, ki ne začne povedi, kratka enota za številom (»5 Mg«), enote Mg, Mm, Ms, Pg, Pm, Ps in ukaz TeX (»\Delta«).
+// velika črka sredi besede, beseda do dveh črk, ki ne začne povedi (»Aa« in »aa«), kratka enota za številom (»5 Mg«), enote
+// Mg, Mm, Ms, Pg, Pm, Ps in ukaz TeX (»\Delta«).
 // Začetnica navadne besede in vprašanje, napisano samo z velikimi črkami, ne štejeta.
 const BESEDA = /(\\)?(?<!\p{L})\p{L}+/gu;
 function maleCrke(s) {
   if (!/\p{Ll}/u.test(s) && /\p{Lu}{4}/u.test(s)) return s.toLowerCase();
   return s.replace(BESEDA, (b, tex, i) => {
     const pred = s.slice(Math.max(0, i - 16), i);
+    const ob = /[\d⁰¹²³⁴-⁹][\s\\,;~$}]*(?:\\(?:mathrm|text|rm)\s?\{?)?$/.test(pred);
+    if (ob && /^[mcdhkM]?L$/.test(b)) return b.replace("L", "l"); // liter: »1 L« in »1 l« sta isto
     const ostane =
       tex ||
       /\p{Lu}/u.test(b.slice(1)) ||
-      (b.length === 1 && !(/(?:^|[.?!]\s*)$/.test(pred) && /^\s+\p{L}/u.test(s.slice(i + 1)))) ||
+      (b.length <= 2 && !(/(?:^|[.?!]\s*)$/.test(pred) && /^\s+\p{L}/u.test(s.slice(i + 1)))) ||
       /^(?:Mg|Mm|Ms|Pg|Pm|Ps)$/.test(b) ||
-      (b.length <= 3 && /[\d⁰¹²³⁴-⁹][\s\\,;~$}]*(?:\\(?:mathrm|text|rm)\s?\{?)?$/.test(pred));
+      (b.length <= 3 && ob);
     return ostane ? b : b.toLowerCase();
   });
 }

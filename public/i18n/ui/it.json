@@ -714,7 +714,7 @@
   "off.pending": "Le risposte date offline aspettano di essere inviate ({n}).",
   "off.synced": "Risposte offline inviate: {n}.",
   "off.skipped": "Risposte offline che non possiamo più verificare e che non contano: {n}.",
-  "off.storageFull": "Su questo dispositivo non c’è più spazio, quindi la risposta non è stata salvata e non conta. Quando sei di nuovo online, apri un nuovo esercizio.",
+  "off.storageFull": "La memoria dell’app su questo dispositivo è piena, quindi la risposta non è stata salvata e non conta. Quando sei di nuovo online, apri un nuovo esercizio.",
   "off.xpLater": "XP quando sei online",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Studenti attivi: {active} · in media {avg} € per studente · {msg} € per risposta · stima per tutto il mese: {proj} €",

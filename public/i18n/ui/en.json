@@ -714,7 +714,7 @@
   "off.pending": "Answers from offline practice are waiting to be sent ({n}).",
   "off.synced": "Offline answers sent: {n}.",
   "off.skipped": "Offline answers we can no longer check, so they do not count: {n}.",
-  "off.storageFull": "There is no space left on this device, so your answer was not saved and does not count. When you are back online, open a new task.",
+  "off.storageFull": "The app’s storage on this device is full, so your answer was not saved and does not count. When you are back online, open a new task.",
   "off.xpLater": "XP when online",
   "usage.eur": " (≈ {eur} €)",
   "usage.summary": "Active students: {active} · average {avg} € per student · {msg} € per reply · estimate for the whole month: {proj} €",
