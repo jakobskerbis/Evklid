@@ -1,7 +1,15 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:19 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `83bff1ddcd`. Vsebina nazadnje spremenjena: 2027-01-02 07:34 UTC.
+
+## Popravi nezanesljive teste v CI
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
+- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
+- **Naslednji korak:** Ob zelenem CI squash #1751, številko PR in SHA pošlji niti revizijskega PR. 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov (cilj pod 10 %, manjše je boljše; izhodišče 54 %).
+- **Veja:** `claude/project-thread-vz5jiw` na `86304e965a06`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (združen 31. 12. 2026)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
 
 ## Razširi digitalni razred na ves Evklid
 
@@ -53,14 +61,6 @@
 - **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
 - **Naslednji korak:** Nič. Nova ali spremenjena lekcija dobi prevod v istem PR (docs/prevodi.md).
 - **Veja:** `claude/project-thread-kz8mvz` na `ee3209c7537d`
-
-## Popravi nezanesljive teste v CI
-
-- **Stanje:** PREMOR; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
-- **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
-- **Naslednji korak:** 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), izid zapiši v docs/wiki/Preizkusi.md.
-- **Veja:** `claude/project-thread-vz5jiw` na `3bd1c842f3a4`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026), [#1723](https://github.com/jakobskerbis/Evklid/pull/1723) (združen 31. 12. 2026), [#1740](https://github.com/jakobskerbis/Evklid/pull/1740) (združen 31. 12. 2026)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
 
 ## Vzpostavi trajni projektni spomin Evklida
 
