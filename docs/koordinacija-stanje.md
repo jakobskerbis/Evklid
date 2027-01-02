@@ -21,8 +21,8 @@ se pozneje. Največ en pomočnik, za obvezni pregled. Celotno besedilo: navodila
 
 ## Zapore in vrstni red združitev (koordinator, 2. 1. 2027, 9.34 UTC)
 
-Združeni: #1752, #1755, #1759, #1761, #1762, #1763. Na vrsti: **angleški prevod** → #1756 → #1760 →
-#1764 (revizija, drobne najdbe). Vsaka vmesna združitev vsem drugim ponovi teste, zato počakaj, da ti prejšnja nit sporoči združitev, šele nato
+Združeni: #1752, #1755, #1759, #1761 do #1765. **Vrsta je prosta za #1756 in #1760** (profil B; #1756 ima spor z `main`),
+nato kalkulator z AUDIT-455. Vsaka vmesna združitev vsem drugim ponovi teste, zato počakaj, da ti prejšnja nit sporoči združitev, šele nato
 uskladi z `main`, združi in obvesti naslednjo.
 
 ## Najave skupnih datotek
