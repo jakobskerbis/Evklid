@@ -20,7 +20,7 @@ Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Šte
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
-   - združitev v main in objava (D117, D154, D179, D089); izjemi: preverjen popravek kode od 30. 12. 2026 brez kartice (B1b, `docs/koordinacija.md` §4) in izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti ne spremeni (B1a); videz in vsebina ostaneta na kartici (j), nove funkcije tudi (razlaga koordinatorja);
+   - združitev v main in objava (D117, D154, D179, D089); izjema: šest vrst sprememb iz stalnega dovoljenja 2. 1. 2027 (B1c, `docs/koordinacija.md` §4) in čista pospešitev (B1a); na kartici ostanejo nov videz, nove funkcije in nove lekcije (D223);
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -29,7 +29,7 @@ Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Šte
    - ključi in skrivnosti (vpiše jih j sam), nastavitve v Renderju in GitHubu (D071, D047, D131, D189);
    - odpiranje zamrznjenih področij, večje nove funkcije, množično refaktoriranje, sprememba arhitekture (D181, D171, D082);
    - začetek kode, kjer je j naročil »najprej načrt« ali »najprej poročilo« (D134, D171, D103);
-   - kalkulator: spreminja ga samo njegova seja; preverjen popravek brez kartice (B1b, razlaga koordinatorja), nova funkcija na kartici.
+   - kalkulator: spreminja ga samo njegova seja; preverjen popravek brez kartice (B1c), nova funkcija ali novo pravilo sodbe na kartici.
 2. **Najprej stalna pravila (§b).** Če pravilo že odloča (število pregledov, zagonov meritve, jezik …), ga
    uporabi in ga na kartici imenuj (»3 zagoni na stran, tvoje pravilo 1. 12.«). Kar je j že potrdil, dokončaj
    brez ponovnega spraševanja (D047). Pravilo, ki zahteva j (točka 1), še vedno potrebuje kartico.
@@ -52,10 +52,11 @@ Izrecna pravila z dokazi; velja novejše, prejšnja različica je v oklepaju. Gl
 - B1a Izboljšave hitrosti in učinkovitosti (1. 12. 2026, D205). j: »Sporoci vsem nitim da za izboljsave v efficenciju in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti« (na #539 issuecomment-7309255848 kot »Za izboljšave v efficienci in hitrosti ne potrebujejo odobritve, če ne bistveno spremeni funkcionalnosti.«). Meje je j izrekel isti dan v naročilu koordinacije (j, 1. 12. 2026, naročilo koordinacije v seji koordinatorja B; dobesedno v `docs/koordinacija.md` §4): obvezni ostanejo neodvisni pregledi, popolnoma zelen CI, meritev pred in po, ohranjena ali boljša pokritost testov in nespremenjeno vedenje; odobritev j ostane za funkcionalnost, matematične sodbe, sistemski poziv inštruktorja, uporabniško izkušnjo, cene, plačila, račune, osebne podatke in varnost; ob dvomu odobritev. Velja to novejše, strožje besedilo:
   - brez kartice sme nit narediti in združiti spremembo, ki samo pospeši ali poceni (testi, CI, zagon, nalaganje, odziv strežnika, manj računanja ali prenosa, manjši svežnji, manj žetonov agentov, ne v pozivu inštruktorja in ne stroški AI učencev);
   - ostanejo pregledi po `docs/pregled.md`, popolnoma zelen CI, meritev prej in potem, ohranjena ali boljša pokritost testov (j); meritev v opisu PR in lastništvo datotek (B34) sta predloga niti;
-  - kartica ostane, ko uporabnik kaj vidi ali doživi drugače (besedilo, postavitev, vrstni red, rezultat, sodba), pri mejah, cenah, stroških AI učencev, modelu, pozivu ali tem, kar gre modelu, pri osebnih podatkih, računih, varnosti otrok in ob dvomu;
-  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator je do 30. 12. 2026 ostala kartica j; od takrat preverjen popravek kalkulatorja sledi B1b (razlaga koordinatorja), nova funkcija ostane na kartici.
-- B1b Manj kartic (30. 12. 2026, D215): preverjen popravek kode (neodvisen pregled po `docs/pregled.md`, najdbe popravljene, CI popolnoma zelen, regresijski test) nit združi sama. Kartica ostane za videz, vsebino, cene, plačila in vse, kar gre k ljudem ali javno (j); po razlagi koordinatorja tudi za nove funkcije, poziv inštruktorja, osebne podatke, račune in varnost. Izjema pri vsebini: lekcije fizike UL FMF (30. 12., ADR-000155). (Prej: vsaka združitev na kartici razen B1a, 25. 11. D117.)
-- B2 Odločitev pošlji takoj, ko obstaja: združitve na kartici, razen B1a in B1b, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
+  - po tem pravilu (za B1c glej spodaj) kartica ostane, ko uporabnik kaj vidi ali doživi drugače (besedilo, postavitev, vrstni red, rezultat, sodba), pri mejah, cenah, stroških AI učencev, modelu, pozivu ali tem, kar gre modelu, pri osebnih podatkih, računih, varnosti otrok in ob dvomu;
+  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator je do 30. 12. 2026 ostala kartica j; od takrat preverjen popravek kalkulatorja gre brez kartice (B1b, zdaj B1c), nova funkcija ostane na kartici.
+- B1b Manj kartic (30. 12. 2026, D215): preverjen popravek kode nit združi sama. Od 2. 1. 2027 ga vsebuje širši B1c. Izjema pri vsebini ostaja: lekcije fizike UL FMF brez kartice (30. 12., ADR-000155).
+- B1c Stalno dovoljenje (2. 1. 2027, D223, ADR-000168; cel seznam in meje v `docs/koordinacija.md` §4). Po pregledih in ob popolnoma zelenem CI brez kartice: (1) napake v kodi, testi, hitrost, dokumentacija, matematični dokazi; (2) vse najdbe revizij iz teh skupin, brez kartice »Popravim N napak?«; (3) očitne napake v obstoječih lekcijah, nalogah in prevodih; (4) majhne napake videza brez spremembe sloga; (5) nove naloge in prevodi v obstoječem slogu za obstoječe teme; (6) varnostni popravki, ki za učenca ničesar ne spremenijo. Kartica vedno: nov videz, nove funkcije in lekcije, navodila inštruktorju, cene, plačila in vse, kar stane, osebni podatki in brisanje podatkov, vse, kar gre k ljudem ali v javnost.
+- B2 Odločitev pošlji takoj, ko obstaja: združitve na kartici, razen B1a in B1c, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
 - B3 Kartica: namen, obseg, tveganje, možnosti, priporočilo; ena tema na vprašanje; največ 4 vprašanja; priporočeno prvo (25. 11. D117; 10. 11. D047).
 - B4 Vsak PR, ki ga odpreš, takoj spremljaj (CI, komentarji) in sproti popravljaj, brez vprašanja (1. 12. »vedno«, D178).
 - B5 Ko čakaš na j, končaj potezo; stanja ne preverjaj v zanki (D118).
@@ -183,7 +184,7 @@ korak (D181), preizkus brez pomoči (D158), meritve napredka (D132). Odprta P1 s
 poročilo za ChatGPT D150). j je zahteval celotno zgodovino (»od prvega dneva do zdaj«, »vse spremembe«), kompleten
 audit in oceno projekta in napredka (D150). Iskreno opisane slabosti je predlagala nit in j ni ugovarjal (sklep);
 osebni podatki in ključi ne gredo ven po B22. Iz pregleda izbere točke, napak pregledovalca ne prepišeš (D063); točka lahko postane stalno pravilo (D073);
-najdba AUDIT: neodvisna ponovitev, načrt, kartica (D089).
+najdba AUDIT: neodvisna ponovitev in popravek; kartica samo, kadar najdba ni v B1c (D223; prej vedno načrt in kartica, D089).
 
 **c11 Kratka sporočila j in poročanje.** j piše in odgovarja večinoma s telefona (oznake android/ios v nitih; D153, D189, D194), pogosto s tipkarskimi napakami.
 Vprašanja sredi besedila ostanejo brez odgovora (D149, D173, D200, D203), zato velja B2.
@@ -225,6 +226,6 @@ Iz kartic, ki jih je j odgovoril brez dodatnih vprašanj (npr. D121, D128, D145,
 - Dokazov ne briši. Vzorec, ki mu nasprotuje novejši dokaz, dobi pogoj, ki primera loči, ali gre ven.
 - V SKILL.md gre samo izrecno pravilo j ali vzorec z vsaj dvema neodvisnima primeroma (šteje odločitve, ne kartic); enkratno ostane v `dokazi.md`.
 - Brez osebnih ali čustvenih opisov j in brez e-naslova; samo delovno vedenje.
-- Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev na j-jevi kartici (to je pravilo, ne popravek kode).
+- Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev brez kartice, kadar samo zapiše dokazano odločitev j (dokumentacija, B1c); nov vzorec ali razlaga, ki bi spremenila ravnanje niti, na kartici.
 - Odprto (j še ni odločil): D023 (tveganje garancije pred vklopom plačil).
 - Iz rabe (sklep): začetek vsakega sporočila z »Ti ni treba narediti ničesar« ali »Tvoja naloga« in paketi odločitev ob 8, 13 in 20 h (D045, D047, 10. 11.). V nitih od 25. 11. jih ni in j jih ni zahteval; namen ohranja prva vrstica iz c11, paketi pa so v nasprotju z B2.

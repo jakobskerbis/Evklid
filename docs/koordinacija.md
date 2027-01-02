@@ -95,28 +95,49 @@ na koncu datoteke ali v svoji funkciji. Kdor združi drugi, posodobi svojo vejo.
 
 ## 4. Kaj nit sme sama in kaj potrebuje j
 
-**Manj kartic (B1b; j, 30. 12. 2026, kartica »Limit in manj kartic«; velja pred starejšimi pravili).** Preverjen popravek
-kode nit združi sama, brez kartice. Preverjen pomeni: neodvisni pregledi po [`docs/pregled.md`](pregled.md), vse najdbe
-popravljene, CI popolnoma zelen, regresijski test (§8). Kartica j ostane za videz, vsebino, cene, plačila in vse, kar gre
-k ljudem ali v javnost. Izjema pri vsebini: lekcije za **fiziko na UL FMF** se po vseh treh pregledih in ob zelenem CI združijo
-brez kartice (j, kartica 30. 12.; ADR-000155).
+**Stalno dovoljenje (B1c; j, 2. 1. 2027, kartica »Razširjeni seznam (1–6)«, [ADR-000168](wiki/odlocitve/ADR-000168.md); velja pred
+starejšimi pravili).** Seznam je napisal koordinator, j ga je izbral.
 
-**Kje je meja** (beseda j in razlaga koordinatorja nista isto):
+Brez kartice nit popravi in združi:
 
-- *Beseda j (1. 12., spodaj pri B1a):* funkcionalnost, matematične sodbe, poziv inštruktorja, uporabniška izkušnja, cene, plačila,
-  računi, osebni podatki in varnost potrebujejo odobritev.
-- *Razlaga koordinatorja (30. 12.), ne beseda j:* novejša kartica velja tudi za **popravek napake** v kalkulatorju in preverjanju
-  (vrne že dogovorjeno pravilno sodbo). Na kartici ostanejo **nova ali drugačna pravila** sodbe (kaj šteje za pravilno), nove
-  funkcije, poziv, računi, osebni podatki in varnost, tudi kadar gre za popravek.
+1. napake v kodi, teste, hitrost, dokumentacijo in matematične dokaze;
+2. vse najdbe revizij iz teh skupin (kartice »Popravim N napak?« ni več);
+3. očitne napake v obstoječih lekcijah, nalogah in prevodih: tipkarske, slovnične, napačen rezultat ali enota;
+4. majhne napake videza (prekrivanje, odrezano besedilo, neberljiv gumb); slog ostane enak;
+5. nove naloge in prevode v obstoječem slogu za teme, ki že obstajajo;
+6. varnostne popravke, ki samo zaprejo luknjo in ničesar ne spremenijo za učenca.
 
-PR z oznako NE ZDRUŽI v naslovu (med njimi #646 in #934) se ne združi brez izrecne odločitve j. Ob dvomu kartica. Ista
-kartica uvaja dnevno mejo porabe z rezervo za nujne napake; številke so v navodilih projekta, ne tu (javni repozitorij).
+Kartica j ostane vedno za:
+
+- nov videz, nove funkcije in nove lekcije;
+- navodila AI-inštruktorju;
+- cene, plačila in vse, kar stane;
+- osebne podatke in brisanje podatkov;
+- vse, kar gre k ljudem ali v javnost.
+
+Pogoji so povsod isti: neodvisni pregledi po [`docs/pregled.md`](pregled.md) (število pregledov se ni spremenilo, vsebina jih
+ima tri), vse najdbe popravljene, CI popolnoma zelen, pri napaki v kodi regresijski test (§8), nočna objava, dnevna meja porabe
+(številke so v navodilih projekta, ne tu). V opisu PR napiši skupino (npr. »B1c, skupina 4«). O združenem dobi j kratek povzetek.
+
+**Kje je meja** (razlaga koordinatorja in vzdrževalca spomina, ne beseda j; ob dvomu kartica):
+
+- Prejšnja ožja pravila j ostanejo: lekcije za **fiziko na UL FMF** brez kartice (ADR-000155), zamrznjena področja in jeziki
+  (ADR-000095), besedila za stisko in nujno pomoč (ADR-000027), pravna besedila (ADR-000041), lastnik kalkulatorja (§3).
+- Kalkulator in preverjanje: popravek napake vrne že dogovorjeno sodbo in gre brez kartice; **novo ali drugačno pravilo** sodbe
+  (kaj šteje za pravilno) je nova funkcija.
+- 3D, laboratorij in skice: popravek napake gre brez kartice; nov ali predelan model, slika ali skica je nov videz.
+- Dokumentacija: popravki in zapisi brez kartice; **novo ali spremenjeno pravilo j** potrebuje njegov dokaz (§11).
+- Varnost: če popravek spremeni prijavo, račune, pravice ali to, kar se hrani o uporabniku, ostane na kartici.
+
+PR z oznako NE ZDRUŽI v naslovu (med njimi #646 in #934) se ne združi brez izrecne odločitve j. Prej (B1b, 30. 12. 2026, kartica
+»Limit in manj kartic«, ADR-000144) je šel brez kartice samo preverjen popravek kode.
 
 **Pravilo B1a** (j, 1. 12. 2026, dobesedno): »Izboljšave učinkovitosti in hitrosti ne potrebujejo dodatne odobritve j,
 če ne spreminjajo funkcionalnosti. Še vedno so obvezni: ustrezni neodvisni pregledi, popolnoma zelen CI, dokazljiva
 meritev pred spremembo in po njej, ohranjena ali izboljšana pokritost testov, nespremenjeno vedenje aplikacije.
 Odobritev j ostane obvezna za spremembe funkcionalnosti, matematičnih sodb, sistemskega poziva inštruktorja,
-uporabniške izkušnje, cen, plačil, računov, osebnih podatkov in varnosti. Ob dvomu zahtevaj odobritev.«
+uporabniške izkušnje, cen, plačil, računov, osebnih podatkov in varnosti. Ob dvomu zahtevaj odobritev.« (Kjer se razlikuje
+od novejšega B1c zgoraj, velja B1c.)
 
 - Primeri: hitrejši testi in CI, zagon, nalaganje, manj računanja ali prenosa, manj žetonov agentov (ne v pozivu
   inštruktorja in ne stroški AI učencev).

@@ -10,8 +10,8 @@ kratek povzetek za agente. Pregledano stanje: `main` 91d88f7 (#977).
    testu (brez datuma testa 30 dni po zadnji uporabi priprave; ob spremembi datuma šteje nov datum). To velja samo za pripravo na test; »Moji zapiski« zunaj priprave ostanejo brez slik (odločitev 10. 11.).
 2. Nadgradimo obstoječo »Pripravo na test« (`test_plans`, `/test-plan`, `/test-prep`, Urnik); nov razdelek ne nastane.
 3. Faza B najprej za MAT, FIZ, KEM (preverjanje s kodo); drugi predmeti v Fazi C.
-4. Združitev in objava: [Koordinacija](koordinacija.md) §4 (nova funkcija ali videz na kartici j, preverjen popravek kode brez
-   nje). Prej je tu vsak PR čakal na odobritev j; to je 30. 12. 2026 zamenjala kartica »Limit in manj kartic«.
+4. Združitev in objava: [Koordinacija](koordinacija.md) §4 (nova funkcija ali nov videz na kartici j, popravki s seznama
+   B1c brez nje). Prej je tu vsak PR čakal na odobritev j.
 
 ## Načela
 

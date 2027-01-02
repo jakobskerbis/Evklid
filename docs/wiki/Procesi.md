@@ -37,7 +37,7 @@ flowchart LR
 | **Odobritev načrta** | j | kartica; potrjen načrt še ni potrjena koda (B11) |
 | **Izvedba** | niti Claude | ena veja in majhen PR na korak; vsak korak ima lastnika |
 | **Preverjanje** | CI, dva pregledovalca | dokaz: testi, posnetki, meritve z n ([Pregled](../pregled.md)) |
-| **Združitev in objava** | j na kartici; preverjen popravek kode nit sama (B1b) | `main`, ponoči na evklid.app ([Pot spremembe](Pot-spremembe.md)) |
+| **Združitev in objava** | j na kartici; šest vrst sprememb s stalnega dovoljenja nit sama (B1c) | `main`, ponoči na evklid.app ([Pot spremembe](Pot-spremembe.md)) |
 | **Zaključek** | Claude | kratek zapis: kaj je doseženo, merilo prej in potem, kaj ostane |
 
 ## Kako načrtujemo
