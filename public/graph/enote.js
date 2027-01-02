@@ -76,6 +76,25 @@ export function parseUnit(sym) {
   return out;
 }
 
+/**
+ * 1 cal je tu 4,184 J (termokemijska kalorija); v šoli se uporablja tudi 4,1868 J (mednarodna). fn izračuna z
+ * 4,1868 J, nato velja spet 4,184 J; tako preveri korak sprejme obe vrednosti (AUDIT-455).
+ */
+export function zDrugoKalorijo(fn) {
+  const staro = ATOMS.cal.f;
+  const pocisti = () => {
+    for (const k of [...cache.keys()]) if (k.includes("cal")) cache.delete(k);
+  };
+  ATOMS.cal.f = 4.1868;
+  pocisti();
+  try {
+    return fn();
+  } finally {
+    ATOMS.cal.f = staro;
+    pocisti();
+  }
+}
+
 /** Je simbol enota, ki jo kalkulator pozna (tudi °C, °F)? */
 export const knownUnit = (sym) => !!parseUnit(sym) || isOffsetTemp(sym);
 export const sameDims = (a, b) => a.every((x, i) => x === b[i]);

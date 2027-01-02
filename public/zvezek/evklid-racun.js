@@ -426,11 +426,20 @@ export async function presodiKorak(prej, potem, { comma = true, rad = false } = 
   if (A.tip === "kolicina" || B.tip === "kolicina") {
     if (A.tip !== B.tip) return null;
     if (A.dim !== B.dim) return "narobe";
-    const tocno = (A.vrednost * A.f) / B.f;
-    if (enako(tocno, B.vrednost)) return "prav";
-    if (!B.d && naCelo(tocno, B.vrednost)) return null;
-    const z = zaokrozeno(tocno, B.vrednost, B.d);
-    return z === 2 ? "prav" : z === 1 ? null : "narobe";
+    const sodba = (A, B) => {
+      const tocno = (A.vrednost * A.f) / B.f;
+      if (enako(tocno, B.vrednost)) return "prav";
+      if (!B.d && naCelo(tocno, B.vrednost)) return null;
+      const z = zaokrozeno(tocno, B.vrednost, B.d);
+      return z === 2 ? "prav" : z === 1 ? null : "narobe";
+    };
+    const s = sodba(A, B);
+    // 1 cal je 4,184 J ali 4,1868 J: 1 cal → 4,19 J ni narobe (AUDIT-455)
+    if (s === "prav" || !/cal/.test(a + b)) return s;
+    const [A2, B2] = E.zDrugoKalorijo(() => [a, b].map((t) => oblikaKoraka(S, vEnote(t, E.knownUnit) ?? t, env, t)));
+    // z drugo vrednostjo velja ista sodba kot sicer: 4,19 J je zaokroženo (brez sodbe kot 4,18 J), 4,1868 J je prav
+    const s2 = A2?.tip === "kolicina" && B2?.tip === "kolicina" && A2.dim === B2.dim ? sodba(A2, B2) : "narobe";
+    return s === "narobe" ? s2 : s2 === "prav" ? s2 : s;
   }
   const mnozica = (X) => ["tocke", "vse", "prazno"].includes(X.tip);
   if (mnozica(A) && mnozica(B)) {

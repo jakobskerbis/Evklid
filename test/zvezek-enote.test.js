@@ -178,3 +178,18 @@ test("preveri korak: zaokroženo na celo in velike zaokrožene decimalke (AUDIT-
   assert.equal(await k("1 km / 3", "333 m"), null);
   assert.equal(await k("1 km / 3", "340 m"), "narobe");
 });
+
+test("enote: 1 cal je 4,184 J ali 4,1868 J, preveri korak sprejme obe (AUDIT-455)", async () => {
+  const k = (a, b) => presodiKorak(a, b, { comma: true });
+  assert.equal(await k("1 cal → J", "4,1868 J"), "prav");
+  assert.equal(await k("1 cal → J", "4,184 J"), "prav");
+  assert.equal(await k("1 kcal → kJ", "4,1868 kJ"), "prav");
+  assert.equal(await k("2 kcal → J", "8373,6 J"), "prav");
+  assert.equal(await k("1 cal → J", "4,19 J"), null, "zaokroženo kot 4,18 J: brez križca");
+  assert.equal(await k("1 cal → J", "4,18 J"), null);
+  assert.equal(await k("1 cal → J", "4,25 J"), "narobe");
+  assert.equal(await k("1 cal → J", "5 J"), "narobe");
+  // enota kalorije ostane 4,184 J tudi po preverjanju
+  assert.equal(await k("1 m → cm", "100 cm"), "prav");
+  assert.equal(knownUnit("kcal"), true);
+});
