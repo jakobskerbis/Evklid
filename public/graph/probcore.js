@@ -132,12 +132,15 @@ export function phiInv(p) {
 // Vsaka ima: discrete, pdf(x), cdf(x) = P(X ≤ x), inv(p) (zvezne), mean, sd, range [od, do] za risanje.
 
 export function normal(mu = 0, sigma = 1) {
+  // x − μ in σ·z pri vrednostih okoli 10³⁰⁸ prekoračita obseg: tedaj po deljenju s σ (AUDIT-453)
+  const z = (x) => (Number.isFinite(x - mu) ? (x - mu) / sigma : x / sigma - mu / sigma);
+  const x0 = (t) => (Number.isFinite(mu + sigma * t) ? mu + sigma * t : sigma * (mu / sigma + t));
   return {
     discrete: false,
-    pdf: (x) => Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI)),
-    cdf: (x) => phi((x - mu) / sigma),
-    sf: (x) => phi((mu - x) / sigma),
-    inv: (p) => mu + sigma * phiInv(p),
+    pdf: (x) => (sigma < 1e300 ? Math.exp(-0.5 * z(x) ** 2) / (sigma * Math.sqrt(2 * Math.PI)) : Math.exp(-0.5 * z(x) ** 2) / sigma / Math.sqrt(2 * Math.PI)),
+    cdf: (x) => phi(z(x)),
+    sf: (x) => phi(-z(x)),
+    inv: (p) => x0(phiInv(p)),
     mean: mu,
     sd: sigma,
     range: [mu - 4 * sigma, mu + 4 * sigma],
