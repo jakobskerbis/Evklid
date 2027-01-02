@@ -1,6 +1,22 @@
 {
  "pri": [
   {
+   "number": 1756,
+   "title": "Digitalni razred: obhod vseh funkcij Evklida iz 18 perspektiv",
+   "draft": false,
+   "head": {
+    "ref": "claude/obhod-digitalni-razred"
+   }
+  },
+  {
+   "number": 1755,
+   "title": "Skener: mešano število v odgovoru, D in v treh števil, prenos odvoda na graf, integral brez SymPy, frac (AUDIT-425, 428, 433, 434, 436, 437)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-0kda1p"
+   }
+  },
+  {
    "number": 1754,
    "title": "Zvezek: preveri korak z enotami, produkt enot, branje .5, velike vrednosti (AUDIT-438, 421, 440, 451)",
    "draft": false,
@@ -255,7 +271,8 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1728": "**spor z main**, CI zelen"
+  "1728": "CI teče",
+  "1756": "**spor z main**, CI ni tekel"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
