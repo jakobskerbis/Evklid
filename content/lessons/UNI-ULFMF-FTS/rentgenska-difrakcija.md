@@ -7,7 +7,7 @@ avtor: AI
 
 Študentka v kemijskem laboratoriju preizkuša difraktometer. V držalo natrese silicijev prah, nastavi bakrovo črto $\mathrm K_{\alpha1}$ z valovno dolžino $154{,}06\,\mathrm{pm}$ in izračuna, kje naj se pojavi prvi vrh. Kocka silicija ima rob $543{,}1\,\mathrm{pm}$. Ploskve kock so torej $543{,}1\,\mathrm{pm}$ narazen in po Braggovem zakonu bi moral biti vrh pri $16{,}3^\circ$.
 
-Tam ni ničesar. Prvi vrh se pojavi šele pri $28{,}4^\circ$, naslednji pri $47{,}3^\circ$.
+Tam ni ničesar. Prvi vrh se pojavi šele pri $28{,}4^\circ$.
 
 Naprava dela pravilno, zavaja predstava o ravninah kot zrcalih. Ta pove le, kje vrh *sme* biti. Ali tam res je, odločijo atomi. Predstavo bomo popravili in silicijev posnetek razložili do konca.
 
@@ -165,7 +165,15 @@ $$F_{hkl} = \sum_j f_j\,\mathrm e^{-2\pi\mathrm i(hx_j + ky_j + lz_j)}$$
 
 $f_j$ je **atomski sipalni faktor**, Fourierova transformacija elektronskega oblaka atoma. Pri $\theta = 0$ je enak številu elektronov, z večjim $\frac{\sin\theta}{\lambda}$ praviloma pada. Jakost vrha je sorazmerna z $\lvert F_{hkl}\rvert^2$; nanjo vplivajo še število enakovrednih ravnin, kot in nihanje atomov.
 
-Vzemimo običajno kocko in en atom na mrežno točko:
+Vsak člen vsote si predstavljaj kot puščico v kompleksni ravnini: dolga je $f_j$, zasukana za $-2\pi(hx_j + ky_j + lz_j)$. Atomi so v fazi, ko kažejo puščice v isto smer.
+
+V skici so modri atomi na točkah mreže fcc, zeleni pa premaknjeni po diagonali kocke: za četrtino pri siliciju, na sredino pri kuhinjski soli. Zgled je odboj $100$, kjer se puščice izničijo. Za vsak kristal najprej napovej, katere črte izginejo, nato seštej puščice. Kristal lahko sestaviš tudi sam: premakni zeleni atom ali spremeni število elektronov.
+
+:::skica puscice-atomov/odboji
+opis: Interaktivna skica. Kocka z modrimi atomi na točkah mreže fcc in zelenimi, premaknjenimi po telesni diagonali. Pri vsakem odboju se osem puščic sešteje v strukturni faktor; učenec napove, katere črte praškovnega posnetka izginejo. Pri siliciju izgine 200, pri 111 in 311 ostane polovica največje vrednosti. Pri NaCl z 10 in 18 elektroni ne izgine nobena od črt 111, 200, 220 in 311, lihi dve pa imata le 0,08 največje vrednosti. Pri KCl z dvakrat po 18 elektroni izgineta 111 in 311. Višine so kvadrati strukturnega faktorja, ne izmerjene jakosti.
+:::
+
+Pravila za pogoste strukture izpeljemo enako. Vzemimo običajno kocko in en atom na mrežno točko:
 
 - **bcc**, atoma v $(0, 0, 0)$ in $\left(\frac{1}{2}, \frac{1}{2}, \frac{1}{2}\right)$: $F = f\left(1 + (-1)^{h+k+l}\right)$. Ostanejo odboji s *sodo* vsoto $h + k + l$.
 - **fcc**: $\frac{F}{f} = 1 + (-1)^{k+l} + (-1)^{h+l} + (-1)^{h+k}$. Ostanejo odboji, pri katerih so indeksi vsi sodi ali vsi lihi. Tedaj je $F = 4f$.
