@@ -4,7 +4,7 @@ Ureja ga samo Claude (commiti `[skip ci]` v veji `review/chatgpt-audit`). Pravil
 [README.md](README.md).
 
 **Pregledani `main`:** pri vsaki najdbi v stolpcu »Pregledani commit«.
-**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-454). Pred vpisom preveri z
+**Naslednji prosti ID:** največji ID v tabeli + 1 (2. 1. 2027: AUDIT-456). Pred vpisom preveri z
 `git show origin/review/chatgpt-audit:docs/revizija/register.md | grep -oE '^\| AUDIT-[0-9]+' | sort -t- -k2 -n | tail -1`.
 
 **Kdaj je najdba ZAKLJUČENO** (za vse prednosti): popravek je v `main`, na `main` je test z ID najdbe in popravek je
@@ -467,6 +467,8 @@ zavrne, se najdba znova odpre.
 | AUDIT-451 | P3 | Zvezek, Tabela vrednosti | Zelo velike končne vrednosti (5·10³⁰⁶) izpiše kot Infinity. Vzrok: `zapisVrednosti` v `public/zvezek/evklid.js:1181`. | V IZVEDBI | `83bff1dd` | ChatGPT (#539, komentar 8297714752); Claude 2. 1. 2027 ponovil na `83bff1dd` z `zapisVrednosti`. Lastnik: nit Zvezek. | — |
 | AUDIT-452 | P3 | Vadnica, kombinatorika | Razlaga napake navede število 33 tudi takrat, ko števka 3 ni dovoljena. Po ChatGPT 99 od 200 nalog (manjše je boljše, cilj 0). Vzrok: `dodatne-mat-os.js`. | V IZVEDBI | `83bff1dd` | ChatGPT (#539, komentar 8298706250); Claude 2. 1. 2027 ponovil na `83bff1dd` s semenom 28. Lastnik: nit revizije. | — |
 | AUDIT-453 | P3 | Kalkulator, normalna porazdelitev | Pri μ in x okoli 10³⁰⁸ da 1 ali 0 namesto 0,977. V šolskih nalogah se ne pojavi. Vzrok: `x − mu` v `normal` (`public/graph/probcore.js`) preseže obseg. | V IZVEDBI | `83bff1dd` | ChatGPT (#539, komentar 8299702933); Claude 2. 1. 2027 ponovil na `83bff1dd` z `normal`. Lastnik: seja kalkulatorja. | — |
+| AUDIT-454 | P3 | Zvezek, Preveri korak brez enot | Zaokrožen rezultat na celo število dobi križec (`1000/3` ⇒ `333`), pri vrednostih nad približno 500 pa pravilno zaokrožena decimalka (`2000/3` ⇒ `666,67`) ostane brez sodbe; `10/3` ⇒ `3,33` je pravilen. Vzrok: `decimalnoTocno(6)` v `zaokrozeno` (`public/zvezek/evklid-racun.js:317`) ima relativno toleranco, ki pri velikih vrednostih preseže eno enoto. | POTRJENO | `83bff1dd` | nit Zvezek; Claude 2. 1. 2027 ponovil na `83bff1dd` s `presodiKorak` (7 primerov). Ni naročeno. Lastnik: nit Zvezek. | — |
+| AUDIT-455 | P3 | Kalkulator, kalorija | 1 cal je 4,184 J (termokemijska kalorija), v šoli se uporablja tudi 4,1868 J, zato korak `1 cal → 4,19 J` dobi križec. Treba je odločiti, katere vrednosti veljajo. Mesta: `public/graph/enote.js:21`, `public/graph/scicore.js:978`, `server/lesson-math.js:66`. | POTRJENO | `83bff1dd` | nit Zvezek; Claude 2. 1. 2027 preveril vrednosti v kodi. Ni naročeno. Lastnik: seja kalkulatorja. | — |
 
 ## Zgodovina statusov
 
@@ -800,3 +802,4 @@ Vsaka sprememba statusa: datum, ID, star → nov status, kdo, razlog ali dokaz (
 - 1. 1. 2027: ZAKLJUČENO 401 in 404–419 (objavljeno `83bff1dd`, 12 od 12 spremenjenih javnih datotek enakih, 65 od 65 testov; večje je boljše).
 - 2. 1. 2027: nove AUDIT-425–453 (ChatGPT, #539, 1.–2. 1.), skupaj s 420–424 čakajo na odločitev j. Komentar 8286364063 je potrditev AUDIT-435 na evklid.app.
 - 2. 1. 2027: j »Popravi vseh 34« (07:13 UTC): AUDIT-420–453 V IZVEDBI, predane lastnikom.
+- 2. 1. 2027: novi AUDIT-454 in 455 (našla nit Zvezek ob popravku AUDIT-438), nista naročeni.
