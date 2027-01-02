@@ -3,10 +3,10 @@ nit: Razširi digitalni razred na ves Evklid
 stanje: DEJAVNA
 profil: A
 veja: claude/obhod-digitalni-razred
-commit: "1b254da2b740"
+commit: "1669de5326ed"
 pr: ["1756"]
 zacetek: 2027-01-02
-posodobljeno: 2027-01-02T08:01Z
+posodobljeno: 2027-01-02T08:09Z
 ---
 # Razširi digitalni razred na ves Evklid
 
@@ -16,11 +16,11 @@ j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu nove
 
 ## Zdaj
 
-PR #1756 odprt, čaka pregled in j
+Zaganjam Remote Control na j-jevem PC za obhod vseh 18 uporabnikov (veja claude/obhod-digitalni-razred, nova mapa).
 
 ## Naslednji korak
 
-Prvi pravi obhod na j-jevem PC (Remote Control) z nekaj uporabniki; najdbe pošiljati sproti po funkcijah.
+Sproti pošiljati najdbe po funkcijah iz sproti.md; na koncu poročilo v projektne datoteke.
 
 ## Neizvedeno in znane napake
 
@@ -29,6 +29,10 @@ Prvi pravi obhod na j-jevem PC (Remote Control) z nekaj uporabniki; najdbe poši
 ## Navodila j v tej niti
 
 - 2027-01-02 08:01Z: j 2. 1. 2027: Naj preizkusi vsako posamezno funkcijo in vrne predloge za izboljšave; tudi dostopnost (UI/UX); pošiljaj sproti, ko pregledajo določeno funkcijo.
+
+## Odobritve
+
+- 2027-01-02 08:09Z: j 2. 1. 2027 08:08 UTC (kartica): prvi pravi obhod z AI uporabniki na j-jevem PC, vseh 18 uporabnikov, prek naročnine Claude.
 
 ## Opravljeno
 
