@@ -32,6 +32,8 @@ async function zajemi(browser, paket) {
       const el = document.querySelector(".skica-lekcije").shadowRoot?.querySelector(".skica");
       if (!el) return "";
       el.querySelectorAll("button, input, label, .navod, .upr, .krmila, .drs, .stanje").forEach((x) => x.remove());
+      // Tisk pokaže odgovor: opis slike, ki velja za tisk, zamenja opis začetnega stanja na zaslonu.
+      el.querySelectorAll("[data-opis-tisk]").forEach((x) => (x.setAttribute("aria-label", x.dataset.opisTisk), x.removeAttribute("data-opis-tisk")));
       el.querySelectorAll("[tabindex], [role=slider]").forEach((x) => [...x.attributes].forEach((a) => /^(tabindex|role|aria-)/.test(a.name) && x.removeAttribute(a.name)));
       return el.outerHTML;
     }, `${paket}/${ime}`);
