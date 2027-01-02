@@ -145,3 +145,21 @@ test("tabela vrednosti: zelo velike končne vrednosti niso Infinity (AUDIT-451)"
   assert.equal(zapisVrednosti(1.2345e15, 1), "1,23·10¹⁵");
   assert.equal(zapisVrednosti(123456.789, 1), "123456,789", "manjše vrednosti kot prej");
 });
+
+test("preveri korak: zaokroženo na celo in velike zaokrožene decimalke (AUDIT-454)", async () => {
+  const k = (a, b) => presodiKorak(a, b, { comma: true });
+  assert.equal(await k("1000/3", "333"), null, "zaokroženo na celo: ali je dovoljeno, ve le naloga");
+  assert.equal(await k("7/2", "4"), null);
+  assert.equal(await k("1000/3", "334"), "narobe");
+  assert.equal(await k("1/3", "0"), "narobe", "ne na 0");
+  assert.equal(await k("2000/3", "666,67"), "prav");
+  assert.equal(await k("2000/3", "666,7"), "prav");
+  assert.equal(await k("2000000/3", "666666,67"), "prav");
+  assert.equal(await k("sqrt(2)*1000", "1414,21"), "prav");
+  assert.equal(await k("2000/3", "666,66"), "narobe");
+  assert.equal(await k("10/3", "3,33"), "prav", "kot prej");
+  assert.equal(await k("3,75", "3,8"), null, "kratka decimalka kot prej");
+  assert.equal(await k("x^2 = 2", "x = 1"), "narobe", "rešitev enačbe, zaokrožena na celo, ostane narobe");
+  assert.equal(await k("1 km / 3", "333 m"), null);
+  assert.equal(await k("1 km / 3", "340 m"), "narobe");
+});

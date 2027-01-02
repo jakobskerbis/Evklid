@@ -318,17 +318,22 @@ function decimalke(besedilo) {
 // Velja le, ko ima točna vrednost več decimalk, kot jih je zapisanih, zaokroženo navzgor pri 5 (1,55 → 1,6, ne 1,5)
 // in ne na 0 (x = ±0,01 ni x = 0,0). Vrne 2 (zaokrožena dolga ali neskončna decimalka, npr. √2 → 1,41),
 // 1 (zaokrožena kratka decimalka, 3,75 → 3,8: ali je zaokroževanje dovoljeno, ve le naloga, zato ni sodbe) ali 0.
+// Toleranca »točno« je relativna le do šuma računanja (1e-14), sicer je pri velikih vrednostih večja od ene enote in
+// pravilno zaokrožena decimalka (2000/3 → 666,67) ostane brez sodbe (AUDIT-454).
+const decimalnoTocno = (tocno, dd) => {
+  const t = Math.abs(tocno) * 10 ** dd;
+  return Math.abs(t - Math.round(t)) <= Math.max(1e-9, 1e-14 * t);
+};
+// Vrednost, zaokrožena na celo (1000/3 → 333, ne 0): ali je dovoljeno, ve le naloga, zato brez sodbe (AUDIT-454).
+const naCelo = (tocno, zapisano) =>
+  Number.isFinite(tocno) && Number.isInteger(zapisano) && zapisano !== 0 && !decimalnoTocno(tocno, 0) && Math.round(tocno) === zapisano;
 function zaokrozeno(tocno, zapisano, d) {
   if (!(d > 0) || !Number.isFinite(tocno)) return 0;
-  const decimalnoTocno = (dd) => {
-    const t = Math.abs(tocno) * 10 ** dd;
-    return Math.abs(t - Math.round(t)) <= 1e-9 * Math.max(1, t);
-  };
-  if (decimalnoTocno(d)) return 0;
+  if (decimalnoTocno(tocno, d)) return 0;
   const k = 10 ** d;
   const z = Math.sign(tocno) * Math.round(Math.abs(tocno) * k * (1 + 1e-12));
   if (z === 0 || !enako(z / k, zapisano)) return 0;
-  return decimalnoTocno(6) ? 1 : 2;
+  return decimalnoTocno(tocno, 6) ? 1 : 2;
 }
 // Decimalke količine (3,75 m), le brez pretvorbe (→) in brez drugih števil.
 function decimalkeKolicine(besedilo) {
@@ -400,8 +405,7 @@ export async function presodiKorak(prej, potem, { comma = true, rad = false } = 
     if (A.dim !== B.dim) return "narobe";
     const tocno = (A.vrednost * A.f) / B.f;
     if (enako(tocno, B.vrednost)) return "prav";
-    // zaokroženo na celo (1 km / 3 → 333 m): ali je dovoljeno, ve le naloga, zato brez sodbe
-    if (!B.d && Number.isInteger(B.vrednost) && Math.abs(tocno - B.vrednost) <= 0.5) return null;
+    if (!B.d && naCelo(tocno, B.vrednost)) return null;
     const z = zaokrozeno(tocno, B.vrednost, B.d);
     return z === 2 ? "prav" : z === 1 ? null : "narobe";
   }
@@ -437,6 +441,7 @@ export async function presodiKorak(prej, potem, { comma = true, rad = false } = 
   if (A.tip === "intervali" && B.tip === "intervali") return A.v === B.v ? (istiIntervali(A.intervali, B.intervali) ? "prav" : "narobe") : null;
   if (A.tip === "vrednost" && B.tip === "vrednost") {
     if (enako(A.vrednost, B.vrednost)) return "prav";
+    if (!B.d && naCelo(A.vrednost, B.vrednost)) return null;
     const z = zaokrozeno(A.vrednost, B.vrednost, B.d);
     return z === 2 ? "prav" : z === 1 ? null : "narobe";
   }
