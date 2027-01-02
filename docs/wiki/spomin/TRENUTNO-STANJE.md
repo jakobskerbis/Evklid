@@ -1,9 +1,9 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `0397eae757`. Vsebina nazadnje spremenjena: 2027-01-02 09:50 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `0397eae757`. Vsebina nazadnje spremenjena: 2027-01-02 09:51 UTC.
 
-- **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 1 (manjše je boljše, cilj 0).
+- **Niti z zapisom:** 15, od tega zastarelih (dejavna, zapis starejši od 48 ur): 1 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
 - **Objava:** na evklid.app teče `83bff1ddcd0b`. **Odprtih PR:** 30.
 
@@ -20,6 +20,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md) | DEJAVNA | Berem kodo, najdbe v /mnt project files rocni-obhod-najdbe.md | Popravki po prioriteti, PR za pregled | 2027-01-02 09:51Z |
 | [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | j izbral popravke visokih in srednjih najdb; izvaja jih nit »Popravi najpomembnejše težave v Evklidu«, ne ta nit. PR #1756 in #1760 zelena. | Skrbeti za PR #1756 in #1760 (CI, konflikti, pregledi); AI obhod na j-jevem PC, ko bo dostopen. | 2027-01-02 09:50Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-454: PR #1761 (glava 0b9996fc), pravilo j ADR-000168 zapisano (skupina 2), CI teče. Koordinator 2. 1. 09:34: vrstni red 1752, 1755, 1759, 1761 (jaz 4.), 1762 kalkulator. | Čakaj sporočilo niti »Vzpostavi trajni projektni spomin Evklida«, da je #1759 v main; nato uskladi z main, CI 21/21, združi #1761, SHA niti revizije + kalkulatorju … | 2027-01-02 09:34Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | PR #1759 pregledan in je bil zelen; po vrsti koordinatorja čaka, da skener sporoči združitev #1755 | Ko je #1755 v main: uskladi, zelen CI, združi #1759, sporoči niti »Naredi zvezek, ki bere in riše natančno« (#1761), objavi spletni wiki | 2027-01-02 09:34Z |

@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `0397eae757`. Vsebina nazadnje spremenjena: 2027-01-02 09:50 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `0397eae757`. Vsebina nazadnje spremenjena: 2027-01-02 09:51 UTC.
+
+## Popravi najpomembnejše težave v Evklidu
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md)
+- **Naročilo:** j (2. 1. 2027, kartica »Da, najpomembnejše«): popravi najdbe ročnega obhoda 2. 1. z visoko in srednjo prioriteto (AUDIT-464 diagnoza, obrazec otroka, zaklep laboratorija, glava pri 200 %, geslo v prompt() v racun.js, fokus po menjavi pogleda, spodnji …
+- **Naslednji korak:** Popravki po prioriteti, PR za pregled
+- **Veja:** `main` na `0397eae757ee`
 
 ## Razširi digitalni razred na ves Evklid
 
