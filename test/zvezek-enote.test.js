@@ -145,3 +145,36 @@ test("tabela vrednosti: zelo velike končne vrednosti niso Infinity (AUDIT-451)"
   assert.equal(zapisVrednosti(1.2345e15, 1), "1,23·10¹⁵");
   assert.equal(zapisVrednosti(123456.789, 1), "123456,789", "manjše vrednosti kot prej");
 });
+
+test("preveri korak: zaokroženo na celo in velike zaokrožene decimalke (AUDIT-454)", async () => {
+  const k = (a, b) => presodiKorak(a, b, { comma: true });
+  assert.equal(await k("1000/3", "333"), null, "zaokroženo na celo: ali je dovoljeno, ve le naloga");
+  assert.equal(await k("7/2", "4"), null);
+  assert.equal(await k("1000/3", "334"), "narobe");
+  assert.equal(await k("1/3", "0"), "narobe", "ne na 0");
+  assert.equal(await k("2000/3", "666,67"), "prav");
+  assert.equal(await k("2000/3", "666,7"), "prav");
+  assert.equal(await k("2000000/3", "666666,67"), null, "šum računanja večji od pol enote: brez sodbe");
+  // pregled PR: šum inverznih kotnih funkcij blizu polovice enote, napačna zadnja števka pri velikih vrednostih
+  assert.equal(await k("acos(-1)*100 - 17999,65", "0,3"), "narobe", "0,35 se zaokroži na 0,4");
+  assert.equal(await k("acos(-1)*100 - 17999,65", "0,4"), null, "kratka decimalka");
+  assert.equal(await k("2*asin(0,5)-59,65", "0,4"), null);
+  assert.equal(await k("300300951/1001", "300000,9501"), null);
+  assert.equal(await k("1050037/9", "116670,777779"), null);
+  assert.equal(await k("-10/4", "-3"), null, "pol stran od 0");
+  assert.equal(await k("-10/4", "-2"), "narobe");
+  assert.equal(await k("-2/3", "-0,67"), "prav");
+  assert.equal(await k("pi", "3,15"), "narobe");
+  // odštevanje skoraj enakih števil pusti šum večjega člena; daleč od vrednosti je narobe tudi ob velikem šumu
+  assert.equal(await k("acos(-1)*10000 - 1799999,6635", "0,336"), "narobe", "0,3365 se zaokroži na 0,337");
+  assert.equal(await k("acos(-1)*10000 - 1799999,6635", "0,34"), null);
+  assert.equal(await k("1e12/3", "5,5"), "narobe");
+  assert.equal(await k("3x = 1e12", "x = 5,5"), "narobe");
+  assert.equal(await k("sqrt(2)*1000", "1414,21"), "prav");
+  assert.equal(await k("2000/3", "666,66"), "narobe");
+  assert.equal(await k("10/3", "3,33"), "prav", "kot prej");
+  assert.equal(await k("3,75", "3,8"), null, "kratka decimalka kot prej");
+  assert.equal(await k("x^2 = 2", "x = 1"), "narobe", "rešitev enačbe, zaokrožena na celo, ostane narobe");
+  assert.equal(await k("1 km / 3", "333 m"), null);
+  assert.equal(await k("1 km / 3", "340 m"), "narobe");
+});
