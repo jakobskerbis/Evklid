@@ -1190,17 +1190,23 @@ function odvodV(f, x) {
 
 function primitivnaNaOdsekih(f, G) {
   let tested = 0;
+  let preskocen = false;
   for (const x of [0.37, 1.3, 2.1, -0.8, 3.7, -2.2, 0.9, 5.3]) {
     const d = 0.01 * Math.max(1, Math.abs(x));
     const [I, A, G0, G1] = [integrate(f, x, x + d), integrate((t) => Math.abs(f(t)), x, x + d), G(x), G(x + d)];
     // zaokrožitev velike konstante (10⁷) je nekaj ulp od |F|; kjer je večja od sledi integrala, odsek ne pove ničesar (pregled:
     // pri 10¹² je pogoltnila vsako napako)
     const zaokr = 8 * Number.EPSILON * Math.max(Math.abs(G0), Math.abs(G1));
-    if (![I, A, G0, G1].every(fin) || zaokr > 1e-3 * A) continue;
+    if (![I, A, G0, G1].every(fin)) continue;
+    // drugi pregled: pri e^(−100x) so odseki s skoraj ničelnim integrandom izpuščeni, ostali (f ≈ e⁸⁰) napake ne vidijo
+    if (zaokr > 1e-3 * A) {
+      preskocen = true;
+      continue;
+    }
     tested++;
     if (Math.abs(G1 - G0 - I) > 1e-6 * A + zaokr) return false;
   }
-  return tested >= 2 ? true : null;
+  return tested >= 2 && !preskocen ? true : null;
 }
 
 function compareFns(f, g) {

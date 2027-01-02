@@ -58,6 +58,8 @@ test("AUDIT-436: nedoločeni integral brez SymPy ni odvisen od velikosti", () =>
   // konstanta 10¹² in več pogoltne razliko: brez sodbe, nikoli potrjeno (pregled)
   for (const [t, v] of [["∫ sin(x) dx", "2*(-cos(x)) + 10^12 + C"], ["∫ x dx", "x^3 + 10^15 + C"]]) assert.ok(!["verified", "numeric"].includes(st(t, v)), v);
   assert.notEqual(st("∫ x dx", "x^2/2 + 10^15 + C"), "wrong");
+  // odseki z zanemarljivim integrandom ne smejo pustiti potrditve le na preostalih (drugi pregled)
+  assert.ok(!["verified", "numeric"].includes(st("∫ e^(-100x) dx", "-e^(-100x)/100 + x + C")));
   assert.notEqual(st("∫ sin(x) dx", "-cos(x) + C"), "wrong");
   assert.equal(st("∫ sin(x) dx", "cos(x) + C"), "wrong");
 });
