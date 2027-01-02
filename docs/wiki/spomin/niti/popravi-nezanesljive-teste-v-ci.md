@@ -1,13 +1,13 @@
 ---
 nit: Popravi nezanesljive teste v CI
-stanje: DEJAVNA
+stanje: PREMOR
 profil: A
 podrocje: CI, testi
 veja: claude/project-thread-vz5jiw
-commit: "86304e965a06"
+commit: "56ba838f4532"
 pr: ["1702", "1723", "1740"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T07:34Z
+posodobljeno: 2027-01-02T07:47Z
 prebral: 2027-01-02T07:14Z
 ---
 # Popravi nezanesljive teste v CI
@@ -18,11 +18,11 @@ Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
 
 ## Zdaj
 
-AUDIT-431 (j 2. 1. 2027 »Popravi vseh 34«, združitev brez nove kartice po pregledu in zelenih testih): PR #1751 je pregledan (»združi«, tri P3 popravljene), teče CI. Izpad ponovljen: prej 26 napak v 124 s, zdaj 1 z izbirnikom v okoli 14 s (manjše je boljše). Vzrok prvotnega klika v WebKitu (#1744) NEPREVERJENO.
+AUDIT-431: #1751 je združen 2. 1. 2027 (main 56ba838f4), pregled opravljen, tri P3 popravljene, 21 preizkusov zelenih. Isti izpad: prej 26 napak v 124 s, zdaj 1 v okoli 14 s (manjše je boljše). Vzrok prvotnega klika v WebKitu (#1744) NEPREVERJENO; ob naslednjem padcu bosta v dnevniku izbirnik in ovira. Odprtih PR-jev ta nit nima.
 
 ## Naslednji korak
 
-Ob zelenem CI squash #1751, številko PR in SHA pošlji niti revizijskega PR. 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov (cilj pod 10 %, manjše je boljše; izhodišče 54 %).
+6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši v docs/wiki/Preizkusi.md.
 
 ## Neizvedeno in znane napake
 
