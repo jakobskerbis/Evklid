@@ -3,10 +3,10 @@ nit: Razširi digitalni razred na ves Evklid
 stanje: DEJAVNA
 profil: A
 veja: claude/obhod-digitalni-razred
-commit: "1669de5326ed"
+commit: b47f9647c2d7
 pr: ["1756"]
 zacetek: 2027-01-02
-posodobljeno: 2027-01-02T08:09Z
+posodobljeno: 2027-01-02T08:36Z
 ---
 # Razširi digitalni razred na ves Evklid
 
@@ -16,11 +16,11 @@ j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu nove
 
 ## Zdaj
 
-Zaganjam Remote Control na j-jevem PC za obhod vseh 18 uporabnikov (veja claude/obhod-digitalni-razred, nova mapa).
+Ročni obhod v oblaku: Ana, Mojca, Jan (registracija, NPZ/matura, poskusni izpit, graf), Vesna (učna pot, tema, lekcija pri 200 %) pregledani; najdbe Ane in Mojce poslane j.
 
 ## Naslednji korak
 
-Sproti pošiljati najdbe po funkcijah iz sproti.md; na koncu poročilo v projektne datoteke.
+Poslati najdbe Jana in Vesne; vpisati check.js diagnozo '2-krat premajhen' v AUDIT register (review/chatgpt-audit) in UX najdbe v NACRT-UX-UI §3 prek koordinatorja; PR #1756 čaka j. Obhod z AI na j-jevem PC.
 
 ## Neizvedeno in znane napake
 
