@@ -953,7 +953,14 @@ function check(problemText, ai) {
         const sing = !fin(exact) || !fin(val) || polNaIntervalu((t) => f(env(t)), a, b);
         return { verified: false, reason: sing ? "unknown" : "wrong" };
       }
-      return { verified: compareFns((t) => f(env(t)), (t) => odvodV((u) => g(env(u)), t)), reason: "wrong" };
+      const [ff, G] = [(t) => f(env(t)), (t) => g(env(t))];
+      // AUDIT-436: odvod s končnimi diferencami ima absolutno toleranco (pri integrandu 10⁻⁹·x potrdi 0 + C) in ga pri veliki
+      // prišteti konstanti (10⁷) pokvari zaokrožitev. Tedaj odloči primerjava F(b) − F(a) s številskim integralom na kratkih
+      // odsekih, z relativno toleranco.
+      const majhen = [0.37, 1.3, 2.1, -0.8].every((t) => !fin(ff(t)) || Math.abs(ff(t)) < 1e-6);
+      if (!majhen && compareFns(ff, (t) => odvodV(G, t))) return { verified: true, reason: "wrong" };
+      const p = primitivnaNaOdsekih(ff, G); // null: premalo odsekov (konstanta 10¹⁵ pogoltne vse), brez sodbe
+      return { verified: p === true, reason: p === null ? "unknown" : "wrong" };
     }
   } catch {
     return { verified: false, reason: "error" };
@@ -1179,6 +1186,27 @@ function odvodV(f, x) {
   const d = (h) => (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
   // Richardsonova ekstrapolacija (napaka ~h⁶): cos(x⁶) pri x = 5,3 niha prehitro tudi za pet točk s h = 10⁻⁵.
   return (16 * d(5e-6) - d(1e-5)) / 15;
+}
+
+function primitivnaNaOdsekih(f, G) {
+  let tested = 0;
+  let preskocen = false;
+  for (const x of [0.37, 1.3, 2.1, -0.8, 3.7, -2.2, 0.9, 5.3]) {
+    const d = 0.01 * Math.max(1, Math.abs(x));
+    const [I, A, G0, G1] = [integrate(f, x, x + d), integrate((t) => Math.abs(f(t)), x, x + d), G(x), G(x + d)];
+    // zaokrožitev velike konstante (10⁷) je nekaj ulp od |F|; kjer je večja od sledi integrala, odsek ne pove ničesar (pregled:
+    // pri 10¹² je pogoltnila vsako napako)
+    const zaokr = 8 * Number.EPSILON * Math.max(Math.abs(G0), Math.abs(G1));
+    if (![I, A, G0, G1].every(fin)) continue;
+    // drugi pregled: pri e^(−100x) so odseki s skoraj ničelnim integrandom izpuščeni, ostali (f ≈ e⁸⁰) napake ne vidijo
+    if (zaokr > 1e-3 * A) {
+      preskocen = true;
+      continue;
+    }
+    tested++;
+    if (Math.abs(G1 - G0 - I) > 1e-6 * A + zaokr) return false;
+  }
+  return tested >= 2 && !preskocen ? true : null;
 }
 
 function compareFns(f, g) {
