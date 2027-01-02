@@ -25,14 +25,6 @@
    }
   },
   {
-   "number": 1761,
-   "title": "Zvezek: preveri korak pri zaokroženih rezultatih (AUDIT-454)",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-oq9k7t-a454"
-   }
-  },
-  {
    "number": 1760,
    "title": "docs(UX): najdbe ročnega obhoda digitalnega razreda (UX-200–221)",
    "draft": false,
@@ -274,13 +266,13 @@
   "1763": "združen 2. 1. 2027"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1756": "**spor z main**, CI zelen",
-  "1762": "**spor z main**, CI zelen"
+  "1756": "CI zelen",
+  "1762": "CI zelen"
  },
  "objavljeno": "83bff1ddcd0b",
  "neobjavljeno": [
