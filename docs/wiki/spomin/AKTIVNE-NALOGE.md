@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `8aca54ea2b`. Vsebina nazadnje spremenjena: 2027-01-02 10:05 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `8aca54ea2b`. Vsebina nazadnje spremenjena: 2027-01-02 10:07 UTC.
+
+## Popravi najpomembnejše težave v Evklidu
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md)
+- **Naročilo:** j (2. 1. 2027, kartica »Da, najpomembnejše«): popravi najdbe ročnega obhoda 2. 1. z visoko in srednjo prioriteto (AUDIT-464 diagnoza, obrazec otroka, zaklep laboratorija, glava pri 200 %, geslo v prompt() v racun.js, fokus po menjavi pogleda, spodnji …
+- **Naslednji korak:** Igre (filtri, razlaga), nastavitve videza, AUDIT-464 na ločeni veji, testi, PR
+- **Veja:** `claude/popravki-obhoda-2027-01-02` na `8f9ec8885e09`
 
 ## Prevedi cel Evklid v angleščino
 
@@ -9,13 +16,6 @@
 - **Naročilo:** Prevod vsega v angleščino: naredi, preglej, objavi danes
 - **Naslednji korak:** Počakaj, da je #1762 v main, uskladi, zelen CI, združi; PR in SHA koordinatorju in niti revizije.
 - **Veja:** `claude/project-thread-kz8mvz` na `a92e037cb17e`
-
-## Popravi najpomembnejše težave v Evklidu
-
-- **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Popravi najpomembnejše težave v Evklidu](niti/popravi-najpomembnejse-tezave-v-evklidu.md)
-- **Naročilo:** j (2. 1. 2027, kartica »Da, najpomembnejše«): popravi najdbe ročnega obhoda 2. 1. z visoko in srednjo prioriteto (AUDIT-464 diagnoza, obrazec otroka, zaklep laboratorija, glava pri 200 %, geslo v prompt() v racun.js, fokus po menjavi pogleda, spodnji …
-- **Naslednji korak:** Popravki po prioriteti, PR za pregled
-- **Veja:** `main` na `0397eae757ee`
 
 ## Razširi digitalni razred na ves Evklid
 
