@@ -262,6 +262,7 @@ Dogovori:
 - **D220** 29. 12. Vprašanje, kdo ima UI/UX. j: »Ui/ux ima profil a«. Vir: ista seja.
 - **D221** 30. 12. Trajni projektni spomin (naročilo v 14 točkah, klepet projekta 04.40 UTC). j: »Vsako moje novo trajno navodilo mora postati dostopno vsem profilom in prizadetim nitim.«; »Novejši predlog ne razveljavi starejše potrjene odločitve.«; »Razlaga koordinatorja ne sme postati moje navodilo brez ustreznega dokaza.«; »Ne obremenjuj me z dodatnimi karticami za rutinsko dokumentiranje.« Postane ADR o projektnem spominu. Vir: klepet projekta.
 - **D222** 27. 11. in 2. 12. Marža: zapre odprto vprašanje D078. Kartice: »Pravili A in B, meje AI ostanejo«, »Prag 69,5 %, meje ostanejo«, »DDV dodam, prag 69,4 %«. Meje AI in cene se niso spremenile. Vir: `docs/marza-in-sp.md` §0.
+- **D223** 2. 1. 2027 08.31–08.32 UTC (projektni klepet). j: »Mislim seznam kategorij sprememb, da ne ne sprasujes vsakic«. Kartica »Kateri seznam naj velja kot stalno pravilo, da te za te spremembe ne sprašujem več?«: »Osnovni seznam (1–4)« (priporočeno) / »Razširjeni seznam (1–6)« (»Kartic bo najmanj, nove vsebine pred objavo ne vidiš.«) / »Ostane, kot je« → j: »Razširjeni seznam (1–6)«. [K: NI priporočeno] Vir: ADR-000168.
 
 ## Štetje kartic (za SKILL.md, razdelek »Kartice«)
 

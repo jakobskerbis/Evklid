@@ -10,7 +10,7 @@ tags: [wiki/kako-delamo]
 
 > [!summary] Na kratko
 > Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica**
-> (pri preverjenem popravku kode je ni) → združitev v `main` → objava ponoči → preverjanje v živo.
+> (pri šestih vrstah iz stalnega dovoljenja in pri pospešitvah je ni) → združitev v `main` → objava ponoči → preverjanje v živo.
 
 Vsaka sprememba gre po isti poti. Podrobnosti: [Koordinacija](../koordinacija.md) in [Pregled](../pregled.md).
 
@@ -26,9 +26,9 @@ flowchart TD
   E --> F["PR: kaj, zakaj, kako preizkušeno"]
   F --> G["Prehod 1: zelen CI"]
   G --> H["Prehoda 2 in 3: neodvisna pregledovalca"]
-  H --> P{"Samo popravek kode<br/>ali pospešitev?"}
+  H --> P{"Vrsta iz stalnega dovoljenja<br/>ali pospešitev?"}
   P -->|da| J
-  P -->|"ne: videz, vsebina, cene, ljudje …"| I{"Kartica j: združi?"}
+  P -->|"ne: nov videz, nova funkcija ali lekcija, cene, ljudje …"| I{"Kartica j: združi?"}
   I -->|da| J["Združitev v main"]
   I -->|ne| E
   J --> K["Objava na Render ponoči 3–5 h"]
@@ -47,8 +47,10 @@ flowchart TD
    tipi, lekcije. Vse zeleno; ponovni poskus testa ni »čisto zeleno«.
 5. **Prehoda 2 in 3.** Dva ločena pregledovalca (agenta), ki nista pisala spremembe. Majhen popravek (do ~50 vrstic,
    nič o denarju, stroških AI, računih, osebnih podatkih, pozivu ali vsebini): en pregledovalec.
-6. **Kartica j ali ne.** Od 30. 12. 2026 preverjen popravek kode nit združi sama (B1b), prav tako čisto pospešitev (B1a).
-   Kartico potrebuje videz, vsebina, cene, plačila, vse, kar gre k ljudem, in drugo iz [Koordinacije](../koordinacija.md) §4. V dvomu kartica.
+6. **Kartica j ali ne.** Od 2. 1. 2027 nit sama združi šest vrst sprememb (B1c): napake v kodi, najdbe revizij,
+   očitne napake v vsebini, majhne napake videza, nove naloge in prevode za obstoječe teme, neopazne varnostne popravke. Kartico
+   potrebuje nov videz, nova funkcija ali lekcija, navodila inštruktorju, denar, osebni podatki in vse, kar gre k ljudem. Cel
+   seznam: [Koordinacija](../koordinacija.md) §4. V dvomu kartica.
 7. **Objava.** Od 10. 12. 2026 se `main` objavi ponoči med 3. in 5. uro; nujni popravki (`[nujno]`) takoj. Vrnitev na
    prejšnjo različico je en klik ([Posodobitve](../posodobitve.md)).
 8. **Preverjeno v živo.** Zelen CI ni dokaz za produkcijo; pri resnih napakah (P1) je potreben preizkus na evklid.app.

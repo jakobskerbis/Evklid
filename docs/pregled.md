@@ -6,7 +6,7 @@ agents read this file (see `docs/token-rules.md`). The bar each pass checks agai
 (content) and `docs/oblikovanje.md` (look).
 
 Small fixes get one reviewer instead of two (§1, last paragraph; j, 2026-11-04).
-Who may merge without a j card (verified code fix B1b, efficiency change B1a), file ownership and the done criteria: `docs/koordinacija.md`.
+Who may merge without a j card (the six groups of B1c, efficiency change B1a), file ownership and the done criteria: `docs/koordinacija.md`.
 
 The author's own checking does not count as one of the three passes. Pass 1 is automatic; passes 2
 and 3 are separate reviewer agents (Opus, or Fable for the hardest content; never Sonnet or Haiku) that did not write the change and start from a fresh context with only the diff, the
