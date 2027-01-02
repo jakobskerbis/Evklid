@@ -138,3 +138,20 @@ test("AUDIT-304: ponovljena oddaja po izgubljenem odzivu nosi isto številko pos
   for (const v of ["5", "5", "5"]) await h.submit(v); // izgubljen odziv, »Preveri« znova, nato zavestno isti odgovor
   assert.deepEqual(h.klici.telesa, [{ answer: "5", attempt: 1 }, { answer: "5", attempt: 1 }, { answer: "5", attempt: 2 }]);
 });
+
+test("AUDIT-450: polna shramba brez povezave pokaže svoje sporočilo, vnos ostane, poskus se ne porabi", async () => {
+  const odzivi = [null, { correct: true, offline: true, solution: { steps: [] } }];
+  const h = setup(() => {
+    const r = odzivi.shift();
+    if (!r) throw Object.assign(new Error("storage"), { polno: true });
+    return r;
+  });
+  await h.submit(ODGOVOR);
+  assert.equal(h.fb.innerHTML, "off.storageFull");
+  assert.doesNotMatch(h.fb.innerHTML, /correctBang|storage"/);
+  assert.equal(h.odgovorOsnutek(42), ODGOVOR);
+  assert.equal(h.finished(), false);
+  await h.submit(ODGOVOR);
+  assert.deepEqual(h.klici.telesa.map((x) => x.attempt), [1, 1]);
+  assert.match(h.fb.innerHTML, /off\.xpLater/);
+});
