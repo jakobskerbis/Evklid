@@ -312,15 +312,19 @@ function rootR(ctx, r, n, forced = false, strict = false) {
     if (forced && f.q && !f.p.isConst()) needNonneg(ctx, f.p, f.e < 0 || strict ? ">" : "≥");
   }
   if (zdruzi) {
-    needNonneg(ctx, produkt, strict ? ">" : "≥");
+    // same faktorji imenovalca (√(1/(xy))): produkt > 0 (AUDIT-461)
+    needNonneg(ctx, produkt, strict || skupaj.every((f) => f.e < 0) ? ">" : "≥");
     for (const f of skupaj) if (f.e < 0) ctx.dens.push(f.p);
   }
   let out = R(P.num(s));
   if (zdruzi) out = ops.mul(ctx, out, R(rootPow(ctx, produkt, 2, 1)));
+  // (x² − 1)^(3/2) = (x² − 1)·√(x² − 1): enak izpostavljeni eksponent pri vseh združenih faktorjih, produkt je ≥ 0
+  const skupniQ = zdruzi && skupaj.every((f) => f.q === skupaj[0].q) ? skupaj[0].q : 0;
+  if (skupniQ) out = ops.mul(ctx, out, powInt(ctx, R(produkt), skupniQ));
   for (const f of fs) {
     const ab = f.abs ? absP(ctx, f.p) : null;
     if (f.rem && !(zdruzi && skupaj.includes(f))) out = ops.mul(ctx, out, R(ab ? rootPow(ctx, ab, n, f.rem, "abs:" + pkey(f.p)) : rootPow(ctx, f.p, n, f.rem)));
-    if (f.q) {
+    if (f.q && !(skupniQ && skupaj.includes(f))) {
       const b = ab || (n % 2 === 0 && f.q % 2 && !forced ? absP(ctx, f.p) : f.p);
       out = ops.mul(ctx, out, powInt(ctx, R(b), f.q));
     }
@@ -345,7 +349,7 @@ function powQ(ctx, base, k) {
   const q = Number(k.d);
   if (Math.abs(p) > KIT.MAX_POW || q > MAX_L) throw fail("big");
   if (p < 0 && q % 2 && !base.n.isConst()) ctx.dens.push(base.n);
-  const rr = rootR(ctx, powInt(ctx, base, Math.abs(p)), q, q % 2 === 0, p < 0);
+  const rr = rootR(ctx, powInt(ctx, base, Math.abs(p)), q, false, p < 0);
   return p < 0 ? ops.div(ctx, R(ONE()), rr, false) : rr;
 }
 
@@ -456,8 +460,16 @@ function trigR(ctx, f, arg) {
 // ln r = Σ e·ℓ_f (+ eksponenti atomov e^…); domain: zapišemo pogoj f > 0
 function lnOf(ctx, r, domain = true) {
   if (r.n.zero) throw fail("domain");
-  const { sign, fs } = factorList(r);
+  let { sign, fs } = factorList(r);
   if (sign < 0) foldSign(fs);
+  // ln(x² − 1) ni ln(x + 1) + ln(x − 1): pogoj je (x + 1)(x − 1) > 0, ne x > −1 in x > 1. Več faktorjev brez znanega
+  // predznaka (vsi na prvo potenco) ostane en logaritem produkta (AUDIT-461)
+  const neznani = domain ? fs.filter((f) => !f.p.isConst() && !isNonneg(ctx, f.p) && !ctx.byName.get(f.p.vars()[0])?.kind) : [];
+  if (neznani.length >= 2 && neznani.every((f) => f.e === 1)) {
+    let produkt = ONE();
+    for (const f of neznani) produkt = produkt.mul(f.p);
+    fs = [...fs.filter((f) => !neznani.includes(f)), { p: produkt, e: 1 }];
+  }
   let out = R(new P());
   for (const { p, e } of fs) {
     const ts = p.terms();

@@ -117,10 +117,19 @@ export function limit(f, c, side = 1) {
 }
 
 function limitNaMrezi(f, c, side) {
-  const pts = [];
+  let pts = [];
   for (let k = Number.isFinite(c) ? 1 : 3; k <= 10; k++) {
     const x = Number.isFinite(c) ? c + side * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * 10 ** (k - 3); // do 10^7: dlje zaokrožitvena napaka prevlada
     pts.push(f(x));
+  }
+  // Popolno odštevanje: 1 − cos x je pri 10⁻⁸ natanko 0, zato (1 − cos x)/x⁴ tam da 0 in x/(1 − cos x) ∞ (deljenje z 0).
+  // Končne ničle ali ±∞ od 10⁻⁶ naprej za vsaj tremi pravimi vrednostmi izpustimo, z eno točko pred njimi (AUDIT-462)
+  if (Number.isFinite(c)) {
+    let z = pts.length;
+    while (z > 0 && (pts[z - 1] === 0 || pts[z - 1] === Infinity || pts[z - 1] === -Infinity)) z--;
+    const pred = pts.slice(Math.max(0, z - 3), z).map(Math.abs);
+    const raste = pred.length === 3 && pred[1] >= 5 * pred[0] && pred[2] >= 5 * pred[1]; // le ob razhajanju; šum ob konvergenci ureja odrez spodaj
+    if (z < pts.length && z >= 5 && raste && pts.slice(0, z).filter((v) => Number.isFinite(v) && v !== 0).length >= 4) pts = pts.slice(0, z - 1);
   }
   // Odštevanje skoraj enakih števil: (1 − cos x)/x² je pri 10⁻⁸ že 0, pri 10⁻⁶ šum 10⁻⁴. Ko se razlike sosednjih
   // vrednosti, ki so že majhne, spet povečajo za 10-krat, so naslednje točke šum: uporabimo le točke do najmanjše
@@ -137,7 +146,7 @@ function limitNaMrezi(f, c, side) {
         const dd = pts.slice(m + 2).map((v, j) => v - pts[m + 1 + j]);
         const r = dd.slice(1).map((v, j) => v / dd[j]);
         const realno = r.length >= 2 && r.every((x) => x >= 5) && Math.max(...r) <= 2 * Math.min(...r);
-        if (!realno && d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 2) konec = m + 2;
+        if (!realno && d[m] <= 1e-4 * Math.max(1, Math.abs(pts[m + 1])) && m >= 1) konec = m + 2;
         break;
       }
     }
@@ -153,7 +162,7 @@ function limitNaMrezi(f, c, side) {
     // 3·10⁻⁶, in le imenovalci do 6 (sicer bi 9,958295 postalo 239/24, 3,904771 pa 82/21; pregled)
     const zaokrozi = (L, napaka = null) => {
       const tol = napaka === null ? 1e-6 : Math.min(3e-6, Math.max(1e-6, 3 * napaka));
-      if (Math.abs(L - Math.round(L)) < tol) return Math.round(L);
+      if (Math.abs(L - Math.round(L)) < tol) return Math.round(L) + 0; // ne −0
       for (let q = 2; odrezano && q <= (napaka === null ? 24 : 6); q++) if (Math.abs(L - Math.round(L * q) / q) < tol) return Math.round(L * q) / q;
       return L;
     };
@@ -162,12 +171,34 @@ function limitNaMrezi(f, c, side) {
     // Richardsonova ekstrapolacija (korak se zmanjša 10-krat, napaka ~ h)
     // odrezan rep mora konvergirati relativno: x·sin(a/x) ima pri 10⁻⁴ le majhne vrednosti, ne šuma; limita 0 ostane celemu repu
     const mera = (v) => (odrezano ? Math.abs(v) : Math.max(1, Math.abs(v)));
-    if (Number.isFinite(spread) && spread <= 1e-4 * mera(last)) return rezultat(zaokrozi(last + (last - tail[tail.length - 2]) / 9));
+    // Aitken: zadnje tri vrednosti z enakomernim razmerjem razlik r (napaka ~ r^k): √x v 0 (r = 1/√10) ali le tri
+    // dobre točke pred šumom ((eˣ − e⁻ˣ − 2x)/x³); Richardson s korakom 10 velja le za r ≈ 1/10 (AUDIT-462)
+    const aitken = () => {
+      if (tail.length < 3) return null;
+      const [x0, x1, x2] = tail.slice(-3);
+      const r = (x2 - x1) / (x1 - x0);
+      if (!(r > 0 && r < 0.5)) return null;
+      // le tri točke: razmerje mora ustrezati napaki ~ h ali ~ h² (x·sin(a/x) ima po naključju kakršnokoli)
+      if (tail.length === 3 && !(Math.abs(r - 0.01) <= 0.002 || Math.abs(r - 0.1) <= 0.01)) return null;
+      if (tail.length >= 4) {
+        const r0 = (x1 - x0) / (x0 - tail[tail.length - 4]);
+        if (!(Math.abs(r0 - r) <= 0.1 * r)) return null;
+      }
+      const A = x2 - (x2 - x1) ** 2 / (x2 - x1 - (x1 - x0));
+      return Number.isFinite(A) ? [A, Math.abs((x2 - x1) * r)] : null;
+    };
+    if (Number.isFinite(spread) && spread <= 1e-4 * mera(last)) {
+      const A = aitken();
+      if (A && ((x) => x >= 0.2)((tail.at(-1) - tail.at(-2)) / (tail.at(-2) - tail.at(-3)))) return rezultat(zaokrozi(A[0], odrezano ? A[1] / Math.max(1, Math.abs(A[0])) : null));
+      return rezultat(zaokrozi(last + (last - tail[tail.length - 2]) / 9));
+    }
     if (odrezano) {
       // napaka ~ h je pri odrezanih točkah še prevelika ((eˣ − 1 − x)/x²): Richardsonove vrednosti se zbližajo hitreje
       const R = tail.slice(1).map((v, i) => v + (v - tail[i]) / 9);
       const RL = R[R.length - 1];
       if (R.length >= 3 && razpon(R.slice(-3)) <= 1e-4 * mera(RL)) return rezultat(zaokrozi(RL, Math.abs(RL - R[R.length - 2]) / Math.max(1, Math.abs(RL))));
+      const A = aitken();
+      if (A && A[1] <= 1e-6 * Math.abs(A[0]) && Math.abs(A[0] - last) <= 1e-3 * Math.abs(A[0])) return rezultat(zaokrozi(A[0], A[1] / Math.max(1, Math.abs(A[0]))));
       return null; // odrezani rep ne konvergira: kot brez odreza (x·sin(a/x))
     }
     return undefined;
