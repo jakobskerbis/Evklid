@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Prvi telegrafski kabel čez Atlantik je v petdesetih letih 19. stoletja deloval približno tri tedne. Za pozdrav kraljice Viktorije ameriškemu predsedniku, dolg 98 besed, je potreboval skoraj ves dan. Oster sunek na eni strani se je na drugi pokazal kot počasno, razlezeno naraščanje. Na ameriški strani je signale z občutljivim merilnikom spremljal William Thomson, poznejši lord Kelvin. Na britanski strani je bil samouk prepričan, da je napetost premajhna, in jo je zviševal. Pri $2000\,\mathrm V$ je kabel odpovedal.
+Prvi telegrafski kabel čez Atlantik je v petdesetih letih 19. stoletja deloval približno tri tedne. Za pozdrav kraljice Viktorije ameriškemu predsedniku, dolg 98 besed, je potreboval skoraj ves dan. Oster sunek na eni strani se je na drugi pokazal kot počasno, razlezeno naraščanje. Na ameriški strani je signale z občutljivim merilnikom spremljal William Thomson, poznejši lord Kelvin. Samouk na britanski strani je bil prepričan, da je napetost premajhna, in jo je zviševal. Pri $2000\,\mathrm V$ je kabel odpovedal.
 
 Zakaj večja napetost sunka ne naredi ostrejšega? Kaj sploh določa, kako hitro se vezje odzove? Danes enako vprašanje srečaš v laboratoriju, ko vzorec z veliko upornostjo priključiš na merilnik z metrom kabla.
 
@@ -48,7 +48,7 @@ Zberimo člene z $u$ in enačbo delimo z $\frac{1}{R_1} + \frac{1}{R_2}$:
 
 $$\frac{R_1R_2}{R_1 + R_2}\,C\,\frac{\mathrm du}{\mathrm dt} = \frac{R_2}{R_1 + R_2}\,U_0 - u$$
 
-Pred odvodom je $12\,\mathrm{M\Omega} \cdot 250\,\mathrm{pF} = 3{,}0\,\mathrm{ms}$, na desni $6{,}0\,\mathrm V - u$. Kabel ne »vidi« treh ločenih elementov. Zanj je vse skupaj en vir s $6{,}0\,\mathrm V$ in en upor z $12\,\mathrm{M\Omega}$. Napetost se iz $0$ približuje $6{,}0\,\mathrm V$ s časovno konstanto $3{,}0\,\mathrm{ms}$.
+Pred odvodom je $12\,\mathrm{M\Omega} \cdot 250\,\mathrm{pF} = 3{,}0\,\mathrm{ms}$, na desni $6{,}0\,\mathrm V - u$. Kabel ne »vidi« treh ločenih elementov. Zanj je vse skupaj en vir s $6{,}0\,\mathrm V$ in en upor z $12\,\mathrm{M\Omega}$. Napetost se iz $0$ približuje $6{,}0\,\mathrm V$. Čas $3{,}0\,\mathrm{ms}$ imenujemo **časovna konstanta** $\tau$: po njem je opravljenih $63\,\%$ poti.
 
 :::risba graf
 opis: Napetost na kablu po sklenitvi stikala, pri filmu z upornostjo {r} megaohmov. Krivulja se začne pri 0 in se približuje končni napetosti {10*r/(20+r):.2} V, narisani črtkano. Časovna konstanta je {5*r/(20+r):.2} ms.
@@ -212,7 +212,7 @@ $U_\mathrm{Th} = U_0\,\dfrac{R_2}{R_1 + R_2}$, $\quad R_\mathrm{Th} = R_3 + \dfr
 2. $\tau_1 = 8{,}0 \cdot 0{,}50 = 4{,}0$ (v $\mathrm{ms}$), torej ravno $t_1$: $u_C(t_1) = 8{,}0\,(1 - \mathrm e^{-1}) \approx 5{,}06$ (v $\mathrm V$).
 3. (b) Tik pred odprtjem v kondenzator teče $\dfrac{8{,}0 - 5{,}057}{8{,}0} \approx 0{,}368$ (v $\mathrm{mA}$). Potencial A je za padec na $R_3$ višji od $u_C$: $5{,}057 + 4{,}0 \cdot 0{,}368 \approx 6{,}53$ (v $\mathrm V$). Zato je $i_2 = \dfrac{6{,}53}{12} \approx 0{,}544$ (v $\mathrm{mA}$).
 4. Tik po odprtju je $u_C$ enaka, vir pa odklopljen. Kondenzator žene tok skozi $R_3$ in $R_2$ zaporedno: $i_2 = \dfrac{5{,}057}{16} \approx 0{,}316$ (v $\mathrm{mA}$). Tok skozi upor *skoči*, napetost kondenzatorja ne.
-5. (c) Nova časovna konstanta je $\tau_2 = 16 \cdot 0{,}50 = 8{,}0$ (v $\mathrm{ms}$). Od $t_1$ preteče $8{,}0 \cdot \ln 5{,}057 \approx 13{,}0$ (v $\mathrm{ms}$), torej je $t \approx 17{,}0\,\mathrm{ms}$.
+5. (c) Nova časovna konstanta je $\tau_2 = 16 \cdot 0{,}50 = 8{,}0$ (v $\mathrm{ms}$). Kondenzator se prazni proti $0$, razmerje začetne in iskane napetosti je $5{,}057$. Od $t_1$ zato preteče $8{,}0 \cdot \ln 5{,}057 \approx 13{,}0$ (v $\mathrm{ms}$), torej je $t \approx 17{,}0\,\mathrm{ms}$.
 6. (d) Kondenzator odda $\dfrac{1}{2} \cdot 0{,}50 \cdot 5{,}057^2 \approx 6{,}39$ (v $\mathrm{\mu J}$). Skozi $R_2$ in $R_3$ teče isti tok, zato je delež $R_2$ enak $\dfrac{12}{16}$: $W_2 = 6{,}39 \cdot 0{,}75 \approx 4{,}8$ (v $\mathrm{\mu J}$).
 7. Odgovor: $5{,}06\,\mathrm V$; $0{,}544\,\mathrm{mA}$ in $0{,}316\,\mathrm{mA}$; $17{,}0\,\mathrm{ms}$; $4{,}8\,\mathrm{\mu J}$.
 
@@ -271,7 +271,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Generator daje periodično napetost: polovico periode, $t_h$, je $10\,\mathrm V$, drugo polovico $0$; prek $0\,\mathrm V$ je kratko sklenjen in nima notranje upornosti. Priključen je na delilnik $R_1 = R_2 = 20\,\mathrm{k\Omega}$, vzporedno z $R_2$ je $C = 0{,}10\,\mathrm{\mu F}$. (a) Kakšno napetost in upornost vidi kondenzator? (b) Izpelji največjo in najmanjšo $u_C$ v ustaljenem nihanju in ju izračunaj pri $t_h = 1{,}0\,\mathrm{ms}$. (c) Kolikšni sta povprečje in razpon $u_C$ pri $t_h = 20\,\mathrm{\mu s}$? Kaj vezje tedaj dela?
+Generator brez notranje upornosti daje periodično napetost: polovico periode, $t_h$, je $10\,\mathrm V$, drugo polovico $0$ (tedaj deluje kot kratek stik). Priključen je na delilnik $R_1 = R_2 = 20\,\mathrm{k\Omega}$, vzporedno z $R_2$ je $C = 0{,}10\,\mathrm{\mu F}$. (a) Kakšno napetost in upornost vidi kondenzator? (b) Izpelji največjo in najmanjšo $u_C$ v ustaljenem nihanju in ju izračunaj pri $t_h = 1{,}0\,\mathrm{ms}$. (c) Kolikšni sta povprečje in razpon $u_C$ pri $t_h = 20\,\mathrm{\mu s}$? Kaj vezje tedaj dela?
 
 **Rešitev:**
 
@@ -280,7 +280,7 @@ Generator daje periodično napetost: polovico periode, $t_h$, je $10\,\mathrm V$
 3. Vstavimo drugo v prvo: $u_+(1 - q^2) = U_\mathrm{Th}(1 - q)$, torej
    $$u_+ = \frac{U_\mathrm{Th}}{1 + q}, \qquad u_- = \frac{U_\mathrm{Th}\,q}{1 + q}$$
 4. Pri $t_h = \tau$ je $q = \mathrm e^{-1}$: $u_+ = \dfrac{5{,}0}{1 + 0{,}3679} \approx 3{,}66$ (v $\mathrm V$) in $u_- = 3{,}655 \cdot 0{,}3679 \approx 1{,}34$ (v $\mathrm V$).
-5. (c) Povprečje $u_C$ v ustaljenem nihanju je povprečje $U_\mathrm{Th}$, torej $2{,}5\,\mathrm V$: povprečen tok v kondenzator je nič, sicer bi se naboj kopičil. Razpon je
+5. (c) Povprečje $u_C$ v ustaljenem nihanju je povprečje $U_\mathrm{Th}$, torej $2{,}5\,\mathrm V$: povprečen tok v kondenzator je nič, sicer bi se naboj kopičil. Pri $t_h \ll \tau$ je $q \approx 1 - \frac{t_h}{\tau}$, zato je razpon
    $$u_+ - u_- = U_\mathrm{Th}\,\frac{1 - q}{1 + q} \approx U_\mathrm{Th}\,\frac{t_h}{2\tau} = 5{,}0 \cdot \frac{0{,}020}{2 \cdot 1{,}0} = 0{,}050\,\mathrm V$$
 6. Odgovor: $3{,}66$ in $1{,}34\,\mathrm V$; pri hitrem preklapljanju $2{,}5\,\mathrm V$ z valovitostjo $50\,\mathrm{mV}$. Vezje *povpreči* signal, krajši od $\tau$.
 
@@ -316,7 +316,7 @@ Mislimo si dve posodi z vodo. Visoka cisterna s stalno gladino je vir. Skozi cev
 - **Napetost** je višina gladine, **naboj** prostornina vode v valju, **kapacitivnost** presek valja.
 - **Upor** je cev s peskom: pretok je sorazmeren z razliko gladin.
 - **Časovna konstanta:** širok valj in gosta cev pomenita počasno polnjenje. Bolj ko sta gladini blizu, počasnejši je tok. Od tod eksponentni zaključek.
-- **Dvakrat višja cisterna** požene dvakrat večji pretok, a mora valj napolniti dvakrat više. Čas do danega deleža je isti: to je zgodba telegrafskega kabla.
+- **Dvakrat višja cisterna** požene dvakrat večji pretok, a mora valj napolniti dvakrat više, zato je čas do danega deleža isti.
 - **Tuljava** je dolga cev brez peska, v kateri teče voda. Voda ima vztrajnost. Če ventil na koncu hipoma zapreš, tlak zraste, kot napetost ob odklopu elektromagneta.
 
 Kje primerjava odpove: naboja sta dveh predznakov, zato kondenzator nima »dna«, in pesek je dober zgled za upor le pri počasnem toku, ko je pretok sorazmeren z razliko tlakov.
@@ -334,8 +334,6 @@ Kondenzator si torej zapomni zadnjih nekaj $\tau$. Če je signal počasen, mu $u
 $$\frac{\partial u}{\partial t} = \frac{1}{R'C'}\,\frac{\partial^2u}{\partial x^2}$$
 
 To je difuzijska enačba, ista kot za prevajanje toplote. Značilni čas na razdalji $\ell$ je $R'C'\ell^2$, zato sunek ne potuje, temveč se razleze. Kvadrat dolžine, ki smo ga dobili z enim uporom in enim kondenzatorjem, ostane.
-
-**En reaktivni element, en eksponent.** Število neodvisnih začetnih napetosti kondenzatorjev in tokov tuljav je red diferencialne enačbe. Kondenzator skupaj s tuljavo da red dva in s tem možnost nihanja.
 
 ## Drugače: Uporaba v stroki
 
@@ -392,7 +390,7 @@ f: 10 - 8*exp(-x/3) | modra debelo
 ? Razvrsti korake, s katerimi po preklopu določiš tok skozi upor v vezju z enim kondenzatorjem.
 1. Iz razmer pred preklopom določi napetost na kondenzatorju.
 2. Kondenzator nadomesti z virom te napetosti in izračunaj tok skozi upor tik po preklopu.
-3. Temu začetnemu toku dodaj še tok po dolgem času (kondenzator prekinjen) in časovno konstanto (viri izklopljeni).
+3. Poleg tega začetnega toka določi še tok po dolgem času (kondenzator prekinjen) in časovno konstanto (viri izklopljeni).
 4. Vsa tri števila vstavi v eksponentni izraz.
 5. Iz dobljenega izraza izračunaj tok ob iskanem času.
 > Zvezna je $u_C$, zato je treba začeti pri njej. Tok skozi upor lahko ob preklopu skoči; njegovo začetno vrednost dobiš šele iz $u_C$.

@@ -118,8 +118,8 @@ Množiti prenosni funkciji $H_1H_2$ smemo (približno) le, če je vhodna impedan
 Vrnimo se k uganki. Posamezen filter prepusti $0{,}71$ amplitude. V skici najprej dela prvi, nato mu priključimo drugega. Pred vsakim poskusom napovej izid:
 
 - Filtra sta enaka, na izhodu ostane $0{,}33$. Kolikšna je tedaj amplituda *med* filtroma?
-- Drugi stopnji $k$-krat povečamo $R$ in $k$-krat zmanjšamo $C$. Kolikšen mora biti $k$, da izhod zaokroženo doseže $0{,}50$?
-- Med enaka filtra vstavimo ojačevalnik z ojačenjem $1$.
+- Drugi stopnji $k$-krat povečamo $R$ in $k$-krat zmanjšamo $C$, zato je njena impedanca $k$-krat večja. Kolikšen mora biti $k$, da izhod zaokroženo doseže $0{,}50$?
+- Med enaka filtra vstavimo ojačevalnik z ojačenjem $1$. Koliko ostane na izhodu?
 
 :::skica dva-filtra/filtra
 opis: Interaktivna skica. Dva filtra RC zapored pri omega RC enako 1; graf kaže osem period vhoda, napetosti med filtroma in izhoda. Prvi filter sam prepusti 0,71 amplitude. Ko mu priključimo enakega, napetost med njima pade na 0,47, na izhodu ostane 0,33 in ne 0,50. Učenec veča impedanco druge stopnje: pri desetkratni je izhod 0,48, pri petdesetkratni se zaokroži na 0,50. Z idealnim vmesnim ojačevalnikom je izhod 0,50.
@@ -158,7 +158,7 @@ Pazi, kateri čas je to: *amplituda* pojema kot $\mathrm e^{-t/(2\tau_E)}$, tore
 Ozka črta pomeni dolgo zvonjenje. Tako lahko $Q$ izmeriš dvakrat: iz širine krivulje ali iz pojemanja po izklopu. Enako zvezo med širino in življenjskim časom srečaš pri naravni širini spektralnih črt.
 
 :::premisli
-S filtrom želiš izločiti eno samo frekvenco iz zelo ozkega pasu, meritev pa mora biti hitra. Zakaj ne moreš imeti obojega?
+Zelo ozek resonančni filter je uglašen na frekvenco signala. Signal vklopimo. Zakaj amplitude na izhodu ne smeš odčitati takoj? Je kriva slaba izdelava filtra?
 ---
 Ozek pas $\Delta\omega$ pomeni velik $Q$ in zato dolgo pojemanje, $\tau_E = 1/\Delta\omega$. Tudi ob vklopu se nihanje šele vzpostavlja, amplituda s časom $2\tau_E$. Dokler ne mine več takih časov, izhod ne kaže ustaljene vrednosti. To ni pomanjkljivost elementov, saj velja za vsak tak krog.
 :::
@@ -229,7 +229,7 @@ $Z = \dfrac{U}{I} = R_0 + R_L + \mathrm j\omega L$, $\quad \omega_0 = \dfrac{1}{
 
 ### Primer 4 – zdaj ti: uganka z začetka
 
-Dva enaka filtra RC sta vezana drug za drugim, brez ojačevalnika vmes. Pri frekvenci motnje je $\omega RC = 1$. Kolikšen del amplitude pride skozi?
+Dva enaka filtra RC sta vezana drug za drugim, brez ojačevalnika vmes. Pri frekvenci motnje je $\omega RC = 1$. Izmerjeno razmerje $0{,}33$ že poznaš. Zdaj ga izračunaj.
 
 **Podatki:** $\omega RC = 1$, torej $Z_C = -\mathrm jR$ v obeh stopnjah
 **Iščemo:** $|H|$ obeh stopenj skupaj

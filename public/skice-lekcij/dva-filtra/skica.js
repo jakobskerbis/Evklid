@@ -42,7 +42,7 @@ const potek = (k) => {
 };
 
 const VPR = {
-  enaka: "filtra sta enaka, na izhodu ostane 0,33. Kolikšen del vhodne amplitude bo med njima?",
+  enaka: "filtra sta enaka, po priključitvi je na izhodu 0,33. Kolikšen del vhodne amplitude je tedaj med njima?",
   velika: "kolikokrat večjo impedanco naj ima druga stopnja, da bo izhod zaokroženo 0,50?",
   ojac: "kolikšen del bo na izhodu, če je med enakima filtroma ojačevalnik z ojačenjem 1?",
 };
