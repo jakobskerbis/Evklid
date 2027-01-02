@@ -2686,7 +2686,7 @@ const LINEARNE = [
             hint: "Reši neenačbo, nato poišči ustrezno celo število ob krajišču. Pazi, ali je krajišče rešitev.",
             data: { given: GIV(`${p}(x ${sg(q)})`, RHS), find: [up ? "x_{\\min}" : "x_{\\max}"] },
             formula: FN,
-            solution: `$${p}x ${sg(p * q)} ${REL[rel]} ${RHS}$\n$${lin([A], ["x"])} ${REL[rel]} ${R}$\n${divLine(A)}\n$x ${REL[relR]} ${qT(R, A)}$${ed === 1 ? "" : ` \\approx ${tx(roundHalfUp(e, 2))}`}\n${up ? "Najmanjše" : "Največje"} celo število v $${ivT(relR, R, A)}$ je $${ans}$.`,
+            solution: `$${p}x ${sg(p * q)} ${REL[rel]} ${RHS}$\n$${lin([A], ["x"])} ${REL[rel]} ${R}$\n${divLine(A)}\n$x ${REL[relR]} ${qT(R, A)}${ed === 1 ? "" : ` ${100 % ed ? "\\approx" : "="} ${tx(roundHalfUp(e, 2))}`}$\n${up ? "Najmanjše" : "Največje"} celo število v $${ivT(relR, R, A)}$ je $${ans}$.`,
           };
         }
         if (t === 2) {
@@ -2744,9 +2744,12 @@ const LINEARNE = [
         if (cHi < cLo) return null;
         const C = r.int(cLo, cHi);
         const lim = (C - base) / per;
+        // Točna meja: neskončno decimalko zapišemo z ulomkom (AUDIT-430).
+        const limZ = roundHalfUp(lim, 3);
+        const meja = Math.abs(lim - limZ) < 1e-9 ? tx(limZ) : `${qT(...fr(10 * (C - base), Math.round(10 * per)))} \\approx ${tx(limZ)}`;
         const who = name(r);
         return {
-          text: `Mobilni paket stane $${eur(base)}\\ \\text{€}$ na mesec, vsak dodatni gigabajt prenosa pa $${eur(per)}\\ \\text{€}$. ${who} želi, da mesečni račun ne preseže $${eur(C)}\\ \\text{€}$. Največ koliko dodatnih gigabajtov lahko porabi?`,
+          text: `Mobilni paket stane $${eur(base)}\\ \\text{€}$ na mesec, vsak dodatni gigabajt prenosa pa $${eur(per)}\\ \\text{€}$. ${who} želi, da mesečni račun ne preseže $${eur(C)}\\ \\text{€}$. Največ koliko celih dodatnih gigabajtov lahko porabi?`,
           answer: num(maxN, null, [
             { value: Math.floor(C / per), why: "Od zneska najprej odštej mesečno naročnino." },
             { value: Math.ceil(lim - 1e-9) === maxN ? maxN + 1 : Math.ceil(lim - 1e-9), why: "Rezultat zaokroži navzdol: z enim gigabajtom več bi račun presegel mejo." },
@@ -2754,7 +2757,7 @@ const LINEARNE = [
           hint: "Za $x$ gigabajtov je račun $" + eur(base) + " + " + eur(per) + "x$. Ta mora biti manjši ali enak meji.",
           data: { given: [`n = ${eur(base)}\\ \\text{€}`, `k = ${eur(per)}\\ \\text{€/GB}`, `C = ${eur(C)}\\ \\text{€}`], find: ["x_{\\max}"] },
           formula: "n + kx \\le C",
-          solution: `$${eur(base)} + ${eur(per)}x \\le ${eur(C)}$\n$${eur(per)}x \\le ${eur(cl(C - base))}$\n$x \\le ${tx(roundHalfUp(lim, 3))}$\nNajveč $${maxN}$ GB.`,
+          solution: `$${eur(base)} + ${eur(per)}x \\le ${eur(C)}$\n$${eur(per)}x \\le ${eur(cl(C - base))}$\n$x \\le ${meja}$\nNajveč $${maxN}$ GB.`,
         };
       }
       if (level === 2) {

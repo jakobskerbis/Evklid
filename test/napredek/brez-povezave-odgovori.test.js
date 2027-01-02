@@ -238,3 +238,32 @@ test("AUDIT-291: ista naloga v dveh zavihkih: enak odgovor drugega ne izbriše n
   v2(`tasks/${t.id}/answer`, { answer: "987655" });
   assert.deepEqual(o.vrsta()[0].more, prej.more, "enako dolg napačen popravek drugega zavihka pravilnega ne zamenja");
 });
+
+test("AUDIT-450: ob polni shrambi odgovor ne dobi sodbe; ko je prostor, šteje kot prvi poskus", async () => {
+  const o = await okolje();
+  const shrani = localStorage.setItem;
+  const polna = (v) => (localStorage.setItem = v ? () => { throw new DOMException("poln", "QuotaExceededError"); } : shrani);
+  try {
+    const t = o.nova();
+    polna(true);
+    for (let i = 0; i < 4; i++) assert.throws(() => o.odgovori(t, o.prav(t)), (e) => e.polno === true);
+    assert.equal(o.vrsta().length, 0);
+    polna(false);
+    assert.equal(o.odgovori(t, o.prav(t)).correct, true);
+    await o.sync();
+    assert.deepEqual({ ...o.vrstica(t) }, { attempts: 1, hint_used: 0, solved: 1, first_try_correct: 1 });
+
+    // Popravek ob polni shrambi: prvi odgovor ostane v vrsti, popravek šteje šele, ko je shranjen.
+    const s = o.nova();
+    assert.equal(o.odgovori(s, NAPACEN).correct, false);
+    polna(true);
+    assert.throws(() => o.odgovori(s, o.prav(s)), (e) => e.polno === true);
+    assert.ok(!("more" in o.vrsta()[0]));
+    polna(false);
+    assert.equal(o.odgovori(s, o.prav(s)).correct, true);
+    await o.sync();
+    assert.deepEqual({ ...o.vrstica(s) }, { attempts: 2, hint_used: 1, solved: 1, first_try_correct: 0 });
+  } finally {
+    polna(false);
+  }
+});

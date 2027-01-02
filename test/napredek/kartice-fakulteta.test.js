@@ -57,7 +57,7 @@ for (const sifrirano of [false, true])
       store.cards.review(stara, k.id, true);
       store.db.prepare("UPDATE flashcards SET norm = ? WHERE id = ?").run(blindIndex(stariKljuc(f)), k.id);
     }
-    store.db.prepare("DELETE FROM kv WHERE key = 'kartice_norm_fakulteta'").run();
+    store.db.prepare("DELETE FROM kv WHERE key = 'kartice_norm_crke'").run();
     const brezKljuca = () => store.db.prepare("SELECT id, front, back, box, due, reviews, lapses, last_review FROM flashcards WHERE student_id = ? ORDER BY id").all(stara).map((r) => ({ ...r }));
     const pred = brezKljuca();
     store.db.close();
@@ -89,7 +89,7 @@ test("AUDIT-383: neberljiva kartica ne ustavi zagona; ko se ključ vrne, se prer
   const sid = store.createStudent("Ana", {}).id;
   dodaj(store, sid, "4!");
   store.db.prepare("UPDATE flashcards SET norm = ?").run(blindIndex("4"));
-  store.db.prepare("DELETE FROM kv WHERE key = 'kartice_norm_fakulteta'").run();
+  store.db.prepare("DELETE FROM kv WHERE key = 'kartice_norm_crke'").run();
   store.db.close();
   process.env.EVKLID_DATA_KEY = crypto.randomBytes(32).toString("base64");
   openDb(file).db.close();

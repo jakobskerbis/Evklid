@@ -9,12 +9,12 @@ tags: [wiki/zgodovina]
 [Domov](Domov.md) › Zgodovina
 
 > [!summary] Na kratko
-> - Kronika **167** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
-> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **138**, NADOMEŠČENO: **21**, PREKLICANO: **1**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
+> - Kronika **168** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
+> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **139**, NADOMEŠČENO: **21**, PREKLICANO: **1**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
 > - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:57 UTC, odtis virov `4e69adbd03`.
+> Vir: 168 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2027-01-02 08:38 UTC, odtis virov `b6c5a45300`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Datum ni znan
@@ -22,6 +22,12 @@ tags: [wiki/zgodovina]
 | Datum | Odločitev | Stanje |
 |---|---|---|
 | NEPREVERJENO | [ADR-000150](odlocitve/ADR-000150.md) Brezplačni paket je brez oglasov | VELJAVNO |
+
+## Januar 2027
+
+| Datum | Odločitev | Stanje |
+|---|---|---|
+| 2. 1. 2027 | [ADR-000168](odlocitve/ADR-000168.md) Stalno dovoljenje: šest vrst sprememb gre brez kartice | VELJAVNO |
 
 ## December 2026
 

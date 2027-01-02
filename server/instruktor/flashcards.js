@@ -21,11 +21,32 @@ const clean = (s, max) =>
     .slice(0, max);
 // Klicaj na koncu je fakulteta (4!, x²!, (2+3)!, $4$!, n!, \pi!), če stoji za številko, zaklepajem, koncem formule ali eno
 // samo črko oziroma ukazom TeX; sicer ločilo.
-const FAKULTETA = /([\p{N})\]}$|]|\\[a-z]+|(?<!\p{L})\p{L}) ?(!+)$/u;
-// Ključ za podvojene kartice: male črke, brez ločil na koncu in odvečnih presledkov. Fakulteta ostane, ker sta »4!« in »4«
+const FAKULTETA = /([\p{N})\]}$|]|\\[A-Za-z]+|(?<!\p{L})\p{L}) ?(!+)$/u;
+// Velikost črk loči enote, oznake in formule (»1 mW« in »1 MW«, »v« in »V«, »Co« in »CO«), zato tam ostane (AUDIT-445):
+// velika črka sredi besede, beseda do dveh črk, ki ne začne povedi (»Aa« in »aa«), genotip (»Aabb«), kratka enota za številom (»5 Mg«), enote
+// Mg, Mm, Ms, Pg, Pm, Ps in ukaz TeX (»\Delta«).
+// Začetnica navadne besede in vprašanje, napisano samo z velikimi črkami, ne štejeta.
+const BESEDA = /(\\)?(?<!\p{L})\p{L}+/gu;
+function maleCrke(s) {
+  if (!/\p{Ll}/u.test(s) && /\p{Lu}{4}/u.test(s)) return s.toLowerCase();
+  return s.replace(BESEDA, (b, tex, i) => {
+    const pred = s.slice(Math.max(0, i - 16), i);
+    const ob = /[\d⁰¹²³⁴-⁹][\s\\,;~$}]*(?:\\(?:mathrm|text|rm)\s?\{?)?$/.test(pred);
+    if (ob && /^[mcdhkM]?L$/.test(b)) return b.replace("L", "l"); // liter: »1 L« in »1 l« sta isto
+    const ostane =
+      tex ||
+      /\p{Lu}/u.test(b.slice(1)) ||
+      (b.length <= 2 && !(/(?:^|[.?!]\s*)$/.test(pred) && /^\s+\p{L}/u.test(s.slice(i + 1)))) ||
+      /^(?:Mg|Mm|Ms|Pg|Pm|Ps)$/.test(b) ||
+      /^(?:(\p{L})\1){2,}$/iu.test(b) ||
+      (b.length <= 3 && ob);
+    return ostane ? b : b.toLowerCase();
+  });
+}
+// Ključ za podvojene kartice: male črke (maleCrke), brez ločil na koncu in odvečnih presledkov. Fakulteta ostane, ker sta »4!« in »4«
 // različni vprašanji (AUDIT-383).
 export const normCard = (front) => {
-  let s = clean(front, FRONT_MAX).toLowerCase().replace(/\s+/g, " ").trim();
+  let s = maleCrke(clean(front, FRONT_MAX)).replace(/\s+/g, " ").trim();
   for (;;) {
     s = s.replace(/[\s.?:;…]+$/, "");
     if (FAKULTETA.test(s)) return s.replace(FAKULTETA, "$1$2");
@@ -34,22 +55,23 @@ export const normCard = (front) => {
   }
 };
 
-// Enkratni preračun ključev kartic, shranjenih pred AUDIT-383 (»4!« je imela ključ »4«): teče ob odprtju baze, pred prvim
-// novim vpisom. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo. Če ima učenec isto kartico že dvakrat (menjava
-// ključa šifriranja), druga dobi ključ s svojo številko, kot v encryptionSteps (server/varnost/zasebnost.js). Neberljive
+// Enkratni preračun ključev kartic, shranjenih pred AUDIT-445 (»1 MW« je imela ključ »1 mw«) ali pred AUDIT-383 (»4!« je
+// imela ključ »4«): teče ob odprtju baze, pred prvim novim vpisom. Spremeni samo norm; vprašanje, odgovor in razpored ostanejo.
+// Če ima učenec isto kartico že dvakrat (menjava ključa šifriranja), druga dobi ključ s svojo številko, kot v encryptionSteps (server/varnost/zasebnost.js). Neberljive
 // kartice (ključ šifriranja manjka) pusti in poskusi ob naslednjem zagonu. Po vrnitvi na starejšo različico kode pred novo
-// objavo izbriši vrstico kv »kartice_norm_fakulteta«, da se preračunajo tudi vmes dodane kartice.
+// objavo izbriši vrstico kv »kartice_norm_crke«, da se preračunajo tudi vmes dodane kartice.
 export function preracunajKljuceKartic(db) {
-  if (db.prepare("SELECT 1 FROM kv WHERE key = 'kartice_norm_fakulteta'").get()) return 0;
+  if (db.prepare("SELECT 1 FROM kv WHERE key = 'kartice_norm_crke'").get()) return 0;
   const upd = db.prepare("UPDATE OR IGNORE flashcards SET norm = ? WHERE id = ?");
   let n = 0;
   let neberljivih = 0;
   for (const { id, front } of db.prepare("SELECT id, front FROM flashcards").all()) {
     const f = unseal(front, null);
+    const k = f === null ? "" : normCard(f);
     if (f === null) neberljivih++;
-    else if (normCard(f).endsWith("!")) n += Number(upd.run(blindIndex(normCard(f)), id).changes || upd.run(blindIndex(`${normCard(f)}#${id}`), id).changes);
+    else if (k.endsWith("!") || k !== k.toLowerCase()) n += Number(upd.run(blindIndex(k), id).changes || upd.run(blindIndex(`${k}#${id}`), id).changes);
   }
-  if (!neberljivih) db.prepare("INSERT OR IGNORE INTO kv (key, value) VALUES ('kartice_norm_fakulteta', datetime('now'))").run();
+  if (!neberljivih) db.prepare("INSERT OR IGNORE INTO kv (key, value) VALUES ('kartice_norm_crke', datetime('now'))").run();
   return n;
 }
 

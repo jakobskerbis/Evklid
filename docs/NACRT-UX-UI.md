@@ -67,7 +67,7 @@ Odločitve j 1. 12. 2026 (kartica po reviziji poti člana pilota, predlogih slog
   3. En števec »Danes ponovi: N« namesto »Ponavljanje« in »Kartice«; načini učenja višje na Učni poti. Razmiki ponavljanja (`server/progress.js`, `server/flashcards.js`) so učna logika: kartica j.
   4. Tablica ležeče: kalkulator iz naloge ob nalogi (s sejo kalkulatorja); povezava za preskok (13 postankov Tab na računalniku); zavihki tipkovnice ≥ 44 px (UX-158); besedilo pri 200 %; gumb »Piši« brez imena (AUDIT-174, seja kalkulatorja).
   5. Vzorčna naloga brez računa (j, 12. 12., kartica v koordinacijski niti profila B; po prvem tednu pilota, ne prej): novinec na naslovnici reši vzorčno nalogo brez računa; ko inštruktor (AI) ni dosegljiv, se ponudi vaja iz iste teme, že vpisani postopek ostane. Iz neodvisne ocene 12. 12. Načrt in PR na kartici j.
-- **Veje:** seja UI/UX sme vzporedne PR-je odpirati z dodatnih vej (`-2`, `-3` …); vsak PR posebej na kartici j.
+- **Veje:** seja UI/UX sme vzporedne PR-je odpirati z dodatnih vej (`-2`, `-3` …); nov videz ali funkcija na kartici j, majhna napaka videza brez nje (od 2. 1. 2027, [Koordinacija](koordinacija.md) §4).
 
 Odprto:
 - PR 3 ostanek: gumbi z izbiro odgovora, ki so samo formula (Vadba za izpit), nimajo imena (`button-name`); potreben je izgovor formul v slovenščini.
@@ -260,7 +260,7 @@ Pred vsakim PR-jem j dobi opis z namenom, obsegom, tveganji in pričakovanim uč
   - `scripts/preveri-aplikacijo.cjs` spreminjajo #1036, #1050, #1071, #1077 in #1078.
 - **Kalkulator** (`public/graph/*`, `vnos-formul.js`, `predogled-vnosa.js` …): ugotovitve se vpišejo v `docs/revizija/register.md` (veja `review/chatgpt-audit`). Teh datotek ta sklop ne spreminja.
 - **Inštruktor:** prompt in strežniški del ostaneta drugemu profilu. Preden se PR 1 dotakne `public/okna.js`, se uskladimo v #539.
-- **Delo agentov:** vsako spremembo piše en agent v svoji veji in svojem delovnem drevesu; od 1. 12. 2026 (j) je več vej hkrati dovoljeno (`-2`, `-3` …), vsaka s svojim PR in kartico j. Pregledovalci delajo ločeno (samo branje, ločen kontekst). Simulirane vloge se ne predstavljajo kot neodvisni pregledi.
+- **Delo agentov:** vsako spremembo piše en agent v svoji veji in svojem delovnem drevesu; od 1. 12. 2026 (j) je več vej hkrati dovoljeno (`-2`, `-3` …), vsaka s svojim PR (kartica j po [Koordinaciji](koordinacija.md) §4). Pregledovalci delajo ločeno (samo branje, ločen kontekst). Simulirane vloge se ne predstavljajo kot neodvisni pregledi.
 
 ## 7. Metodologija ocenjevanja (PR 7)
 
