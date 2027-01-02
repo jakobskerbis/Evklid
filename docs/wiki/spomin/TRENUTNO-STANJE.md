@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:32 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `5ba1eaea6b`. Vsebina nazadnje spremenjena: 2027-01-02 08:36 UTC.
 
 - **Niti z zapisom:** 13, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 7 (manjše je boljše, cilj 0).
@@ -17,8 +17,8 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Ročni obhod v oblaku: Ana, Mojca, Jan (registracija, NPZ/matura, poskusni izpit, graf), Vesna (učna pot, tema, lekcija pri 200 %) pregledani; najdbe Ane in Mojce poslane j. | Poslati najdbe Jana in Vesne; vpisati check.js diagnozo '2-krat premajhen' v AUDIT register (review/chatgpt-audit) in UX najdbe v NACRT-UX-UI §3 prek koordinatorja; PR #1756 čaka … | 2027-01-02 08:36Z |
 | [Koordinator profila B](niti/koordinator-profila-b.md) | DEJAVNA | #1728 in #1758 čakata CI; linearna-vezja in izmenicni-tok: študentsko branje; rentgenska-difrakcija in fononi: pisanje | združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej | 2027-01-02 08:32Z |
-| [Razširi digitalni razred na ves Evklid](niti/razsiri-digitalni-razred-na-ves-evklid.md) | DEJAVNA | Zaganjam Remote Control na j-jevem PC za obhod vseh 18 uporabnikov (veja claude/obhod-digitalni-razred, nova mapa). | Sproti pošiljati najdbe po funkcijah iz sproti.md; na koncu poročilo v projektne datoteke. | 2027-01-02 08:09Z |
 | [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md) | PREMOR | AUDIT-438/421/440/451 ZDRUŽENE: PR #1754 squash 46ba6f2b (21/21, pregled + ponovni pregled OK); SHA poslan niti revizije. Predlagani v register: cal=4,184 J (kalkulator), … | Čakam novo nalogo; odprto: j kartica spor na tabli (združi/kopija), 8 najdb AUDIT-305 neskončne table čaka. | 2027-01-02 08:03Z |
 | [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md) | PREMOR | AUDIT-431: #1751 je združen 2. 1. 2027 (main 56ba838f4), pregled opravljen, tri P3 popravljene, 21 preizkusov zelenih. Isti izpad: prej 26 napak v 124 s, zdaj 1 v okoli 14 s … | 6. 1. 2027 ob 9:00 ponovi meritev ponovitev testov na PR-jih, združenih po #1702 (cilj pod 10 %, manjše je boljše; izhodišče 54 %), poglej nočne teke WebKita (#1744), izid zapiši … | 2027-01-02 07:47Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | j 2. 1.: »Popravi vseh 34« (AUDIT-420–453). Moja PR #1752 (Vadnica) in #1753 (ustno, angleške strani, kartice, polna shramba) v neodvisnem pregledu; ostale najdbe popravljajo … | Popravki po pregledu, združitev ob zelenih testih brez kartice, po nočni objavi preverjanje na evklid.app in ZAKLJUČENO v registru. | 2027-01-02 07:36Z |
@@ -33,15 +33,15 @@
 
 ## Zadnje odločitve
 
+- 25. 11. 2026 [ADR-000068](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000068.md) Odobren načrt ni odobrena koda; odobrena koda ni odobrena združitev
+- 30. 12. 2026 [ADR-000144](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000144.md) Manj kartic: preverjen popravek kode se združi brez kartice
+- 1. 12. 2026 [ADR-000083](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000083.md) Vsaka odločitev gre na kartico
+- 2. 1. 2027 [ADR-000168](cakajo/ADR-000168.md) Stalno dovoljenje: šest vrst sprememb gre brez kartice
 - 30. 12. 2026 [ADR-000167](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000167.md) Prevod v angleščino gre na evklid.app takoj po združitvi, brez čakanja na noč
 - 30. 12. 2026 [ADR-000163](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami
 - 30. 12. 2026 [ADR-000165](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000165.md) Za prevod v angleščino omejitev pomočnikov ne velja
 - 30. 12. 2026 [ADR-000164](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000164.md) Prevod celega Evklida v angleščino je prednostna naloga
 - 24. 12. 2026 [ADR-000139](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000139.md) Sedanji videz in navigacija ostaneta
 - 30. 12. 2026 [ADR-000162](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000162.md) Popraviti šest najslabših testov in zastoje pri namestitvi brskalnikov v CI
-- 30. 12. 2026 [ADR-000161](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000161.md) Najdbo P0 ali P1 zapre neodvisen pregledovalec, ne ChatGPT
-- 26. 11. 2026 [ADR-000160](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine
-- 26. 11. 2026 [ADR-000159](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev
-- 26. 11. 2026 [ADR-000158](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo
 
 Podrobno: [aktivne naloge](AKTIVNE-NALOGE.md), [blokade](BLOKADE.md), [odprte odločitve](ODPRTE-ODLOCITVE.md), [opozorila](OPOZORILA.md); [veljavna navodila](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/Navodila.md), [začni tukaj](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/spomin/ZACNI-TUKAJ.md).
