@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: B
 podrocje: fakultetne lekcije s skicami in viri, Lean za te lekcije, 3D, zvestoba jedra, pregled stanja profila B
 veja: claude/fakultetne-lekcije-4
-commit: "3003911e42e8"
-pr: ["#1725", "#1726", "#1728"]
+commit: e25d8b903b30
+pr: ["1725", "1726", "1728", "1758"]
 zacetek: 2026-12-31
-posodobljeno: 2027-01-02T07:15Z
+posodobljeno: 2027-01-02T08:32Z
 prebral: 2027-01-02T07:14Z
 ---
 # Koordinator profila B
@@ -18,14 +18,15 @@ Najprej do konca pokrij fiziko na UL FMF (j, 29. 12. 2026)
 
 ## Zdaj
 
-#1728 (AUDIT-371, zaokroževanja): drugi neodvisni pregled; kvantni-plini in kristalne-strukture: neodvisni pregled; linearna-vezja in izmenicni-tok: skici narejeni
+#1728 in #1758 čakata CI; linearna-vezja in izmenicni-tok: študentsko branje; rentgenska-difrakcija in fononi: pisanje
 
 ## Naslednji korak
 
-#1728: uskladi z main, angleški prevodi, kartica j; štiri lekcije: pregled, študentsko branje, angleški prevod, objava brez kartice; para 10 in 11
+združi #1728 (kartica j) in #1758 (fizika brez kartice); angleški prevod in objava para 12; par 10 naprej
 
 ## Odobritve
 
+- 2027-01-02 08:32Z: j, kartica 2. 1. 2027: #1728 »Združi, ko je zelen«
 - 2026-12-31 05:00Z: j, kartica 31. 12. 2026: #1726 »Združi, ko je zelen«; AUDIT-371 »Popravi« (združitev na svoji kartici)
 
 ## Opravljeno
