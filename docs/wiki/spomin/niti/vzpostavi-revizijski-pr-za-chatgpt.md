@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
 veja: claude/project-thread-onj59l-n539-ostanek
-commit: "285c52657cb3"
+commit: "2ddd180944f6"
 pr: ["1697", "1696", "1701", "1708", "1715", "1718", "1745", "1746", "1749"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-02T11:09Z
+posodobljeno: 2027-01-02T11:59Z
 prebral: 2027-01-02T08:03Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,11 +18,11 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-Vseh 34 popravkov AUDIT-420–453 je v main (#1751, #1752, #1754, #1755, #1757). #1764 (AUDIT-459, 460, 465) je pregledan in zelen, čaka na konec vrste združitev.
+Vseh 34 popravkov AUDIT-420–453 in tudi 454, 456–463, 465 je v main (#1764 = b5956491). Paket Pro: novega dela do preklica ne začenjam, nove najdbe samo v register.
 
 ## Naslednji korak
 
-3. 1. ob 6.37 preverjanje na evklid.app in ZAKLJUČENO v registru; združitev #1764 za #1760; register za 454–458 in 461–464, ko lastniki združijo.
+3. 1. ob 6.37 preverjanje na evklid.app, ZAKLJUČENO v registru, novi komentarji ChatGPT v register. Čakajo: 455 (PR kalkulatorja), 464, 466–468.
 
 ## Čaka j
 
