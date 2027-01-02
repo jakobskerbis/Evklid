@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija.md
-sha256: 8f1eb427f2ee036426126bf2f7c8b4c05065f4a355e6790814ee10d1a3e354b8
+sha256: 9792bfc40a5298ce740847644b8fea8d526171d36be752e64eec7163ba22a2d0
 Model: L v i in P v y sta Lagrangeov bazni in interpolacijski polinom (Mathlib `Lagrange.basis`) za vozle v₀, …, vₙ, `lin` premica skozi dve točki, S vsota
 kvadratov, NS normalni sistem, k₀ in k₁ koeficienta po formulah lekcije. f⁽ᵏ⁾ na [a; b] je `iteratedDerivWithin` (na robu enostranski odvod), »(n+1)-krat zvezno
 odvedljiva na [a; b]« je `ContDiffOn`. »Največja napaka« v Rungejevi tabeli je supremum na [−1; 1], dokazan na natančnost zapisa. Približki »≈« so meje
@@ -2084,7 +2084,7 @@ theorem n2_odgovor : |((9.86 - 9.81) / 9.81 * 100 : ℝ) - 0.5| < 0.05 := by nor
 
 /-- Naloga 3 (a): polinom stopnje največ 7 zadene vseh osem meritev, vsota kvadratov je 0 za poljubne vrednosti.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#naloga-3-osem-dni
-besedilo: »zato je $n = 7$ in polinom sedme stopnje zadene vseh osem meritev.« -/
+besedilo: »zato je $n = 7$ in polinom največ sedme stopnje zadene vseh osem meritev.« -/
 theorem n3 (v : Fin (7 + 1) → ℝ) (hv : Function.Injective v) (y : Fin (7 + 1) → ℝ) :
     (P v y).natDegree ≤ 7 ∧ (∀ i, (P v y).eval (v i) = y i) ∧ ∑ i, (y i - (P v y).eval (v i)) ^ 2 = 0 :=
   have h := fun i => (v_vozlih v y hv i).2.2

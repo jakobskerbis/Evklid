@@ -18,7 +18,7 @@ const enakaRazmerja = (n) => Array.from({ length: n - 1 }, (_, i) => PA * (PB / 
 // Prvi poskus so enaki koraki tlaka, da ima učenec kaj izboljšati; pri dveh stopnicah vmesni tlak iz lekcije.
 const zacetni = (n) => (n === 2 ? [4] : n <= ROCNO ? Array.from({ length: n - 1 }, (_, i) => round(10 * (PA - ((PA - PB) * (i + 1)) / n)) / 10) : enakaRazmerja(n));
 /** Zunanji tlaki vseh stopnic → oddano delo pri razširjanju in prejeto delo pri vrnitvi. */
-const delo = (tlaki) => {
+export const delo = (tlaki) => {
   let oddano = 0;
   let vrnitev = 0;
   for (let i = 1; i < tlaki.length; i++) {
@@ -26,6 +26,17 @@ const delo = (tlaki) => {
     vrnitev += NRT * (tlaki[i - 1] / tlaki[i] - 1);
   }
   return { oddano, vrnitev };
+};
+
+/**
+ * Vmesni tlaki po spremembi števila stopnic. Izbrana enaka razmerja ostanejo; tudi sicer dodana stopnica nikoli ne
+ * pokaže manj oddanega ali več vloženega dela kot prej: če bi ga privzeti tlaki, začnemo z enakimi razmerji.
+ */
+export const noviTlaki = (p, n, razmerja) => {
+  if (razmerja) return enakaRazmerja(n);
+  const novi = zacetni(n);
+  const [a, b] = [p, novi].map((t) => delo([PA, ...t, PB]));
+  return n > p.length + 1 && (b.oddano < a.oddano || b.vrnitev > a.vrnitev) ? enakaRazmerja(n) : novi;
 };
 
 export const SKICE = {};
@@ -40,6 +51,7 @@ SKICE.stopnice = (root) => {
 
   let n = 2;
   let p = zacetni(n);
+  let razmerja = false; // učenec je izbral enaka razmerja in tlakov potem ni premikal
   let nazaj = false;
 
   const H = 300;
@@ -117,6 +129,7 @@ SKICE.stopnice = (root) => {
   const nastavi = (i, tlak) => {
     const zg = (p[i - 1] ?? PA) - RAZMIK;
     const sp = (p[i + 1] ?? PB) + RAZMIK;
+    razmerja = false;
     p[i] = min(zg, max(sp, round(tlak * 10) / 10));
     slika();
   };
@@ -167,11 +180,12 @@ SKICE.stopnice = (root) => {
 
   drs.addEventListener("input", () => {
     n = N[+drs.value];
-    p = zacetni(n);
+    p = noviTlaki(p, n, razmerja);
     rocaji();
     slika();
   });
   gumb("razmerja").addEventListener("click", () => {
+    razmerja = true;
     p = enakaRazmerja(n);
     slika();
   });

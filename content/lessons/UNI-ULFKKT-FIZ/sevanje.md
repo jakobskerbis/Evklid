@@ -141,7 +141,7 @@ Zakaj krivulja pri kratkih valovih pade? Pri $\lambda \ll hc/(kT)$ je en foton v
 V skici sta Planckova in klasična krivulja narisani pri isti temperaturi, siva pa za primerjavo ostane pri $500\,\mathrm{K}$. Spremeni temperaturo, nato premikaj opazovano valovno dolžino in bodi pozoren na dvoje: koliko $kT$ stane foton in kolikokrat prevelika je klasična napoved.
 
 :::skica planckov-spekter/spekter
-opis: Interaktivna skica. Učenec spreminja temperaturo črnega telesa od 500 do 1000 K in opazovano valovno dolžino. Ob Planckovi krivulji je klasična, ki proti kratkim valovom raste čez vse meje. Začetek je pri 800 K z vrhom pri 3,6 mikrometra; od 500 do 1000 K se vrh premakne s 5,8 na 2,9 mikrometra, ploščina pa se poveča 16-krat. V vrhu je klasična napoved vedno približno 29-krat prevelika.
+opis: Interaktivna skica. Učenec spreminja temperaturo črnega telesa od 500 do 1000 K in opazovano valovno dolžino. Ob Planckovi krivulji je klasična, ki proti kratkim valovom raste čez vse meje. Začetek je pri 800 K z vrhom pri 3,6 mikrometra; od 500 do 1000 K se vrh premakne s 5,8 na 2,9 mikrometra, ploščina pod vso krivuljo pa se poveča 16-krat (osenčeni del do 20 mikrometrov približno 17-krat). V vrhu je klasična napoved vedno približno 29-krat prevelika.
 :::
 
 **Izpeljava Stefanovega zakona.** Ploščina pod krivuljo je $j = \int_0^\infty j_\lambda\,\mathrm{d}\lambda$. Vpeljemo brezdimenzijsko spremenljivko $x = \dfrac{hc}{\lambda kT}$. Potem je $\lambda = \dfrac{hc}{xkT}$ in $|\mathrm{d}\lambda| = \dfrac{hc}{kT}\dfrac{\mathrm{d}x}{x^2}$, zato

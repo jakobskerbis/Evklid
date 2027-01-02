@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote.md
-sha256: 95762358fe880d3bdf53f9798a99fb317c1e3f8bde2d0391b3a97dcd39040192
+sha256: f74b5b44dd6a13dcad020832965883ea78170d2639acee1bc2f29522119619ec
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene; temperature so v °C, ker nastopajo le razlike.
 Naravni zakoni in korelacije so predpostavke izrekov: enačba prestopa Φ = α A (T_s − T_∞), Fourierov zakon q = −λ T'(x), enak tok skozi
 vse zaporedne plasti (stacionarno, brez virov), neodvisnost zveze od izbire enot, korelacije Nu(Re, Pr) in Nu(Ra), α ∝ v^0,8 v reaktorju.
@@ -402,7 +402,7 @@ theorem hitrejse_mesalo (α : ℝ → ℝ) (c v₀ : ℝ) (hv : 0 < v₀) (h : �
 
 example := hitrejse_mesalo (fun v => 15675 / 26.1 * v ^ (0.8 : ℝ)) (15675 / 26.1) 1 one_pos (fun _ _ => rfl) (by norm_num)
 
-/-- Reaktor z zrakom v plašču (α₂ = 40 kot v prejšnjem premisleku, sorazmerna z v^0,8; vrednosti na 0,05).
+/-- Reaktor z zrakom v plašču (privzeta α₂ = 40, sorazmerna z v^0,8; vrednosti na 0,05).
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#plasc-z-zrakom
 besedilo: »isti ukrep zdaj spremeni $U$ le s $37{,}1$ na $38{,}7\,\mathrm{W/(m^2\,K)}$, štirikrat hitrejši zrak pa bi jo sam dvignil na $97{,}8\,\mathrm{W/(m^2\,K)}$.« -/
 theorem plasc_z_zrakom (α β : ℝ → ℝ) (c c' v₀ w₀ : ℝ) (hv : 0 < v₀) (hw : 0 < w₀) (h : ∀ v, 0 < v → α v = c * v ^ (0.8 : ℝ))
@@ -837,14 +837,14 @@ theorem pot_deska : 182.574 ≤ (3.0 * 0.20 / 1.8e-5 : ℝ) ^ (1 / 2 : ℝ) ∧
 theorem pot_deska_Pr : 0.892112 ≤ (0.71 : ℝ) ^ (1 / 3 : ℝ) ∧ (0.71 : ℝ) ^ (1 / 3 : ℝ) ≤ 0.892113 :=
   iv_pot 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Primer 4: Re (na 50, pod mejo laminarnega toka), Nu (na 0,5), α (na 0,05), q (na 1, ker lekcija sproti zaokrožuje) in masa vode na
+/-- Primer 4: Re (na 0,5, pod mejo laminarnega toka), Nu (na 0,005), α (na 0,005), q (na 0,05) in masa vode na
 kvadratni meter in uro (na 0,005) iz korelacije za laminarni tok ob plošči (predpostavka); vsa dovedena toplota izhlapeva vodo.
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-4
-besedilo: »$\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)}$, $q = 15{,}1 \cdot 25 \approx 378\,\mathrm{W/m^2}$, $j = 378 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$ na kvadratni meter in uro.« -/
+besedilo: »$\alpha = 108{,}15 \cdot 0{,}028/0{,}20 \approx 15{,}14\,\mathrm{W/(m^2\,K)}$, $q = 15{,}14 \cdot 25 = 378{,}5\,\mathrm{W/m^2}$, $j = 378{,}5 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$ na kvadratni meter in uro.« -/
 theorem primer_4 (R α q j : ℝ) (hR : R = 3.0 * 0.20 / 1.8e-5) (hN : Nu α 0.20 0.028 = 0.664 * R ^ (1 / 2 : ℝ) * 0.71 ^ (1 / 3 : ℝ))
     (hq : q = α * (60 - 35)) (hj : q * 3600 = 2.42e6 * j) :
-    |R - 33300| ≤ 50 ∧ R < 5e5 ∧ |Nu α 0.20 0.028 - 108| ≤ 0.5 ∧ |α - 15.1| ≤ 0.05 ∧ |q - 378| ≤ 1 ∧ |j - 0.56| ≤ 0.005 := by
-  have n : 108.14 ≤ Nu α 0.20 0.028 ∧ Nu α 0.20 0.028 ≤ 108.16 := by
+    |R - 33333| ≤ 0.5 ∧ R < 5e5 ∧ |Nu α 0.20 0.028 - 108.15| ≤ 0.005 ∧ |α - 15.14| ≤ 0.005 ∧ |q - 378.5| ≤ 0.05 ∧ |j - 0.56| ≤ 0.005 := by
+  have n : 108.145 ≤ Nu α 0.20 0.028 ∧ Nu α 0.20 0.028 ≤ 108.155 := by
     have p := pot_deska
     rw [← hR] at p
     rw [hN]
@@ -1084,15 +1084,15 @@ theorem pot_Ra2 : 2288.40 ≤ (Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705) ^ (1 / 3
     (Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705) ^ (1 / 3 : ℝ) ≤ 2288.41 :=
   iv_pot 1 3 (by norm_num) (by norm_num) (by norm_num [Ra, Gr]) (by norm_num) (by norm_num [Ra, Gr]) (by norm_num [Ra, Gr])
 
-/-- Naloga 3 a: Gr, Ra (v območju potence 1/4), Nu, α in Φ iz korelacije (predpostavka) in enačbe prestopa. Φ je na 0,1 W, ker lekcija
-računa z zaokroženo α.
+/-- Naloga 3 a: Gr, Ra (v območju potence 1/4), Nu, α in Φ iz korelacije (predpostavka) in enačbe prestopa.
+Nu in α na zadnjo zapisano decimalko, Φ na 0,05 W.
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-3a
-besedilo: »$\Phi = 4{,}73 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}6\,\mathrm{W}$.« -/
+besedilo: »$\Phi = 4{,}727 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}5\,\mathrm{W}$.« -/
 theorem naloga_3a (α P : ℝ) (h : Nu α 0.50 0.0276 = 0.59 * (Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705) ^ (1 / 4 : ℝ))
     (hP : P = α * (0.50 * 0.80) * (70 - 20)) :
     ((70 + 20) / 2 : ℝ) = 45 ∧ |Gr 9.81 (1 / 318) 50 0.50 1.75e-5 - 6.30e8| ≤ 0.005e8 ∧ |Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 - 4.44e8| ≤ 0.005e8 ∧
       10 ^ 4 < Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 ∧ Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 < 10 ^ 9 ∧
-      |Nu α 0.50 0.0276 - 85.6| ≤ 0.05 ∧ |α - 4.73| ≤ 0.005 ∧ |P - 94.6| ≤ 0.1 := by
+      |Nu α 0.50 0.0276 - 85.64| ≤ 0.005 ∧ |α - 4.727| ≤ 0.0005 ∧ |P - 94.5| ≤ 0.05 := by
   have n : 85.636 ≤ Nu α 0.50 0.0276 ∧ Nu α 0.50 0.0276 ≤ 85.638 := by
     rw [h]; exact iv_w (iv_mul (iv_c 0.59) pot_Ra1 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
   have e : Nu α 0.50 0.0276 * 0.0552 = α := by rw [Nu]; ring
