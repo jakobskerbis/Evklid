@@ -376,7 +376,7 @@
 "Vsi meti (⟨1⟩ in ⟨2⟩): ⟨3⟩.\nTeh je ⟨4⟩.":"All the throws (⟨1⟩ and ⟨2⟩): ⟨3⟩.\nThere are ⟨4⟩ of them.",
 "⟨1⟩ in ⟨2⟩":"⟨1⟩ and ⟨2⟩",
 "⟨1⟩ ima kartice s števkami ⟨2⟩. Iz dveh kartic sestavi dvomestno število. Koliko različnih števil lahko sestavi?":"⟨1⟩ has cards with the digits ⟨2⟩ and makes a two-digit number from two of the cards. How many different numbers are possible?",
-"Iste kartice ne moreš uporabiti dvakrat (npr. 11 ne gre).":"You cannot use the same card twice (e.g. 11 is not possible).",
+"Iste kartice ne moreš uporabiti dvakrat (npr. ⟨1⟩ ne gre).":"You cannot use the same card twice (e.g. ⟨1⟩ is not possible).",
 "Za vsako števko na mestu desetic preštej, katere kartice ti ostanejo za enice.":"For each digit in the tens place, count which cards are left for the ones.",
 "Na mesto desetic gre katera koli od ⟨1⟩ kartic, za vsako ⟨2⟩ za enice ⟨3⟩: $⟨4⟩ = ⟨5⟩$.\nVsa števila: ⟨6⟩.":"Any of the ⟨1⟩ cards can go in the tens place, and for each of them there are ⟨3⟩ left for the ones: $⟨4⟩ = ⟨5⟩$.\nAll the numbers: ⟨6⟩.",
 "kartica":"card",

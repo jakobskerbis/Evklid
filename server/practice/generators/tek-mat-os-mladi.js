@@ -511,7 +511,7 @@ export const TEK_MAT_OS_MLADI = [
       for (const p of digits) for (const q of digits) if (p !== q) list.push(10 * p + q);
       return {
         text: `${ime} ima kartice s števkami ${digits.join(", ").replace(/, (\d)$/, " in $1")}. Iz dveh kartic sestavi dvomestno število. Koliko različnih števil lahko sestavi?`,
-        answer: withMistakes(num(list.length), [[d * d, "Iste kartice ne moreš uporabiti dvakrat (npr. 11 ne gre)."]]),
+        answer: withMistakes(num(list.length), [[d * d, `Iste kartice ne moreš uporabiti dvakrat (npr. ${11 * digits[0]} ne gre).`]]),
         hint: "Za vsako števko na mestu desetic preštej, katere kartice ti ostanejo za enice.",
         data: false,
         formula: small ? rep(d, d - 1) : `${d} \\cdot ${d - 1}`,

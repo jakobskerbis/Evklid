@@ -18,6 +18,7 @@ import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
 import { brezLocilTisocic } from "../../public/enote-izbira.js";
 import { parseUnit, sameDim } from "../../public/preveri-se-enote.js";
+import { brezOznak } from "./ustno-oznake.js";
 import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -874,7 +875,8 @@ function clenRacuna(s, m) {
   const drugi = pripona(levo[1]) !== 1 && V_IZRAZU.test(pred) ? 2 : pripona(levo[1]);
   return drugi < 2 ? racun(levo[2], drugi, levo[1]) : drugi === 2 && sam === 0 && JE_STEVILO.test(za);
 }
-function spokenNumbers(s) {
+function spokenNumbers(besedilo) {
+  const s = brezOznak(besedilo); // številka vprašanja ali koraka ni rezultat (AUDIT-439)
   const spans = [];
   const out = [];
   for (const m of s.matchAll(EXPRESSION)) {

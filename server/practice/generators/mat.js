@@ -80,6 +80,27 @@ function primeFactors(n) {
   return out;
 }
 
+// Premo sorazmerje, raven 3: obe masi sta decimalni, obe ceni pa natančni na cent (AUDIT-443).
+function decimalnaMasa(r, name) {
+  const kg = r.int(1, 4) + 0.5;
+  const price = (2 * r.int(20, 200)) / 100;
+  const kg2 = r.int(5, 12) + 0.5;
+  const total = Math.round(kg * price * 100) / 100;
+  const total2 = Math.round(kg2 * price * 100) / 100;
+  return {
+    text: `${name} je za $${tx(kg)}$ kg jabolk ${g(name, "plačal", "plačala")} $${tx(total, 2)}$ €. Koliko bi ${g(name, "plačal", "plačala")} za $${tx(kg2)}$ kg?`,
+    answer: withMistakes({ type: "number", value: total2, decimals: 2, unit: "€", unitAlternatives: ["eur", "evrov"] }, [
+      [(total * kg) / kg2, "To bi bilo obratno sorazmerje; več kilogramov stane več."],
+      [total / kg, "To je cena za 1 kg; pomnoži jo še z novo maso."],
+      [total + kg2 - kg, "Cena se ne poveča za razliko kilogramov; enak ostane količnik med ceno in maso."],
+    ]),
+    hint: "Najprej izračunaj ceno za 1 kg.",
+    data: { given: [dat("m_1", tx(kg), "kg"), dat("c_1", tx(total, 2), EUR), dat("m_2", tx(kg2), "kg")], find: ["c_2"] },
+    formula: ["\\dfrac{c_1}{m_1} = \\dfrac{c_2}{m_2}", "c_2 = \\dfrac{c_1}{m_1} \\cdot m_2"],
+    solution: `Cena za $1\\ \\mathrm{kg}$: $${qty(tx(total, 2), EUR)} : ${tx(kg)} = ${qty(tx(price, 2), EUR)}$\n$c_2 = \\dfrac{c_1}{m_1} \\cdot m_2 = ${qty(tx(price, 2), EUR)} \\cdot ${tx(kg2)} = ${qty(tx(total2, 2), EUR)}$`,
+  };
+}
+
 export const MAT_GENERATORS = [
   // ---------------------------------------------------------------- 6. razred
   {
@@ -798,16 +819,20 @@ export const MAT_GENERATORS = [
   {
     id: "premo-sorazmerje",
     topics: ["MAT-OS-7/premo-sorazmerje", "MAT-OS-7/obratno-sorazmerje", "MAT-OS-6/sklepni-racun"],
-    gen(level, r) {
+    // Pri premem in pri obratnem sorazmerju je naloga vedno te vrste, sklepni račun ima obe (AUDIT-443).
+    gen(level, r, topic) {
       const name = r.pick(NAMES);
-      if (level === 3 || (level === 2 && r.next() < 0.4)) {
+      const mesano = level === 3 || (level === 2 && r.next() < 0.4);
+      const obratno = topic === "MAT-OS-7/obratno-sorazmerje" || (topic !== "MAT-OS-7/premo-sorazmerje" && mesano);
+      if (obratno) {
         const workers = r.int(2, 6);
-        const days = r.int(3, 12) * (r.next() < 0.5 ? 2 : 1);
+        let days = r.int(3, 12) * (r.next() < 0.5 ? 2 : 1);
         const workers2 = r.pick([2, 3, 4, 5, 6, 8].filter((w) => w !== workers));
+        if (level === 1) days = workers2 * r.int(workers2 === 2 ? 2 : 1, 4); // najlažja raven: celo število dni
         const v = (workers * days) / workers2;
         const DNI = "\\text{dni}";
         return {
-          text: `${nOf(workers, "delavec", "delavca", "delavci", "delavcev")} šolo ${verbOf(workers, "prepleska", "prepleskata", "prepleskajo")} v ${days} dneh. V koliko dneh bi jo ${verbOf(workers2, "prepleskal", "prepleskala", "prepleskali", "prepleskalo")} ${nOf(workers2, "delavec", "delavca", "delavci", "delavcev")}, če delajo enako hitro? Zaokroži na eno decimalko.`,
+          text: `${nOf(workers, "delavec", "delavca", "delavci", "delavcev")} šolo ${verbOf(workers, "prepleska", "prepleskata", "prepleskajo")} v ${days} dneh. V koliko dneh bi jo ${verbOf(workers2, "prepleskal", "prepleskala", "prepleskali", "prepleskalo")} ${nOf(workers2, "delavec", "delavca", "delavci", "delavcev")}, če delajo enako hitro?${level === 1 ? "" : " Zaokroži na eno decimalko."}`,
           answer: withMistakes({ type: "number", value: v, decimals: 1, unit: "dni", unitAlternatives: ["dan", "dneh", "dnevi", "d"] }, [
             [(workers2 * days) / workers, "Si računal kot premo sorazmerje? Več delavcev pomeni manj dni."],
             [workers * days, "To je delo v »delavec-dnevih«; deli ga še s številom delavcev."],
@@ -816,9 +841,10 @@ export const MAT_GENERATORS = [
           hint: "Več delavcev, manj dni: to je obratno sorazmerje. Produkt delavci · dnevi ostane enak.",
           data: { given: [`n_1 = ${workers}`, dat("t_1", `${days}`, DNI), `n_2 = ${workers2}`], find: ["t_2"] },
           formula: ["n_1 \\cdot t_1 = n_2 \\cdot t_2", "t_2 = \\dfrac{n_1 \\cdot t_1}{n_2}"],
-          solution: `$n_1 \\cdot t_1 = n_2 \\cdot t_2$\n$${workers} \\cdot ${qty(days, DNI)} = ${workers2} \\cdot t_2$\n$t_2 = \\dfrac{${workers} \\cdot ${qty(days, DNI)}}{${workers2}} = \\dfrac{${qty(workers * days, DNI)}}{${workers2}} ${res(v, 1, DNI)}$`,
+          solution: `$n_1 \\cdot t_1 = n_2 \\cdot t_2$\n$${workers} \\cdot ${qty(days, DNI)} = ${workers2} \\cdot t_2$\n$t_2 = \\dfrac{${workers} \\cdot ${qty(days, DNI)}}{${workers2}} = \\dfrac{${qty(workers * days, DNI)}}{${workers2}} ${level === 1 ? `= ${qty(v, DNI)}` : res(v, 1, DNI)}$`,
         };
       }
+      if (level === 3) return decimalnaMasa(r, name);
       const kg = r.int(2, 6);
       const price = r.dec(0.4, 4, 2);
       const kg2 = r.int(7, 15);

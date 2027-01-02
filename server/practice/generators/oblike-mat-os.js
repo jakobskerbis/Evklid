@@ -908,6 +908,8 @@ const PODOBNOST = {
       const b = r.int(4, 12);
       const a2 = r.int(a + 1, a * 3);
       const b2 = (b * a2) / a;
+      const koncna = (10000 * a2) % a === 0; // 8/3 ostane ulomek, ne 2,6667 z enačajem
+      const k = koncna ? tx(a2 / a, 4) : `\\dfrac{${a2}}{${a}}`;
       return stevilo({
         text: `Trikotnika sta podobna. Prvi ima stranici $a = ${a}\\ \\mathrm{cm}$ in $b = ${b}\\ \\mathrm{cm}$, drugi pa istoležni stranici $a' = ${a2}\\ \\mathrm{cm}$ in $b'$. Koliko meri $b'$? Zaokroži na dve decimalki.`,
         value: b2,
@@ -921,7 +923,7 @@ const PODOBNOST = {
         given: [dat("a", `${a}`, "cm"), dat("b", `${b}`, "cm"), dat("a'", `${a2}`, "cm")],
         find: ["b'"],
         formula: ["k = \\dfrac{a'}{a}", "b' = k \\cdot b"],
-        solution: `$k = \\dfrac{${a2}}{${a}} = ${tx(a2 / a, 4)}$\n${eqs("b'", "k \\cdot b", `${tx(a2 / a, 4)} \\cdot ${qty(b, "cm")}`, res(b2, 2, "cm"))}`,
+        solution: `$k = \\dfrac{${a2}}{${a}}${koncna ? ` = ${k}` : ""}$\n${eqs("b'", "k \\cdot b", `${k} \\cdot ${qty(b, "cm")}`, res(b2, 2, "cm"))}`,
       });
     },
   ],
