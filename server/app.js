@@ -2263,13 +2263,13 @@ export function createApp(store, opts = {}) {
   // Referenčni material fakultetnih predmetov (prosto dostopni zunanji viri; za vse, brez stroškov).
   app.get("/api/references", (req, res) => {
     if (req.query.program) {
-      const r = programReferences(String(req.query.program));
+      const r = programReferences(String(req.query.program), jezikVsebine(req));
       return r ? res.json(r) : res.status(404).json({ error: "Študijski program ne obstaja." });
     }
     const key = String(req.query.course || "");
     const p = key.startsWith("UNI-") ? getPath(key) : null;
     if (!p) return res.status(404).json({ error: "Predmet ne obstaja." });
-    res.json({ key, label: p.label, themes: themesFor(key), items: referencesFor(key) });
+    res.json(((lang) => ({ key, label: potPrikaza(p.label, lang), themes: themesFor(key, lang), items: referencesFor(key, lang) }))(jezikVsebine(req)));
   });
   // Formule in konstante predmeta (za orodja ob kalkulatorju), npr. ?book=KEM-OS
   app.get("/api/formulas", (req, res) => {

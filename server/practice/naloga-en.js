@@ -7,6 +7,7 @@ import { KOREN, uvoziEn } from "../prevodi/moduli.js";
 import { neprevedene, prevajalec } from "../../public/prevod-kode.js";
 import { besedeFormule } from "../vsebina/besede-formul.js";
 import { imenaSpojin } from "../prevodi/imena-spojin.js";
+import { steviloEn } from "../prevodi/stevilo-en.js";
 
 let en = null; // prevedena različica server/practice/index.js
 let nalaganje = null;
@@ -33,7 +34,8 @@ function izlociAngleske() {
 }
 const ENOTE = "min mol mmol kmol rad bar atm cm mm dm km nm pm kg mg ml dl cl kn kj cal kcal ppm eur ct sr lm lx pi sin cos tan cot log ln lim max en de na ns ps fs µs µm µl µmol mv mw hz ev dpt ws mj dag".split(" ");
 // Latinska imena vrst in predpone alkanov (»hept- means 7«) so v obeh jezikih enake.
-const ENAKO = "tetani cerevisiae coli sapiens erectus prop but pent hept non tetra xe sc riboflavin retinol".split(" ");
+// »xyi« in »uu« sta produkta v formuli brez $ ((x + yi)^2, (u^2)').
+const ENAKO = "tetani cerevisiae coli sapiens erectus prop but pent hept non tetra xe sc riboflavin retinol xyi uu".split(" ");
 // Beseda z dvema pomenoma: v kemiji in fiziki je bor element, v naravoslovju in biologiji drevo (besede.json: Bor = Pine).
 const DVOUMNE = { KEM: { bor: "boron", Bor: "Boron" }, FIZ: { bor: "boron", Bor: "Boron" }, NAR: { bor: "pine" }, BIO: { bor: "pine" } };
 const DA_NE = { Da: "Yes", Ne: "No", da: "yes", ne: "no" };
@@ -95,7 +97,7 @@ const STEVNIK = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twel
 const STO = new RegExp(`\\bhundred (?=${STEVNIK})|\\b(?:thousand|million) (?=${STEVNIK}(?!-| (?:hundred|thousand)))`, "g");
 const stevniki = (s) => (/\bhundred|thousand|million/.test(s) ? s.replace(STO, "$&and ") : s);
 const vstavljene = (s) => VSTAVLJENE.reduce((x, [re, v]) => x.replace(re, v), s);
-const besedilo = (x) => (typeof x === "string" ? samaFormula(imenaSpojin(vFormulah(stevniki(izjave(clen(sestavljene(vstavljene(besedaEn(x))))))))) : Array.isArray(x) ? x.map(besedilo) : x);
+const besedilo = (x) => (typeof x === "string" ? samaFormula(imenaSpojin(vFormulah(stevniki(izjave(steviloEn(clen(sestavljene(vstavljene(besedaEn(x)))))))))) : Array.isArray(x) ? x.map(besedilo) : x);
 
 // Besedilo, ki je (deloma) še slovensko, ker predloga nima prevoda: ostane v celoti slovensko, ne mešano (»Kolikšna je her hitrost«).
 const SLOVENSKO = /(?<!\p{L})(?:je|ki|če|[Kk]aj|[Kk]ako|[Aa]li|iz|se|smo|sta|nista|ima|imata|pri|največ|[Pp]retvori|[Kk]olik\p{Ll}*|[Kk]ater\p{Ll}*|[Ii]zračunaj|[Dd]oloči|[Zz]apiši|[Rr]eši|[Uu]redi|[Pp]oenostavi|[Rr]azstavi|[Dd]opolni|[Uu]porabi|[Pp]okaži)(?!\p{L}|\s*[=(<>])|(?<!\p{L})\p{Ll}*[čšž]\p{Ll}*(?!\p{L})/u;
@@ -175,7 +177,10 @@ export function angleska(sl, args, zakaj = null) {
   };
   // Ena slovenska vrstica kjer koli (namig, rešitev, razlaga napake) → cela slovenska naloga: naloga ni nikoli mešana.
   const { why, options, mistakes, unit } = nova.answer;
-  return [text, nova.hint, nova.solution, nova.inputHint, nova.formula, nova.data?.given, nova.data?.find, why, options, mistakes?.map((m) => m?.why), unit].some(slovensko) ? sl : nova;
+  const ostanek = [text, nova.hint, nova.solution, nova.inputHint, nova.formula, nova.data?.given, nova.data?.find, why, options, mistakes?.map((m) => m?.why), unit].flat().find(slovensko);
+  if (ostanek === undefined) return nova;
+  zakaj?.(slovenskaBeseda(vidnoBesedilo(ostanek)), ostanek);
+  return sl;
 }
 
 /** Besedilo in iskano za checkAnswer: pravila o odstotkih, enotah in pretvorbah so napisana za slovensko besedilo. */

@@ -1377,7 +1377,8 @@ for (const [fac, courses] of Object.entries(COURSES)) {
 
 // Oznaka programa in ključi poti po letnikih (+ izbirni).
 for (const p of Object.values(PROGRAMS)) {
-  p.label = `${FAC_SHORT[p.faculty]} – ${p.name} (${p.degree || "UN"})`;
+  const stopnja = ` (${p.degree || "UN"})`; // v delu podatkov je oznaka že v imenu, zato se ne sme podvojiti (AUDIT-465)
+  p.label = `${FAC_SHORT[p.faculty]} – ${p.name.replace(stopnja, "")}${stopnja}`;
   p.courseKeys = p.years.map((codes) => codes.map((c) => courseKey(p.faculty, c)));
   p.electiveKeys = (p.electives || []).map((c) => courseKey(p.faculty, c));
   for (const k of [...p.courseKeys.flat(), ...p.electiveKeys]) {

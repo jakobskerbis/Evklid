@@ -858,5 +858,6 @@
 "bor":"boron",
 "modra":"blue",
 "1\\ \\text{sv. l.}":"1\\ \\text{ly}",
-"$r = \\dfrac{⟨1⟩}{9{,}46 \\cdot 10^{15}} ⟨2⟩$ sv. l.":"$r = \\dfrac{⟨1⟩}{9.46 \\cdot 10^{15}} ⟨2⟩$ ly"
+"$r = \\dfrac{⟨1⟩}{9{,}46 \\cdot 10^{15}} ⟨2⟩$ sv. l.":"$r = \\dfrac{⟨1⟩}{9.46 \\cdot 10^{15}} ⟨2⟩$ ly",
+"$m_{\\text{po}} = ⟨1⟩ = ⟨2⟩\\ \\mathrm{u}$":"$m_{\\text{after}} = ⟨1⟩ = ⟨2⟩\\ \\mathrm{u}$"
 }

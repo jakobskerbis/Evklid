@@ -38,7 +38,8 @@ test("vsi generatorji: v angleški nalogi (besedilo, namig, rešitev, podatki, m
     const { angleskih, slovenskih, najdene } = await pregled(6);
     assert.deepEqual([...najdene], []);
     const celih = [...slovenskih.values()].reduce((a, b) => a + b, 0);
-    assert.ok(angleskih > 15000 && celih / (angleskih + celih) < 0.03, `angleških ${angleskih}, celih slovenskih ${celih}`);
+    // Danes 0 (AUDIT-458). Nova naloga brez prevoda sme biti začasno cela slovenska, a le redko; prevod sodi v isti PR.
+    assert.ok(angleskih > 15000 && celih / (angleskih + celih) < 0.002, `angleških ${angleskih}, celih slovenskih ${celih}`);
   } finally {
     console.error = prej;
   }

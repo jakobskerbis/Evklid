@@ -230,5 +230,6 @@
 "Trikotnika sta podobna. Prvi ima stranici $a = ⟨1⟩\\ \\mathrm{cm}$ in $b = ⟨2⟩\\ \\mathrm{cm}$, drugi pa istoležni stranici $a' = ⟨3⟩\\ \\mathrm{cm}$ in $b'$. Koliko meri $b'$? Zaokroži na dve decimalki.":"Two triangles are similar. The first has the sides $a = ⟨1⟩\\ \\mathrm{cm}$ and $b = ⟨2⟩\\ \\mathrm{cm}$, and the second the corresponding sides $a' = ⟨3⟩\\ \\mathrm{cm}$ and $b'$. What is $b'$? Round to two decimal places.",
 "Podobnost ohranja razmerja, ne razlik: $\\dfrac{a'}{a} = \\dfrac{b'}{b}$.":"Similarity preserves ratios, not differences: $\\dfrac{a'}{a} = \\dfrac{b'}{b}$.",
 "Razmerje podobnosti je $\\dfrac{a'}{a}$: pomnoži z njim, ne deli.":"The similarity ratio is $\\dfrac{a'}{a}$: multiply by it, do not divide.",
-"Razmerje podobnosti je $k = \\dfrac{a'}{a}$; stranico $b$ pomnoži s $k$.":"The similarity ratio is $k = \\dfrac{a'}{a}$; multiply the side $b$ by $k$."
+"Razmerje podobnosti je $k = \\dfrac{a'}{a}$; stranico $b$ pomnoži s $k$.":"The similarity ratio is $k = \\dfrac{a'}{a}$; multiply the side $b$ by $k$.",
+"$d = \\dfrac{22}{100} \\cdot ⟨1⟩ = ⟨2⟩$\n$c_{\\text{z DDV}} = c + d = ⟨3⟩ + ⟨4⟩ ⟨5⟩$":"$d = \\dfrac{22}{100} \\cdot ⟨1⟩ = ⟨2⟩$\n$c_{\\text{incl. VAT}} = c + d = ⟨3⟩ + ⟨4⟩ ⟨5⟩$"
 }
