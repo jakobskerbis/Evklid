@@ -368,6 +368,21 @@ test("pregled A2: napačen rezultat od kode pregleda Sonnet", async () => {
   });
 });
 
+test("AUDIT-417: alineja v novi vrstici ni minus, račun v isti vrstici ne da točke (prek API)", async () => {
+  const { fn } = fakeModel(({ kps, ans }) => ({ points: kps.map((kp) => ({ kp, status: "povedal", quote: ans.split(" ").slice(0, 2).join(" ") })), followup: "", feedback: "" }));
+  for (const [besedilo, stanje] of [["Podatki: a = 2 cm, b = 3 cm\n- 6 cm", "povedal"], ["- 20 - 14\r\n- 6 cm", "povedal"], ["6 cm + 5 cm", "manjka"]])
+    await local(fn, async ({ call, store, sid }) => {
+      const r = await call(`/api/students/${sid}/ustno/zacni`, { tema: OHM, n: 5, nacin: "tipkanje" });
+      const i = r.body.vprasanja.findIndex((q) => q.vrsta === "izracunaj");
+      const { vprasanja } = store.db.prepare("SELECT vprasanja FROM ustno_seje WHERE id = ?").get(r.body.id);
+      const qs = JSON.parse(vprasanja);
+      qs[i].odgovor = { type: "number", value: 6, unit: "cm", tolerance: 1e-9 };
+      store.db.prepare("UPDATE ustno_seje SET vprasanja = ? WHERE id = ?").run(JSON.stringify(qs), r.body.id);
+      const a = await call(`/api/students/${sid}/ustno/${r.body.id}/odgovor`, { i, besedilo, nacin: "tipkanje" });
+      assert.equal(a.body.pojmi[1].stanje, stanje, besedilo);
+    });
+});
+
 test("stikalo starša: zapis v dnevnik, zaklenjen Račun ga zavrne, velja tudi za mikrofon v klepetu", async () => {
   const { fn } = fakeModel(({ kps, ans }) => ({ points: kps.map((kp) => ({ kp, status: "povedal", quote: ans })), followup: "", feedback: "" }));
   await withAccounts(

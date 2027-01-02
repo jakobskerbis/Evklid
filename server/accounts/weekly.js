@@ -177,7 +177,7 @@ export function childWeek(db, student, { now = Date.now() } = {}) {
     tasks: weekTasks.length, // naloge, ki se jih je lotil (osnova za vse številke)
     prev_tasks: taskRows.filter((r) => inPrev.has(r.day)).length,
     solved: sum(weekTasks, (r) => r.solved),
-    accuracy: judged ? Math.round((firstOk / judged) * 100) : null,
+    accuracy: judged ? Math.round((100 * firstOk) / judged) : null,
     first_ok: firstOk, // pri manj kot 5 ocenjenih nalogah poročilo kaže »x od y« namesto odstotka
     judged,
     xp,
@@ -281,7 +281,7 @@ const rateColor = (r) => (r >= 0.8 ? "#167a3e" : r >= 0.5 ? BLUE : "#b45309");
 function learnedHtml(subjects) {
   if (!subjects.length) return "";
   const topicRow = (t) => {
-    const pct = t.rate !== null && t.judged >= 2 ? Math.round(t.rate * 100) : null;
+    const pct = t.rate !== null && t.judged >= 2 ? Math.round((100 * t.first_ok) / t.judged) : null;
     // Dve celici (pobarvan del + ostanek) namesto diva s širino v %, ki ga Outlook raztegne čez vso širino.
     const w = pct === null ? 0 : Math.max(pct, 3);
     const seg = (width, color, radius) =>
@@ -397,6 +397,7 @@ export function buildWeeklyReport(db, parent, children, { appUrl, unsubscribeUrl
     subject: subjectLine(rows),
     html,
     text,
+    izvirno: [parent.name, ...rows.map((r) => r.child.name)],
     quiet: rows.every((r) => isQuiet(r.week)),
     children: rows.map((r) => ({ id: r.child.id, name: r.child.name, ...r.week })),
   };

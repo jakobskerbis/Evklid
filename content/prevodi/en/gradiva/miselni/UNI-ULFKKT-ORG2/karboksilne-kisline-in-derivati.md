@@ -1,0 +1,34 @@
+---
+izvirnik: 7e2351ea3b2a
+avtor: AI
+stanje: osnutek
+---
+- Acyl carbon
+  - derivatives: acyl chloride, anhydride, ester, amide
+  - the leaving group $\mathrm{Z}$ is the key
+  - a ketone does not have one: only addition
+- Nucleophilic acyl substitution
+  - addition, tetrahedral intermediate, departure of $\mathrm{Z}$
+  - mistake: “hydrolysis of an ester is addition of water”
+- Order of reactivity
+  - acyl chloride > anhydride > ester > amide > carboxylate
+  - resonance of the starting compound and basicity of $\mathrm{Z}$
+  - we convert only towards the less reactive
+- Acidity of the acids
+  - $\text{p}K_\text{a} \approx 4.8$, alcohol $\approx 16$
+  - resonance of the carboxylate between two oxygens
+- Esterification and hydrolysis
+  - Fischer esterification is an equilibrium
+  - basic hydrolysis is irreversible: a carboxylate forms
+  - the base is used up stoichiometrically, it is not a catalyst
+- Rate in natural water
+  - $t_{1/2} = \dfrac{\ln 2}{k_{\mathrm{OH}} \cdot 10^{\text{pH}-14}}$
+  - one pH unit means a factor of ten
+  - lake pH $8.2$: $46$ days
+- The amide bond
+  - conjugation: planar, hindered rotation
+  - the nitrogen is not a base, the oxygen is protonated
+  - stable; in the body enzymes cleave it
+- Preparation of an amide
+  - from an anhydride or acyl chloride with an amine
+  - from an acid and an amine at pH $7$ only a salt

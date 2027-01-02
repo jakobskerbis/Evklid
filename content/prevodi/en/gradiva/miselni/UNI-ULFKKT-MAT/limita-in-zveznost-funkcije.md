@@ -1,0 +1,31 @@
+---
+izvirnik: 141d29513c62
+avtor: AI
+stanje: osnutek
+---
+- Limit of a function
+  - $\lim_{x \to a} f(x) = L$, the value $f(a)$ does not matter
+  - $0 < |x - a| < \delta \Rightarrow |f(x) - L| < \varepsilon$
+- One-sided and infinite limits
+  - the limit exists when the left and right limits are equal
+  - $\frac{|x|}{x}$ at $0$: $-1$ and $1$, there is no limit
+  - horizontal asymptote $y = L$, vertical $x = a$
+- Rules for calculation
+  - sum, product, quotient when $B \neq 0$
+  - $\lim h(f(x)) = h(A)$ for a continuous $h$
+- Indeterminate forms
+  - $\frac{0}{0}$, $\frac{\infty}{\infty}$, $\infty - \infty$, $0 \cdot \infty$, $1^\infty$
+  - cancelling, rationalising, dividing by the highest power
+  - for $1^\infty$: $f^g = e^{g \ln f}$
+- Standard limits and the squeeze theorem
+  - $\lim_{x \to 0} \frac{\sin x}{x} = 1$, $\lim_{x \to 0} \frac{e^x - 1}{x} = 1$
+  - $\lim_{x \to \infty}\left(1 + \frac{1}{x}\right)^x = e$
+  - squeeze: $\lim_{x \to 0} x \sin\frac{1}{x} = 0$
+- Continuity
+  - $\lim_{x \to a} f(x) = f(a)$
+  - elementary functions are continuous on $D_f$
+  - discontinuities: removable, jump, pole
+- Closed interval
+  - continuous on $[a, b]$: bounded, attains min and max
+  - Bolzano: a change of sign gives a zero
+  - bisection: we halve the interval that contains the zero

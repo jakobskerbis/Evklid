@@ -1,0 +1,19 @@
+{
+"Skica: Za pol odstotka drugačen signal":"Sketch: A signal different by half a per cent",
+"<b class=\"ime\">Za pol odstotka drugačen signal</b>":"<b class=\"ime\">A signal different by half a per cent</b>",
+"V zraku sta ves čas 1 g/m³ acetona in 1 g/m³ toluena. <b>Napovej:</b> kam se premakne izračunani rezultat, če drugi signal zgreši za 0,01?":"There are 1 g/m³ of acetone and 1 g/m³ of toluene in the air all the time. <b>Predict:</b> where does the calculated result move if the second signal is off by 0.01?",
+"Premakni prvi drsnik, nato z drugim razpri premici.":"Move the first slider, then open up the lines with the second one.",
+"Drugi signal <i>s</i>₂ =":"Second signal <i>s</i>₂ =",
+"Občutljivost drugega kanala na toluen <i>a</i> =":"Sensitivity of the second channel to toluene <i>a</i> =",
+"Izračunani (<i>x</i>; <i>y</i>) v g/m³":"Calculated (<i>x</i>, <i>y</i>) in g/m³",
+"Število občutljivosti κ(<i>A</i>)":"Condition number κ(<i>A</i>)",
+"Relativna napaka signala":"Relative error of the signal",
+"Relativna napaka rezultata":"Relative error of the result",
+"Meja iz izreka:":"Bound from the theorem:",
+"κ(<i>A</i>) · napaka":"κ(<i>A</i>) · error",
+"signala":"of the signal",
+"Kot med premicama":"Angle between the lines",
+"<b>Opazi:</b> skoraj vzporedni premici se na pogled ne premakneta, presečišče pa zdrsne z enega konca na drugega. Ko kanal topili bolje loči, se premici razpreta in ista napaka signala rezultata skoraj ne spremeni.":"<b>Notice:</b> the almost parallel lines do not seem to move, but their intersection slides from one end to the other. When the channel tells the solvents apart better, the lines open up and the same signal error hardly changes the result.",
+"Polna modra: <i>x</i> + <i>y</i> = 2. Črtkana oranžna:":"Solid blue: <i>x</i> + <i>y</i> = 2. Dashed orange:",
+". Široki pas: vsi rezultati, če <i>s</i>₂ zgreši za največ 0,01. Krogec: prava sestava (1; 1).":". Wide band: all the results if <i>s</i>₂ is off by at most 0.01. Small circle: the true composition (1, 1)."
+}

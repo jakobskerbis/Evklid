@@ -1,0 +1,32 @@
+---
+izvirnik: 3a4601cc8439
+avtor: AI
+stanje: osnutek
+---
+- Initial value problem
+  - $y' = f(t, y)$, $y(t_0) = y_0$
+  - $f$ gives the gradient at every point
+  - the Lipschitz condition guarantees a single solution
+- Euler's method
+  - $y_{n+1} = y_n + h\,f(t_n, y_n)$
+  - we follow the initial tangent for the whole step
+  - mistake: forgetting the factor $h$
+- Error and order
+  - local of order $h^2$, global of order $h$
+  - order $p$: half the step, an error $2^p$ times smaller
+- Heun's method
+  - average of the gradients at the start and at the end
+  - order $2$, related to the trapezium rule
+  - mistake: $k_2$ at the old time
+- The RK4 method
+  - four gradients, weights $1, 2, 2, 1$
+  - order $4$, related to Simpson's rule
+- Error estimate
+  - repeat the calculation with half the step
+  - divide the difference by $2^p - 1$, for RK4 by $15$
+- Stability
+  - Euler for $y' = -\lambda y$: $h < \frac{2}{\lambda}$
+  - stiff problem: implicit method
+- Systems of equations
+  - $x'' = -4x$ becomes $x' = v$, $v' = -4x$
+  - calculate all the gradients from the old values

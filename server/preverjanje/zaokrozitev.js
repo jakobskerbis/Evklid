@@ -69,3 +69,4 @@ function sodbaPreverjene(r, x, izid, mine, dalec) {
     return !izid || izid === "da" || !mine.some((s) => Math.abs(x - s.x) <= 1e-6) || !mine.every(dalec) ? "da" : mine.every((s) => Math.abs(x - s.x) > 1e-3 * Math.abs(s.x)) && izid === "ne" ? "ne" : "nejasno";
   return izid === "ne" && !mine.every(dalec) ? "nejasno" : (izid ?? "nejasno");
 }
+export { sodbaPribliznih } from "./priblizne-resitve.js"; // AUDIT-325

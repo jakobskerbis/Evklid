@@ -1433,20 +1433,20 @@
      "id": "g",
      "points": 2,
      "format": "open",
-     "text": "Preostalih $1{,}20\\,\\mathrm{kg}$ vode v grelniku se v $15{,}0\\,\\mathrm{min}$ po izklopu ohladi s $100\\,^\\circ\\mathrm{C}$ na $78{,}0\\,^\\circ\\mathrm{C}$. Kolikšen je povprečni toplotni tok iz vode v okolico? Toplotno kapaciteto posode zanemari.",
-     "answer": "$\\bar P \\approx 123\\,\\mathrm{W}$",
+     "text": "Preostalih $1{,}15\\,\\mathrm{kg}$ vode v grelniku se v $15{,}0\\,\\mathrm{min}$ po izklopu ohladi s $100\\,^\\circ\\mathrm{C}$ na $78{,}0\\,^\\circ\\mathrm{C}$. Kolikšen je povprečni toplotni tok iz vode v okolico? Toplotno kapaciteto posode zanemari.",
+     "answer": "$\\bar P \\approx 118\\,\\mathrm{W}$",
      "ways": [
       {
        "title": "Iz oddane toplote",
-       "text": "**Podatki:** $m = 1{,}20\\,\\mathrm{kg}$, $\\Delta T = 22{,}0\\,\\mathrm{K}$, $t = 15{,}0\\,\\mathrm{min} = 900\\,\\mathrm{s}$, $c_v = 4200\\,\\mathrm{J\\,kg^{-1}\\,K^{-1}}$.\n**Iščemo:** $\\bar P$.\n\n$Q = m c_v \\Delta T = 1{,}20 \\cdot 4200 \\cdot 22{,}0\\,\\mathrm{J} = 110\\,880\\,\\mathrm{J}$\n\n$\\bar P = \\dfrac{Q}{t} = \\dfrac{110\\,880\\,\\mathrm{J}}{900\\,\\mathrm{s}} \\approx 123\\,\\mathrm{W}$"
+       "text": "**Podatki:** $m = 1{,}15\\,\\mathrm{kg}$, $\\Delta T = 22{,}0\\,\\mathrm{K}$, $t = 15{,}0\\,\\mathrm{min} = 900\\,\\mathrm{s}$, $c_v = 4200\\,\\mathrm{J\\,kg^{-1}\\,K^{-1}}$.\n**Iščemo:** $\\bar P$.\n\n$Q = m c_v \\Delta T = 1{,}15 \\cdot 4200 \\cdot 22{,}0\\,\\mathrm{J} = 106\\,260\\,\\mathrm{J}$\n\n$\\bar P = \\dfrac{Q}{t} = \\dfrac{106\\,260\\,\\mathrm{J}}{900\\,\\mathrm{s}} \\approx 118\\,\\mathrm{W}$"
       },
       {
        "title": "Drugače: s hitrostjo ohlajanja",
-       "text": "Voda se povprečno ohlaja s hitrostjo $\\dfrac{22{,}0\\,\\mathrm{K}}{900\\,\\mathrm{s}} \\approx 0{,}0244\\,\\mathrm{K/s}$.\n\nToplotna kapaciteta vode je $m c_v = 1{,}20 \\cdot 4200\\,\\mathrm{J/K} = 5040\\,\\mathrm{J/K}$, zato\n\n$\\bar P = 5040\\,\\mathrm{J/K} \\cdot 0{,}0244\\,\\mathrm{K/s} \\approx 123\\,\\mathrm{W}$."
+       "text": "Voda se povprečno ohlaja s hitrostjo $\\dfrac{22{,}0\\,\\mathrm{K}}{900\\,\\mathrm{s}} \\approx 0{,}0244\\,\\mathrm{K/s}$.\n\nToplotna kapaciteta vode je $m c_v = 1{,}15 \\cdot 4200\\,\\mathrm{J/K} = 4830\\,\\mathrm{J/K}$, zato\n\n$\\bar P = 4830\\,\\mathrm{J/K} \\cdot 0{,}0244\\,\\mathrm{K/s} \\approx 118\\,\\mathrm{W}$."
       }
      ],
-     "scoring": "1 t.: oddana toplota $\\approx 111\\,\\mathrm{kJ}$. 1 t.: $\\bar P \\approx 123\\,\\mathrm{W}$ (čas v sekundah).",
-     "mistake": "Napačno je deliti z minutami: $110\\,880/15 \\approx 7400$ ni toplotni tok v vatih, ker je $\\mathrm{W} = \\mathrm{J/s}$."
+     "scoring": "1 t.: oddana toplota $\\approx 106\\,\\mathrm{kJ}$. 1 t.: $\\bar P \\approx 118\\,\\mathrm{W}$ (čas v sekundah).",
+     "mistake": "Napačno je deliti z minutami: $106\\,260/15 \\approx 7100$ ni toplotni tok v vatih, ker je $\\mathrm{W} = \\mathrm{J/s}$."
     },
     {
      "id": "h",

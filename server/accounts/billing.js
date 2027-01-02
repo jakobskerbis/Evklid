@@ -22,6 +22,7 @@ import { migrateTerms, insertBillingConsent, termsAccepted, TERMS_ERROR, moneyTe
 import { appMark } from "../mobile/trgovina.js";
 import { kotOpravilo, opravila } from "../proces/opravila.js";
 import { dodajMeseceUtc } from "./meseci.js";
+import { jezikTeka } from "../prevodi/sporocila.js";
 
 // Enako kot pay.adult v public/i18n/sl.js (kar plačnik vidi); test/vmesnik/pogoji-potrditev.test.js primerja vsa besedila.
 export const ADULT_TEXT = "Sem polnoletna oseba in plačujem za svoj profil ali kot starš oziroma skrbnik.";
@@ -412,7 +413,7 @@ export function mountBilling(app, ctx) {
         line_items: [passLineItem(c.plan)],
         success_url: `${base}/?billing=pass${appMark(req)}&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${base}/?billing=cancel`,
-        locale: "sl",
+        locale: jezikTeka(),
         metadata: meta,
         payment_intent_data: { metadata: meta },
       });
@@ -500,7 +501,7 @@ export function mountBilling(app, ctx) {
         ],
         success_url: `${base}/?billing=credit${appMark(req)}&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${base}/?billing=cancel`,
-        locale: "sl",
+        locale: jezikTeka(),
         metadata: meta,
         payment_intent_data: { metadata: meta },
       });
@@ -683,7 +684,7 @@ export function mountBilling(app, ctx) {
           line_items: [{ price: prices[plan.key], quantity: 1 }],
           success_url: `${back}&session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: back,
-          locale: (plan.currency || "EUR") === "EUR" ? "sl" : "auto",
+          locale: (plan.currency || "EUR") === "EUR" ? jezikTeka() : "auto",
           allow_promotion_codes: "true",
           subscription_data,
           metadata: { parent_id: parent.id, parent_uid: parent.uid || undefined, pay_link: l.token_hash },
@@ -707,7 +708,7 @@ export function mountBilling(app, ctx) {
           line_items: [passLineItem(plan)],
           success_url: `${back}&session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: back,
-          locale: "sl",
+          locale: jezikTeka(),
           metadata: meta,
           payment_intent_data: { metadata: meta },
         });

@@ -1,0 +1,31 @@
+---
+izvirnik: 11ea05cb15e8
+avtor: AI
+stanje: osnutek
+---
+- Random variable
+  - a function $X\colon \Omega \to \mathbb{R}$
+  - $F(x) = P(X \le x)$
+  - $P(a < X \le b) = F(b) - F(a)$
+- Discrete and continuous
+  - discrete: $P(X = k)$, we add probabilities
+  - continuous: area under the density, $P(X = a) = 0$
+  - careful: the density $f(x)$ is not a probability
+- Binomial distribution
+  - $P(X = k) = \binom{n}{k}p^k(1-p)^{n-k}$
+  - $n$ independent trials, the same $p$
+  - mistake: forgetting $\binom{n}{k}$
+- Poisson distribution
+  - $P(X = k) = \frac{\lambda^k}{k!}e^{-\lambda}$
+  - limit of the binomial: $n$ large, $p$ small, $\lambda = np$
+- Uniform distribution
+  - $f(x) = \frac{1}{b-a}$ on $[a, b]$
+  - the probability is the fraction of the length
+- Exponential distribution
+  - $P(T > t) = e^{-\lambda t}$, time to an event
+  - memoryless: $P(T > s+t \mid T > s) = P(T > t)$
+  - make the units of $\lambda$ and $t$ match
+- Normal distribution
+  - $z = \frac{x - \mu}{\sigma}$, read $\Phi(z)$
+  - $\Phi(-z) = 1 - \Phi(z)$
+  - $\mu \pm 2\sigma$ covers approximately $95\,\%$

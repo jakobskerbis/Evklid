@@ -1,0 +1,31 @@
+---
+izvirnik: aa3aca93c5ea
+avtor: AI
+stanje: osnutek
+---
+- Chlor-alkali electrolysis
+  - brine gives $\mathrm{Cl_2}$, $\mathrm{H_2}$ and $\mathrm{NaOH}$
+  - the melt gives sodium, brine hydrogen
+- Oxoacids of chlorine
+  - $\mathrm{HClO}$ +1 to $\mathrm{HClO_4}$ +7
+  - bleach $\mathrm{NaClO}$; do not mix with vinegar
+- Aluminium
+  - bauxite, Bayer process, $\mathrm{Al_2O_3}$
+  - electrolysis of the melt in cryolite, about 950 °C
+  - careful: cryolite is not the ore
+- Acids and ammonia
+  - contact process: $\mathrm{SO_3}$ into oleum, $\mathrm{V_2O_5}$
+  - Haber–Bosch: high pressure, 450 °C a compromise
+  - Ostwald: $\mathrm{NH_3}$ into $\mathrm{HNO_3}$ on Pt/Rh
+  - conc. $\mathrm{H_2SO_4}$ hygroscopic, $\mathrm{HNO_3}$ oxidises copper
+- Fertilisers and water
+  - NPK states N, $\mathrm{P_2O_5}$, $\mathrm{K_2O}$
+  - excess N and P: eutrophication
+- Traffic and air
+  - $\mathrm{NO_x}$: acid rain, smog
+  - catalytic converter: $\mathrm{CO}$ into $\mathrm{CO_2}$, $\mathrm{NO_x}$ into $\mathrm{N_2}$
+- Silicates and nano
+  - glass is amorphous, no sharp melting point
+  - silicon is a semiconductor
+  - cement: calcium silicates, releases $\mathrm{CO_2}$
+  - nanoparticles 1–100 nm, large surface area

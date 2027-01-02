@@ -1,0 +1,35 @@
+---
+izvirnik: 1834478739f7
+avtor: AI
+stanje: osnutek
+---
+- Natural selection
+  - variation, heredity, different reproductive success
+  - the variant exists before the antibiotic
+  - mistake: “bacteria get used to it”
+- Evolution of a population
+  - change in allele frequencies through the generations
+  - selection, genetic drift, mutations, gene flow
+- The Hardy–Weinberg law
+  - genotypes $p^2 : 2pq : q^2$
+  - large population, random mating, no selection
+  - $q^2 = 0.16$ gives $2pq = 0.48$
+- Fitness
+  - $w = W/W_\mathrm{max}$, the most successful has $1$
+  - fertile offspring, not strength
+  - always tied to the environment
+- Selection equation
+  - $p' = \dfrac{p\,w_R}{p\,w_R + q\,w_S}$
+  - the ratio $p/q$ is multiplied by $w_R/w_S$
+  - holds for haploid organisms
+- Species and speciation
+  - reproductive isolation: prezygotic, postzygotic
+  - allopatric: a physical barrier
+  - sympatric: polyploidy, a triploid is sterile
+- Phylogenetic tree
+  - relatedness by the most recent common node
+  - clade: an ancestor and all its descendants
+  - UPGMA: closest pair, node at $d/2$
+- Molecular clock
+  - $d = 2rLt$, factor $2$ for the two lineages
+  - $t = t_\text{ref} \cdot d/d_\text{ref}$

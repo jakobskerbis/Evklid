@@ -1,0 +1,6 @@
+{
+"<p class=\"mn-warn\">⟨1⟩<span>Dovoljenje preklicano ⟨2⟩: umakni objavo.</span></p>":"<p class=\"mn-warn\">⟨1⟩<span>Permission withdrawn ⟨2⟩: take down the post.</span></p>",
+"<p class=\"mn-warn\">⟨1⟩<span>Dovoljenje v⟨2⟩: staro besedilo – ne objavljaj.</span></p>":"<p class=\"mn-warn\">⟨1⟩<span>Permission v⟨2⟩: old wording – do not publish.</span></p>",
+"<li><p class=\"mn-warn\">⟨1⟩<span>Oznaka <b>⟨2⟩</b>: dovoljenje prenehalo (izbris, ⟨3⟩). Umakni objavo.</span></p></li>":"<li><p class=\"mn-warn\">⟨1⟩<span>Label <b>⟨2⟩</b>: permission has ended (deletion, ⟨3⟩). Take down the post.</span></p></li>",
+"dovoljenje v⟨1⟩":"permission v⟨1⟩"
+}

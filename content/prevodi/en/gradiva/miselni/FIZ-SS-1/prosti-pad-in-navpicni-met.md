@@ -1,0 +1,33 @@
+---
+izvirnik: 51f993cf175e
+avtor: AI
+stanje: osnutek
+---
+- Free fall
+  - we let go, $v_0 = 0$, only weight acts
+  - we neglect air resistance
+- Acceleration due to gravity
+  - $g \approx 9.81\,\mathrm{m/s^2}$, downwards
+  - the same for heavy and light bodies
+  - Moon $1.62\,\mathrm{m/s^2}$, Mars $3.71\,\mathrm{m/s^2}$
+- Equations of falling
+  - $v = g\,t$, $h = \dfrac{g t^2}{2}$
+  - $v^2 = 2\,g\,h$ when the time is not known
+  - the distance is the area under $v(t)$
+- Throw upwards
+  - axis upwards: $v = v_0 - g\,t$
+  - $y = v_0\,t - \dfrac{g t^2}{2}$
+  - mistake: adding $g$ to $v_0$
+- Signs
+  - choose an axis and do not change it
+  - axis upwards: $a = -g$
+  - axis downwards: $a = +g$
+- Highest point
+  - $t_\text{top} = \dfrac{v_0}{g}$, $h_\text{max} = \dfrac{v_0^2}{2g}$
+  - velocity zero, acceleration still $g$
+- Symmetry of the flight
+  - the rise takes as long as the fall
+  - on return the speed is $v_0$
+- Time and height
+  - $t = \sqrt{\dfrac{2h}{g}}$
+  - twice as high: only $1.41$ times as long

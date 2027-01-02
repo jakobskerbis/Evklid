@@ -1,0 +1,21 @@
+{
+"Skica: Sotok in protitok pri različnih površinah":"Sketch: Parallel flow and counterflow with different areas",
+"<b class=\"ime\">Lahko hladna voda izstopi toplejša od tople?</b>":"<b class=\"ime\">Can the cold water leave warmer than the hot water?</b>",
+"<b>Napovej:</b> laboratorijsko cev podaljšaš na štirikratno površino. V katerem načinu bo hladna voda na izstopu prehitela toplo?":"<b>Predict:</b> you lengthen a laboratory tube to four times the area. In which mode will the cold water be warmer than the hot water at the outlet?",
+"Spreminjaj površino in preklapljaj med načinoma.":"Change the area and switch between the modes.",
+"topla":"hot",
+"hladna":"cold",
+"vstop":"inlet",
+"izstop":"outlet",
+"mešanica, 30&nbsp;°C":"mixture, 30&nbsp;°C",
+"Površina prenosnika":"Area of the exchanger",
+"Protitok":"Counterflow",
+"Sotok":"Parallel flow",
+"Površina 0,128 m²":"Area 0.128 m²",
+"Izstop tople":"Hot water outlet",
+"Izstop hladne":"Cold water outlet",
+"Δ<i>T</i><sub>ln</sub> (na koncih":"Δ<i>T</i><sub>ln</sub> (at the ends",
+"Preneseni tok":"Heat flow transferred",
+"<b>Opazi:</b> v sotoku dodatna cev samo nadaljuje krivulji, ki se bližata 30 °C, temperaturi mešanice. V protitoku se s površino premakneta obe krivulji in izstopa se lahko prehitita. Na istem mestu cevi je topla voda vedno toplejša od hladne.":"<b>Notice:</b> in parallel flow the extra tube only continues the curves, which approach 30 °C, the temperature of the mixture. In counterflow both curves move with the area, and the outlet temperatures can cross over. At the same place in the tube the hot water is always warmer than the cold water.",
+"Topla voda: 0,050 kg/s, vstop 60 °C. Hladna: 0,100 kg/s, vstop 15 °C. Prehodnost je 1100 W/(m² K). Izziv: poišči površino, pri kateri sta izstopni temperaturi v protitoku enaki.":"Hot water: 0.050 kg/s, inlet 60 °C. Cold: 0.100 kg/s, inlet 15 °C. The overall heat transfer coefficient is 1100 W/(m² K). Challenge: find the area for which the outlet temperatures are equal in counterflow."
+}

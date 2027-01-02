@@ -1,0 +1,32 @@
+---
+izvirnik: 9923b14b9869
+avtor: AI
+stanje: osnutek
+---
+- Matrix form of the system
+  - $A\vec{x} = \vec{b}$, $A$ square
+  - $\vec{b} = x_1\vec{a}_1 + \cdots + x_n\vec{a}_n$
+- Origin in elimination
+  - $2 \times 2$: $(a_{11}a_{22} - a_{12}a_{21})\,x_1 = b_1a_{22} - a_{12}b_2$
+  - Cramer reads off the result of the steps
+- The matrix $A_i$
+  - replace column $i$ with $\vec{b}$
+  - mistake: replacing a row
+- Cramer's rule
+  - $x_i = \dfrac{\det A_i}{\det A}$
+  - condition $\det A \neq 0$
+  - mistake: fraction upside down
+- Proof
+  - linearity of the determinant in a column
+  - two equal columns: determinant $0$
+  - $\det A_i = x_i \det A$
+- Zero determinant
+  - the rule tells you nothing
+  - no solution or infinitely many
+  - elimination or rank decides
+- Link with the inverse
+  - $A^{-1} = \dfrac{1}{\det A}\operatorname{adj} A$
+  - $\vec{x} = A^{-1}\vec{b}$ by components
+- When to use it
+  - small systems, parameters, a single unknown
+  - cost: $n + 1$ determinants of order $n$

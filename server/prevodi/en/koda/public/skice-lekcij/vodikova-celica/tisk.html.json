@@ -1,0 +1,15 @@
+{
+"Gorivna celica: na levi elektrodi, anodi, vodik oddaja elektrone; ti gredo skozi breme na desno katodo, ioni H⁺ gredo skozi membrano v desno. Celica oddaja toploto.":"Fuel cell: at the left electrode, the anode, hydrogen gives away electrons; these go through the load to the cathode on the right, while H⁺ ions go through the membrane to the right. The cell gives out heat.",
+"breme":"load",
+"anoda":"anode",
+"katoda":"cathode",
+"oksidacija":"oxidation",
+"redukcija":"reduction",
+"odda toploto":"gives off heat",
+"Stolpec energije na mol vodika: elektrika 135 kJ, toplota 151 kJ. Črtkana meja pri 237 kJ ustreza 1,23 V, polna pri 286 kJ pa 1,48 V.":"Column of energy per mole of hydrogen: electricity 135 kJ, heat 151 kJ. The dashed limit at 237 kJ corresponds to 1.23 V, the solid one at 286 kJ to 1.48 V.",
+"odda elektriko":"delivers electricity",
+"energija na mol vodika (kJ)":"energy per mole of hydrogen (kJ)",
+"gorivna celica":"fuel cell",
+"odda 135&nbsp;kJ":"gives out 135&nbsp;kJ",
+"odda 151&nbsp;kJ":"gives out 151&nbsp;kJ"
+}

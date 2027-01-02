@@ -1,0 +1,16 @@
+{
+"⟨1⟩ tisoč":"⟨1⟩ thousand",
+"⟨1⟩ mio.":"⟨1⟩ million",
+"⟨1⟩ mrd.":"⟨1⟩ billion",
+"valovna dolžina λ (μm)":"wavelength λ (μm)",
+"klasično: v neskončnost":"classical: to infinity",
+"Spekter črnega telesa pri ⟨1⟩ K z vrhom pri ⟨2⟩ μm in klasična napoved, ki proti kratkim valovom raste čez rob slike. Pri ⟨3⟩ μm je klasična vrednost ⟨4⟩-krat Planckova.":"Black-body spectrum at ⟨1⟩ K with its peak at ⟨2⟩ μm, and the classical prediction, which towards short wavelengths rises beyond the edge of the picture. At ⟨3⟩ μm the classical value is ⟨4⟩ times Planck's.",
+"⟨1⟩ kelvinov":"⟨1⟩ kelvins",
+"⟨1⟩ mikrometra":"⟨1⟩ micrometres",
+"Izhodišče je 500 K.":"The starting point is 500 K.",
+"Ploščina je ⟨1⟩-krat tolikšna kot pri 500 K.":"The area is ⟨1⟩ times as large as at 500 K.",
+"Foton pri λ stane manj kot kT: krivulji sta blizu.":"A photon at λ costs less than kT: the curves are close together.",
+"V vrhu foton stane skoraj 5 kT, klasična napoved je 29-krat prevelika.":"At the peak a photon costs almost 5 kT; the classical prediction is 29 times too large.",
+"Foton pri λ stane nekaj kT: klasična napoved je že občutno prevelika.":"A photon at λ costs a few kT: the classical prediction is already noticeably too large.",
+"Foton pri λ je predrag, zato nastane redko. Klasična napoved tega ne ve.":"A photon at λ is too expensive, so it is rarely created. The classical prediction does not know this."
+}

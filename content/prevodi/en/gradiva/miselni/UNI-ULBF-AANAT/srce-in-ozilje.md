@@ -1,0 +1,32 @@
+---
+izvirnik: bebfc71c976c
+avtor: AI
+stanje: osnutek
+---
+- Position and chambers
+  - mediastinum, two thirds to the left of the median plane
+  - two atria, two ventricles, an impermeable septum
+- Valves
+  - tricuspid on the right, mitral on the left
+  - pulmonary and aortic at the exits of the ventricles
+  - chordae tendineae and papillary muscles
+- Wall and blood supply
+  - endocardium, myocardium, epicardium
+  - coronary arteries from the start of the aorta
+- Artery and vein
+  - artery away from the heart, vein towards the heart
+  - careful: artery does not mean oxygen
+- Pulmonary and systemic circulation
+  - right ventricle → lungs → left atrium
+  - left ventricle → body → right atrium
+  - left ventricle: thicker wall because of the pressure
+- Aorta and its branches
+  - arch: brachiocephalic trunk, left carotid, left subclavian
+  - divides at the level of $\mathrm{L4}$ into the common iliac arteries
+- Main veins
+  - venae cavae into the right atrium
+  - the portal vein leads to the liver
+  - great saphenous vein, median cubital vein
+- Cardiac output
+  - $V_m = V_u \cdot f$
+  - at rest about $5\,\text{L/min}$

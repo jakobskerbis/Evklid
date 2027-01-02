@@ -1,0 +1,33 @@
+---
+izvirnik: 9ae42d5b59ff
+avtor: AI
+stanje: osnutek
+---
+- Pulsating power
+  - $p = u\,i$, double frequency
+  - active power is the average: $P = UI\cos\varphi$
+  - apparent $S = UI$, reactive $Q = UI\sin\varphi$
+- Digital measurement
+  - average of the products of the samples
+  - a whole number of periods
+  - also holds for a non-sinusoidal current
+- Wattmeter
+  - current branch in series, voltage branch in parallel
+  - $P = k_W\,\alpha$
+  - mistake: range chosen from the deflection
+- Three-phase system
+  - $P = \sqrt{3}\,U_L I\cos\varphi$ for a balanced load
+  - four conductors: three wattmeters
+- Blondel's theorem
+  - $N$ conductors, $N - 1$ wattmeters
+  - reason: the sum of the currents is zero
+- Aron connection
+  - $P = P_1 + P_3$, algebraically
+  - $Q = \sqrt{3}\,(P_3 - P_1)$, only when balanced
+  - above $60^\circ$ one reading is negative
+- Electricity meter
+  - $1\,\mathrm{kWh} = 3.6\,\mathrm{MJ}$
+  - $P = \dfrac{n}{c\,t}$, time in hours
+- Current transformer
+  - multiply the reading by the ratio
+  - phase angle error: $e \approx \delta\tan\varphi$

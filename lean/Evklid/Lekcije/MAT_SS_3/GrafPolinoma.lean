@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/graf-polinoma.md
-sha256: 8cac40e4f6641bcfb9520a6ce4e29aff6e0c785b4156396403a7496377f4f279
+sha256: 540039a14353a18538e3e3c5071bfac97420f72fef46ebd5f62bfc215ffc87fb
 Model: stopnja ničle je `rootMultiplicity`; »seka / dotakne se« je menjava / ohranitev predznaka ob ničli (`stopnja_nicle`), v
 Primeru 3 deljivost s faktorjem (x − c) oz. (x − c)². »p(x) ≈ aₙxⁿ« je asimptotska enakovrednost (količnik gre proti 1) na obeh koncih,
 kraka sta limiti v ±∞. Decimalna števila so točna (ℝ), npr. −0,04 kot `-0.04 : ℝ`; »≈« je meja na polovico zadnjega mesta. Enote
@@ -1411,7 +1411,7 @@ example := kviz4_prosti.2.2 (-100) (by norm_num)
 /-- Preveri se 5: `T(t) = −0,1 (t − 1)²(t − 6)`, `0 ≤ t ≤ 7`: pod lediščem natanko za `t > 6`; `T(3) = 1,2`, `T(0) = 0,6`, `T(7) =
 −3,6`, `T(1) = T(6) = 0`.
 trditev: MAT-SS-3/graf-polinoma#kviz5
-besedilo: »Za $t > 6$ je $(t - 6) > 0$ in $(t - 1)^2 > 0$, pred njima pa $-0{,}1$, zato $T < 0$; npr. $T(7) = -3{,}6\,^\circ\mathrm{C}$. Pri sodi ničli $1$ se predznak ne zamenja, zato je pred $t = 6$ temperatura nad lediščem.« -/
+besedilo: »Za $t > 6$ je $(t - 6) > 0$ in $(t - 1)^2 > 0$, pred njima pa $-0{,}1$, zato $T < 0$; npr. $T(7) = -3{,}6\,^\circ\mathrm{C}$. Pri sodi ničli $1$ se predznak ne zamenja, zato temperatura pred $t = 6$ ni pod lediščem.« -/
 theorem kviz5 : (∀ t : ℝ, 0 ≤ t → t ≤ 7 → ((-0.1:ℝ) * (t - 1) ^ 2 * (t - 6) < 0 ↔ 6 < t)) ∧
     (-0.1:ℝ) * (3 - 1) ^ 2 * (3 - 6) = 1.2 ∧ (-0.1:ℝ) * (0 - 1) ^ 2 * (0 - 6) = 0.6 ∧
     (-0.1:ℝ) * (7 - 1) ^ 2 * (7 - 6) = -3.6 ∧ (-0.1:ℝ) * (1 - 1) ^ 2 * (1 - 6) = 0 ∧ (-0.1:ℝ) * (6 - 1) ^ 2 * (6 - 6) = 0 := by

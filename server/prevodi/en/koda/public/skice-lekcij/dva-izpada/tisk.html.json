@@ -1,0 +1,8 @@
+{
+"1. strežnik: 10 %":"server 1: 10 %",
+"2. strežnik: 10 %":"server 2: 10 %",
+"oba: 1 %":"both: 1 %",
+"Korelacijski koeficient na osi od −1 do 1: 0,00.":"The correlation coefficient on an axis from −1 to 1: 0.00.",
+"1 % časa":"1 % of the time",
+"<b>Opazi:</b> vsote v tabeli in povprečje 0,20 so ostali enaki, disperzija pa je med skrajnima legama zrasla z 0,16 na 0,36. Koeficient ρ gre le od −0,11 do 1. Do −1 ne pride, ker prekrivanje ne more biti manjše od nič.":"<b>Notice:</b> the totals in the table and the mean 0.20 stayed the same, while the variance grew from 0.16 to 0.36 between the extreme positions. The coefficient ρ only goes from −0.11 to 1. It does not reach −1, because the overlap cannot be less than zero."
+}

@@ -1,10 +1,10 @@
 # Nastavitve in stikala EVKLID_*
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit e2c6819b70). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-31, izhodiščni commit 83cb039c0a). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
 Vsako ime `EVKLID_…`, ki ga bere strežnik ali skript. Vrednosti nastavi j na Renderju (Environment) ali v `.env`; ključev in gesel ta stran nikoli ne vsebuje. Stikalo, ki je izdelano, a izklopljeno, je vklopljeno šele, ko ga nastavi j.
 
-Imen: **255**, od tega opisanih v [README](https://github.com/jakobskerbis/Evklid/blob/main/README.md#nastavitve-okolja): **29**. Kjer README molči, je opis komentar iz kode (lahko je skop); prazno polje pomeni, da poglej datoteko. **skript** pomeni, da ime bere samo orodje v `scripts/` (meritve, izdelava), ne strežnik na Renderju.
+Imen: **258**, od tega opisanih v [README](https://github.com/jakobskerbis/Evklid/blob/main/README.md#nastavitve-okolja): **29**. Kjer README molči, je opis komentar iz kode (lahko je skop); prazno polje pomeni, da poglej datoteko. **skript** pomeni, da ime bere samo orodje v `scripts/` (meritve, izdelava), ne strežnik na Renderju.
 
 | Ime | Privzeto | Kaj | Kje v kodi |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Imen: **255**, od tega opisanih v [README](https://github.com/jakobskerbis/Evkli
 | `EVKLID_CHAT_OFF` |  | Stikalo EVKLID_CHAT_OFF=1 izklopi klepet za vse. *(komentar v kodi)* | [server/pilot/reports.js](https://github.com/jakobskerbis/Evklid/blob/main/server/pilot/reports.js) |
 | `EVKLID_CHAT_SUMMARY` |  |  | [server/instruktor/povzetek.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/povzetek.js) |
 | `EVKLID_COMPETITION_DEEP` | `0` | `1` = program Tekmovanja vedno z Opusom (prej privzeto, ~20× dražje). | [server/poraba/usage.js](https://github.com/jakobskerbis/Evklid/blob/main/server/poraba/usage.js), [scripts/meritve/meri-preizkus3-vse.mjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/meritve/meri-preizkus3-vse.mjs), [scripts/meritve/meritev-natancnosti.js](https://github.com/jakobskerbis/Evklid/blob/main/scripts/meritve/meritev-natancnosti.js) |
-| `EVKLID_COMPRESS` |  | Različica datotek se ponovno izračuna, ko se public/ spremeni (domači strežnik po posodobitvi, razvoj). Skrčene … *(komentar v kodi)* | [server/app.js](https://github.com/jakobskerbis/Evklid/blob/main/server/app.js), [server/jedro/tisk-predpomnilnik.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/tisk-predpomnilnik.js), [server/jedro/vstopna-stran.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/vstopna-stran.js) +2 |
+| `EVKLID_COMPRESS` |  | Različica datotek se ponovno izračuna, ko se public/ spremeni (domači strežnik po posodobitvi, razvoj). Skrčene … *(komentar v kodi)* | [server/app.js](https://github.com/jakobskerbis/Evklid/blob/main/server/app.js), [server/jedro/prevodi-strezi.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/prevodi-strezi.js), [server/jedro/tisk-predpomnilnik.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/tisk-predpomnilnik.js) +3 |
 | `EVKLID_CREDIT_SHARE` |  | Delež plačila, ki lahko postane kredit: največ 1 − 1,5 % − 75 % = 0,235 (EVKLID_CREDIT_SHARE ga lahko le zniža). *(komentar v kodi)* | [server/placila/krediti.js](https://github.com/jakobskerbis/Evklid/blob/main/server/placila/krediti.js) |
 | `EVKLID_DAILY_DEEP` | `5` | Odgovorov Opusa na učenca na dan; nato Haiku z več razmisleka. `0` = brez omejitve. | [server/poraba/usage.js](https://github.com/jakobskerbis/Evklid/blob/main/server/poraba/usage.js) |
 | `EVKLID_DAILY_QUESTIONS` | `0` | Vprašanj za inštruktorja na učenca na dan (0 = brez omejitve). Vadnica je vedno neomejena. | [server/poraba/usage.js](https://github.com/jakobskerbis/Evklid/blob/main/server/poraba/usage.js) |
@@ -167,6 +167,9 @@ Imen: **255**, od tega opisanih v [README](https://github.com/jakobskerbis/Evkli
 | `EVKLID_PRAG_ZAGON` |  | **skript** Čas je odvisen od stroja: nad EVKLID_PRAG_ZAGON (privzeto 1500 ms) le opozorilo (CI je lahko počasen), *(komentar v kodi)* | [scripts/preveri-aplikacijo.cjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/preveri-aplikacijo.cjs) |
 | `EVKLID_PRAG_ZAGON_NAPAKA` |  | **skript** napaka šele nad EVKLID_PRAG_ZAGON_NAPAKA (privzeto 5000 ms, blizu varovala 8 s v zacetek.js) ali če posnetek *(komentar v kodi)* | [scripts/preveri-aplikacijo.cjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/preveri-aplikacijo.cjs) |
 | `EVKLID_PREVERI_POLA` |  | **skript** EVKLID_PREVERI_POLA=<pot do prenesene pole>: ročni preizkus s pravo polo (samo lokalno, nikoli v repozitorij). *(komentar v kodi)* | [scripts/preveri-aplikacijo.cjs](https://github.com/jakobskerbis/Evklid/blob/main/scripts/preveri-aplikacijo.cjs) |
+| `EVKLID_PREVODI` |  |  | [server/vsebina/prevod-prikaza.js](https://github.com/jakobskerbis/Evklid/blob/main/server/vsebina/prevod-prikaza.js) |
+| `EVKLID_PREVOD_PREDPOMNILNIK` |  |  | [server/prevodi/moduli.js](https://github.com/jakobskerbis/Evklid/blob/main/server/prevodi/moduli.js) |
+| `EVKLID_PREVOD_SLOVARJI` |  |  | [server/prevodi/moduli.js](https://github.com/jakobskerbis/Evklid/blob/main/server/prevodi/moduli.js) |
 | `EVKLID_PRIPRAVA_PROSTOR_MB` |  | EVKLID_PRIPRAVA_PROSTOR_MB ga spremeni. *(komentar v kodi)* | [server/priprava/shramba.js](https://github.com/jakobskerbis/Evklid/blob/main/server/priprava/shramba.js) |
 | `EVKLID_PRIPRAVA_RAZLAGA_MODEL` |  |  | [server/priprava/postavke.js](https://github.com/jakobskerbis/Evklid/blob/main/server/priprava/postavke.js) |
 | `EVKLID_PRISTAJALNA_TAKOJ` |  | EVKLID_PRISTAJALNA_TAKOJ=0 jo izklopi (primerjava hitrosti). *(komentar v kodi)* | [server/app.js](https://github.com/jakobskerbis/Evklid/blob/main/server/app.js) |

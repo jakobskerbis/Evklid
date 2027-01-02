@@ -15,7 +15,7 @@
 import "./env.js";
 import { solve, texToText, prep, mesanaStevila } from "../public/scan/solvecore.js";
 import { joinThousands, digitGap, parse, compile, calcText } from "../public/graph/math.js";
-import { sodbaResitve, zaokrozitev } from "./preverjanje/zaokrozitev.js";
+import { sodbaResitve, zaokrozitev, sodbaPribliznih } from "./preverjanje/zaokrozitev.js";
 import { verifyAi } from "../public/scan/verify.js";
 import { checkArithmetic } from "./lesson-math.js";
 import { diagnose } from "./practice/check.js";
@@ -360,7 +360,7 @@ function valueIssue(answer, p) {
   const sols = solverValues(p.answerTex);
   for (const s of stated.values()) {
     const r = verifyAi(p.problem, { kind: "equation", variable: s.v, solutions: [s.val] });
-    if (r.reason === "wrong" ? !(sols.length && !r.zunajObmocja && nearSolver(s, sols)) : sodbaResitve(r, s.v, num(s.val), s.val, sols, /\\approx/.test(p.answerTex)) === "ne") return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
+    if (sodbaPribliznih(r.reason === "wrong" ? (sols.length && !r.zunajObmocja && nearSolver(s, sols) ? "da" : "ne") : sodbaResitve(r, s.v, num(s.val), s.val, sols, /\\approx/.test(p.answerTex)), p, s.v, s.val, r) === "ne") return { checked: 1, issue: `the answer gives ${s.v} = ${s.val} for the equation ${p.problem}, but the correct solution is ${p.answer}`, fact: valueNoteFact(answer, vars, sols, [s], { kind: "value", eq: p.problemTex, right: p.answerTex }) };
   }
   return { checked: 1 };
 }
@@ -1518,7 +1518,7 @@ export function claimNote(text, pre) {
       for (const val of vals) {
         const r = verifyAi(p.problem, { kind: "equation", variable: c.v, solutions: [val] });
         if (r.reason === "parse") return null;
-        const k = sodbaResitve(r, c.v, num(val), val, sols, /\\approx/.test(p.answerTex)); // AUDIT-240, 289, 308: le preverjeno je potrditev
+        const k = sodbaPribliznih(sodbaResitve(r, c.v, num(val), val, sols, /\\approx/.test(p.answerTex)), p, c.v, val, r); // AUDIT-240, 289, 308, 325
         [right, unsure] = [right || k === "da", unsure || k === "nejasno"]; // AUDIT-237: »2,4« za 2,5 ni zaokrožitev; »1,42« za √2 brez sodbe kode
       }
       if (!right) {

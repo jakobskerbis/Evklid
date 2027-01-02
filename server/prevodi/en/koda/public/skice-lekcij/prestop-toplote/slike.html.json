@@ -1,0 +1,17 @@
+{
+"Skica: Katero stran se splača pospešiti":"Sketch: Which side is worth speeding up",
+"<b class=\"ime\">Katero stran se splača pospešiti?</b>":"<b class=\"ime\">Which side is worth speeding up?</b>",
+"<b>Napovej:</b> v reaktorju iz uvoda pospešiš samo mešalo, na štirikratno hitrost. Se bo prehodnost <i>U</i> početverila?":"<b>Predict:</b> in the reactor from the introduction you speed up only the stirrer, to four times the speed. Will the overall coefficient <i>U</i> become four times larger?",
+"Premakni drsnika, nato vodo v plašču zamenjaj z zrakom in poskusi znova.":"Move the sliders, then replace the water in the jacket with air and try again.",
+"nadomestni film":"equivalent film",
+"stanje pri začetnih hitrostih":"state at the initial speeds",
+"Hitrost zmesi (mešalo)":"Speed of the mixture (stirrer)",
+"V plašču voda":"Water in the jacket",
+"V plašču zrak":"Air in the jacket",
+"Začetni hitrosti":"Initial speeds",
+"Prehodnost <i>U</i> v W/(m² K)":"Overall coefficient <i>U</i> in W/(m² K)",
+"Hladilna moč":"Cooling power",
+"Prestopnosti: zmes in":"Heat transfer coefficients: mixture and",
+"<b>Opazi:</b> hitrejši tok stanjša svoj film, zato na njem pade manjši del temperaturne razlike. <i>U</i> se opazno poveča le, če pospešiš stran z velikim uporom, in nikoli ne preseže manjše od obeh prestopnosti.":"<b>Notice:</b> faster flow makes its own film thinner, so a smaller part of the temperature difference drops across it. <i>U</i> increases noticeably only if you speed up the side with the large resistance, and it never exceeds the smaller of the two heat transfer coefficients.",
+"Temperaturi tekočin daleč od stene sta stalni, 80 °C in 20 °C. Prestopnost računamo kot sorazmerno z <i>v</i><sup>0,8</sup> (turbulentni tok v cevi); v posodi z mešalom je eksponent nekoliko manjši, približno 2/3. Prevodnost zmesi je vzeta kot pri vodi, zrak ima pri začetni hitrosti prestopnost 40 W/(m² K).":"The temperatures of the fluids far from the wall are constant, 80 °C and 20 °C. We take the heat transfer coefficient as proportional to <i>v</i><sup>0.8</sup> (turbulent flow in a pipe); in a stirred vessel the exponent is slightly smaller, about 2/3. The conductivity of the mixture is taken to be that of water; at the initial speed the air has a heat transfer coefficient of 40 W/(m² K)."
+}

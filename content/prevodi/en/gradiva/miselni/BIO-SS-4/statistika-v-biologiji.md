@@ -1,0 +1,31 @@
+---
+izvirnik: e31f094e437d
+avtor: AI
+stanje: osnutek
+---
+- Mean
+  - the balance point of the dots on a number line
+  - $\bar{x} = \frac{\sum x_i}{n}$
+- Standard deviation
+  - typical distance from the mean
+  - $s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}$
+  - same unit as the data
+- Standard error
+  - precision of the mean, $\mathrm{SE} = \frac{s}{\sqrt{n}}$
+  - four times more measurements: half as large
+  - mistake: more measurements reduce $s$
+- t-test
+  - compares the means of two groups
+  - null hypothesis: no difference, it is due to chance
+  - degrees of freedom $n_1 + n_2 - 2$
+  - $t$ greater than critical: the difference is significant
+- Correlation
+  - scatter diagram, $r$ between $-1$ and $1$
+  - association, not a cause
+- Chi-squared test
+  - counts by category, $\chi^2 = \sum \frac{(O - E)^2}{E}$
+  - degrees of freedom $k - 1$
+  - $p = 0.05$, one degree: limit $3.84$
+- Choosing a test
+  - measurements or counts?
+  - two groups of measurements: t-test

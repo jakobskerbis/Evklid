@@ -41,3 +41,10 @@ test("AUDIT-353: razmerje, koren in potenca z dvignjenimi števkami; ulomek s pr
   assert.equal(status(num(9.8, "m/s²"), "9,8 m/s^2"), "povedal");
   assert.equal(status(num(300), "3·10²"), "povedal");
 });
+
+test("ustno v angleščini: decimalna pika in vejice tisočic; slovenska naloga ostane, kot je", () => {
+  const en = { ...num(12345.6, "m"), dot: true };
+  for (const t of ["12,345.6 m", "12345.6 m", "it is 12,345.6 m"]) assert.equal(status(en, t), "povedal", t);
+  assert.equal(status({ ...num(1234), dot: true }, "1,234"), "povedal");
+  assert.notEqual(status(num(1234), "1,234"), "povedal");
+});

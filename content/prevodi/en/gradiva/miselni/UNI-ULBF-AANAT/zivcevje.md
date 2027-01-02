@@ -1,0 +1,32 @@
+---
+izvirnik: 813277c177b8
+avtor: AI
+stanje: osnutek
+---
+- Central and peripheral
+  - CNS: brain and spinal cord
+  - PNS: $12 + 31$ pairs of nerves, plexuses, ganglia
+  - mistake: “cranial nerves are part of the CNS”
+- Afferent and efferent
+  - afferent towards the CNS, sensory
+  - efferent away from the CNS, motor
+- Parts of the brain
+  - cerebrum: four lobes, cortex
+  - diencephalon: thalamus, hypothalamus
+  - brainstem and cerebellum
+- Meninges and CSF
+  - dura mater, arachnoid mater, pia mater
+  - CSF between the arachnoid and the pia mater
+- Spinal cord
+  - down to $\mathrm{L1}$–$\mathrm{L2}$, below it the cauda equina
+  - grey matter inside, white outside
+  - posterior horn sensory, anterior horn motor
+- Crossing of the tract
+  - in the medulla oblongata
+  - the left hemisphere controls the right side
+- Plexuses
+  - cervical, brachial, lumbar, sacral
+  - thoracic nerves: intercostal, no plexus
+- Autonomic nervous system
+  - sympathetic: thoracic and upper lumbar segments
+  - parasympathetic: brainstem and sacral segments

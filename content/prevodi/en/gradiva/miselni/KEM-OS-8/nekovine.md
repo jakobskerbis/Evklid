@@ -1,0 +1,31 @@
+---
+izvirnik: 883945205282
+avtor: AI
+stanje: osnutek
+---
+- Non-metals versus metals
+  - no lustre, poor conductors, brittle
+  - exception: graphite conducts current
+  - they gain electrons or share them
+- Halogens
+  - Group 17, $7$ outer electrons
+  - gain one electron, ion $1-$
+- Diatomic molecules
+  - $\mathrm{F_2}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$, $\mathrm{I_2}$
+  - mistake: chlorine gas written as $\mathrm{Cl}$
+- State and colour
+  - fluorine, chlorine gases; bromine a liquid; iodine a solid
+  - the colour gets darker down the group
+- Reactivity decreases down the group
+  - fluorine is the most reactive
+  - the opposite of the alkali metals
+- Noble gases
+  - Group 18, full outer shell
+  - monatomic: $\mathrm{He}$, not $\mathrm{He_2}$
+  - hardly react at all
+- Salts from the sea
+  - $\mathrm{NaCl}$ and $\mathrm{MgCl_2}$
+  - salt contains the chloride ion, not poisonous chlorine
+- Uses
+  - helium for balloons, argon for light bulbs
+  - chlorine and iodine for disinfecting

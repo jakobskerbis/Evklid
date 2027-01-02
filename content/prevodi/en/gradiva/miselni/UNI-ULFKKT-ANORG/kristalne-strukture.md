@@ -1,0 +1,31 @@
+---
+izvirnik: 0c7c2fd35c95
+avtor: AI
+stanje: osnutek
+---
+- Lattice and cell
+  - a lattice and a basis give a crystal structure
+  - cubic cell: lattice parameter $a$
+- Counting atoms
+  - corner $\tfrac18$, edge $\tfrac14$, face $\tfrac12$
+  - careful: fcc does not have $Z = 14$
+- Cubic cells
+  - sc: $Z = 1$, $a = 2r$, CN 6
+  - bcc: $Z = 2$, $a\sqrt3 = 4r$, CN 8
+  - fcc: $Z = 4$, $a\sqrt2 = 4r$, CN 12
+- Packing fraction
+  - $f = \dfrac{Z \cdot \tfrac43\pi r^3}{a^3}$
+  - sc $0.524$, bcc $0.680$, fcc $0.740$
+- Density of the substance
+  - $\rho = \dfrac{ZM}{N_\mathrm{A}a^3}$, unit $\mathrm{g/cm^3}$
+  - $1\,\mathrm{pm} = 10^{-10}\,\mathrm{cm}$
+- Bragg's law
+  - $n\lambda = 2d\sin\theta$
+  - $d_{hkl} = a/\sqrt{h^2+k^2+l^2}$
+- Radius ratio
+  - limits $0.225$; $0.414$; $0.732$ for CN 4, 6, 8
+  - assumption: rigid spheres, ionic bond
+- NaCl and CsCl
+  - fcc: $N$ octahedral, $2N$ tetrahedral holes
+  - NaCl: $Z = 4$, $a = 2(r_+ + r_-)$
+  - CsCl: $Z = 1$, not bcc

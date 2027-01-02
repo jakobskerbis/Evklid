@@ -249,7 +249,43 @@ function solve2(F, G, box = 12) {
       const ok = fin(x) && fin(y) && Math.abs(F(x, y)) < 1e-9 * (1 + Math.abs(x) + Math.abs(y)) && Math.abs(G(x, y)) < 1e-9 * (1 + Math.abs(x) + Math.abs(y));
       if (ok && Math.abs(x) < 1e6 && Math.abs(y) < 1e6 && !out.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 1e-6 * (1 + Math.abs(x)))) out.push([Number(x.toPrecision(12)), Number(y.toPrecision(12))]);
     }
-  return out.sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, 12);
+  return zdruziDotike(out, F, G).sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, 12);
+}
+// Dotik (premica se krožnice dotika v (2; 3)): Newton se ustavi na več bližnjih točkah, ki vse ustrezajo enačbama.
+// Bližnji točki sta isto presečišče, kadar enačbama ustreza tudi njuno središče; ostane najboljša od njih ali od
+// povprečja, kot točna rešitev z najmanj mesti (2; 3, ne 2; 3,0000154; AUDIT-397). Tako tudi posamezna točka dotika
+// (1; 1, ne 0,99999998594; 1,00000001407); točka običajnega presečišča se tako ne premakne.
+function zdruziDotike(out, F, G) {
+  const odst = ([x, y]) => Math.abs(F(x, y)) + Math.abs(G(x, y));
+  const m = (x, y) => 1e-9 * (1 + Math.abs(x) + Math.abs(y));
+  const skupine = [];
+  for (const p of out) {
+    // središče ne sme odstopati bolj od obeh točk: ločeni bližnji presečišči (y = x², y = 10⁻¹⁰: ±10⁻⁵) sta
+    // vsako točni, med njima pa ne (pregled)
+    const s = skupine.find((s) => s.some((q) => { const c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [x, y] = c;
+      return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 1e-3 * (1 + Math.abs(x) + Math.abs(y)) && Math.abs(F(x, y)) < m(x, y) && Math.abs(G(x, y)) < m(x, y) && odst(c) <= 2 * Math.max(odst(p), odst(q)) + 1e-6 * m(x, y); }));
+    if (s) s.push(p);
+    else skupine.push([p]);
+  }
+  const izid = skupine.map((s) => {
+    const sr = [0, 1].map((k) => s.reduce((a, p) => a + p[k], 0) / s.length);
+    const naj = [...s, sr].reduce((a, p) => (odst(p) < odst(a) ? p : a));
+    // krajši zapis le v bližini skupine (ne druga rešitev: −1/3 ne postane 0)
+    const raz = Math.max(1e-6 * (1 + Math.abs(naj[0]) + Math.abs(naj[1])), ...s.map((p) => Math.abs(p[0] - naj[0]) + Math.abs(p[1] - naj[1])));
+    // dotik (skupina ali skoraj singularna Jacobijeva matrika): napaka do √(meja odstopanja), zato le toliko mest
+    // (1,73205, ne 1,732051967915); običajno presečišče obdrži 12 mest
+    const [x, y] = naj, h = 1e-7 * Math.max(1, Math.abs(x) + Math.abs(y)), [f, g] = [F(x, y), G(x, y)];
+    const [fx, fy, gx, gy] = [(F(x + h, y) - f) / h, (F(x, y + h) - f) / h, (G(x + h, y) - g) / h, (G(x, y + h) - g) / h];
+    const dotik = Math.abs(fx * gy - fy * gx) < 1e-4 * (Math.abs(fx * gy) + Math.abs(fy * gx));
+    const d = dotik ? Math.min(12, Math.max(0, Math.ceil(-Math.log10(Math.max(raz, Math.sqrt(m(x, y))))))) : 12;
+    // krajši zapis, ki je (skoraj) točna rešitev (2; 3); pri dotiku ne daljši od d decimalk. Ne zapis z manjšim, a ne
+    // ničelnim odstopanjem: ob odštevanju bližnjih števil je to lahko druga točka (x = 0,9999999999 na krožnici)
+    const tocna = 1e-14 * (1 + Math.abs(x) + Math.abs(y));
+    for (let k = 0; k <= (dotik ? d : 10); k++)
+      for (const c of [naj.map((v) => Number(v.toFixed(k))), naj.map((v) => Number(v.toPrecision(k + 1)))]) if (Math.abs(c[0] - naj[0]) + Math.abs(c[1] - naj[1]) <= Math.max(raz, dotik ? 10 ** -d : 0) && odst(c) <= Math.min(odst(naj), tocna)) return c;
+    return naj.map((v) => Number(Number(v.toFixed(d)).toPrecision(12)));
+  });
+  return izid.filter((p, i) => !izid.slice(0, i).some((q) => q[0] === p[0] && q[1] === p[1]));
 }
 
 // ---------- glavna funkcija ----------

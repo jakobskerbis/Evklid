@@ -282,7 +282,7 @@ const GEO6 = bank([
 
 const ANG_KIND = [
   ["ničelni kot", "zero angle"], ["ostri kot", "acute angle"], ["pravi kot", "right angle"], ["topi kot", "obtuse angle"],
-  ["iztegnjeni kot", "straight angle"], ["izbočeni kot", "reflex angle"], ["polni kot", "full angle"],
+  ["iztegnjeni kot", "straight angle"], ["udrti kot", "reflex angle"], ["polni kot", "full angle"],
 ];
 const angKind = (a) => (a === 0 ? 0 : a < 90 ? 1 : a === 90 ? 2 : a < 180 ? 3 : a === 180 ? 4 : a < 360 ? 5 : 6);
 def("m2_angkind", "ge", 6, "∡", "Vrste kotov", "Types of angles", (t, ctx) => {

@@ -70,3 +70,35 @@ test("enote: število v e-zapisu pred enoto (AUDIT-381)", async () => {
   assert.equal(await r("1/2e3 m"), "= 0{,}0005\\,\\mathrm{m}");
   assert.equal(await r("5e3 eV → keV"), "= 5\\,\\mathrm{keV}");
 });
+
+test("enote: e-zapis tik pred enoto in brez vodilne ničle (AUDIT-394)", async () => {
+  const v = (s) => vEnote(s, knownUnit);
+  assert.equal(v("3e2km → m"), "300⟦km⟧→⟦m⟧");
+  assert.equal(v(".5e3 km → m"), "500⟦km⟧→⟦m⟧");
+  assert.equal(v("2e3m"), null, "enočrkovna enota brez presledka ostane kot pri 2t (spremenljivka)");
+  assert.equal(v("x2e3 m"), null, "sredi besede ni število");
+  const r = async (s) => (await izracunaj(s, { comma: true })).rez;
+  assert.equal(await r("3e2km → m"), "= 300000\\,\\mathrm{m}");
+  assert.equal(await r("1e3kg → g"), "= 1000000\\,\\mathrm{g}");
+  assert.equal(await r("2.5e-3mm → m"), "= 0{,}0000025\\,\\mathrm{m}");
+  assert.equal(await r(".5e3 km → m"), "= 500000\\,\\mathrm{m}");
+  assert.equal(await r("3e2km + 2 km"), "= 302\\,\\mathrm{km}");
+  // zapisi s presledkom ostanejo enaki (AUDIT-381)
+  assert.equal(await r("3e2 km → m"), "= 300000\\,\\mathrm{m}");
+  assert.equal(await r("2,5e-3 m → mm"), "= 2{,}5\\,\\mathrm{mm}");
+});
+
+test("enote: e-zapis pod −20 in znak mikro s tipkovnice (AUDIT-405)", async () => {
+  const v = (s) => vEnote(s, knownUnit);
+  assert.equal(v("1e-6 m → \u00B5m"), "0.000001⟦m⟧→⟦μm⟧", "znak mikro U+00B5 je grška μ");
+  assert.equal(v("2 \u2126 + 3 Ω"), "2⟦Ω⟧ + 3⟦Ω⟧", "znak ohm U+2126 je grška Ω");
+  assert.equal(v("1e101 m"), null, "varovalka dolžine ostane");
+  const r = async (s) => (await izracunaj(s, { comma: true })).rez;
+  assert.equal(await r("1,66e-27 kg → g"), "= 1{,}66\\cdot 10^{-24}\\,\\mathrm{g}");
+  assert.equal(await r("1e-21 J → eV"), "\\approx 0{,}00624151\\,\\mathrm{eV}", "enota ostane, ≈ le zaradi neskončnega decimalnega zapisa");
+  assert.equal(await r("6,626e-34 J"), "= 6{,}626\\cdot 10^{-34}\\,\\mathrm{J}");
+  assert.equal(await r("6,022e23 mol"), "= 6{,}022\\cdot 10^{23}\\,\\mathrm{mol}");
+  assert.equal(await r("1e-6 m → \u00B5m"), "= 1\\,\\mathrm{\\mu m}");
+  assert.equal(await r("0,000001 m → \u00B5m"), "= 1\\,\\mathrm{\\mu m}");
+  assert.equal(await r("5 \u00B5m + 3 μm"), "= 8\\,\\mathrm{\\mu m}");
+});

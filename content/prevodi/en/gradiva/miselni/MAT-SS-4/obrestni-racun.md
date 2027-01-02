@@ -1,0 +1,32 @@
+---
+izvirnik: ea1a53c232a0
+avtor: AI
+stanje: osnutek
+---
+- Percentage calculations
+  - $d = \dfrac{C \cdot p}{100}$
+  - for successive changes we multiply the factors
+- Interest and interest rate
+  - $o = \dfrac{G_0 \cdot p}{100}$
+  - $5\,\%$ of $400\,\text{€}$ is $20\,\text{€}$
+- Simple interest
+  - interest always on the initial principal
+  - $G_n = G_0 \left(1 + \frac{n \cdot p}{100}\right)$
+  - arithmetic sequence, difference $o$
+- Compound interest
+  - interest is added to the principal and earns interest
+  - $G_n = G_0 \cdot r^n$, $r = 1 + \frac{p}{100}$
+  - geometric sequence, ratio $r$
+- Comparison
+  - equal after the 1st year, then compound gives more
+  - a higher simple rate wins only in the short term
+- Calculating backwards
+  - $G_0 = \dfrac{G_n}{r^n}$
+  - mistake: subtracting percentages from the final amount
+- Relative and equivalent rate
+  - relative $p_r = \frac{p}{m}$: more in a year than interest added annually
+  - equivalent $r_m = \sqrt[m]{r}$: the same as interest added annually
+- Traps in calculations
+  - $r = 1.04$, not $1.4$
+  - raise to a power, do not multiply by $n$
+  - round only at the end

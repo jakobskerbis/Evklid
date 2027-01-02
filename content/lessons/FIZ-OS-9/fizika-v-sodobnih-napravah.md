@@ -63,7 +63,7 @@ Predvsem tok. Na soncu na celico vsako sekundo pade več fotonov, zato se sprost
 
 **5. Jedrska elektrarna: toplota iz jeder.** V Krškem stoji jedrska elektrarna z električno močjo približno $700\,\mathrm{MW}$. Gorivo je **uran**. Ko **nevtron**, drobni delec iz atomskega jedra, zadene jedro urana, se jedro razcepi na dva manjša dela. Pri tej **cepitvi** se sprosti veliko toplote in še dva ali trije novi nevtroni. Ti cepijo naslednja jedra: nastane **verižna reakcija**. **Nadzorne palice** vpijajo nevtrone. Globlje kot so v reaktorju, manj jeder se cepi.
 
-Toplota segreje vodo, nastane para pod visokim tlakom. Para vrti **turbino**, ta pa **generator**. Generator deluje obratno kot elektromagnet: pri elektromagnetu tok ustvari magnetno polje, v generatorju pa vrteči se magnet ob tuljavah požene tok. Oblak nad hladilnim stolpom je vodna para, ne dim.
+Toplota segreje vodo, nastane para pod visokim tlakom. Para vrti **turbino**, ta pa **generator**. Generator deluje obratno kot elektromagnet: pri elektromagnetu tok ustvari magnetno polje, v generatorju pa vrteči se magnet ob tuljavah požene tok. Oblak nad hladilnim stolpom ni dim, ampak drobne kapljice vode, v katere se na hladnem zraku utekočini vodna para.
 
 Izrabljeno gorivo vsebuje **radioaktivne** snovi: njihova jedra sama od sebe razpadajo in sevajo. Zato jih morajo dolgo in varno hraniti; kako razpadajo, vidiš v simulaciji spodaj »Razpad jeder (jedrsko gorivo in odpadki)«.
 

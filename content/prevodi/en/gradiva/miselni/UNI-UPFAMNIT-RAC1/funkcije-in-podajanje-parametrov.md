@@ -1,0 +1,32 @@
+---
+izvirnik: 03a85c0a5e32
+avtor: AI
+stanje: osnutek
+---
+- Method
+  - header: return type, name, parameters
+  - body in curly braces, `void` returns nothing
+  - example: `bmi(60, 1.65)` returns about $22.04$
+- Parameters and arguments
+  - arguments go into parameters by position
+  - swapped order: a meaningless result without a warning
+- Passing by value
+  - a parameter is a new variable with a copy of the argument
+  - `increase(pulse)` leaves `pulse` at $70$
+  - fix: `pulse = increase(pulse);`
+- Returning a value
+  - `return` ends the method and returns a value
+  - printing on the screen is not returning
+- Scope
+  - local variable: from its declaration to the end of the block
+  - the same name in two methods: different variables
+- Recursion
+  - base case and recursive step
+  - $\text{caffeine}(n) = \frac{\text{caffeine}(n-1)}{2}$, $\text{caffeine}(0) = 400$
+  - without approaching the base case: `StackOverflowError`
+- Call stack
+  - each call has its own frame and its own $n$
+  - `cells(6)`: $6 + 1 = 7$ calls
+- Proof by induction
+  - base case, induction step, termination
+  - $\text{caffeine}(n) = \frac{400}{2^n}$ for $n \ge 0$

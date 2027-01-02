@@ -75,6 +75,7 @@ Od najnovejšega. Nov preizkus doda Claude s PR (vrstica na vrh).
 
 | Datum | Preizkus | Način | Izid |
 |---|---|---|---|
+| 31. 12. 2026 | Ali osvežitev strani med menjavo service workerja res visi (test `sw-mesanje` je v CI dvakrat potekel, AUDIT-390) | 392 osvežitev v Chromiumu brez Playwrighta, od tega 270 med menjavo; ista zanka s pripetim razhroščevalnikom | zastoja brez razhroščevalnika nismo videli: 0 v 392, najdlje 2,1 s (manjše je boljše); pregled 0 v okoli 485, najdlje 4,2 s; vzorec med menjavo (0 v 270) izključi zastoje, pogostejše od okoli 1 %; z njim 6 zastojev v 11 osvežitvah med čakanjem. Test zdaj vodi brskalnik brez pripenjanja (`test/pomocniki/brskalnik-brez-nadzora.js`). Safari ni preverjen |
 | 30. 12. 2026 | Tedenski pregled delovnega toka: nezanesljivi testi (54 % PR-jev, 51 od 95, je potrebovalo ponovitev testa, manjše je boljše, cilj pod 10 %) in zastoji pri namestitvi brskalnikov v CI | testna veja | uvedeno: vzroki odpravljeni v testih in v `scripts/ci/namesti-brskalnike.sh`; eden od testov je kazal pravo napako (prazen oblaček med čakanjem). Ponovna meritev po tednu dni |
 | 17. 12. 2026 | Ves Evklid kot ena neskončna tabla (prototip platna, Artifact) | prototip | izdelan; naslednji korak odločiš ti |
 | 10. 12. 2026 | Meritev inštruktorja brez kredita API | meritev brez API | uvedeno: ponovljiva meritev za 0 $ ([izid](../meritve/instruktor-brez-api-2026-12-10.md)) |

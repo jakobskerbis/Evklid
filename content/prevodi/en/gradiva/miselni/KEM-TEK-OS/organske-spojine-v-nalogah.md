@@ -1,0 +1,31 @@
+---
+izvirnik: a354585fb798
+avtor: AI
+stanje: osnutek
+---
+- A formula is not a substance
+  - $\mathrm{C_2H_6O}$: ethanol or dimethyl ether
+  - a molecular formula gives only the composition
+- Structural formula
+  - shows how the atoms are connected
+  - C forms four bonds, O two, H one
+- Functional groups
+  - $\mathrm{-OH}$ alcohol, $\mathrm{-O-}$ ether
+  - $\mathrm{-COOH}$ acid, $\mathrm{-COO-}$ ester
+  - careful: an alcohol is not a base
+- Types of isomers
+  - chain: butane and 2-methylpropane
+  - position of the group: propan-1-ol, propan-2-ol
+  - type of group: alkene and cycloalkane
+- Degree of unsaturation
+  - $D = \dfrac{2x + 2 - y}{2}$
+  - only alkenes and alkynes decolourise bromine water
+- Counting isomers
+  - name each structure
+  - $\mathrm{C_4H_{10}O}$: 4 alcohols and 3 ethers
+- Boiling point
+  - longer chain higher, branched chain lower
+  - $\mathrm{-OH}$ and $\mathrm{-COOH}$ raise it a lot
+- Combustion and composition
+  - all the C ends up in $\mathrm{CO_2}$
+  - isomers have the same $w(\mathrm{C})$

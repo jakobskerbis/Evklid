@@ -1,0 +1,11 @@
+{
+"napetost (MPa)":"stress (MPa)",
+"polinom 4. stopnje":"polynomial of degree 4",
+"premica":"line",
+"raztezek (v tisočinkah)":"strain (in thousandths)",
+"popravek meritve (MPa)":"correction of the reading (MPa)",
+"<i data-m=\"dp6\">premik 0</i>":"<i data-m=\"dp6\">shift 0</i>",
+"<i data-m=\"dq6\">premik 0</i>":"<i data-m=\"dq6\">shift 0</i>",
+"<i data-m=\"dp0\">premik 0</i>":"<i data-m=\"dp0\">shift 0</i>",
+"<i data-m=\"dq0\">premik 0</i>":"<i data-m=\"dq0\">shift 0</i>"
+}

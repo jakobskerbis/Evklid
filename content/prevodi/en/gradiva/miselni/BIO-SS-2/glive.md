@@ -1,0 +1,31 @@
+---
+izvirnik: 6cd27a5b1ebf
+avtor: AI
+stanje: osnutek
+---
+- Fungal cell
+  - eukaryote, chitin wall
+  - no chloroplasts, glycogen as the store
+  - closer to animals than to plants
+- External digestion
+  - enzymes out, dissolved substances absorbed
+  - hyphae make up the mycelium
+- Yeasts
+  - single-celled, budding, $N = N_0 \cdot 2^n$
+  - fermentation: ethanol and $\mathrm{CO_2}$
+- Moulds and mushrooms
+  - mould: mycelium with spores
+  - a mushroom is only the fruiting body
+  - careful: the mould is cut off, the hyphae remain
+- Ways of life
+  - wood decomposers
+  - parasites: skin fungi, candidiasis
+- Lichens and mycorrhiza
+  - lichen: a fungus and an alga
+  - mycorrhiza: hyphae around roots, water and phosphorus
+- Importance for humans
+  - bread, beer, cheeses, penicillin
+  - poisonous mushrooms, mycotoxins
+- Treatment
+  - an antifungal, not an antibiotic
+  - nail: $t = \dfrac{l}{v}$

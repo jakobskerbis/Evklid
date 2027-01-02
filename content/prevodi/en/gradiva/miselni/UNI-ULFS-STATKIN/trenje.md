@@ -1,0 +1,34 @@
+---
+izvirnik: dce2b4578ceb
+avtor: AI
+stanje: osnutek
+---
+- Static friction
+  - $|F| \le \mu_\mathrm{l} N$, the body is at rest
+  - $F$ is an unknown found from equilibrium
+  - mistake: “$F = \mu_\mathrm{l} N$ always”
+- Sliding friction
+  - $F = \mu_\mathrm{t} N$, opposite to the relative velocity
+  - usually $\mu_\mathrm{t} < \mu_\mathrm{l}$
+- Direction of friction
+  - opposite to the tendency to slide
+  - negative result: the opposite direction
+- Normal force
+  - slope: $N = G\cos\alpha$
+  - pulling at an angle: $N = G - P\sin\beta$
+  - mistake: “$N = G$ everywhere”
+- Angle of static friction
+  - at rest: $\tan\alpha \le \mu_\mathrm{l}$
+  - $\varphi_\mathrm{l} = \arctan\mu_\mathrm{l}$, the weight cancels
+  - gradient of $12\,\%$: $\tan\alpha = 0.12$
+- Solution procedure
+  - assume the body is at rest, calculate $F$ and $N$
+  - check the limit $\mu_\mathrm{l} N$
+  - on the point of slipping: $F = \mu_\mathrm{l} N$
+- Friction cone
+  - the reaction lies within the half-angle $\varphi_\mathrm{l}$
+  - several contacts: determinate only in the limiting state
+  - tall body: slipping or tipping
+- Limits of the model
+  - the contact area has no effect
+  - $\mu$ depends on speed, moisture, temperature

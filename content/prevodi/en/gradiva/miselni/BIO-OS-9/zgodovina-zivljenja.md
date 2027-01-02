@@ -1,0 +1,32 @@
+---
+izvirnik: 0cc8b3629238
+avtor: AI
+stanje: osnutek
+---
+- Timeline
+  - scale: $1$ m for $1$ million years
+  - $d = \dfrac{t}{k}$
+  - careful: $300\,000$ years is not $300$ m but $0.3$ m
+- Age of the Earth
+  - approximately $4.6$ billion years
+  - from the decay of uranium in rocks
+- Fossils
+  - remains or a trace in rock
+  - minerals replace the hard parts
+  - lower layers are older
+- First life
+  - $3.5$ billion years ago in the sea
+  - single-celled, no nucleus and no oxygen
+  - Miller's experiment: sparks give amino acids
+- Cyanobacteria and oxygen
+  - photosynthesis releases oxygen
+  - oxygen in the air $2.4$ billion years ago
+  - the ozone layer makes life on land possible
+- Mass extinctions
+  - five great extinctions
+  - end of the Permian: $252$ million years ago
+  - asteroid and dinosaurs: $66$ million years ago
+- Origin of humans
+  - common ancestor with chimpanzees, $6$ to $7$ million years ago
+  - *Homo sapiens* in Africa $300\,000$ years ago
+  - careful: humans did not live alongside dinosaurs

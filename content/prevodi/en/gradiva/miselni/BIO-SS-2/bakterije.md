@@ -1,0 +1,31 @@
+---
+izvirnik: 7509e21e5363
+avtor: AI
+stanje: osnutek
+---
+- Bacterial cell
+  - nucleoid with circular DNA, plasmids
+  - peptidoglycan wall, capsule, flagellum
+  - mistake: “no nucleus means no DNA”
+- Division
+  - asexual, offspring genetically identical
+  - $N = N_0 \cdot 2^n$, $n = \dfrac{t}{t_g}$
+  - mistake: linear $N_0 \cdot 2 \cdot n$
+- Conjugation and endospores
+  - a plasmid passes over a bridge to another bacterium
+  - an endospore survives boiling and space
+- Metabolic diversity
+  - photoautotrophs: cyanobacteria
+  - chemoautotrophs: hot springs, nitrification
+  - heterotrophs: decomposers, parasites, symbionts
+- Nitrogen fixation
+  - $\mathrm{N_2}$ into $\mathrm{NH_3}$ with nitrogenase
+  - *Rhizobium* in the root nodules of legumes
+- Importance
+  - decomposition, cycling of matter, oxygen
+  - yoghurt, gut flora, insulin
+  - pathogens: salmonella, tetanus
+- Antibiotics
+  - attack the wall or bacterial ribosomes
+  - do not work on viruses
+  - resistance through natural selection

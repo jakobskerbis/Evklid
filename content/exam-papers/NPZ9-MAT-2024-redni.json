@@ -63,7 +63,7 @@
        "text": "Deljenec in delitelj pomnožimo s $100$, da delitelj postane naravno število; količnik se ne spremeni:\n\n$4{,}3 : 0{,}01 = 430 : 1 = 430$."
       }
      ],
-     "mistake": "Kdor premakne vejico v levo, dobi $0{,}043$ – to bi bil rezultat množenja z $0{,}01$. Pri deljenju s številom, manjšim od $1$, je rezultat večji od deljenca."
+     "mistake": "Kdor premakne vejico v levo, dobi $0{,}043$ – to bi bil rezultat množenja z $0{,}01$. Pri deljenju pozitivnega števila s pozitivnim številom, manjšim od $1$, je rezultat večji od deljenca."
     },
     {
      "id": "d",

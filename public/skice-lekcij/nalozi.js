@@ -2,10 +2,11 @@
 // <div class="skica-lekcije" data-skica="…"> z opisom. Tu opis zamenja prava slika iz public/skice-lekcij/<paket>/.
 // Slika živi v senčnem korenu (Shadow DOM), zato njen slog ne vpliva na aplikacijo in obratno. Paket se prenese šele,
 // ko ga lekcija potrebuje; brez povezave ali ob napaki ostane opis. Zapis in dodajanje: content/lessons/README.md, »Skice«.
+import { naslovPodatkov } from "../i18n-podatki.js";
 import { enaBarva, kljucSkice, razcleniPaket, senca } from "./paket.js";
 
 const besedilo = async (pot) => {
-  const r = await fetch(new URL(pot, import.meta.url));
+  const r = await fetch(pot.endsWith(".html") ? naslovPodatkov(pot, import.meta.url) : new URL(pot, import.meta.url));
   if (!r.ok) throw new Error(`${pot}: ${r.status}`);
   return r.text();
 };

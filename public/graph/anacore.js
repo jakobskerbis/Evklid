@@ -158,6 +158,39 @@ export function taylor(node, x0, n, v = "x", ctx = {}) {
 
 // ---------- vektorji ----------
 
+// Produkt kot vsota dveh števil brez izgube (Dekker) in vsota brez izgube med delnimi vsotami (Shewchuk): skalarni
+// produkt (10⁸; 1; 10⁸)·(10⁸; 1; −10⁸) je 1, ne 0 (AUDIT-419)
+function dvojniProdukt(a, b) {
+  const p = a * b;
+  if (!Number.isFinite(p) || Math.abs(a) > 1e150 || Math.abs(b) > 1e150) return [p];
+  const razcep = (x) => {
+    const t = 134217729 * x;
+    const h = t - (t - x);
+    return [h, x - h];
+  };
+  const [ah, al] = razcep(a);
+  const [bh, bl] = razcep(b);
+  return [p, ah * bh - p + ah * bl + al * bh + al * bl];
+}
+function tocnaVsota(xs) {
+  if (!xs.every(Number.isFinite)) return xs.reduce((s, x) => s + x, 0);
+  const delne = [];
+  for (let x of xs) {
+    let i = 0;
+    for (let y of delne) {
+      if (Math.abs(x) < Math.abs(y)) [x, y] = [y, x];
+      const hi = x + y;
+      const lo = y - (hi - x);
+      if (lo) delne[i++] = lo;
+      x = hi;
+    }
+    delne.length = i;
+    delne.push(x);
+  }
+  return delne.reduce((s, x) => s + x, 0);
+}
+const produkti = (pari) => tocnaVsota(pari.flatMap(([a, b]) => dvojniProdukt(a, b)));
+
 export const V = {
   read(text) {
     const s = String(text ?? "").replace(/[()[\]⟨⟩]/g, " ").trim();
@@ -171,12 +204,12 @@ export const V = {
   add: (a, b) => a.map((x, i) => x + b[i]),
   sub: (a, b) => a.map((x, i) => x - b[i]),
   scale: (a, k) => a.map((x) => x * k),
-  dot: (a, b) => a.reduce((s, x, i) => s + x * b[i], 0),
+  dot: (a, b) => produkti(a.map((x, i) => [x, b[i]])),
   norm: (a) => Math.hypot(...a),
   cross(a, b) {
     const [a1, a2, a3] = V.pad3(a);
     const [b1, b2, b3] = V.pad3(b);
-    return [a2 * b3 - a3 * b2, a3 * b1 - a1 * b3, a1 * b2 - a2 * b1];
+    return [produkti([[a2, b3], [-a3, b2]]), produkti([[a3, b1], [-a1, b3]]), produkti([[a1, b2], [-a2, b1]])];
   },
   angle(a, b) {
     const c = V.dot(a, b) / (V.norm(a) * V.norm(b));
@@ -186,7 +219,16 @@ export const V = {
     const k = V.dot(a, b) / V.dot(b, b);
     return V.scale(b, k);
   },
-  triple: (a, b, c) => V.dot(V.pad3(a), V.cross(b, c)),
+  // determinanta iz šestih trojnih produktov brez izgube (a·(b × c) bi zaokrožil že b × c)
+  triple(a, b, c) {
+    const [A, B, C] = [a, b, c].map(V.pad3);
+    // zunaj [10⁻¹⁰⁰; 10¹⁰⁰] bi A·B pred C prekoračil obseg: kot prej, a·(b × c)
+    if (![...A, ...B, ...C].every((x) => x === 0 || (Math.abs(x) >= 1e-100 && Math.abs(x) <= 1e100))) return V.dot(A, V.cross(B, C));
+    const cleni = [];
+    for (const [i, j, k, z] of [[0, 1, 2, 1], [1, 2, 0, 1], [2, 0, 1, 1], [0, 2, 1, -1], [1, 0, 2, -1], [2, 1, 0, -1]])
+      for (const p of dvojniProdukt(z * A[i], B[j])) cleni.push(...dvojniProdukt(p, C[k]));
+    return tocnaVsota(cleni);
+  },
 };
 
 // ---------- diferencialne enačbe ----------

@@ -1,0 +1,14 @@
+{
+"Skica: Koliko standarda dodati?":"Sketch: How much standard should you add",
+"<b class=\"ime\">Koliko standarda dodati?</b>":"<b class=\"ime\">How much standard should you add?</b>",
+"<b>Napovej:</b> elektroda se je po jutranjem umerjanju premaknila za nekaj milivoltov. Kateri rezultat se pokvari: tisti z umeritvene premice ali tisti s standardnim dodatkom?":"<b>Predict:</b> the electrode has drifted by a few millivolts since the morning calibration. Which result is spoiled: the one from the calibration line or the one with the standard addition?",
+"Premakni najprej konstanto <i>K</i>, nato spreminjaj prostornino dodatka.":"First shift the constant <i>K</i>, then change the volume of the addition.",
+"Premik konstante <i>K</i> od jutra:":"Shift of the constant <i>K</i> since the morning:",
+"Dodatek standarda <i>V</i><sub>s</sub> =":"Standard added <i>V</i><sub>s</sub> =",
+"Sprememba napetosti Δ<i>E</i>":"Change in voltage Δ<i>E</i>",
+"Z umeritvene premice":"From the calibration line",
+"S standardnim dodatkom":"With the standard addition",
+"Dodatek, če se Δ<i>E</i> zmoti za 1&nbsp;mV":"Addition, if Δ<i>E</i> is off by 1&nbsp;mV",
+"<b>Opazi:</b> premik konstante dvigne ali spusti obe točki enako, zato se Δ<i>E</i> in rezultat dodatka ne spremenita. Dodatek pa mora biti dovolj velik: pri majhni Δ<i>E</i> že 1&nbsp;mV močno spremeni rezultat.":"<b>Notice:</b> a shift of the constant raises or lowers both points equally, so Δ<i>E</i> and the result of the addition do not change. But the addition must be large enough: with a small Δ<i>E</i>, even 1&nbsp;mV changes the result a lot.",
+"50,0&nbsp;mL raztopine zobne paste, standard NaF 0,0200&nbsp;mol/L, naklon −58,5&nbsp;mV na dekado. Začetna napetost 100&nbsp;mV je izbrana. Predpostavljamo, da dodatek ne spremeni ionske moči in naklona.":"50.0&nbsp;mL of toothpaste solution, NaF standard 0.0200&nbsp;mol/L, slope −58.5&nbsp;mV per decade. The initial voltage of 100&nbsp;mV is chosen. We assume that the addition does not change the ionic strength or the slope."
+}

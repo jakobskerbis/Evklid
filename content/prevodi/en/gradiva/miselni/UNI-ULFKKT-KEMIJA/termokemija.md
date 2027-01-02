@@ -1,0 +1,31 @@
+---
+izvirnik: f3f24322b39f
+avtor: AI
+stanje: osnutek
+---
+- System and the first law
+  - $\Delta U = q + w$, what is received is positive
+  - $U$ is a state function, $q$ and $w$ are not
+  - constant volume: $\Delta U = q_V$
+- Enthalpy
+  - $H = U + pV$, at constant pressure $\Delta H = q_p$
+  - $\Delta H < 0$ exothermic, $\Delta H > 0$ endothermic
+- Thermochemical equation
+  - states of matter and $\Delta_\mathrm{r}H^\circ$ in $\mathrm{kJ/mol}$
+  - reversal: $-\Delta H$, multiplication: $k\,\Delta H$
+  - standard state: $p^\circ = 1\,\mathrm{bar}$
+- Hess's law
+  - $\Delta H_\text{total} = \Delta H_1 + \Delta H_2 + \dots$
+  - example: $-393.5 + 283.0 = -110.5\,\mathrm{kJ/mol}$
+  - mistake: “you reverse the equation but not the sign”
+- Enthalpies of formation
+  - formation of $1\,\mathrm{mol}$ of a compound from its elements
+  - $\Delta_\mathrm{r}H^\circ = \sum \nu\,\Delta_\mathrm{f}H^\circ(\text{prod.}) - \sum \nu\,\Delta_\mathrm{f}H^\circ(\text{react.})$
+  - an element in its standard state: $\Delta_\mathrm{f}H^\circ = 0$
+- Calorimetry
+  - $q = m\,c_p\,\Delta T$, bomb: $q = C\,\Delta T$
+  - $\Delta H = -q/n$, warming means $\Delta H < 0$
+- Link with internal energy
+  - $\Delta H = \Delta U + \Delta n_\mathrm{g}RT$
+  - $RT = 2.48\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
+  - ethanol: $\Delta n_\mathrm{g} = -1$, correction $-2.5\,\mathrm{kJ/mol}$

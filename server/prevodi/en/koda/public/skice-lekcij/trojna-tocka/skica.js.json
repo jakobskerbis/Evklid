@@ -1,0 +1,21 @@
+{
+"led":"ice",
+"voda":"water",
+"para":"vapour",
+"kri":"blood",
+"para (nad sliko)":"vapour (above the picture)",
+"trojna točka":"triple point",
+"vse pri 0,01 °C":"all at 0.01 °C",
+"tali 0 °C, vre ⟨1⟩":"melts at 0 °C, boils at ⟨1⟩",
+"sublimira ⟨1⟩":"sublimes at ⟨1⟩",
+"Črte kemijskega potenciala ledu, vode in pare pri ⟨1⟩. ⟨2⟩":"Chemical potential lines of ice, water and vapour at ⟨1⟩. ⟨2⟩",
+"Najnižja je do 0 °C črta ledu, do ⟨1⟩ črta vode, nato črta pare.":"The lowest line is that of ice up to 0 °C, that of water up to ⟨1⟩, then that of vapour.",
+"Najnižja je do ⟨1⟩ črta ledu, nato črta pare.":"The lowest line is that of ice up to ⟨1⟩, then that of vapour.",
+"Trojna točka: vse tri črte se sekajo v eni točki. Pri 0,61 kPa in 0,01 °C so led, voda in para hkrati v ravnotežju.":"Triple point: all three lines meet at one point. At 0.61 kPa and 0.01 °C ice, water and vapour are in equilibrium at the same time.",
+"Črta vode je najnižja med 0 °C in ⟨1⟩⟨2⟩: v tem območju je tekočina.":"The water line is the lowest between 0 °C and ⟨1⟩⟨2⟩: in this range there is a liquid.",
+" (desno od slike)":" (to the right of the picture)",
+"Črta vode ni nikjer najnižja, zato tekočine ni. Led pri ⟨1⟩⟨2⟩ preide naravnost v paro.":"The water line is nowhere the lowest, so there is no liquid. At ⟨1⟩⟨2⟩ ice turns directly into vapour.",
+" (levo od slike)":" (to the left of the picture)",
+"0,01":"0.01",
+"0,01 °C":"0.01 °C"
+}

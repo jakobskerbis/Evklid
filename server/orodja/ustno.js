@@ -16,6 +16,8 @@ import path from "node:path";
 import { getClient, isMockMode, MODEL, MODEL_MID } from "../instruktor/claude.js";
 import { generateTask } from "../practice/index.js";
 import { checkAnswer } from "../practice/check.js";
+import { brezLocilTisocic } from "../../public/enote-izbira.js";
+import { parseUnit, sameDim } from "../../public/preveri-se-enote.js";
 import { speakMarkdown } from "../vsebina/govor.js";
 
 const env = (k, d) => (process.env[k] === undefined || process.env[k] === "" ? d : process.env[k]);
@@ -170,8 +172,9 @@ function section(lesson, re) {
  * vprašanj iz :::premisli, ki niso ročno pregledana (pregled: false le za teste in skript za pregled).
  * @returns {Array<{id, topicId, vrsta, besedilo, vzorec, pojmi}>}
  */
-export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true } = {}) {
+export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true, izvirnik = null } = {}) {
   if (!lesson) return [];
+  const en = lesson.lang === "en"; // angleški prevod lekcije (content/prevodi/en); naslovi razdelkov ostanejo slovenski
   // Oznaka »(višja raven)« (docs/matura-katalog.md) je za učbenik: v ustnem vprašanju in vzorcu je ni, zgoščene
   // vrednosti ročnih pregledov pa ostanejo enake kot pred oznako.
   lesson = { ...lesson, sections: (lesson.sections || []).map((s) => ({ ...s, md: brezOznakeRavni(s.md) })) };
@@ -190,7 +193,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
       const b = besedilo.replace(READ_ON, "").trim() || besedilo;
       const v = dropNamedSentences(vzorec, b);
       // Računsko vprašanje (»Koliko je …?«) oceni koda kot račun iz Vadnice; brez jasnega rezultata ga izločimo.
-      const q = CALC_RE.test(b) ? lessonCalc(id, topicId, b, v) : { id, topicId, vrsta: "razlozi", besedilo: b, vzorec: v, pojmi: keyPoints(v) };
+      const q = !en && CALC_RE.test(b) ? lessonCalc(id, topicId, b, v) : { id, topicId, vrsta: "razlozi", besedilo: b, vzorec: v, pojmi: keyPoints(v) };
       if (q) out.push({ ...q, h });
     }
     i++;
@@ -218,7 +221,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
     // Pojem o izvoru napake (»Ker … se zdi«, »Učenec misli«, »Kdor napiše«): vprašanje vpraša tudi po vzroku, sicer bi
     // točkovnik zahteval nevprašano (vzorec 2: #8, #11, #21, #24, #26). Med naslovom in navodilom je ločilo (premor).
     const ask = pojmi.some((p) => ORIGIN_RE.test(p)) ? "Zakaj se ljudje tako zmotijo, kaj je narobe in kako je prav?" : "Pojasni, kaj je tu narobe in kako je prav.";
-    out.push({ id: `${topicId}#n${j}`, topicId, vrsta: "napaka", naslov, besedilo: `Pogosta napaka pri tej snovi: ${quoted}. ${ask}`, vzorec: clean(m[2]), pojmi, hn: textHash(b, "") });
+    out.push({ id: `${topicId}#n${j}`, topicId, vrsta: "napaka", naslov, besedilo: en ? `A common mistake in this topic: “${naslov.replace(/^[“"]|[.]?[”"]$/g, "")}”. Explain what is wrong here and what is right.` : `Pogosta napaka pri tej snovi: ${quoted}. ${ask}`, vzorec: clean(m[2]), pojmi, hn: textHash(b, "") });
   });
   const sum = summaryItems(section(lesson, /^povzetek$/i));
   if (sum.length >= 2) {
@@ -229,10 +232,15 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
     const izbrani = vsi.map((p, i) => ({ p, i })).filter(({ p, i }) => cela(p, i));
     izbrani.sort((a, b) => (sum.vrste[a.i] === "tabela") - (sum.vrste[b.i] === "tabela"));
     const pojmi = (izbrani.length >= 2 ? izbrani.map((x) => x.p) : vsi).slice(0, 4);
-    out.push({ id: `${topicId}#s`, topicId, vrsta: "povzetek", naslov: name, besedilo: `Povej, kaj veš o temi »${name || "te lekcije"}«. Omeni glavne stvari.`, vzorec: sum.join("\n"), pojmi });
+    out.push({ id: `${topicId}#s`, topicId, vrsta: "povzetek", naslov: name, besedilo: en ? `Say what you know about the topic “${name || "of this lesson"}”. Mention the main points.` : `Povej, kaj veš o temi »${name || "te lekcije"}«. Omeni glavne stvari.`, vzorec: sum.join("\n"), pojmi });
   }
   if (raw) return out;
   const auto = out.map((q) => pruneNames(pruneNumbers(q))).filter((q) => !questionProblem(q));
+  if (en && pregled) {
+    // Ročni pregled velja za slovensko besedilo: iz prevoda ostanejo vprašanja, katerih slovenski izvirnik je potrjen.
+    const potrjena = new Map(lessonQuestions(topicId, izvirnik).map((q) => [q.id, q]));
+    return auto.filter((q) => potrjena.get(q.id)?.vrsta === q.vrsta);
+  }
   return pregled ? auto.map((q) => reviewed(q)).filter(Boolean) : auto;
 }
 
@@ -589,10 +597,11 @@ function lessonCalc(id, topicId, besedilo, vzorec) {
 }
 
 // Računska naloga iz Vadnice (samo številski odgovor): pojma sta pot (oceni model) in rezultat (preveri koda).
-export function practiceQuestion(topicId, seed) {
+export function practiceQuestion(topicId, seed, jezik = "sl") {
+  const en = jezik === "en";
   let task = null;
   try {
-    task = generateTask(topicId, 1, seed, "sl");
+    task = generateTask(topicId, 1, seed, en ? "en-GB" : "sl");
   } catch {
     return null;
   }
@@ -600,7 +609,7 @@ export function practiceQuestion(topicId, seed) {
   const formula = [].concat(task.formula || []).filter(Boolean);
   // Formula generatorja ni nujno pot te naloge (vzorec 2: #77 »$a^{-n} = 1/a^n$« pri $f(1)$, #79 razcep tričlena pri
   // izpostavljanju $x$): pot presodi model po rešitvi.
-  const pot = "Pravilna pot do rezultata";
+  const pot = en ? "A correct method" : "Pravilna pot do rezultata";
   return {
     id: `${topicId}#r${seed}`,
     topicId,
@@ -608,7 +617,7 @@ export function practiceQuestion(topicId, seed) {
     besedilo: task.text,
     vzorec: task.solution || (formula.length ? `$${formula[0]}$` : ""),
     // Brez enote (verjetnost, Newtonova metoda …) »Pravilen rezultat« (pregled vzorca #70, #73).
-    pojmi: [pot, task.answer.unit ? "Pravilen rezultat z enoto" : "Pravilen rezultat"],
+    pojmi: [pot, en ? `The correct result${task.answer.unit ? " with its unit" : ""}` : task.answer.unit ? "Pravilen rezultat z enoto" : "Pravilen rezultat"],
     enota: task.answer.unit || null,
     odgovor: task.answer,
   };
@@ -635,13 +644,13 @@ export function pickQuestions(topics, n, seed = 1) {
   };
   const pools = topics
     .map((t) => {
-      const qs = lessonQuestions(t.id, t.lesson, t.name);
+      const qs = lessonQuestions(t.id, t.lesson, t.name, { izvirnik: t.izvirnik });
       const byKind = (k) => shuffle(qs.filter((q) => q.vrsta === k));
       const p = byKind("razlozi");
       const e = byKind("napaka");
       const s = byKind("povzetek");
       const lc = byKind("izracunaj");
-      const calc = (t.practice ? practiceQuestion(t.id, Math.floor(r() * 2 ** 31)) : null) || lc.shift();
+      const calc = (t.practice ? practiceQuestion(t.id, Math.floor(r() * 2 ** 31), t.lesson?.lang) : null) || lc.shift();
       // Vrstni red v temi: premisli, napaka, račun, povzetek, nato ostalo.
       const order = [p.shift(), e.shift(), calc, s.shift(), ...p, ...e, ...lc].filter(Boolean);
       return order;
@@ -825,11 +834,46 @@ export function codeCheckPoint(point, status, quote, answer, vzorec = "") {
 // iz njih ni povedan rezultat: izraz gre v preverjanje kot celota.
 const NUMBER = String.raw`\d+(?:[.,]\d+)?`;
 // Dvopičje je razmerje le tesno ali s presledkoma na obeh straneh in ne za oznako (»x1: 3«, »m1:3 kg« sta rezultata).
-const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
+const JOIN = String.raw`(?:\s*\/\s*(?:[({]\s*)?[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*(?:[({]\s*)?[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*(?:[({]\s*)?[-−]?)`;
 const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{1,3}(?:\^[23])?)?)?`;
 const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
 const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
 const SINGLE = new RegExp(String.raw`[-−]?${NUMBER}${UNIT}`, "g");
+// AUDIT-417: člen številskega računa (»3 + 5«, »20 − 17«, »3 krat 2«, »3 m + 5 m«) ni povedan rezultat. Na obeh straneh znaka mora
+// stati golo število ali število s pravo enoto (parseUnit), pri vsoti in razliki obe z enoto ali obe brez; »y = −3x + 12«, »−3 + 9i«,
+// »2 minus 7 dobim −5« in »x1 − 3« zato ostanejo rezultat. Izjema je enačba »2x + 16 = 48«. Presledki so omejeni (ReDoS).
+const ZNAK_BESEDA = "(?:-?[Kk]rat|[Pp]lus|[Mm]inus|[Mm]anj|[Tt]imes)";
+const SP = String.raw`[^\S\r\n]{0,3}`; // znak v novi vrstici je alineja (»- 6 cm«)
+const ZNAK = String.raw`[-+−–—·×*÷]|${ZNAK_BESEDA}(?![A-Za-zČŠŽčšž])`;
+const OZNAKA = String.raw`(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{0,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj|[Kk]orak|[Qq]uestion|[Tt]ask|[Pp]roblem|[Ee]xercise|[Ee]xample|[Ss]tep|[Pp]art)[a-z]{0,3}\s\d{0,3})`;
+const PRIPONA = String.raw`\s?([A-Za-zČŠŽčšžΩµμ°%€][A-Za-zČŠŽčšžΩµμ°%€/²³]{0,11}(?:\^[23])?)`; // enota, spremenljivka ali beseda ob številu
+const ZNAK_ZA = new RegExp(String.raw`^(?:${SP}(${ZNAK})${SP}\(?${SP}[-+−]?|\([-+−]?)\d{1,15}(?:[.,]\d{1,15})?(?:${PRIPONA})?`);
+const ZNAK_PRED = new RegExp(String.raw`(?:${OZNAKA}\d|\d${PRIPONA})\)?${SP}(${ZNAK})${SP}\(?${SP}[-−]?$`);
+const V_IZRAZU = /[A-Za-z)]\s?[/^]\s?\(?\d{1,9}(?:[.,]\d{1,9})?\)?\s{0,3}[^\s\d]{1,5}\s{0,3}[-−]?$/; // »x/2 + 12«, »9x^2 + 54«: 2 ni člen številskega računa
+const OB_STEVILU = new RegExp(`^${PRIPONA}`);
+const NI_OZNAKA = new RegExp(`${OZNAKA}$`); // »x1 − 3«, »naloga 1 − 3«: 1 je oznaka, 3 rezultat
+const JE_STEVILO = /^\s{0,3}=\s{0,3}[-−]?\d{1,15}(?:[.,]\d{1,15})?(?![.,]?\d)(?!\s?[A-Za-z](?![A-Za-z]))/;
+const JE_ZNAK = new RegExp(`^(?:${ZNAK_BESEDA})$`);
+const SPREMENLJIVKA = /^(?:[A-Za-z]|[xyz]{2,3})(?:\^[23]|[²³])?$/;
+// Kaj stoji ob številu: 0 = nič, 1 = prava enota, 2 = spremenljivka (»3x«, »9i«), 3 = beseda (»5 je 8«, »7 dobim«).
+const pripona = (p) => (!p || JE_ZNAK.test(p) ? 0 : parseUnit(p) ? 1 : SPREMENLJIVKA.test(p) ? 2 : 3);
+function clenRacuna(s, m) {
+  const pred = s.slice(Math.max(0, m.index - 40), m.index) + (/^[-−]/.test(m[0]) ? m[0][0] : "");
+  const stevilo = m[0].trimEnd().replace(/\s*[A-Za-zΩµμ°%][A-Za-zΩµμ°%/²³]*(?:\^[23])?$/, "");
+  const po = s.slice(m.index + stevilo.length, m.index + stevilo.length + 60);
+  const ob = po.match(OB_STEVILU);
+  const sam = pripona(ob?.[1]);
+  if (sam === 2) return false;
+  const za = sam ? po.slice(ob[0].length) : po;
+  // Vsota in razlika: obe strani z enakovrstno enoto ali obe brez (»v = 3t + 12« ni račun s tonami, »po 2 h −5 °C« ni razlika).
+  const racun = (znak, drugi, enota) => !/^(?:[-+−–—]|plus|minus|manj)$/i.test(znak || "·") || ((sam === 1) === (drugi === 1) && (sam !== 1 || sameDim(parseUnit(ob[1]), parseUnit(enota))));
+  const desno = sam < 3 && NI_OZNAKA.test(s.slice(Math.max(0, m.index - 40), m.index)) && za.match(ZNAK_ZA);
+  if (desno && pripona(desno[2]) !== 2 && racun(desno[1], pripona(desno[2]), desno[2])) return true;
+  const levo = pred.match(ZNAK_PRED);
+  if (!levo) return false;
+  const drugi = pripona(levo[1]) !== 1 && V_IZRAZU.test(pred) ? 2 : pripona(levo[1]);
+  return drugi < 2 ? racun(levo[2], drugi, levo[1]) : drugi === 2 && sam === 0 && JE_STEVILO.test(za);
+}
 function spokenNumbers(s) {
   const spans = [];
   const out = [];
@@ -837,12 +881,14 @@ function spokenNumbers(s) {
     spans.push([m.index, m.index + m[0].length]);
     // »12/4 = 5«: račun, ki mu sledi njegov izid, je vmesni korak; šteje izid.
     if (/^\s*=\s*[-−√\d]/.test(s.slice(m.index + m[0].length))) continue;
+    if (clenRacuna(s, m)) continue;
     out.push({ text: m[0].trim(), at: m.index });
   }
   for (const m of s.matchAll(SINGLE)) {
     if (spans.some(([a, b]) => m.index >= a && m.index < b)) continue;
     // »x^2«, »x/2«: števka za potenco ali ulomkovo črto tudi brez števila pred njo ni rezultat.
     if (/(?:[\^/√]|\\sqrt)\s*[({]?\s*$/.test(s.slice(0, m.index))) continue;
+    if (clenRacuna(s, m)) continue;
     out.push({ text: m[0].trim(), at: m.index });
   }
   const last = Math.max(...out.map((n) => n.at));
@@ -852,14 +898,26 @@ function spokenNumbers(s) {
 // Rezultat računske naloge (pregled A2): polje z rezultatom in vsa števila v prepisu; šteje najboljše ujemanje
 // (»Tok je 0,25 A, ker je napetost 3 V« je pravilno). »Napačno« od kode pred prikazom pregleda Sonnet.
 export function resultStatus(answerSpec, resultText, transcript) {
+  // Angleška naloga: »1,234.5« z ločilom tisočic in izvirni zapis, šteje boljši izid (public/enote-izbira.js).
+  if (answerSpec?.dot) {
+    const [r, t] = [resultText, transcript].map((x) => brezLocilTisocic(x || ""));
+    const en = statusRezultata(answerSpec, r, t);
+    if (en.status === "povedal" || (r === String(resultText || "") && t === String(transcript || ""))) return en;
+    const izvirno = statusRezultata(answerSpec, resultText, transcript);
+    return RANK_R[izvirno.status] > RANK_R[en.status] ? izvirno : en;
+  }
+  return statusRezultata(answerSpec, resultText, transcript);
+}
+const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
+function statusRezultata(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push({ text: String(resultText).trim(), final: true });
   const typed = tries.length > 0;
-  const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`);
+  const s = String(transcript || "").replace(/(\d)[^\S\n](?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`)
+    .replace(/(\d)(\s?)x\2(?=\d)|[•⋅∙]|\\(?:cdot|times)(?![A-Za-z])|(?:pomnoženo\s[sz]|multiplied\sby)(?=\s)/g, (_, d) => `${d || ""} · `).replace(/(?:deljeno(?:\s[sz])?|divided\sby)(?=\s)/g, "÷");
   // Neizračunan izraz (»teče 1/2 A«) je »delno« le kot končni odgovor, ne kot korak pred napačnim izidom.
   tries.push(...spokenNumbers(s).map((n) => ({ text: n.text, final: n.final && !typed })));
   if (!tries.length) return { status: "manjka", quote: "" };
-  const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
   let best = { status: "manjka", quote: "" };
   for (const { text: t, final } of tries.slice(0, 40)) {
     let r;

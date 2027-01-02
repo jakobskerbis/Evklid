@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/zgradba-atoma.md
-sha256: b38a5feeee639ad3ed9578cf1244a0485d3dd1c5a43742cf1416fa236172e7e8
+sha256: 9a6ae7065485c7d46280a43ca69a0481eb5f021b852437dbe376d91dde10ab2c
 Model: stanje elektrona je četverica (n, l, m_l, m_s) (`Kv`), dovoljena (`Dov`) po preglednici kvantnih števil lekcije. Paulijevo načelo je
 predpostavka: različni elektroni imajo različne četverice (injektivna preslikava elektronov v stanja); `Najvec P k` pomeni, da je k največje število
 elektronov z lastnostjo P. Vrstni red podlupin je urejenost po n + l, nato po n (`Prej`); `osnovno k` polni podlupine po tem vrstnem redu, vsako z največ

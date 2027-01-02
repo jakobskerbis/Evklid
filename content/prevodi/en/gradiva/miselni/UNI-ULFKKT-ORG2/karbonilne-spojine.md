@@ -1,0 +1,35 @@
+---
+izvirnik: ed82c5ba9a19
+avtor: AI
+stanje: osnutek
+---
+- The polar C=O bond
+  - carbon $\delta+$ electrophile, oxygen $\delta-$
+  - only the $\pi$ bond breaks
+  - mistake: “the nucleophile attacks the oxygen”
+- Nucleophilic addition
+  - attack on C, alkoxide, protonation
+  - reversible: $\mathrm{H_2O}$, ROH, $\mathrm{CN^-}$
+  - irreversible: $\mathrm{H^-}$, Grignard R–MgX
+- Hydrate and reactivity
+  - $x = \dfrac{K_\text{hyd}}{1 + K_\text{hyd}}$
+  - methanal > other aldehydes > ketones
+  - alkyl groups: donors, and they block the way
+- Reduction and Grignard
+  - aldehyde → primary, ketone → secondary alcohol
+  - $1\,\text{mol}$ of $\mathrm{NaBH_4}$ reduces $4\,\text{mol}$ of ketone
+  - Grignard with a ketone: tertiary alcohol
+- Acetal and imine
+  - hemiacetal: OH and OR; acetal: two OR
+  - an acetal protects the carbonyl in alkaline solution
+  - imine C=N, fastest at pH $4$–$5$
+- Enolate
+  - $\alpha$ hydrogens acidic, $\text{p}K_\text{a} \approx 19$
+  - nucleophile at the $\alpha$ carbon
+- Aldol reaction
+  - enolate + carbonyl → $\beta$-hydroxy carbonyl
+  - $n(\text{aldol}) = \tfrac{1}{2}\,n(\text{aldehyde})$
+  - heating: loss of water, E1cB, enal
+- Crossed aldol reaction
+  - clean only with a partner without $\alpha$ hydrogens
+  - example: benzaldehyde and propanone

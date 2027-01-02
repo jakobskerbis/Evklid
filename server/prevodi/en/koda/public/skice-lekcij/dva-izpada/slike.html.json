@@ -1,0 +1,20 @@
+{
+"Skica: Ista robova, različno prekrivanje":"Sketch: Same margins, different overlap",
+"<b class=\"ime\">Ista robova, različno prekrivanje</b>":"<b class=\"ime\">Same margins, different overlap</b>",
+"<b>Napovej:</b> ali korelacijski koeficient doseže −1, ko izpada povsem razmakneš? V kateri skrajni legi bo disperzija števila izpadlih strežnikov večja? Dolžina traku pove, koliko časa strežnik stoji, rdeči del pa, koliko časa stojita oba.":"<b>Predict:</b> does the correlation coefficient reach −1 when you move the outages completely apart? In which extreme position will the variance of the number of failed servers be larger? The length of the bar shows how much of the time a server is down, and the red part how much of the time both are down.",
+"Povleci izpad drugega strežnika levo in desno.":"Drag the outage of the second server left and right.",
+"Prekrivanje izpadov":"Overlap of the outages",
+"vsota":"total",
+"X je prvi strežnik, Y drugi; vrednost 1 pomeni, da strežnik stoji. Mala števila so razlike glede na neodvisna strežnika.":"X is the first server, Y the second; the value 1 means that the server is down. The small numbers are differences from independent servers.",
+"Postavitev A":"Setup A",
+"Postavitev B":"Setup B",
+"Koliko časa stoji drugi strežnik":"How much of the time the second server is down",
+"Drugi stoji:":"Second is down:",
+"Stran ne dela":"The site is not working",
+"Drugi stoji, če stoji prvi":"Second is down if the first is down",
+"Povprečno število izpadlih":"Average number of failed servers",
+"Disperzija tega števila":"Variance of this number",
+"<b>Opazi:</b> razlaga se odpre, ko preizkusiš najmanjše in največje prekrivanje.":"<b>Notice:</b> the explanation opens when you have tried the smallest and the largest overlap.",
+"Trak ni časovni potek: izpade smo zbrali skupaj, časa, ko delata oba strežnika, pa ne rišemo.":"The bar is not a timeline: we have gathered the outages together, and the time when both servers work is not drawn.",
+"Barvni pas na osi ρ kaže doslej preizkušeni razpon.":"The coloured band on the ρ axis shows the range tried so far."
+}

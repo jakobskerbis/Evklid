@@ -9,12 +9,12 @@ tags: [wiki/zgodovina]
 [Domov](Domov.md) › Zgodovina
 
 > [!summary] Na kratko
-> - Kronika **163** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
-> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **135**, NADOMEŠČENO: **21**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
+> - Kronika **167** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
+> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **138**, NADOMEŠČENO: **21**, PREKLICANO: **1**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
 > - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
+> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:57 UTC, odtis virov `4e69adbd03`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Datum ni znan
@@ -27,6 +27,10 @@ tags: [wiki/zgodovina]
 
 | Datum | Odločitev | Stanje |
 |---|---|---|
+| 30. 12. 2026 | [ADR-000167](odlocitve/ADR-000167.md) Prevod v angleščino gre na evklid.app takoj po združitvi, brez čakanja na noč | VELJAVNO |
+| 30. 12. 2026 | [ADR-000166](odlocitve/ADR-000166.md) Samo 30. 12. 2026: omejitev na 2 pomočnika ne velja v nobeni niti | PREKLICANO |
+| 30. 12. 2026 | [ADR-000165](odlocitve/ADR-000165.md) Za prevod v angleščino omejitev pomočnikov ne velja | VELJAVNO |
+| 30. 12. 2026 | [ADR-000164](odlocitve/ADR-000164.md) Prevod celega Evklida v angleščino je prednostna naloga | VELJAVNO |
 | 30. 12. 2026 | [ADR-000163](odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami | VELJAVNO |
 | 30. 12. 2026 | [ADR-000162](odlocitve/ADR-000162.md) Popraviti šest najslabših testov in zastoje pri namestitvi brskalnikov v CI | VELJAVNO |
 | 30. 12. 2026 | [ADR-000161](odlocitve/ADR-000161.md) Najdbo P0 ali P1 zapre neodvisen pregledovalec, ne ChatGPT | VELJAVNO |

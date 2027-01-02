@@ -24,7 +24,7 @@ const T = (x, y, s, k = "") => `<text x="${r1(x)}" y="${r1(y)}" class="${k}">${s
 const opis = (r) => {
   if (abs(r) < 1e-9) return "takoj 0";
   if (abs(abs(r) - 1) < 1e-9) return r < 0 ? "ne pojemajo, menjajo predznak" : "ne pojemajo";
-  return (abs(r) < 1 ? "pojemajo" : "rastejo") + (r < 0 ? ", menjajo predznak" : "");
+  return `${abs(r) < 1 ? "pojemajo" : "rastejo"}${r < 0 ? ", menjajo predznak" : ""}`;
 };
 const stanje = (h) => {
   if (h <= 1) return "Kratek korak: vse tri metode sledijo pravi rešitvi, Euler najslabše, RK4 najbolje.";

@@ -9,7 +9,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { preberi, nepotrjeni } from "../../scripts/preverjanje/padli-testi.mjs";
 
-const ROOT = path.join(import.meta.dirname, "../..");
+const ROOT = path.join(import.meta.dirname, "..", "..");
 const skip = process.platform === "win32" && "koraka delovnih tokov sta v bashu";
 const mape = [];
 test.after(() => mape.forEach((d) => fs.rmSync(d, { recursive: true, force: true })));

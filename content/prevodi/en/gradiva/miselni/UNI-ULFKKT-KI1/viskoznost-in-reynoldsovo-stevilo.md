@@ -1,0 +1,31 @@
+---
+izvirnik: 2ffc38102030
+avtor: AI
+stanje: osnutek
+---
+- Newton's law of viscosity
+  - $\tau = \mu \dfrac{\mathrm{d}v}{\mathrm{d}y}$, $\tau$ in Pa
+  - Newtonian fluid: $\mu$ independent of the shear rate
+  - between plates: $F = \mu S \dfrac{v_0}{\delta}$
+- Dynamic and kinematic viscosity
+  - $\mu$ in $\mathrm{Pa \cdot s}$, $1\,\mathrm{cP} = 1\,\mathrm{mPa \cdot s}$
+  - $\nu = \dfrac{\mu}{\rho}$ in $\mathrm{m^2/s}$
+  - mistake: $\nu$ inserted instead of $\mu$
+- Effect of temperature
+  - the viscosity of liquids falls
+  - that of gases rises: transfer of momentum
+- Reynolds number
+  - $\mathrm{Re} = \dfrac{\rho v D}{\mu} = \dfrac{v D}{\nu}$, no unit
+  - inertial forces versus viscous forces
+  - from the flow rate: $\mathrm{Re} = \dfrac{4 \rho Q}{\pi \mu D}$
+- Regimes in a pipe
+  - laminar: $\mathrm{Re} < 2100$
+  - transitional: $2100$ to $4000$
+  - turbulent: $\mathrm{Re} > 4000$
+- Velocity profile
+  - laminar a parabola, $v_\mathrm{max} = 2 \bar v$
+  - turbulent almost flat, $\bar v \approx 0.8\, v_\mathrm{max}$
+- Hagen–Poiseuille law
+  - $\Delta p = \dfrac{32 \mu L \bar v}{D^2}$
+  - holds only for laminar flow
+  - water, $D = 1\,\mathrm{cm}$: laminar below $1\,\mathrm{L/min}$

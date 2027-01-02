@@ -1,0 +1,34 @@
+---
+izvirnik: d711b49aa646
+avtor: AI
+stanje: osnutek
+---
+- Particles in the atom
+  - $Z$ protons, $A$ nucleons, isotopes
+  - nucleus $10^{-15}$–$10^{-14}\,\mathrm{m}$, atom $10^{-10}\,\mathrm{m}$
+- Quantised energy
+  - hydrogen: $E_n = -2.179 \cdot 10^{-18}\,\mathrm{J}/n^2$
+  - photon: $\Delta E = h\nu = hc/\lambda$
+  - $1/\lambda = R_\mathrm{H}(1/n_1^2 - 1/n_2^2)$
+- Wave nature
+  - $\lambda = h/(mv)$, $\Delta x\,\Delta p_x \ge \hbar/2$
+  - $|\psi|^2$ is the probability density
+  - an orbital is not an orbit
+- Quantum numbers
+  - $n \ge 1$, $l = 0, \dots, n-1$
+  - $m_l = -l, \dots, +l$, $m_s = \pm\tfrac12$
+  - shell: $n^2$ orbitals, $2n^2$ electrons
+- Shapes of orbitals
+  - $s$ sphere, $p$ dumbbell, $d$ four lobes
+  - nodes $n - 1$: $l$ angular
+- Filling rules
+  - Pauli: at most $2$ electrons in an orbital
+  - Aufbau principle: lower $n + l$ first
+  - Hund: singly first, parallel spins
+- Configuration
+  - oxygen: $1s^2\,2s^2\,2p^4$, two unpaired
+  - unpaired electrons: the atom is paramagnetic
+- Exceptions and ions
+  - Cr $3d^5\,4s^1$, Cu $3d^{10}\,4s^1$
+  - cations first give up $4s$
+  - mistake: “$\mathrm{Fe^{2+}}$ as $3d^4\,4s^2$”

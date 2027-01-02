@@ -1,0 +1,17 @@
+{
+"Izpada se nikoli ne prekrivata in stran ves čas dela. Tako je, če strežnika na primer ugašamo izmenično.":"The outages never overlap and the site works all the time. This is what happens if, for example, we switch the servers off in turn.",
+"Strežnika stojita vedno hkrati. Drugi strežnik proti izpadu ne pomaga.":"The servers are always down at the same time. The second server does not help against an outage.",
+"Kadar stoji prvi, stoji tudi drugi. Drugi strežnik proti izpadu prvega ne pomaga.":"Whenever the first is down, the second is down too. The second server does not help against an outage of the first.",
+"Strežnika sta neodvisna: v vsaki celici je produkt robnih verjetnosti, za oba izpada 0,10 · ⟨1⟩ = ⟨2⟩.":"The servers are independent: each cell holds the product of the marginal probabilities, for both outages 0.10 · ⟨1⟩ = ⟨2⟩.",
+"Izpada se prekrivata ⟨1⟩ kot pri neodvisnih strežnikih: stran ne dela ⟨2⟩ % časa namesto ⟨3⟩ %.":"The outages overlap ⟨1⟩ than with independent servers: the site is down ⟨2⟩ % of the time instead of ⟨3⟩ %.",
+"redkeje":"less often",
+"pogosteje":"more often",
+"<b>Opazi:</b> vsote v tabeli in povprečje 0,20 so ostali enaki, disperzija pa je med skrajnima legama zrasla z 0,16 na 0,36. Koeficient ρ gre le od −0,11 do 1. Do −1 ne pride, ker prekrivanje ne more biti manjše od nič. <span class=\"navod\"><b>Zdaj napovej:</b> ali bo ρ še dosegel 1, če drugi strežnik stoji 30 % časa? Izberi 30 % in preizkusi.</span>":"<b>Notice:</b> the totals in the table and the mean 0.20 stayed the same, while the variance rose from 0.16 to 0.36 between the two extreme positions. The coefficient ρ runs only from −0.11 to 1. It does not reach −1, because the overlap cannot be less than zero. <span class=\"navod\"><b>Now predict:</b> will ρ still reach 1 if the second server is down 30 % of the time? Choose 30 % and try it.</span>",
+"<b>Opazi:</b> zdaj gre ρ le od −0,22 do 0,51. Enice ne doseže, ker drugi strežnik stoji dlje kot prvi in izpada ne moreta sovpasti. Robni porazdelitvi torej omejita, kateri ρ so sploh mogoči.":"<b>Notice:</b> now ρ runs only from −0.22 to 0.51. It does not reach one, because the second server is down longer than the first and the outages cannot coincide. So the marginal distributions limit which ρ are possible at all.",
+"1. strežnik: ⟨1⟩ %":"server 1: ⟨1⟩ %",
+"2. strežnik: ⟨1⟩ %":"server 2: ⟨1⟩ %",
+"oba: ⟨1⟩ %":"both: ⟨1⟩ %",
+"Korelacijski koeficient na osi od −1 do 1: ⟨1⟩.":"The correlation coefficient on an axis from −1 to 1: ⟨1⟩.",
+"⟨1⟩ % časa":"⟨1⟩ % of the time",
+"oba strežnika stojita ⟨1⟩ % časa, ρ = ⟨2⟩":"both servers are down ⟨1⟩ % of the time, ρ = ⟨2⟩"
+}

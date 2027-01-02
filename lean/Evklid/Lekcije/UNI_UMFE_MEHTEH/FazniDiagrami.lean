@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFE-MEHTEH/fazni-diagrami.md
-sha256: 6bc601f2c8fb865c4f936e940adf7f63c2f4a7b8cea96bf97bd36fd45e0e9661
+sha256: 3e0325493d5dd4c70cef5039d7746828e93c2fd0e9403f5d90b25a06b4c05fa6
 Model: sestave so v masnih odstotkih, temperature v °C, mase v kg, deleži so števila med 0 in 1; enote so izpuščene. `Vzvod cA cB c₀ WA WB` je
 masna bilanca zlitine s sestavo c₀ iz dveh faz (ali sestavin) s sestavama cA in cB: deleža imata vsoto 1 in ohrani se masa druge komponente;
 `Zlitina` je ista bilanca z masami. Vsi deleži v primerih so izpeljani iz nje. Pravilo faz: `Ravn K P F` pomeni, da je v okolici ravnotežja

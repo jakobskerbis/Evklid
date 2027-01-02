@@ -86,7 +86,7 @@ test("ikone3d: seznam za delo brez povezave ima vse slike; Igriv, zgodovinski sl
   const doc = (drug) => ({ documentElement: { matches: () => drug }, styleSheets: [{ href: null }, { href: "https://a.si/globina.css?v=1", cssRules: [{}, ...pravila] }] });
   assert.deepEqual(ikone3d(doc(false)).sort(), [...IC.values(), ...HERO.values()].map((u) => `https://a.si/${u}`).sort());
   assert.deepEqual(ikone3d(doc(true)), []);
-  assert.match(beri("app.js"), /concat\(ikone3d\(\)\)/);
+  assert.match(beri("app.js"), /ikoneBrezPovezave\(\(u\) => predpomni\(reg\.active, u\)\)/);
 });
 
 test("lastne barve: gumb brez preliva, da napis obdrži izračunan kontrast (svetlo s temnim napisom, temno z belim)", () => {

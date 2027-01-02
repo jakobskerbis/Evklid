@@ -562,7 +562,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const val = askBottom ? eye / 2 : h / 2;
         return {
           text: askBottom
-            ? `${name} je ${g(name, "visok", "visoka")} $${qty(h, "cm")}$, oči ima $${qty(eye, "cm")}$ nad tlemi. Najmanj kako visoko nad tlemi je lahko spodnji rob navpičnega zrcala, da ${name} v njem še vidi svoje čevlje? Zaokroži na eno decimalko.`
+            ? `${name} je ${g(name, "visok", "visoka")} $${qty(h, "cm")}$, oči ima $${qty(eye, "cm")}$ nad tlemi. Največ kako visoko nad tlemi je lahko spodnji rob navpičnega zrcala, da ${name} v njem še vidi svoje čevlje? Zaokroži na eno decimalko.`
             : `${name} je ${g(name, "visok", "visoka")} $${qty(h, "cm")}$. Najmanj kako visoko mora biti navpično zrcalo na steni, da se ${name} v njem vidi od glave do pet? Zaokroži na eno decimalko.`,
           answer: num(val, "cm", 1, [[askBottom ? eye : h, "Zrcalo ne potrebuje biti tako veliko: žarek od čevljev do oči se odbije na polovici višine oči."], [askBottom ? h / 2 : eye / 2, askBottom ? "Za spodnji rob je pomembna višina oči, ne celotna višina telesa." : "To je višina spodnjega roba. Vprašanje sprašuje po višini zrcala."]]),
           hint: "Nariši žarek od čevljev (oz. temena) do zrcala in v oči. Po odbojnem zakonu se odbije v točki na polovici navpične razdalje.",
@@ -1981,7 +1981,7 @@ export const DODATNE_OS_FIZ_KEM = [
         };
       }
       const P = r.pick([
-        { q: "V posodi se vname olje. Kaj narediš?", ok: "posodo pokriješ s pokrovom ali gasilno odejo", wrong: [["oljem prilijemo vodo", "Voda pod vročim oljem v hipu zavre in razprši goreče olje."], ["v posodo pihamo", "S pihanjem dovajamo kisik in razpihamo ogenj."], ["posodo hitro odnesemo ven", "Med nošenjem se goreče olje lahko razlije."]] },
+        { q: "V posodi se vname olje. Kaj narediš?", ok: "posodo pokriješ s pokrovom ali gasilno odejo", wrong: [["olju prilijemo vodo", "Voda pod vročim oljem v hipu zavre in razprši goreče olje."], ["v posodo pihamo", "S pihanjem dovajamo kisik in razpihamo ogenj."], ["posodo hitro odnesemo ven", "Med nošenjem se goreče olje lahko razlije."]] },
         { q: "V oko ti brizgne raztopina baze. Kaj narediš?", ok: "oko vsaj 15 minut izpiraš s čisto vodo (očesna prha) in obvestiš učitelja", wrong: [["oko izpereš z razredčeno kislino, da nevtraliziraš bazo", "Kislina oko še dodatno poškoduje."], ["močno pomežikaš in nadaljuješ delo", "Baza ostane v očesu in ga razjeda."], ["oko pokriješ z roko in počakaš", "Takojšnje izpiranje je najpomembnejše."]] },
         { q: "Iz razbitega termometra se razlije živo srebro. Kaj je prav?", ok: "obvestimo učitelja in prostor zračimo; kapljic ne sesamo s sesalnikom", wrong: [["kapljice posesamo s sesalnikom", "Sesalnik živo srebro razprši v strupene pare."], ["kapljice pometemo v odtok", "Živo srebro onesnaži vodo."], ["kapljice poberemo z golimi prsti", "Živo srebro je strupeno."]] },
         { q: "Zakaj v laboratoriju nosimo zaščitna očala, tudi ko le opazujemo poskus?", ok: "ker lahko kemikalija brizgne tudi do opazovalca", wrong: [["ker bolje vidimo spremembe barve", "Očala ne izboljšajo vida; ščitijo oči."], ["ker nas zaščitijo pred vonjem", "Pred parami očala ne ščitijo."], ["samo zato, ker tako zahteva šolski red", "Pravilo ima razlog: varuje oči pred brizgi."]] },

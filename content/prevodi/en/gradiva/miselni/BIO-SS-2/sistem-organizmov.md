@@ -1,0 +1,33 @@
+---
+izvirnik: ffad9e6ed5fd
+avtor: AI
+stanje: osnutek
+---
+- Tree of life
+  - a common ancestor of all organisms
+  - relatedness by branching points, not by appearance
+  - fungi are closer to animals than to plants
+- Three domains
+  - bacteria: no nucleus, peptidoglycan in the wall
+  - archaea: no nucleus, special lipids, extreme environments
+  - eukaryotes: cell nucleus and organelles
+- Groups of eukaryotes
+  - protists, fungi, plants, animals
+  - fungi: heterotrophic, chitin wall
+- Plants
+  - mosses, ferns and their allies: no seeds, spores
+  - gymnosperms: naked seeds (spruce)
+  - angiosperms: seeds in a fruit (dandelion)
+- Animals
+  - sponges, cnidarians, worms, molluscs
+  - arthropods: the largest group, insects
+  - chordates with vertebrates
+- Two-part name
+  - *Genus specific epithet*, in italics
+  - mistake: “homo Sapiens”
+- Taxonomic categories
+  - domain, kingdom, phylum, class, order, family, genus, species
+  - a shared lower category means closer relatedness
+- Share of species
+  - $d = \dfrac{n}{N} \cdot 100\,\%$
+  - insects: $\dfrac{1\,000\,000}{2\,000\,000} \cdot 100\,\% = 50\,\%$

@@ -1,0 +1,8 @@
+{
+"Gostota v milisekundah, en zahtevek: odklon od 2 ms je 2,00 ms.":"Density in milliseconds, one request: the deviation from 2 ms is 2.00 ms.",
+"pričakovana vrednost 2":"expected value 2",
+"gostota":"density",
+"povprečje (ms)":"mean (ms)",
+"Standardizirana gostota, en zahtevek, in normalna krivulja. Desno od 1,5 je ploščina 0,082, pri normalni 0,067.":"Standardised density, one request, and the normal curve. To the right of 1.5 the area is 0.082; for the normal curve it is 0.067.",
+"standardizirano povprečje <tspan class=\"i\">z</tspan>":"standardised mean <tspan class=\"i\">z</tspan>"
+}

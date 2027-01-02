@@ -1,0 +1,34 @@
+---
+izvirnik: 0b9d3e3646ef
+avtor: AI
+stanje: osnutek
+---
+- Blood circulates
+  - the heart pumps about $7000$ L per day
+  - the body has only about $5$ L of blood
+  - careful: blood is not used up
+- Components of blood
+  - plasma carries dissolved substances
+  - red blood cells: haemoglobin, no nucleus
+  - white blood cells defend the body, platelets clot the blood
+- Blood vessels
+  - arteries away from the heart, veins to the heart
+  - capillaries: exchange of substances with cells
+  - careful: venous blood is not blue
+- Heart
+  - two atria, two ventricles
+  - valves let blood through in one direction
+  - the left ventricle has the thickest wall
+- Two circuits
+  - pulmonary: right ventricle → lungs → left atrium
+  - systemic: left ventricle → aorta → body → right atrium
+  - the pulmonary artery carries blood low in oxygen
+- Lymph
+  - fluid from tissues in lymph vessels
+  - lymph nodes trap pathogens
+- Blood groups
+  - A, B, AB, O and the Rh factor
+  - AB can receive all, everyone can receive O
+- Pulse and vaccination
+  - beats in $15$ s times $4$
+  - vaccine: antibodies and memory cells

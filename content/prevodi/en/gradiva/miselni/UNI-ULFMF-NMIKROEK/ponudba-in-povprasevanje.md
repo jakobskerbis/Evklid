@@ -1,0 +1,33 @@
+---
+izvirnik: 23a087bfbdb1
+avtor: AI
+stanje: osnutek
+---
+- Demand
+  - $Q_D = a - bP$, a decreasing function of price
+  - holds with other factors unchanged
+- Supply
+  - $Q_S = c + dP$, an increasing function of price
+  - a higher price covers more expensive production
+- Market equilibrium
+  - $Q_D(P^*) = Q_S(P^*)$
+  - boards: $P^* = 30$ €/m², $Q^* = 600$ m²
+- Out of equilibrium
+  - above $P^*$ excess supply, the price falls
+  - below $P^*$ excess demand, the price rises
+  - price ceiling: the smaller quantity is sold
+- Movement along the curve
+  - the price of this good changes
+  - mistake: “demand” instead of “quantity demanded”
+- Shift of the curve
+  - demand: income, substitutes, complements
+  - supply: inputs, technology, number of suppliers
+  - supply to the left means upwards on the graph
+- New equilibrium
+  - demand to the right: $P$ and $Q$ rise
+  - supply to the right: $P$ falls, $Q$ rises
+  - both shifts: one variable is undetermined
+- Sharing the cost
+  - supply shifts up: $P \to P - t$ in $Q_S$
+  - buyers bear $\frac{d}{b+d}\,t$
+  - example: $t = 5$, the price rises by $3$

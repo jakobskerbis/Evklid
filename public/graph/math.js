@@ -12,6 +12,7 @@
 // ---------- vgrajene funkcije ----------
 import { tocnaPotenca } from "./tocni-eksponent.js";
 import { presodiOdvod } from "./odvod-preverba.js";
+import { tocenCeliDel } from "./celi-del.js";
 const DEG = Math.PI / 180;
 const fact = (n) => {
   if (n < 0 || !Number.isFinite(n)) return NaN;
@@ -1132,6 +1133,8 @@ export function compile(node, ctx = {}) {
         const g = UNARY[f];
         const a = args[0];
         if (args.length !== 1) throw new MathError("arity", { f, n: 1 });
+        const t = /^(floor|ceil|round|Int|frac)$/.test(f) ? tocenCeliDel(f, node.args[0]) : null; // AUDIT-409
+        if (t !== null) return () => t;
         return (s) => lift1(g)(a(s));
       }
       if (LISTF[f]) {

@@ -1,0 +1,8 @@
+{
+"aceton x":"acetone x",
+"toluen y":"toluene y",
+"Premici signalov se sekata pod kotom ⟨1⟩°, presečišče je pri acetonu ⟨2⟩ in toluenu ⟨3⟩. Prava sestava je 1 in 1.":"The signal lines intersect at an angle of ⟨1⟩°, the intersection is at acetone ⟨2⟩ and toluene ⟨3⟩. The true composition is 1 and 1.",
+"⟨1⟩, brez napake bi bil ⟨2⟩":"⟨1⟩, without the error it would be ⟨2⟩",
+"Napaka signala se je v rezultatu ojačala ⟨1⟩-krat.":"The signal error has been amplified ⟨1⟩ times in the result.",
+"Signal je točen, zato je točen tudi rezultat (1; 1).":"The signal is exact, so the result is exact too (1; 1)."
+}

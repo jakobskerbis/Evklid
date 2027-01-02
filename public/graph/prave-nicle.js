@@ -171,10 +171,18 @@ export function jeNicla(f, x) {
       if (fin(f(c))) u = c;
       else v = c;
     }
+    // F na robu je le šum zaokrožitve, kadar je primerljiv s spremembo F v 4 ulp proti notranjosti (√(x² − 2) pri √2:
+    // 2·10⁻⁸ ob spremembi 3·10⁻⁸). √x = −10⁻⁸ ima na robu 10⁻⁸ ob spremembi 10⁻¹⁶², √(1 − x²) = −10⁻¹² pri točnem robu 1
+    // pa 10⁻¹² ob spremembi 4·10⁻⁸: ni rešitve (AUDIT-324)
+    // Spodnja meja velja le, kadar F ob robu raste kot koren (eksponent p < 1: sprememba v 16 ulp manj kot 4-krat večja od tiste v 4 ulp); pri strmejših
+    // potencah ((x² − 2)^(5/2) = 0) je F(rob) lahko poljubno manjši od spremembe, pomik pa je tedaj že večji od nje
+    const fu = f(u);
+    const ulp = (fin(a) ? 1 : -1) * (u === 0 ? Number.MIN_VALUE : 2 ** (Math.floor(Math.log2(Math.abs(u))) - 52));
+    const [d4, d16] = [Math.abs(f(u + 4 * ulp) - fu), Math.abs(f(u + 16 * ulp) - fu)];
     return (
       y === 0 ||
-      Math.sign(f(u)) * Math.sign(fin(a) ? a : b) < 0 ||
-      Math.abs(f(u)) <= Math.abs(y)
+      Math.sign(fu) * Math.sign(fin(a) ? a : b) < 0 ||
+      (Math.abs(fu) <= Math.abs(y) && (fu === 0 || (d4 >= Math.abs(fu) && (Math.abs(fu) >= 0.01 * d4 || d16 >= 4 * d4))))
     );
   }
   if (!fin(a) || !fin(b)) return true;

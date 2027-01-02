@@ -1,0 +1,31 @@
+---
+izvirnik: 6168275b08d0
+avtor: AI
+stanje: osnutek
+---
+- Vector in coordinates
+  - $\overrightarrow{AB}$: end minus start
+  - $|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$
+- Dot product
+  - $\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\vec{a}||\vec{b}|\cos\varphi$
+  - perpendicularity: $\vec{a} \cdot \vec{b} = 0$
+  - careful: the result is a number, not a vector
+- Cross product
+  - perpendicular to both, right hand
+  - $|\vec{a} \times \vec{b}| = |\vec{a}||\vec{b}|\sin\varphi$: area of a parallelogram
+  - $\vec{b} \times \vec{a} = -\vec{a} \times \vec{b}$, a triangle is half
+- Scalar triple product
+  - $(\vec{a}, \vec{b}, \vec{c}) = (\vec{a} \times \vec{b}) \cdot \vec{c}$: a determinant
+  - parallelepiped $|(\vec{a}, \vec{b}, \vec{c})|$, tetrahedron $\frac{1}{6}$
+  - coplanarity: $(\vec{a}, \vec{b}, \vec{c}) = 0$
+- Line
+  - $\vec{r} = \vec{r}_0 + t\vec{s}$, $t \in \mathbb{R}$
+  - through $A$, $B$: direction $\overrightarrow{AB}$
+- Plane
+  - $ax + by + cz = d$, normal $(a, b, c)$
+  - three points: $\vec{n} = \overrightarrow{AB} \times \overrightarrow{AC}$
+  - distance $\frac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}$
+- Relative position of lines
+  - parallel: $\vec{s}_1 \times \vec{s}_2 = \vec{0}$
+  - they intersect: $(\vec{s}_1, \vec{s}_2, \overrightarrow{T_1T_2}) = 0$, otherwise skew
+  - skew lines: $d = \frac{|(\vec{s}_1, \vec{s}_2, \overrightarrow{T_1T_2})|}{|\vec{s}_1 \times \vec{s}_2|}$

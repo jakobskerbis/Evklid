@@ -1,0 +1,32 @@
+---
+izvirnik: 42c5b2a5ee12
+avtor: AI
+stanje: osnutek
+---
+- Complex function
+  - $f = u + iv$, two real functions
+  - $z^2$: $u = x^2 - y^2$, $v = 2xy$
+- Complex derivative
+  - the limit is the same for all directions $h \to 0$
+  - $\bar z$ is not differentiable anywhere
+  - holomorphic: differentiable on an open set
+- Cauchy–Riemann equations
+  - $u_x = v_y$, $u_y = -v_x$
+  - continuous partial derivatives: the equations are sufficient
+  - $|z|^2$: differentiable only at $0$
+- Geometric meaning
+  - stretch $|f'(z_0)|$, rotation $\arg f'(z_0)$
+  - $f' \ne 0$: angles are preserved
+- Harmonic functions
+  - $u_{xx} + u_{yy} = 0$, the same for $v$
+  - conjugate: integrate $v_y = u_x$
+  - careful: the “constant” is $g(x)$
+- Exponential function
+  - $e^z = e^x(\cos y + i\sin y)$
+  - period $2\pi i$, no zeros
+- Sine and cosine
+  - $\cos z = \frac{e^{iz} + e^{-iz}}{2}$
+  - unbounded: $\cos(iy) = \cosh y$
+- Logarithm
+  - $\ln z = \ln|z| + i(\arg z + 2k\pi)$
+  - $\operatorname{Ln} z$: argument in $(-\pi, \pi]$

@@ -1,0 +1,19 @@
+{
+"Skica: Širša cev, manjša moč":"Sketch: A wider pipe, less power",
+"<b class=\"ime\">Širša cev, manjša moč</b>":"<b class=\"ime\">A wider pipe, less power</b>",
+"Pretok je ves čas 5 L/s. Pri vodi dvojni premer zmanjša moč za trenje 32-krat. <b>Napovej:</b> kolikokrat jo zmanjša pri repičnem olju?":"The flow rate is 5 L/s all the time. For water, doubling the diameter reduces the power lost to friction 32 times. <b>Predict:</b> how many times does it reduce it for rapeseed oil?",
+"Preveri najprej vodo, nato olje: z drsnikom pojdi s 50 na 100 mm.":"Check water first, then oil: move the slider from 50 to 100 mm.",
+"<b>Cev in hitrosti v njej</b>":"<b>The pipe and the velocities in it</b>",
+"<b>Moč za trenje</b> na 100 m cevi (merili sta logaritemski)":"<b>Power lost to friction</b> per 100 m of pipe (both scales are logarithmic)",
+"izračunana moč":"calculated power",
+"natanko 1/D⁵ od 50 mm naprej":"exactly 1/D⁵ from 50 mm onwards",
+"Notranji premer <i>D</i>":"Inner diameter <i>D</i>",
+"Voda":"Water",
+"Repično olje":"Rapeseed oil",
+"Povprečna hitrost":"Average velocity",
+"Re, režim":"Re, regime",
+"Koeficient trenja <i>f</i>":"Friction factor <i>f</i>",
+"Moč za trenje":"Power lost to friction",
+"<b>Opazi:</b> pri vodi je <i>f</i> skoraj stalen, zato moč pada kot 1/<i>D</i>⁵. Pri olju je tok od 50 mm naprej laminaren in <i>f</i> = 64/Re se z dvojnim premerom podvoji. Ena potenca se pokrajša, ostane 1/<i>D</i>⁴ in razmerje 16.":"<b>Notice:</b> for water <i>f</i> is almost constant, so the power falls as 1/<i>D</i>⁵. For oil the flow is laminar from 50 mm onwards, and <i>f</i> = 64/Re doubles when the diameter doubles. One power cancels, leaving 1/<i>D</i>⁴ and a ratio of 16.",
+"Jeklena cev s hrapavostjo 0,05 mm. Voda: 998 kg/m³, 1,0 mPa·s; olje: 915 kg/m³, 60 mPa·s kot v Primeru 1. Za Re nad 2100 računamo po Swamee-Jainu; med 2100 in 4000 je to le ocena. Moč je <i>Q</i>Δ<i>p</i>, brez izgub v črpalki.":"A steel pipe with a roughness of 0.05 mm. Water: 998 kg/m³, 1.0 mPa·s; oil: 915 kg/m³, 60 mPa·s as in Example 1. For Re above 2100 we use the Swamee–Jain equation; between 2100 and 4000 this is only an estimate. The power is <i>Q</i>Δ<i>p</i>, without losses in the pump."
+}

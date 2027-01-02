@@ -1,0 +1,33 @@
+---
+izvirnik: 054eb73c2cf7
+avtor: AI
+stanje: osnutek
+---
+- Sequence
+  - general term $a_n$ or a recursive rule
+  - geometric: $a_n = a_1 q^{n-1}$
+- Boundedness and monotonicity
+  - sign of the difference $a_{n+1} - a_n$
+  - supremum: the least upper bound
+- Limit
+  - $|a_n - L| < \varepsilon$ for all $n \ge N$
+  - $N$ depends on $\varepsilon$, not on $n$
+  - the limit is unique
+- Calculating limits
+  - divide by the highest power of the denominator
+  - squeeze: $b_n \le a_n \le c_n$
+  - $q^n \to 0$ for $|q| < 1$, $\sqrt[n]{n} \to 1$
+- Monotonic and bounded
+  - converges to $\sup a_n$ or $\inf a_n$
+  - recursion: first existence, then $L = f(L)$
+  - boundedness alone is not sufficient: $(-1)^n$
+- The number e
+  - $e = \lim \left(1 + \frac{1}{n}\right)^n \approx 2.718$
+  - $\left(1 + \frac{x}{n}\right)^n \to e^x$
+  - mistake: “$1^\infty = 1$”
+- Subsequences and accumulation points
+  - accumulation point: the limit of a subsequence
+  - Bolzano–Weierstrass: a bounded one has a convergent subsequence
+- Cauchy sequences
+  - $|a_m - a_n| < \varepsilon$ for $m, n \ge N$
+  - in $\mathbb{R}$ equivalent to convergence

@@ -1,0 +1,36 @@
+---
+izvirnik: bc16e4b213bf
+avtor: AI
+stanje: osnutek
+---
+- Heat
+  - transferred energy, in J
+  - flows from hotter to colder
+  - mistake: a body “contains heat”
+- Internal energy
+  - kinetic and potential energy of the particles
+  - $\Delta W_n = Q$ if no work is done
+- Specific heat capacity
+  - the same heat, different warming: depends on $c$
+  - $Q = m\,c\,\Delta T$, mass always in kg
+  - water $4200\,\mathrm{J/(kg\,K)}$, sand $800\,\mathrm{J/(kg\,K)}$
+- Temperature difference
+  - $\Delta T$ = final − initial
+  - a difference of $1\,\mathrm{K}$ is a difference of $= 1\,^\circ\mathrm{C}$
+  - negative $Q$: the body gives off heat
+- Heat balance
+  - $Q_{\mathrm{given\ off}} = Q_{\mathrm{received}}$
+  - 1 kg each: water $80\,^\circ\mathrm{C}$ and iron $20\,^\circ\mathrm{C}$ → $74\,^\circ\mathrm{C}$
+  - in a calorimeter without losses
+- Phase transitions
+  - the temperature stays put during the transition
+  - the energy moves the particles apart
+  - on Kredarica water boils at about $92\,^\circ\mathrm{C}$
+- Latent heat of fusion and vaporisation
+  - $Q = m\,q_t$, $Q = m\,q_i$
+  - water: $334\,\mathrm{kJ/kg}$ and $2260\,\mathrm{kJ/kg}$
+  - steam scalds worse than boiling water
+- Heating curve
+  - sloping sections: $Q = m\,c\,\Delta T$
+  - horizontal sections: phase transitions
+  - we add up the heats of the sections

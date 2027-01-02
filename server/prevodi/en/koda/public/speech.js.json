@@ -1,0 +1,13 @@
+{
+"krat":"times",
+"cela":"whole",
+"celih":"wholes",
+"Poslušam … dotakni se za konec":"Listening … tap to finish",
+"Povej vprašanje":"Say your question",
+"Dovoli uporabo mikrofona v brskalniku (ikona ob naslovu strani).":"Allow microphone access in your browser (the icon next to the page address).",
+"Brskalnik ne dovoli prepoznavanja govora. Poskusi v Chromu ali Safariju.":"Your browser does not allow speech recognition. Try Chrome or Safari.",
+"Nič nisem slišal. Dotakni se mikrofona in govori.":"I did not hear anything. Tap the microphone and speak.",
+"Ne najdem mikrofona.":"I cannot find a microphone.",
+"Za glasovni vnos potrebuješ internetno povezavo.":"Voice input needs an internet connection.",
+"Glasovnega vnosa ni bilo mogoče začeti. Poskusi znova.":"Voice input could not be started. Try again."
+}

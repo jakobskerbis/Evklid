@@ -1,0 +1,18 @@
+{
+"Skica: Kaj izmerijo klešče":"Sketch: What the current clamp measures",
+"<b class=\"ime\">Kaj izmerijo klešče</b>":"<b class=\"ime\">What the current clamp measures</b>",
+"<b>Napovej:</b> žico premakneš tik do roba zanke, zanko pa še popačiš. Se vsota po zanki spremeni? Kaj pa, ko je žica zunaj?":"<b>Predict:</b> you move the wire right to the edge of the loop and also distort the loop. Does the sum around the loop change? And what about when the wire is outside?",
+"Povleci žico ali modre kroge na zanki (ali uporabi puščice na tipkovnici).":"Drag the wire or the blue circles on the loop (or use the arrow keys on the keyboard).",
+"<b>Zanka okoli žice</b>, gledano vzdolž žice":"<b>Loop around the wire</b>, seen along the wire",
+"Prerez žice, silnice magnetnega polja okoli nje in sklenjena zanka":"Cross-section of the wire, the magnetic field lines around it and a closed loop",
+"<b>Polje vzdolž zanke</b>, od kroga 1 naprej":"<b>Field along the loop</b>, from circle 1 onwards",
+"Komponenta polja v smeri zanke v odvisnosti od prehojene dolžine":"The component of the field in the direction of the loop against the distance travelled",
+"Žica poleg zanke":"Wire beside the loop",
+"Začetna lega":"Initial position",
+"Dolžina zanke":"Length of the loop",
+"Prispevek v smeri polja (polna črta)":"Contribution along the field (solid line)",
+"Prispevek proti polju (črtkana črta)":"Contribution against the field (dashed line)",
+"Vsota: cirkulacija, odčitek klešč":"Sum: circulation, the clamp reading",
+"<b>Opazi:</b> polje vzdolž zanke in njena dolžina se spreminjata, vsota pa ne. Ta se spremeni samo takrat, ko zanka prečka žico.":"<b>Notice:</b> the field along the loop and the length of the loop change, but the sum does not. It changes only when the loop crosses the wire.",
+"Žica je vodnik iz primera 3: polmer 2 mm, tok 8π ≈ 25,1 A teče proti tebi. Polje je zunaj žice obratno sorazmerno z razdaljo od njene osi. Tanki krogi so silnice, trikotniki na zanki kažejo smer obhoda. Ploščina na grafu je prispevek k cirkulaciji: nad osjo pozitiven, pod osjo negativen.":"The wire is the conductor from Example 3: radius 2 mm, a current of 8π ≈ 25.1 A flowing towards you. Outside the wire the field is inversely proportional to the distance from its axis. The thin circles are field lines; the triangles on the loop show the direction of travel. The area on the graph is the contribution to the circulation: positive above the axis, negative below it."
+}

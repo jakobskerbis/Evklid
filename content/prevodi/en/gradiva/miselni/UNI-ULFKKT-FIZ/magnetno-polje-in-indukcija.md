@@ -1,0 +1,33 @@
+---
+izvirnik: fd2aa18b3da4
+avtor: AI
+stanje: osnutek
+---
+- Magnetic flux density
+  - vector $\vec{B}$, unit $1\,\mathrm{T} = 1\,\mathrm{V\,s/m^2}$
+  - the Earth about $50\,\mu\mathrm{T}$
+- Lorentz force
+  - $\vec{F} = q\,\vec{v} \times \vec{B}$, perpendicular to $\vec{v}$ and $\vec{B}$
+  - does no work, changes only the direction
+  - circular motion: $r = mv/(|q|B)$, $\omega = |q|B/m$
+- Force on a conductor
+  - $\vec{F} = I\,\vec{l} \times \vec{B}$, $F = IlB\sin\theta$
+  - parallel conductors: $F/l = \mu_0I_1I_2/(2\pi r)$
+- Ampère's law
+  - $\oint\vec{B} \cdot \mathrm{d}\vec{s} = \mu_0I$, steady currents
+  - straight conductor $B = \mu_0I/(2\pi r)$, not $1/r^2$
+  - long coil $B = \mu_0NI/l$
+- Magnetic flux
+  - $\Phi_m = BS\cos\theta$, unit $1\,\mathrm{Wb} = 1\,\mathrm{V\,s}$
+  - $\theta$ is the angle between the field and the normal
+- Law of induction
+  - $U_i = -N\,\mathrm{d}\Phi_m/\mathrm{d}t$
+  - a voltage comes from a change in flux, not from flux
+  - Lenz: the induced current opposes the change
+- Moving rod
+  - $U_i = Blv$
+  - the magnetic force slows the rod down
+- Generator, transformer, self-induction
+  - $U_i = NBS\omega\sin\omega t$
+  - $U_2/U_1 = N_2/N_1$
+  - $U_i = -L\,\mathrm{d}I/\mathrm{d}t$, unit $\mathrm{H}$

@@ -1,0 +1,21 @@
+{
+"V oknu ⟨1⟩. Vrhovi in doline se izničijo, brum izgine.":"In the window ⟨1⟩. The peaks and troughs cancel out, the hum disappears.",
+"je natanko 1 nihaj":"there is exactly 1 cycle",
+"sta natanko 2 nihaja":"there are exactly 2 cycles",
+"so natanko 3 nihaji":"there are exactly 3 cycles",
+"Okno zajame manj kot en nihaj. Vrh v sredini prevlada, zato je povprečje na isti strani kot brum.":"The window covers less than one cycle. The peak in the middle prevails, so the average is on the same side as the hum.",
+"⟨1⟩ Brum ostane, in to obrnjen: kjer je bil vrh, je zdaj dolina.":"⟨1⟩ The hum remains, and inverted: where there was a peak, there is now a trough.",
+"Dolini ob robovih prevladata nad vrhom v sredini.":"The troughs at the edges outweigh the peak in the middle.",
+"Okno je še daljše, a doline spet prevladajo nad vrhovi.":"The window is even longer, but the troughs again outweigh the peaks.",
+"Vrhovi spet malo prevladajo nad dolinama. Brum se vrne, tokrat neobrnjen in šibkejši.":"The peaks again slightly outweigh the troughs. The hum returns, this time not inverted and weaker.",
+"brum":"hum",
+"povprečje":"mean",
+"Brum in okno od ⟨1⟩ do ⟨2⟩ ms. Povprečje niha s faktorjem ⟨3⟩.":"The hum and the window from ⟨1⟩ to ⟨2⟩ ms. The average oscillates with a factor of ⟨3⟩.",
+"brum: 50 Hz":"hum: 50 Hz",
+"frekvenca (Hz)":"frequency (Hz)",
+"faktor H":"factor H",
+"Odziv okna po frekvenci od 0 do 150 Hz; prva ničla je pri ⟨1⟩ Hz, pri 50 Hz je faktor ⟨2⟩.":"The frequency response of the window from 0 to 150 Hz; the first zero is at ⟨1⟩ Hz, at 50 Hz the factor is ⟨2⟩.",
+"nič":"nothing",
+", obrnjen":", inverted",
+"⟨1⟩ milisekund":"⟨1⟩ milliseconds"
+}

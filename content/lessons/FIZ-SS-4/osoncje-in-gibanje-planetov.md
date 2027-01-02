@@ -21,7 +21,7 @@ Razdalje v Osončju merimo v **astronomskih enotah**. Ena astronomska enota je p
 
 **2. Kroženje, ki ga že poznaš.** Kamen na vrvici kroži, ker ga vrvica vleče proti središču. Sila proti središču je **centripetalna sila** $F_\mathrm{c} = \dfrac{m v^2}{r}$. Hitrost kamna je stalna, tir je krožnica, obhodni čas pa izbereš sam: hitreje ko vrtiš, krajši je.
 
-Planet okoli Sonca je kamnu podoben, a se od njega razlikuje v treh stvareh:
+Planet okoli Sonca je kamnu podoben, a se od njega razlikuje v štirih stvareh:
 
 | | kamen na vrvici | planet okoli Sonca |
 |---|---|---|

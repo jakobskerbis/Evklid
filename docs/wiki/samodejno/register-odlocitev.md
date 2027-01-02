@@ -3,7 +3,7 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
+> Vir: 167 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-31 09:57 UTC, odtis virov `4e69adbd03`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje (25)
@@ -116,7 +116,7 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
-| [ADR-000163](../odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami | VELJAVNO | PR ODPRT | [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) |  |
+| [ADR-000163](../odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami | VELJAVNO | OBJAVLJENO | [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) |  |
 | [ADR-000139](../odlocitve/ADR-000139.md) Sedanji videz in navigacija ostaneta | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000138](../odlocitve/ADR-000138.md) Nova navigacijska ureditev s petimi mesti | ZAVRNJENO | PRAVILO DELA |  |  |
 | [ADR-000137](../odlocitve/ADR-000137.md) Nov videz »Elementi« | ZAVRNJENO | PRAVILO DELA | [#1658](https://github.com/jakobskerbis/Evklid/pull/1658) |  |
@@ -132,10 +132,11 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000013](../odlocitve/ADR-000013.md) Prijava samo enkrat | VELJAVNO | OBJAVLJENO | [#225](https://github.com/jakobskerbis/Evklid/pull/225), [#234](https://github.com/jakobskerbis/Evklid/pull/234) |  |
 | [ADR-000005](../odlocitve/ADR-000005.md) Evklid nima načina brez računa | VELJAVNO | OBJAVLJENO |  | `server/accounts/guest.js` |
 
-## Objava (5)
+## Objava (6)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000167](../odlocitve/ADR-000167.md) Prevod v angleščino gre na evklid.app takoj po združitvi, brez čakanja na noč | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000112](../odlocitve/ADR-000112.md) Koordinator B objavlja takoj po zelenih testih | NADOMEŠČENO | PRAVILO DELA |  |  |
 | [ADR-000111](../odlocitve/ADR-000111.md) Objava samo ponoči med 3. in 5. uro | VELJAVNO | PREVERJENO V PRODUKCIJI | [#1139](https://github.com/jakobskerbis/Evklid/pull/1139) | `scripts/render-objava.js`, `.github/workflows/render-posodobitev.yml`, `docs/posodobitve.md` |
 | [ADR-000159](../odlocitve/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev | VELJAVNO | NEPREVERJENO |  | `docs/objava.md` |
@@ -194,10 +195,11 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000041](../odlocitve/ADR-000041.md) Pravna besedila so osnutki do pregleda pravnika | VELJAVNO | OBJAVLJENO |  | `server/jedro/vidnost.js` |
 | [ADR-000034](../odlocitve/ADR-000034.md) Zapiski učenca se shranijo samo na izrecno izbiro | VELJAVNO | OBJAVLJENO | [#563](https://github.com/jakobskerbis/Evklid/pull/563) | `server/orodja/zapiski.js` |
 
-## Prednost in zamrznitve (12)
+## Prednost in zamrznitve (13)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000164](../odlocitve/ADR-000164.md) Prevod celega Evklida v angleščino je prednostna naloga | VELJAVNO | V IZVEDBI |  |  |
 | [ADR-000136](../odlocitve/ADR-000136.md) Laboratorij je odmrznjen za boljše modele | VELJAVNO | V IZVEDBI | [#994](https://github.com/jakobskerbis/Evklid/pull/994), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) | `docs/laboratorij.md` |
 | [ADR-000131](../odlocitve/ADR-000131.md) Oko in možgani se zgradijo na novo | VELJAVNO | NEPREVERJENO |  | `docs/3d.md` |
 | [ADR-000126](../odlocitve/ADR-000126.md) 3D svet je odmrznjen | VELJAVNO | V IZVEDBI |  | `docs/3d.md` |
@@ -211,10 +213,12 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000033](../odlocitve/ADR-000033.md) 3D j pogleda šele pri oceni vsaj 9,5 | VELJAVNO | PRAVILO DELA |  | `docs/3d.md` |
 | [ADR-000012](../odlocitve/ADR-000012.md) Tedenske igre po glasovih, gradnja po izbiri j | NADOMEŠČENO | BLOKIRANO |  | `docs/igre-tedensko.md` |
 
-## Razvojna orodja (13)
+## Razvojna orodja (15)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000166](../odlocitve/ADR-000166.md) Samo 30. 12. 2026: omejitev na 2 pomočnika ne velja v nobeni niti | PREKLICANO | PRAVILO DELA |  |  |
+| [ADR-000165](../odlocitve/ADR-000165.md) Za prevod v angleščino omejitev pomočnikov ne velja | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000146](../odlocitve/ADR-000146.md) Trajni projektni spomin in samodejno vzdrževanje wikija | VELJAVNO | V IZVEDBI |  | `scripts/spomin.mjs`, `docs/wiki/spomin/ZACNI-TUKAJ.md`, `docs/wiki/spomin/VZDRZEVANJE.md` |
 | [ADR-000143](../odlocitve/ADR-000143.md) Največ 2 pomočnika naenkrat na nit | VELJAVNO | PRAVILO DELA |  | `docs/token-rules.md`, `CLAUDE.md` |
 | [ADR-000129](../odlocitve/ADR-000129.md) Niti: privzeto Sonnet 5.6, Opus 5.6 za zahtevno | VELJAVNO | PRAVILO DELA |  | `docs/token-rules.md` |

@@ -1,0 +1,31 @@
+---
+izvirnik: 0bea38200e61
+avtor: AI
+stanje: osnutek
+---
+- Carboxyl group
+  - $\mathrm{{-}COOH}$: a double-bonded O and an OH group
+  - two oxygens on the same carbon
+- Names of acids
+  - alkane + -oic acid
+  - the carbon in $\mathrm{{-}COOH}$ counts too
+  - formic in ants, butyric in rancid butter
+- Acetic acid
+  - vinegar: $4$ to $9\,\%$ acid
+  - $\mathrm{C_2H_5OH + O_2 \rightarrow CH_3COOH + H_2O}$
+  - $M = 60\,\text{g/mol}$
+- Weak acid
+  - gives away only the H from $\mathrm{{-}COOH}$
+  - litmus red, dissolves limescale
+  - mistake: gives away all four hydrogens
+- Esterification
+  - acid + alcohol $\rightarrow$ ester + water
+  - catalyst concentrated $\mathrm{H_2SO_4}$
+  - mistake: forgotten water
+- Name of an ester
+  - alcohol with -yl, acid with -oate
+  - methanol + ethanoic: methyl ethanoate
+- Esters in nature
+  - volatile, neutral, fruity smell
+  - ethyl butanoate: pineapple; pentyl ethanoate: banana
+  - they smell stronger in warm weather

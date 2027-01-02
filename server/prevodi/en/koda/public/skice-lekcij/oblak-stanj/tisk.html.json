@@ -1,0 +1,7 @@
+{
+"Fazna ravnina nihala s separatriso. Oblak je na začetku pri kotu 90 stopinj in impulzu 0,0.":"The phase plane of a pendulum with a separatrix. At the start the cloud is at an angle of 90 degrees and a momentum of 0.0.",
+"impulz ↑":"momentum ↑",
+"kot θ →":"angle θ →",
+"Trinajst nihal na skupni osi, vsako v svoji legi.":"Thirteen pendulums on a common axis, each in its own position.",
+"Kot je v radianih, impulz v enoti <i>ml</i> √(<i>gl</i>), nihaj je nihajni čas pri majhni amplitudi. Rob je narisan s stalno debelino, zato je zelo tanek trak na sliki videti širši, kot je. Pri vrtenju gre točka skozi desni rob slike in se vrne z leve, ker sta 180° in −180° ista lega.":"The angle is in radians, the momentum in units of <i>ml</i>&#8201;√(<i>gl</i>), and one oscillation is the period at a small amplitude. The edge is drawn with a constant thickness, so a very thin strip looks wider in the picture than it is. When a pendulum rotates, its point goes through the right edge of the picture and comes back from the left, because 180° and −180° are the same position."
+}
