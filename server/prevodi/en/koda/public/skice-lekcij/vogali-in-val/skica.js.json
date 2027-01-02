@@ -22,7 +22,6 @@
 "Ustavljeno. Čas lahko premikaš tudi z drsnikom.":"Paused. You can also move the time with the slider.",
 "Začetni profil. Poženi obe enačbi.":"Initial profile. Run both equations.",
 "Palica: vogali so izginili takoj. Struna: ostali so in začetni profil je spet tu.":"Rod: the corners disappeared at once. String: they remained and the initial profile is back again.",
-" Tvoja napoved: v palici ⟨1⟩, na struni ⟨2⟩. ⟨3⟩":" Your prediction: corners in the rod ⟨1⟩, on the string ⟨2⟩. ⟨3⟩",
 "Drži oboje.":"Both are right.",
 "Drži za palico, za struno ne.":"Correct for the rod, not for the string.",
 "Drži za struno, za palico ne.":"Correct for the string, not for the rod.",
@@ -31,5 +30,8 @@
 "Ustavi":"Stop",
 "Naprej":"Next",
 "Nadaljuj":"Continue",
-"nova":"new"
+"nova":"new",
+"Profil je raven, zato vogalov ni: palica in struna ostaneta ves čas enaki.":"The profile is flat, so there are no corners: the rod and the string stay unchanged the whole time.",
+"⟨1⟩ Tvoja napoved: v palici ⟨2⟩, na struni ⟨3⟩. ⟨4⟩":"⟨1⟩ Your prediction: corners in the rod ⟨2⟩, on the string ⟨3⟩. ⟨4⟩",
+"Profil je raven, zato vogalov ni in napoved ni potrebna. Poženi obe enačbi.":"The profile is flat, so there are no corners and no prediction is needed. Run both equations."
 }

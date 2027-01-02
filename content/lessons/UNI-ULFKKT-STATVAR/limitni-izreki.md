@@ -103,7 +103,7 @@ $$S_n \approx N(n\mu,\ \sigma\sqrt{n})$$
 
 $$\bar X_n \approx N\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)$$
 
-**Kdaj je $n$ dovolj velik?** Splošne meje ni. Pogosto vodilo je $n \ge 30$; pri simetričnih porazdelitvah zadošča manj, pri močno nesimetričnih potrebujemo več. Za binomsko porazdelitev (de Moivre–Laplaceov izrek) navadno zahtevamo $np \ge 10$ in $n(1-p) \ge 10$.
+**Kdaj je $n$ dovolj velik?** Splošne meje ni. Pogosto vodilo je $n \ge 30$; pri simetričnih porazdelitvah, ki ne dajejo redkih velikih odstopanj, pogosto zadošča manj, pri močno nesimetričnih navadno potrebujemo več. Za binomsko porazdelitev (de Moivre–Laplaceov izrek) navadno zahtevamo $np \ge 10$ in $n(1-p) \ge 10$.
 
 Močno nesimetričen je na primer čas, v katerem strežnik obdela en zahtevek: eksponenten, s pričakovano vrednostjo in odklonom 2 ms. V skici povečuj $n$ in primerjaj grafa. Prvi kaže, kam gre povprečje, drugi pa, kakšne oblike je njegovo nihanje.
 
@@ -115,7 +115,7 @@ opis: Interaktivna skica z dvema grafoma gostote povprečja n eksponentnih časo
 
 $$P(X \ge k) \approx 1 - \Phi\left(\frac{k - 0{,}5 - np}{\sqrt{np(1-p)}}\right)$$
 
-**Nazaj k štoparici.** S CLI zahtevamo $1{,}96 \cdot \frac{0{,}2}{\sqrt{n}} \le 0{,}1$, ker je $\Phi(1{,}96) = 0{,}975$ in zunaj na vsaki strani ostane 0,025. Dobimo $\sqrt{n} \ge 3{,}92$ in $n \ge 15{,}4$, torej 16 meritev namesto 80. Ker je 16 malo, mora biti porazdelitev napak vsaj približno simetrična. Čebišev take predpostavke ne potrebuje, zato je njegova zahteva strožja.
+**Nazaj k štoparici.** S CLI zahtevamo $1{,}96 \cdot \frac{0{,}2}{\sqrt{n}} \le 0{,}1$, ker je $\Phi(1{,}96) = 0{,}975$ in zunaj na vsaki strani ostane 0,025. Dobimo $\sqrt{n} \ge 3{,}92$ in $n \ge 15{,}4$, torej 16 meritev namesto 80. Ker je 16 malo, je to le ocena: velja, če je porazdelitev povprečja že dovolj blizu normalni. Samo simetrija napak tega ne zagotovi. Čebišev take predpostavke ne potrebuje, zato je 80 dokazana meja, 16 pa ne.
 
 ## Rešeni primeri
 
@@ -186,7 +186,7 @@ $n \ge \frac{1{,}96^2\,p(1-p)}{\varepsilon^2}$ in $p(1-p) \le \frac{1}{4}$
 4. Iskana verjetnost je
    $$\begin{aligned}P(X \ge 90) &\approx 1 - 0{,}8830 \\ &= 0{,}117\end{aligned}$$
    (natančna binomska vrednost je 0,118).
-5. b) Funkcija $p(1-p)$ ima maksimum $\frac{1}{4}$ pri $p = \frac{1}{2}$. Kdor vzame ta najslabši primer, je varen pri vsakem $p$.
+5. b) Funkcija $p(1-p)$ ima maksimum $\frac{1}{4}$ pri $p = \frac{1}{2}$. Kdor vzame ta najslabši primer, ima po normalnem približku dovolj velik vzorec pri vsakem $p$.
 6. CLI: pri $p = \frac{1}{2}$ je odklon deleža $\frac{1}{2\sqrt{n}}$. Zahtevamo
    $$1{,}96 \cdot \frac{1}{2\sqrt{n}} \le 0{,}02$$
    torej $\sqrt{n} \ge \frac{1{,}96}{0{,}04} = 49$ in $n \ge 49^2 = 2401$.

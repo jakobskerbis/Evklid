@@ -10,9 +10,10 @@
 "Opazovana valovna dolžina <i>λ</i>":"Observed wavelength <i>λ</i>",
 "λ v vrh":"λ to the peak",
 "Vrh <i>λ</i><sub>m</sub>":"Peak <i>λ</i><sub>m</sub>",
-"Ves tok <i>j</i> (ploščina)":"Total flux <i>j</i> (area)",
 "Energija fotona pri <i>λ</i>":"Photon energy at <i>λ</i>",
 "Klasično : Planck pri <i>λ</i>":"Classical : Planck at <i>λ</i>",
-"<b>Opazi:</b> dvojna temperatura prepolovi <i>λ</i><sub>m</sub>, ploščina pa se poveča 16-krat. Napaka klasične napovedi je odvisna le od tega, koliko <i>kT</i> stane en foton: v vrhu vedno skoraj 5 <i>kT</i>, zato je tam napoved pri vsaki temperaturi približno 29-krat prevelika.":"<b>Notice:</b> doubling the temperature halves <i>λ</i><sub>m</sub>, while the area grows 16 times. The error of the classical prediction depends only on how many <i>kT</i> one photon costs: at the peak always almost 5 <i>kT</i>, so there the prediction is about 29 times too large at every temperature.",
-"Planck: enačba iz lekcije. Klasično (Rayleigh in Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; pod to krivuljo je ploščina neskončna.":"Planck: the equation from the lesson. Classical (Rayleigh and Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; the area under this curve is infinite."
+"Ves tok <i>j</i> (vsa ploščina)":"Total flux <i>j</i> (whole area)",
+"<b>Opazi:</b> dvojna temperatura prepolovi <i>λ</i><sub>m</sub>, ploščina pod vso krivuljo pa se poveča 16-krat. Napaka klasične napovedi je odvisna le od tega, koliko <i>kT</i> stane en foton: v vrhu vedno skoraj 5 <i>kT</i>, zato je tam napoved pri vsaki temperaturi približno 29-krat prevelika.":"<b>Notice:</b> doubling the temperature halves <i>λ</i><sub>m</sub>, while the area under the whole curve grows 16 times. The error of the classical prediction depends only on how many <i>kT</i> one photon costs: at the peak always almost 5 <i>kT</i>, so there the prediction is about 29 times too large at every temperature.",
+"Osenčen je le del do 20&nbsp;μm: pri 500&nbsp;K zunaj njega ostane 9&nbsp;% ploščine, pri 1000&nbsp;K le 1&nbsp;%, zato se osenčeni del poveča približno 17-krat. Planck: enačba iz lekcije. Klasično (Rayleigh in Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; pod to krivuljo je ploščina neskončna.":"Only the part up to 20&nbsp;μm is shaded: at 500&nbsp;K it leaves out 9&nbsp;% of the area, at 1000&nbsp;K only 1&nbsp;%, so the shaded part grows about 17 times. Planck: the equation from the lesson. Classical (Rayleigh and Jeans): <i>j<sub>λ</sub></i> = 2π<i>ckT</i>/<i>λ</i>⁴; the area under this curve is infinite.",
+"j<tspan dy=\"3\" font-size=\"10\">λ</tspan><tspan dy=\"-3\"> v kW/(m² μm)</tspan>":"j<tspan dy=\"3\" font-size=\"10\">λ</tspan><tspan dy=\"-3\"> in kW/(m² μm)</tspan>"
 }

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/numericno-integriranje.md
-sha256: a4aef8bfb5c487caf15dc19ee3ef7d653677557d9dd078b87c9385049f380cf8
+sha256: ce6dd692bc1ed2c9971a37acb511b2b15203e2d06192c309cdbd6e0cc168ab0e
 Model: `Td h y n` in `Sd h y n` sta trapezno in Simpsonovo pravilo za odčitke y₀, …, yₙ, `T f a b n` in `Sn f a b n` približka za funkcijo f na [a; b]. f'' in f⁽⁴⁾ na
 [a; b] sta `iteratedDerivWithin` (na robu enostranski odvod), »k-krat zvezno odvedljiva na [a; b]« je `ContDiffOn`. »Približno sorazmerna« in Rungejevi oceni »≈« so
 dokazane kot limite, ko gre n → ∞ (za razmerja je pogoj ∫f'' ≠ 0 oziroma ∫f⁽⁴⁾ ≠ 0). Številski približki so meje za pol zadnje zapisane decimalke, razen
@@ -1467,10 +1467,10 @@ trditev: UNI-ULFKKT-NUMVAR/numericno-integriranje#naloga-1-delne-vsote
 besedilo: »Lihi vrednosti z utežjo $4$ dasta $2{,}551840$. Sredinska vrednost da $2 \cdot 0{,}367879 = 0{,}735758$, robova pa $0{,}270671$. Skupaj je $3{,}558269$« -/
 theorem n1_delne : (4 * (0.303265 + 0.334695) : ℝ) = 2.551840 ∧ (2 * 0.367879 : ℝ) = 0.735758 ∧ (0 + 0.270671 : ℝ) = 0.270671 ∧ (2.551840 + 0.735758 + 0.270671 : ℝ) = 3.558269 := by norm_num
 
-/-- Naloga 1 (a): S₄ iz točnih vrednosti se zaokroži na 0,59305; zmnožek z zaokroženo vsoto 3,558269 je 0,5930448, od 0,59305 oddaljen manj kot 0,00001.
+/-- Naloga 1 (a): S₄ iz točnih vrednosti in zmnožek z zaokroženo vsoto 3,558269 se oba zaokrožita na 0,593045.
 trditev: UNI-ULFKKT-NUMVAR/numericno-integriranje#naloga-1-s4
-besedilo: »$$S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}59305$$« -/
-theorem n1_S4 : |(0.5 / 3 * 3.558269 : ℝ) - 0.59305| < 0.00001 ∧ |Sn gor 0 2 4 - 0.59305| < 0.000005 := by
+besedilo: »$$S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}593045$$« -/
+theorem n1_S4 : |(0.5 / 3 * 3.558269 : ℝ) - 0.593045| < 0.0000005 ∧ |Sn gor 0 2 4 - 0.593045| < 0.0000005 := by
   refine ⟨by norm_num [abs_lt], ?_⟩
   obtain ⟨a1, a2, b1, b2, c1, c2, d1, d2⟩ := pol_e
   obtain ⟨e0, e1, e2, e3, e4⟩ := gor_v

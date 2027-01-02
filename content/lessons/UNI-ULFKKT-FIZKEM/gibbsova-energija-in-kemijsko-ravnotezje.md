@@ -292,7 +292,7 @@ $$\Delta_\mathrm{r}G = 1{,}7 + 2{,}579 \cdot (-1{,}78) = -2{,}9\,\mathrm{kJ/mol}
 Ker je $Q < K'$, reakcija teče v desno, k F6P. Pozitivna standardna vrednost pove le, da je v ravnotežju več G6P. Naslednji korak glikolize sproti porablja F6P in ohranja $Q$ majhen.
 :::
 
-Rezultat preveri v skici iz 6. razdelka: izberi $\mathrm{G6P \rightleftharpoons F6P}$ in nastavi $\xi = 14/(83 + 14) \approx 0{,}145$.
+Rezultat preveri v skici iz 6. razdelka: izberi $\mathrm{G6P \rightleftharpoons F6P}$ in nastavi drsnik na $\xi = 0{,}145$; to je lega, najbližja izmerjenemu deležu $14/(83 + 14) \approx 0{,}144$.
 
 ## Pogoste napake
 

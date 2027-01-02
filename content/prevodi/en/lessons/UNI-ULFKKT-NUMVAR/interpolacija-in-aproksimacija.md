@@ -1,5 +1,5 @@
 ---
-izvirnik: 8f1eb427f2ee
+izvirnik: 9792bfc40a52
 stanje: preverjeno
 avtor: AI
 ---
@@ -373,7 +373,7 @@ A data analyst predicts the memory usage of a server from eight daily measuremen
 1. (a) Theorem: for pairwise distinct $x_0, \dots, x_n$ and arbitrary $y_0, \dots, y_n$ there exists exactly one polynomial of degree at most $n$ for which $p(x_i) = y_i$ for all $i$.
 2. Existence: $p(x) = \sum y_i L_i(x)$ has degree at most $n$. Since $L_i(x_k) = 0$ for $k \ne i$ and $L_k(x_k) = 1$, we have $p(x_k) = y_k$.
 3. Uniqueness: the difference of two such polynomials has degree at most $n$ and at least $n + 1$ zeros, so it is the zero polynomial.
-4. The eight days are distinct nodes, so $n = 7$ and a polynomial of degree seven hits all eight measurements. All the residuals are $0$, *no matter what the values* $y_i$ *are*.
+4. The eight days are distinct nodes, so $n = 7$ and a polynomial of degree at most seven hits all eight measurements. All the residuals are $0$, *no matter what the values* $y_i$ *are*.
 5. (b) The conclusion is wrong. She would get $S = 0$ even for eight random numbers, so this value says nothing about the quality of the model.
 6. A better test: she sets aside some of the measurements, fits the model to the rest and compares the predictions with those set aside. She chooses a family with few coefficients, for example a straight line, and checks whether the residuals are scattered at random.
 7. Answer: $S = 0$ is a consequence of the interpolation theorem and not proof of a good model; only data that the model has not seen can show whether its predictions are valid.

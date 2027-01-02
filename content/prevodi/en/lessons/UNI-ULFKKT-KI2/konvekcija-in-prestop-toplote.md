@@ -1,5 +1,5 @@
 ---
-izvirnik: 95762358fe88
+izvirnik: f74b5b44dd6a
 stanje: preverjeno
 avtor: AI
 ---
@@ -119,7 +119,7 @@ On one side of a thin wall steam condenses ($\alpha_1 = 10\,000$), on the other 
 At present $U \approx 39.8$. Doubling $\alpha_1$ gives $U \approx 39.9$, so almost nothing. Doubling $\alpha_2$ gives $U \approx 79.4$, almost twice as much. It pays to improve only the side with the larger resistance; this is why a car radiator has fins on the air side, not on the water side.
 :::
 
-Try the same on the reactor from the introduction. Let us assume that $\alpha$ is proportional to $v^{0.8}$, as in turbulent flow in a pipe (you will find out why under correlations). There the resistances of the two films are similar, so a stirrer four times faster raises $U$ from $261$ to $369\,\mathrm{W/(m^2\,K)}$, not to four times the value. Then replace the water in the jacket with air: the same measure now changes $U$ only from $37.1$ to $38.7\,\mathrm{W/(m^2\,K)}$, while air flowing four times faster would on its own raise it to $97.8\,\mathrm{W/(m^2\,K)}$. Watch on which side most of the temperature drops.
+Try the same on the reactor from the introduction. Let us assume that $\alpha$ is proportional to $v^{0.8}$, as in turbulent flow in a pipe (you will find out why under correlations). There the resistances of the two films are similar, so a stirrer four times faster raises $U$ from $261$ to $369\,\mathrm{W/(m^2\,K)}$, not to four times the value. Then replace the water in the jacket with air, taking its heat transfer coefficient to be $40\,\mathrm{W/(m^2\,K)}$: the same measure now changes $U$ only from $37.1$ to $38.7\,\mathrm{W/(m^2\,K)}$, while air flowing four times faster would on its own raise it to $97.8\,\mathrm{W/(m^2\,K)}$. Watch on which side most of the temperature drops.
 
 :::skica prestop-toplote/hitrosti
 opis: Interactive sketch. Temperature from the mixture at 80 °C through 5 mm of steel to the water at 20 °C; the surfaces of the wall are at 53.9 °C and 49.0 °C, the overall coefficient is 261 W/(m² K). The student changes the velocities of the mixture and the coolant and replaces the water with air. A faster flow makes its film thinner, but the overall coefficient increases noticeably only if the side with the large resistance is speeded up.
@@ -247,14 +247,14 @@ $\mathrm{Re} = \dfrac{vL}{\nu}$, $\mathrm{Nu} = 0.664\,\mathrm{Re}^{1/2}\,\mathr
 
 **Rešitev:**
 
-1. $\mathrm{Re} = 3.0 \cdot 0.20/(1.8 \cdot 10^{-5}) \approx 33\,300$. This is below $5 \cdot 10^5$, so the boundary layer on the plate is laminar.
-2. $\mathrm{Nu} = 0.664 \cdot 33\,300^{1/2} \cdot 0.71^{1/3} \approx 108$.
+1. $\mathrm{Re} = 3.0 \cdot 0.20/(1.8 \cdot 10^{-5}) \approx 33\,333$. This is below $5 \cdot 10^5$, so the boundary layer on the plate is laminar.
+2. $\mathrm{Nu} = 0.664 \cdot 33\,333^{1/2} \cdot 0.71^{1/3} \approx 108.15$.
 3. Your turn: calculate $\alpha$, the heat flux and the rate of evaporation.
 
 :::premisli
 What are $\alpha$, $q$ and $j$? Would twice the air velocity double the rate of drying?
 ---
-$\alpha = 108 \cdot 0.028/0.20 \approx 15.1\,\mathrm{W/(m^2\,K)}$, $q = 15.1 \cdot 25 \approx 378\,\mathrm{W/m^2}$, $j = 378 \cdot 3600/(2.42 \cdot 10^6) \approx 0.56\,\mathrm{kg}$ per square metre and hour. Twice the velocity does not double it: in laminar flow $\alpha \propto v^{1/2}$, so it increases only by a factor of $1.41$. Once the surface has dried, the air velocity loses its importance, because drying is then limited by the path of the water through the wood.
+$\alpha = 108.15 \cdot 0.028/0.20 \approx 15.14\,\mathrm{W/(m^2\,K)}$, $q = 15.14 \cdot 25 = 378.5\,\mathrm{W/m^2}$, $j = 378.5 \cdot 3600/(2.42 \cdot 10^6) \approx 0.56\,\mathrm{kg}$ per square metre and hour. Twice the velocity does not double it: in laminar flow $\alpha \propto v^{1/2}$, so it increases only by a factor of $1.41$. Once the surface has dried, the air velocity loses its importance, because drying is then limited by the path of the water through the wood.
 :::
 
 ## Pogoste napake
@@ -347,8 +347,8 @@ c) Derive that for $\mathrm{Ra} > 10^9$ the heat transfer coefficient does not d
 1. a) Since the air is still, this is natural convection. The film temperature is $45\,^\circ\mathrm{C}$, $\beta = 1/318\,\mathrm{K^{-1}}$ and $\Delta T = 50\,\mathrm{K}$.
 2. $\mathrm{Gr} = 9.81 \cdot 50 \cdot 0.50^3/(318 \cdot (1.75 \cdot 10^{-5})^2) \approx 6.30 \cdot 10^8$.
 3. $\mathrm{Ra} = 6.30 \cdot 10^8 \cdot 0.705 \approx 4.44 \cdot 10^8$. This is below $10^9$, so we take the exponent $1/4$.
-4. $\mathrm{Nu} = 0.59 \cdot (4.44 \cdot 10^8)^{1/4} \approx 85.6$ and $\alpha = 85.6 \cdot 0.0276/0.50 \approx 4.73\,\mathrm{W/(m^2\,K)}$.
-5. $\Phi = 4.73 \cdot 0.50 \cdot 0.80 \cdot 50\,\mathrm{W} \approx 94.6\,\mathrm{W}$.
+4. $\mathrm{Nu} = 0.59 \cdot (4.44 \cdot 10^8)^{1/4} \approx 85.64$ and $\alpha = 85.64 \cdot 0.0276/0.50 \approx 4.727\,\mathrm{W/(m^2\,K)}$.
+5. $\Phi = 4.727 \cdot 0.50 \cdot 0.80 \cdot 50\,\mathrm{W} \approx 94.5\,\mathrm{W}$.
 6. b) The height is three times larger, so $\mathrm{Ra}$ is larger by a factor of $3^3 = 27$: $\mathrm{Ra} \approx 1.20 \cdot 10^{10}$. The flow is turbulent and the exponent $1/3$ applies.
 7. $\mathrm{Nu} = 0.10 \cdot (1.20 \cdot 10^{10})^{1/3} \approx 229$ and $\alpha = 229 \cdot 0.0276/1.50 \approx 4.21\,\mathrm{W/(m^2\,K)}$.
 8. c) $\alpha = \dfrac{\lambda}{L} \cdot 0.10\left(\dfrac{g\beta\Delta T\,L^3\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$. The cube root of $L^3$ is $L$ and cancels with the denominator, so $\alpha = 0.10\,\lambda\left(\dfrac{g\beta\Delta T\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$ remains, independent of $L$.
@@ -495,12 +495,15 @@ vrednost: 40/(1/(3790*2^0.8*pi*0.04)+ln(1.2)/(2*pi*45)+1/(15*pi*0.048)) | 90.1
 vrednost: 40/(1/(3790*pi*0.04)+ln(1.2)/(2*pi*45)+1/(30*pi*0.048)) | 178.7
 vrednost: ln(0.108/0.048)/(2*pi*0.04) | 3.227
 vrednost: 40/3.524 | 11.4
-vrednost: 0.664*33300^0.5*0.71^(1/3) | 108.1
+vrednost: 0.664*33333^0.5*0.71^(1/3) | 108.15
+vrednost: 15.14*25 | 378.5
 vrednost: 15.14*25*3600/2420000 | 0.56
 vrednost: (1/1672-1/3003)/(0.5^(-0.8)-3^(-0.8)) | 0.000200
 vrednost: 0.023*30380^0.8*4.32^0.4 | 159.2
 vrednost: 1/1600-1/2222 | 0.000175
-vrednost: 0.59*(9.81*50*0.5^3*0.705/(318*0.0000175^2))^0.25 | 85.6
+vrednost: 0.59*(9.81*50*0.5^3*0.705/(318*0.0000175^2))^0.25 | 85.64
+vrednost: 85.64*0.0276/0.5 | 4.727
+vrednost: 4.727*0.5*0.8*50 | 94.5
 vrednost: 0.1*(9.81*50*1.5^3*0.705/(318*0.0000175^2))^(1/3) | 228.8
 vrednost: 0.023*15625^0.8*0.71^0.4 | 45.4
 vrednost: 870*1.2*0.025/0.05 | 522
