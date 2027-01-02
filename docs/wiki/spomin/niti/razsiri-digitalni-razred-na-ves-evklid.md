@@ -6,7 +6,7 @@ veja: claude/obhod-digitalni-razred
 commit: b47f9647c2d7
 pr: ["1756"]
 zacetek: 2027-01-02
-posodobljeno: 2027-01-02T08:42Z
+posodobljeno: 2027-01-02T08:49Z
 ---
 # Razširi digitalni razred na ves Evklid
 
@@ -16,11 +16,11 @@ j 2. 1. 2027: Posodobi digitalni razred, da preizkusi vse, kar je v Evklidu nove
 
 ## Zdaj
 
-Ročni obhod: 10 uporabnikov pregledanih (Ana, Mojca, Jan, Vesna, Maja, Tadeja, Nina, Liam, Rok, Luka); najdbe poslane j in v /mnt/project-files/digitalni-razred/obhod-2027-01-02/rocni-obhod-najdbe.md; AUDIT-464 vpisan (afaa5e300).
+Krog 2 končan: vseh 18 uporabnikov pregledanih ročno; najdbe v rocni-obhod-najdbe.md (mapa projekta). Nova najdba: geslo v window.prompt pri izvozu/izbrisu (racun.js 1202/1221).
 
 ## Naslednji korak
 
-UX najdbe predati lastniku UX prek koordinatorja (NACRT-UX-UI §3); nadaljevati z nepregledanimi funkcijami in Franc/Eva/Žiga/Tjaša/Petra/Gal/Nik/Marko; PR #1756 čaka j; AI obhod na j-jevem PC.
+Poslati j najdbe kroga 2; UX najdbe predati prek koordinatorja (NACRT-UX-UI §3, lastnik UX ni aktiven); PR #1756 čaka j; AI obhod na j-jevem PC.
 
 ## Neizvedeno in znane napake
 
