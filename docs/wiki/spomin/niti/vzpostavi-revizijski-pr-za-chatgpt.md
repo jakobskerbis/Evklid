@@ -7,7 +7,7 @@ veja: (ločen HEAD)
 commit: "83bff1ddcd0b"
 pr: ["1697", "1696", "1701", "1708", "1715", "1718", "1745", "1746", "1749"]
 zacetek: 2026-12-30
-posodobljeno: 2027-01-01T18:10Z
+posodobljeno: 2027-01-02T05:40Z
 prebral: 2027-01-01T17:47Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,11 +18,15 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-AUDIT-401 in 404–419 so objavljeni (83bff1dd) in ZAKLJUČENI v registru; #1749 združen in objavljen 1. 1. 2027.
+Novih 29 najdb ChatGPT (AUDIT-425–453) je ponovljenih in vpisanih; skupaj s 420–424 čakajo na kartico j (2. 1. 2027).
 
 ## Naslednji korak
 
-2. 1. zjutraj preberi #539 po 8272934713 in #934 po 8261748733; ena kartica j za nove najdbe in nenaročene AUDIT-420–424.
+Po odgovoru j predaj najdbe lastnikom (skener 425, 428, 433, 434, 436, 437; kalkulator 420, 423, 424, 429, 435, 442, 444, 453; Zvezek 421, 438, 440, 451; testi 431; ostalo ta nit). #539 prebran do 8299702933, #934 do 8261748733.
+
+## Čaka j
+
+- 2027-01-02 05:40Z: Kartica: popravek 34 najdb (AUDIT-420–453)
 
 ## Neizvedeno in znane napake
 
