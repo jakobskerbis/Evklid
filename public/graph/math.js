@@ -194,8 +194,8 @@ const MULTI = {
   min: (...a) => Math.min(...a),
   max: (...a) => Math.max(...a),
   mod: (a, b) => ((a % b) + b) % b,
-  gcd: (...a) => a.reduce(gcd2),
-  lcm: (...a) => a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y)))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
+  gcd: (...a) => Math.abs(a.reduce(gcd2)), // ena vrednost: D(−12) = 12 (AUDIT-429)
+  lcm: (...a) => Math.abs(a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y))))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
   nCr: (n, k) => genBinom(n, k, true),
   nPr: (n, k) => genBinom(n, k, false),
   root: (x, n) => nthroot(x, n),

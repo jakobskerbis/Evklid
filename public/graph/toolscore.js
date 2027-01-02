@@ -4,6 +4,7 @@ import { parse, MathError } from "./math.js";
 import { ratNum, xfNum, xfUlomek, xfKvadratna } from "./tocne-resitve.js"; // AUDIT-190: točne ničle linearnih in kvadratnih faktorjev
 import { tocenUlomek } from "./tocni-eksponent.js";
 import { hqrEigen } from "./hqr-lastne.js"; // QR za lastne vrednosti
+import { tocnaVsota } from "./tocna-vsota.js";
 
 // ---------- branje števil ----------
 
@@ -43,7 +44,7 @@ export function stats(values) {
   const n = xs.length;
   if (!n) return null;
   const sorted = [...xs].sort((a, b) => a - b);
-  const sum = xs.reduce((s, v) => s + v, 0);
+  const sum = tocnaVsota(xs); // neodvisno od vrstnega reda: 2⁵³ − 1; 6; −(2⁵³ − 1) je 6 (AUDIT-444)
   const mean = sum / n;
   // odkloni glede na prvi podatek (natančna razlika), ne glede na zaokroženo povprečje: 4,5·10¹⁵ in +1 (AUDIT-301)
   const md = xs.reduce((s, v) => s + (v - xs[0]), 0) / n;

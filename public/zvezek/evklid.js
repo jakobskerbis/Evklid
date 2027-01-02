@@ -1177,12 +1177,17 @@ export async function lastnostiGrafa(vnos, { rad = false, vars = {} } = {}) {
 }
 
 // Vrednost v celici: točna do 4 decimalk (2⁻³ = 0,125), sicer na 2 decimalki (√2 → 1,41), majhna na 2 mestni števki
-// (e⁻⁶ → 0,0025), da ni videti 0; pod 0,0001 »≈ 0«.
+// (e⁻⁶ → 0,0025), da ni videti 0; pod 0,0001 »≈ 0«. Od 10¹⁵ naprej na 3 mestne števke z desetiško potenco (5·10³⁰⁶, ne
+// Infinity ali 1e+21; AUDIT-451).
+const NADPISANE = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 export const zapisVrednosti = (v, c, { stopinje = false } = {}) => {
   if (v === null) return "/"; // ni definirano (kot v šolskem zvezku)
   const r4 = Math.round(v * 1e4) / 1e4;
   let n;
-  if (Math.abs(r4 - v) <= 1e-12 * Math.max(1, Math.abs(v))) n = String(r4 || 0);
+  if (Number.isFinite(v) && Math.abs(v) >= 1e15) {
+    const [m, e] = v.toExponential(2).split("e");
+    n = `${Number(m)}·10${String(Number(e)).replace(/-/, "⁻").replace(/\d/g, (d) => NADPISANE[d])}`;
+  } else if (Math.abs(r4 - v) <= 1e-12 * Math.max(1, Math.abs(v))) n = String(r4 || 0);
   else if (Math.abs(v) < 1e-4) return "≈ 0";
   else if (Math.abs(v) < 0.1) n = String(Number(v.toPrecision(2)));
   else n = String(Math.round(v * 100) / 100 || 0);

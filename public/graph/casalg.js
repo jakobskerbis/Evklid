@@ -298,14 +298,28 @@ function rootR(ctx, r, n, forced = false, strict = false) {
     f.rem = f.e - f.q * n;
     // ⁴√(x²) = √|x|, ⁴√(x⁶) = |x|·√|x|: soda potenca pod sodim korenom, osnova je lahko negativna
     f.abs = !forced && n % 2 === 0 && f.e % 2 === 0 && f.rem > 0 && !isNonneg(ctx, f.p);
-    if (f.abs) continue;
+  }
+  // √((x + 1)(x − 1)) ni √(x + 1)·√(x − 1): pogoj je (x + 1)(x − 1) ≥ 0 (x ≤ −1 ali x ≥ 1), ne x ≥ −1 in x ≥ 1.
+  // Faktorje brez znanega predznaka pod istim kvadratnim korenom zato pustimo skupaj (AUDIT-423).
+  // √(x/(x − 1)) = √(x(x − 1))/|x − 1|: pogoj x(x − 1) ≥ 0 in x − 1 ≠ 0 (faktor imenovalca ne sme biti 0; pregled)
+  const skupaj = n === 2 && !forced ? fs.filter((f) => !f.abs && f.rem && !f.p.isConst() && !isNonneg(ctx, f.p)) : [];
+  const zdruzi = skupaj.length >= 2;
+  let produkt = ONE();
+  if (zdruzi) for (const f of skupaj) produkt = produkt.mul(f.p);
+  for (const f of fs) {
+    if (f.abs || (zdruzi && skupaj.includes(f))) continue;
     if (f.rem && (n % 2 === 0 || forced)) needNonneg(ctx, f.p, f.e < 0 || strict ? ">" : "≥");
     if (forced && f.q && !f.p.isConst()) needNonneg(ctx, f.p, f.e < 0 || strict ? ">" : "≥");
   }
+  if (zdruzi) {
+    needNonneg(ctx, produkt, strict ? ">" : "≥");
+    for (const f of skupaj) if (f.e < 0) ctx.dens.push(f.p);
+  }
   let out = R(P.num(s));
+  if (zdruzi) out = ops.mul(ctx, out, R(rootPow(ctx, produkt, 2, 1)));
   for (const f of fs) {
     const ab = f.abs ? absP(ctx, f.p) : null;
-    if (f.rem) out = ops.mul(ctx, out, R(ab ? rootPow(ctx, ab, n, f.rem, "abs:" + pkey(f.p)) : rootPow(ctx, f.p, n, f.rem)));
+    if (f.rem && !(zdruzi && skupaj.includes(f))) out = ops.mul(ctx, out, R(ab ? rootPow(ctx, ab, n, f.rem, "abs:" + pkey(f.p)) : rootPow(ctx, f.p, n, f.rem)));
     if (f.q) {
       const b = ab || (n % 2 === 0 && f.q % 2 && !forced ? absP(ctx, f.p) : f.p);
       out = ops.mul(ctx, out, powInt(ctx, R(b), f.q));
@@ -825,13 +839,30 @@ function combineLogs(ctx, r, Bt) {
 // ---------------------------------------------------------------------------
 // Pogoji
 
-function geTex(p, op, dec) {
+function geTex(p, op, dec, imen = []) {
   const sym = { ">": [">", "<"], "≥": ["\\ge", "\\le"] }[op];
   const vs = p.vars();
   if (vs.length === 1 && !isAtom(vs[0]) && p.degree(vs[0]) === 1) {
     const a = KIT.coefIn(p, vs[0], 1).constValue();
     const rest = KIT.coefIn(p, vs[0], 0).scale(a.inv().neg());
     return `${KIT.varTex(vs[0])} ${sym[a.sign < 0 ? 1 : 0]} ${KIT.polyTex(rest, dec)}`;
+  }
+  // kvadratni z racionalnima ničlama: x² − 1 ≥ 0 → x ∈ (−∞; −1] ∪ [1; ∞), 1 − x² ≥ 0 → −1 ≤ x ≤ 1 (AUDIT-423)
+  if (vs.length === 1 && !isAtom(vs[0]) && p.degree(vs[0]) === 2) {
+    const lin = KIT.factorP(p).fs.flatMap((f) => Array(f.e).fill(f.p));
+    if (lin.length === 2 && lin.every((f) => f.degree(vs[0]) === 1)) {
+      // ničla faktorja imenovalca (√(x/(x − 1))) je odprto krajišče
+      const imenF = imen.flatMap((d) => KIT.factorP(d).fs.map((f) => f.p));
+      const [[r1, o1], [r2, o2]] = lin
+        .map((f) => [KIT.coefIn(f, vs[0], 0).scale(KIT.coefIn(f, vs[0], 1).constValue().inv().neg()), imenF.some((g) => g.eq(f) || g.eq(f.scale(-1)))])
+        .sort(([u], [w]) => u.constValue().num() - w.constValue().num());
+      const [t1, t2] = [r1, r2].map((r) => KIT.polyTex(r, dec));
+      const x = KIT.varTex(vs[0]);
+      const zunaj = KIT.coefIn(p, vs[0], 2).constValue().sign > 0;
+      const [l, d] = op === ">" ? ["(", ")"] : ["[", "]"];
+      if (zunaj) return `${x} \\in \\left(-\\infty;\\,${t1}\\right${o1 ? ")" : d} \\cup \\left${o2 ? "(" : l}${t2};\\,\\infty\\right)`;
+      if (t1 !== t2) return `${t1} ${o1 ? "<" : sym[1]} ${x} ${o2 ? "<" : sym[1]} ${t2}`;
+    }
   }
   return `${KIT.polyTex(p, dec)} ${sym[0]} 0`;
 }
@@ -845,15 +876,24 @@ function evenRootShown(text, p) {
 }
 // Faktor f (ena spremenljivka, stopnje ≤ 2) ima le realne ničle, kjer izvirni imenovalec d ni 0? Potem je pogoj f ≠ 0
 // le posledica racionalizacije. Neznano (več spremenljivk, višja stopnja, d ni izračunljiv) šteje kot prava ničla.
-function tujeNicle(ctx, f, d) {
+// cel: vrednost celotnega izraza (determinanta (√x − 1)/(x − 1) je pri x = 1 enaka 1/2, ne 0): ničla je prava, le če
+// |cel| proti r pada (AUDIT-424)
+function tujeNicle(ctx, f, d, cel = null) {
   const vs = f.vars();
   if (vs.length !== 1 || isAtom(vs[0]) || f.degree(vs[0]) > 2) return false;
   const [c, b, a = 0] = KIT.coeffsIn(f, vs[0]).map((q) => q.constValue().num());
   const D = b * b - 4 * a * c;
   const rs = a === 0 ? [-c / b] : D < 0 ? [] : [(-b + Math.sqrt(D)) / (2 * a), (-b - Math.sqrt(D)) / (2 * a)];
+  const v = (g, x) => g(atomEnv(ctx, { [vs[0]]: x, ...KIT.SYMBOLS }));
   return rs.length > 0 && rs.every((r) => {
-    const y = d.eval(atomEnv(ctx, { [vs[0]]: r, ...KIT.SYMBOLS }));
-    return Number.isFinite(y) && Math.abs(y) > 1e-7 * Math.max(1, Math.abs(r));
+    const y = v((e) => d.eval(e), r);
+    if (Number.isFinite(y) && Math.abs(y) > 1e-7 * Math.max(1, Math.abs(r))) return true;
+    if (!cel) return false;
+    const h = 1e-6 * Math.max(1, Math.abs(r));
+    return [h, -h].some((s) => {
+      const [y1, y2] = [v(cel, r + s), v(cel, r + 100 * s)].map(Math.abs);
+      return Number.isFinite(y1) && Number.isFinite(y2) && y2 > 0 && y1 >= 0.1 * y2;
+    });
   });
 }
 /**
@@ -865,11 +905,12 @@ export function condList(ctx, shown, dec, text = "", extraDens = []) {
   // π − e ali e^x + 1 ni nikoli 0
   const isFree = (d) => d.vars().some((v) => (!isAtom(v) && v !== "π" && v !== "e") || ctx.byName.get(v)?.free);
   const dens = [...ctx.dens, ...extraDens]
-    .flatMap((d0) => {
+    .flatMap((x) => {
+      const d0 = x.p ?? x;
       let d = d0;
       for (const a of ctx.atoms) if ((a.kind === "rad" || a.kind === "abs") && d.degree(a.name) > 0) d = reduce(d.mul(cofactor(d, a, ctx)), ctx);
       // množenje s kofaktorjem doda njegove ničle: √x + 1 ni nikoli 0, (√x + 1)(√x − 1) = x − 1 pa je pri x = 1 (AUDIT-413)
-      return d === d0 ? [d] : KIT.factorP(d).fs.map((f) => f.p).filter((f) => !tujeNicle(ctx, f, d0));
+      return d === d0 ? [d] : KIT.factorP(d).fs.map((f) => f.p).filter((f) => !tujeNicle(ctx, f, d0, x.vrednost));
     })
     .filter(isFree)
     // e^x ≠ 0 vedno
@@ -880,7 +921,7 @@ export function condList(ctx, shown, dec, text = "", extraDens = []) {
   if (shown && !shown.d.isConst()) {
     // primerjamo v obliki po relacijah (sin² → 1 − cos²), do konstante natančno
     const norm = (q) => KIT.prim(reduce(q, ctx))[1];
-    const raw = [...ctx.dens, ...extraDens].flatMap((d) => [d, ...KIT.factorP(d).fs.map((f) => f.p)]).map(norm);
+    const raw = [...ctx.dens, ...extraDens.map((x) => x.p ?? x)].flatMap((d) => [d, ...KIT.factorP(d).fs.map((f) => f.p)]).map(norm);
     for (const { p: f } of KIT.factorP(shown.d).fs) {
       const nf = norm(f);
       if (!isFree(f) || raw.some((g) => g.eq(nf) || g.eq(nf.scale(-1)))) continue;
@@ -899,7 +940,7 @@ export function condList(ctx, shown, dec, text = "", extraDens = []) {
   for (const { p, op, log } of domain.values()) {
     // √x v rezultatu že pove x ≥ 0
     if (!log && op === "≥" && evenRootShown(text, p)) continue;
-    ge.push(geTex(p, op, dec));
+    ge.push(geTex(p, op, dec, dens));
     dom.push({ p, op });
   }
   // a > 0, b > 0 → a, b > 0
