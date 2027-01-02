@@ -54,7 +54,7 @@ Pred odvodom je $12\,\mathrm{M\Omega} \cdot 250\,\mathrm{pF} = 3{,}0\,\mathrm{ms
 opis: Napetost na kablu po sklenitvi stikala, pri filmu z upornostjo {r} megaohmov. Krivulja se začne pri 0 in se približuje končni napetosti {10*r/(20+r):.2} V, narisani črtkano. Časovna konstanta je {5*r/(20+r):.2} ms.
 x: 0 .. 20 | 5 | t [ms]
 y: 0 .. 10 | 2 | u [V]
-drsnik: r | 10 .. 80 | 10 | 30 | upornost filma v megaohmih
+drsnik: r | 10 .. 60 | 10 | 30 | upornost filma v megaohmih
 črta: 0; 10*r/(20+r) -> 20; 10*r/(20+r) | siva črtkano
 f: 10*r/(20+r)*(1 - exp(-x*(20+r)/(5*r))) | modra debelo
 točka: 5*r/(20+r); 10*r/(20+r)*0,632 | τ | desno | oranžna
@@ -145,7 +145,7 @@ Preizkusi pravilo na filmu iz prvega zgleda ($6{,}0\,\mathrm V$, $3{,}0\,\mathrm
 opis: Interaktivna skica. Vir, upor 20 megaohmov, film in kabel s 100 pF na meter; graf kaže napetost na kablu po sklenitvi stikala. Izhodišče je 10 V, film 30 megaohmov in 2,5 m kabla: končna napetost 6,0 V, časovna konstanta 3,0 ms. Učenec napove obe števili. Pri viru 20 V dobimo 12 V in spet 3,0 ms, pri filmu 80 megaohmov 8,0 V in 4,0 ms, pri 5 m kabla 6,0 V in 6,0 ms. Kabel je en kondenzator brez upornosti žice, zato je časovna konstanta premo sorazmerna z dolžino.
 :::
 
-**Nazaj h kablu čez Atlantik.** V skici upornost žice v kablu nič ne pomeni, ker so ob njej megaohmi. Pri telegrafskem kablu šteje prav ona. Modelirajmo ga čim bolj grobo, z enim uporom $R$ in enim kondenzatorjem $C$. V $\tau = RC$ napetosti vira ni. Dvakrat večja napetost vse vrednosti podvoji, *oblike* odziva pa ne spremeni. Pri dvakrat daljšem kablu sta dvakrat večja $R$ in $C$, zato je $\tau$ štirikrat večji. Pomagajo debelejša žica pri enako debeli izolaciji, debelejša izolacija ali krajši kabel. Višja napetost oblike odziva ne spremeni.
+**Nazaj h kablu čez Atlantik.** V skici je upornost žice v kablu ob megaohmih zanemarljiva. Pri telegrafskem kablu šteje prav ona. Modelirajmo ga čim bolj grobo, z enim uporom $R$ in enim kondenzatorjem $C$. V $\tau = RC$ napetosti vira ni. Dvakrat večja napetost vse vrednosti podvoji, *oblike* odziva pa ne spremeni. Pri dvakrat daljšem kablu sta dvakrat večja $R$ in $C$, zato je $\tau$ štirikrat večji. Pomagajo debelejša žica pri enako debeli izolaciji, debelejša izolacija ali krajši kabel.
 
 :::premisli
 Zakaj velika upornost odziv kondenzatorja upočasni, odziv tuljave pa pospeši?

@@ -117,7 +117,7 @@ Množiti prenosni funkciji $H_1H_2$ smemo (približno) le, če je vhodna impedan
 
 Vrnimo se k uganki. Posamezen filter prepusti $0{,}71$ amplitude. V skici najprej dela prvi, nato mu priključimo drugega. Pred vsakim poskusom napovej izid:
 
-- Filtra sta enaka. Kolikšen del pride do izhoda? Opazuj tudi napetost *med* filtroma.
+- Filtra sta enaka, na izhodu ostane $0{,}33$. Kolikšna je tedaj amplituda *med* filtroma?
 - Drugi stopnji $k$-krat povečamo $R$ in $k$-krat zmanjšamo $C$. Kolikšen mora biti $k$, da izhod zaokroženo doseže $0{,}50$?
 - Med enaka filtra vstavimo ojačevalnik z ojačenjem $1$.
 

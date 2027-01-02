@@ -42,7 +42,7 @@ const potek = (k) => {
 };
 
 const VPR = {
-  enaka: "kolikšen del vhodne amplitude bo na izhodu, če sta filtra enaka?",
+  enaka: "filtra sta enaka, na izhodu ostane 0,33. Kolikšen del vhodne amplitude bo med njima?",
   velika: "kolikokrat večjo impedanco naj ima druga stopnja, da bo izhod zaokroženo 0,50?",
   ojac: "kolikšen del bo na izhodu, če je med enakima filtroma ojačevalnik z ojačenjem 1?",
 };
@@ -70,6 +70,7 @@ SKICE.filtra = (root) => {
 
   const k = () => (naloga === "velika" ? KJI[ik] : naloga === "ojac" ? 0 : 1);
   const kraj = (n) => (n > 1 ? `${n}-krat večja` : "enaka");
+  const med = () => naloga === "enaka"; // tu napoveduje napetost med filtroma, drugje izhod
   const doseze = () => izhod(k()) >= 0.495;
 
   const narisiVezje = () => {
@@ -97,10 +98,12 @@ SKICE.filtra = (root) => {
     s += B(6, 16, "vhod 1", "mu");
     const stev = (a, b) => (a ? B(xA, 16, a, "sr st") : "") + (b ? B(xI, 16, b, "sr it") : "");
     s += faza === "tece" ? stev(t < PRIKLOP ? st(sred(0)) : "", "") : `<g class="odg">${stev(st(sred(n)), st(izhod(n)))}</g>`;
-    if (faza === "napoved") s += `<g class="navod">${stev("", "?")}</g>`;
+    if (faza === "napoved") s += `<g class="navod">${med() ? stev("?", st(izhod(1))) : stev("", "?")}</g>`;
     svgV.setAttribute("viewBox", `0 0 ${W} 104`);
+    const opisKonca = ` Amplituda med filtroma je ${st(sred(n))}, na izhodu ${st(izhod(n))} vhodne.`;
     let opis = `Vezje: prvi filter z uporom R in kondenzatorjem C, stikalo, ${oj ? "ojačevalnik z ojačenjem 1, " : ""}drugi filter${n > 1 && !skrij ? ` z uporom ${n} R in kondenzatorjem C/${n}` : ""}.`;
-    if (faza === "konec") opis += ` Amplituda med filtroma je ${st(sred(n))}, na izhodu ${st(izhod(n))} vhodne.`;
+    svgV.dataset.opisTisk = opis + opisKonca; // skice-tisk.cjs ga v tisku zapiše namesto aria-label
+    if (faza === "konec") opis += opisKonca;
     svgV.setAttribute("aria-label", opis);
     g("vezje").innerHTML = s;
   };
@@ -128,8 +131,10 @@ SKICE.filtra = (root) => {
     s += `<g class="odg"><path class="sre" d="${crta((i) => v[i][0], 0, do_)}"/>${do_ > PRIKLOP ? `<path class="izh" d="${crta((i) => v[i][1], PRIKLOP, do_)}"/>` : ""}</g>`;
     svgG.setAttribute("viewBox", `0 0 ${W} 196`);
     let opis = "Graf napetosti v odvisnosti od časa, osem period. Vhod niha z amplitudo 1.";
+    const opisKonca = ` Med filtroma je amplituda najprej 0,71, po priključitvi drugega filtra ${st(sred(k()))}; na izhodu je na koncu ${st(izhod(k()))}.`;
+    svgG.dataset.opisTisk = opis + opisKonca;
     if (faza === "tece") opis = "Graf napetosti se izrisuje.";
-    if (faza === "konec") opis += ` Med filtroma je amplituda najprej 0,71, po priključitvi drugega filtra ${st(sred(k()))}; na izhodu je na koncu ${st(izhod(k()))}.`;
+    if (faza === "konec") opis += opisKonca;
     svgG.setAttribute("aria-label", opis);
     g("graf").innerHTML = s;
   };
@@ -137,6 +142,7 @@ SKICE.filtra = (root) => {
   const slika = () => {
     const velika = naloga === "velika";
     m("vpr", VPR[naloga]);
+    m("kje", med() ? "Med filtroma" : "Izhod");
     m("ug", ugib === null ? "?" : st(ugib));
     m("k", velika && faza === "napoved" && ugib === null ? "?" : kraj(KJI[ik]));
     m("leg", velika ? "črtkano: cilj 0,50" : "oranžno: napoved");
@@ -162,9 +168,9 @@ SKICE.filtra = (root) => {
     else if (naloga === "velika") {
       s = `${premaknjen ? `Impedanca ${kraj(KJI[ik])}` : `Tvoja napoved: ${kraj(KJI[ik])}`}. Na izhodu je ${st(o)}. ${doseze() ? "Cilj je dosežen." : "Ni še dovolj, premakni drsnik."}`;
     } else {
-      const drzi = abs(ugib - o) <= 0.021;
-      const produkt = naloga === "enaka" && abs(ugib - 0.5) <= 0.021;
-      s = `Tvoja napoved: ${st(ugib)}. ${drzi ? "Drži." : produkt ? "Toliko bi dalo množenje 0,71 · 0,71." : "Ne drži."} Na izhodu je ${st(o)}.`;
+      const prav = med() ? sred(1) : o;
+      const nicNovega = med() && abs(ugib - sred(0)) <= 0.021;
+      s = `Tvoja napoved: ${st(ugib)}. ${abs(ugib - prav) <= 0.021 ? "Drži." : nicNovega ? "Toliko je bilo, dokler je delal samo prvi filter." : "Ne drži."} ${med() ? "Med filtroma" : "Na izhodu"} je ${st(prav)}.`;
     }
     const st_ = el.querySelector(".stanje");
     if (st_.textContent !== s) st_.textContent = s;

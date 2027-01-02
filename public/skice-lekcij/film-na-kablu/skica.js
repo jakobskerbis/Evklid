@@ -75,7 +75,9 @@ SKICE.kabel = (root) => {
     // Tisk pokaže izhodišče.
     g("vezje").innerHTML = faza === "napoved" ? `<g class="navod">${vezje(W, par, false)}</g><g class="tisk">${vezje(W, PREJ, true)}</g>` : vezje(W, par, true);
     svgV.setAttribute("viewBox", `0 0 ${W} 112`);
-    svgV.setAttribute("aria-label", `Vezje: vir ${st(par.U, 0)}\u00a0V, stikalo, upor 20\u00a0MΩ, nato vzporedno film ${st(par.R, 0)}\u00a0MΩ in kabel dolžine ${st(par.l, 1)}\u00a0m do idealnega voltmetra.`);
+    const opis = (q) => `Vezje: vir ${st(q.U, 0)}\u00a0V, stikalo, upor 20\u00a0MΩ, nato vzporedno film ${st(q.R, 0)}\u00a0MΩ in kabel dolžine ${st(q.l, 1)}\u00a0m do idealnega voltmetra.`;
+    svgV.setAttribute("aria-label", opis(par));
+    svgV.dataset.opisTisk = opis(PREJ); // skice-tisk.cjs ga v tisku zapiše namesto aria-label
   };
 
   const narisiGraf = () => {
@@ -119,6 +121,8 @@ SKICE.kabel = (root) => {
     if (faza === "tece") opis = "Graf napetosti v odvisnosti od časa se izrisuje.";
     if (faza === "konec") opis = `Končna napetost ${st(konc(par), 1)}\u00a0V, 63\u00a0% po ${st(tau(par), 1)}\u00a0ms. Izhodišče: 6,0\u00a0V in 3,0\u00a0ms.`;
     svgG.setAttribute("aria-label", opis);
+    const vrsta = (ime, q) => `${ime}: ${st(konc(q), 1)}\u00a0V, 63\u00a0% po ${st(tau(q), 1)}\u00a0ms`;
+    svgG.dataset.opisTisk = `Graf napetosti v odvisnosti od časa, končne napetosti in časi. ${vrsta("Izhodišče", PREJ)}. ${vrsta("Vir 20\u00a0V", NALOGE.vir)}. ${vrsta("Film 80\u00a0MΩ", NALOGE.film)}. ${vrsta("Kabel 5\u00a0m", NALOGE.kabel)}.`;
   };
 
   const slika = () => {
@@ -132,7 +136,7 @@ SKICE.kabel = (root) => {
     drs("pu").setAttribute("aria-valuetext", ug.pu === null ? "še ni izbrano" : `${st(ug.pu, 1)} volta`);
     drs("pt").setAttribute("aria-valuetext", ug.pt === null ? "še ni izbrano" : `${st(ug.pt, 1)} milisekunde`);
     m("cas", faza === "tece" ? `${st(t, 1)}\u00a0ms: ${st(potek(uk, ta)(t), 1)}\u00a0V` : "");
-    m("leg", faza === "napoved" ? "tri spremembe, vsaka zase" : "zdajšnja nastavitev; pika je pri 63\u00a0%");
+    m("leg", faza === "napoved" ? "tri spremembe, vsaka zase" : `zdajšnja nastavitev${faza === "konec" ? "; pika je pri 63\u00a0%" : ""}`);
     m("U", `${st(par.U, 0)}\u00a0V`);
     m("R", `${st(par.R, 0)}\u00a0MΩ`);
     m("l", `${st(par.l, 1)}\u00a0m`);
@@ -144,6 +148,7 @@ SKICE.kabel = (root) => {
     m("rth", `${st(rth(par), 1)}\u00a0MΩ`);
     m("tau", `${st(ta, 1)}\u00a0ms`);
     m("t5", uk > 5 + 1e-9 ? `${st(ta * log(uk / (uk - 5)), 1)}\u00a0ms` : "ne doseže");
+    el.querySelector('[data-l="nap"]').hidden = faza !== "napoved" && !oddano;
     el.querySelector('[data-l="prosto"]').hidden = !prosto();
     el.querySelector(".meri").hidden = faza !== "konec";
     narisiVezje();
@@ -159,14 +164,16 @@ SKICE.kabel = (root) => {
       s = pu !== null && pt !== null ? `Tvoja napoved: ${st(pu, 1)}\u00a0V in ${st(pt, 1)}\u00a0ms.` : pu === null && pt === null ? "Nastavi oba drsnika." : pu === null ? "Nastavi še končno napetost." : "Nastavi še čas.";
     } else if (faza === "tece") s = anim ? "Kabel se polni …" : "Ustavljeno.";
     else if (oddano) {
-      const dU = abs(ug.pu - uk) <= 0.51;
-      const dT = abs(ug.pt - ta) <= 0.51;
+      // Količina, ki se ne spremeni, drži samo natanko: »malo hitreje« pri večji napetosti je ravno napačna predstava.
+      const blizu = (n, prav, prej) => abs(n - prav) <= (abs(prav - prej) < 0.01 ? 0.01 : 0.51);
+      const dU = blizu(ug.pu, uk, konc(PREJ));
+      const dT = blizu(ug.pt, ta, tau(PREJ));
       s = `Tvoja napoved: ${st(ug.pu, 1)}\u00a0V in ${st(ug.pt, 1)}\u00a0ms. ${dU && dT ? "Oboje drži." : dU ? "Napetost drži, čas ne." : dT ? "Čas drži, napetost ne." : "Ne drži."} Dobimo ${st(uk, 1)}\u00a0V in ${st(ta, 1)}\u00a0ms.`;
     } else s = `Končna napetost ${st(uk, 1)}\u00a0V, 63\u00a0% po ${st(ta, 1)}\u00a0ms.`;
     el.querySelector(".stanje").textContent = s;
     gumb("vklopi").disabled = ug.pu === null || ug.pt === null;
     gumb("pavza").textContent = anim ? "Ustavi" : faza === "tece" ? "Nadaljuj" : "Ponovi";
-    for (const b of el.querySelectorAll("[data-p]")) b.setAttribute("aria-pressed", String(b.dataset.p === naloga && (faza !== "konec" || oddano)));
+    for (const b of el.querySelectorAll("[data-p]")) b.setAttribute("aria-pressed", String(b.dataset.p === naloga && (faza === "napoved" || oddano)));
     el.querySelector(".opazi").classList.toggle("vidno", faza === "konec");
     const kaj = oddano ? naloga : "prosto";
     // O dolžini kabla govori šele, ko je učenec to nalogo že rešil.
