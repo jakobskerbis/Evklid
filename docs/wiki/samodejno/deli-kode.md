@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-02, izhodiščni commit c6e87492af); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2027-01-02, izhodiščni commit 9e8fce6efa); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -36,7 +36,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/ (vrh mape)` | 161 | 46519 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
 | `public/ai-oznaka/` | 3 | 184 | [ai-oznaka.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ai-oznaka/ai-oznaka.js) Oznaka »pogovarjaš se z umetno inteligenco, ne s človekom« (EU AI Act, čl. 50(1); j 18. 11. 2026). | – |
 | `public/games/` | 44 | 31841 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/games/index.js) Razdelek IGRE: mreža pisanih ploščic (kot na portalih z igrami), filtri po področjih in vrstah, | – |
-| `public/graph/` | 61 | 32235 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |
+| `public/graph/` | 61 | 32254 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |
 | `public/i18n/` | 3 | 5595 | [sl.js](https://github.com/jakobskerbis/Evklid/blob/main/public/i18n/sl.js) Izvirna (slovenska) besedila vmesnika. Prevodi so v public/i18n/ui/<koda>.json z istimi ključi. | vsak dodaja svoje ključe, samo v 6 živih jezikih |
 | `public/mat/` | 2 | 635 | [govor.js](https://github.com/jakobskerbis/Evklid/blob/main/public/mat/govor.js) Izgovor formul za bralnike zaslona (K-11, j 26. 11. 2026: »Da, v ločenem PR«). | – |
 | `public/mikroskop/` | 20 | 8801 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/mikroskop/preparati/index.js) Seznam preparatov mikroskopa (docs/mikroskop.md): id → datoteka in izvoz. Datoteka s senčilnikom se naloži šele ob | – |
@@ -49,4 +49,4 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/skice/` | 46 | 3738 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice/index.js) Katera kartica lista s formulami ima skico: ključ »<list>\|<ime kartice>« (ime kot v content/formulas/*.md). | – |
 | `public/ustno/` | 3 | 836 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ustno/ustno.js) Ustno spraševanje »Vprašaj me« (server/orodja/ustno-api.js). Naloži se šele ob odprtju (ni del prvega odprtja). | – |
 | `public/zapiski/` | 3 | 814 | [zapiski.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zapiski/zapiski.js) »Moji zapiski« (korak 1): do 5 fotografij ali prilepljeno besedilo → učenec preveri prepis → snov z učne poti | – |
-| `public/zvezek/` | 47 | 16139 | [stran.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zvezek/stran.js) Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo, | Naredi zvezek, ki bere in riše natančno |
+| `public/zvezek/` | 47 | 16176 | [stran.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zvezek/stran.js) Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo, | Naredi zvezek, ki bere in riše natančno |
